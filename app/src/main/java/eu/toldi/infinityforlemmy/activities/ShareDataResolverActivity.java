@@ -22,12 +22,17 @@ public class ShareDataResolverActivity extends AppCompatActivity {
 
         if (Intent.ACTION_SEND.equals(action) && type != null) {
             if ("text/plain".equals(type)) {
-                String text = receivedIntent.getStringExtra(Intent.EXTRA_TEXT);
-                if (text != null) {
+                CharSequence sharedText = receivedIntent.getCharSequenceExtra(Intent.EXTRA_TEXT);
+                if (sharedText != null) {
+                    String text = sharedText.toString();
                     if (Patterns.WEB_URL.matcher(text).matches()) {
-                        //It's a link
+                        String title = receivedIntent.getStringExtra(Intent.EXTRA_TITLE);
+                        if (title == null || title.isEmpty()) {
+                            title = receivedIntent.getStringExtra(Intent.EXTRA_SUBJECT);
+                        }
                         Intent intent = new Intent(this, PostLinkActivity.class);
                         intent.putExtra(PostLinkActivity.EXTRA_LINK, text);
+                        intent.putExtra(PostLinkActivity.EXTRA_TITLE, title);
                         startActivity(intent);
                     } else {
                         Intent intent = new Intent(this, PostTextActivity.class);
@@ -37,35 +42,16 @@ public class ShareDataResolverActivity extends AppCompatActivity {
                 } else {
                     Toast.makeText(this, R.string.no_data_received, Toast.LENGTH_SHORT).show();
                 }
-            } else if (type.equals("image/gif")) {
-                Uri videoUri = receivedIntent.getParcelableExtra(Intent.EXTRA_STREAM);
-                if (videoUri != null) {
-                    Intent intent = new Intent(this, PostVideoActivity.class);
-                    intent.setData(videoUri);
-                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(this, R.string.no_video_path_received, Toast.LENGTH_SHORT).show();
-                }
-            } else if (type.startsWith("image/")) {
-                Uri imageUri = receivedIntent.getParcelableExtra(Intent.EXTRA_STREAM);
-                if (imageUri != null) {
+            } else if (type.startsWith("image/") || type.startsWith("video/")) {
+                Uri mediaUri = receivedIntent.getParcelableExtra(Intent.EXTRA_STREAM);
+                if (mediaUri != null) {
                     Intent intent = new Intent(this, PostImageActivity.class);
-                    intent.setData(imageUri);
+                    intent.setData(mediaUri);
                     intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                     startActivity(intent);
                 } else {
-                    Toast.makeText(this, R.string.no_image_path_received, Toast.LENGTH_SHORT).show();
-                }
-            } else if (type.startsWith("video/")) {
-                Uri videoUri = receivedIntent.getParcelableExtra(Intent.EXTRA_STREAM);
-                if (videoUri != null) {
-                    Intent intent = new Intent(this, PostVideoActivity.class);
-                    intent.setData(videoUri);
-                    intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                    startActivity(intent);
-                } else {
-                    Toast.makeText(this, R.string.no_video_path_received, Toast.LENGTH_SHORT).show();
+                    int error = type.startsWith("video/") ? R.string.no_video_path_received : R.string.no_image_path_received;
+                    Toast.makeText(this, error, Toast.LENGTH_SHORT).show();
                 }
             } else {
                 Toast.makeText(this, R.string.cannot_handle_intent, Toast.LENGTH_SHORT).show();

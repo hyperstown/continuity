@@ -7,8 +7,8 @@ import com.bumptech.glide.load.resource.gif.GifDrawable;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.util.concurrent.Executor;
 
 public class SaveGIFToFile {
@@ -17,19 +17,19 @@ public class SaveGIFToFile {
                                      String cacheDirPath, String fileName,
                                      SaveGIFToFileAsyncTaskListener saveImageToFileAsyncTaskListener) {
         executor.execute(() -> {
-            try {
-                File imageFile = new File(cacheDirPath, fileName);
-                ByteBuffer byteBuffer = resource.getBuffer();
-                OutputStream outputStream = new FileOutputStream(imageFile);
-                byte[] bytes = new byte[byteBuffer.capacity()];
-                ((ByteBuffer) byteBuffer.duplicate().clear()).get(bytes);
-                outputStream.write(bytes, 0, bytes.length);
-                outputStream.close();
-
-                handler.post(() -> saveImageToFileAsyncTaskListener.saveSuccess(imageFile));
+            File imageFile = new File(cacheDirPath, fileName);
+            try (FileOutputStream stream = new FileOutputStream(imageFile)) {
+                ByteBuffer buffer = resource.getBuffer().duplicate();
+                buffer.rewind();
+                FileChannel channel = stream.getChannel();
+                while (buffer.hasRemaining()) {
+                    channel.write(buffer);
+                }
             } catch (IOException e) {
                 handler.post(saveImageToFileAsyncTaskListener::saveFailed);
+                return;
             }
+            handler.post(() -> saveImageToFileAsyncTaskListener.saveSuccess(imageFile));
         });
     }
 

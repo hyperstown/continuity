@@ -89,6 +89,7 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
 
     static final String EXTRA_SUBREDDIT_NAME = "ESN";
     static final String EXTRA_LINK = "EL";
+    static final String EXTRA_TITLE = "shared_title";
 
     private static final String SELECTED_ACCOUNT_STATE = "SAS";
     private static final String COMMUNITY_DATA_STATE = "CDS";
@@ -304,6 +305,10 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
             String link = getIntent().getStringExtra(EXTRA_LINK);
             if (link != null) {
                 linkEditText.setText(link);
+            }
+            String title = getIntent().getStringExtra(EXTRA_TITLE);
+            if (title != null) {
+                titleEditText.setText(title);
             }
         }
 

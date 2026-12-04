@@ -627,6 +627,11 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
 
         player.addListener(new Player.Listener() {
             @Override
+            public void onIsPlayingChanged(boolean isPlaying) {
+                getWindow().getDecorView().setKeepScreenOn(isPlaying);
+            }
+
+            @Override
             public void onTracksChanged(@NonNull Tracks tracks) {
                 ImmutableList<Tracks.Group> trackGroups = tracks.getGroups();
                 if (!trackGroups.isEmpty()) {
