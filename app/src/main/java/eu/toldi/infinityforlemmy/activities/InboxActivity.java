@@ -66,6 +66,10 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
 
     public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
     public static final String EXTRA_VIEW_MESSAGE = "EVM";
+    public static final String EXTRA_INITIAL_TAB = "inbox_tab";
+    public static final int TAB_REPLIES = 0;
+    public static final int TAB_MENTIONS = 1;
+    public static final int TAB_MESSAGES = 2;
 
     private static final String NEW_ACCOUNT_NAME_STATE = "NANS";
     private static final int SEARCH_USER_REQUEST_CODE = 1;
@@ -283,8 +287,10 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
                     break;
             }
         }).attach();
-        if (savedInstanceState == null && getIntent().getBooleanExtra(EXTRA_VIEW_MESSAGE, false)) {
-            viewPager2.setCurrentItem(1, false);
+        if (savedInstanceState == null) {
+            int defaultTab = getIntent().getBooleanExtra(EXTRA_VIEW_MESSAGE, false) ? TAB_MENTIONS : TAB_REPLIES;
+            int initialTab = getIntent().getIntExtra(EXTRA_INITIAL_TAB, defaultTab);
+            if (initialTab >= TAB_REPLIES && initialTab <= TAB_MESSAGES) viewPager2.setCurrentItem(initialTab, false);
         }
 
         fixViewPager2Sensitivity(viewPager2);

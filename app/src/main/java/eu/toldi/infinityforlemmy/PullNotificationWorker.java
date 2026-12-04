@@ -30,8 +30,10 @@ import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.ParseComment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import retrofit2.Call;
 import retrofit2.Response;
 
 public class PullNotificationWorker extends Worker {
@@ -68,88 +70,136 @@ public class PullNotificationWorker extends Worker {
         boolean retry = false;
         int color = mCustomThemeWrapper.getColorPrimaryLightTheme();
         for (Account account : mRedditDataRoomDatabase.accountDao().getAllAccounts()) {
-            try {
-                pollAccount(manager, account, color);
-            } catch (IOException | JSONException failure) {
-                retry = true;
-            }
+            retry |= pollAccount(manager, account, color);
         }
         return retry ? Result.retry() : Result.success();
     }
 
-    private void pollAccount(NotificationManagerCompat manager, Account account, int color)
-            throws IOException, JSONException {
+    private boolean pollAccount(NotificationManagerCompat manager, Account account, int color) {
         String token = account.getAccessToken();
-        if (token == null || token.isEmpty()) {
-            return;
-        }
-        long startedAt = System.currentTimeMillis();
-        LemmyAPI api = mRetrofit.forAccount(account.getInstance_url(), token).create(LemmyAPI.class);
-        Response<String> response = api.userReplies("New", 1, 25, true, null).execute();
-        if (response.code() == 401 || response.code() == 403) {
-            return;
-        }
-        String body = response.body();
-        if (!response.isSuccessful() || body == null) {
-            throw new IOException("Could not check for replies.");
-        }
+        if (token == null || token.isEmpty()) return false;
 
-        String accountName = account.getAccountName();
-        String watermark = SharedPreferencesUtils.PULL_NOTIFICATION_TIME + ":" + accountName;
-        long lastSeen = mSharedPreferences.getLong(watermark, -1L);
-        long latest = Math.max(lastSeen, startedAt);
-        JSONArray replies = new JSONObject(body).getJSONArray("replies");
+        String name = account.getAccountName();
+        LemmyAPI api = mRetrofit.forAccount(account.getInstance_url(), token).create(LemmyAPI.class);
         NotificationCompat.InboxStyle inbox = new NotificationCompat.InboxStyle();
         int count = 0;
-        for (int i = Math.min(replies.length(), MAX_NOTIFICATIONS) - 1; i >= 0; i--) {
-            JSONObject reply = replies.getJSONObject(i);
-            JSONObject metadata = reply.getJSONObject("comment_reply");
-            Comment comment = ParseComment.parseSingleComment(reply);
-            if (comment == null || metadata.getBoolean("read") || comment.getCommentTimeMillis() <= lastSeen) {
-                continue;
+        int firstTab = InboxActivity.TAB_REPLIES;
+        boolean retry = false;
+        for (Mailbox box : Mailbox.values()) {
+            try {
+                int added = pollMailbox(manager, api, name, color, inbox, box);
+                if (count == 0 && added > 0) firstTab = box.tab;
+                count += added;
+            } catch (IOException | JSONException failure) {
+                retry = true;
             }
-            int replyId = metadata.getInt("id");
-            inbox.addLine(comment.getAuthorQualifiedName() + " " + comment.getCommentMarkdown());
-            notifyReply(manager, accountName, color, replyId, comment);
-            latest = Math.max(latest, comment.getCommentTimeMillis());
-            count++;
         }
-        if (count > 0) {
-            notifySummary(manager, accountName, color, inbox, count);
-        }
-        mSharedPreferences.edit().putLong(watermark, latest).apply();
+        if (count > 0) notifySummary(manager, name, color, inbox, firstTab, count);
+        return retry;
     }
 
-    private void notifyReply(NotificationManagerCompat manager, String accountName, int color,
-                             int replyId, Comment comment) {
-        Context context = getApplicationContext();
-        Intent intent = new Intent(context, ViewPostDetailActivity.class)
-                .setAction(BuildConfig.APPLICATION_ID + ".reply." + accountName + "." + replyId)
-                .putExtra(ViewPostDetailActivity.EXTRA_NEW_ACCOUNT_NAME, accountName)
-                .putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId())
-                .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
-                .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId())
-                .putExtra(ViewPostDetailActivity.EXTRA_COMMENT_REPLY_ID, replyId);
-        NotificationCompat.Builder notification = NotificationUtils.buildNotification(manager, context,
-                comment.getAuthorQualifiedName(), comment.getCommentMarkdown(),
-                comment.getCommunityQualifiedName(), NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
-                NotificationUtils.CHANNEL_NEW_MESSAGES, NotificationUtils.getAccountGroupName(accountName), color);
-        notification.setContentIntent(openOnTap(intent)).setOnlyAlertOnce(true);
-        manager.notify(accountName, replyId, notification.build());
+    private int pollMailbox(NotificationManagerCompat manager, LemmyAPI api, String accountName,
+                            int color, NotificationCompat.InboxStyle inbox, Mailbox box)
+            throws IOException, JSONException {
+        Response<String> response = box.unread(api).execute();
+        if (!response.isSuccessful()) {
+            if (response.errorBody() != null) response.errorBody().close();
+            if (response.code() == 401 || response.code() == 403) return 0;
+            throw new IOException("Could not check the inbox.");
+        }
+        String body = response.body();
+        if (body == null) throw new IOException("The inbox response was empty.");
+
+        String watermark = SharedPreferencesUtils.PULL_NOTIFICATION_TIME + ":" + accountName;
+        if (box != Mailbox.REPLIES) watermark += ":" + box.resultKey;
+        long lastSeen = mSharedPreferences.getLong(watermark, -1L);
+        long latest = lastSeen;
+        JSONArray items = new JSONObject(body).getJSONArray(box.resultKey);
+        int count = 0;
+        for (int i = Math.min(items.length(), MAX_NOTIFICATIONS) - 1; i >= 0; i--) {
+            JSONObject item = items.getJSONObject(i);
+            JSONObject metadata = item.getJSONObject(box.itemKey);
+            long published = LemmyUtils.dateStringToMills(metadata.optString("published"));
+            if (metadata.optBoolean("read") || published <= lastSeen) continue;
+
+            int id = metadata.getInt("id");
+            JSONObject person = item.getJSONObject("creator");
+            String from = LemmyUtils.actorID2FullName(person.getString("actor_id"));
+            String message = box == Mailbox.MESSAGES ? metadata.getString("content")
+                    : item.getJSONObject("comment").getString("content");
+            Intent intent = inboxIntent(accountName, box.tab);
+            String detail = accountName;
+            if (box == Mailbox.REPLIES) {
+                Comment comment = ParseComment.parseSingleComment(item);
+                intent = new Intent(getApplicationContext(), ViewPostDetailActivity.class)
+                        .putExtra(ViewPostDetailActivity.EXTRA_NEW_ACCOUNT_NAME, accountName)
+                        .putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId())
+                        .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
+                        .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId())
+                        .putExtra(ViewPostDetailActivity.EXTRA_COMMENT_REPLY_ID, id);
+                detail = comment.getCommunityQualifiedName();
+            }
+            String tag = accountName + ":" + box.resultKey;
+            intent.setAction(BuildConfig.APPLICATION_ID + ".inbox." + tag + "." + id);
+            NotificationCompat.Builder notification = NotificationUtils.buildNotification(manager,
+                    getApplicationContext(), from, message, detail, NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
+                    NotificationUtils.CHANNEL_NEW_MESSAGES, NotificationUtils.getAccountGroupName(accountName), color);
+            notification.setContentIntent(openOnTap(intent)).setOnlyAlertOnce(true)
+                    .setVisibility(NotificationCompat.VISIBILITY_PRIVATE);
+            manager.notify(tag, id, notification.build());
+            inbox.addLine(from + " " + message);
+            latest = Math.max(latest, published);
+            count++;
+        }
+        if (latest > lastSeen) mSharedPreferences.edit().putLong(watermark, latest).apply();
+        return count;
+    }
+
+    private Intent inboxIntent(String accountName, int tab) {
+        return new Intent(getApplicationContext(), InboxActivity.class)
+                .putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName)
+                .putExtra(InboxActivity.EXTRA_INITIAL_TAB, tab);
+    }
+
+    private enum Mailbox {
+        REPLIES("replies", "comment_reply", InboxActivity.TAB_REPLIES),
+        MENTIONS("mentions", "person_mention", InboxActivity.TAB_MENTIONS),
+        MESSAGES("private_messages", "private_message", InboxActivity.TAB_MESSAGES);
+
+        final String resultKey;
+        final String itemKey;
+        final int tab;
+
+        Mailbox(String resultKey, String itemKey, int tab) {
+            this.resultKey = resultKey;
+            this.itemKey = itemKey;
+            this.tab = tab;
+        }
+
+        Call<String> unread(LemmyAPI api) {
+            switch (this) {
+                case REPLIES:
+                    return api.userReplies("New", 1, 25, true, null);
+                case MENTIONS:
+                    return api.userMentions("New", 1, 25, true, null);
+                default:
+                    return api.privateMessageList(1, 25, true, null);
+            }
+        }
     }
 
     private void notifySummary(NotificationManagerCompat manager, String accountName, int color,
-                               NotificationCompat.InboxStyle inbox, int count) {
+                               NotificationCompat.InboxStyle inbox, int tab, int count) {
         Context context = getApplicationContext();
         String title = context.getString(R.string.notification_new_messages, count);
-        Intent intent = new Intent(context, InboxActivity.class)
-                .setAction(BuildConfig.APPLICATION_ID + ".inbox." + accountName)
-                .putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+        Intent intent = inboxIntent(accountName, tab)
+                .setAction(BuildConfig.APPLICATION_ID + ".inbox." + accountName);
         NotificationCompat.Builder notification = NotificationUtils.buildSummaryNotification(context,
                 manager, accountName, title, NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
                 NotificationUtils.CHANNEL_NEW_MESSAGES, NotificationUtils.getAccountGroupName(accountName), color);
         notification.setStyle(inbox.setBigContentTitle(title).setSummaryText(accountName))
-                .setContentIntent(openOnTap(intent)).setOnlyAlertOnce(true);
+                .setContentIntent(openOnTap(intent)).setOnlyAlertOnce(true)
+                .setVisibility(NotificationCompat.VISIBILITY_PRIVATE);
         manager.notify(accountName, 0, notification.build());
     }
 
