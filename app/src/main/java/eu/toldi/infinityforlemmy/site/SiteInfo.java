@@ -79,6 +79,17 @@ public class SiteInfo {
         return version;
     }
 
+    public boolean supportsBearerAuth() {
+        String[] parts = version == null ? new String[0] : version.split("\\.", 3);
+        if (parts.length < 2) return false;
+        try {
+            int major = Integer.parseInt(parts[0]);
+            return major > 0 || (major == 0 && Integer.parseInt(parts[1]) >= 19);
+        } catch (NumberFormatException e) {
+            return false;
+        }
+    }
+
     public static SiteInfo parseSiteInfo(String siteInfoJson) throws JSONException {
         JSONObject siteInfo = new JSONObject(siteInfoJson);
         JSONObject siteView = siteInfo.getJSONObject("site_view");

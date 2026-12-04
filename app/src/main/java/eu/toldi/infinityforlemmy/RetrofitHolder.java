@@ -1,10 +1,7 @@
 package eu.toldi.infinityforlemmy;
 
-import android.util.Log;
-
 import eu.toldi.infinityforlemmy.network.SortTypeConverterFactory;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
-import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.guava.GuavaCallAdapterFactory;
@@ -13,28 +10,29 @@ import retrofit2.converter.scalars.ScalarsConverterFactory;
 
 public class RetrofitHolder {
 
-    private Retrofit retrofit;
+    private volatile Retrofit retrofit;
     private OkHttpClient okHttpClient;
 
-    private OkHttpClient okHttpClientBase;
-    private String baseURL = APIUtils.API_BASE_URI;
-
-    private String accessToken = null;
-
-    private Interceptor oAuthInterceptor;
+    private final OkHttpClient okHttpClientBase;
+    private volatile String baseURL = APIUtils.API_BASE_URI;
 
     public Retrofit getRetrofit() {
         return retrofit;
     }
 
     public Retrofit forAccount(String instanceUrl, String token) {
-        OkHttpClient client = okHttpClientBase.newBuilder()
-                .addInterceptor(APIUtils.getOAuthInterceptor(token))
-                .build();
-        return createRetrofit(client, instanceUrl);
+        return createRetrofit(clientForToken(token), instanceUrl);
     }
 
-    public void setBaseURL(String baseURL) {
+    public synchronized void setAccount(String instanceUrl, String token) {
+        OkHttpClient client = clientForToken(token);
+        Retrofit accountRetrofit = createRetrofit(client, instanceUrl);
+        okHttpClient = client;
+        baseURL = instanceUrl;
+        retrofit = accountRetrofit;
+    }
+
+    public synchronized void setBaseURL(String baseURL) {
         retrofit = createRetrofit(okHttpClient, baseURL);
         this.baseURL = baseURL;
     }
@@ -64,17 +62,15 @@ public class RetrofitHolder {
                 .build();
     }
 
-    public void setAccessToken(String accessToken) {
-        this.accessToken = accessToken;
+    public synchronized void setAccessToken(String accessToken) {
+        setAccount(baseURL, accessToken);
+    }
+
+    private OkHttpClient clientForToken(String accessToken) {
+        if (accessToken == null || accessToken.isEmpty()) return okHttpClientBase;
         OkHttpClient.Builder builder = okHttpClientBase.newBuilder();
-        Log.d("RetrofitHolder", "Access token changed");
-        if (accessToken != null && !accessToken.equals("")) {
-            Log.i("RetrofitHolder", "Setting access token interceptor");
-            oAuthInterceptor = APIUtils.getOAuthInterceptor(accessToken);
-            builder.addInterceptor(oAuthInterceptor);
-        }
-        okHttpClient = builder.build();
-        retrofit = createRetrofit(okHttpClient, baseURL);
+        builder.addInterceptor(APIUtils.getOAuthInterceptor(accessToken));
+        return builder.build();
     }
 
 }

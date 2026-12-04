@@ -28,8 +28,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.net.MalformedURLException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
@@ -57,6 +55,8 @@ import eu.toldi.infinityforlemmy.site.SiteInfo;
 import eu.toldi.infinityforlemmy.user.MyUserInfo;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
+import okhttp3.HttpUrl;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -177,137 +177,111 @@ public class LoginActivity extends BaseActivity {
         });
 
 
-        loginButton.setOnClickListener(view -> {
-            Log.i("LoginActivity", "Login button clicked");
-            if (!checkFields())
-                return;
-            loginButton.setEnabled(false);
-            progressBar.setVisibility(ProgressBar.VISIBLE);
-            String username = username_input.getText().toString().trim();
-            String instance = correctURL(instance_input.getText().toString().trim());
-            try {
-                URL urlObj = new URL(instance);
-                instance = urlObj.getProtocol() + "://" + urlObj.getHost() + "/";
-            } catch (MalformedURLException e) {
-                instance_input.setError("Invalid URL");
-                Toast.makeText(LoginActivity.this, "Invalid instance URL", Toast.LENGTH_SHORT).show();
-                return;
+        loginButton.setOnClickListener(view -> login());
+    }
+
+    private void login() {
+        if (!checkFields()) return;
+
+        HttpUrl enteredUrl = HttpUrl.parse(correctURL(instance_input.getText().toString().trim()));
+        if (enteredUrl == null || !enteredUrl.username().isEmpty() || !enteredUrl.password().isEmpty()) {
+            instance_input.setError(getString(R.string.invalid_link));
+            return;
+        }
+        String instance = enteredUrl.newBuilder().encodedPath("/").query(null).fragment(null).build().toString();
+        String username = username_input.getText().toString().trim();
+        String twoFactorCode = token_2fa_input.getText().toString().trim();
+        AccountLoginDTO credentials = new AccountLoginDTO(username, password_input.getText().toString(),
+                twoFactorCode.isEmpty() ? null : twoFactorCode);
+        setLoginInProgress(true);
+        LemmyAPI api = mRetrofit.forAccount(instance, null).create(LemmyAPI.class);
+        api.userLogin(credentials).enqueue(new Callback<String>() {
+            @Override
+            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
+                if (!response.isSuccessful()) {
+                    showLoginError(response.errorBody());
+                    return;
+                }
+                try {
+                    JSONObject result = new JSONObject(response.body() == null ? "{}" : response.body());
+                    String token = result.getString("jwt");
+                    if (result.isNull("jwt") || token.isEmpty()) throw new JSONException("Missing token");
+                    loadAccount(instance, token);
+                } catch (JSONException e) {
+                    setLoginInProgress(false);
+                    Toast.makeText(LoginActivity.this, R.string.invalid_response, Toast.LENGTH_SHORT).show();
+                }
             }
-            Log.i("LoginActivity", "Instance: " + instance);
-            AccountLoginDTO accountLoginDTO = new AccountLoginDTO(username, password_input.getText().toString(), token_2fa_input.getText().toString());
-            mRetrofit.setBaseURL(instance);
-            LemmyAPI api = mRetrofit.getRetrofit().create(LemmyAPI.class);
-            Call<String> accessTokenCall = api.userLogin(accountLoginDTO);
-            String finalInstance = instance;
-            accessTokenCall.enqueue(new Callback<String>() {
-                @Override
-                public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                    progressBar.setVisibility(ProgressBar.GONE);
-                    loginButton.setEnabled(true);
 
-
-                    if (response.isSuccessful()) {
-                        String accountResponse = response.body();
-                        if (accountResponse == null) {
-                            Log.e("LoginActivity", "Account response is null");
-                            Toast.makeText(LoginActivity.this, R.string.invalid_response, Toast.LENGTH_SHORT).show();
-                            //Handle error
-                            return;
-                        }
-                        try {
-                            JSONObject responseJSON = new JSONObject(accountResponse);
-                            String accessToken = responseJSON.getString("jwt");
-                            mRetrofit.setAccessToken(accessToken);
-
-                            FetchSiteInfo.fetchSiteInfo(mRetrofit.getRetrofit(), accessToken, new FetchSiteInfo.FetchSiteInfoListener() {
-                                @Override
-                                public void onFetchSiteInfoSuccess(SiteInfo siteInfo, MyUserInfo myUserInfo) {
-                                    if (myUserInfo == null) {
-                                        finish();
-                                        Toast.makeText(LoginActivity.this, R.string.parse_user_info_error, Toast.LENGTH_SHORT).show();
-                                        return;
-                                    }
-
-                                    boolean canDownvote = siteInfo.isEnable_downvotes();
-                                    ParseAndInsertNewAccount.parseAndInsertNewAccount(mExecutor, new Handler(), myUserInfo.getQualifiedName(), myUserInfo.getDisplayName(), accessToken, myUserInfo.getProfileImageUrl(), myUserInfo.getBannerImageUrl(), authCode, finalInstance, canDownvote, mRedditDataRoomDatabase.accountDao(),
-                                            () -> {
-                                                Intent resultIntent = new Intent();
-                                                setResult(Activity.RESULT_OK, resultIntent);
-                                                finish();
-                                            });
-                                    mCurrentAccountSharedPreferences.edit()
-                                            .putString(SharedPreferencesUtils.ACCESS_TOKEN, accessToken)
-                                            .putString(SharedPreferencesUtils.ACCOUNT_NAME, myUserInfo.getDisplayName())
-                                            .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, myUserInfo.getQualifiedName())
-                                            .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE,finalInstance)
-                                            .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, myUserInfo.getProfileImageUrl())
-                                            .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote).apply();
-                                    String[] version = siteInfo.getVersion().split("\\.");
-                                    if (version.length > 0) {
-                                        Log.d("SwitchAccount", "Lemmy Version: " + version[0] + "." + version[1]);
-                                        int majorVersion = Integer.parseInt(version[0]);
-                                        int minorVersion = Integer.parseInt(version[1]);
-                                        if (majorVersion > 0 || (majorVersion == 0 && minorVersion >= 19)) {
-                                            mRetrofit.setAccessToken(accessToken);
-                                            mCurrentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true).apply();
-                                        } else {
-                                            mRetrofit.setAccessToken(null);
-                                            mCurrentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, false).apply();
-                                        }
-                                    }
-                                }
-
-                                @Override
-                                public void onFetchSiteInfoFailed(boolean parseFailed) {
-                                    if (parseFailed) {
-                                        finish();
-                                        Toast.makeText(LoginActivity.this, R.string.parse_user_info_error, Toast.LENGTH_SHORT).show();
-                                    } else {
-                                        progressBar.setVisibility(ProgressBar.GONE);
-                                        loginButton.setEnabled(true);
-                                        Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
-                                    }
-                                }
-                            });
-                        } catch (JSONException e) {
-                            throw new RuntimeException(e);
-                        }
-
-                        return;
-                    }
-
-                    try {
-                        String errorBody = response.errorBody().string();
-                        Log.e("LoginActivity", "Error body: " + errorBody.trim());
-                        JSONObject responseObject = new JSONObject(errorBody.trim());
-                        if (responseObject.has("error")) {
-                            if (responseObject.getString("error").equals("incorrect_login")) {
-                                Toast.makeText(LoginActivity.this, R.string.invalid_username_or_password, Toast.LENGTH_SHORT).show();
-                            } else {
-                                Toast.makeText(LoginActivity.this, "Error:" + responseObject.getString("error"), Toast.LENGTH_SHORT).show();
-                            }
-                        } else {
-                            Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
-                        }
-                    } catch (JSONException e) {
-                        Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
-                    } catch (IOException e) {
-                        Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
-                    }
-
-                    Log.e("LoginActivity", "Failed to get access token: " + response.code() + " " + response.message());
-
-                }
-
-                @Override
-                public void onFailure(Call<String> call, Throwable t) {
-                    progressBar.setVisibility(ProgressBar.GONE);
-                    loginButton.setEnabled(true);
-                    Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
-                }
-            });
+            @Override
+            public void onFailure(@NonNull Call<String> call, @NonNull Throwable failure) {
+                setLoginInProgress(false);
+                Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
+            }
         });
+    }
 
+    private void loadAccount(String instance, String token) {
+        FetchSiteInfo.fetchSiteInfo(mRetrofit.forAccount(instance, token), token, new FetchSiteInfo.FetchSiteInfoListener() {
+            @Override
+            public void onFetchSiteInfoSuccess(SiteInfo siteInfo, MyUserInfo user) {
+                if (user == null) {
+                    onFetchSiteInfoFailed(true);
+                    return;
+                }
+                boolean canDownvote = siteInfo.isEnable_downvotes();
+                boolean bearerAuth = siteInfo.supportsBearerAuth();
+                ParseAndInsertNewAccount.parseAndInsertNewAccount(mExecutor, new Handler(),
+                        user.getQualifiedName(), user.getDisplayName(), token, user.getProfileImageUrl(),
+                        user.getBannerImageUrl(), authCode, instance, canDownvote, mRedditDataRoomDatabase,
+                        () -> {
+                            mRetrofit.setAccount(instance, bearerAuth ? token : null);
+                            mCurrentAccountSharedPreferences.edit()
+                                    .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
+                                    .putString(SharedPreferencesUtils.ACCOUNT_NAME, user.getDisplayName())
+                                    .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, user.getQualifiedName())
+                                    .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
+                                    .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, user.getProfileImageUrl())
+                                    .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote)
+                                    .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
+                                    .apply();
+                            setResult(Activity.RESULT_OK, new Intent());
+                            finish();
+                        });
+            }
+
+            @Override
+            public void onFetchSiteInfoFailed(boolean parseFailed) {
+                setLoginInProgress(false);
+                int error = parseFailed ? R.string.parse_user_info_error : R.string.cannot_fetch_user_info;
+                Toast.makeText(LoginActivity.this, error, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void showLoginError(ResponseBody errorBody) {
+        setLoginInProgress(false);
+        String message = getString(R.string.cannot_fetch_user_info);
+        if (errorBody != null) {
+            try (ResponseBody body = errorBody) {
+                String error = new JSONObject(body.string()).optString("error");
+                if ("incorrect_login".equals(error)) {
+                    message = getString(R.string.invalid_username_or_password);
+                } else if ("missing_totp_token".equals(error) || "incorrect_totp_token".equals(error)) {
+                    token_2fa_input.setError(getString(R.string.login_activity_2fa_prompt));
+                    token_2fa_input.requestFocus();
+                    return;
+                }
+            } catch (JSONException | IOException ignored) {
+                // The default message also covers non-JSON responses from an instance proxy.
+            }
+        }
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+    }
+
+    private void setLoginInProgress(boolean inProgress) {
+        loginButton.setEnabled(!inProgress);
+        progressBar.setVisibility(inProgress ? ProgressBar.VISIBLE : ProgressBar.GONE);
     }
 
     private boolean checkFields() {
@@ -315,11 +289,11 @@ public class LoginActivity extends BaseActivity {
         Editable username = username_input.getText();
         Editable password = password_input.getText();
         Editable instance = instance_input.getText();
-        if(instance == null || instance.toString().isEmpty()) {
+        if(instance == null || instance.toString().trim().isEmpty()) {
             instance_input.setError(getString(R.string.instance_cannot_be_empty));
             result = false;
         }
-        if(username == null || username.toString().isEmpty()) {
+        if(username == null || username.toString().trim().isEmpty()) {
             username_input.setError(getString(R.string.username_cannot_be_empty));
             result = false;
         }

@@ -113,9 +113,9 @@ public class LinkResolverActivity extends AppCompatActivity {
         mAccountQualifedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME,null);
         if (mAccessToken != null) {
             String instance = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
-            mRetrofit.setBaseURL(instance);
-            if (mCurrentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true)) {
-                mRetrofit.setAccessToken(mAccessToken);
+            if (instance != null) {
+                boolean bearerAuth = mCurrentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true);
+                mRetrofit.setAccount(instance, bearerAuth ? mAccessToken : null);
             }
         }
 

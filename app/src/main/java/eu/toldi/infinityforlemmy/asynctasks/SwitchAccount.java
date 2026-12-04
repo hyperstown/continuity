@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.util.Log;
 
+import java.util.Objects;
 import java.util.concurrent.Executor;
 
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
@@ -38,30 +39,29 @@ public class SwitchAccount {
                     .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, account.getAccountName())
                     .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, account.getInstance_url())
                     .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, false)
+                    .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, account.canDownvote())
                     .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, account.getProfileImageUrl()).apply();
-            retrofitHolder.setBaseURL(account.getInstance_url());
-            retrofitHolder.setAccessToken(null);
-            FetchSiteInfo.fetchSiteInfo(retrofitHolder.getRetrofit(), account.getAccessToken(), new FetchSiteInfo.FetchSiteInfoListener() {
+            retrofitHolder.setAccount(account.getInstance_url(), null);
+            FetchSiteInfo.fetchSiteInfo(retrofitHolder.forAccount(account.getInstance_url(), account.getAccessToken()),
+                    account.getAccessToken(), new FetchSiteInfo.FetchSiteInfoListener() {
                 @Override
                 public void onFetchSiteInfoSuccess(SiteInfo siteInfo, MyUserInfo myUserInfo) {
-                    boolean canDownvote = siteInfo.isEnable_downvotes();
-                    currentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote).apply();
-                    String[] version = siteInfo.getVersion().split("\\.");
-                    if (version.length > 0) {
-                        Log.d("SwitchAccount", "Lemmy Version: " + version[0] + "." + version[1]);
-                        int majorVersion = Integer.parseInt(version[0]);
-                        int minorVersion = Integer.parseInt(version[1]);
-                        if (majorVersion > 0 || (majorVersion == 0 && minorVersion >= 19)) {
-                            retrofitHolder.setAccessToken(account.getAccessToken());
-                            currentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true).apply();
-                        }
+                    String selected = currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+                    String token = currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
+                    if (!account.getAccountName().equals(selected) || !Objects.equals(account.getAccessToken(), token)) {
+                        return;
                     }
+                    boolean bearerAuth = siteInfo.supportsBearerAuth();
+                    retrofitHolder.setAccount(account.getInstance_url(), bearerAuth ? token : null);
+                    currentAccountSharedPreferences.edit()
+                            .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, siteInfo.isEnable_downvotes())
+                            .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
+                            .apply();
                 }
 
                 @Override
                 public void onFetchSiteInfoFailed(boolean parseFailed) {
                     Log.e("SwitchAccount", "Failed to fetch site info");
-                    currentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true).apply();
                 }
             });
             handler.post(() -> switchAccountListener.switched(account));

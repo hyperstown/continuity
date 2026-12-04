@@ -13,7 +13,7 @@ public class FetchSiteInfo {
                 new retrofit2.Callback<String>() {
                     @Override
                     public void onResponse(retrofit2.Call<String> call, retrofit2.Response<String> response) {
-                        if (response.isSuccessful()) {
+                        if (response.isSuccessful() && response.body() != null) {
                             try {
                                 String siteInfoJson = response.body();
                                 SiteInfo siteInfo = SiteInfo.parseSiteInfo(siteInfoJson);
