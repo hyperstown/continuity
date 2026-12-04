@@ -216,6 +216,7 @@
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Link</string>
     <string name="bottom_sheet_post_image">Image</string>
+    <string name="bottom_sheet_post_media">Image or video</string>
     <string name="bottom_sheet_post_video">Video</string>
     <string name="bottom_sheet_post_gallery">Gallery</string>
     <string name="bottom_sheet_post_poll">Poll</string>
