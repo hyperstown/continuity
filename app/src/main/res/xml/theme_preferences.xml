@@ -42,22 +42,23 @@
         app:title="@string/settings_manage_themes_title" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceCategory
-        app:title="@string/settings_category_material_you_title" />
+        app:key="material_you_category"
+        app:title="@string/settings_category_material_you_title">
+        <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
+            app:icon="@drawable/ic_info_preference_24dp"
+            app:summary="@string/settings_enable_material_you_warning_summary"
+            app:enabled="false" />
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        app:icon="@drawable/ic_info_preference_24dp"
-        app:summary="@string/settings_enable_material_you_warning_summary"
-        app:enabled="false" />
+        <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+            app:defaultValue="false"
+            app:key="enable_material_you"
+            app:title="@string/settings_enable_material_you_title"
+            app:summary="@string/settings_enable_material_you_summary" />
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="false"
-        app:key="enable_material_you"
-        app:title="@string/settings_enable_material_you_title"
-        app:summary="@string/settings_enable_material_you_summary" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        app:key="apply_material_you"
-        app:title="@string/settings_apply_material_you_title"
-        app:summary="@string/settings_apply_material_you_summary" />
+        <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
+            app:key="apply_material_you"
+            app:title="@string/settings_apply_material_you_title"
+            app:summary="@string/settings_apply_material_you_summary" />
+    </eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceCategory>
 
 </PreferenceScreen>

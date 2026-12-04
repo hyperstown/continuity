@@ -13,7 +13,6 @@ import android.os.Bundle;
 import android.os.Handler;
 
 import androidx.appcompat.app.AppCompatDelegate;
-import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.preference.ListPreference;
@@ -89,46 +88,43 @@ public class ThemePreferenceFragment extends CustomFontPreferenceFragmentCompat 
             }
 
             themePreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                int option = Integer.parseInt((String) newValue);
-                switch (option) {
-                    case 0:
-                        AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO);
-                        customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                String selection = (String) newValue;
+                int nightMode;
+                boolean dark;
+                switch (selection) {
+                    case "0":
+                        nightMode = MODE_NIGHT_NO;
+                        dark = false;
                         break;
-                    case 1:
-                        AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES);
-                        if (amoledDarkSwitch.isChecked()) {
-                            customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
-                        } else {
-                            customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
-                        }
+                    case "1":
+                        nightMode = MODE_NIGHT_YES;
+                        dark = true;
                         break;
-                    case 2:
-                        if (systemDefault) {
-                            AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_FOLLOW_SYSTEM);
-                        } else {
-                            AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_AUTO_BATTERY);
-                        }
-
-                        if ((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_NO) {
-                            customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
-                        } else {
-                            if (amoledDarkSwitch.isChecked()) {
-                                customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
-                            } else {
-                                customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
-                            }
-                        }
+                    case "2":
+                        nightMode = systemDefault ? MODE_NIGHT_FOLLOW_SYSTEM : MODE_NIGHT_AUTO_BATTERY;
+                        dark = (android.content.res.Resources.getSystem().getConfiguration().uiMode
+                                & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+                        break;
+                    default:
+                        return false;
                 }
+                themePreference.setValue(selection);
+                customThemeWrapper.setThemeType(dark ? (amoledDarkSwitch.isChecked()
+                        ? CustomThemeSharedPreferencesUtils.AMOLED : CustomThemeSharedPreferencesUtils.DARK)
+                        : CustomThemeSharedPreferencesUtils.LIGHT);
+                AppCompatDelegate.setDefaultNightMode(nightMode);
                 return true;
             });
         }
 
         if (amoledDarkSwitch != null) {
             amoledDarkSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                if ((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_NO) {
+                amoledDarkSwitch.setChecked((Boolean) newValue);
+                if ((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                        == Configuration.UI_MODE_NIGHT_YES) {
+                    customThemeWrapper.setThemeType((Boolean) newValue
+                            ? CustomThemeSharedPreferencesUtils.AMOLED : CustomThemeSharedPreferencesUtils.DARK);
                     EventBus.getDefault().post(new RecreateActivityEvent());
-                    ActivityCompat.recreate(activity);
                 }
                 return true;
             });
@@ -169,7 +165,12 @@ public class ThemePreferenceFragment extends CustomFontPreferenceFragmentCompat 
             });
         }
 
-        if (enableMaterialYouSwitchPreference != null && applyMaterialYouPreference != null) {
+        Preference materialYouCategory = findPreference("material_you_category");
+        boolean supportsMaterialYou = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
+        if (materialYouCategory != null) {
+            materialYouCategory.setVisible(supportsMaterialYou);
+        }
+        if (supportsMaterialYou && enableMaterialYouSwitchPreference != null && applyMaterialYouPreference != null) {
             applyMaterialYouPreference.setVisible(
                     sharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_MATERIAL_YOU, false));
 

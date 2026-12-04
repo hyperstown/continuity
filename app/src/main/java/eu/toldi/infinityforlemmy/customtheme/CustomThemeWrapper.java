@@ -54,82 +54,82 @@ public class CustomThemeWrapper {
 
     public int getColorPrimary() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COLOR_PRIMARY,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#282828"));
+                getDefaultColor("#0336FF", "#242424", "#000000"));
     }
 
     public int getColorPrimaryDark() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COLOR_PRIMARY_DARK,
-                getDefaultColor("#F2E9E1", "#192330", "#161616"));
+                getDefaultColor("#002BF0", "#121212", "#000000"));
     }
 
     public int getColorAccent() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COLOR_ACCENT,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
     }
 
     public int getColorPrimaryLightTheme() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COLOR_PRIMARY_LIGHT_THEME,
-                getDefaultColor("#F2E9E1", "#192330", "#161616"));
+                getDefaultColor("#0336FF", "#0336FF", "#0336FF"));
     }
 
     public int getPrimaryTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.PRIMARY_TEXT_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#000000", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getSecondaryTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SECONDARY_TEXT_COLOR,
-                getDefaultColor("#352C24", "#DFDFE0", "#E4E4E5"));
+                getDefaultColor("#8A000000", "#B3FFFFFF", "#B3FFFFFF"));
     }
 
     public int getPostTitleColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.POST_TITLE_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#000000", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getPostContentColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.POST_CONTENT_COLOR,
-                getDefaultColor("#352C24", "#DFDFE0", "#E4E4E5"));
+                getDefaultColor("#8A000000", "#B3FFFFFF", "#B3FFFFFF"));
     }
 
     public int getReadPostTitleColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.READ_POST_TITLE_COLOR,
-                getDefaultColor("#352C24", "#738091", "#484848"));
+                getDefaultColor("#9D9D9D", "#979797", "#979797"));
     }
 
     public int getReadPostContentColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.READ_POST_CONTENT_COLOR,
-                getDefaultColor("#352C24", "#738091", "#484848"));
+                getDefaultColor("#9D9D9D", "#979797", "#979797"));
     }
 
     public int getCommentColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#000000", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getButtonTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.BUTTON_TEXT_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.BACKGROUND_COLOR,
-                getDefaultColor("#F6F2EE", "#192330", "#161616"));
+                getDefaultColor("#FFFFFF", "#121212", "#000000"));
     }
 
     public int getCardViewBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.CARD_VIEW_BACKGROUND_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#282828"));
+                getDefaultColor("#FFFFFF", "#242424", "#000000"));
     }
 
     public int getReadPostCardViewBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.READ_POST_CARD_VIEW_BACKGROUND_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#282828"));
+                getDefaultColor("#F5F5F5", "#101010", "#000000"));
     }
 
     public int getFilledCardViewBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.FILLED_CARD_VIEW_BACKGROUND_COLOR,
-                getDefaultColor("#E6F4FF", "#242424", "#000000"));
+                getDefaultColor("#EDF6FD", "#242424", "#000000"));
     }
 
     public int getReadPostFilledCardViewBackgroundColor() {
@@ -139,137 +139,137 @@ public class CustomThemeWrapper {
 
     public int getCommentBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_BACKGROUND_COLOR,
-                getDefaultColor("#F6F2EE", "#192330", "#282828"));
+                getDefaultColor("#FFFFFF", "#242424", "#000000"));
     }
 
     public int getBottomAppBarBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.BOTTOM_APP_BAR_BACKGROUND_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#161616"));
+                getDefaultColor("#FFFFFF", "#121212", "#000000"));
     }
 
     public int getPrimaryIconColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.PRIMARY_ICON_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#000000", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getBottomAppBarIconColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.BOTTOM_APP_BAR_ICON_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#000000", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getPostIconAndInfoColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.POST_ICON_AND_INFO_COLOR,
-                getDefaultColor("#352C24", "#DFDFE0", "#E4E4E5"));
+                getDefaultColor("#8A000000", "#B3FFFFFF", "#B3FFFFFF"));
     }
 
     public int getCommentIconAndInfoColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_ICON_AND_INFO_COLOR,
-                getDefaultColor("#352C24", "#DFDFE0", "#E4E4E5"));
+                getDefaultColor("#8A000000", "#B3FFFFFF", "#B3FFFFFF"));
     }
 
     public int getToolbarPrimaryTextAndIconColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TOOLBAR_PRIMARY_TEXT_AND_ICON_COLOR,
-                getDefaultColor("#352C24", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getToolbarSecondaryTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TOOLBAR_SECONDARY_TEXT_COLOR,
-                getDefaultColor("#352C24", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getCircularProgressBarBackground() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.CIRCULAR_PROGRESS_BAR_BACKGROUND,
-                getDefaultColor("#F6F2EE", "#2B3B51", "#282828"));
+                getDefaultColor("#FFFFFF", "#242424", "#000000"));
     }
 
     public int getMediaIndicatorIconColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.MEDIA_INDICATOR_ICON_COLOR,
-                getDefaultColor("#F6F2EE", "#393B44", "#161616"));
+                getDefaultColor("#FFFFFF", "#000000", "#000000"));
     }
 
     public int getMediaIndicatorBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.MEDIA_INDICATOR_BACKGROUND_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#000000", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getTabLayoutWithExpandedCollapsingToolbarTabBackground() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TAB_LAYOUT_WITH_EXPANDED_COLLAPSING_TOOLBAR_TAB_BACKGROUND,
-                getDefaultColor("#F6F2EE", "#2B3B51", "#282828"));
+                getDefaultColor("#FFFFFF", "#242424", "#000000"));
     }
 
     public int getTabLayoutWithExpandedCollapsingToolbarTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TAB_LAYOUT_WITH_EXPANDED_COLLAPSING_TOOLBAR_TEXT_COLOR,
-                getDefaultColor("#352C24", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#0336FF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getTabLayoutWithExpandedCollapsingToolbarTabIndicator() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TAB_LAYOUT_WITH_EXPANDED_COLLAPSING_TOOLBAR_TAB_INDICATOR,
-                getDefaultColor("#352C24", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#0336FF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getTabLayoutWithCollapsedCollapsingToolbarTabBackground() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TAB_LAYOUT_WITH_COLLAPSED_COLLAPSING_TOOLBAR_TAB_BACKGROUND,
-                getDefaultColor("#F6F2EE", "#2B3B51", "#282828"));
+                getDefaultColor("#0336FF", "#242424", "#000000"));
     }
 
     public int getTabLayoutWithCollapsedCollapsingToolbarTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TAB_LAYOUT_WITH_COLLAPSED_COLLAPSING_TOOLBAR_TEXT_COLOR,
-                getDefaultColor("#352C24", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getTabLayoutWithCollapsedCollapsingToolbarTabIndicator() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.TAB_LAYOUT_WITH_COLLAPSED_COLLAPSING_TOOLBAR_TAB_INDICATOR,
-                getDefaultColor("#352C24", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getUpvoted() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.UPVOTED,
-                getDefaultColor("#A5222F", "#DBC074", "#F16DA6"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getDownvoted() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.DOWNVOTED,
-                getDefaultColor("#4863B6", "#D16983", "#52BDFF"));
+                getDefaultColor("#007DDE", "#007DDE", "#007DDE"));
     }
 
     public int getPostTypeBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.POST_TYPE_BACKGROUND_COLOR,
-                getDefaultColor("#4863B6", "#719CD6", "#33B1FF"));
+                getDefaultColor("#002BF0", "#0336FF", "#0336FF"));
     }
 
     public int getPostTypeTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.POST_TYPE_TEXT_COLOR,
-                getDefaultColor("#F6F2EE", "#DFDFE0", "#282828"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getSpoilerBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SPOILER_BACKGROUND_COLOR,
-                getDefaultColor("#A440B5", "#E0C989", "#F16DA6"));
+                getDefaultColor("#EE02EB", "#EE02EB", "#EE02EB"));
     }
 
     public int getSpoilerTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SPOILER_TEXT_COLOR,
-                getDefaultColor("#F6F2EE", "#393B44", "#282828"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getNsfwBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.NSFW_BACKGROUND_COLOR,
-                getDefaultColor("#A5222F", "#D16983", "#F16DA6"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getNsfwTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.NSFW_TEXT_COLOR,
-                getDefaultColor("#F6F2EE", "#393B44", "#282828"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getFlairBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.FLAIR_BACKGROUND_COLOR,
-                getDefaultColor("#488D93", "#9D79D6", "#3DDBD9"));
+                getDefaultColor("#00AA8C", "#00AA8C", "#00AA8C"));
     }
 
     public int getFlairTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.FLAIR_TEXT_COLOR,
-                getDefaultColor("#F6F2EE", "#DFDFE0", "#282828"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getAwardsBackgroundColor() {
@@ -284,67 +284,67 @@ public class CustomThemeWrapper {
 
     public int getArchivedIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.ARCHIVED_ICON_TINT,
-                getDefaultColor("#A440B5", "#D67AD2", "#EE5396"));
+                getDefaultColor("#B4009F", "#B4009F", "#B4009F"));
     }
 
     public int getLockedIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.LOCKED_ICON_TINT,
-                getDefaultColor("#AC5402", "#F4A261", "#EE5396"));
+                getDefaultColor("#EE7302", "#EE7302", "#EE7302"));
     }
 
     public int getCrosspostIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.CROSSPOST_ICON_TINT,
-                getDefaultColor("#A5222F", "#DBC074", "#F16DA6"));
+                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
     }
 
     public int getUpvoteRatioIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.UPVOTE_RATIO_ICON_TINT,
-                getDefaultColor("#2848A9", "#86ABDC", "#33B1FF"));
+                getDefaultColor("#0256EE", "#0256EE", "#0256EE"));
     }
 
     public int getStickiedPostIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.STICKIED_POST_ICON_TINT,
-                getDefaultColor("#4863B6", "#719CD6", "#33B1FF"));
+                getDefaultColor("#002BF0", "#0336FF", "#0336FF"));
     }
 
     public int getNoPreviewPostTypeIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.NO_PREVIEW_POST_TYPE_ICON_TINT,
-                getDefaultColor("#F6F2EE", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#808080", "#808080", "#808080"));
     }
 
     public int getSubscribed() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SUBSCRIBED,
-                getDefaultColor("#A5222F", "#D16983", "#F16DA6"));
+                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
     }
 
     public int getUnsubscribed() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.UNSUBSCRIBED,
-                getDefaultColor("#4863B6", "#719CD6", "#33B1FF"));
+                getDefaultColor("#002BF0", "#0336FF", "#0336FF"));
     }
 
     public int getUsername() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.USERNAME,
-                getDefaultColor("#4863B6", "#86ABDC", "#52BDFF"));
+                getDefaultColor("#002BF0", "#1E88E5", "#1E88E5"));
     }
 
     public int getSubreddit() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SUBREDDIT,
-                getDefaultColor("#A5222F", "#DBC074", "#F16DA6"));
+                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
     }
 
     public int getAuthorFlairTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.AUTHOR_FLAIR_TEXT_COLOR,
-                getDefaultColor("#A440B5", "#D67AD2", "#F16DA6"));
+                getDefaultColor("#EE02C4", "#EE02C4", "#EE02C4"));
     }
 
     public int getSubmitter() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SUBMITTER,
-                getDefaultColor("#AC5402", "#E0C989", "#3DDBD9"));
+                getDefaultColor("#EE8A02", "#EE8A02", "#EE8A02"));
     }
 
     public int getModerator() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.MODERATOR,
-                getDefaultColor("#577F63", "#D67AD2", "#25BE6A"));
+                getDefaultColor("#00BA81", "#00BA81", "#00BA81"));
     }
 
     public int getAdmin() {
@@ -354,112 +354,112 @@ public class CustomThemeWrapper {
 
     public int getCurrentUser() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.CURRENT_USER,
-                getDefaultColor("#488D93", "#7AD5D6", "#2DC7C4"));
+                getDefaultColor("#00D5EA", "#00D5EA", "#00D5EA"));
     }
 
     public int getSingleCommentThreadBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SINGLE_COMMENT_THREAD_BACKGROUND_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#484848"));
+                getDefaultColor("#B3E5F9", "#123E77", "#123E77"));
     }
 
     public int getUnreadMessageBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.UNREAD_MESSAGE_BACKGROUND_COLOR,
-                getDefaultColor("#F6F2EE", "#393B44", "#484848"));
+                getDefaultColor("#B3E5F9", "#123E77", "#123E77"));
     }
 
     public int getDividerColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.DIVIDER_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#484848"));
+                getDefaultColor("#E0E0E0", "#69666C", "#69666C"));
     }
 
     public int getNoPreviewPostTypeBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.NO_PREVIEW_POST_TYPE_BACKGROUND_COLOR,
-                getDefaultColor("#3D2B5A", "#D16983", "#161616"));
+                getDefaultColor("#E0E0E0", "#424242", "#424242"));
     }
 
     public int getVoteAndReplyUnavailableButtonColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.VOTE_AND_REPLY_UNAVAILABLE_BUTTON_COLOR,
-                getDefaultColor("#F6F2EE", "#192330", "#484848"));
+                getDefaultColor("#F0F0F0", "#3C3C3C", "#3C3C3C"));
     }
 
     public int getCommentVerticalBarColor1() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_1,
-                getDefaultColor("#2848A9", "#719CD6", "#33B1FF"));
+                getDefaultColor("#0336FF", "#0336FF", "#0336FF"));
     }
 
     public int getCommentVerticalBarColor2() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_2,
-                getDefaultColor("#A440B5", "#D16983", "#C8A5FF"));
+                getDefaultColor("#EE02BE", "#C300B3", "#C300B3"));
     }
 
     public int getCommentVerticalBarColor3() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_3,
-                getDefaultColor("#4863B6", "#86ABDC", "#2DC7C4"));
+                getDefaultColor("#02DFEE", "#00B8DA", "#00B8DA"));
     }
 
     public int getCommentVerticalBarColor4() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_4,
-                getDefaultColor("#B86E28", "#DBC074", "#78A9FF"));
+                getDefaultColor("#EED502", "#EDCA00", "#EDCA00"));
     }
 
     public int getCommentVerticalBarColor5() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_5,
-                getDefaultColor("#B3434E", "#C94F6D", "#EE5396"));
+                getDefaultColor("#EE0220", "#EE0219", "#EE0219"));
     }
 
     public int getCommentVerticalBarColor6() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_6,
-                getDefaultColor("#577F63", "#81B27A", "#25BE6A"));
+                getDefaultColor("#02EE6E", "#00B925", "#00B925"));
     }
 
     public int getCommentVerticalBarColor7() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COMMENT_VERTICAL_BAR_COLOR_7,
-                getDefaultColor("#955F61", "#D16983", "#FF7EB6"));
+                getDefaultColor("#EE4602", "#EE4602", "#EE4602"));
     }
 
     public int getFABIconColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.FAB_ICON_COLOR,
-                getDefaultColor("#F6F2EE", "#192330", "#161616"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getChipTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.CHIP_TEXT_COLOR,
-                getDefaultColor("#F6F2EE", "#CDCECF", "#282828"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getLinkColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.LINK_COLOR,
-                getDefaultColor("#A5222F", "#DBC074", "#F16DA6"));
+                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
     }
 
     public int getReceivedMessageTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.RECEIVED_MESSAGE_TEXT_COLOR,
-                getDefaultColor("#3D2B5A", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getSentMessageTextColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SENT_MESSAGE_TEXT_COLOR,
-                getDefaultColor("#F6F2EE", "#CDCECF", "#F2F4F8"));
+                getDefaultColor("#FFFFFF", "#FFFFFF", "#FFFFFF"));
     }
 
     public int getReceivedMessageBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.RECEIVED_MESSAGE_BACKROUND_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#484848"));
+                getDefaultColor("#4185F4", "#4185F4", "#4185F4"));
     }
 
     public int getSentMessageBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SENT_MESSAGE_BACKGROUND_COLOR,
-                getDefaultColor("#577F63", "#393B44", "#46C880"));
+                getDefaultColor("#31BF7D", "#31BF7D", "#31BF7D"));
     }
 
     public int getSendMessageIconColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SEND_MESSAGE_ICON_COLOR,
-                getDefaultColor("#4863B6", "#C94F6D", "#52BDFF"));
+                getDefaultColor("#4185F4", "#4185F4", "#4185F4"));
     }
 
     public int getFullyCollapsedCommentBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.FULLY_COLLAPSED_COMMENT_BACKGROUND_COLOR,
-                getDefaultColor("#F2E9E1", "#2B3B51", "#484848"));
+                getDefaultColor("#8EDFBA", "#21C561", "#21C561"));
     }
 
     public int getAwardedCommentBackgroundColor() {
@@ -469,7 +469,7 @@ public class CustomThemeWrapper {
 
     public int getNavBarColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.NAV_BAR_COLOR,
-                getDefaultColor("#F6F2EE", "#192330", "#161616"));
+                getDefaultColor("#FFFFFF", "#121212", "#000000"));
     }
 
     public boolean isLightStatusBar() {
