@@ -697,6 +697,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         if (mMenu != null) {
             MenuItem saveItem = mMenu.findItem(R.id.action_save_view_post_detail_fragment);
             MenuItem hideItem = mMenu.findItem(R.id.action_hide_view_post_detail_fragment);
+            mMenu.findItem(R.id.action_view_media_alt_text)
+                    .setVisible(mPost.getAltText() != null && !mPost.getAltText().isEmpty());
 
             mMenu.findItem(R.id.action_comment_view_post_detail_fragment).setVisible(true);
             mMenu.findItem(R.id.action_sort_view_post_detail_fragment).setVisible(true);
@@ -1021,6 +1023,15 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             Intent crosspostIntent = new Intent(activity, ViewPostDetailActivity.class);
             crosspostIntent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, mPost.getCrosspostParentId());
             startActivity(crosspostIntent);
+            return true;
+        } else if (itemId == R.id.action_view_media_alt_text) {
+            if (mPost != null && mPost.getAltText() != null) {
+                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
+                        .setTitle(R.string.view_media_alt_text)
+                        .setMessage(mPost.getAltText())
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            }
             return true;
         } else if (itemId == R.id.action_hide_view_post_detail_fragment) {
             if (mPost != null && mAccessToken != null) {

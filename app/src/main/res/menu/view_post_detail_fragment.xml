@@ -44,6 +44,13 @@
         android:visible="false" />
 
     <item
+        android:id="@+id/action_view_media_alt_text"
+        android:orderInCategory="7"
+        android:title="@string/view_media_alt_text"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_hide_view_post_detail_fragment"
         android:orderInCategory="7"
         app:showAsAction="never"

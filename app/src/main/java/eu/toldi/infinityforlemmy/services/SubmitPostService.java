@@ -64,6 +64,7 @@ public class SubmitPostService extends Service {
     public static final String EXTRA_SUBREDDIT_NAME = "ESN";
     public static final String EXTRA_TITLE = "ET";
     public static final String EXTRA_BODY = "EC";
+    public static final String EXTRA_ALT_TEXT = "alt_text";
 
     public static final String EXTRA_URL = "EU";
     public static final String EXTRA_REDDIT_GALLERY_PAYLOAD = "ERGP";
@@ -145,8 +146,8 @@ public class SubmitPostService extends Service {
                         url, isSpoiler, isNSFW, receivePostReplyNotifications);
             } else if (postType == EXTRA_POST_TYPE_IMAGE || postType == EXTRA_POST_TYPE_VIDEO) {
                 Uri mediaUri = Uri.parse(bundle.getString(EXTRA_MEDIA_URI));
-                submitMediaPost(account, mediaUri, subredditName, title, body, isNSFW,
-                        receivePostReplyNotifications, postType == EXTRA_POST_TYPE_VIDEO);
+                submitMediaPost(account, mediaUri, subredditName, title, body, bundle.getString(EXTRA_ALT_TEXT),
+                        isNSFW, postType == EXTRA_POST_TYPE_VIDEO);
             } else if (postType == EXTRA_POST_TYPE_GALLERY) {
                 submitGalleryPost(mRetrofit.getRetrofit(), account, bundle.getString(EXTRA_REDDIT_GALLERY_PAYLOAD));
             } else {
@@ -263,13 +264,13 @@ public class SubmitPostService extends Service {
     }
 
     private void submitMediaPost(Account selectedAccount, Uri mediaUri, int communityId, String title,
-                                 String body, boolean nsfw, boolean notifyReplies, boolean video) {
+                                 String body, String altText, boolean nsfw, boolean video) {
         try {
             String token = selectedAccount.getAccessToken();
             Retrofit retrofit = mRetrofit.forAccount(selectedAccount.getInstance_url(), token);
             String assetUrl = LemmyMediaUploader.upload(retrofit, token, getContentResolver(), mediaUri, video);
-            SubmitPost.submitTextOrLinkPost(mExecutor, handler, retrofit, token, communityId, title, body,
-                    assetUrl, null, false, nsfw, notifyReplies, video ? APIUtils.KIND_VIDEO : APIUtils.KIND_IMAGE,
+            SubmitPost.submitMediaPost(mExecutor, handler, retrofit, token, communityId, title, body,
+                    assetUrl, altText, nsfw, video ? APIUtils.KIND_VIDEO : APIUtils.KIND_IMAGE,
                     postEnricher,
                     new SubmitPost.SubmitPostListener() {
                         @Override

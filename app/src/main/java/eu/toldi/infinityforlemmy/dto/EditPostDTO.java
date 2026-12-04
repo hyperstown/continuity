@@ -6,15 +6,22 @@ public class EditPostDTO {
     private String name;
     private String url;
     private String body;
+    private final String alt_text;
     private boolean nsfw;
     private Integer language_id;
     private String auth;
 
     public EditPostDTO(int post_id, String name, String url, String body, boolean nsfw, Integer language_id, String auth) {
+        this(post_id, name, url, body, null, nsfw, language_id, auth);
+    }
+
+    public EditPostDTO(int post_id, String name, String url, String body, String altText,
+                       boolean nsfw, Integer language_id, String auth) {
         this.post_id = post_id;
         this.name = name;
         this.url = url;
         this.body = body;
+        this.alt_text = altText;
         this.nsfw = nsfw;
         this.language_id = language_id;
         this.auth = auth;

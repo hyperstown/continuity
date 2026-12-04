@@ -98,6 +98,8 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
     View divider;
     @BindView(R.id.post_text_content_edit_text_edit_post_activity)
     EditText contentEditText;
+    @BindView(R.id.edit_post_media_alt_text)
+    EditText altTextEditText;
     @BindView(R.id.markdown_bottom_bar_recycler_view_edit_post_activity)
     RecyclerView markdownBottomBarRecyclerView;
     @BindView(R.id.post_link_edit_text_post_edit_activity)
@@ -171,6 +173,8 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
         titleEditText.setText(mPost.getTitle());
         contentEditText.setText(mPost.getSelfText());
         linkEditText.setText(mPost.getUrl());
+        altTextEditText.setText(mPost.getAltText());
+        altTextEditText.setVisibility(mPost.getUrl() != null && !mPost.getUrl().isEmpty() ? View.VISIBLE : View.GONE);
 
         mGlide = Glide.with(getApplication());
 
@@ -256,6 +260,8 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
         divider.setBackgroundColor(mCustomThemeWrapper.getPostTitleColor());
         contentEditText.setTextColor(mCustomThemeWrapper.getPostContentColor());
         linkEditText.setTextColor(mCustomThemeWrapper.getPostContentColor());
+        altTextEditText.setTextColor(mCustomThemeWrapper.getPostContentColor());
+        altTextEditText.setHintTextColor(mCustomThemeWrapper.getSecondaryTextColor());
 
         uploadImageButton.setTextColor(mCustomThemeWrapper.getButtonTextColor());
         uploadImageButton.setBackgroundColor(mCustomThemeWrapper.getColorPrimaryLightTheme());
@@ -308,7 +314,12 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
             isSubmitting = true;
 
             Snackbar.make(coordinatorLayout, R.string.posting, Snackbar.LENGTH_SHORT).show();
-            mRetrofit.getRetrofit().create(LemmyAPI.class).postUpdate(new EditPostDTO(mPost.getId(), titleEditText.getText().toString(), (linkEditText.getText().toString().isEmpty()) ? null : linkEditText.getText().toString(), contentEditText.getText().toString(), mPost.isNSFW(), null, mAccessToken))
+            String link = linkEditText.getText().toString();
+            String altText = altTextEditText.getVisibility() == View.VISIBLE
+                    ? altTextEditText.getText().toString().trim() : null;
+            mRetrofit.getRetrofit().create(LemmyAPI.class).postUpdate(new EditPostDTO(mPost.getId(),
+                    titleEditText.getText().toString(), link.isEmpty() ? null : link,
+                    contentEditText.getText().toString(), altText, mPost.isNSFW(), null, mAccessToken))
                     .enqueue(new Callback<String>() {
                         @Override
                         public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {

@@ -235,6 +235,17 @@
                     android:visibility="gone" />
 
                 <EditText
+                    android:id="@+id/post_media_alt_text"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="?attr/content_font_family"
+                    android:gravity="top"
+                    android:hint="@string/post_media_alt_text"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:padding="16dp"
+                    android:textSize="?attr/font_default" />
+
+                <EditText
                     android:id="@+id/post_text_content_edit_text_post_text_activity"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"

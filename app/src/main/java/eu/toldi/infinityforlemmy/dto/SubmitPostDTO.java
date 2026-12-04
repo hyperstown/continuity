@@ -6,16 +6,19 @@ public class SubmitPostDTO {
     private int community_id;
     private String url;
     private String body;
+    private final String alt_text;
     private String honeypot;
     private boolean nsfw;
     private Integer language_id;
     private String auth;
 
-    public SubmitPostDTO(String name, int community_id, String url, String body, String honeypot, boolean nsfw, Integer language_id, String auth) {
+    public SubmitPostDTO(String name, int community_id, String url, String body, String altText,
+                         String honeypot, boolean nsfw, Integer language_id, String auth) {
         this.name = name;
         this.community_id = community_id;
         this.url = url;
         this.body = body;
+        this.alt_text = altText;
         this.honeypot = honeypot;
         this.nsfw = nsfw;
         this.language_id = language_id;

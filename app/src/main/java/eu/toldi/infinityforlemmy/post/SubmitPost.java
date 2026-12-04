@@ -25,7 +25,13 @@ public class SubmitPost {
                                             boolean receivePostReplyNotifications, String kind, PostEnricher postEnricher,
                                             SubmitPostListener submitPostListener) {
         submitPost(executor, handler, oauthRetrofit, accessToken, communityId, title, body,
-                isNSFW, receivePostReplyNotifications, kind, url, postEnricher, submitPostListener);
+                isNSFW, kind, url, null, postEnricher, submitPostListener);
+    }
+
+    public static void submitMediaPost(Executor executor, Handler handler, Retrofit retrofit, String token,
+                                       int communityId, String title, String body, String url, String altText,
+                                       boolean nsfw, String kind, PostEnricher enricher, SubmitPostListener listener) {
+        submitPost(executor, handler, retrofit, token, communityId, title, body, nsfw, kind, url, altText, enricher, listener);
     }
 
     public static void submitCrosspost(Executor executor, Handler handler, Retrofit oauthRetrofit, String accessToken,
@@ -34,19 +40,19 @@ public class SubmitPost {
                                        boolean receivePostReplyNotifications, String kind, PostEnricher postEnricher,
                                        SubmitPostListener submitPostListener) {
         submitPost(executor, handler, oauthRetrofit, accessToken, communityId, title, crosspostFullname,
-                isNSFW, receivePostReplyNotifications, kind, url, postEnricher, submitPostListener);
+                isNSFW, kind, url, null, postEnricher, submitPostListener);
     }
 
     private static void submitPost(Executor executor, Handler handler, Retrofit oauthRetrofit, String accessToken,
                                    int communityId, String title, String content,
-                                   boolean isNSFW,
-                                   boolean receivePostReplyNotifications, String kind,
-                                   @Nullable String posterUrl, PostEnricher postEnricher,
+                                   boolean isNSFW, String kind, @Nullable String posterUrl,
+                                   @Nullable String altText, PostEnricher postEnricher,
                                    SubmitPostListener submitPostListener) {
         LemmyAPI api = oauthRetrofit.create(LemmyAPI.class);
 
 
-        Call<String> submitPostCall = api.postCreate(new SubmitPostDTO(title, communityId, posterUrl, content, null, isNSFW, null, accessToken));
+        Call<String> submitPostCall = api.postCreate(new SubmitPostDTO(title, communityId, posterUrl, content,
+                altText, null, isNSFW, null, accessToken));
 
         try {
             Response<String> response = submitPostCall.execute();

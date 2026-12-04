@@ -190,6 +190,8 @@
     <string name="link_required">Hey where is the link?</string>
     <string name="select_an_image">Please select an image first</string>
     <string name="select_media_first">Select an image or video first.</string>
+    <string name="post_media_alt_text">Media description (optional)</string>
+    <string name="view_media_alt_text">View media description</string>
     <string name="voting_length">Voting length: %1$d days</string>
     <string name="posting">Posting</string>
     <string name="post_failed">Could not post it</string>

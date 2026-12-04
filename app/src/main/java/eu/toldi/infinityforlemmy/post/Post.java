@@ -39,6 +39,7 @@ public class Post implements Parcelable {
     private BasicCommunityInfo communityInfo;
     private BasicUserInfo author;
     private String title;
+    private String altText;
     private String selfText;
     private String selfTextPlain;
     private String selfTextPlainTrimmed;
@@ -148,6 +149,7 @@ public class Post implements Parcelable {
         author = in.readParcelable(BasicUserInfo.class.getClassLoader());
         postTimeMillis = in.readLong();
         title = in.readString();
+        altText = in.readString();
         selfText = in.readString();
         selfTextPlain = in.readString();
         selfTextPlainTrimmed = in.readString();
@@ -235,6 +237,14 @@ public class Post implements Parcelable {
 
     public String getTitle() {
         return title;
+    }
+
+    public String getAltText() {
+        return altText;
+    }
+
+    public void setAltText(String altText) {
+        this.altText = altText;
     }
 
     public void setTitle(String title) {
@@ -513,6 +523,7 @@ public class Post implements Parcelable {
         parcel.writeParcelable(author, i);
         parcel.writeLong(postTimeMillis);
         parcel.writeString(title);
+        parcel.writeString(altText);
         parcel.writeString(selfText);
         parcel.writeString(selfTextPlain);
         parcel.writeString(selfTextPlainTrimmed);

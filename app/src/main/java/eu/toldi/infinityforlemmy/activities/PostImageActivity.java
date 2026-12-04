@@ -169,6 +169,8 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
 
     @BindView(R.id.post_text_content_edit_text_post_text_activity)
     EditText contentEditText;
+    @BindView(R.id.post_media_alt_text)
+    EditText altTextEditText;
     @BindView(R.id.markdown_bottom_bar_recycler_view_post_text_activity)
     RecyclerView markdownBottomBarRecyclerView;
     @Inject
@@ -478,6 +480,8 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
         titleEditText.setHintTextColor(secondaryTextColor);
         contentEditText.setTextColor(primaryTextColor);
         contentEditText.setHintTextColor(secondaryTextColor);
+        altTextEditText.setTextColor(primaryTextColor);
+        altTextEditText.setHintTextColor(secondaryTextColor);
         boolean circleFab = mSharedPreferences.getBoolean(SharedPreferencesUtils.USE_CIRCULAR_FAB, false);
         applyFABTheme(captureFab, circleFab);
         applyFABTheme(selectFromLibraryFab, circleFab);
@@ -598,6 +602,8 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
             intent.putExtra(SubmitPostService.EXTRA_SUBREDDIT_NAME, communityData.getId());
             intent.putExtra(SubmitPostService.EXTRA_TITLE, titleEditText.getText().toString());
             intent.putExtra(SubmitPostService.EXTRA_BODY, contentEditText.getText().toString());
+            String altText = altTextEditText.getText().toString().trim();
+            if (!altText.isEmpty()) intent.putExtra(SubmitPostService.EXTRA_ALT_TEXT, altText);
             intent.putExtra(SubmitPostService.EXTRA_FLAIR, flair);
             intent.putExtra(SubmitPostService.EXTRA_IS_SPOILER, isSpoiler);
             intent.putExtra(SubmitPostService.EXTRA_IS_NSFW, isNSFW);

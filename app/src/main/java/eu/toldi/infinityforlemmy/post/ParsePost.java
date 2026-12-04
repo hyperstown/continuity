@@ -641,6 +641,9 @@ public class ParsePost {
         }
 
 
+        JSONObject postObject = data.getJSONObject("post");
+        post.setAltText(postObject.isNull("alt_text") ? null : postObject.optString("alt_text"));
+        post.setHidden(data.optBoolean("hidden"));
         return post;
     }
 
