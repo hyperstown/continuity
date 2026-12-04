@@ -182,7 +182,7 @@ b154b66a9f73cd7f4e103c7ed485c67d3ed07984	Ported	Auto close the http response in 
 3a8e0cdf91f59edf27f8b462d2877ea411303d7a	Review	Version 8.3.0.	2	Potentially reusable or mixed change. Patch-level decision pending.
 9ddc46d852f61d520efe4ab388be95c78344de81	Review	Fix UI issues of the subreddit info in ViewSubredditDetailActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 6f362edd4b4d46d6efc2578fc5b05a440c844339	Review	Fix UI issues of cake day and karma in ViewUserDetailActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-0ba013a0b28593e2534f604034e084c4d05a071d	Review	Fix issue 1959 by deferring DNS resolution to actual connection time (#1961)	2	Potentially reusable or mixed change. Patch-level decision pending.
+0ba013a0b28593e2534f604034e084c4d05a071d	Feature absent	Fix issue 1959 by deferring DNS resolution to actual connection time (#1961)	2	Continuity has no in-app proxy selector or ProxyEnabledGlideModule
 0d6e9c7b8f3c00d9dbe27a70e878eee32d59006a	Review	New toolbar option in ViewPostDetailFragmentNew: More Post Options.	3	Potentially reusable or mixed change. Patch-level decision pending.
 af7ccefc29977a50cb136dfcd3403b40a9653f37	Review	Show a specific error message when the post fails to load in ViewPostDetailFragmentNew.	3	Potentially reusable or mixed change. Patch-level decision pending.
 383fa4c6c7db7705bf6174b118877a2970695e38	Review	New option: Show Toolbar Items Based on Available Space.	8	Potentially reusable or mixed change. Patch-level decision pending.
@@ -469,7 +469,7 @@ f7d83948b71afce01e7a3ade529f805c09bcb36c	Reddit-related	Fix NullPointerException
 1fba837dc0a8ecf42794e67935aae15ae3e03713	Review	Fix NullPointerException in PostCommentSortTypeBottomSheetFragment.	1	Potentially reusable or mixed change. Patch-level decision pending.
 c8ebe175f0a1f61d86063a1f936fb1181641c279	Review	Fix compose theming issues.	3	Potentially reusable or mixed change. Patch-level decision pending.
 90e30608c7e2422b97fbcef9ccccdefb58e78b33	Upstream metadata	Version 8.1.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
-5033f5721c498b0b50b3fa62098357b6318d5d01	Review	Correct fab onclick in MainActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
+5033f5721c498b0b50b3fa62098357b6318d5d01	Covered	Correct fab onclick in MainActivity.	1	MainActivity already uses the configured FAB action
 1e92df75521eac31eee5b3031882c19bf276849d	Reddit-related	Continue implementing copying multireddits. Minor bugs fixed in CreateMultiRedditActivity.	28	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 cd899496f5c447dac1113b62c1e6b2c49c5255ec	Reddit-related	Copy multireddit.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 736f9f38fd02d2e112b48c419eb64aaff8873b4d	Review	Optimize insets handling in Compose.	3	Potentially reusable or mixed change. Patch-level decision pending.
@@ -521,7 +521,7 @@ c58c9ea40681eaf2b159013072b7a0f5eed68f3e	Review	Add contain subreddits/users in 
 8c752ca584c799038100d920ab07b7592703ae26	Review	Minor bugs fixed in parsing user data.	1	Potentially reusable or mixed change. Patch-level decision pending.
 1b7342cde9adfc7b94e44b5a0bdad6c5024773e1	Review	Fix an error that prevents the error message from showing in DownloadMediaService. More detailed error messages when the download location cannot be accessed.	3	Potentially reusable or mixed change. Patch-level decision pending.
 c9537826dabfcae4d4c95b472332c3c1a63ff3e5	Review	Don't show the number of online subscribers in ViewSubredditDetailActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
-90089897561766f925db2593de3830f1f7e68fda	Review	Update Giphy SDK to support 16KB page size.	1	Potentially reusable or mixed change. Patch-level decision pending.
+90089897561766f925db2593de3830f1f7e68fda	Feature absent	Update Giphy SDK to support 16KB page size.	1	Continuity does not ship the Giphy Android SDK
 7c3b5b0230116ff2104eb96b9745b4e389d8e05a	Upstream metadata	Version 8.0.3.	1	Verified that the patch only changes Infinity versionCode or versionName
 bbc7c368e2e1df9a60ff9db3f2080ef20b0f9502	Review	Use the solution provided by @edgan to fix the redgifs issue.	5	Potentially reusable or mixed change. Patch-level decision pending.
 ab20643fdbe632cc4e266f978455b8ab85daed9e	Upstream metadata	Version 8.0.2.	1	Verified that the patch only changes Infinity versionCode or versionName
