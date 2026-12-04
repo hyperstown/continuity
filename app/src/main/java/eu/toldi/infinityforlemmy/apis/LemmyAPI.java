@@ -30,6 +30,7 @@ import eu.toldi.infinityforlemmy.dto.SavePostDTO;
 import eu.toldi.infinityforlemmy.dto.SubmitPostDTO;
 import eu.toldi.infinityforlemmy.dto.UserBlockDTO;
 import eu.toldi.infinityforlemmy.message.MessageCount;
+import java.util.Map;
 import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.Response;
@@ -87,6 +88,9 @@ public interface LemmyAPI {
 
     @GET("api/v3/post")
     Call<String> postInfo(@Query("id") Integer postID, @Query("comment_id") Integer comment_id, @Query("auth") String access_token);
+
+    @POST("api/v3/post/hide")
+    Call<String> setPostsHidden(@Header("Authorization") String authorization, @Body Map<String, Object> request);
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/post")

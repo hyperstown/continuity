@@ -111,6 +111,7 @@ import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostList;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
 import eu.toldi.infinityforlemmy.post.FetchPost;
 import eu.toldi.infinityforlemmy.post.FetchRemovedPost;
+import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
 import eu.toldi.infinityforlemmy.post.HidePost;
 import eu.toldi.infinityforlemmy.post.LemmyPostAPI;
 import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
@@ -693,6 +694,43 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
     }
 
+    private boolean isPostHidden() {
+        return mPost.isHidden() || HidePost.getHiddenIds(mSharedPreferences, mAccountQualifiedName, mRetrofit.getBaseURL())
+                .contains(Integer.toString(mPost.getId()));
+    }
+
+    private void updateHideItem(MenuItem item, boolean hidden) {
+        int title = hidden ? R.string.action_unhide_post : R.string.action_hide_post;
+        Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, getString(title));
+    }
+
+    private void togglePostVisibility(MenuItem item) {
+        Post post = mPost;
+        boolean hidden = !isPostHidden();
+        item.setEnabled(false);
+        HidePost.setHidden(mRetrofit.getRetrofit(), mSharedPreferences, mAccountQualifiedName, mAccessToken,
+                post.getId(), hidden, new HidePost.HidePostListener() {
+                    @Override
+                    public void success() {
+                        post.setHidden(hidden);
+                        if (isAdded() && mPost == post) {
+                            item.setEnabled(true);
+                            updateHideItem(item, hidden);
+                            showMessage(hidden ? R.string.post_hide_success : R.string.post_unhide_success);
+                        }
+                        EventBus.getDefault().post(new PostVisibilityChangedEvent());
+                    }
+
+                    @Override
+                    public void failed() {
+                        if (isAdded() && mPost == post) {
+                            item.setEnabled(true);
+                            showMessage(hidden ? R.string.post_hide_failed : R.string.post_unhide_failed);
+                        }
+                    }
+                });
+    }
+
     private void setupMenu() {
         if (mMenu != null) {
             MenuItem saveItem = mMenu.findItem(R.id.action_save_view_post_detail_fragment);
@@ -712,17 +750,11 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     saveItem.setIcon(mUnsavedIcon);
                 }
 
-                if (mPost.isHidden()) {
-                    hideItem.setVisible(true);
-                    Utils.setTitleWithCustomFontToMenuItem(activity.typeface, hideItem, activity.getString(R.string.action_unhide_post));
-                } else {
-                    hideItem.setVisible(true);
-                    Utils.setTitleWithCustomFontToMenuItem(activity.typeface, hideItem, activity.getString(R.string.action_hide_post));
-                }
             } else {
                 saveItem.setVisible(false);
-                hideItem.setVisible(false);
             }
+            hideItem.setVisible(true);
+            updateHideItem(hideItem, isPostHidden());
 
             if (mPost.getAuthorNamePrefixed().equals(mAccountQualifiedName)) {
                 mMenu.findItem(R.id.action_edit_view_post_detail_fragment).setVisible(true);
@@ -1034,49 +1066,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             }
             return true;
         } else if (itemId == R.id.action_hide_view_post_detail_fragment) {
-            if (mPost != null && mAccessToken != null) {
-                if (mPost.isHidden()) {
-                    Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, getString(R.string.action_hide_post));
-
-                    HidePost.unhidePost(mRetrofit.getRetrofit(), mAccessToken, mPost.getFullName(), new HidePost.HidePostListener() {
-                        @Override
-                        public void success() {
-                            mPost.setHidden(false);
-                            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, activity.getString(R.string.action_hide_post));
-                            showMessage(R.string.post_unhide_success);
-                            EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
-                        }
-
-                        @Override
-                        public void failed() {
-                            mPost.setHidden(true);
-                            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, activity.getString(R.string.action_unhide_post));
-                            showMessage(R.string.post_unhide_failed);
-                            EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
-                        }
-                    });
-                } else {
-                    Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, getString(R.string.action_unhide_post));
-
-                    HidePost.hidePost(mRetrofit.getRetrofit(), mAccessToken, mPost.getFullName(), new HidePost.HidePostListener() {
-                        @Override
-                        public void success() {
-                            mPost.setHidden(true);
-                            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, activity.getString(R.string.action_unhide_post));
-                            showMessage(R.string.post_hide_success);
-                            EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
-                        }
-
-                        @Override
-                        public void failed() {
-                            mPost.setHidden(false);
-                            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, activity.getString(R.string.action_hide_post));
-                            showMessage(R.string.post_hide_failed);
-                            EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
-                        }
-                    });
-                }
-            }
+            if (mPost != null) togglePostVisibility(item);
             return true;
         } else if (itemId == R.id.action_edit_view_post_detail_fragment) {
             Intent editPostIntent = new Intent(activity, EditPostActivity.class);

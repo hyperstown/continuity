@@ -24,8 +24,8 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
 
     private static final int VIEW_TYPE_MENU_GROUP_TITLE = 1;
     private static final int VIEW_TYPE_MENU_ITEM = 2;
-    private static final int ACCOUNT_SECTION_ITEMS = 7;
-    private static final int ANONYMOUS_ACCOUNT_SECTION_ITEMS = 2;
+    private static final int ACCOUNT_SECTION_ITEMS = 8;
+    private static final int ANONYMOUS_ACCOUNT_SECTION_ITEMS = 3;
 
     private BaseActivity baseActivity;
     private int inboxCount;
@@ -125,6 +125,10 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
                         stringId = R.string.downvoted;
                         drawableId = R.drawable.ic_arrow_downward_black_24dp;
                         break;
+                    case 8:
+                        stringId = R.string.hidden_posts;
+                        drawableId = R.drawable.ic_outline_lock_24dp;
+                        break;
                     default:
                         stringId = R.string.account_saved_thing_activity_label;
                         drawableId = R.drawable.ic_outline_bookmarks_24dp;
@@ -140,6 +144,10 @@ public class AccountSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recy
                     case 2:
                         stringId = R.string.multi_reddit;
                         drawableId = R.drawable.ic_multi_reddit_24dp;
+                        break;
+                    case 3:
+                        stringId = R.string.hidden_posts;
+                        drawableId = R.drawable.ic_outline_lock_24dp;
                         break;
                     default:
                         stringId = R.string.anonymous_account_instance;

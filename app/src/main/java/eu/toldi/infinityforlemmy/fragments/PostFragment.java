@@ -129,6 +129,7 @@ import eu.toldi.infinityforlemmy.events.ChangeVideoAutoplayEvent;
 import eu.toldi.infinityforlemmy.events.ChangeVoteButtonsPositionEvent;
 import eu.toldi.infinityforlemmy.events.NeedForPostListFromPostFragmentEvent;
 import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostList;
+import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
 import eu.toldi.infinityforlemmy.events.ProvidePostListToViewPostDetailActivityEvent;
 import eu.toldi.infinityforlemmy.events.ShowDividerInCompactLayoutPreferenceEvent;
 import eu.toldi.infinityforlemmy.events.ShowThumbnailOnTheRightInCompactLayoutEvent;
@@ -1769,6 +1770,11 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
             readPosts = new ArrayList<>();
         }
         readPosts.add(String.valueOf(post.getId()));
+    }
+
+    @Subscribe
+    public void onPostVisibilityChanged(PostVisibilityChangedEvent event) {
+        if (mAdapter != null) mAdapter.refresh();
     }
 
     @Subscribe

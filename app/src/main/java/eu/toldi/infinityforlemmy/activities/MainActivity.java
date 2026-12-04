@@ -840,7 +840,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         } else if (stringId == R.string.downvoted) {
                             intent = new Intent(MainActivity.this, AccountSavedThingActivity.class);
                             intent.putExtra(AccountSavedThingActivity.EXTRA_VOTE_FILTER, -1);
-                        } else if (stringId == R.string.hidden) {
+                        } else if (stringId == R.string.hidden || stringId == R.string.hidden_posts) {
                             intent = new Intent(MainActivity.this, AccountPostsActivity.class);
                             intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_HIDDEN);
                         } else if (stringId == R.string.account_saved_thing_activity_label) {

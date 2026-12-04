@@ -17,18 +17,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Locale;
-import java.util.TimeZone;
 import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -146,40 +138,18 @@ public class ParsePost {
         boolean isAdmin = creator.optBoolean("admin") || data.optBoolean("creator_is_admin");
 
         int id = post.getInt("id");
-        String fullName = post.getString("name");
         String subredditName = community.getString("name");
         String subredditNamePrefixed = LemmyUtils.actorID2FullName(community.getString("actor_id"));
         String author = creator.getString("name");
         String authorFull = LemmyUtils.actorID2FullName(creator.getString("actor_id"));
-        long postTimeMillis = 0;
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
-            postTimeMillis = ZonedDateTime.parse(post.getString("published"),
-                    DateTimeFormatter.ISO_DATE_TIME.withZone(ZoneId.of("Z"))).toInstant().toEpochMilli();
-        } else {
-            String dateStr = post.getString("published");
-
-            dateStr = dateStr.substring(0, dateStr.lastIndexOf(".") + 4) + 'Z';
-            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault());
-            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
-            try {
-                Date date = sdf.parse(dateStr);
-                if (date != null) {
-                    postTimeMillis = date.getTime();
-                }
-            } catch (ParseException e) {
-                e.printStackTrace();
-            }
-        }
-
+        long postTimeMillis = LemmyUtils.dateStringToMills(post.optString("published"));
         String title = post.getString("name").replace("&amp;", "&");
         String permalink = post.getString("ap_id");
-        int score = counts.getInt("score");
         int upvotes = counts.getInt("upvotes");
         int downvotes = counts.getInt("downvotes");
         int voteType = 0;
         int nComments = counts.getInt("comments");
         int upvoteRatio = 100 * counts.getInt("upvotes") / max(counts.getInt("upvotes") + counts.getInt("downvotes"), 1);
-        boolean hidden = community.getBoolean("hidden");
         boolean nsfw = post.getBoolean("nsfw");
         boolean locked = post.getBoolean("locked");
         boolean saved = data.getBoolean("saved");

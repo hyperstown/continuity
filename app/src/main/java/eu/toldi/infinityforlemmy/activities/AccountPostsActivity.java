@@ -99,7 +99,7 @@ public class AccountPostsActivity extends BaseActivity implements SortTypeSelect
         } else if (mUserWhere.equals(PostPagingSource.USER_WHERE_DOWNVOTED)) {
             binding.accountPostsToolbar.setTitle(R.string.downvoted);
         } else if (mUserWhere.equals(PostPagingSource.USER_WHERE_HIDDEN)) {
-            binding.accountPostsToolbar.setTitle(R.string.hidden);
+            binding.accountPostsToolbar.setTitle(R.string.hidden_posts);
         } else if (mUserWhere.equals(PostPagingSource.USER_WHERE_GILDED)) {
             binding.accountPostsToolbar.setTitle(R.string.gilded);
         }
@@ -157,7 +157,8 @@ public class AccountPostsActivity extends BaseActivity implements SortTypeSelect
         bundle.putString(PostFragment.EXTRA_USER_NAME, mAccountName);
         bundle.putString(PostFragment.EXTRA_USER_WHERE, mUserWhere);
         bundle.putString(PostFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-        bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountName);
+        bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME,
+                mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null));
         bundle.putBoolean(PostFragment.EXTRA_DISABLE_READ_POSTS, true);
         mFragment.setArguments(bundle);
         getSupportFragmentManager().beginTransaction()

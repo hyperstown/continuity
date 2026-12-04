@@ -10,15 +10,19 @@ import com.google.common.util.concurrent.Futures;
 import com.google.common.util.concurrent.ListenableFuture;
 
 import org.jetbrains.annotations.Nullable;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.regex.Pattern;
 
@@ -31,6 +35,7 @@ import eu.toldi.infinityforlemmy.utils.MultiCommunityUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import retrofit2.HttpException;
 import retrofit2.Response;
+import retrofit2.Retrofit;
 
 public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post> {
     public static final int TYPE_FRONT_PAGE = 0;
@@ -169,6 +174,11 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
     @NonNull
     @Override
     public ListenableFuture<LoadResult<Integer, Post>> loadFuture(@NonNull LoadParams<Integer> loadParams) {
+        if (postType == TYPE_USER && USER_WHERE_HIDDEN.equals(userWhere)) {
+            int offset = loadParams.getKey() == null ? 0 : loadParams.getKey();
+            Retrofit request = retrofit.getRetrofit();
+            return Futures.submit(() -> loadHiddenPosts(offset, request), executor);
+        }
         LemmyAPI api = retrofit.getRetrofit().create(LemmyAPI.class);
         switch (postType) {
 
@@ -202,21 +212,50 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
                         trulyNewPosts.add(post);
                     }
                 }
-                int currentPostsSize = postLinkedHashSet.size();
                 postLinkedHashSet.addAll(trulyNewPosts);
                 int nextKey = ++page;
-                if (trulyNewPosts.size() == 0) {
+                if (trulyNewPosts.isEmpty()) {
                     return new LoadResult.Page<>(new ArrayList<>(), null, null);
                 }
-
-                if (currentPostsSize == postLinkedHashSet.size()) {
-                    return new LoadResult.Page<>(new ArrayList<>(), null, nextKey);
-                } else {
-                    return new LoadResult.Page<>(new ArrayList<>(postLinkedHashSet).subList(currentPostsSize, postLinkedHashSet.size()), null, nextKey);
+                if (postType != TYPE_USER) {
+                    Set<String> hidden = HidePost.getHiddenIds(sharedPreferences, accountName, retrofit.getBaseURL());
+                    trulyNewPosts.removeIf(post -> post.isHidden() || hidden.contains(Integer.toString(post.getId())));
                 }
+                return new LoadResult.Page<>(trulyNewPosts, null, nextKey);
             }
         } else {
             return new LoadResult.Error<>(new Exception("Response failed"));
+        }
+    }
+
+    private LoadResult<Integer, Post> loadHiddenPosts(int offset, Retrofit request) {
+        List<Integer> ids = new ArrayList<>();
+        for (String id : HidePost.getHiddenIds(sharedPreferences, accountName, request.baseUrl().toString())) {
+            ids.add(Integer.parseInt(id));
+        }
+        ids.sort(Comparator.reverseOrder());
+        int end = Math.min(offset + 10, ids.size());
+        List<Post> posts = new ArrayList<>();
+        LemmyAPI api = request.create(LemmyAPI.class);
+        try {
+            for (int index = offset; index < end; index++) {
+                Response<String> response = api.postInfo(ids.get(index), null, accessToken).execute();
+                if (response.code() == 404 || response.code() == 410) {
+                    if (response.errorBody() != null) response.errorBody().close();
+                    continue;
+                }
+                if (!response.isSuccessful() || response.body() == null) {
+                    if (response.errorBody() != null) response.errorBody().close();
+                    return new LoadResult.Error<>(new HttpException(response));
+                }
+                Post post = ParsePost.parseBasicData(new JSONObject(response.body()).getJSONObject("post_view"));
+                post.setHidden(true);
+                posts.add(post);
+            }
+            postEnricher.enrich(posts);
+            return new LoadResult.Page<>(posts, null, end < ids.size() ? end : null);
+        } catch (IOException | JSONException e) {
+            return new LoadResult.Error<>(e);
         }
     }
 
