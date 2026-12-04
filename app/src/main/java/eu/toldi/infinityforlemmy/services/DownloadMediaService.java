@@ -48,7 +48,6 @@ import eu.toldi.infinityforlemmy.utils.NotificationUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
-import retrofit2.Call;
 import retrofit2.Response;
 import retrofit2.Retrofit;
 
@@ -141,176 +140,154 @@ public class DownloadMediaService extends Service {
 
             boolean separateDownloadFolder = mSharedPreferences.getBoolean(SharedPreferencesUtils.SEPARATE_FOLDER_FOR_EACH_SUBREDDIT, false);
 
-            Response<ResponseBody> response = null;
-            String destinationFileUriString = null;
-            boolean isDefaultDestination = true;
+            Response<ResponseBody> response;
             try {
-                Call<ResponseBody> call = retrofit.create(DownloadFile.class).downloadFile(fileUrl);
-                response = call.execute();
-                if (response.isSuccessful() && response.body() != null) {
-                    String destinationFileDirectory = getDownloadLocation(mediaType, isNsfw);
-                    if (destinationFileDirectory.equals("")) {
-                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                            File directory = getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
-                            if (directory != null) {
-                                String directoryPath = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? directory.getAbsolutePath() + "/Eternity/" + subredditName + "/" : directory.getAbsolutePath() + "/Eternity/";
-                                File infinityDir = new File(directoryPath);
-                                if (!infinityDir.exists() && !infinityDir.mkdirs()) {
-                                    downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
-                                            null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
-                                    return;
-                                }
-                                destinationFileUriString = directoryPath + fileName;
-                            } else {
+                response = retrofit.create(DownloadFile.class).downloadFile(fileUrl).execute();
+            } catch (IOException e) {
+                downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_DOWNLOAD);
+                return;
+            }
+            if (!response.isSuccessful()) {
+                if (response.errorBody() != null) response.errorBody().close();
+                downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_DOWNLOAD);
+                return;
+            }
+
+            try (ResponseBody body = response.body()) {
+                if (body == null) {
+                    downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_DOWNLOAD);
+                    return;
+                }
+                String destinationFileUriString;
+                boolean isDefaultDestination;
+                String destinationFileDirectory = getDownloadLocation(mediaType, isNsfw);
+                if (destinationFileDirectory.equals("")) {
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                        File directory = getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
+                        if (directory != null) {
+                            String directoryPath = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? directory.getAbsolutePath() + "/Eternity/" + subredditName + "/" : directory.getAbsolutePath() + "/Eternity/";
+                            File infinityDir = new File(directoryPath);
+                            if (!infinityDir.exists() && !infinityDir.mkdirs()) {
                                 downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
                                         null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
                                 return;
                             }
+                            destinationFileUriString = directoryPath + fileName;
                         } else {
-                            String dir = mediaType == EXTRA_MEDIA_TYPE_VIDEO ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES;
-                            destinationFileUriString = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? dir + "/Eternity/" + subredditName + "/" : dir + "/Eternity/";
-                        }
-                        isDefaultDestination = true;
-                    } else {
-                        isDefaultDestination = false;
-                        DocumentFile picFile;
-                        DocumentFile dir;
-                        if (separateDownloadFolder && subredditName != null && !subredditName.equals("")) {
-                            dir = DocumentFile.fromTreeUri(DownloadMediaService.this, Uri.parse(destinationFileDirectory));
-                            if (dir == null) {
-                                downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
-                                        null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
-                                return;
-                            }
-                            dir = dir.findFile(subredditName);
-                            if (dir == null) {
-                                dir = DocumentFile.fromTreeUri(DownloadMediaService.this, Uri.parse(destinationFileDirectory)).createDirectory(subredditName);
-                                if (dir == null) {
-                                    downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
-                                            null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
-                                    return;
-                                }
-                            }
-                        } else {
-                            dir = DocumentFile.fromTreeUri(DownloadMediaService.this, Uri.parse(destinationFileDirectory));
-                            if (dir == null) {
-                                downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
-                                        null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
-                                return;
-                            }
-                        }
-                        DocumentFile checkForDuplicates = dir.findFile(fileName);
-                        int extensionPosition = fileName.lastIndexOf('.');
-                        String extension = fileName.substring(extensionPosition);
-                        int num = 1;
-                        while (checkForDuplicates != null) {
-                            fileName = fileName.substring(0, extensionPosition) + " (" + num + ")" + extension;
-                            checkForDuplicates = dir.findFile(fileName);
-                            num++;
-                        }
-                        picFile = dir.createFile(mimeType, fileName);
-                        if (picFile == null) {
                             downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
                                     null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
                             return;
                         }
-                        destinationFileUriString = picFile.getUri().toString();
+                    } else {
+                        String dir = mediaType == EXTRA_MEDIA_TYPE_VIDEO ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES;
+                        destinationFileUriString = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? dir + "/Eternity/" + subredditName + "/" : dir + "/Eternity/";
                     }
+                    isDefaultDestination = true;
                 } else {
-                    downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null,
-                            ERROR_FILE_CANNOT_DOWNLOAD);
+                    isDefaultDestination = false;
+                    DocumentFile picFile;
+                    DocumentFile dir;
+                    if (separateDownloadFolder && subredditName != null && !subredditName.equals("")) {
+                        dir = DocumentFile.fromTreeUri(DownloadMediaService.this, Uri.parse(destinationFileDirectory));
+                        if (dir == null) {
+                            downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
+                                    null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
+                            return;
+                        }
+                        dir = dir.findFile(subredditName);
+                        if (dir == null) {
+                            dir = DocumentFile.fromTreeUri(DownloadMediaService.this, Uri.parse(destinationFileDirectory)).createDirectory(subredditName);
+                            if (dir == null) {
+                                downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
+                                        null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
+                                return;
+                            }
+                        }
+                    } else {
+                        dir = DocumentFile.fromTreeUri(DownloadMediaService.this, Uri.parse(destinationFileDirectory));
+                        if (dir == null) {
+                            downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
+                                    null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
+                            return;
+                        }
+                    }
+                    DocumentFile checkForDuplicates = dir.findFile(fileName);
+                    int extensionPosition = fileName.lastIndexOf('.');
+                    String extension = extensionPosition > 0 ? fileName.substring(extensionPosition) : "";
+                    String basename = extensionPosition > 0 ? fileName.substring(0, extensionPosition) : fileName;
+                    int num = 1;
+                    while (checkForDuplicates != null) {
+                        fileName = basename + " (" + num + ")" + extension;
+                        checkForDuplicates = dir.findFile(fileName);
+                        num++;
+                    }
+                    picFile = dir.createFile(mimeType, fileName);
+                    if (picFile == null) {
+                        downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
+                                null, ERROR_CANNOT_GET_DESTINATION_DIRECTORY);
+                        return;
+                    }
+                    destinationFileUriString = picFile.getUri().toString();
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-
-            try {
-                if (response != null && response.body() != null) {
-                    Uri destinationFileUri = writeResponseBodyToDisk(response.body(), isDefaultDestination, destinationFileUriString,
-                            fileName, mediaType);
-                    downloadFinished(mediaType, randomNotificationIdOffset,
-                            mimeType, destinationFileUri, NO_ERROR);
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-                downloadFinished(mediaType, randomNotificationIdOffset,
-                        mimeType, null, ERROR_FILE_CANNOT_SAVE);
+                Uri destinationFileUri = writeResponseBodyToDisk(body, isDefaultDestination,
+                        destinationFileUriString, fileName, mediaType);
+                downloadFinished(mediaType, randomNotificationIdOffset, mimeType, destinationFileUri, NO_ERROR);
+            } catch (IOException | SecurityException | IllegalArgumentException e) {
+                downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_SAVE);
             }
         }
 
         private Uri writeResponseBodyToDisk(ResponseBody body, boolean isDefaultDestination,
-                                             String destinationFileUriString, String destinationFileName,
-                                             int mediaType) throws IOException {
+                                          String destinationFileUriString, String destinationFileName,
+                                          int mediaType) throws IOException {
             ContentResolver contentResolver = getContentResolver();
-            if (isDefaultDestination) {
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                    InputStream inputStream = body.byteStream();
-                    OutputStream outputStream = new FileOutputStream(destinationFileUriString);
-                    byte[] fileReader = new byte[4096];
+            if (!isDefaultDestination) {
+                Uri destination = Uri.parse(destinationFileUriString);
+                copyDownload(body, contentResolver.openOutputStream(destination));
+                return destination;
+            }
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                File destination = new File(destinationFileUriString);
+                copyDownload(body, new FileOutputStream(destination));
+                return Uri.fromFile(destination);
+            }
 
-                    long fileSize = body.contentLength();
-                    long fileSizeDownloaded = 0;
+            boolean video = mediaType == EXTRA_MEDIA_TYPE_VIDEO;
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.MediaColumns.DISPLAY_NAME, destinationFileName);
+            values.put(MediaStore.MediaColumns.MIME_TYPE, video ? "video/*" : "image/*");
+            values.put(MediaStore.MediaColumns.RELATIVE_PATH, destinationFileUriString);
+            values.put(MediaStore.MediaColumns.IS_PENDING, 1);
+            Uri collection = video ? MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+                    : MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
+            Uri destination = contentResolver.insert(collection, values);
+            if (destination == null) {
+                throw new IOException("Failed to create a MediaStore record.");
+            }
+            boolean saved = false;
+            try {
+                copyDownload(body, contentResolver.openOutputStream(destination));
+                values.clear();
+                values.put(MediaStore.MediaColumns.IS_PENDING, 0);
+                contentResolver.update(destination, values, null, null);
+                saved = true;
+                return destination;
+            } finally {
+                if (!saved) contentResolver.delete(destination, null, null);
+            }
+        }
 
-                    while (true) {
-                        int read = inputStream.read(fileReader);
-
-                        if (read == -1) {
-                            break;
-                        }
-
-                        outputStream.write(fileReader, 0, read);
-
-                        fileSizeDownloaded += read;
-                    }
-
-                    outputStream.flush();
-                } else {
-                    ContentValues contentValues = new ContentValues();
-                    contentValues.put(MediaStore.MediaColumns.DISPLAY_NAME, destinationFileName);
-                    contentValues.put(MediaStore.MediaColumns.MIME_TYPE, mediaType == EXTRA_MEDIA_TYPE_VIDEO ? "video/*" : "image/*");
-                    contentValues.put(MediaStore.MediaColumns.RELATIVE_PATH, destinationFileUriString);
-                    contentValues.put(MediaStore.MediaColumns.IS_PENDING, 1);
-
-                    final Uri contentUri = mediaType == EXTRA_MEDIA_TYPE_VIDEO ? MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) : MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY);
-                    Uri uri = contentResolver.insert(contentUri, contentValues);
-
-                    if (uri == null) {
-                        throw new IOException("Failed to create new MediaStore record.");
-                    }
-
-                    OutputStream stream = contentResolver.openOutputStream(uri);
-
-                    if (stream == null) {
-                        throw new IOException("Failed to get output stream.");
-                    }
-
-                    InputStream in = body.byteStream();
-                    byte[] buf = new byte[1024];
-                    int len;
-                    while ((len = in.read(buf)) > 0) {
-                        stream.write(buf, 0, len);
-                    }
-                    contentValues.clear();
-                    contentValues.put(MediaStore.MediaColumns.IS_PENDING, 0);
-                    contentResolver.update(uri, contentValues, null, null);
-                    destinationFileUriString = uri.toString();
-                }
-            } else {
-                try (OutputStream stream = contentResolver.openOutputStream(Uri.parse(destinationFileUriString))) {
-                    if (stream == null) {
-                        throw new IOException("Failed to get output stream.");
-                    }
-
-                    InputStream in = body.byteStream();
-
-                    byte[] buf = new byte[1024];
-                    int len;
-                    while ((len = in.read(buf)) > 0) {
-                        stream.write(buf, 0, len);
-                    }
+        private void copyDownload(ResponseBody body, OutputStream output) throws IOException {
+            if (output == null) {
+                throw new IOException("Failed to open the destination file.");
+            }
+            try (OutputStream stream = output; InputStream input = body.byteStream()) {
+                byte[] buffer = new byte[8192];
+                int count;
+                while ((count = input.read(buffer)) != -1) {
+                    stream.write(buffer, 0, count);
                 }
             }
-            return Uri.parse(destinationFileUriString);
         }
 
         private void downloadFinished(int mediaType, int randomNotificationIdOffset, String mimeType, Uri destinationFileUri, int errorCode) {
@@ -334,14 +311,17 @@ public class DownloadMediaService extends Service {
                                 -1, randomNotificationIdOffset, null, null);
                         break;
                 }
-            } else {
+            } else if ("file".equals(destinationFileUri.getScheme())) {
                 MediaScannerConnection.scanFile(
-                        DownloadMediaService.this, new String[]{destinationFileUri.toString()}, null,
+                        DownloadMediaService.this, new String[]{destinationFileUri.getPath()}, null,
                         (path, uri) -> {
                             updateNotification(mediaType, R.string.downloading_media_finished, -1,
-                                    randomNotificationIdOffset, destinationFileUri, mimeType);
+                                    randomNotificationIdOffset, uri, mimeType);
                         }
                 );
+            } else {
+                updateNotification(mediaType, R.string.downloading_media_finished, -1,
+                        randomNotificationIdOffset, destinationFileUri, mimeType);
             }
             stopForeground(false);
         }
