@@ -152,8 +152,11 @@ public class APIUtils {
 
     public static Interceptor getOAuthInterceptor(String accessToken) {
         return chain -> {
+            if (chain.request().header("Authorization") != null) {
+                return chain.proceed(chain.request());
+            }
             Request newRequest = chain.request().newBuilder()
-                    .addHeader("Authorization", "Bearer " + accessToken)
+                    .header("Authorization", "Bearer " + accessToken)
                     .build();
             return chain.proceed(newRequest);
         };

@@ -234,13 +234,17 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
             if (mAccountName == null || !mAccountName.equals(mNewAccountName)) {
                 SwitchAccount.switchAccount(mRedditDataRoomDatabase,mRetrofit, mCurrentAccountSharedPreferences,
                         mExecutor, new Handler(), mNewAccountName, newAccount -> {
+                            if (newAccount == null) {
+                                Toast.makeText(this, R.string.notification_account_removed, Toast.LENGTH_SHORT).show();
+                                finish();
+                                return;
+                            }
                             EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
                             Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
 
                             mNewAccountName = null;
-                            if (newAccount != null) {
-                                mAccessToken = newAccount.getAccessToken();
-                            }
+                            mAccountName = newAccount.getAccountName();
+                            mAccessToken = newAccount.getAccessToken();
 
                             bindView(savedInstanceState);
                         });

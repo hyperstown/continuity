@@ -838,11 +838,11 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         } else if (stringId == R.string.trending) {
                             intent = new Intent(MainActivity.this, TrendingActivity.class);
                         } else if (stringId == R.string.upvoted) {
-                            intent = new Intent(MainActivity.this, AccountPostsActivity.class);
-                            intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_UPVOTED);
+                            intent = new Intent(MainActivity.this, AccountSavedThingActivity.class);
+                            intent.putExtra(AccountSavedThingActivity.EXTRA_VOTE_FILTER, 1);
                         } else if (stringId == R.string.downvoted) {
-                            intent = new Intent(MainActivity.this, AccountPostsActivity.class);
-                            intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_DOWNVOTED);
+                            intent = new Intent(MainActivity.this, AccountSavedThingActivity.class);
+                            intent.putExtra(AccountSavedThingActivity.EXTRA_VOTE_FILTER, -1);
                         } else if (stringId == R.string.hidden) {
                             intent = new Intent(MainActivity.this, AccountPostsActivity.class);
                             intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_HIDDEN);
@@ -853,16 +853,16 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_GILDED);
                         } else if (stringId == R.string.light_theme) {
                             mSharedPreferences.edit().putString(SharedPreferencesUtils.THEME_KEY, "0").apply();
-                            AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO);
                             mCustomThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                            AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO);
                         } else if (stringId == R.string.dark_theme) {
                             mSharedPreferences.edit().putString(SharedPreferencesUtils.THEME_KEY, "1").apply();
-                            AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES);
                             if (mSharedPreferences.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false)) {
                                 mCustomThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
                             } else {
                                 mCustomThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
                             }
+                            AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES);
                         } else if (stringId == R.string.enable_nsfw) {
                             if (sectionsPagerAdapter != null) {
                                 mNsfwAndSpoilerSharedPreferences.edit().putBoolean((mAccountQualifiedName == null ? "" : mAccountQualifiedName) + SharedPreferencesUtils.NSFW_BASE, true).apply();

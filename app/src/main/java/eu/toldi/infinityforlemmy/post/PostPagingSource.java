@@ -267,7 +267,17 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
 
     private ListenableFuture<LoadResult<Integer, Post>> loadUserPosts(@NonNull LoadParams<Integer> loadParams, LemmyAPI api) {
         ListenableFuture<Response<String>> userPosts;
-        userPosts = api.getUserPostsListenableFuture(subredditOrUserName, sortType.getType().value, loadParams.getKey(), 25, userWhere.equals(USER_WHERE_SAVED), accessToken);
+        if (USER_WHERE_UPVOTED.equals(userWhere) || USER_WHERE_DOWNVOTED.equals(userWhere)) {
+            if (accessToken == null || accessToken.isEmpty()) {
+                return Futures.immediateFuture(new LoadResult.Error<>(new IllegalStateException("Sign in to view your votes.")));
+            }
+            boolean upvoted = USER_WHERE_UPVOTED.equals(userWhere);
+            userPosts = api.getVotedPosts("All", sortType.getType().value, loadParams.getKey(), 25,
+                    upvoted ? true : null, upvoted ? null : true, true, "Bearer " + accessToken);
+        } else {
+            userPosts = api.getUserPostsListenableFuture(subredditOrUserName, sortType.getType().value,
+                    loadParams.getKey(), 25, USER_WHERE_SAVED.equals(userWhere), accessToken);
+        }
 
 
         ListenableFuture<LoadResult<Integer, Post>> pageFuture = Futures.transform(userPosts, this::transformData, executor);

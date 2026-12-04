@@ -449,15 +449,24 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
                     Toast.makeText(CommentActivity.this, R.string.error_getting_image, Toast.LENGTH_LONG).show();
                     return;
                 }
-                Utils.uploadImageToReddit(this, mExecutor, mRetrofit,
-                        mAccessToken, binding.commentCommentEditText, binding.commentCoordinatorLayout, data.getData(), uploadedImages);
+                attachImage(data.getData());
             } else if (requestCode == CAPTURE_IMAGE_REQUEST_CODE) {
-                Utils.uploadImageToReddit(this, mExecutor, mRetrofit,
-                        mAccessToken, binding.commentCommentEditText, binding.commentCoordinatorLayout, capturedImageUri, uploadedImages);
+                attachImage(capturedImageUri);
             } else if (requestCode == MARKDOWN_PREVIEW_REQUEST_CODE) {
                 sendComment(mMenu == null ? null : mMenu.findItem(R.id.action_send_comment_activity));
             }
         }
+    }
+
+    private void attachImage(Uri uri) {
+        Account account = selectedAccount;
+        if (account == null) {
+            Toast.makeText(this, R.string.upload_image_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        String token = account.getAccessToken();
+        Utils.uploadLemmyImage(this, mExecutor, mRetrofit.forAccount(account.getInstance_url(), token),
+                token, binding.commentCommentEditText, binding.commentCoordinatorLayout, uri, uploadedImages);
     }
 
     @Override
@@ -497,7 +506,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
     public void captureImage() {
         Intent pictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         try {
-            capturedImageUri = FileProvider.getUriForFile(this, "eu.toldi.infinityforlemmy.provider",
+            capturedImageUri = FileProvider.getUriForFile(this, getPackageName() + ".provider",
                     File.createTempFile("captured_image", ".jpg", getExternalFilesDir(Environment.DIRECTORY_PICTURES)));
             pictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, capturedImageUri);
             startActivityForResult(pictureIntent, CAPTURE_IMAGE_REQUEST_CODE);
@@ -510,11 +519,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
 
     @Override
     public void insertImageUrl(UploadedImage uploadedImage) {
-        int start = Math.max(binding.commentCommentEditText.getSelectionStart(), 0);
-        int end = Math.max(binding.commentCommentEditText.getSelectionEnd(), 0);
-        binding.commentCommentEditText.getText().replace(Math.min(start, end), Math.max(start, end),
-                "![" + uploadedImage.imageName + "](" + uploadedImage.imageUrl + ")",
-                0, "![]()".length() + uploadedImage.imageName.length() + uploadedImage.imageUrl.length());
+        Utils.insertUploadedImage(binding.commentCommentEditText, uploadedImage);
     }
 
     @Override

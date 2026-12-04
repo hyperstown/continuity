@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="application_name" translatable="false">Eternity</string>
+    <string name="application_name" translatable="false">Continuity</string>
+    <string name="notification_account_removed">This notification’s account is no longer signed in.</string>
     <string name="login_activity_label">Login</string>
     <string name="search_activity_label" translatable="false"> </string>
     <string name="comment_activity_label">Send Comment</string>
@@ -8,7 +9,7 @@
     <string name="post_text_activity_label">Text Post</string>
     <string name="community_selection_activity_label">Select a Community</string>
     <string name="post_link_activity_label">Link Post</string>
-    <string name="post_image_activity_label">Image Post</string>
+    <string name="post_image_activity_label">Image or video post</string>
     <string name="post_video_activity_label">Video Post</string>
     <string name="rules_activity_label">Rules</string>
     <string name="search_community_activity_label">Communities</string>
@@ -188,6 +189,7 @@
     <string name="title_required">The post needs a good title</string>
     <string name="link_required">Hey where is the link?</string>
     <string name="select_an_image">Please select an image first</string>
+    <string name="select_media_first">Select an image or video first.</string>
     <string name="voting_length">Voting length: %1$d days</string>
     <string name="posting">Posting</string>
     <string name="post_failed">Could not post it</string>
@@ -435,7 +437,7 @@
     <string name="settings_share_title">Share</string>
     <string name="settings_share_summary">Share this app to other people if you enjoy it</string>
     <string name="settings_privacy_policy_title">Privacy Policy</string>
-    <string name="settings_version_title">Eternity</string>
+    <string name="settings_version_title">Continuity</string>
     <string name="settings_version_summary">Version %s</string>
     <string name="settings_category_customization_title">Customization</string>
     <string name="settings_customize_light_theme_title">Light Theme</string>
@@ -644,7 +646,7 @@
     <string name="error_getting_multi_reddit_data">Error getting multicommunity data</string>
     <string name="error_loading_multi_reddit_list">Cannot sync multicommunities</string>
     <string name="error_loading_subscriptions">Cannot sync subscriptions</string>
-    <string name="share_this_app">Check out Eternity, an awesome Lemmy client!\nhttps://play.google.com/store/apps/details?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Continuity is a Lemmy client for Android.</string>
     <string name="error_getting_community_name">Error getting community name</string>
     <string name="share_post_link">Share Post Link</string>
     <string name="share_image_link">Share Image Link</string>
@@ -1264,7 +1266,7 @@
     <string name="the_url_of_you_prefered_lemmy_instance_with_or_without_the_https_prefix">The URL of you preferred Lemmy instance with or without the https:// prefix</string>
     <string name="sort_scaled">Scaled</string>
     <string name="token_expired">Token Expired</string>
-    <string name="token_expired_message">"Your token has been expired. As Eternity does not store your password, you need to manually log back in! "</string>
+    <string name="token_expired_message">Your session expired. Sign in again to continue.</string>
     <string name="sort_most_comments">Most Comments</string>
     <string name="sort_new_comments">New Comments</string>
     <string name="instances">Instances</string>

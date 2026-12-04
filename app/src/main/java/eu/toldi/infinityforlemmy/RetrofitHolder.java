@@ -27,6 +27,13 @@ public class RetrofitHolder {
         return retrofit;
     }
 
+    public Retrofit forAccount(String instanceUrl, String token) {
+        OkHttpClient client = okHttpClientBase.newBuilder()
+                .addInterceptor(APIUtils.getOAuthInterceptor(token))
+                .build();
+        return createRetrofit(client, instanceUrl);
+    }
+
     public void setBaseURL(String baseURL) {
         retrofit = createRetrofit(okHttpClient, baseURL);
         this.baseURL = baseURL;

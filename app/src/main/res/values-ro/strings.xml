@@ -300,7 +300,7 @@
     <string name="settings_start_autoplay_visible_area_offset_portrait_summary">Începe redarea automată a videoclipurilor atunci când %1$d%% din ele sunt vizibile</string>
     <string name="settings_start_autoplay_visible_area_offset_landscape_title">Decalarea Zonei Vizibile a Videoclipurilor cu Redare Automată (Peisaj)</string>
     <!-- Fuzzy -->
-    <string name="settings_start_autoplay_visible_area_offset_landscape_summary">Începe redarea automată a videoclipurilor atunci când %1$d%%% din ele sunt vizibile</string>
+    <string name="settings_start_autoplay_visible_area_offset_landscape_summary">Începe redarea automată a videoclipurilor atunci când %1$d%% din ele sunt vizibile</string>
     <string name="settings_immersive_interface_title">Interfață Imersivă</string>
     <string name="settings_immersive_interface_summary">Nu Se Aplică Tuturor Paginile</string>
     <string name="settings_immersive_interface_ignore_nav_bar_title">Ignoră Bara de Navigare în Interfața Imersivă</string>

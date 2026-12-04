@@ -5,13 +5,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
-import android.net.Uri;
 import android.os.Build;
 
 import androidx.annotation.NonNull;
-import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
@@ -20,32 +19,25 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.List;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
-import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
+import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.ParseComment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.message.CommentInteraction;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import retrofit2.Call;
 import retrofit2.Response;
-import retrofit2.Retrofit;
 
 public class PullNotificationWorker extends Worker {
     public static final String UNIQUE_WORKER_NAME = "PNWT";
-    @Inject
-    @Named("oauth_without_authenticator")
-    Retrofit mOauthWithoutAuthenticatorRetrofit;
+    private static final int MAX_NOTIFICATIONS = 20;
+
     @Inject
     @Named("no_oauth")
     RetrofitHolder mRetrofit;
@@ -55,140 +47,114 @@ public class PullNotificationWorker extends Worker {
     @Named("default")
     SharedPreferences mSharedPreferences;
     @Inject
-    @Named("current_account")
-    SharedPreferences mCurrentAccountSharedPreferences;
-    @Inject
     CustomThemeWrapper mCustomThemeWrapper;
-    private Context context;
 
     public PullNotificationWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
         super(context, workerParams);
-        this.context = context;
         ((Infinity) context.getApplicationContext()).getAppComponent().inject(this);
     }
 
     @NonNull
     @Override
     public Result doWork() {
-        NotificationManagerCompat notificationManager = NotificationUtils.getNotificationManager(context);
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !notificationManager.areNotificationsEnabled()) {
+        Context context = getApplicationContext();
+        NotificationManagerCompat manager = NotificationUtils.getNotificationManager(context);
+        if (!manager.areNotificationsEnabled() || (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED)) {
             return Result.success();
         }
 
-        try {
-            List<Account> accounts = mRedditDataRoomDatabase.accountDao().getAllAccounts();
-            int color = mCustomThemeWrapper.getColorPrimaryLightTheme();
-            for (int accountIndex = 0; accountIndex < accounts.size(); accountIndex++) {
-                Account account = accounts.get(accountIndex);
-
-                String accountName = account.getAccountName();
-
-                Response<String> response = fetchMessages(account, 1);
-
-                if (response != null && response.isSuccessful() && response.body() != null) {
-                    String responseBody = response.body();
-                    JSONArray messageArray = new JSONObject(responseBody).getJSONArray("replies");
-                    List<CommentInteraction> messages = new ArrayList<>();
-                    for (int i = 0; i < messageArray.length(); i++) {
-                        JSONObject commentInteractionObject = messageArray.getJSONObject(i);
-                        Comment comment = ParseComment.parseSingleComment(commentInteractionObject);
-                        boolean isRead = !commentInteractionObject.getJSONObject("comment_reply").getBoolean("read");
-                        int id = commentInteractionObject.getJSONObject("comment_reply").getInt("id");
-                        messages.add(new CommentInteraction(id, comment, isRead));
-                    }
-
-
-                    if (!messages.isEmpty()) {
-                        NotificationCompat.Builder summaryBuilder = NotificationUtils.buildSummaryNotification(context,
-                                notificationManager, accountName,
-                                context.getString(R.string.notification_new_messages, messages.size()),
-                                NotificationUtils.CHANNEL_ID_NEW_MESSAGES, NotificationUtils.CHANNEL_NEW_MESSAGES,
-                                NotificationUtils.getAccountGroupName(accountName), color);
-
-                        NotificationCompat.InboxStyle inboxStyle = new NotificationCompat.InboxStyle();
-
-                        int messageSize = Math.min(messages.size(), 20);
-                        long lastNotificationTime = mSharedPreferences.getLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, -1L);
-                        boolean hasValidMessage = false;
-
-                        long currentTime = Calendar.getInstance().getTimeInMillis();
-                        mSharedPreferences.edit().putLong(SharedPreferencesUtils.PULL_NOTIFICATION_TIME, currentTime).apply();
-
-                        int pendingIntentFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_UPDATE_CURRENT;
-                        for (int messageIndex = messageSize - 1; messageIndex >= 0; messageIndex--) {
-                            CommentInteraction message = messages.get(messageIndex);
-                            if (message.getComment().getCommentTimeMillis() <= lastNotificationTime) {
-                                continue;
-                            }
-
-                            hasValidMessage = true;
-
-                            inboxStyle.addLine(message.getComment().getAuthorQualifiedName() + " " + message.getComment().getCommentMarkdown());
-
-
-                            String title = message.getComment().getAuthorQualifiedName();
-                            String summary = message.getComment().getCommunityQualifiedName();
-
-
-                            NotificationCompat.Builder builder = NotificationUtils.buildNotification(notificationManager,
-                                    context, title, message.getComment().getCommentMarkdown(), summary,
-                                    NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
-                                    NotificationUtils.CHANNEL_NEW_MESSAGES,
-                                    NotificationUtils.getAccountGroupName(accountName), color);
-
-                            Intent intent = new Intent(context, LinkResolverActivity.class);
-                            Uri uri = Uri.parse(message.getComment().getPermalink());
-                            intent.setData(uri);
-                            intent.putExtra(LinkResolverActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                            intent.putExtra(LinkResolverActivity.EXTRA_MESSAGE_FULLNAME, message.getId());
-                            PendingIntent pendingIntent = PendingIntent.getActivity(context, accountIndex * 6, intent, pendingIntentFlags);
-                            builder.setContentIntent(pendingIntent);
-
-                            if (ActivityCompat.checkSelfPermission(this.getApplicationContext(), android.Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                                return Result.failure();
-                            }
-                            notificationManager.notify(NotificationUtils.getNotificationIdUnreadMessage(accountIndex, messageIndex), builder.build());
-                        }
-
-                        if (hasValidMessage) {
-                            inboxStyle.setBigContentTitle(context.getString(R.string.notification_new_messages, messages.size()))
-                                    .setSummaryText(accountName);
-
-                            summaryBuilder.setStyle(inboxStyle);
-
-                            Intent summaryIntent = new Intent(context, InboxActivity.class);
-                            summaryIntent.putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
-                            PendingIntent summaryPendingIntent = PendingIntent.getActivity(context, accountIndex * 6 + 6, summaryIntent, pendingIntentFlags);
-                            summaryBuilder.setContentIntent(summaryPendingIntent);
-
-                            notificationManager.notify(NotificationUtils.getSummaryIdUnreadMessage(accountIndex), summaryBuilder.build());
-                        }
-                    } else {
-                        return Result.success();
-                    }
-                } else {
-                    return Result.retry();
-                }
+        boolean retry = false;
+        int color = mCustomThemeWrapper.getColorPrimaryLightTheme();
+        for (Account account : mRedditDataRoomDatabase.accountDao().getAllAccounts()) {
+            try {
+                pollAccount(manager, account, color);
+            } catch (IOException | JSONException failure) {
+                retry = true;
             }
-        } catch (IOException | JSONException e) {
-            e.printStackTrace();
-            return Result.retry();
         }
-        return Result.success();
+        return retry ? Result.retry() : Result.success();
     }
 
-    private Response<String> fetchMessages(Account account, int retryCount) throws IOException, JSONException {
-        if (retryCount < 0) {
-            return null;
+    private void pollAccount(NotificationManagerCompat manager, Account account, int color)
+            throws IOException, JSONException {
+        String token = account.getAccessToken();
+        if (token == null || token.isEmpty()) {
+            return;
         }
-        Call<String> call = mRetrofit.getRetrofit().create(LemmyAPI.class).userReplies("New", 1, 25, true, account.getAccessToken());
-        Response<String> response = call.execute();
+        long startedAt = System.currentTimeMillis();
+        LemmyAPI api = mRetrofit.forAccount(account.getInstance_url(), token).create(LemmyAPI.class);
+        Response<String> response = api.userReplies("New", 1, 25, true, null).execute();
+        if (response.code() == 401 || response.code() == 403) {
+            return;
+        }
+        String body = response.body();
+        if (!response.isSuccessful() || body == null) {
+            throw new IOException("Could not check for replies.");
+        }
 
-        if (response.isSuccessful()) {
-            return response;
-        } else {
-            return null;
+        String accountName = account.getAccountName();
+        String watermark = SharedPreferencesUtils.PULL_NOTIFICATION_TIME + ":" + accountName;
+        long lastSeen = mSharedPreferences.getLong(watermark, -1L);
+        long latest = Math.max(lastSeen, startedAt);
+        JSONArray replies = new JSONObject(body).getJSONArray("replies");
+        NotificationCompat.InboxStyle inbox = new NotificationCompat.InboxStyle();
+        int count = 0;
+        for (int i = Math.min(replies.length(), MAX_NOTIFICATIONS) - 1; i >= 0; i--) {
+            JSONObject reply = replies.getJSONObject(i);
+            JSONObject metadata = reply.getJSONObject("comment_reply");
+            Comment comment = ParseComment.parseSingleComment(reply);
+            if (comment == null || metadata.getBoolean("read") || comment.getCommentTimeMillis() <= lastSeen) {
+                continue;
+            }
+            int replyId = metadata.getInt("id");
+            inbox.addLine(comment.getAuthorQualifiedName() + " " + comment.getCommentMarkdown());
+            notifyReply(manager, accountName, color, replyId, comment);
+            latest = Math.max(latest, comment.getCommentTimeMillis());
+            count++;
         }
+        if (count > 0) {
+            notifySummary(manager, accountName, color, inbox, count);
+        }
+        mSharedPreferences.edit().putLong(watermark, latest).apply();
+    }
+
+    private void notifyReply(NotificationManagerCompat manager, String accountName, int color,
+                             int replyId, Comment comment) {
+        Context context = getApplicationContext();
+        Intent intent = new Intent(context, ViewPostDetailActivity.class)
+                .setAction(BuildConfig.APPLICATION_ID + ".reply." + accountName + "." + replyId)
+                .putExtra(ViewPostDetailActivity.EXTRA_NEW_ACCOUNT_NAME, accountName)
+                .putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId())
+                .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
+                .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId())
+                .putExtra(ViewPostDetailActivity.EXTRA_COMMENT_REPLY_ID, replyId);
+        NotificationCompat.Builder notification = NotificationUtils.buildNotification(manager, context,
+                comment.getAuthorQualifiedName(), comment.getCommentMarkdown(),
+                comment.getCommunityQualifiedName(), NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
+                NotificationUtils.CHANNEL_NEW_MESSAGES, NotificationUtils.getAccountGroupName(accountName), color);
+        notification.setContentIntent(openOnTap(intent)).setOnlyAlertOnce(true);
+        manager.notify(accountName, replyId, notification.build());
+    }
+
+    private void notifySummary(NotificationManagerCompat manager, String accountName, int color,
+                               NotificationCompat.InboxStyle inbox, int count) {
+        Context context = getApplicationContext();
+        String title = context.getString(R.string.notification_new_messages, count);
+        Intent intent = new Intent(context, InboxActivity.class)
+                .setAction(BuildConfig.APPLICATION_ID + ".inbox." + accountName)
+                .putExtra(InboxActivity.EXTRA_NEW_ACCOUNT_NAME, accountName);
+        NotificationCompat.Builder notification = NotificationUtils.buildSummaryNotification(context,
+                manager, accountName, title, NotificationUtils.CHANNEL_ID_NEW_MESSAGES,
+                NotificationUtils.CHANNEL_NEW_MESSAGES, NotificationUtils.getAccountGroupName(accountName), color);
+        notification.setStyle(inbox.setBigContentTitle(title).setSummaryText(accountName))
+                .setContentIntent(openOnTap(intent)).setOnlyAlertOnce(true);
+        manager.notify(accountName, 0, notification.build());
+    }
+
+    private PendingIntent openOnTap(Intent intent) {
+        return PendingIntent.getActivity(getApplicationContext(), 0, intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 }

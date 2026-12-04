@@ -165,6 +165,17 @@ public interface LemmyAPI {
             @Query("auth") String auth
     );
 
+    @GET("api/v3/post/list")
+    ListenableFuture<Response<String>> getVotedPosts(@Query("type_") String type,
+            @Query("sort") String sort, @Query("page") Integer page, @Query("limit") int limit,
+            @Query("liked_only") Boolean likedOnly, @Query("disliked_only") Boolean dislikedOnly,
+            @Query("show_read") boolean showRead, @Header("Authorization") String authorization);
+
+    @GET("api/v3/comment/list")
+    Call<String> getVotedComments(@Query("type_") String type, @Query("sort") String sort,
+            @Query("page") int page, @Query("limit") int limit, @Query("liked_only") Boolean likedOnly,
+            @Query("disliked_only") Boolean dislikedOnly, @Header("Authorization") String authorization);
+
     @Headers("Content-Type: application/json")
     @POST("api/v3/post/like")
     Call<String> postLike(@Body PostVoteDTO params);
@@ -258,6 +269,10 @@ public interface LemmyAPI {
             @Header("Cookie") String token,
             @Part MultipartBody.Part filePart
     );
+
+    @Multipart
+    @POST("/pictrs/image")
+    Call<String> uploadMedia(@Header("Authorization") String authorization, @Part MultipartBody.Part file);
 
     @GET("api/v3/resolve_object")
     Call<String> resolveObject(

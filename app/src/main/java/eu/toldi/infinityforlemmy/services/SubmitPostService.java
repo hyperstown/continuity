@@ -4,7 +4,6 @@ import android.app.Notification;
 import android.app.Service;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -21,7 +20,6 @@ import androidx.core.app.NotificationChannelCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-import com.bumptech.glide.Glide;
 
 import org.greenrobot.eventbus.EventBus;
 import org.json.JSONArray;
@@ -33,7 +31,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.Random;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -57,6 +54,7 @@ import eu.toldi.infinityforlemmy.post.SubmitPost;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
+import eu.toldi.infinityforlemmy.utils.LemmyMediaUploader;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
 import retrofit2.Response;
 import retrofit2.Retrofit;
@@ -145,10 +143,10 @@ public class SubmitPostService extends Service {
             } else if (postType == EXTRA_POST_TYPE_CROSSPOST) {
                 submitCrosspost(mExecutor, handler, mRetrofit.getRetrofit(), account, subredditName, title, body,
                         url, isSpoiler, isNSFW, receivePostReplyNotifications);
-            } else if (postType == EXTRA_POST_TYPE_IMAGE) {
+            } else if (postType == EXTRA_POST_TYPE_IMAGE || postType == EXTRA_POST_TYPE_VIDEO) {
                 Uri mediaUri = Uri.parse(bundle.getString(EXTRA_MEDIA_URI));
-                submitImagePost(mRetrofit, account, mediaUri, subredditName, title, body, flair, isSpoiler, isNSFW,
-                        receivePostReplyNotifications);
+                submitMediaPost(account, mediaUri, subredditName, title, body, isNSFW,
+                        receivePostReplyNotifications, postType == EXTRA_POST_TYPE_VIDEO);
             } else if (postType == EXTRA_POST_TYPE_GALLERY) {
                 submitGalleryPost(mRetrofit.getRetrofit(), account, bundle.getString(EXTRA_REDDIT_GALLERY_PAYLOAD));
             } else {
@@ -264,21 +262,19 @@ public class SubmitPostService extends Service {
                 });
     }
 
-    private void submitImagePost(RetrofitHolder newAuthenticatorOauthRetrofit, Account selectedAccount, Uri mediaUri, int communityId, String title, String body,
-                                 Flair flair, boolean isSpoiler, boolean isNSFW, boolean receivePostReplyNotifications) {
+    private void submitMediaPost(Account selectedAccount, Uri mediaUri, int communityId, String title,
+                                 String body, boolean nsfw, boolean notifyReplies, boolean video) {
         try {
-            Bitmap resource = Glide.with(this).asBitmap().load(mediaUri).submit().get();
-            SubmitPost.submitImagePost(mExecutor, handler, newAuthenticatorOauthRetrofit,
-                    selectedAccount.getAccessToken(), communityId, title, body, resource, flair, isSpoiler,
-                    isNSFW, receivePostReplyNotifications, postEnricher,
+            String token = selectedAccount.getAccessToken();
+            Retrofit retrofit = mRetrofit.forAccount(selectedAccount.getInstance_url(), token);
+            String assetUrl = LemmyMediaUploader.upload(retrofit, token, getContentResolver(), mediaUri, video);
+            SubmitPost.submitTextOrLinkPost(mExecutor, handler, retrofit, token, communityId, title, body,
+                    assetUrl, null, false, nsfw, notifyReplies, video ? APIUtils.KIND_VIDEO : APIUtils.KIND_IMAGE,
+                    postEnricher,
                     new SubmitPost.SubmitPostListener() {
                         @Override
                         public void submitSuccessful(Post post) {
-                            handler.post(() -> {
-                                EventBus.getDefault().post(new SubmitImagePostEvent(true, null, post));
-                                Toast.makeText(SubmitPostService.this, R.string.image_is_processing, Toast.LENGTH_SHORT).show();
-                            });
-
+                            handler.post(() -> EventBus.getDefault().post(new SubmitImagePostEvent(true, null, post)));
                             stopService();
                         }
 
@@ -289,9 +285,8 @@ public class SubmitPostService extends Service {
                             stopService();
                         }
                     });
-        } catch (ExecutionException | InterruptedException e) {
-            e.printStackTrace();
-            handler.post(() -> EventBus.getDefault().post(new SubmitImagePostEvent(false, getString(R.string.error_processing_image), null)));
+        } catch (IOException | JSONException | SecurityException e) {
+            handler.post(() -> EventBus.getDefault().post(new SubmitImagePostEvent(false, e.getMessage(), null)));
             stopService();
         }
     }

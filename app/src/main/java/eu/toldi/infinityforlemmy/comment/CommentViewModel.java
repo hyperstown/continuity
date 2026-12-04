@@ -24,9 +24,9 @@ public class CommentViewModel extends ViewModel {
     private MutableLiveData<SortType> sortTypeLiveData;
 
     public CommentViewModel(Retrofit retrofit, Locale locale, String accessToken, String username, String query, SortType sortType,
-                            boolean areSavedComments) {
+                            boolean areSavedComments, int voteFilter) {
         commentDataSourceFactory = new CommentDataSourceFactory(retrofit, locale, accessToken, username,query, sortType,
-                areSavedComments);
+                areSavedComments, voteFilter);
 
         initialLoadingState = Transformations.switchMap(commentDataSourceFactory.getCommentDataSourceLiveData(),
                 CommentDataSource::getInitialLoadStateLiveData);
@@ -87,9 +87,10 @@ public class CommentViewModel extends ViewModel {
         private String query;
         private SortType sortType;
         private boolean areSavedComments;
+        private final int voteFilter;
 
         public Factory(Retrofit retrofit, Locale locale, String accessToken, String username,
-                       String query, SortType sortType, boolean areSavedComments) {
+                       String query, SortType sortType, boolean areSavedComments, int voteFilter) {
             this.retrofit = retrofit;
             this.locale = locale;
             this.accessToken = accessToken;
@@ -97,12 +98,14 @@ public class CommentViewModel extends ViewModel {
             this.query = query;
             this.sortType = sortType;
             this.areSavedComments = areSavedComments;
+            this.voteFilter = voteFilter;
         }
 
         @NonNull
         @Override
         public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
-            return (T) new CommentViewModel(retrofit, locale, accessToken, username,query, sortType, areSavedComments);
+            return (T) new CommentViewModel(retrofit, locale, accessToken, username, query, sortType,
+                    areSavedComments, voteFilter);
         }
     }
 }

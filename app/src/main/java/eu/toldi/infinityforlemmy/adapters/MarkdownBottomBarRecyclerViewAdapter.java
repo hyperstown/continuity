@@ -31,7 +31,8 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
     public static final int CODE_BLOCK = 9;
     public static final int UPLOAD_IMAGE = 10;
 
-    private static final int ITEM_COUNT = 11;
+    private static final int[] ACTIONS = {UPLOAD_IMAGE, BOLD, ITALIC, LINK, STRIKE_THROUGH,
+            HEADER, ORDERED_LIST, UNORDERED_LIST, SPOILER, QUOTE, CODE_BLOCK};
 
     private CustomThemeWrapper customThemeWrapper;
     private ItemClickListener itemClickListener;
@@ -56,7 +57,7 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if (holder instanceof MarkdownBottomBarItemViewHolder) {
-            switch (position) {
+            switch (ACTIONS[position]) {
                 case BOLD:
                     ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_bold_black_24dp);
                     break;
@@ -91,12 +92,14 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
                     ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_image_24dp);
                     break;
             }
+            holder.itemView.setContentDescription(ACTIONS[position] == UPLOAD_IMAGE
+                    ? holder.itemView.getContext().getString(R.string.upload_image) : null);
         }
     }
 
     @Override
     public int getItemCount() {
-        return ITEM_COUNT;
+        return ACTIONS.length;
     }
 
     public static void bindEditTextWithItemClickListener(Activity activity, EditText commentEditText, int item) {
@@ -296,10 +299,14 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
             imageView = (ImageView) itemView;
             itemView.setOnClickListener(view -> {
                 int position = getBindingAdapterPosition();
-                if (position == UPLOAD_IMAGE) {
+                if (position == RecyclerView.NO_POSITION) {
+                    return;
+                }
+                int action = ACTIONS[position];
+                if (action == UPLOAD_IMAGE) {
                     itemClickListener.onUploadImage();
                 } else {
-                    itemClickListener.onClick(position);
+                    itemClickListener.onClick(action);
                 }
             });
 

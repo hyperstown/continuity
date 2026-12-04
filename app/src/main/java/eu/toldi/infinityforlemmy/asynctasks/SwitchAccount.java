@@ -20,9 +20,18 @@ public class SwitchAccount {
                                      Handler handler, String newAccountName,
                                      SwitchAccountListener switchAccountListener) {
         executor.execute(() -> {
-            redditDataRoomDatabase.accountDao().markAllAccountsNonCurrent();
-            redditDataRoomDatabase.accountDao().markAccountCurrent(newAccountName);
-            Account account = redditDataRoomDatabase.accountDao().getCurrentAccount();
+            Account account = redditDataRoomDatabase.runInTransaction(() -> {
+                Account selected = redditDataRoomDatabase.accountDao().getAccountData(newAccountName);
+                if (selected != null) {
+                    redditDataRoomDatabase.accountDao().markAllAccountsNonCurrent();
+                    redditDataRoomDatabase.accountDao().markAccountCurrent(selected.getAccountName());
+                }
+                return selected;
+            });
+            if (account == null) {
+                handler.post(() -> switchAccountListener.switched(null));
+                return;
+            }
             currentAccountSharedPreferences.edit()
                     .putString(SharedPreferencesUtils.ACCESS_TOKEN, account.getAccessToken())
                     .putString(SharedPreferencesUtils.ACCOUNT_NAME, account.getDisplay_name())

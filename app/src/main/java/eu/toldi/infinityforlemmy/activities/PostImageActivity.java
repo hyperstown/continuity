@@ -384,9 +384,10 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
         });
 
         selectFromLibraryFab.setOnClickListener(view -> {
-            Intent intent = new Intent();
-            intent.setType("image/*");
-            intent.setAction(Intent.ACTION_GET_CONTENT);
+            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            intent.setType("*/*");
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"image/*", "video/*"});
             startActivityForResult(Intent.createChooser(intent, getString(R.string.select_from_gallery)), PICK_IMAGE_REQUEST_CODE);
         });
 
@@ -573,7 +574,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
             }
 
             if (imageUri == null) {
-                Snackbar.make(coordinatorLayout, R.string.select_an_image, Snackbar.LENGTH_SHORT).show();
+                Snackbar.make(coordinatorLayout, R.string.select_media_first, Snackbar.LENGTH_SHORT).show();
                 return true;
             }
 
@@ -602,7 +603,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
             intent.putExtra(SubmitPostService.EXTRA_IS_NSFW, isNSFW);
             intent.putExtra(SubmitPostService.EXTRA_RECEIVE_POST_REPLY_NOTIFICATIONS, receivePostReplyNotificationsSwitchMaterial.isChecked());
             String mimeType = getContentResolver().getType(imageUri);
-            if (mimeType != null && mimeType.contains("gif")) {
+            if (mimeType != null && mimeType.startsWith("video/")) {
                 intent.putExtra(SubmitPostService.EXTRA_POST_TYPE, SubmitPostService.EXTRA_POST_TYPE_VIDEO);
             } else {
                 intent.putExtra(SubmitPostService.EXTRA_POST_TYPE, SubmitPostService.EXTRA_POST_TYPE_IMAGE);
@@ -684,10 +685,10 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
                 Toast.makeText(PostImageActivity.this, R.string.error_getting_image, Toast.LENGTH_LONG).show();
                 return;
             }
-            Utils.uploadImageToReddit(this, mExecutor, mRetrofit,
+            Utils.uploadLemmyImage(this, mExecutor, mRetrofit,
                     mAccessToken, contentEditText, coordinatorLayout, data.getData(), uploadedImages);
         } else if (requestCode == CAPTURE_IMAGE_REQUEST_CODE_2) {
-            Utils.uploadImageToReddit(this, mExecutor, mRetrofit,
+            Utils.uploadLemmyImage(this, mExecutor, mRetrofit,
                     mAccessToken, contentEditText, coordinatorLayout, capturedImageUri, uploadedImages);
         }
     }
@@ -782,7 +783,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
     public void captureImage() {
         Intent pictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         try {
-            capturedImageUri = FileProvider.getUriForFile(this, "eu.toldi.infinityforlemmy.provider",
+            capturedImageUri = FileProvider.getUriForFile(this, getPackageName() + ".provider",
                     File.createTempFile("captured_image", ".jpg", getExternalFilesDir(Environment.DIRECTORY_PICTURES)));
             pictureIntent.putExtra(MediaStore.EXTRA_OUTPUT, capturedImageUri);
             startActivityForResult(pictureIntent, CAPTURE_IMAGE_REQUEST_CODE_2);

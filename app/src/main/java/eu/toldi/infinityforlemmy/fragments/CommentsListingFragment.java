@@ -64,6 +64,7 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
     public static final String EXTRA_ACCESS_TOKEN = "EAT";
     public static final String EXTRA_ACCOUNT_NAME = "EAN";
     public static final String EXTRA_ARE_SAVED_COMMENTS = "EISC";
+    public static final String EXTRA_VOTE_FILTER = "vote_filter";
 
     @BindView(R.id.coordinator_layout_comments_listing_fragment)
     CoordinatorLayout mCoordinatorLayout;
@@ -297,7 +298,7 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
 
             factory = new CommentViewModel.Factory(mRetrofit.getRetrofit(),
                     resources.getConfiguration().locale, mAccessToken, username, query,sortType,
-                    getArguments().getBoolean(EXTRA_ARE_SAVED_COMMENTS));
+                    getArguments().getBoolean(EXTRA_ARE_SAVED_COMMENTS), getArguments().getInt(EXTRA_VOTE_FILTER));
 
 
             mCommentViewModel = new ViewModelProvider(this, factory).get(CommentViewModel.class);

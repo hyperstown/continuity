@@ -32,6 +32,7 @@ public class CommentDataSource extends PageKeyedDataSource<Integer, Comment> {
     private String query;
     private SortType sortType;
     private boolean areSavedComments;
+    private final int voteFilter;
 
     private MutableLiveData<NetworkState> paginationNetworkStateLiveData;
     private MutableLiveData<NetworkState> initialLoadStateLiveData;
@@ -41,7 +42,7 @@ public class CommentDataSource extends PageKeyedDataSource<Integer, Comment> {
     private LoadCallback<Integer, Comment> callback;
 
     CommentDataSource(Retrofit retrofit, Locale locale, @Nullable String accessToken, String username,
-                      String query,SortType sortType, boolean areSavedComments) {
+                      String query, SortType sortType, boolean areSavedComments, int voteFilter) {
         this.retrofit = retrofit;
         this.locale = locale;
         this.accessToken = accessToken;
@@ -49,6 +50,7 @@ public class CommentDataSource extends PageKeyedDataSource<Integer, Comment> {
         this.query = query;
         this.sortType = sortType;
         this.areSavedComments = areSavedComments;
+        this.voteFilter = voteFilter;
         paginationNetworkStateLiveData = new MutableLiveData<>();
         initialLoadStateLiveData = new MutableLiveData<>();
         hasPostLiveData = new MutableLiveData<>();
@@ -71,29 +73,33 @@ public class CommentDataSource extends PageKeyedDataSource<Integer, Comment> {
     }
 
     @Override
-public void loadInitial(@NonNull LoadInitialParams<Integer> params, @NonNull LoadInitialCallback<Integer, Comment> callback) {
-    updateNetworkState(initialLoadStateLiveData, NetworkState.LOADING);
-    LemmyAPI api = retrofit.create(LemmyAPI.class);
-    if (query != null && !query.isEmpty()) {
-        fetchComments(api.search(query, null, null, null,"Comments", sortType.getType().value,"All",1, 25, accessToken), callback, true);
-    } else {
-        fetchComments(api.getUserComments(username, sortType.getType().value, 1, 25, areSavedComments, accessToken), callback, true);
+    public void loadInitial(@NonNull LoadInitialParams<Integer> params, @NonNull LoadInitialCallback<Integer, Comment> callback) {
+        updateNetworkState(initialLoadStateLiveData, NetworkState.LOADING);
+        fetchComments(commentsRequest(1), callback, true, 1);
     }
-}
 
-@Override
-public void loadAfter(@NonNull LoadParams<Integer> params, @NonNull LoadCallback<Integer, Comment> callback) {
-    this.params = params;
-    updateNetworkState(paginationNetworkStateLiveData, NetworkState.LOADING);
-    LemmyAPI api = retrofit.create(LemmyAPI.class);
-    if (query != null && !query.isEmpty()) {
-        fetchComments(api.search(query, null, null, null,"Comments", sortType.getType().value,"All",params.key, 25, accessToken), callback, false);
-    } else {
-        fetchComments(api.getUserComments(username, sortType.getType().value, params.key, 25, areSavedComments, accessToken), callback, false);
+    @Override
+    public void loadAfter(@NonNull LoadParams<Integer> params, @NonNull LoadCallback<Integer, Comment> callback) {
+        this.params = params;
+        this.callback = callback;
+        updateNetworkState(paginationNetworkStateLiveData, NetworkState.LOADING);
+        fetchComments(commentsRequest(params.key), callback, false, params.key);
     }
-}
 
-private void fetchComments(Call<String> call, Object callback, boolean isInitialLoad) {
+    private Call<String> commentsRequest(int page) {
+        LemmyAPI api = retrofit.create(LemmyAPI.class);
+        String sort = sortType.getType().value;
+        if (voteFilter != 0) {
+            return api.getVotedComments("All", sort, page, 25, voteFilter > 0 ? true : null,
+                    voteFilter < 0 ? true : null, "Bearer " + accessToken);
+        }
+        if (query != null && !query.isEmpty()) {
+            return api.search(query, null, null, null, "Comments", sort, "All", page, 25, accessToken);
+        }
+        return api.getUserComments(username, sort, page, 25, areSavedComments, accessToken);
+    }
+
+private void fetchComments(Call<String> call, Object callback, boolean isInitialLoad, int requestedPage) {
     call.enqueue(new Callback<String>() {
         @Override
         public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
@@ -106,7 +112,8 @@ private void fetchComments(Call<String> call, Object callback, boolean isInitial
                             ((LoadInitialCallback<Integer, Comment>) callback).onResult(comments, null, comments.isEmpty() ? null : 2);
                             hasPostLiveData.postValue(!comments.isEmpty());
                         } else {
-                            ((LoadCallback<Integer, Comment>) callback).onResult(comments, page);
+                            Integer nextPage = voteFilter != 0 ? (comments.isEmpty() ? null : requestedPage + 1) : page;
+                            ((LoadCallback<Integer, Comment>) callback).onResult(comments, nextPage);
                         }
                         updateNetworkState(isInitialLoad ? initialLoadStateLiveData : paginationNetworkStateLiveData, NetworkState.LOADED);
                     }

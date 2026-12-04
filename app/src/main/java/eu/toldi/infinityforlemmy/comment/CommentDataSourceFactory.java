@@ -18,13 +18,14 @@ class CommentDataSourceFactory extends DataSource.Factory {
     private String query;
     private SortType sortType;
     private boolean areSavedComments;
+    private final int voteFilter;
 
     private CommentDataSource commentDataSource;
     private MutableLiveData<CommentDataSource> commentDataSourceLiveData;
 
     CommentDataSourceFactory(Retrofit retrofit, Locale locale, @Nullable String accessToken,
                              String username,String query, SortType sortType,
-                             boolean areSavedComments) {
+                             boolean areSavedComments, int voteFilter) {
         this.retrofit = retrofit;
         this.locale = locale;
         this.accessToken = accessToken;
@@ -32,6 +33,7 @@ class CommentDataSourceFactory extends DataSource.Factory {
         this.query = query;
         this.sortType = sortType;
         this.areSavedComments = areSavedComments;
+        this.voteFilter = voteFilter;
         commentDataSourceLiveData = new MutableLiveData<>();
     }
 
@@ -39,7 +41,7 @@ class CommentDataSourceFactory extends DataSource.Factory {
     @Override
     public DataSource create() {
         commentDataSource = new CommentDataSource(retrofit, locale, accessToken, username, query,
-                sortType, areSavedComments);
+                sortType, areSavedComments, voteFilter);
         commentDataSourceLiveData.postValue(commentDataSource);
         return commentDataSource;
     }

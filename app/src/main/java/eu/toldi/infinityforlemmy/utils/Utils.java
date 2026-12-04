@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.database.Cursor;
-import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
@@ -33,7 +32,6 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.text.HtmlCompat;
 
-import com.bumptech.glide.Glide;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputLayout;
@@ -41,14 +39,12 @@ import com.google.android.material.textfield.TextInputLayout;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.xmlpull.v1.XmlPullParserException;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -361,60 +357,63 @@ public final class Utils {
         return drawable;
     }
 
-    public static void uploadImageToReddit(Context context, Executor executor, RetrofitHolder retrofit,
-                                           String accessToken, EditText editText,
-                                           CoordinatorLayout coordinatorLayout, Uri imageUri,
-                                           ArrayList<UploadedImage> uploadedImages) {
+    public static void uploadLemmyImage(Context context, Executor executor, RetrofitHolder retrofit,
+                                        String accessToken, EditText editText, CoordinatorLayout coordinatorLayout,
+                                        Uri uri, ArrayList<UploadedImage> uploadedImages) {
+        uploadLemmyImage(context, executor, retrofit.getRetrofit(), accessToken, editText, coordinatorLayout,
+                uri, uploadedImages);
+    }
+
+    public static void uploadLemmyImage(Context context, Executor executor, retrofit2.Retrofit retrofit,
+                                        String accessToken, EditText editText, CoordinatorLayout coordinatorLayout,
+                                        Uri uri, ArrayList<UploadedImage> uploadedImages) {
+        if (accessToken == null || uri == null) {
+            Toast.makeText(context, R.string.upload_image_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
         Toast.makeText(context, R.string.uploading_image, Toast.LENGTH_SHORT).show();
-        Handler handler = new Handler();
+        Handler handler = new Handler(android.os.Looper.getMainLooper());
         executor.execute(() -> {
             try {
-                Bitmap bitmap = Glide.with(context).asBitmap().load(imageUri).submit().get();
-                String imageUrlOrError = UploadImageUtils.uploadImage(retrofit, accessToken, bitmap);
+                String url = LemmyMediaUploader.upload(retrofit, accessToken, context.getContentResolver(), uri, false);
+                String filename = getFileName(context, uri);
+                String alt = filename == null ? context.getString(R.string.image) : filename;
                 handler.post(() -> {
-                    if (imageUrlOrError != null && !imageUrlOrError.startsWith("Error: ")) {
-                        String fileName = Utils.getFileName(context, imageUri);
-                        if (fileName == null) {
-                            fileName = imageUrlOrError;
-                        }
-                        uploadedImages.add(new UploadedImage(fileName, imageUrlOrError));
-
-                        int start = Math.max(editText.getSelectionStart(), 0);
-                        int end = Math.max(editText.getSelectionEnd(), 0);
-                        editText.getText().replace(Math.min(start, end), Math.max(start, end),
-                                "![" + fileName + "](" + imageUrlOrError + ")",
-                                0, "![]()".length() + fileName.length() + imageUrlOrError.length());
-                        Snackbar.make(coordinatorLayout, R.string.upload_image_success, Snackbar.LENGTH_LONG).show();
-                    } else {
-                        Toast.makeText(context, R.string.upload_image_failed, Toast.LENGTH_LONG).show();
+                    if (context instanceof Activity && (((Activity) context).isFinishing() || ((Activity) context).isDestroyed())) {
+                        return;
                     }
+                    UploadedImage image = new UploadedImage(alt, url);
+                    uploadedImages.add(image);
+                    insertUploadedImage(editText, image);
+                    Snackbar.make(coordinatorLayout, R.string.upload_image_success, Snackbar.LENGTH_LONG).show();
                 });
-            } catch (ExecutionException | InterruptedException e) {
-                e.printStackTrace();
-                handler.post(() -> Toast.makeText(context, R.string.get_image_bitmap_failed, Toast.LENGTH_LONG).show());
-            } catch (XmlPullParserException | JSONException | IOException e) {
-                e.printStackTrace();
-                handler.post(() -> Toast.makeText(context, R.string.error_processing_image, Toast.LENGTH_LONG).show());
+            } catch (IOException | JSONException | SecurityException error) {
+                handler.post(() -> Toast.makeText(context, R.string.upload_image_failed, Toast.LENGTH_LONG).show());
             }
         });
     }
 
+    public static void insertUploadedImage(EditText editor, UploadedImage image) {
+        int start = Math.max(editor.getSelectionStart(), 0);
+        int end = Math.max(editor.getSelectionEnd(), 0);
+        String alt = image.imageName.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]");
+        editor.getText().replace(Math.min(start, end), Math.max(start, end),
+                "![" + alt + "](<" + image.imageUrl + ">)");
+    }
+
     @Nullable
     public static String getFileName(Context context, Uri uri) {
-        ContentResolver contentResolver = context.getContentResolver();
-        if (contentResolver != null) {
-            Cursor cursor = contentResolver.query(uri, null, null, null, null);
-            if (cursor != null) {
-                int nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                cursor.moveToFirst();
-                String fileName = cursor.getString(nameIndex);
-                if (fileName != null && fileName.contains(".")) {
-                    fileName = fileName.substring(0, fileName.lastIndexOf('.'));
+        try (Cursor cursor = context.getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (column >= 0) {
+                    String name = cursor.getString(column);
+                    int extension = name == null ? -1 : name.lastIndexOf('.');
+                    return extension > 0 ? name.substring(0, extension) : name;
                 }
-                return fileName;
             }
         }
-
         return null;
     }
 

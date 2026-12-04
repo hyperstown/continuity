@@ -77,6 +77,8 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
     private String mAccountQualifiedName;
     private PostLayoutBottomSheetFragment postLayoutBottomSheetFragment;
     private ActivityAccountSavedThingBinding binding;
+    static final String EXTRA_VOTE_FILTER = "vote_filter";
+    private int voteFilter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -114,6 +116,10 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
         }
 
         setSupportActionBar(binding.accountSavedThingToolbar);
+        voteFilter = getIntent().getIntExtra(EXTRA_VOTE_FILTER, 0);
+        if (voteFilter != 0) {
+            setTitle(voteFilter > 0 ? R.string.upvoted : R.string.downvoted);
+        }
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         setToolbarGoToTop(binding.accountSavedThingToolbar);
 
@@ -284,7 +290,8 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
                 Bundle bundle = new Bundle();
                 bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostPagingSource.TYPE_USER);
                 bundle.putString(PostFragment.EXTRA_USER_NAME, mAccountQualifiedName);
-                bundle.putString(PostFragment.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_SAVED);
+                bundle.putString(PostFragment.EXTRA_USER_WHERE, voteFilter == 0 ? PostPagingSource.USER_WHERE_SAVED
+                        : voteFilter > 0 ? PostPagingSource.USER_WHERE_UPVOTED : PostPagingSource.USER_WHERE_DOWNVOTED);
                 bundle.putString(PostFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
                 bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountQualifiedName);
                 bundle.putBoolean(PostFragment.EXTRA_DISABLE_READ_POSTS, true);
@@ -296,7 +303,8 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
             bundle.putString(CommentsListingFragment.EXTRA_USERNAME, mAccountQualifiedName);
             bundle.putString(CommentsListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
             bundle.putString(CommentsListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-            bundle.putBoolean(CommentsListingFragment.EXTRA_ARE_SAVED_COMMENTS, true);
+            bundle.putBoolean(CommentsListingFragment.EXTRA_ARE_SAVED_COMMENTS, voteFilter == 0);
+            bundle.putInt(CommentsListingFragment.EXTRA_VOTE_FILTER, voteFilter);
             fragment.setArguments(bundle);
             return fragment;
         }
