@@ -48,13 +48,24 @@ fi
 
 script=$(realpath -- "$0")
 project=$(dirname -- "$(dirname -- "$script")")
+avd_home=$(realpath -m -- "${ANDROID_AVD_HOME:-$HOME/.android/avd}")
+avd_parent=$avd_home
+while [[ ! -e $avd_parent ]]; do
+    avd_parent=$(dirname -- "$avd_parent")
+done
+case $(stat -f -c %T -- "$avd_parent") in
+    tmpfs|ramfs)
+        printf 'Emulator storage must be on disk. Set ANDROID_AVD_HOME to a disk-backed directory.\n' >&2
+        exit 75
+        ;;
+esac
 exec systemd-run --user --wait --pipe --collect --expand-environment=no \
     --unit=continuity-heavy-work \
     --working-directory="$project" \
     --property=MemoryHigh=2304M --property=MemoryMax=3G --property=MemorySwapMax=256M \
     --property=OOMPolicy=kill --property=CPUQuota=150% --property=TimeoutStopSec=10s \
     --setenv="ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}" \
-    --setenv="ANDROID_AVD_HOME=${ANDROID_AVD_HOME:-$HOME/.android/avd}" \
+    --setenv="ANDROID_AVD_HOME=$avd_home" \
     --setenv="GRADLE_USER_HOME=${GRADLE_USER_HOME:-$HOME/.gradle}" \
     --setenv="JAVA_HOME=${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}" \
     bash "$script" --in-service "$@"
