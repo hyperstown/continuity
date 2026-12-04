@@ -9,8 +9,9 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
@@ -72,6 +73,10 @@ public class PostFilter implements Parcelable {
     public boolean containVideoType = true;
     @ColumnInfo(name = "contain_gallery_type")
     public boolean containGalleryType = true;
+    @Ignore
+    private final List<String> mergedExclusionPatterns = new ArrayList<>();
+    @Ignore
+    private final List<String> mergedInclusionPatterns = new ArrayList<>();
 
     public PostFilter() {
 
@@ -104,6 +109,8 @@ public class PostFilter implements Parcelable {
         containGifType = in.readByte() != 0;
         containVideoType = in.readByte() != 0;
         containGalleryType = in.readByte() != 0;
+        in.readStringList(mergedExclusionPatterns);
+        in.readStringList(mergedInclusionPatterns);
     }
 
     public static final Creator<PostFilter> CREATOR = new Creator<PostFilter>() {
@@ -164,25 +171,11 @@ public class PostFilter implements Parcelable {
         if (!postFilter.containGalleryType && post.getPostType() == Post.GALLERY_TYPE) {
             return false;
         }
-        if (postFilter.postTitleExcludesRegex != null && !postFilter.postTitleExcludesRegex.equals("")) {
-            try {
-                Pattern pattern = Pattern.compile(postFilter.postTitleExcludesRegex);
-                Matcher matcher = pattern.matcher(post.getTitle());
-                if (matcher.find()) {
-                    return false;
-                }
-            } catch (PatternSyntaxException ignore) {}
-        }
-        if (postFilter.postTitleContainsRegex != null && !postFilter.postTitleContainsRegex.equals("")) {
-            try {
-                Pattern pattern = Pattern.compile(postFilter.postTitleContainsRegex);
-                Matcher matcher = pattern.matcher(post.getTitle());
-                if (!matcher.find()) {
-                    return false;
-                }
-            } catch (PatternSyntaxException e) {
-                e.printStackTrace();
-            }
+        if (matchesAnyTitlePattern(post.getTitle(), patterns(postFilter.mergedExclusionPatterns,
+                postFilter.postTitleExcludesRegex), false)
+                || !matchesAnyTitlePattern(post.getTitle(), patterns(postFilter.mergedInclusionPatterns,
+                postFilter.postTitleContainsRegex), true)) {
+            return false;
         }
         if (postFilter.postTitleExcludesStrings != null && !postFilter.postTitleExcludesStrings.equals("")) {
             String[] titles = postFilter.postTitleExcludesStrings.split(",", 0);
@@ -249,6 +242,23 @@ public class PostFilter implements Parcelable {
         return true;
     }
 
+    private static List<String> patterns(List<String> merged, String single) {
+        if (!merged.isEmpty()) return merged;
+        return single == null || single.isEmpty() ? Collections.emptyList() : Collections.singletonList(single);
+    }
+
+    private static boolean matchesAnyTitlePattern(String title, List<String> patterns, boolean noValidPatterns) {
+        for (String pattern : patterns) {
+            try {
+                if (Pattern.compile(pattern).matcher(title).find()) return true;
+                noValidPatterns = false;
+            } catch (PatternSyntaxException ignored) {
+                // Invalid saved patterns are ignored until the user edits them.
+            }
+        }
+        return noValidPatterns;
+    }
+
     public static PostFilter mergePostFilter(List<PostFilter> postFilterList) {
         if (postFilterList.size() == 1) {
             return postFilterList.get(0);
@@ -267,13 +277,8 @@ public class PostFilter implements Parcelable {
             postFilter.onlyNSFW = p.onlyNSFW ? p.onlyNSFW : postFilter.onlyNSFW;
             postFilter.onlySpoiler = p.onlySpoiler ? p.onlySpoiler : postFilter.onlySpoiler;
 
-            if (p.postTitleExcludesRegex != null && !p.postTitleExcludesRegex.equals("")) {
-                postFilter.postTitleExcludesRegex = p.postTitleExcludesRegex;
-            }
-
-            if (p.postTitleContainsRegex != null && !p.postTitleContainsRegex.equals("")) {
-                postFilter.postTitleContainsRegex = p.postTitleContainsRegex;
-            }
+            postFilter.mergedExclusionPatterns.addAll(patterns(p.mergedExclusionPatterns, p.postTitleExcludesRegex));
+            postFilter.mergedInclusionPatterns.addAll(patterns(p.mergedInclusionPatterns, p.postTitleContainsRegex));
 
             if (p.postTitleExcludesStrings != null && !p.postTitleExcludesStrings.equals("")) {
                 stringBuilder = new StringBuilder(postFilter.postTitleExcludesStrings == null ? "" : postFilter.postTitleExcludesStrings);
@@ -367,5 +372,7 @@ public class PostFilter implements Parcelable {
         parcel.writeByte((byte) (containGifType ? 1 : 0));
         parcel.writeByte((byte) (containVideoType ? 1 : 0));
         parcel.writeByte((byte) (containGalleryType ? 1 : 0));
+        parcel.writeStringList(mergedExclusionPatterns);
+        parcel.writeStringList(mergedInclusionPatterns);
     }
 }
