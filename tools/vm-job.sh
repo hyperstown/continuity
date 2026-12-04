@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+memory_limit=3221225472
+swap_limit=268435456
+
 memory_available() {
     awk '/^MemAvailable:/ { print $2 }' /proc/meminfo
 }
@@ -16,7 +19,7 @@ watch_desktop() {
             (( consecutive += 1 ))
             if (( consecutive >= 3 )); then
                 printf 'Stopping the Continuity job because the VM is under memory pressure.\n' >&2
-                kill -TERM "$job_pid" 2>/dev/null || true
+                kill -TERM "$$"
                 return
             fi
         else
@@ -28,6 +31,15 @@ watch_desktop() {
 
 if [[ ${1:-} == --in-service ]]; then
     shift
+    cgroup=$(sed -n 's/^0:://p' /proc/self/cgroup)
+    limits=/sys/fs/cgroup$cgroup
+    if [[ ${cgroup##*/} != continuity-heavy-work.service ||
+        ! -r $limits/memory.max || ! -r $limits/memory.swap.max ||
+        $(<"$limits/memory.max") != "$memory_limit" ||
+        $(<"$limits/memory.swap.max") != "$swap_limit" ]]; then
+        printf 'The Continuity service does not have the required memory and swap limits.\n' >&2
+        exit 75
+    fi
     "$@" &
     job_pid=$!
     watch_desktop "$job_pid" &
@@ -62,7 +74,7 @@ esac
 exec systemd-run --user --wait --pipe --collect --expand-environment=no \
     --unit=continuity-heavy-work \
     --working-directory="$project" \
-    --property=MemoryHigh=2304M --property=MemoryMax=3G --property=MemorySwapMax=256M \
+    --property=MemoryHigh=2304M --property="MemoryMax=$memory_limit" --property="MemorySwapMax=$swap_limit" \
     --property=OOMPolicy=kill --property=CPUQuota=150% --property=TimeoutStopSec=10s \
     --setenv="ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}" \
     --setenv="ANDROID_AVD_HOME=$avd_home" \
