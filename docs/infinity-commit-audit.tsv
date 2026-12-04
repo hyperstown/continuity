@@ -389,7 +389,7 @@ c50a4f84441163ed5f345303c9752e1791933925	Review	Fix theme issues in CustomAlert.
 a2da38e65013720af2f18fd214f956d2e19573b4	Review	Try fixing issues with inconsistent data in CommentsRecyclerViewAdapter.	1	Potentially reusable or mixed change. Patch-level decision pending.
 1b49397c79c1b7055660cf11ee88ddba2410b851	Review	Fix build error in RestoreSettings.	1	Potentially reusable or mixed change. Patch-level decision pending.
 9d39ba1b0896ba4e6b85715c6d9110fb48c06217	Review	Close FileOutputStream in code (#1897)	1	Potentially reusable or mixed change. Patch-level decision pending.
-32a40c15111b33fab4102e1280ca0300e58211ee	Review	Fix issues in PostFilter that only the last regex field got saved in the merged post filter.	1	Potentially reusable or mixed change. Patch-level decision pending.
+32a40c15111b33fab4102e1280ca0300e58211ee	Ported	Fix issues in PostFilter that only the last regex field got saved in the merged post filter.	1	Preserve every merged title regex in 640eb81e
 2935662d1b31f726db600d47adbd78654fd51013	Review	Fix mute option not remembered. Rename Remember Muting Option in Post Feed to Remember Mute. The mute option will be saved across the app now.	21	Potentially reusable or mixed change. Patch-level decision pending.
 13fdf9c5122427c6b5ec9958173bac3f79146a25	Review	v8.1.3 again (#1896)	19	Potentially reusable or mixed change. Patch-level decision pending.
 71e343beb0a3bef1c0b56ebfe9460d7a9ee521ed	Review	Fix UI issues related to insets in ViewVideoActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -466,7 +466,7 @@ e3f9e470de4f5de53a8a8928a77e4eeee8a7be7b	Review	Start implementing locking toolb
 b991c31b1b4ff96b5213eda5acf9a370a0b45c51	Review	Fix theme issues in AppTheme.	5	Potentially reusable or mixed change. Patch-level decision pending.
 69b4ea34ffdbddcc7f764ce27eef028a01b75b9f	Upstream metadata	Version 8.1.0-beta2.	1	Verified that the patch only changes Infinity versionCode or versionName
 f7d83948b71afce01e7a3ade529f805c09bcb36c	Reddit-related	Fix NullPointerException in EditMultiRedditActivity.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-1fba837dc0a8ecf42794e67935aae15ae3e03713	Review	Fix NullPointerException in PostCommentSortTypeBottomSheetFragment.	1	Potentially reusable or mixed change. Patch-level decision pending.
+1fba837dc0a8ecf42794e67935aae15ae3e03713	Ported	Fix NullPointerException in PostCommentSortTypeBottomSheetFragment.	1	Accept missing sort state in 640eb81e
 c8ebe175f0a1f61d86063a1f936fb1181641c279	Review	Fix compose theming issues.	3	Potentially reusable or mixed change. Patch-level decision pending.
 90e30608c7e2422b97fbcef9ccccdefb58e78b33	Upstream metadata	Version 8.1.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 5033f5721c498b0b50b3fa62098357b6318d5d01	Covered	Correct fab onclick in MainActivity.	1	MainActivity already uses the configured FAB action

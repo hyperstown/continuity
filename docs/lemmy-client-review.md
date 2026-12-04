@@ -61,7 +61,17 @@ at those shared hunks before they can be ruled out.
 | Build and palette | The initial port brought across AGP, Gradle, compatible library updates, and dark and AMOLED color values. |
 | Sharing and media | Ported shared-link titles, video screen timeout, GIF and bitmap stream cleanup, and media-download response cleanup. Continuity’s media shares use its Lemmy composer. |
 | Paging | Adopted the independent page result used by Infinity to avoid retaining a mutable list view. Post lists use Lemmy’s API and local filters. |
+| Filters and sorting | Merged title filters keep every configured pattern. The comment sort picker handles missing sort state. |
 | Account notifications | Continuity already handles account-aware routing for reply notifications. Infinity’s Reddit Mod Mail implementation uses a different server API. |
 | Video tracks | Continuity already checks that a second audio track exists before selecting it. |
 | Newer Android changes | Target SDK, insets, storage, and background scheduling changes need their respective platform tests. The Android 17 phone emulator exceeded the development VM’s memory budget. |
 | Larger refactors | Media3 upgrades, binding migration, post-detail state management, and UI restructuring need a file-level review of their dependencies and Lemmy behavior. |
+
+## Verification
+
+The December 4 debug build passed the guarded Gradle build. The compiled client
+passed local HTTP checks for scoped sign-in, a custom instance port, hide and
+unhide, media description serialization, the vote filter, and replies, mentions,
+and private messages. The memory guard stopped both Android 6 emulator runs
+during installation. Those HTTP checks do not cover the Android UI or
+notification delivery.
