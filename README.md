@@ -29,6 +29,23 @@ On Linux with a systemd user session, use `./tools/vm-job.sh ./gradlew
 :app:assembleDebug` to build in a memory-limited service. The same runner can
 launch the Android emulator after the build finishes.
 
+### Release signing
+
+Build the release variant with `./gradlew :app:assembleRelease`. On Linux,
+maintainers can sign it using Android SDK Build Tools and the desktop Secret
+Service (Python GObject and its Secret bindings).
+
+```sh
+./scripts/sign-continuity.py sign app/build/outputs/apk/release/app-release-unsigned.apk Continuity.apk
+```
+
+The signing helper uses the `continuity-release` alias in
+`~/.local/share/continuity/signing/continuity-release.p12`. Its password is in
+the desktop keyring under **Continuity Android release signing**. Back up
+both before replacing the development machine. The `init` command creates a
+new identity for a first release. To sign updates from another machine,
+restore the existing identity.
+
 ## Credits and license
 
 Continuity is a fork of [Eternity](https://codeberg.org/Bazsalanszky/Eternity),

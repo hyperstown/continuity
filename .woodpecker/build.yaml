@@ -1,15 +1,13 @@
 steps:
   build:
-    image: alvrme/alpine-android:android-34-jdk17
+    image: alvrme/alpine-android:android-35-jdk17
     commands:
       - apk add --no-cache python3
       - ./gradlew :app:assembleRelease
-    when:
-      path: [ app/**, build.gradle ]
   sign:
-    image: alvrme/alpine-android:android-34-jdk17
+    image: alvrme/alpine-android:android-35-jdk17
     commands:
-      - ./scripts/apk-sign.sh Eternity-signed.apk app/build/outputs/apk/release/app-release-unsigned.apk
+      - ./scripts/apk-sign.sh Continuity-signed.apk app/build/outputs/apk/release/app-release-unsigned.apk
     secrets: [ APK_KS_PASS, APK_KS, APK_KS_ALIAS ]
     when:
       event: [ tag ]
@@ -18,7 +16,7 @@ steps:
     settings:
       base_url: https://codeberg.org
       files:
-        - Eternity-signed.apk
+        - Continuity-signed.apk
       api_key:
         from_secret: GITEA_ACCESS_TOKEN
       target: main
