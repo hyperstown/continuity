@@ -1228,6 +1228,13 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.open_moderation) {
+            Intent moderation = new Intent(this, ModerationActivity.class);
+            if (communityId <= 0) return true;
+            moderation.putExtra("community", communityId);
+            startActivity(moderation);
+            return true;
+        }
         int itemId = item.getItemId();
         if (itemId == android.R.id.home) {
             finish();

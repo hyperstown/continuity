@@ -1301,4 +1301,17 @@
     <string name="registration_closed">Registration is closed on this instance.</string>
     <string name="registration_failed">Registration failed. Check your details and try again.</string>
     <string name="registration_required">Required by this instance</string>
+    <string name="moderation">Moderation</string>
+    <string name="moderation_posts">Post reports</string>
+    <string name="moderation_comments">Comment reports</string>
+    <string name="moderation_messages">Private message reports</string>
+    <string name="moderation_log">Moderation log</string>
+    <string name="moderation_unresolved">Unresolved only</string>
+    <string name="moderation_retry">Could not load moderation data. Tap to retry.</string>
+    <string name="moderation_empty">No entries</string>
+    <string name="previous_page">Previous page</string>
+    <string name="next_page">Next page</string>
+    <string name="reopen_report">Reopen report</string>
+    <string name="resolve_report">Resolve report</string>
+    <string name="open_reported_post">Open post</string>
 </resources>

@@ -266,6 +266,11 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.open_moderation) {
+            Intent moderation = new Intent(this, ModerationActivity.class);
+            startActivity(moderation);
+            return true;
+        }
         if (item.getItemId() == R.id.action_refresh_inbox_activity) {
             if (sectionsPagerAdapter != null) {
                 sectionsPagerAdapter.refresh();

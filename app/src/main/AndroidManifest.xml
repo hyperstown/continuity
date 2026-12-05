@@ -266,6 +266,11 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/PreferenceActivityTheme" />
         <activity
+            android:name=".activities.ModerationActivity"
+            android:exported="false"
+            android:label="@string/moderation"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
             android:name=".activities.InboxActivity"
             android:label="@string/view_message_activity_label"
             android:parentActivityName=".activities.MainActivity"
