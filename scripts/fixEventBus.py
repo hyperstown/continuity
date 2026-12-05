@@ -20,13 +20,4 @@ def rearrange(filename):
         file.write(sorted_content)
 
 
-# Project root relative to the script
-project_root = __file__[:-len('/scripts/fixEventBus.py')]
-
-path = './build/generated/ap_generated_sources/release/out/eu/toldi/infinityforlemmy/EventBusIndex.java'
-
-# Print the path to the file to stderr
-print(path, file=sys.stderr)
-
-# Call the function with the path to EventBusIndex.java
-rearrange(path)
+rearrange(sys.argv[1])

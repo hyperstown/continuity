@@ -80,3 +80,7 @@
 -keepclassmembers,allowobfuscation class * {
   @com.google.gson.annotations.SerializedName <fields>;
 }
+
+# Lemmy request bodies and response counts are serialized by field name with Gson.
+-keepclassmembers class eu.toldi.infinityforlemmy.dto.** { <fields>; }
+-keepclassmembers class eu.toldi.infinityforlemmy.message.MessageCount { <fields>; }

@@ -109,24 +109,21 @@ android {
     namespace 'eu.toldi.infinityforlemmy'
 
 
-    task rearrangeClass(type: Exec) {
-        commandLine 'python3', '../scripts/fixEventBus.py'
-    }
-
-    applicationVariants.all { variant ->
-        if (variant.name == 'release') {
-            task("compileSingleFile${variant.name.capitalize()}", type: JavaCompile, dependsOn: rearrangeClass) {
-                def filePath = project.rootDir.absolutePath + '/app/build/generated/ap_generated_sources/release/out/eu/toldi/infinityforlemmy/'
-                source = files(filePath)
-                includes = ["**/EventBusIndex.java"]
-                classpath = variant.getCompileClasspath() + files(project.rootDir.absolutePath + '/app/build/intermediates/javac/release/classes')
-                destinationDir = file("$buildDir/intermediates/javac/release/classes")
-            }
-
-            tasks.withType(JavaCompile).all { task ->
-                if (task.name == 'compileReleaseJavaWithJavac') {
-                    task.finalizedBy "compileSingleFile${variant.name.capitalize()}"
-                }
+    // Keep EventBus subscriber order reproducible before AGP consumes the compiled classes.
+    tasks.withType(JavaCompile).configureEach { compile ->
+        if (compile.name == 'compileReleaseJavaWithJavac') {
+            def sorter = rootProject.file('scripts/fixEventBus.py')
+            inputs.file(sorter)
+            doLast {
+                def index = compile.options.generatedSourceOutputDirectory.get().file(
+                    'eu/toldi/infinityforlemmy/EventBusIndex.java').asFile
+                project.exec { commandLine 'python3', sorter, index }
+                def classes = compile.destinationDirectory.get().asFile
+                def dependencies = files(classes, compile.classpath, android.bootClasspath)
+                def javac = javax.tools.ToolProvider.systemJavaCompiler
+                int result = javac.run(null, null, null, '-proc:none', '--release', '11',
+                    '-classpath', dependencies.asPath, '-d', classes.path, index.path)
+                if (result != 0) throw new GradleException('Could not compile the sorted EventBus index')
             }
         }
     }
