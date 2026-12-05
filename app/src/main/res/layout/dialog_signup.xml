@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="20dp" android:orientation="vertical">
+        <TextView android:id="@+id/signup_instance" android:textStyle="bold"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/signup_rules" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:textIsSelectable="true" />
+        <EditText android:id="@+id/signup_username" android:hint="@string/user_username"
+            android:inputType="textNoSuggestions" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/signup_email" android:hint="@string/registration_email"
+            android:inputType="textEmailAddress" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/signup_password" android:hint="@string/user_password"
+            android:inputType="textPassword" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/signup_confirm" android:hint="@string/registration_confirm_password"
+            android:inputType="textPassword" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <EditText android:id="@+id/signup_answer" android:hint="@string/registration_application"
+            android:inputType="textMultiLine" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <ImageView android:id="@+id/signup_image" android:layout_width="match_parent"
+            android:layout_height="88dp" android:contentDescription="@string/registration_challenge" />
+        <EditText android:id="@+id/signup_captcha" android:hint="@string/registration_challenge"
+            android:inputType="textVisiblePassword" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/signup_status" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
+        <Button android:id="@+id/signup_submit" android:text="@string/register_on_instance"
+            android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <Button android:id="@+id/signup_website" android:text="@string/registration_on_website"
+            style="?android:attr/borderlessButtonStyle" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </LinearLayout>
+</ScrollView>

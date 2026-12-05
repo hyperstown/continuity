@@ -47,6 +47,12 @@ import retrofit2.http.Query;
 
 public interface LemmyAPI {
     @Headers("Content-Type: application/json")
+    @POST("api/v3/user/register")
+    Call<String> register(@Body java.util.Map<String, Object> form);
+
+    @GET("api/v3/user/get_captcha")
+    Call<String> getCaptcha();
+
     @POST("api/v3/user/login")
     Call<String> userLogin(@Body AccountLoginDTO params);
 

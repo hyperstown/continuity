@@ -117,6 +117,13 @@
                 android:layout_height="wrap_content"
                 android:text="@string/user_login" />
 
+            <Button
+                android:id="@+id/register_on_instance"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/register_on_instance" />
+
             <ProgressBar
                 android:id="@+id/login_progress"
                 style="?android:attr/progressBarStyle"

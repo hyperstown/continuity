@@ -178,17 +178,30 @@ public class LoginActivity extends BaseActivity {
 
 
         loginButton.setOnClickListener(view -> login());
+        findViewById(R.id.register_on_instance).setOnClickListener(v -> {
+            String origin = instanceOrigin();
+            if (origin != null) SignupDialog.forInstance(origin).show(getSupportFragmentManager(), "registration");
+        });
+        getSupportFragmentManager().setFragmentResultListener("registration", this, (key, result) -> {
+            String origin = result.getString("origin");
+            instance_input.setText(origin);
+            username_input.setText(result.getString("username"));
+            String token = result.getString("jwt");
+            if (token != null) {
+                setLoginInProgress(true);
+                loadAccount(origin, token);
+            } else {
+                new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                        .setMessage(result.getString("message")).setPositiveButton(android.R.string.ok, null).show();
+            }
+        });
     }
 
     private void login() {
         if (!checkFields()) return;
 
-        HttpUrl enteredUrl = HttpUrl.parse(correctURL(instance_input.getText().toString().trim()));
-        if (enteredUrl == null || !enteredUrl.username().isEmpty() || !enteredUrl.password().isEmpty()) {
-            instance_input.setError(getString(R.string.invalid_link));
-            return;
-        }
-        String instance = enteredUrl.newBuilder().encodedPath("/").query(null).fragment(null).build().toString();
+        String instance = instanceOrigin();
+        if (instance == null) return;
         String username = username_input.getText().toString().trim();
         String twoFactorCode = token_2fa_input.getText().toString().trim();
         AccountLoginDTO credentials = new AccountLoginDTO(username, password_input.getText().toString(),
@@ -219,6 +232,21 @@ public class LoginActivity extends BaseActivity {
                 Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
             }
         });
+    }
+
+    private String instanceOrigin() {
+        String value = instance_input.getText().toString().trim();
+        HttpUrl url = value.isEmpty() ? null : HttpUrl.parse(correctURL(value));
+        if (url == null || !url.username().isEmpty() || !url.password().isEmpty()) {
+            instance_input.setError(getString(R.string.instance_cannot_be_empty));
+            instance_input.requestFocus();
+            return null;
+        }
+        return url.newBuilder().encodedPath("/").query(null).fragment(null).build().toString();
+    }
+
+    LemmyAPI registrationApi(String origin) {
+        return mRetrofit.forAccount(origin, null).create(LemmyAPI.class);
     }
 
     private void loadAccount(String instance, String token) {
@@ -281,6 +309,7 @@ public class LoginActivity extends BaseActivity {
 
     private void setLoginInProgress(boolean inProgress) {
         loginButton.setEnabled(!inProgress);
+        findViewById(R.id.register_on_instance).setEnabled(!inProgress);
         progressBar.setVisibility(inProgress ? ProgressBar.VISIBLE : ProgressBar.GONE);
     }
 
