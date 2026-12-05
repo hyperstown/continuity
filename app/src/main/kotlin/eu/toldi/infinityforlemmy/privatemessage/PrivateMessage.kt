@@ -19,11 +19,10 @@ data class PrivateMessage(
     val recipientAvatar: String,
     val recipientQualifiedName: String
 ) : Parcelable {
-    fun addReply(reply: PrivateMessage) {
-        replies.add(reply)
-    }
-
-    val replies = mutableListOf<PrivateMessage>()
+    fun sentBy(account: String) = creatorQualifiedName.equals(account, ignoreCase = true)
+    fun peerId(account: String) = if (sentBy(account)) recipientId else creatorId
+    fun peerName(account: String) = if (sentBy(account)) recipientQualifiedName else creatorQualifiedName
+    fun belongsTo(account: String) = sentBy(account) || recipientQualifiedName.equals(account, ignoreCase = true)
 
     constructor(parcel: Parcel) : this(
         parcel.readInt(),

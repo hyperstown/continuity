@@ -1,52 +1,123 @@
 package eu.toldi.infinityforlemmy.privatemessage
 
-import androidx.lifecycle.Transformations
+import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import androidx.paging.LivePagedListBuilder
-import androidx.paging.PagedList
-import retrofit2.Retrofit
-import java.util.Locale
-
+import retrofit2.Call
 
 class PrivateMessageViewModel(
-    private val mLemmyPrivateMessageAPI: LemmyPrivateMessageAPI,
-    private val accessToken: String
+    private val api: LemmyPrivateMessageAPI,
+    private val account: String,
+    private val peerId: Int?
 ) : ViewModel() {
+    private val loaded = LinkedHashMap<Int, PrivateMessage>()
+    private val sentDuringFetch = LinkedHashMap<Int, PrivateMessage>()
+    private var page = 1
+    private var fetch: Call<String>? = null
+    private var exhausted = false
+    val rows = MutableLiveData<List<PrivateMessage>>(emptyList())
+    val state = MutableLiveData(State.LOADING)
 
-    private val dataSourceFactory =
-        PrivateMessageDataSourceFactory(mLemmyPrivateMessageAPI, accessToken)
+    enum class State { LOADING, MORE, END, ERROR }
 
-    val privateMessages = LivePagedListBuilder(
-        dataSourceFactory, PagedList.Config.Builder()
-            .setPageSize(20)
-            .setEnablePlaceholders(false)
-            .build()
-    )
-        .build()
-
-    val initialLoadState = Transformations.switchMap(dataSourceFactory.dataSourceLiveData) {
-        it.initialLoadStateLiveData
-    }
+    init { loadMore() }
 
     fun refresh() {
-        dataSourceFactory.dataSourceLiveData.value?.refresh()
+        fetch?.cancel()
+        fetch = null
+        page = 1
+        exhausted = false
+        loadMore()
     }
 
+    fun loadMore() {
+        if (fetch != null || exhausted) return
+        state.value = State.LOADING
+        fetch = api.fetch(page, peerId, object : LemmyPrivateMessageAPI.Result<List<PrivateMessage>> {
+            override fun success(value: List<PrivateMessage>) {
+                fetch = null
+                if (page == 1) loaded.clear()
+                for (message in value) {
+                    if (message.belongsTo(account) && (peerId == null || message.peerId(account) == peerId)) {
+                        loaded[message.id] = message
+                    }
+                }
+                loaded.putAll(sentDuringFetch)
+                sentDuringFetch.clear()
+                page++
+                exhausted = value.size < LemmyPrivateMessageAPI.PAGE_SIZE
+                publish()
+                state.value = if (exhausted) State.END else State.MORE
+            }
 
-    class Factory(
-        private val retrofit: Retrofit,
-        private val locale: Locale,
-        private val accessToken: String,
-        private val lemmyPrivateMessageAPI: LemmyPrivateMessageAPI
-    ) :
+            override fun failure() {
+                fetch = null
+                state.value = State.ERROR
+            }
+        })
+    }
+
+    private fun publish() {
+        val sorted = loaded.values.sortedWith(compareBy<PrivateMessage> { it.published }.thenBy { it.id })
+        rows.value = if (peerId != null) sorted else conversationPreviews(sorted.asReversed(), account)
+    }
+
+    val readError = MutableLiveData(false)
+    private var reading: Call<String>? = null
+    private val confirmedRead = mutableSetOf<Int>()
+
+    fun readIncoming() {
+        if (peerId == null || reading != null || readError.value == true) return
+        val message = loaded.values.firstOrNull {
+            !it.sentBy(account) && !it.read && it.id !in confirmedRead
+        } ?: return
+        reading = api.markRead(message.id, object : LemmyPrivateMessageAPI.Result<Boolean> {
+            override fun success(value: Boolean) {
+                reading = null
+                if (value) {
+                    confirmedRead.add(message.id)
+                    readIncoming()
+                } else failure()
+            }
+
+            override fun failure() {
+                reading = null
+                readError.value = true
+            }
+        })
+    }
+
+    fun retryRead() {
+        readError.value = false
+        readIncoming()
+    }
+
+    fun addSent(message: PrivateMessage) {
+        if (message.sentBy(account) && message.peerId(account) == peerId) {
+            loaded[message.id] = message
+            if (fetch != null) sentDuringFetch[message.id] = message
+            publish()
+        }
+    }
+
+    override fun onCleared() {
+        fetch?.cancel()
+        reading?.cancel()
+    }
+
+    class Factory(private val api: LemmyPrivateMessageAPI, private val account: String, private val peer: Int?) :
         ViewModelProvider.NewInstanceFactory() {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T =
+            PrivateMessageViewModel(api, account, peer) as T
+    }
 
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            return PrivateMessageViewModel(
-                lemmyPrivateMessageAPI,
-                accessToken,
-            ) as T
+    companion object {
+        // The latest message is the preview, but older incoming messages can keep the thread unread.
+        fun conversationPreviews(newestFirst: List<PrivateMessage>, account: String): List<PrivateMessage> {
+            return newestFirst.groupBy { it.peerId(account) }.values.map { thread ->
+                thread.first().copy(read = thread.none { !it.sentBy(account) && !it.read })
+            }
         }
     }
 }

@@ -7,10 +7,8 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -25,11 +23,9 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
-import com.google.android.material.textfield.TextInputEditText;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -51,12 +47,9 @@ import eu.toldi.infinityforlemmy.asynctasks.SwitchAccount;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
-import eu.toldi.infinityforlemmy.events.PassPrivateMessageEvent;
-import eu.toldi.infinityforlemmy.events.PassPrivateMessageIndexEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
 import eu.toldi.infinityforlemmy.fragments.PrivateMessageFragment;
-import eu.toldi.infinityforlemmy.message.CommentInteraction;
 import eu.toldi.infinityforlemmy.message.FetchMessage;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -72,7 +65,6 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
     public static final int TAB_MESSAGES = 2;
 
     private static final String NEW_ACCOUNT_NAME_STATE = "NANS";
-    private static final int SEARCH_USER_REQUEST_CODE = 1;
 
     @BindView(R.id.coordinator_layout_inbox_activity)
     CoordinatorLayout mCoordinatorLayout;
@@ -177,41 +169,10 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
         });
 
         fab.setOnClickListener(view -> {
-            View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, mCoordinatorLayout, false);
-            TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
-            thingEditText.requestFocus();
-            Utils.showKeyboard(this, new Handler(), thingEditText);
-            thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
-                if (i == EditorInfo.IME_ACTION_DONE) {
-                    Utils.hideKeyboard(this);
-                    Intent pmIntent = new Intent(this, SendPrivateMessageActivity.class);
-                    //pmIntent.putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_USERNAME, thingEditText.getText().toString());
-                    startActivity(pmIntent);
-                    return true;
-                }
-                return false;
-            });
-            new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-                    .setTitle(R.string.choose_a_user)
-                    .setView(rootView)
-                    .setPositiveButton(R.string.ok, (dialogInterface, i)
-                            -> {
-                        Utils.hideKeyboard(this);
-                        Intent pmIntent = new Intent(this, SendPrivateMessageActivity.class);
-                        //pmIntent.putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_USERNAME, thingEditText.getText().toString());
-                        startActivity(pmIntent);
-                    })
-                    .setNegativeButton(R.string.cancel, null)
-                    .setNeutralButton(R.string.search, (dialogInterface, i) -> {
-                        Utils.hideKeyboard(this);
-                        Intent intent = new Intent(this, SearchActivity.class);
-                        intent.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true);
-                        startActivityForResult(intent, SEARCH_USER_REQUEST_CODE);
-                    })
-                    .setOnDismissListener(dialogInterface -> {
-                        Utils.hideKeyboard(this);
-                    })
-                    .show();
+            if (mAccessToken == null || sectionsPagerAdapter == null) return;
+            Intent compose = new Intent(this, SendPrivateMessageActivity.class);
+            compose.putExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, mAccountName);
+            startActivity(compose);
         });
     }
 
@@ -324,7 +285,7 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
 
                     @Override
                     public void readFailed() {
-
+                        Toast.makeText(InboxActivity.this, R.string.message_read_failed, Toast.LENGTH_SHORT).show();
                     }
                 });
             }
@@ -333,17 +294,6 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
             return true;
         }
         return false;
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == RESULT_OK && requestCode == SEARCH_USER_REQUEST_CODE && data != null) {
-            String username = data.getStringExtra(SearchActivity.EXTRA_RETURN_USER_NAME);
-            Intent intent = new Intent(this, SendPrivateMessageActivity.class);
-            //intent.putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_USERNAME, username);
-            startActivity(intent);
-        }
     }
 
     @Override
@@ -362,13 +312,6 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
     public void onAccountSwitchEvent(SwitchAccountEvent event) {
         if (!getClass().getName().equals(event.excludeActivityClassName)) {
             finish();
-        }
-    }
-
-    @Subscribe
-    public void onPassPrivateMessageIndexEvent(PassPrivateMessageIndexEvent event) {
-        if (sectionsPagerAdapter != null) {
-            EventBus.getDefault().post(new PassPrivateMessageEvent(sectionsPagerAdapter.getPrivateMessage(event.privateMessageIndex)));
         }
     }
 
@@ -418,35 +361,23 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
         }
 
         void refresh() {
-            InboxFragment fragment = (InboxFragment) getCurrentFragment();
-            if (fragment != null) {
-                fragment.refresh();
-            }
+            Fragment fragment = getCurrentFragment();
+            if (fragment instanceof InboxFragment) ((InboxFragment) fragment).refresh();
+            else if (fragment instanceof PrivateMessageFragment) ((PrivateMessageFragment) fragment).refresh();
         }
 
         void goBackToTop() {
-            InboxFragment fragment = (InboxFragment) getCurrentFragment();
-            if (fragment != null) {
-                fragment.goBackToTop();
-            }
+            Fragment fragment = getCurrentFragment();
+            if (fragment instanceof InboxFragment) ((InboxFragment) fragment).goBackToTop();
+            else if (fragment instanceof PrivateMessageFragment) ((PrivateMessageFragment) fragment).goBackToTop();
         }
 
         void readAllMessages() {
-            InboxFragment fragment = (InboxFragment) getCurrentFragment();
-            if (fragment != null) {
-                fragment.markAllMessagesRead();
+            for (Fragment fragment : fragmentManager.getFragments()) {
+                if (!fragment.isAdded() || fragment.getView() == null) continue;
+                if (fragment instanceof InboxFragment) ((InboxFragment) fragment).refresh();
+                else if (fragment instanceof PrivateMessageFragment) ((PrivateMessageFragment) fragment).refresh();
             }
-        }
-
-        CommentInteraction getPrivateMessage(int index) {
-            if (viewPager2 == null || fragmentManager == null) {
-                return null;
-            }
-            Fragment fragment = fragmentManager.findFragmentByTag("f" + viewPager2.getCurrentItem());
-            if (fragment instanceof InboxFragment) {
-                return ((InboxFragment) fragment).getMessageByIndex(index);
-            }
-            return null;
         }
 
         @NonNull

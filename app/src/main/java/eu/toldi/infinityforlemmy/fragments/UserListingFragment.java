@@ -155,7 +155,7 @@ public class UserListingFragment extends Fragment implements FragmentCommunicato
                     @Override
                     public void userSelected(String username, String iconUrl, String userQualifiedName) {
                         if (isGettingUserInfo) {
-                            ((SearchUsersResultActivity) mActivity).getSelectedUser(username, iconUrl);
+                            ((SearchUsersResultActivity) mActivity).getSelectedUser(username, iconUrl, userQualifiedName);
                         } else {
                             Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
                             intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, username);

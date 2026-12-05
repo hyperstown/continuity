@@ -21,11 +21,11 @@ public class RetrofitHolder {
     }
 
     public Retrofit forAccount(String instanceUrl, String token) {
-        return createRetrofit(clientForToken(token), instanceUrl);
+        return createRetrofit(clientForToken(instanceUrl, token), instanceUrl);
     }
 
     public synchronized void setAccount(String instanceUrl, String token) {
-        OkHttpClient client = clientForToken(token);
+        OkHttpClient client = clientForToken(instanceUrl, token);
         Retrofit accountRetrofit = createRetrofit(client, instanceUrl);
         okHttpClient = client;
         baseURL = instanceUrl;
@@ -66,10 +66,10 @@ public class RetrofitHolder {
         setAccount(baseURL, accessToken);
     }
 
-    private OkHttpClient clientForToken(String accessToken) {
+    private OkHttpClient clientForToken(String instanceUrl, String accessToken) {
         if (accessToken == null || accessToken.isEmpty()) return okHttpClientBase;
         OkHttpClient.Builder builder = okHttpClientBase.newBuilder();
-        builder.addInterceptor(APIUtils.getOAuthInterceptor(accessToken));
+        builder.addInterceptor(APIUtils.getOAuthInterceptor(okhttp3.HttpUrl.get(instanceUrl), accessToken));
         return builder.build();
     }
 

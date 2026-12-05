@@ -17,6 +17,7 @@ import eu.toldi.infinityforlemmy.dto.EditPostDTO;
 import eu.toldi.infinityforlemmy.dto.FollowCommunityDTO;
 import eu.toldi.infinityforlemmy.dto.PostVoteDTO;
 import eu.toldi.infinityforlemmy.dto.PrivateMessageDTO;
+import eu.toldi.infinityforlemmy.dto.PrivateMessageDeleteDTO;
 import eu.toldi.infinityforlemmy.dto.PrivateMessageReadDTO;
 import eu.toldi.infinityforlemmy.dto.PrivateMessageReportDTO;
 import eu.toldi.infinityforlemmy.dto.PrivateMessageUpdateDTO;
@@ -63,7 +64,7 @@ public interface LemmyAPI {
     Call<String> userReplies(@Query("sort") String sort, @Query("page") Integer page, @Query("limit") Integer limit, @Query("unread_only") boolean unread_only, @Query("auth") String access_token);
 
     @GET("api/v3/private_message/list")
-    Call<String> privateMessageList(@Query("page") Integer page, @Query("limit") Integer limit, @Query("unread_only") boolean unread_only, @Query("auth") String access_token);
+    Call<String> privateMessageList(@Query("page") Integer page, @Query("limit") Integer limit, @Query("unread_only") boolean unread_only, @Query("auth") String access_token, @Query("creator_id") Integer peerId);
 
     @GET("api/v3/user/unread_count")
     Call<MessageCount> userUnreadCount(@NonNull @Query("auth") String access_token);
@@ -300,14 +301,6 @@ public interface LemmyAPI {
             @Body BlockInstanceDTO params
     );
 
-    @GET("api/v3/private_message/list")
-    Call<String> privateMessagesList(
-            @Query("page") Integer page,
-            @Query("limit") Integer limit,
-            @Query("unread_only") Boolean unread_only,
-            @NonNull @Query("auth") String auth
-    );
-
     @POST("api/v3/private_message")
     Call<String> privateMessageSend(
             @Body PrivateMessageDTO params
@@ -320,7 +313,7 @@ public interface LemmyAPI {
 
     @POST("api/v3/private_message/delete")
     Call<String> privateMessageDelete(
-            @Body PrivateMessageUpdateDTO params
+            @Body PrivateMessageDeleteDTO params
     );
 
     @POST("api/v3/private_message/mark_as_read")

@@ -1,36 +1,30 @@
 package eu.toldi.infinityforlemmy.adapters;
 
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.text.method.LinkMovementMethod;
 import android.text.util.Linkify;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.paging.PagedListAdapter;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.NetworkState;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPrivateMessagesActivity;
-import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.markdown.RedditHeadingPlugin;
 import eu.toldi.infinityforlemmy.markdown.SpoilerAwareMovementMethod;
 import eu.toldi.infinityforlemmy.markdown.SpoilerParserPlugin;
 import eu.toldi.infinityforlemmy.markdown.SuperscriptPlugin;
-import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
 import eu.toldi.infinityforlemmy.privatemessage.PrivateMessage;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
@@ -42,12 +36,8 @@ import io.noties.markwon.inlineparser.HtmlInlineProcessor;
 import io.noties.markwon.inlineparser.MarkwonInlineParserPlugin;
 import io.noties.markwon.linkify.LinkifyPlugin;
 import io.noties.markwon.movement.MovementMethodPlugin;
-import retrofit2.Retrofit;
 
-public class PrivateMessageRecycleViewAdapter extends PagedListAdapter<PrivateMessage, RecyclerView.ViewHolder> {
-    private static final int VIEW_TYPE_DATA = 0;
-    private static final int VIEW_TYPE_ERROR = 1;
-    private static final int VIEW_TYPE_LOADING = 2;
+public class PrivateMessageRecycleViewAdapter extends ListAdapter<PrivateMessage, PrivateMessageRecycleViewAdapter.DataViewHolder> {
     private static final DiffUtil.ItemCallback<PrivateMessage> DIFF_CALLBACK = new DiffUtil.ItemCallback<>() {
         @Override
         public boolean areItemsTheSame(@NonNull PrivateMessage message, @NonNull PrivateMessage t1) {
@@ -56,47 +46,29 @@ public class PrivateMessageRecycleViewAdapter extends PagedListAdapter<PrivateMe
 
         @Override
         public boolean areContentsTheSame(@NonNull PrivateMessage message, @NonNull PrivateMessage t1) {
-            return message.getContent().equals(t1.getContent());
+            return message.equals(t1);
         }
     };
-    private BaseActivity mActivity;
-    private Retrofit retrofit;
-    private Markwon mMarkwon;
-    private String mAccessToken;
+    private final BaseActivity mActivity;
+    private final String account;
+    private final Markwon mMarkwon;
+    private final int mMessageBackgroundColor;
+    private final int mUsernameColor;
+    private final int mPrimaryTextColor;
+    private final int mSecondaryTextColor;
+    private final int mUnreadMessageBackgroundColor;
 
-    private final LemmyPrivateMessageAPI lemmyPrivateMessageAPI;
-    private int mMessageType;
-    private NetworkState networkState;
-    private RetryLoadingMoreCallback mRetryLoadingMoreCallback;
-    private int mColorAccent;
-    private int mMessageBackgroundColor;
-    private int mUsernameColor;
-    private int mPrimaryTextColor;
-    private int mSecondaryTextColor;
-    private int mUnreadMessageBackgroundColor;
-    private int mColorPrimaryLightTheme;
-    private int mButtonTextColor;
-    private boolean markAllMessagesAsRead = false;
-
-    public PrivateMessageRecycleViewAdapter(BaseActivity activity, Retrofit oauthRetrofit,
-                                            CustomThemeWrapper customThemeWrapper,
-                                            String accessToken,
-                                            LemmyPrivateMessageAPI lemmyPrivateMessageAPI, RetryLoadingMoreCallback retryLoadingMoreCallback) {
+    public PrivateMessageRecycleViewAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper, String account) {
         super(DIFF_CALLBACK);
         mActivity = activity;
-        retrofit = oauthRetrofit;
-        this.lemmyPrivateMessageAPI = lemmyPrivateMessageAPI;
-        mRetryLoadingMoreCallback = retryLoadingMoreCallback;
-
-        mColorAccent = customThemeWrapper.getColorAccent();
+        this.account = account;
         mMessageBackgroundColor = customThemeWrapper.getCardViewBackgroundColor();
         mUsernameColor = customThemeWrapper.getUsername();
         mPrimaryTextColor = customThemeWrapper.getPrimaryTextColor();
         mSecondaryTextColor = customThemeWrapper.getSecondaryTextColor();
         int spoilerBackgroundColor = mSecondaryTextColor | 0xFF000000;
         mUnreadMessageBackgroundColor = customThemeWrapper.getUnreadMessageBackgroundColor();
-        mColorPrimaryLightTheme = customThemeWrapper.getColorPrimaryLightTheme();
-        mButtonTextColor = customThemeWrapper.getButtonTextColor();
+
 
         // todo:https://github.com/Docile-Alligator/Infinity-For-Reddit/issues/1027
         //  add tables support and replace with MarkdownUtils#commonPostMarkwonBuilder
@@ -128,149 +100,29 @@ public class PrivateMessageRecycleViewAdapter extends PagedListAdapter<PrivateMe
                 .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
                 .usePlugin(GlideImagesPlugin.create(mActivity))
                 .build();
-        mAccessToken = accessToken;
-
     }
 
     @NonNull
     @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == VIEW_TYPE_DATA) {
-            return new DataViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_message, parent, false));
-        } else if (viewType == VIEW_TYPE_ERROR) {
-            return new ErrorViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_footer_error, parent, false));
-        } else {
-            return new LoadingViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_footer_loading, parent, false));
-        }
+    public DataViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        return new DataViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_message, parent, false));
     }
 
     @Override
-    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof DataViewHolder) {
-            PrivateMessage message = getItem(holder.getBindingAdapterPosition());
-            if (message != null) {
-
-                if (!message.getRead()) {
-                    if (markAllMessagesAsRead) {
-                        message.setRead(true);
-                    } else {
-                        holder.itemView.setBackgroundColor(
-                                mUnreadMessageBackgroundColor);
-                    }
-                }
-
-
-                ((DataViewHolder) holder).titleTextView.setVisibility(View.GONE);
-
-
-                ((DataViewHolder) holder).authorTextView.setText(message.getCreatorQualifiedName());
-                String subject = message.getRecipientQualifiedName();
-                ((DataViewHolder) holder).subjectTextView.setText(subject);
-                mMarkwon.setMarkdown(((DataViewHolder) holder).contentCustomMarkwonView, message.getContent());
-
-                holder.itemView.setOnClickListener(view -> {
-
-                    Intent intent = new Intent(mActivity, ViewPrivateMessagesActivity.class);
-                    intent.putExtra(ViewPrivateMessagesActivity.EXTRA_PRIVATE_MESSAGE, message);
-                    mActivity.startActivity(intent);
-
-
-                    if (message.getRead()) {
-                        holder.itemView.setBackgroundColor(mMessageBackgroundColor);
-
-
-                        lemmyPrivateMessageAPI.markPrivateMessageAsRead(mAccessToken, message.getId(), new LemmyPrivateMessageAPI.PrivateMessageMarkedAsReadListener() {
-
-                            @Override
-                            public void onPrivateMessageMarkedAsReadError() {
-                                message.setRead(false);
-                            }
-
-                            @Override
-                            public void onPrivateMessageMarkedAsReadSuccess() {
-                                message.setRead(true);
-                            }
-                        });
-                    }
-                });
-
-                ((DataViewHolder) holder).authorTextView.setOnClickListener(view -> {
-
-                    Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
-                    intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, message.getCreatorName());
-                    intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, message.getCreatorQualifiedName());
-                    mActivity.startActivity(intent);
-                });
-            }
-        }
-    }
-
-    @Override
-    public int getItemViewType(int position) {
-        // Reached at the end
-        if (hasExtraRow() && position == getItemCount() - 1) {
-            if (networkState.getStatus() == NetworkState.Status.LOADING) {
-                return VIEW_TYPE_LOADING;
-            } else {
-                return VIEW_TYPE_ERROR;
-            }
-        } else {
-            return VIEW_TYPE_DATA;
-        }
-    }
-
-    @Override
-    public int getItemCount() {
-        if (hasExtraRow()) {
-            return super.getItemCount() + 1;
-        }
-        return super.getItemCount();
-    }
-
-    @Override
-    public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
-        super.onViewRecycled(holder);
-        if (holder instanceof DataViewHolder) {
-            ((DataViewHolder) holder).itemView.setBackgroundColor(mMessageBackgroundColor);
-            ((DataViewHolder) holder).titleTextView.setVisibility(View.VISIBLE);
-        }
-    }
-
-    private boolean hasExtraRow() {
-        return networkState != null && networkState.getStatus() != NetworkState.Status.SUCCESS;
-    }
-
-    public void setNetworkState(NetworkState newNetworkState) {
-        NetworkState previousState = this.networkState;
-        boolean previousExtraRow = hasExtraRow();
-        this.networkState = newNetworkState;
-        boolean newExtraRow = hasExtraRow();
-        if (previousExtraRow != newExtraRow) {
-            if (previousExtraRow) {
-                notifyItemRemoved(super.getItemCount());
-            } else {
-                notifyItemInserted(super.getItemCount());
-            }
-        } else if (newExtraRow && !previousState.equals(newNetworkState)) {
-            notifyItemChanged(getItemCount() - 1);
-        }
-    }
-
-    public void updateMessageReply(PrivateMessage newReply, int position) {
-        if (position >= 0 && position < super.getItemCount()) {
-            PrivateMessage message = getItem(position);
-            if (message != null) {
-                notifyItemChanged(position);
-            }
-        }
-    }
-
-    public void setMarkAllMessagesAsRead(boolean markAllMessagesAsRead) {
-        this.markAllMessagesAsRead = markAllMessagesAsRead;
-    }
-
-    public interface RetryLoadingMoreCallback {
-        void retryLoadingMore();
+    public void onBindViewHolder(@NonNull DataViewHolder holder, int position) {
+        PrivateMessage message = getItem(position);
+        holder.itemView.setBackgroundColor(message.getRead() ? mMessageBackgroundColor : mUnreadMessageBackgroundColor);
+        holder.authorTextView.setText(message.peerName(account));
+        holder.subjectTextView.setVisibility(View.GONE);
+        holder.titleTextView.setVisibility(View.GONE);
+        mMarkwon.setMarkdown(holder.contentCustomMarkwonView, message.getContent());
+        holder.itemView.setOnClickListener(v -> {
+            Intent intent = new Intent(mActivity, ViewPrivateMessagesActivity.class);
+            intent.putExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, account);
+            intent.putExtra(ViewPrivateMessagesActivity.EXTRA_PEER_ID, message.peerId(account));
+            intent.putExtra(ViewPrivateMessagesActivity.EXTRA_PEER_NAME, message.peerName(account));
+            mActivity.startActivity(intent);
+        });
     }
 
     class DataViewHolder extends RecyclerView.ViewHolder {
@@ -308,36 +160,4 @@ public class PrivateMessageRecycleViewAdapter extends PagedListAdapter<PrivateMe
         }
     }
 
-    class ErrorViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.error_text_view_item_footer_error)
-        TextView errorTextView;
-        @BindView(R.id.retry_button_item_footer_error)
-        Button retryButton;
-
-        ErrorViewHolder(View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            if (mActivity.typeface != null) {
-                errorTextView.setTypeface(mActivity.typeface);
-                retryButton.setTypeface(mActivity.typeface);
-            }
-            errorTextView.setText(R.string.load_comments_failed);
-            errorTextView.setTextColor(mSecondaryTextColor);
-            retryButton.setOnClickListener(view -> mRetryLoadingMoreCallback.retryLoadingMore());
-            retryButton.setBackgroundTintList(ColorStateList.valueOf(mColorPrimaryLightTheme));
-            retryButton.setTextColor(mButtonTextColor);
-        }
-    }
-
-    class LoadingViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.progress_bar_item_footer_loading)
-        ProgressBar progressBar;
-
-        LoadingViewHolder(@NonNull View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            progressBar.setIndeterminateTintList(ColorStateList.valueOf(mColorAccent));
-        }
-    }
 }
-

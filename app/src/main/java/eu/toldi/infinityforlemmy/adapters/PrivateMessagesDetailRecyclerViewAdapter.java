@@ -18,6 +18,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.ListAdapter;
+import androidx.recyclerview.widget.DiffUtil;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
@@ -52,10 +54,10 @@ import io.noties.markwon.linkify.LinkifyPlugin;
 import io.noties.markwon.movement.MovementMethodPlugin;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 
-public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<PrivateMessage, RecyclerView.ViewHolder> {
     private static final int VIEW_TYPE_MESSAGE_SENT = 0;
     private static final int VIEW_TYPE_MESSAGE_RECEIVED = 1;
-    private PrivateMessage mMessage;
+
     private ViewPrivateMessagesActivity mViewPrivateMessagesActivity;
     private RequestManager mGlide;
     private Locale mLocale;
@@ -71,9 +73,12 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapt
 
     public PrivateMessagesDetailRecyclerViewAdapter(ViewPrivateMessagesActivity viewPrivateMessagesActivity,
                                                     SharedPreferences sharedPreferences, Locale locale,
-                                                    PrivateMessage message, String accountName,
+                                                    String accountName,
                                                     CustomThemeWrapper customThemeWrapper) {
-        mMessage = message;
+        super(new DiffUtil.ItemCallback<PrivateMessage>() {
+            public boolean areItemsTheSame(@NonNull PrivateMessage a, @NonNull PrivateMessage b) { return a.getId() == b.getId(); }
+            public boolean areContentsTheSame(@NonNull PrivateMessage a, @NonNull PrivateMessage b) { return a.equals(b); }
+        });
         mViewPrivateMessagesActivity = viewPrivateMessagesActivity;
         mGlide = Glide.with(viewPrivateMessagesActivity);
         mLocale = locale;
@@ -128,11 +133,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapt
 
     @Override
     public int getItemViewType(int position) {
-        if (position == 0) {
-            return mMessage.getCreatorQualifiedName().equals(mAccountName) ? VIEW_TYPE_MESSAGE_SENT : VIEW_TYPE_MESSAGE_RECEIVED;
-        } else {
-            return mMessage.getReplies().get(position - 1).getCreatorQualifiedName().equals(mAccountName) ? VIEW_TYPE_MESSAGE_SENT : VIEW_TYPE_MESSAGE_RECEIVED;
-        }
+        return getItem(position).sentBy(mAccountName) ? VIEW_TYPE_MESSAGE_SENT : VIEW_TYPE_MESSAGE_RECEIVED;
     }
 
     @NonNull
@@ -147,12 +148,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapt
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        PrivateMessage message;
-        if (holder.getBindingAdapterPosition() == 0) {
-            message = mMessage;
-        } else {
-            message = mMessage.getReplies().get(holder.getBindingAdapterPosition() - 1);
-        }
+        PrivateMessage message = getItem(position);
         if (message != null) {
             if (holder instanceof MessageViewHolder) {
                 mMarkwon.setMarkdown(((MessageViewHolder) holder).messageTextView, message.getContent());
@@ -168,27 +164,11 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapt
                 ((SentMessageViewHolder) holder).messageTextView.setBackground(Utils.getTintedDrawable(mViewPrivateMessagesActivity,
                         R.drawable.private_message_ballon, mSentMessageBackgroundColor));
             } else if (holder instanceof ReceivedMessageViewHolder) {
-                if (!message.getCreatorAvatar().equals("")) {
-                    mGlide.load(message.getCreatorAvatar())
-                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
-                            .error(mGlide.load(R.drawable.subreddit_default_icon)
-                                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0))))
-                            .into(((ReceivedMessageViewHolder) holder).userAvatarImageView);
-                } else {
-                    mViewPrivateMessagesActivity.fetchUserAvatar(message.getCreatorQualifiedName(), userAvatarUrl -> {
-                        if (userAvatarUrl == null || userAvatarUrl.equals("")) {
-                            mGlide.load(R.drawable.subreddit_default_icon)
-                                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
-                                    .into(((ReceivedMessageViewHolder) holder).userAvatarImageView);
-                        } else {
-                            mGlide.load(userAvatarUrl)
-                                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
-                                    .error(mGlide.load(R.drawable.subreddit_default_icon)
-                                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0))))
-                                    .into(((ReceivedMessageViewHolder) holder).userAvatarImageView);
-                        }
-                    });
-                }
+                mGlide.load(message.getCreatorAvatar())
+                        .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
+                        .placeholder(R.drawable.subreddit_default_icon)
+                        .error(R.drawable.subreddit_default_icon)
+                        .into(((ReceivedMessageViewHolder) holder).userAvatarImageView);
 
                 ((ReceivedMessageViewHolder) holder).userAvatarImageView.setOnClickListener(view -> {
 
@@ -206,39 +186,12 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapt
     }
 
     @Override
-    public int getItemCount() {
-        if (mMessage == null) {
-            return 0;
-        } else if (mMessage.getReplies() == null) {
-            return 1;
-        } else {
-            return 1 + mMessage.getReplies().size();
-        }
-    }
-
-    public void setMessage(PrivateMessage message) {
-        mMessage = message;
-        notifyDataSetChanged();
-    }
-
-    public void addReply(PrivateMessage reply) {
-        int currentSize = getItemCount();
-
-        if (mMessage != null) {
-            mMessage.addReply(reply);
-        } else {
-            mMessage = reply;
-        }
-
-        notifyItemInserted(currentSize);
-    }
-
-    @Override
     public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
         super.onViewRecycled(holder);
         if (holder instanceof MessageViewHolder) {
             ((MessageViewHolder) holder).messageTextView.setBackground(null);
             ((MessageViewHolder) holder).timeTextView.setVisibility(View.GONE);
+            ((MessageViewHolder) holder).copyImageView.setVisibility(View.GONE);
         }
         if (holder instanceof ReceivedMessageViewHolder) {
             mGlide.clear(((ReceivedMessageViewHolder) holder).userAvatarImageView);
@@ -282,12 +235,9 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends RecyclerView.Adapt
             copyImageView.setColorFilter(mSecondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
 
             copyImageView.setOnClickListener(view -> {
-                PrivateMessage message;
-                if (getBindingAdapterPosition() == 0) {
-                    message = mMessage;
-                } else {
-                    message = mMessage.getReplies().get(getBindingAdapterPosition() - 1);
-                }
+                int position = getBindingAdapterPosition();
+                if (position == RecyclerView.NO_POSITION) return;
+                PrivateMessage message = getItem(position);
                 if (message != null) {
                     ClipboardManager clipboard = (ClipboardManager) mViewPrivateMessagesActivity.getSystemService(Context.CLIPBOARD_SERVICE);
                     if (clipboard != null) {

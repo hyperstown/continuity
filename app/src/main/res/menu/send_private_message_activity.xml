@@ -7,4 +7,7 @@
         android:title="@string/action_send"
         android:icon="@drawable/ic_send_toolbar_24dp"
         app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_search_recipient"
+        android:title="@string/choose_a_user"
+        app:showAsAction="never" />
 </menu>

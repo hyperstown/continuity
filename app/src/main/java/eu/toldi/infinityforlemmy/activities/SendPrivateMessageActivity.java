@@ -44,7 +44,7 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.UploadedImagesBottomSheetF
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
-import eu.toldi.infinityforlemmy.privatemessage.PrivateMessage;
+import eu.toldi.infinityforlemmy.privatemessage.SendMessageViewModel;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -53,6 +53,7 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
     public static final String EXTRA_RECIPIENT_USER_INFO = "ERUI";
 
     private static final int PICK_IMAGE_REQUEST_CODE = 100;
+    private static final int SEARCH_RECIPIENT = 201;
     private static final int CAPTURE_IMAGE_REQUEST_CODE = 200;
     @BindView(R.id.coordinator_layout_send_private_message_activity)
     CoordinatorLayout coordinatorLayout;
@@ -92,7 +93,7 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
     private String mAccessToken;
 
     private BasicUserInfo mRecipientBasicUserInfo;
-    private boolean isSubmitting = false;
+    private SendMessageViewModel sender;
 
     private ArrayList<UploadedImage> uploadedImages = new ArrayList<>();
 
@@ -148,21 +149,44 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
             mRecipientBasicUserInfo = getIntent().getParcelableExtra(EXTRA_RECIPIENT_USER_INFO);
         }
 
+        String owner = mLemmyPrivateMessageAPI.getAccountName();
+        String expected = savedInstanceState == null ? getIntent().getStringExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT)
+                : savedInstanceState.getString(ViewPrivateMessagesActivity.EXTRA_ACCOUNT);
+        if (owner == null || (expected != null && !owner.equalsIgnoreCase(expected))) {
+            finish();
+            return;
+        }
         if (mRecipientBasicUserInfo != null) {
             usernameEditText.setText(mRecipientBasicUserInfo.getQualifiedName());
-            usernameEditText.setEnabled(false);
-        } else {
-            finish();
         }
-
-
+        sender = new androidx.lifecycle.ViewModelProvider(this).get(SendMessageViewModel.class);
+        sender.getState().observe(this, state -> {
+            boolean busy = state == SendMessageViewModel.State.SENDING;
+            usernameEditText.setEnabled(!busy && mRecipientBasicUserInfo == null);
+            messageEditText.setEnabled(!busy);
+            invalidateOptionsMenu();
+            switch (state) {
+                case SENT:
+                    Toast.makeText(this, R.string.send_message_success, Toast.LENGTH_SHORT).show();
+                    finish();
+                    break;
+                case RECIPIENT_ERROR:
+                case SEND_ERROR:
+                    Snackbar.make(coordinatorLayout, state == SendMessageViewModel.State.RECIPIENT_ERROR
+                            ? R.string.cannot_fetch_user_info : R.string.send_message_failed, Snackbar.LENGTH_LONG).show();
+                    sender.acknowledge();
+                    break;
+            }
+        });
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK) {
-            if (requestCode == PICK_IMAGE_REQUEST_CODE) {
+            if (requestCode == SEARCH_RECIPIENT && data != null) {
+                usernameEditText.setText(data.getStringExtra(SearchActivity.EXTRA_RETURN_USER_HANDLE));
+            } else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
                 if (data == null) {
                     Toast.makeText(SendPrivateMessageActivity.this, R.string.error_getting_image, Toast.LENGTH_LONG).show();
                     return;
@@ -180,6 +204,9 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.send_private_message_activity, menu);
+        boolean ready = sender != null && sender.getState().getValue() != SendMessageViewModel.State.SENDING;
+        menu.findItem(R.id.action_send_send_private_message_activity).setEnabled(ready);
+        menu.findItem(R.id.action_search_recipient).setVisible(mRecipientBasicUserInfo == null && ready);
         applyMenuItemTheme(menu);
         return true;
     }
@@ -189,47 +216,18 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
         if (item.getItemId() == android.R.id.home) {
             finish();
             return true;
+        } else if (item.getItemId() == R.id.action_search_recipient) {
+            Intent search = new Intent(this, SearchActivity.class);
+            search.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true);
+            startActivityForResult(search, SEARCH_RECIPIENT);
+            return true;
         } else if (item.getItemId() == R.id.action_send_send_private_message_activity) {
-            if (!isSubmitting) {
-                isSubmitting = true;
-                if (usernameEditText.getText() == null || usernameEditText.getText().toString().equals("")) {
-                    isSubmitting = false;
-                    Snackbar.make(coordinatorLayout, R.string.message_username_required, Snackbar.LENGTH_LONG).show();
-                    return true;
-                }
-
-                if (messageEditText.getText() == null || messageEditText.getText().toString().equals("")) {
-                    isSubmitting = false;
-                    Snackbar.make(coordinatorLayout, R.string.message_content_required, Snackbar.LENGTH_LONG).show();
-                    return true;
-                }
-
-                item.setEnabled(false);
-                item.getIcon().setAlpha(130);
-                Snackbar sendingSnackbar = Snackbar.make(coordinatorLayout, R.string.sending_message, Snackbar.LENGTH_INDEFINITE);
-                sendingSnackbar.show();
-
-                mLemmyPrivateMessageAPI.sendPrivateMessage(mAccessToken, mRecipientBasicUserInfo.getId(), messageEditText.getText().toString(), new LemmyPrivateMessageAPI.PrivateMessageSentListener() {
-                    @Override
-                    public void onPrivateMessageSentSuccess(@NonNull PrivateMessage privateMessage) {
-                        isSubmitting = false;
-                        item.setEnabled(true);
-                        item.getIcon().setAlpha(255);
-                        Toast.makeText(SendPrivateMessageActivity.this, R.string.send_message_success, Toast.LENGTH_SHORT).show();
-                        finish();
-                    }
-
-                    @Override
-                    public void onPrivateMessageSentError() {
-                        isSubmitting = false;
-                        sendingSnackbar.dismiss();
-                        item.setEnabled(true);
-                        item.getIcon().setAlpha(255);
-
-                        Snackbar.make(coordinatorLayout, R.string.send_message_failed, Snackbar.LENGTH_LONG).show();
-                    }
-                });
-            }
+            String recipient = usernameEditText.getText().toString().trim();
+            String content = messageEditText.getText().toString();
+            if (recipient.isEmpty()) usernameEditText.setError(getText(R.string.message_username_required));
+            else if (content.trim().isEmpty()) messageEditText.setError(getText(R.string.message_content_required));
+            else sender.submit(mLemmyPrivateMessageAPI, null, recipient, content);
+            return true;
         }
         return false;
     }
@@ -237,6 +235,7 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        outState.putString(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, mLemmyPrivateMessageAPI.getAccountName());
         outState.putParcelable(EXTRA_RECIPIENT_USER_INFO, mRecipientBasicUserInfo);
     }
 

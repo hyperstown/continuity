@@ -183,7 +183,7 @@ public class PullNotificationWorker extends Worker {
                 case MENTIONS:
                     return api.userMentions("New", 1, 25, true, null);
                 default:
-                    return api.privateMessageList(1, 25, true, null);
+                    return api.privateMessageList(1, 25, true, null, null);
             }
         }
     }

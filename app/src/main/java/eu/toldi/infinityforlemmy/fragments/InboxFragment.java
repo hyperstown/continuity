@@ -162,7 +162,7 @@ public class InboxFragment extends Fragment implements FragmentCommunicator {
             mAdapter.setNetworkState(networkState);
         });
 
-        mSwipeRefreshLayout.setOnRefreshListener(this::onRefresh);
+        mSwipeRefreshLayout.setOnRefreshListener(this::refresh);
 
         return rootView;
     }
@@ -211,7 +211,8 @@ public class InboxFragment extends Fragment implements FragmentCommunicator {
         }
     }
 
-    private void onRefresh() {
+    @Override
+    public void refresh() {
         mMessageViewModel.refresh();
         mAdapter.setNetworkState(null);
     }

@@ -150,9 +150,11 @@ public class APIUtils {
         return params;
     }
 
-    public static Interceptor getOAuthInterceptor(String accessToken) {
+    public static Interceptor getOAuthInterceptor(okhttp3.HttpUrl origin, String accessToken) {
         return chain -> {
-            if (chain.request().header("Authorization") != null) {
+            okhttp3.HttpUrl url = chain.request().url();
+            if (!url.scheme().equals(origin.scheme()) || !url.host().equals(origin.host()) ||
+                    url.port() != origin.port() || chain.request().header("Authorization") != null) {
                 return chain.proceed(chain.request());
             }
             Request newRequest = chain.request().newBuilder()

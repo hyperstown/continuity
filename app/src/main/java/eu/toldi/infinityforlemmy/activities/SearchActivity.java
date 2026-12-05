@@ -72,6 +72,7 @@ public class SearchActivity extends BaseActivity {
     public static final String EXTRA_SUBREDDIT_NAME = "ESN";
     public static final String EXTRA_SUBREDDIT_IS_USER = "ESIU";
     public static final String EXTRA_SEARCH_ONLY_SUBREDDITS = "ESOS";
+    public static final String EXTRA_RETURN_USER_HANDLE = "selected_user_handle";
     public static final String EXTRA_SEARCH_ONLY_USERS = "ESOU";
     public static final String EXTRA_RETURN_SUBREDDIT_NAME = "ERSN";
     public static final String EXTRA_RETURN_SUBREDDIT_ICON_URL = "ERSIU";
@@ -493,6 +494,7 @@ public class SearchActivity extends BaseActivity {
                     String username = data.getStringExtra(SearchUsersResultActivity.EXTRA_RETURN_USER_NAME);
                     String iconUrl = data.getStringExtra(SearchUsersResultActivity.EXTRA_RETURN_USER_ICON_URL);
                     returnIntent.putExtra(EXTRA_RETURN_USER_NAME, username);
+                    returnIntent.putExtra(EXTRA_RETURN_USER_HANDLE, data.getStringExtra(EXTRA_RETURN_USER_HANDLE));
                     returnIntent.putExtra(EXTRA_RETURN_USER_ICON_URL, iconUrl);
                 }
                 setResult(Activity.RESULT_OK, returnIntent);

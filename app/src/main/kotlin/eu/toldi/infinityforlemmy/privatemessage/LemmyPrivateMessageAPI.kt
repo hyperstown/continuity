@@ -1,125 +1,67 @@
 package eu.toldi.infinityforlemmy.privatemessage
 
-import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.dto.PrivateMessageDTO
 import eu.toldi.infinityforlemmy.dto.PrivateMessageReadDTO
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import org.json.JSONObject
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import retrofit2.Retrofit
 
-class LemmyPrivateMessageAPI(val retrofitHolder: RetrofitHolder) {
+class LemmyPrivateMessageAPI(val accountName: String?, retrofit: Retrofit?, private val legacyAuth: String?) {
+    private val api = retrofit?.create(LemmyAPI::class.java)
 
+    fun fetch(page: Int, peerId: Int?, listener: Result<List<PrivateMessage>>) =
+        request(api?.privateMessageList(page, PAGE_SIZE, false, legacyAuth, peerId), listener) { json ->
+            val rows = json.getJSONArray("private_messages")
+            (0 until rows.length()).map { parsePrivateMessage(rows.getJSONObject(it)) }
+        }
 
-    fun fetchPrivateMessages(
-        auth: String,
-        page: Int,
-        listener: PrivateMessageFetchedListener,
-        limit: Int = 25,
-        unreadOnly: Boolean = false
-    ) {
-        val api = retrofitHolder.retrofit.create(LemmyAPI::class.java)
-        api.privateMessagesList(page, limit, unreadOnly, auth).enqueue(
-            object : retrofit2.Callback<String> {
-                override fun onResponse(
-                    call: retrofit2.Call<String>,
-                    response: retrofit2.Response<String>
-                ) {
-                    if (response.isSuccessful) {
-                        val jresponse = JSONObject(response.body()!!);
-                        val privateMessages = jresponse.getJSONArray("private_messages")
-                        val privateMessageList = mutableListOf<PrivateMessage>()
-                        for (i in 0 until privateMessages.length()) {
-                            val privateMessage =
-                                parsePrivateMessage(privateMessages.getJSONObject(i))
-                            privateMessageList.add(privateMessage)
-                        }
-                        listener.onPrivateMessageFetchedSuccess(privateMessageList)
-                    } else {
-                        listener.onPrivateMessageFetchedError()
-                    }
-                }
+    fun resolveRecipient(handle: String, listener: Result<Int>) =
+        request(api?.userInfo(handle.trim().removePrefix("@"), legacyAuth), listener) { json ->
+            json.getJSONObject("person_view").getJSONObject("person").getInt("id")
+        }
 
-                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
-                    listener.onPrivateMessageFetchedError()
-                }
+    fun markRead(id: Int, listener: Result<Boolean>) =
+        request(api?.privateMessageMarkAsRead(PrivateMessageReadDTO(id, legacyAuth, true)), listener) {
+            it.getJSONObject("private_message_view").getJSONObject("private_message").getBoolean("read")
+        }
+
+    fun send(recipientId: Int, content: String, listener: Result<PrivateMessage>) =
+        request(api?.privateMessageSend(PrivateMessageDTO(recipientId, content, legacyAuth)), listener) {
+            parsePrivateMessage(it.getJSONObject("private_message_view"))
+        }
+
+    interface Result<T> {
+        fun success(value: T)
+        fun failure()
+    }
+
+    private fun <T> request(call: Call<String>?, listener: Result<T>, parse: (JSONObject) -> T): Call<String>? {
+        if (call == null || accountName.isNullOrEmpty()) {
+            listener.failure()
+            return null
+        }
+        call.enqueue(object : Callback<String> {
+            override fun onFailure(call: Call<String>, error: Throwable) {
+                if (!call.isCanceled) listener.failure()
             }
-        )
-    }
 
-    fun markPrivateMessageAsRead(
-        auth: String,
-        privateMessageId: Int,
-        listener: PrivateMessageMarkedAsReadListener
-    ) {
-        val api = retrofitHolder.retrofit.create(LemmyAPI::class.java)
-        api.privateMessageMarkAsRead(PrivateMessageReadDTO(privateMessageId, auth, true)).enqueue(
-            object : retrofit2.Callback<String> {
-                override fun onResponse(
-                    call: retrofit2.Call<String>,
-                    response: retrofit2.Response<String>
-                ) {
-                    if (response.isSuccessful) {
-                        listener.onPrivateMessageMarkedAsReadSuccess()
-                    } else {
-                        listener.onPrivateMessageMarkedAsReadError()
-                    }
+            override fun onResponse(call: Call<String>, response: Response<String>) {
+                if (call.isCanceled) return
+                val value = response.body()?.takeIf { response.isSuccessful }?.let {
+                    runCatching { parse(JSONObject(it)) }.getOrNull()
                 }
-
-                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
-                    listener.onPrivateMessageMarkedAsReadError()
-                }
+                if (value == null) listener.failure() else listener.success(value)
             }
-        )
+        })
+        return call
     }
 
-    fun sendPrivateMessage(
-        auth: String,
-        recipientId: Int,
-        content: String,
-        listener: PrivateMessageSentListener
-    ) {
-        val api = retrofitHolder.retrofit.create(LemmyAPI::class.java)
-
-        api.privateMessageSend(PrivateMessageDTO(recipientId, content, auth)).enqueue(
-            object : retrofit2.Callback<String> {
-                override fun onResponse(
-                    call: retrofit2.Call<String>,
-                    response: retrofit2.Response<String>
-                ) {
-                    if (response.isSuccessful) {
-                        listener.onPrivateMessageSentSuccess(
-                            parsePrivateMessage(
-                                JSONObject(response.body()!!).getJSONObject(
-                                    "private_message_view"
-                                )
-                            )
-                        )
-                    } else {
-                        listener.onPrivateMessageSentError()
-                    }
-                }
-
-                override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
-                    listener.onPrivateMessageSentError()
-                }
-            }
-        )
-    }
-
-    interface PrivateMessageSentListener {
-        fun onPrivateMessageSentSuccess(privateMessage: PrivateMessage)
-        fun onPrivateMessageSentError()
-    }
-
-    interface PrivateMessageMarkedAsReadListener {
-        fun onPrivateMessageMarkedAsReadSuccess()
-        fun onPrivateMessageMarkedAsReadError()
-    }
-
-
-    interface PrivateMessageFetchedListener {
-        fun onPrivateMessageFetchedSuccess(privateMessage: List<PrivateMessage>)
-        fun onPrivateMessageFetchedError()
+    companion object {
+        const val PAGE_SIZE = 25
     }
 
     private fun parsePrivateMessage(jsonObject: JSONObject): PrivateMessage {
@@ -127,7 +69,7 @@ class LemmyPrivateMessageAPI(val retrofitHolder: RetrofitHolder) {
         val privateMessage = jsonObject.getJSONObject("private_message")
         val creator = jsonObject.getJSONObject("creator")
         val recipient = jsonObject.getJSONObject("recipient")
-        val updated = privateMessage.optString("updated", "")
+        val updated = privateMessage.optString("updated").takeUnless { privateMessage.isNull("updated") }
 
         return PrivateMessage(
             id = privateMessage.getInt("id"),
@@ -137,11 +79,7 @@ class LemmyPrivateMessageAPI(val retrofitHolder: RetrofitHolder) {
             deleted = privateMessage.getBoolean("deleted"),
             read = privateMessage.getBoolean("read"),
             published = LemmyUtils.dateStringToMills(privateMessage.getString("published")),
-            updated = if (updated == "") {
-                null
-            } else {
-                LemmyUtils.dateStringToMills(updated)
-            },
+            updated = updated?.let(LemmyUtils::dateStringToMills),
             creatorName = creator.getString("name"),
             creatorAvatar = creator.optString("avatar", ""),
             creatorQualifiedName = LemmyUtils.actorID2FullName(creator.getString("actor_id")),

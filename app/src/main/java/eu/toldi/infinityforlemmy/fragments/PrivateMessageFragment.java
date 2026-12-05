@@ -1,9 +1,7 @@
 package eu.toldi.infinityforlemmy.fragments;
 
 import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,7 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.paging.PagedList;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
@@ -22,34 +19,24 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
 
 import javax.inject.Inject;
-import javax.inject.Named;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.FragmentCommunicator;
 import eu.toldi.infinityforlemmy.Infinity;
-import eu.toldi.infinityforlemmy.NetworkState;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.adapters.PrivateMessageRecycleViewAdapter;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
-import eu.toldi.infinityforlemmy.events.RepliedToPrivateMessageEvent;
 import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
-import eu.toldi.infinityforlemmy.privatemessage.PrivateMessage;
 import eu.toldi.infinityforlemmy.privatemessage.PrivateMessageViewModel;
 
 public class PrivateMessageFragment extends Fragment implements FragmentCommunicator {
 
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_MESSAGE_WHERE = "EMT";
     @BindView(R.id.swipe_refresh_layout_inbox_fragment)
     SwipeRefreshLayout mSwipeRefreshLayout;
     @BindView(R.id.recycler_view_inbox_fragment)
@@ -62,19 +49,11 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
     TextView mFetchMessageInfoTextView;
     PrivateMessageViewModel mMessageViewModel;
     @Inject
-    @Named("no_oauth")
-    RetrofitHolder mRetrofit;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
-    @Inject
-    @Named("default")
-    SharedPreferences mSharedPreferences;
-    @Inject
     CustomThemeWrapper mCustomThemeWrapper;
 
     @Inject
     LemmyPrivateMessageAPI mLemmyPrivateMessageAPI;
-    private String mAccessToken;
+    private boolean refreshOnReturn;
     private PrivateMessageRecycleViewAdapter mAdapter;
     private RequestManager mGlide;
     private LinearLayoutManagerBugFixed mLinearLayoutManager;
@@ -87,22 +66,17 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        Log.i("PrivateMessageFragment", "onCreateView");
-        View rootView = inflater.inflate(R.layout.fragment_inbox, container, false);
+        View rootView = inflater.inflate(R.layout.fragment_private_messages, container, false);
 
         ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
 
         ButterKnife.bind(this, rootView);
 
-        EventBus.getDefault().register(this);
+        String account = mLemmyPrivateMessageAPI.getAccountName();
+        if (account == null) return rootView;
 
         applyTheme();
 
-        Bundle arguments = getArguments();
-        if (arguments == null) {
-            return rootView;
-        }
-        mAccessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
         mGlide = Glide.with(this);
 
         if (mActivity.isImmersiveInterface()) {
@@ -110,7 +84,7 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
         }
 
 
-        mAdapter = new PrivateMessageRecycleViewAdapter(mActivity, mRetrofit.getRetrofit(), mCustomThemeWrapper, mAccessToken, mLemmyPrivateMessageAPI, () -> mMessageViewModel.refresh());
+        mAdapter = new PrivateMessageRecycleViewAdapter(mActivity, mCustomThemeWrapper, account);
         mLinearLayoutManager = new LinearLayoutManagerBugFixed(mActivity);
         mRecyclerView.setLayoutManager(mLinearLayoutManager);
         mRecyclerView.setAdapter(mAdapter);
@@ -130,31 +104,26 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
             });
         }
 
-        PrivateMessageViewModel.Factory factory = new PrivateMessageViewModel.Factory(mRetrofit.getRetrofit(),
-                getResources().getConfiguration().locale, mAccessToken, mLemmyPrivateMessageAPI);
-        mMessageViewModel = new ViewModelProvider(this, factory).get(PrivateMessageViewModel.class);
-        mMessageViewModel.getPrivateMessages().observe(getViewLifecycleOwner(), messages -> mAdapter.submitList(messages));
-
-
-        mMessageViewModel.getInitialLoadState().observe(getViewLifecycleOwner(), networkState -> {
-            if (networkState.getStatus().equals(NetworkState.Status.SUCCESS)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-            } else if (networkState.getStatus().equals(NetworkState.Status.FAILED)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-                mFetchMessageInfoLinearLayout.setOnClickListener(view -> {
-                    mFetchMessageInfoLinearLayout.setVisibility(View.GONE);
-                    mMessageViewModel.refresh();
-                    mAdapter.setNetworkState(null);
-                });
-                showErrorView(R.string.load_messages_failed);
+        PrivateMessageViewModel.Factory factory = new PrivateMessageViewModel.Factory(mLemmyPrivateMessageAPI, account, null);
+        mMessageViewModel = new ViewModelProvider(this, factory).get(account, PrivateMessageViewModel.class);
+        mMessageViewModel.getRows().observe(getViewLifecycleOwner(), mAdapter::submitList);
+        android.widget.Button more = rootView.findViewById(R.id.private_message_history);
+        more.setTextColor(mCustomThemeWrapper.getColorAccent());
+        more.setOnClickListener(v -> mMessageViewModel.loadMore());
+        mMessageViewModel.getState().observe(getViewLifecycleOwner(), state -> {
+            boolean empty = mMessageViewModel.getRows().getValue().isEmpty();
+            boolean error = state == PrivateMessageViewModel.State.ERROR;
+            mSwipeRefreshLayout.setRefreshing(state == PrivateMessageViewModel.State.LOADING);
+            more.setVisibility(state == PrivateMessageViewModel.State.MORE || (error && !empty) ? View.VISIBLE : View.GONE);
+            more.setText(error ? R.string.retry : R.string.older_private_messages);
+            if (empty && (error || state == PrivateMessageViewModel.State.END)) {
+                showErrorView(error ? R.string.load_messages_failed : R.string.no_messages);
+                mFetchMessageInfoLinearLayout.setOnClickListener(v -> refresh());
             } else {
-                mSwipeRefreshLayout.setRefreshing(true);
+                mFetchMessageInfoLinearLayout.setVisibility(View.GONE);
             }
         });
-
-
-        mSwipeRefreshLayout.setOnRefreshListener(this::onRefresh);
-
+        mSwipeRefreshLayout.setOnRefreshListener(this::refresh);
         return rootView;
     }
 
@@ -181,51 +150,16 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
         }
     }
 
-    public void markAllMessagesRead() {
-        if (mAdapter != null) {
-            mAdapter.setMarkAllMessagesAsRead(true);
-
-            int previousPosition = -1;
-            if (mLinearLayoutManager != null) {
-                previousPosition = mLinearLayoutManager.findFirstVisibleItemPosition();
-            }
-
-            RecyclerView.LayoutManager layoutManager = mRecyclerView.getLayoutManager();
-            mRecyclerView.setAdapter(null);
-            mRecyclerView.setLayoutManager(null);
-            mRecyclerView.setAdapter(mAdapter);
-            mRecyclerView.setLayoutManager(layoutManager);
-
-            if (previousPosition > 0) {
-                mRecyclerView.scrollToPosition(previousPosition);
-            }
-        }
-    }
-
-    private void onRefresh() {
-        mMessageViewModel.refresh();
-        mSwipeRefreshLayout.setRefreshing(false);
-    }
-
-    public PrivateMessage getMessageByIndex(int index) {
-        if (mMessageViewModel == null || index < 0) {
-            return null;
-        }
-        PagedList<PrivateMessage> messages = mMessageViewModel.getPrivateMessages().getValue();
-        if (messages == null) {
-            return null;
-        }
-        if (index >= messages.size()) {
-            return null;
-        }
-
-        return messages.get(index);
+    @Override
+    public void refresh() {
+        if (mMessageViewModel != null) mMessageViewModel.refresh();
     }
 
     @Override
-    public void onDestroy() {
-        super.onDestroy();
-        EventBus.getDefault().unregister(this);
+    public void onStart() {
+        super.onStart();
+        if (refreshOnReturn) refresh();
+        refreshOnReturn = true;
     }
 
     @Override
@@ -234,10 +168,4 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
         mActivity = (BaseActivity) context;
     }
 
-    @Subscribe
-    public void onRepliedToPrivateMessageEvent(RepliedToPrivateMessageEvent repliedToPrivateMessageEvent) {
-       /* if (mAdapter != null && mWhere.equals(FetchMessage.WHERE_MESSAGES)) {
-            mAdapter.updateMessageReply(repliedToPrivateMessageEvent.newReply, repliedToPrivateMessageEvent.messagePosition);
-        }*/
-    }
 }

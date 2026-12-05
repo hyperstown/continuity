@@ -30,6 +30,8 @@
         android:orientation="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" >
 
+        <include layout="@layout/private_message_history_button" />
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_view_view_private_messages"
             android:layout_width="match_parent"
@@ -76,6 +78,7 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:scaleType="center"
+                    android:contentDescription="@string/action_send"
                     android:src="@drawable/ic_send_black_24dp" />
 
             </LinearLayout>

@@ -26,7 +26,6 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
-import eu.toldi.infinityforlemmy.activities.ViewPrivateMessagesActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
@@ -79,6 +78,7 @@ public class MessageRecyclerViewAdapter extends PagedListAdapter<CommentInteract
     private int mUnreadMessageBackgroundColor;
     private int mColorPrimaryLightTheme;
     private int mButtonTextColor;
+    private final boolean isMention;
     private boolean markAllMessagesAsRead = false;
 
     public MessageRecyclerViewAdapter(BaseActivity activity, Retrofit oauthRetrofit,
@@ -131,6 +131,7 @@ public class MessageRecyclerViewAdapter extends PagedListAdapter<CommentInteract
                 .usePlugin(GlideImagesPlugin.create(mActivity))
                 .build();
         mAccessToken = accessToken;
+        isMention = FetchMessage.WHERE_MENTIONS.equals(where);
         if (where.equals(FetchMessage.WHERE_MESSAGES)) {
             mMessageType = FetchMessage.MESSAGE_TYPE_PRIVATE_MESSAGE;
         } else {
@@ -186,18 +187,13 @@ public class MessageRecyclerViewAdapter extends PagedListAdapter<CommentInteract
                             intent.putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, message.getComment().getParentId());
                         }
                         mActivity.startActivity(intent);
-                    } else if (mMessageType == FetchMessage.MESSAGE_TYPE_PRIVATE_MESSAGE) {
-                        Intent intent = new Intent(mActivity, ViewPrivateMessagesActivity.class);
-                        intent.putExtra(ViewPrivateMessagesActivity.EXTRA_PRIVATE_MESSAGE_INDEX, holder.getBindingAdapterPosition());
-                        intent.putExtra(ViewPrivateMessagesActivity.EXTRA_MESSAGE_POSITION, holder.getBindingAdapterPosition());
-                        mActivity.startActivity(intent);
                     }
 
                     if (!message.isRead()) {
                         holder.itemView.setBackgroundColor(mMessageBackgroundColor);
 
 
-                        ReadMessage.readMessage(retrofit, mAccessToken, message.getId(),
+                        ReadMessage.readInteraction(retrofit, mAccessToken, message.getId(), isMention,
                                 new ReadMessage.ReadMessageListener() {
                                     @Override
                                     public void readSuccess() {

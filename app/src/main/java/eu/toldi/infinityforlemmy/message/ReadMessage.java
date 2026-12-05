@@ -5,6 +5,7 @@ import androidx.annotation.NonNull;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.dto.AuthDTO;
 import eu.toldi.infinityforlemmy.dto.ReadCommentDTO;
+import eu.toldi.infinityforlemmy.dto.ReadMessageDTO;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -13,8 +14,15 @@ import retrofit2.Retrofit;
 public class ReadMessage {
     public static void readMessage(Retrofit oauthRetrofit, String accessToken, int messageId,
                                    ReadMessageListener readMessageListener) {
-        oauthRetrofit.create(LemmyAPI.class).commentMarkAsRead(new ReadCommentDTO(messageId, true, accessToken))
-                .enqueue(new Callback<String>() {
+        readInteraction(oauthRetrofit, accessToken, messageId, false, readMessageListener);
+    }
+
+    public static void readInteraction(Retrofit retrofit, String token, int id, boolean mention,
+                                       ReadMessageListener readMessageListener) {
+        LemmyAPI api = retrofit.create(LemmyAPI.class);
+        Call<String> request = mention ? api.userMentionMarkAsRead(new ReadMessageDTO(id, true, token))
+                : api.commentMarkAsRead(new ReadCommentDTO(id, true, token));
+        request.enqueue(new Callback<String>() {
                     @Override
                     public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
                         if (response.isSuccessful()) {

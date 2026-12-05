@@ -140,9 +140,10 @@ public class SearchUsersResultActivity extends BaseActivity implements ActivityT
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(appBarLayout, null, toolbar);
     }
 
-    public void getSelectedUser(String name, String iconUrl) {
+    public void getSelectedUser(String name, String iconUrl, String handle) {
         Intent returnIntent = new Intent();
         returnIntent.putExtra(EXTRA_RETURN_USER_NAME, name);
+        returnIntent.putExtra(SearchActivity.EXTRA_RETURN_USER_HANDLE, handle);
         returnIntent.putExtra(EXTRA_RETURN_USER_ICON_URL, iconUrl);
         setResult(Activity.RESULT_OK, returnIntent);
         finish();

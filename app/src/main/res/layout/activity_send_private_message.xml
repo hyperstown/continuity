@@ -47,7 +47,7 @@
                     android:fontFamily="?attr/content_font_family"
                     android:gravity="top"
                     android:hint="@string/send_message_username_hint"
-                    android:inputType="textCapSentences|textMultiLine"
+                    android:inputType="textEmailAddress"
                     android:paddingStart="16dp"
                     android:paddingTop="16dp"
                     android:paddingEnd="16dp"

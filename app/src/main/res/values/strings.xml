@@ -1286,4 +1286,6 @@
     <string name="deleted_by_creator">deleted by creator</string>
     <string name="removed_by_moderator">removed by moderator</string>
     <string name="failed_to_check_token_validity">Failed to check token validity: %s</string>
+    <string name="older_private_messages">Load older messages</string>
+    <string name="message_read_failed">Could not mark messages as read</string>
 </resources>
