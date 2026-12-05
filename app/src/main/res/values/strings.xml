@@ -1314,4 +1314,16 @@
     <string name="reopen_report">Reopen report</string>
     <string name="resolve_report">Resolve report</string>
     <string name="open_reported_post">Open post</string>
+    <string name="user_tag">User tag</string>
+    <string name="edit_user_tag">Edit user tag</string>
+    <string name="show_user_tags">Show user tags</string>
+    <string name="track_person_votes">Track votes by author on this device</string>
+    <string name="user_votes_received">Your votes for this author: %1$d up, %2$d down</string>
+    <string name="open_original_profile">Open original profile</string>
+    <string-array name="user_tag_color_names">
+        <item>Default</item><item>Blue</item><item>Teal</item><item>Violet</item><item>Orange</item>
+    </string-array>
+    <integer-array name="user_tag_colors">
+        <item>0</item><item>0xff4584ca</item><item>0xff368a84</item><item>0xff9876c6</item><item>0xffbd7232</item>
+    </integer-array>
 </resources>

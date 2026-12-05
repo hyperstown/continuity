@@ -45,12 +45,11 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
 import eu.toldi.infinityforlemmy.privatemessage.SendMessageViewModel;
-import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 public class SendPrivateMessageActivity extends BaseActivity implements UploadImageEnabledActivity {
-    public static final String EXTRA_RECIPIENT_USER_INFO = "ERUI";
+    public static final String EXTRA_RECIPIENT_HANDLE = "recipient_handle";
 
     private static final int PICK_IMAGE_REQUEST_CODE = 100;
     private static final int SEARCH_RECIPIENT = 201;
@@ -92,7 +91,7 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
     LemmyPrivateMessageAPI mLemmyPrivateMessageAPI;
     private String mAccessToken;
 
-    private BasicUserInfo mRecipientBasicUserInfo;
+    private String recipientHandle;
     private SendMessageViewModel sender;
 
     private ArrayList<UploadedImage> uploadedImages = new ArrayList<>();
@@ -143,12 +142,7 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
 
         setSupportActionBar(toolbar);
-        if (savedInstanceState != null) {
-            mRecipientBasicUserInfo = savedInstanceState.getParcelable(EXTRA_RECIPIENT_USER_INFO);
-        } else {
-            mRecipientBasicUserInfo = getIntent().getParcelableExtra(EXTRA_RECIPIENT_USER_INFO);
-        }
-
+        recipientHandle = getIntent().getStringExtra(EXTRA_RECIPIENT_HANDLE);
         String owner = mLemmyPrivateMessageAPI.getAccountName();
         String expected = savedInstanceState == null ? getIntent().getStringExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT)
                 : savedInstanceState.getString(ViewPrivateMessagesActivity.EXTRA_ACCOUNT);
@@ -156,13 +150,13 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
             finish();
             return;
         }
-        if (mRecipientBasicUserInfo != null) {
-            usernameEditText.setText(mRecipientBasicUserInfo.getQualifiedName());
+        if (recipientHandle != null) {
+            usernameEditText.setText(recipientHandle);
         }
         sender = new androidx.lifecycle.ViewModelProvider(this).get(SendMessageViewModel.class);
         sender.getState().observe(this, state -> {
             boolean busy = state == SendMessageViewModel.State.SENDING;
-            usernameEditText.setEnabled(!busy && mRecipientBasicUserInfo == null);
+            usernameEditText.setEnabled(!busy && recipientHandle == null);
             messageEditText.setEnabled(!busy);
             invalidateOptionsMenu();
             switch (state) {
@@ -206,7 +200,7 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
         getMenuInflater().inflate(R.menu.send_private_message_activity, menu);
         boolean ready = sender != null && sender.getState().getValue() != SendMessageViewModel.State.SENDING;
         menu.findItem(R.id.action_send_send_private_message_activity).setEnabled(ready);
-        menu.findItem(R.id.action_search_recipient).setVisible(mRecipientBasicUserInfo == null && ready);
+        menu.findItem(R.id.action_search_recipient).setVisible(recipientHandle == null && ready);
         applyMenuItemTheme(menu);
         return true;
     }
@@ -236,7 +230,6 @@ public class SendPrivateMessageActivity extends BaseActivity implements UploadIm
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putString(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, mLemmyPrivateMessageAPI.getAccountName());
-        outState.putParcelable(EXTRA_RECIPIENT_USER_INFO, mRecipientBasicUserInfo);
     }
 
     @Override

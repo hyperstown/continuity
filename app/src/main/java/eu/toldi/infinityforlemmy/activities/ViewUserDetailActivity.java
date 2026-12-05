@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy.activities;
 
+import eu.toldi.infinityforlemmy.user.UserTags;
+import eu.toldi.infinityforlemmy.user.UserVoteHistory;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -110,7 +112,6 @@ import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.readpost.InsertReadPost;
 import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.user.BlockUser;
 import eu.toldi.infinityforlemmy.user.FetchUserData;
 import eu.toldi.infinityforlemmy.user.UserDao;
@@ -358,7 +359,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
         String title = username;
         progressBar.setVisibility(View.GONE);
         userNameTextView.setText(title);
-        qualifiedNameTextView.setText(qualifiedName);
+        qualifiedNameTextView.setText(UserTags.display(this, qualifiedName, qualifiedName));
         toolbar.setTitle(title);
 
         setSupportActionBar(toolbar);
@@ -1223,9 +1224,53 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
         return true;
     }
 
+    private void editUserTag() {
+        if (qualifiedName == null) return;
+        String owner = UserTags.owner(this);
+        View form = getLayoutInflater().inflate(R.layout.dialog_user_tag, null);
+        android.widget.EditText text = form.findViewById(R.id.user_tag_text);
+        text.setText(UserTags.label(this, owner, qualifiedName));
+        android.widget.Spinner palette = form.findViewById(R.id.user_tag_color);
+        int[] colors = getResources().getIntArray(R.array.user_tag_colors);
+        int current = UserTags.color(this, owner, qualifiedName);
+        for (int i = 0; i < colors.length; i++) {
+            if (colors[i] == current) palette.setSelection(i);
+        }
+        TextView votes = form.findViewById(R.id.user_tag_votes);
+        if (!owner.isEmpty() && UserVoteHistory.enabled(this)) {
+            UserVoteHistory.count(this, owner, qualifiedName, (up, down) -> {
+                votes.setText(getString(R.string.user_votes_received, up, down));
+                votes.setVisibility(View.VISIBLE);
+            });
+        }
+        new MaterialAlertDialogBuilder(this).setTitle(qualifiedName)
+                .setView(form).setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                    UserTags.save(this, owner, qualifiedName, text.getText().toString(), colors[palette.getSelectedItemPosition()]);
+                    qualifiedNameTextView.setText(UserTags.display(this, qualifiedName, qualifiedName));
+                }).show();
+    }
+
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
+        if (itemId == R.id.edit_user_tag) {
+            editUserTag();
+            return true;
+        }
+        if (itemId == R.id.open_original_profile) {
+            if (mUserData == null) return true;
+            okhttp3.HttpUrl url = okhttp3.HttpUrl.parse(mUserData.getActorId());
+            if (url != null) {
+                try {
+                    new androidx.browser.customtabs.CustomTabsIntent.Builder().build()
+                            .launchUrl(this, android.net.Uri.parse(url.toString()));
+                } catch (android.content.ActivityNotFoundException e) {
+                    Toast.makeText(this, R.string.no_app, Toast.LENGTH_SHORT).show();
+                }
+            }
+            return true;
+        }
         if (itemId == android.R.id.home) {
             finish();
             return true;
@@ -1266,7 +1311,8 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
             }
 
             Intent pmIntent = new Intent(this, SendPrivateMessageActivity.class);
-            pmIntent.putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_USER_INFO, new BasicUserInfo(mUserData.getId(), username, qualifiedName, mUserData.getAvatar(), mUserData.getDisplayName()));
+            pmIntent.putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_HANDLE, qualifiedName);
+            pmIntent.putExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, mAccountQualifiedName);
             startActivity(pmIntent);
             return true;
         } else if (itemId == R.id.action_add_to_post_filter_view_user_detail_activity) {

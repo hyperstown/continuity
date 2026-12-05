@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.adapters;
 
+import eu.toldi.infinityforlemmy.user.UserTags;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -387,7 +388,7 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
                 }
                 String authorDisplayName = (mShowUserDisplayName) ? comment.getAuthorName() : comment.getAuthor().getUsername();
                 String authorInstance = (mHideUserInstance) ? "" : "@" + comment.getAuthor().getQualifiedName().split(Pattern.quote("@"))[1];
-                ((CommentBaseViewHolder) holder).authorTextView.setText(authorDisplayName + authorInstance);
+                ((CommentBaseViewHolder) holder).authorTextView.setText(UserTags.display(mActivity, authorDisplayName + authorInstance, comment.getAuthorQualifiedName()));
 
 
                 if (comment.isSubmitter()) {

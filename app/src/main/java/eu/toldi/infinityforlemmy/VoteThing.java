@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy;
 
+import eu.toldi.infinityforlemmy.user.UserTags;
+import eu.toldi.infinityforlemmy.user.UserVoteHistory;
 import android.content.Context;
 import android.widget.Toast;
 
@@ -21,6 +23,7 @@ public class VoteThing {
     public static void votePost(Context context, final Retrofit retrofit, String accessToken,
                                 final VoteThingListener voteThingListener, final int postID,
                                 final int point, final int position) {
+        String owner = UserVoteHistory.enabled(context) ? UserTags.owner(context) : "";
         LemmyAPI api = retrofit.create(LemmyAPI.class);
 
 
@@ -29,6 +32,7 @@ public class VoteThing {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull retrofit2.Response<String> response) {
                 if (response.isSuccessful()) {
+                    UserVoteHistory.record(context, owner, "post", postID, response.body());
                     voteThingListener.onVoteThingSuccess(position);
                 } else {
                     voteThingListener.onVoteThingFail(position);
@@ -47,6 +51,7 @@ public class VoteThing {
     public static void votePost(Context context, final Retrofit retrofit, String accessToken,
                                 final VoteThingWithoutPositionListener voteThingWithoutPositionListener,
                                 final int postID, final int point) {
+        String owner = UserVoteHistory.enabled(context) ? UserTags.owner(context) : "";
         LemmyAPI api = retrofit.create(LemmyAPI.class);
 
 
@@ -55,6 +60,7 @@ public class VoteThing {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull retrofit2.Response<String> response) {
                 if (response.isSuccessful()) {
+                    UserVoteHistory.record(context, owner, "post", postID, response.body());
                     voteThingWithoutPositionListener.onVoteThingSuccess();
                 } else {
                     voteThingWithoutPositionListener.onVoteThingFail();
@@ -73,6 +79,7 @@ public class VoteThing {
     public static void voteComment(Context context, final Retrofit retrofit, String accessToken,
                                    final VoteThingListener voteThingListener, final int commentId,
                                    final int point, final int position) {
+        String owner = UserVoteHistory.enabled(context) ? UserTags.owner(context) : "";
         LemmyAPI api = retrofit.create(LemmyAPI.class);
 
 
@@ -81,6 +88,7 @@ public class VoteThing {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull retrofit2.Response<String> response) {
                 if (response.isSuccessful()) {
+                    UserVoteHistory.record(context, owner, "comment", commentId, response.body());
                     voteThingListener.onVoteThingSuccess(position);
                 } else {
                     voteThingListener.onVoteThingFail(position);
@@ -99,6 +107,7 @@ public class VoteThing {
     public static void voteComment(Context context, final Retrofit retrofit, String accessToken,
                                    final VoteThingWithoutPositionListener voteThingWithoutPositionListener,
                                    final int commentId, final int point) {
+        String owner = UserVoteHistory.enabled(context) ? UserTags.owner(context) : "";
         LemmyAPI api = retrofit.create(LemmyAPI.class);
 
 
@@ -107,6 +116,7 @@ public class VoteThing {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull retrofit2.Response<String> response) {
                 if (response.isSuccessful()) {
+                    UserVoteHistory.record(context, owner, "comment", commentId, response.body());
                     voteThingWithoutPositionListener.onVoteThingSuccess();
                 } else {
                     voteThingWithoutPositionListener.onVoteThingFail();

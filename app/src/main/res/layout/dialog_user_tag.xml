@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="20dp">
+    <EditText android:id="@+id/user_tag_text" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:hint="@string/user_tag" android:inputType="text"
+        android:maxLength="64" android:maxLines="1" />
+    <Spinner android:id="@+id/user_tag_color" android:layout_width="match_parent"
+        android:layout_height="48dp" android:entries="@array/user_tag_color_names" />
+    <TextView android:id="@+id/user_tag_votes" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:visibility="gone" />
+</LinearLayout>

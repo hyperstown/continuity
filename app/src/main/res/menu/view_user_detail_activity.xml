@@ -65,4 +65,6 @@
         android:id="@+id/action_view_instance_view_user_detail_activity"
         android:orderInCategory="12"
         android:title="@string/view_instance" />
+    <item android:id="@+id/edit_user_tag" android:title="@string/edit_user_tag" app:showAsAction="never" />
+    <item android:id="@+id/open_original_profile" android:title="@string/open_original_profile" app:showAsAction="never" />
 </menu>

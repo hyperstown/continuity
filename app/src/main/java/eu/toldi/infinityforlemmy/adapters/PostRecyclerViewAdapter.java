@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.adapters;
 
+import eu.toldi.infinityforlemmy.user.UserTags;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
@@ -630,7 +631,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 }
                 String authorPrefixed = post.getAuthorNamePrefixed();
 
-                ((PostBaseViewHolder) holder).userTextView.setText((mShowDisplayNames) ? post.getAuthor() : post.getAuthorInfo().getUsername());
+                ((PostBaseViewHolder) holder).userTextView.setText(UserTags.display(mActivity, (mShowDisplayNames) ? post.getAuthor() : post.getAuthorInfo().getUsername(), post.getAuthorNamePrefixed()));
                 ((PostBaseViewHolder) holder).subredditTextView.setText((mShowDisplayNames) ? post.getSubredditName() : post.getCommunityInfo().getName());
                 if (!mHideSubredditAndUserPrefix) {
                     ((PostBaseViewHolder) holder).communityInstanceTextView.setText('@' + post.getSubredditNamePrefixed().split(Pattern.quote("@"))[1]);
@@ -1359,9 +1360,9 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                             post.isModerator() || post.isAdmin() ? mModeratorColor : mUsernameColor);
 
                     if (mHideSubredditAndUserPrefix) {
-                        ((PostCompactBaseViewHolder) holder).nameTextView.setText(post.getAuthor());
+                        ((PostCompactBaseViewHolder) holder).nameTextView.setText(UserTags.display(mActivity, post.getAuthor(), post.getAuthorNamePrefixed()));
                     } else {
-                        ((PostCompactBaseViewHolder) holder).nameTextView.setText(authorPrefixed);
+                        ((PostCompactBaseViewHolder) holder).nameTextView.setText(UserTags.display(mActivity, authorPrefixed, post.getAuthorNamePrefixed()));
                     }
                 }
 
@@ -1723,10 +1724,10 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
                 if (mHideSubredditAndUserPrefix) {
                     ((PostMaterial3CardBaseViewHolder) holder).subredditTextView.setText(post.getSubredditName());
-                    ((PostMaterial3CardBaseViewHolder) holder).userTextView.setText(post.getAuthor());
+                    ((PostMaterial3CardBaseViewHolder) holder).userTextView.setText(UserTags.display(mActivity, post.getAuthor(), post.getAuthorNamePrefixed()));
                 } else {
                     ((PostMaterial3CardBaseViewHolder) holder).subredditTextView.setText("r/" + post.getSubredditName());
-                    ((PostMaterial3CardBaseViewHolder) holder).userTextView.setText(authorPrefixed);
+                    ((PostMaterial3CardBaseViewHolder) holder).userTextView.setText(UserTags.display(mActivity, authorPrefixed, post.getAuthorNamePrefixed()));
                 }
 
                 ((PostMaterial3CardBaseViewHolder) holder).userTextView.setTextColor(

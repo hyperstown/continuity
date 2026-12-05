@@ -138,10 +138,7 @@ public class InstanceInfoActivity extends BaseActivity {
         if (mInstanceDomain == null) {
             mRetrofit = mRetorifitHolder.getRetrofit();
         } else {
-            String originalBaseUrl = mRetorifitHolder.getBaseURL();
-            mRetorifitHolder.setBaseURL("https://" + mInstanceDomain);
-            mRetrofit = mRetorifitHolder.getRetrofit();
-            mRetorifitHolder.setBaseURL(originalBaseUrl);
+            mRetrofit = mRetorifitHolder.forAccount("https://" + mInstanceDomain, null);
         }
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
         mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);

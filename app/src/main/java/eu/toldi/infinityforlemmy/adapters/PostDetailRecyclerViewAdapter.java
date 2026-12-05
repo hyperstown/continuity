@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.adapters;
 
+import eu.toldi.infinityforlemmy.user.UserTags;
 import static eu.toldi.infinityforlemmy.activities.CommentActivity.WRITE_COMMENT_REQUEST_CODE;
 
 import android.content.Intent;
@@ -593,10 +594,10 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                 ((PostDetailBaseViewHolder) holder).crosspostImageView.setVisibility(View.VISIBLE);
             }
 
-            ((PostDetailBaseViewHolder) holder).userTextView.setText((mShowDisplayNames) ? mPost.getAuthor() : mPost.getAuthorInfo().getUsername());
+            ((PostDetailBaseViewHolder) holder).userTextView.setText(UserTags.display(mActivity, (mShowDisplayNames) ? mPost.getAuthor() : mPost.getAuthorInfo().getUsername(), mPost.getAuthorNamePrefixed()));
             ((PostDetailBaseViewHolder) holder).subredditTextView.setText((mShowDisplayNames) ? mPost.getSubredditName() : mPost.getCommunityInfo().getName());
             if (mHideSubredditAndUserPrefix) {
-                ((PostDetailBaseViewHolder) holder).userTextView.setText((mShowDisplayNames) ? mPost.getAuthor() : mPost.getAuthorInfo().getUsername());
+                ((PostDetailBaseViewHolder) holder).userTextView.setText(UserTags.display(mActivity, (mShowDisplayNames) ? mPost.getAuthor() : mPost.getAuthorInfo().getUsername(), mPost.getAuthorNamePrefixed()));
             } else {
                 ((PostDetailBaseViewHolder) holder).subredditTextView.setText((mShowDisplayNames) ? mPost.getSubredditName() : mPost.getCommunityInfo().getName());
                 ((PostDetailBaseViewHolder) holder).mCommunityInstanceTextView.setText('@' + mPost.getSubredditNamePrefixed().split(Pattern.quote("@"))[1]);

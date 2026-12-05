@@ -94,4 +94,8 @@
         app:title="@string/settings_show_statistics" />
 
 
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:key="display_user_tags" app:title="@string/show_user_tags" app:defaultValue="true" />
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:key="track_person_votes" app:title="@string/track_person_votes" app:defaultValue="false" />
 </PreferenceScreen>
