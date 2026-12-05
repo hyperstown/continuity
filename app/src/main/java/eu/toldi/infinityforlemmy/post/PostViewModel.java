@@ -253,7 +253,8 @@ public class PostViewModel extends ViewModel {
             case PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE:
                 String[] communities = (name != null) ? name.split(Pattern.quote(",")) : new String[0];
                 paging3PagingSource = new MulticommunityPagingSource(retrofit.getRetrofit().create(LemmyAPI.class), List.of(communities), accessToken,
-                        sortType, executor, postFilter, (readPostList != null) ? readPostList : new ArrayList<>(), postEnricher);
+                        sortType, executor, postFilter, (readPostList != null) ? readPostList : new ArrayList<>(), postEnricher,
+                        HidePost.getHiddenIds(sharedPreferences, accountName, retrofit.getBaseURL()));
                 break;
             case PostPagingSource.TYPE_SEARCH:
                 paging3PagingSource = new PostPagingSource(executor, retrofit, accessToken, accountName,
