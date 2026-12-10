@@ -3,7 +3,8 @@ steps:
     image: alvrme/alpine-android:android-35-jdk17
     commands:
       - apk add --no-cache python3
-      - ./gradlew :app:assembleRelease
+      - ./gradlew :app:testDebugUnitTest :app:assembleRelease
+      - ./scripts/verify-release-api.py app/build/outputs/apk/release/app-release-unsigned.apk
   sign:
     image: alvrme/alpine-android:android-35-jdk17
     commands:
