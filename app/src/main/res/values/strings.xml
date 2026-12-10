@@ -1293,7 +1293,10 @@
     <string name="registration_confirm_password">Confirm password</string>
     <string name="registration_mismatch">The passwords must match</string>
     <string name="registration_application">Application answer</string>
-    <string name="registration_challenge">Enter the letters in the image</string>
+    <string name="registration_challenge">Challenge answer</string>
+    <string name="registration_challenge_image">Verification image</string>
+    <string name="registration_play_audio">Listen to the challenge</string>
+    <string name="registration_audio_failed">Couldn’t play the audio challenge. Try again or open the instance website.</string>
     <string name="registration_on_website">Register on the instance website</string>
     <string name="registration_pending_email">Check your email to verify your account.</string>
     <string name="registration_pending_review">The instance will review your application.</string>

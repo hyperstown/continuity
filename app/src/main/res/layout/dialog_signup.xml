@@ -18,7 +18,10 @@
         <EditText android:id="@+id/signup_answer" android:hint="@string/registration_application"
             android:inputType="textMultiLine" android:layout_width="match_parent" android:layout_height="wrap_content" />
         <ImageView android:id="@+id/signup_image" android:layout_width="match_parent"
-            android:layout_height="88dp" android:contentDescription="@string/registration_challenge" />
+            android:layout_height="88dp" android:contentDescription="@string/registration_challenge_image" />
+        <Button android:id="@+id/signup_audio" android:text="@string/registration_play_audio"
+            style="?android:attr/borderlessButtonStyle" android:visibility="gone"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <EditText android:id="@+id/signup_captcha" android:hint="@string/registration_challenge"
             android:inputType="textVisiblePassword" android:layout_width="match_parent" android:layout_height="wrap_content" />
         <TextView android:id="@+id/signup_status" android:layout_width="match_parent"

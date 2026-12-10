@@ -2,6 +2,8 @@ package eu.toldi.infinityforlemmy.activities
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.media.MediaDataSource
+import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Bundle
 import android.util.Base64
@@ -24,6 +26,8 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class SignupDialog : DialogFragment() {
+    private var audioPlayer: MediaPlayer? = null
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View =
         DialogSignupBinding.inflate(inflater, container, false).root
 
@@ -48,6 +52,13 @@ class SignupDialog : DialogFragment() {
             fields.signupAnswer.visibility = if (model.requiresAnswer) View.VISIBLE else View.GONE
             fields.signupCaptcha.visibility = if (model.captcha != null) View.VISIBLE else View.GONE
             fields.signupImage.visibility = fields.signupCaptcha.visibility
+            val wav = model.captcha?.optString("wav").orEmpty()
+            fields.signupAudio.visibility = if (wav.isNotBlank()) View.VISIBLE else View.GONE
+            fields.signupAudio.isEnabled = screen == SignupModel.Screen.FORM
+            fields.signupAudio.setOnClickListener {
+                playChallenge(wav) { fields.signupStatus.setText(R.string.registration_audio_failed) }
+            }
+            if (screen != SignupModel.Screen.FORM) releaseAudio()
             model.captcha?.let { captcha ->
                 val data = runCatching { Base64.decode(captcha.getString("png"), Base64.DEFAULT) }.getOrNull()
                 Glide.with(this).load(data).into(fields.signupImage)
@@ -112,6 +123,54 @@ class SignupDialog : DialogFragment() {
             }
         }
         if (model.screen.value == null) model.load(api)
+    }
+
+    private fun playChallenge(wav: String, onError: () -> Unit) {
+        releaseAudio()
+        try {
+            // A challenge is a short clip. Bound the allocation on low-memory devices.
+            require(wav.length <= 4 * 1024 * 1024)
+            val bytes = Base64.decode(wav, Base64.DEFAULT)
+            require(bytes.isNotEmpty())
+            val player = MediaPlayer()
+            audioPlayer = player
+            player.setOnPreparedListener { if (audioPlayer === it) it.start() }
+            player.setOnCompletionListener { if (audioPlayer === it) releaseAudio() }
+            player.setOnErrorListener { failed, _, _ ->
+                if (audioPlayer === failed) {
+                    releaseAudio()
+                    onError()
+                }
+                true
+            }
+            player.setDataSource(object : MediaDataSource() {
+                override fun getSize() = bytes.size.toLong()
+                override fun readAt(position: Long, buffer: ByteArray, offset: Int, size: Int): Int {
+                    if (size == 0) return 0
+                    if (position < 0 || position >= bytes.size) return -1
+                    val start = position.toInt()
+                    val count = minOf(size, bytes.size - start)
+                    bytes.copyInto(buffer, offset, start, start + count)
+                    return count
+                }
+                override fun close() = Unit
+            })
+            player.prepareAsync()
+        } catch (_: Exception) {
+            releaseAudio()
+            onError()
+        }
+    }
+
+    private fun releaseAudio() {
+        val player = audioPlayer
+        audioPlayer = null
+        player?.release()
+    }
+
+    override fun onStop() {
+        releaseAudio()
+        super.onStop()
     }
 
     override fun onStart() {
