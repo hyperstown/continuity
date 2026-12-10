@@ -3,10 +3,7 @@ package eu.toldi.infinityforlemmy.post;
 import static java.lang.Integer.max;
 
 import android.graphics.BitmapFactory;
-import android.net.Uri;
 import android.os.Handler;
-import android.text.Html;
-import android.text.TextUtils;
 import android.util.Log;
 
 import org.json.JSONArray;
@@ -21,6 +18,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
+
+import okhttp3.HttpUrl;
 import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -31,13 +31,14 @@ import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
-import eu.toldi.infinityforlemmy.utils.Utils;
 
 /**
  * Created by alex on 3/21/18.
  */
 
 public class ParsePost {
+    private static final Pattern STREAMABLE_PATH = Pattern.compile("/(?:s/)?([A-Za-z0-9_]+)/?");
+
     public static LinkedHashSet<Post> parsePostsSync(String response, int nPosts, PostFilter postFilter,
                                                      List<String> readPostList, PostEnricher postEnricher) {
         LinkedHashSet<Post> newPosts = new LinkedHashSet<>();
@@ -155,466 +156,98 @@ public class ParsePost {
         boolean saved = data.getBoolean("saved");
         boolean deleted = post.getBoolean("deleted");
 
-        String suggestedSort = "";
-        ArrayList<Post.Preview> previews = new ArrayList<>();
-        if (!post.isNull("thumbnail_url")) {
-            String thumbnail = post.getString("thumbnail_url");
-            //int[] wh_array = getImageDimension(thumbnail);
-            previews.add(new Post.Preview(thumbnail, 0, 0, "", ""));
-        }
-        BasicUserInfo authorInfo = new BasicUserInfo(creator.getInt("id"), author, authorFull, creator.optString("avatar", ""), creator.optString("display_name", author));
-        BasicCommunityInfo communityInfo = new BasicCommunityInfo(community.getInt("id"), subredditName, subredditNamePrefixed, community.optString("icon", ""), community.optString("title", subredditName));
+        BasicUserInfo authorInfo = new BasicUserInfo(creator.getInt("id"), author, authorFull,
+                creator.optString("avatar", ""), creator.optString("display_name", author));
+        BasicCommunityInfo communityInfo = new BasicCommunityInfo(community.getInt("id"), subredditName,
+                subredditNamePrefixed, community.optString("icon", ""), community.optString("title", subredditName));
 
-        return parseData(data, permalink, id, communityInfo,
-                authorInfo, postTimeMillis, title, previews,
-                downvotes, upvotes, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted,
-                isModerator, isAdmin, suggestedSort);
-
-    }
-
-    private static Post parseData(JSONObject data, String permalink, int id, BasicCommunityInfo communityInfo, BasicUserInfo author,
-                                  long postTimeMillis, String title, ArrayList<Post.Preview> previews,
-                                  int downvotes, int upvotes, int voteType, int nComments, int upvoteRatio,
-                                  boolean nsfw, boolean locked,
-                                  boolean saved, boolean deleted,
-                                  boolean isModerator, boolean isAdmin, String suggestedSort) throws JSONException {
-        Post post;
-
-
-        String url = (!data.getJSONObject("post").isNull("url")) ? data.getJSONObject("post").getString("url") : "";
-        String communityURL = (!data.getJSONObject("community").isNull("icon")) ? data.getJSONObject("community").getString("icon") : "";
-        String authorAvatar = (!data.getJSONObject("creator").isNull("avatar")) ? data.getJSONObject("creator").getString("avatar") : null;
-
-        Uri uri = Uri.parse(url);
-        String path = uri.getPath();
-        boolean isVideo = path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".gifv");
-
-        if (!data.getJSONObject("post").has("thumbnail_url") && previews.isEmpty()) {
-            if (!data.getJSONObject("post").isNull("body") && url.equals("")) {
-                //Text post
-                int postType = Post.TEXT_TYPE;
-                post = new Post(id, communityInfo, author,
-                        postTimeMillis, title, permalink, downvotes, upvotes,
-                        postType, voteType, nComments, upvoteRatio, nsfw,
-                        locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-                String body = data.getJSONObject("post").getString("body");
-                post.setSelfText(body);
-                post.setSelfTextPlain(body);
-                post.setSelfTextPlainTrimmed(body.trim());
-            } else {
-                if (path.endsWith(".jpg") || path.endsWith(".png") || path.endsWith(".jpeg") || path.endsWith(".webp")) {
-                    //Image post
-                    int postType = Post.IMAGE_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-
-                    if (previews.isEmpty()) {
-                        previews.add(new Post.Preview(url, 0, 0, "", ""));
-                    }
-                    post.setPreviews(previews);
-                } else {
-                    if (isVideo) {
-                        //No preview video post
-                        int postType = Post.VIDEO_TYPE;
-
-                        post = new Post(id, communityInfo, author, postTimeMillis, title, permalink, downvotes, upvotes, postType, voteType,
-                                nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-                        Post.Preview preview = new Post.Preview(url, 0, 0, "", "");
-                        post.setPreviews(new ArrayList<>(List.of(preview)));
-                        post.setVideoUrl(url);
-                        post.setVideoDownloadUrl(url);
-                    } else if (!url.equals("")) {
-                        //No preview link post
-                        int postType = Post.NO_PREVIEW_LINK_TYPE;
-                        post = new Post(id, communityInfo, author,
-                                postTimeMillis, title, url, permalink, downvotes, upvotes,
-                                postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-                        if (data.isNull(JSONUtils.SELFTEXT_KEY)) {
-                            post.setSelfText("");
-                        } else {
-                            post.setSelfText(Utils.modifyMarkdown(Utils.trimTrailingWhitespace(data.getString(JSONUtils.SELFTEXT_KEY))));
-                        }
-
-                        String authority = uri.getAuthority();
-
-                        if (authority != null) {
-                            if (authority.contains("redgifs.com")) {
-                                String redgifsId = url.substring(url.lastIndexOf("/") + 1).toLowerCase();
-                                post.setPostType(Post.VIDEO_TYPE);
-                                post.setIsRedgifs(true);
-                                post.setVideoUrl(url);
-                                post.setRedgifsId(redgifsId);
-                            } else if (authority.equals("streamable.com")) {
-                                String shortCode = url.substring(url.lastIndexOf("/") + 1);
-                                post.setPostType(Post.VIDEO_TYPE);
-                                post.setIsStreamable(true);
-                                post.setVideoUrl(url);
-                                post.setStreamableShortCode(shortCode);
-                            }
-                        }
-                    } else {
-                        int postType = Post.TEXT_TYPE;
-                        post = new Post(id, communityInfo, author,
-                                postTimeMillis, title, permalink, downvotes, upvotes,
-                                postType, voteType, nComments, upvoteRatio, nsfw,
-                                locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-                        String body = "";
-                        post.setSelfText(body);
-                        post.setSelfTextPlain(body);
-                        post.setSelfTextPlainTrimmed(body.trim());
-                    }
-                }
-            }
+        String url = post.isNull("url") ? "" : post.getString("url");
+        HttpUrl media = HttpUrl.parse(url);
+        String path = media == null ? "" : media.encodedPath().toLowerCase(Locale.ROOT);
+        String contentType = post.optString("url_content_type").toLowerCase(Locale.ROOT);
+        String body = post.isNull("body") ? "" : post.getString("body");
+        String thumbnail = post.isNull("thumbnail_url") ? "" : post.getString("thumbnail_url");
+        String streamCode = streamableCode(media);
+        String host = media == null ? "" : media.host();
+        String lastSegment = media == null ? "" : media.pathSegments().get(media.pathSize() - 1);
+        boolean redGifs = (host.equals("redgifs.com") || host.endsWith(".redgifs.com")) && !lastSegment.isEmpty();
+        int type;
+        if (url.isEmpty()) {
+            type = Post.TEXT_TYPE;
+        } else if (streamCode != null || redGifs || contentType.startsWith("video/")
+                || path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".gifv")) {
+            type = Post.VIDEO_TYPE;
+        } else if (contentType.startsWith("image/gif") || path.endsWith(".gif")) {
+            type = Post.GIF_TYPE;
+        } else if (contentType.startsWith("image/") || path.endsWith(".jpg") || path.endsWith(".jpeg")
+                || path.endsWith(".png") || path.endsWith(".webp") || path.endsWith(".avif")) {
+            type = Post.IMAGE_TYPE;
         } else {
-            if (previews.isEmpty()) {
-                if (data.getJSONObject("post").has("thumbnail_url")) {
-                    JSONObject images = data.getJSONObject(JSONUtils.PREVIEW_KEY).getJSONArray(JSONUtils.IMAGES_KEY).getJSONObject(0);
-                    String previewUrl = images.getJSONObject(JSONUtils.SOURCE_KEY).getString(JSONUtils.URL_KEY);
-                    int previewWidth = images.getJSONObject(JSONUtils.SOURCE_KEY).getInt(JSONUtils.WIDTH_KEY);
-                    int previewHeight = images.getJSONObject(JSONUtils.SOURCE_KEY).getInt(JSONUtils.HEIGHT_KEY);
-                    previews.add(new Post.Preview(previewUrl, previewWidth, previewHeight, "", ""));
-
-                    JSONArray thumbnailPreviews = images.getJSONArray(JSONUtils.RESOLUTIONS_KEY);
-                    for (int i = 0; i < thumbnailPreviews.length(); i++) {
-                        JSONObject thumbnailPreview = images.getJSONArray(JSONUtils.RESOLUTIONS_KEY).getJSONObject(i);
-                        String thumbnailPreviewUrl = thumbnailPreview.getString(JSONUtils.URL_KEY);
-                        int thumbnailPreviewWidth = thumbnailPreview.getInt(JSONUtils.WIDTH_KEY);
-                        int thumbnailPreviewHeight = thumbnailPreview.getInt(JSONUtils.HEIGHT_KEY);
-
-                        previews.add(new Post.Preview(thumbnailPreviewUrl, thumbnailPreviewWidth, thumbnailPreviewHeight, "", ""));
-                    }
-                }
-            }
-
-            if (isVideo) {
-                //Video post
-                JSONObject redditVideoObject = data.getJSONObject(JSONUtils.MEDIA_KEY).getJSONObject(JSONUtils.REDDIT_VIDEO_KEY);
-                int postType = Post.VIDEO_TYPE;
-                String videoUrl = Html.fromHtml(redditVideoObject.getString(JSONUtils.HLS_URL_KEY)).toString();
-                String videoDownloadUrl = redditVideoObject.getString(JSONUtils.FALLBACK_URL_KEY);
-
-                post = new Post(id, communityInfo, author, postTimeMillis, title, permalink, downvotes, upvotes, postType, voteType,
-                        nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-
-                post.setPreviews(previews);
-                post.setVideoUrl(videoUrl);
-                post.setVideoDownloadUrl(videoDownloadUrl);
-            } else if (data.getJSONObject("post").has("thumbnail_url")) {
-                if (path.endsWith(".jpg") || path.endsWith(".png") || path.endsWith(".jpeg") || path.endsWith(".webp")) {
-                    //Image post
-                    int postType = Post.IMAGE_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted,
-                            isModerator, isAdmin, suggestedSort);
-
-                    if (previews.isEmpty()) {
-                        previews.add(new Post.Preview(url, 0, 0, "", ""));
-                    }
-                    post.setPreviews(previews);
-                } else if (path.endsWith(".gif")) {
-                    //Gif post
-                    int postType = Post.GIF_TYPE;
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio,
-                            nsfw, locked, saved, deleted,
-                            isModerator, isAdmin, suggestedSort);
-
-                    post.setPreviews(previews);
-                    post.setVideoUrl(url);
-                } else if (uri.getAuthority() != null && uri.getAuthority().contains("imgur.com") && (path.endsWith(".gifv") || path.endsWith(".mp4"))) {
-                    // Imgur gifv/mp4
-                    int postType = Post.VIDEO_TYPE;
-
-                    if (url.endsWith("gifv")) {
-                        url = url.substring(0, url.length() - 5) + ".mp4";
-                    }
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio,
-                            nsfw, locked, saved, deleted,
-                            isModerator, isAdmin, suggestedSort);
-                    post.setPreviews(previews);
-                    post.setVideoUrl(url);
-                    post.setVideoDownloadUrl(url);
-                    post.setIsImgur(true);
-                } else if (path.endsWith(".mp4")) {
-                    //Video post
-                    int postType = Post.VIDEO_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted,
-                            isModerator, isAdmin, suggestedSort);
-                    post.setPreviews(previews);
-                    post.setVideoUrl(url);
-                    post.setVideoDownloadUrl(url);
-                } else {
-                    //Link post
-                    int postType = Post.LINK_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted,
-                            isModerator, isAdmin, suggestedSort);
-                    if (data.isNull(JSONUtils.SELFTEXT_KEY)) {
-                        post.setSelfText("");
-                    } else {
-                        post.setSelfText(Utils.modifyMarkdown(Utils.trimTrailingWhitespace(data.getString(JSONUtils.SELFTEXT_KEY))));
-                    }
-
-                    post.setPreviews(previews);
-
-                    String authority = uri.getAuthority();
-
-                    if (authority != null) {
-                        if (authority.contains("redgifs.com")) {
-                            String redgifsId = url.substring(url.lastIndexOf("/") + 1).toLowerCase();
-                            post.setPostType(Post.VIDEO_TYPE);
-                            post.setIsRedgifs(true);
-                            post.setVideoUrl(url);
-                            post.setRedgifsId(redgifsId);
-                        } else if (authority.equals("streamable.com")) {
-                            String shortCode = url.substring(url.lastIndexOf("/") + 1);
-                            post.setPostType(Post.VIDEO_TYPE);
-                            post.setIsStreamable(true);
-                            post.setVideoUrl(url);
-                            post.setStreamableShortCode(shortCode);
-                        }
-                    }
-                }
-            } else {
-                if (path.endsWith(".jpg") || path.endsWith(".png") || path.endsWith(".jpeg")) {
-                    //Image post
-                    int postType = Post.IMAGE_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-
-                    if (previews.isEmpty()) {
-                        previews.add(new Post.Preview(url, 0, 0, "", ""));
-                    }
-                    post.setPreviews(previews);
-                } else if (path.endsWith(".mp4")) {
-                    //Video post
-                    int postType = Post.VIDEO_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-                    post.setPreviews(previews);
-                    post.setVideoUrl(url);
-                    post.setVideoDownloadUrl(url);
-                } else {
-                    //CP No Preview Link post
-                    int postType = Post.NO_PREVIEW_LINK_TYPE;
-
-                    post = new Post(id, communityInfo, author,
-                            postTimeMillis, title, url, permalink, downvotes, upvotes,
-                            postType, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted, isModerator, isAdmin, suggestedSort);
-                    //Need attention
-                    if (data.isNull(JSONUtils.SELFTEXT_KEY)) {
-                        post.setSelfText("");
-                    } else {
-                        post.setSelfText(Utils.modifyMarkdown(Utils.trimTrailingWhitespace(data.getString(JSONUtils.SELFTEXT_KEY))));
-                    }
-
-                    String authority = uri.getAuthority();
-
-                    if (authority != null) {
-                        if (authority.contains("redgifs.com")) {
-                            String redgifsId = url.substring(url.lastIndexOf("/") + 1).toLowerCase();
-                            post.setPostType(Post.VIDEO_TYPE);
-                            post.setIsRedgifs(true);
-                            post.setVideoUrl(url);
-                            post.setRedgifsId(redgifsId);
-                        } else if (authority.equals("streamable.com")) {
-                            String shortCode = url.substring(url.lastIndexOf("/") + 1);
-                            post.setPostType(Post.VIDEO_TYPE);
-                            post.setIsStreamable(true);
-                            post.setVideoUrl(url);
-                            post.setStreamableShortCode(shortCode);
-                        }
-                    }
-                }
-            }
+            type = thumbnail.isEmpty() ? Post.NO_PREVIEW_LINK_TYPE : Post.LINK_TYPE;
         }
 
-        if (post.getPostType() == Post.VIDEO_TYPE) {
-            try {
-                String authority = uri.getAuthority();
-                if (authority != null) {
-                    if (authority.contains("redgifs.com")) {
-                        String redgifsId = url.substring(url.lastIndexOf("/") + 1);
-                        if (redgifsId.contains("-")) {
-                            redgifsId = redgifsId.substring(0, redgifsId.indexOf('-'));
-                        }
-                        post.setIsRedgifs(true);
-                        post.setVideoUrl(url);
-                        post.setRedgifsId(redgifsId.toLowerCase());
-                    } else if (authority.equals("streamable.com")) {
-                        String shortCode = url.substring(url.lastIndexOf("/") + 1);
-                        post.setPostType(Post.VIDEO_TYPE);
-                        post.setIsStreamable(true);
-                        post.setVideoUrl(url);
-                        post.setStreamableShortCode(shortCode);
-                    }
-                }
-            } catch (IllegalArgumentException ignore) {
+        Post result = new Post(id, communityInfo, authorInfo, postTimeMillis, title, url, permalink,
+                downvotes, upvotes, type, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted,
+                isModerator, isAdmin, "");
+        result.setSelfText(body);
+        result.setSelfTextPlain(body);
+        result.setSelfTextPlainTrimmed(body.trim());
+
+        if (type == Post.VIDEO_TYPE) {
+            String videoUrl = url;
+            if ((host.equals("imgur.com") || host.endsWith(".imgur.com")) && path.endsWith(".gifv")) {
+                videoUrl = media.newBuilder().setPathSegment(media.pathSize() - 1,
+                        lastSegment.substring(0, lastSegment.length() - 5) + ".mp4").build().toString();
+                result.setIsImgur(true);
             }
-        } else if (post.getPostType() == Post.TEXT_TYPE) {
-            List<ImageInfo> images = extractImages(post.getSelfText());
+            result.setVideoUrl(videoUrl);
+            result.setVideoDownloadUrl(videoUrl);
+            if (streamCode != null) {
+                result.setIsStreamable(true);
+                result.setStreamableShortCode(streamCode);
+            } else if (redGifs) {
+                result.setIsRedgifs(true);
+                result.setRedgifsId(lastSegment.split("-", 2)[0].toLowerCase(Locale.ROOT));
+            }
+        } else if (type == Post.GIF_TYPE) {
+            result.setVideoUrl(url);
+        } else if (type == Post.TEXT_TYPE) {
+            List<ImageInfo> images = extractImages(body);
             if (images.size() == 1) {
-                post.setPostType(Post.IMAGE_TYPE);
-                post.setUrl(images.get(0).imageUrl);
+                result.setPostType(Post.IMAGE_TYPE);
+                result.setUrl(images.get(0).imageUrl);
             } else if (images.size() > 1) {
-                post.setPostType(Post.GALLERY_TYPE);
+                result.setPostType(Post.GALLERY_TYPE);
                 ArrayList<Post.Gallery> gallery = new ArrayList<>();
                 for (ImageInfo image : images) {
-                    String[] imagePath = image.getImageUrl().split(Pattern.quote("/"));
-                    gallery.add(new Post.Gallery("image/jpg", image.getImageUrl(), "", imagePath[imagePath.length - 1], image.caption, ""));
+                    String fileName = image.imageUrl.substring(image.imageUrl.lastIndexOf('/') + 1);
+                    gallery.add(new Post.Gallery("image/jpeg", image.imageUrl, "", fileName, image.caption, ""));
                 }
-                post.setGallery(gallery);
+                result.setGallery(gallery);
             }
-
-            if (!data.isNull(JSONUtils.GALLERY_DATA_KEY)) {
-                JSONArray galleryIdsArray = data.getJSONObject(JSONUtils.GALLERY_DATA_KEY).getJSONArray(JSONUtils.ITEMS_KEY);
-                JSONObject galleryObject = data.getJSONObject(JSONUtils.MEDIA_METADATA_KEY);
-                ArrayList<Post.Gallery> gallery = new ArrayList<>();
-                for (int i = 0; i < galleryIdsArray.length(); i++) {
-                    String galleryId = galleryIdsArray.getJSONObject(i).getString(JSONUtils.MEDIA_ID_KEY);
-                    JSONObject singleGalleryObject = galleryObject.getJSONObject(galleryId);
-                    String mimeType = singleGalleryObject.getString(JSONUtils.M_KEY);
-                    String galleryItemUrl;
-                    if (mimeType.contains("jpg") || mimeType.contains("png")) {
-                        galleryItemUrl = singleGalleryObject.getJSONObject(JSONUtils.S_KEY).getString(JSONUtils.U_KEY);
-                    } else {
-                        JSONObject sourceObject = singleGalleryObject.getJSONObject(JSONUtils.S_KEY);
-                        if (mimeType.contains("gif")) {
-                            galleryItemUrl = sourceObject.getString(JSONUtils.GIF_KEY);
-                        } else {
-                            galleryItemUrl = sourceObject.getString(JSONUtils.MP4_KEY);
-                        }
-                    }
-
-                    JSONObject galleryItem = galleryIdsArray.getJSONObject(i);
-                    String galleryItemCaption = "";
-                    String galleryItemCaptionUrl = "";
-                    if (galleryItem.has(JSONUtils.CAPTION_KEY)) {
-                        galleryItemCaption = galleryItem.getString(JSONUtils.CAPTION_KEY).trim();
-                    }
-
-                    if (galleryItem.has(JSONUtils.CAPTION_URL_KEY)) {
-                        galleryItemCaptionUrl = galleryItem.getString(JSONUtils.CAPTION_URL_KEY).trim();
-                    }
-
-                    if (previews.isEmpty() && (mimeType.contains("jpg") || mimeType.contains("png"))) {
-                        previews.add(new Post.Preview(galleryItemUrl, singleGalleryObject.getJSONObject(JSONUtils.S_KEY).getInt(JSONUtils.X_KEY),
-                                singleGalleryObject.getJSONObject(JSONUtils.S_KEY).getInt(JSONUtils.Y_KEY), galleryItemCaption, galleryItemCaptionUrl));
-                    }
-
-                    Post.Gallery postGalleryItem = new Post.Gallery(mimeType, galleryItemUrl, "", communityInfo.getDisplayName() + "-" + galleryId + "." + mimeType.substring(mimeType.lastIndexOf("/") + 1), galleryItemCaption, galleryItemCaptionUrl);
-
-                    // For issue #558
-                    // Construct a fallback image url
-                    if (!TextUtils.isEmpty(galleryItemUrl) && !TextUtils.isEmpty(mimeType) && (mimeType.contains("jpg") || mimeType.contains("png"))) {
-                        postGalleryItem.setFallbackUrl("https://i.redd.it/" + galleryId + "." +  mimeType.substring(mimeType.lastIndexOf("/") + 1));
-                        postGalleryItem.setHasFallback(true);
-                    }
-
-                    gallery.add(postGalleryItem);
-                }
-
-                if (!gallery.isEmpty()) {
-                    post.setPostType(Post.GALLERY_TYPE);
-                    post.setGallery(gallery);
-                    post.setPreviews(previews);
-                }
-            } else if (post.getPostType() == Post.LINK_TYPE) {
-                String authority = uri.getAuthority();
-
-                if (authority != null) {
-                    if (authority.contains("redgifs.com")) {
-                        String redgifsId = url.substring(url.lastIndexOf("/") + 1).toLowerCase();
-                        post.setPostType(Post.VIDEO_TYPE);
-                        post.setIsRedgifs(true);
-                        post.setVideoUrl(url);
-                        post.setRedgifsId(redgifsId);
-                    } else if (authority.equals("streamable.com")) {
-                        String shortCode = url.substring(url.lastIndexOf("/") + 1);
-                        post.setPostType(Post.VIDEO_TYPE);
-                        post.setIsStreamable(true);
-                        post.setVideoUrl(url);
-                        post.setStreamableShortCode(shortCode);
-                    }
-                }
-            }
+            if (thumbnail.isEmpty() && !images.isEmpty()) thumbnail = images.get(0).imageUrl;
         }
 
-        if (post.getPostType() != Post.LINK_TYPE && post.getPostType() != Post.NO_PREVIEW_LINK_TYPE) {
-            if (data.isNull(JSONUtils.SELFTEXT_KEY)) {
-                post.setSelfText("");
-            } else {
-                String selfText = Utils.modifyMarkdown(Utils.trimTrailingWhitespace(data.getString(JSONUtils.SELFTEXT_KEY)));
-                post.setSelfText(selfText);
-                if (data.isNull(JSONUtils.SELFTEXT_HTML_KEY)) {
-                    post.setSelfTextPlainTrimmed("");
-                } else {
-                    String selfTextPlain = Utils.trimTrailingWhitespace(
-                            Html.fromHtml(data.getString(JSONUtils.SELFTEXT_HTML_KEY))).toString();
-                    post.setSelfTextPlain(selfTextPlain);
-                    if (selfTextPlain.length() > 250) {
-                        selfTextPlain = selfTextPlain.substring(0, 250);
-                    }
-                    if (!selfText.equals("")) {
-                        Pattern p = Pattern.compile(">!.+!<");
-                        Matcher m = p.matcher(selfText.substring(0, Math.min(selfText.length(), 400)));
-                        if (m.find()) {
-                            post.setSelfTextPlainTrimmed("");
-                        } else {
-                            post.setSelfTextPlainTrimmed(selfTextPlain);
-                        }
-                    } else {
-                        post.setSelfTextPlainTrimmed(selfTextPlain);
-                    }
-                }
-            }
+        if (thumbnail.isEmpty() && (type == Post.IMAGE_TYPE || type == Post.GIF_TYPE || type == Post.VIDEO_TYPE)) {
+            thumbnail = url;
         }
-        if (data.getBoolean("read")) {
-            post.markAsRead();
-        }
-        if (!data.isNull("my_vote")) {
-            post.setVoteType(data.getInt("my_vote"));
-            if(post.getVoteType() == 1)
-                post.setUpvotes(post.getUpvotes() - 1);
-            else if (post.getVoteType() == -1)
-                post.setDownvotes(post.getDownvotes() - 1);
-        }
-        if (!data.getJSONObject("post").isNull("body")) {
-            String body = data.getJSONObject("post").getString("body");
-            post.setSelfText(body);
-            post.setSelfTextPlain(body);
-            post.setSelfTextPlainTrimmed(body.trim());
-        }
-        if (data.getJSONObject("post").getBoolean("featured_community")) {
-            post.setFeaturedInCommunity(true);
-        }
+        if (!thumbnail.isEmpty()) result.getPreviews().add(new Post.Preview(thumbnail, 0, 0, "", ""));
+        if (data.optBoolean("read")) result.markAsRead();
+        int myVote = data.optInt("my_vote", 0);
+        result.setVoteType(myVote);
+        if (myVote == 1) result.setUpvotes(upvotes - 1);
+        if (myVote == -1) result.setDownvotes(downvotes - 1);
+        result.setFeaturedInCommunity(post.optBoolean("featured_community"));
+        result.setFeaturedOnInstance(post.optBoolean("featured_local"));
+        result.setAltText(post.isNull("alt_text") ? null : post.getString("alt_text"));
+        result.setHidden(data.optBoolean("hidden"));
+        return result;
+    }
 
-        if (data.getJSONObject("post").getBoolean("featured_local")) {
-            post.setFeaturedOnInstance(true);
-        }
-
-
-        JSONObject postObject = data.getJSONObject("post");
-        post.setAltText(postObject.isNull("alt_text") ? null : postObject.optString("alt_text"));
-        post.setHidden(data.optBoolean("hidden"));
-        return post;
+    public static String streamableCode(HttpUrl url) {
+        if (url == null || !url.host().equals("streamable.com")) return null;
+        Matcher match = STREAMABLE_PATH.matcher(url.encodedPath());
+        return match.matches() ? match.group(1) : null;
     }
 
     private boolean isModerator(JSONArray moderators, String username) {

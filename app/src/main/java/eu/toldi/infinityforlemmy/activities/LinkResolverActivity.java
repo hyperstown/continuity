@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy.activities;
 
+import okhttp3.HttpUrl;
+import eu.toldi.infinityforlemmy.post.ParsePost;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -65,7 +67,6 @@ public class LinkResolverActivity extends AppCompatActivity {
     private static final String IMGUR_IMAGE_PATTERN = "/\\w+/?";
     private static final String WIKI_PATTERN = "/[rR]/[\\w-]+/(wiki|w)(?:/[\\w-]+)*";
     private static final String GOOGLE_AMP_PATTERN = "/amp/s/amp.reddit.com/.*";
-    private static final String STREAMABLE_PATTERN = "/\\w+/?";
 
     @Inject
     @Named("default")
@@ -327,8 +328,8 @@ public class LinkResolverActivity extends AppCompatActivity {
                                 deepLinkError(uri);
                             }
                         } else if (authority.equals("streamable.com")) {
-                            if (path.matches(STREAMABLE_PATTERN)) {
-                                String shortCode = segments.get(0);
+                            String shortCode = ParsePost.streamableCode(HttpUrl.parse(uri.toString()));
+                            if (shortCode != null) {
                                 Intent intent = new Intent(this, ViewVideoActivity.class);
                                 intent.putExtra(ViewVideoActivity.EXTRA_VIDEO_TYPE, ViewVideoActivity.VIDEO_TYPE_STREAMABLE);
                                 intent.putExtra(ViewVideoActivity.EXTRA_STREAMABLE_SHORT_CODE, shortCode);
