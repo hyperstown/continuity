@@ -46,6 +46,9 @@ import retrofit2.http.Part;
 import retrofit2.http.Query;
 
 public interface LemmyAPI {
+    @GET("api/v3/post/site_metadata")
+    Call<String> getSiteMetadata(@Query("url") String url);
+
     @Headers("Content-Type: application/json")
     @POST("api/v3/user/register")
     Call<String> register(@Body java.util.Map<String, Object> form);

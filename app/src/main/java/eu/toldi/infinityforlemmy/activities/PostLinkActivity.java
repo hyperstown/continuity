@@ -12,7 +12,9 @@ import android.os.Handler;
 import android.provider.MediaStore;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.webkit.URLUtil;
+import okhttp3.HttpUrl;
+import org.json.JSONException;
+import org.json.JSONObject;
 import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -60,7 +62,7 @@ import eu.toldi.infinityforlemmy.UploadImageEnabledActivity;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.adapters.MarkdownBottomBarRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.apis.TitleSuggestion;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.asynctasks.LoadSubredditIcon;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
@@ -82,7 +84,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
-import retrofit2.converter.scalars.ScalarsConverterFactory;
 
 public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFragment.FlairSelectionCallback,
         UploadImageEnabledActivity, AccountChooserBottomSheetFragment.AccountChooserListener {
@@ -168,6 +169,7 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
     @Inject
     Executor mExecutor;
     private Account selectedAccount;
+    private Call<String> titleRequest;
     private String mAccessToken;
     private String iconUrl;
     private String subredditName;
@@ -357,32 +359,7 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
             receivePostReplyNotificationsSwitchMaterial.performClick();
         });
 
-        suggestTitleButton.setOnClickListener(view -> {
-            Toast.makeText(this, R.string.please_wait, Toast.LENGTH_SHORT).show();
-            String url = linkEditText.getText().toString().trim();
-            if (!URLUtil.isHttpsUrl(url) && !URLUtil.isHttpUrl(url)) {
-                url = "https://" + url;
-            }
-            mRetrofit.getRetrofit().newBuilder()
-                    .baseUrl("http://localhost/")
-                    .addConverterFactory(ScalarsConverterFactory.create())
-                    .build().create(TitleSuggestion.class).getHtml(url).enqueue(new Callback<String>() {
-                        @Override
-                        public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                            if (response.isSuccessful()) {
-                                titleEditText.setText(response.body().substring(response.body().indexOf("<title>") + 7, response.body().indexOf("</title>")));
-                            } else {
-                                Toast.makeText(PostLinkActivity.this, R.string.suggest_title_failed, Toast.LENGTH_SHORT).show();
-                            }
-                        }
-
-                        @Override
-                        public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                            Toast.makeText(PostLinkActivity.this, R.string.suggest_title_failed, Toast.LENGTH_SHORT).show();
-                        }
-                    });
-        });
-
+        suggestTitleButton.setOnClickListener(view -> suggestTitle());
 
         MarkdownBottomBarRecyclerViewAdapter adapter = new MarkdownBottomBarRecyclerViewAdapter(
                 mCustomThemeWrapper, new MarkdownBottomBarRecyclerViewAdapter.ItemClickListener() {
@@ -407,6 +384,46 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
         markdownBottomBarRecyclerView.setLayoutManager(new LinearLayoutManagerBugFixed(this,
                 LinearLayoutManager.HORIZONTAL, false));
         markdownBottomBarRecyclerView.setAdapter(adapter);
+    }
+
+    private void suggestTitle() {
+        String input = linkEditText.getText().toString().trim();
+        HttpUrl url = HttpUrl.parse(input.contains("://") ? input : "https://" + input);
+        if (url == null || !url.username().isEmpty() || !url.password().isEmpty()) {
+            linkEditText.setError(getString(R.string.suggest_title_failed));
+            return;
+        }
+        Account account = selectedAccount;
+        Retrofit server = account == null || account.getInstance_url() == null ? mRetrofit.getRetrofit()
+                : mRetrofit.forAccount(account.getInstance_url(), account.getAccessToken());
+        String originalTitle = titleEditText.getText().toString();
+        if (titleRequest != null) titleRequest.cancel();
+        titleRequest = server.create(LemmyAPI.class).getSiteMetadata(url.toString());
+        titleRequest.enqueue(new Callback<String>() {
+            @Override
+            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
+                if (call.isCanceled() || account != selectedAccount || !input.equals(linkEditText.getText().toString().trim())
+                        || !originalTitle.contentEquals(titleEditText.getText())) return;
+                if (response.isSuccessful() && response.body() != null) {
+                    try {
+                        JSONObject metadata = new JSONObject(response.body()).getJSONObject("metadata");
+                        String title = metadata.isNull("title") ? "" : metadata.getString("title").trim();
+                        if (!title.isEmpty()) {
+                            titleEditText.setText(title);
+                            return;
+                        }
+                    } catch (JSONException ignored) {
+                        // Some instances disable link previews.
+                    }
+                }
+                Toast.makeText(PostLinkActivity.this, R.string.suggest_title_failed, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<String> call, @NonNull Throwable error) {
+                if (!call.isCanceled()) Toast.makeText(PostLinkActivity.this, R.string.suggest_title_failed, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
     private void loadCurrentAccount() {
@@ -651,6 +668,7 @@ public class PostLinkActivity extends BaseActivity implements FlairBottomSheetFr
 
     @Override
     protected void onDestroy() {
+        if (titleRequest != null) titleRequest.cancel();
         EventBus.getDefault().unregister(this);
         super.onDestroy();
     }
