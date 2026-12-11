@@ -21,7 +21,7 @@ class PrivateMessageActionDialog : DialogFragment() {
     private val model get() = ViewModelProvider(this)[MessageActionModel::class.java]
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val fields = DialogPrivateMessageReportBinding.inflate(layoutInflater)
+        val fields = DialogPrivateMessageReportBinding.inflate(host.layoutInflater)
         val messageId = requireArguments().getInt("message_id")
         val peerId = host.intent.getIntExtra(ViewPrivateMessagesActivity.EXTRA_PEER_ID, 0)
         val peer = host.intent.getStringExtra(ViewPrivateMessagesActivity.EXTRA_PEER_NAME)
@@ -55,7 +55,7 @@ class PrivateMessageActionDialog : DialogFragment() {
                 }
                 model.state.observe(this@PrivateMessageActionDialog) { state ->
                     val busy = state == MessageActionModel.State.BUSY
-                    isCancelable = !busy
+                    this@PrivateMessageActionDialog.isCancelable = !busy
                     cancel.isEnabled = !busy
                     submit.isEnabled = !busy
                     fields.reportReason.isEnabled = !busy && !model.reportSent
