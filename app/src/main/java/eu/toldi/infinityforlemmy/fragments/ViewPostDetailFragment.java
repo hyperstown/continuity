@@ -576,15 +576,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                 isSingleCommentThreadMode = true;
             }
             mMessageFullname = getArguments().getInt(EXTRA_MESSAGE_FULLNAME);
-
-
-            sortType = loadSortType();
-            activity.setTitle(sortType.fullName);
-
-        } else {
-            if (sortType != null) {
-                activity.setTitle(sortType.fullName);
-            }
         }
 
         if (getArguments().containsKey(EXTRA_POST_LIST_POSITION)) {
@@ -618,6 +609,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         if (mPost == null) {
             fetchPostAndCommentsById(getArguments().getInt(EXTRA_POST_ID));
         } else {
+            initializeCommentSort();
             setupMenu();
 
             mPostAdapter = new PostDetailRecyclerViewAdapter(activity,
@@ -846,6 +838,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     }
 
     public void changeSortType(SortType sortType) {
+        if (mPost == null) return;
         mFetchPostInfoLinearLayout.setVisibility(View.GONE);
         mGlide.clear(mFetchPostInfoImageView);
         if (children != null) {
@@ -855,15 +848,33 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
         this.sortType = sortType.getType();
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SAVE_SORT_TYPE, true)) {
-            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_POST_COMMENT, sortType.getType().name()).apply();
+            mSortTypeSharedPreferences.edit().putString(commentSortPreferenceKey(), sortType.getType().name()).apply();
         }
         fetchComments(false, sortType.getType());
     }
 
-    @NonNull
-    private SortType.Type loadSortType() {
-        String sortTypeName = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_POST_COMMENT, SortType.Type.NEW.name());
-        return SortType.Type.valueOf(sortTypeName);
+    private String commentSortPreferenceKey() {
+        String global = SharedPreferencesUtils.SORT_TYPE_POST_COMMENT;
+        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SAVE_SORT_TYPE, true)
+                && mSharedPreferences.getBoolean(SharedPreferencesUtils.COMMUNITY_COMMENT_SORT, false)) {
+            return global + ":" + (mAccountQualifiedName == null ? "-" : mAccountQualifiedName)
+                    + ":" + mPost.getSubredditNamePrefixed();
+        }
+        return global;
+    }
+
+    private void initializeCommentSort() {
+        if (sortType == null) {
+            String global = mSortTypeSharedPreferences.getString(
+                    SharedPreferencesUtils.SORT_TYPE_POST_COMMENT, SortType.Type.NEW.name());
+            String selected = mSortTypeSharedPreferences.getString(commentSortPreferenceKey(), global);
+            try {
+                sortType = SortType.Type.valueOf(selected);
+            } catch (IllegalArgumentException e) {
+                sortType = SortType.Type.NEW;
+            }
+        }
+        activity.setTitle(sortType.fullName);
     }
 
     public void goToTop() {
@@ -1358,6 +1369,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                             return;
                         }
                         mPost = post;
+                        initializeCommentSort();
                         mPostAdapter = new PostDetailRecyclerViewAdapter(activity,
                                 ViewPostDetailFragment.this, mExecutor, mCustomThemeWrapper,
                                 mRetrofit, mRedgifsRetrofit,
