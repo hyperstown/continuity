@@ -40,6 +40,7 @@ if [[ ${1:-} == --in-service ]]; then
         printf 'The Continuity service does not have the required memory and swap limits.\n' >&2
         exit 75
     fi
+    trap 'exit 75' TERM
     "$@" &
     job_pid=$!
     watch_desktop "$job_pid" &
