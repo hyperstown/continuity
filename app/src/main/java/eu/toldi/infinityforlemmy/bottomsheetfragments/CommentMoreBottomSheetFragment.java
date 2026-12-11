@@ -31,6 +31,7 @@ import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.activities.CommentActivity;
 import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
@@ -254,6 +255,13 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
         if (activity.typeface != null) {
             Utils.setFontToAllTextViews(rootView, activity.typeface);
         }
+
+        TextView moderate = rootView.findViewById(R.id.moderate_comment);
+        moderate.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
+        moderate.setOnClickListener(v -> {
+            startActivity(ModerationActivity.forContent(activity, "comment", comment.getId(), comment.getPermalink()));
+            dismiss();
+        });
 
         return rootView;
     }

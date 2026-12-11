@@ -95,6 +95,9 @@
         android:title="@string/block_community"
         app:showAsAction="never" />
 
+    <item android:id="@+id/action_moderation_content" android:orderInCategory="14"
+        android:title="@string/moderation" app:showAsAction="never" />
+
     <item
         android:id="@+id/action_report_view_post_detail_fragment"
         android:orderInCategory="14"

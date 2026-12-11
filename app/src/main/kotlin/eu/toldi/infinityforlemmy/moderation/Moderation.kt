@@ -5,13 +5,19 @@ import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface ModerationAPI {
     @GET("api/v3/modlog")
-    fun log(@Query("community_id") community: Int?, @Query("page") page: Int, @Query("limit") limit: Int): Call<String>
+    fun log(@Query("community_id") community: Int?, @Query("page") page: Int, @Query("limit") limit: Int,
+            @Query("type_") action: String?, @Query("post_id") post: Int?, @Query("comment_id") comment: Int?): Call<String>
+
+    @POST("api/v3/{kind}/{action}")
+    fun moderate(@Path("kind") kind: String, @Path("action") action: String,
+                 @Body form: Map<String, @JvmSuppressWildcards Any>): Call<String>
 
     @GET("api/v3/{kind}/report/list")
     fun reports(@Path("kind") kind: String, @Query("community_id") community: Int?,

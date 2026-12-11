@@ -1,11 +1,13 @@
 package eu.toldi.infinityforlemmy.activities
 
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.TextView
@@ -19,6 +21,10 @@ import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityModerationBinding
+import eu.toldi.infinityforlemmy.moderation.ContentAction
+import eu.toldi.infinityforlemmy.moderation.ContentRef
+import eu.toldi.infinityforlemmy.moderation.ModeratedContent
+import eu.toldi.infinityforlemmy.moderation.ModeratorRoles
 import eu.toldi.infinityforlemmy.moderation.ModerationAPI
 import eu.toldi.infinityforlemmy.moderation.ModerationEntry
 import eu.toldi.infinityforlemmy.moderation.ModerationPage
@@ -40,6 +46,23 @@ class ModerationActivity : BaseActivity() {
     @Inject lateinit var colors: CustomThemeWrapper
     private lateinit var binding: ActivityModerationBinding
 
+    companion object {
+        @JvmStatic fun forContent(context: Context, kind: String, id: Int, permalink: String): Intent =
+            Intent(context, ModerationActivity::class.java).putExtra("kind", kind)
+                .putExtra("id", id).putExtra("permalink", permalink)
+    }
+
+    private fun owner(): String {
+        val name = account.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null)
+        val origin = account.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null) ?: holder.baseURL
+        return name.orEmpty() + "|" + origin
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (intent.hasExtra("owner") && owner() != intent.getStringExtra("owner")) finish()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         (application as Infinity).appComponent.inject(this)
         super.onCreate(savedInstanceState)
@@ -48,9 +71,8 @@ class ModerationActivity : BaseActivity() {
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         applyCustomTheme()
-        val accountName = account.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null)
         val origin = account.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null) ?: holder.baseURL
-        val owner = accountName.orEmpty() + "|" + origin
+        val owner = owner()
         if (savedInstanceState != null && savedInstanceState.getString("owner") != owner) {
             finish()
             return
@@ -59,7 +81,28 @@ class ModerationActivity : BaseActivity() {
         val community = intent.getIntExtra("community", 0).takeIf { it > 0 }
         val model = ViewModelProvider(this)[ModerationModel::class.java]
         val token = account.getString(SharedPreferencesUtils.ACCESS_TOKEN, null)
-        model.start(holder.forAccount(origin, token), community, token != null)
+        val ref = intent.getStringExtra("kind")?.let {
+            ContentRef(it, intent.getIntExtra("id", 0), intent.getStringExtra("permalink").orEmpty())
+        }
+        model.start(holder.forAccount(origin, token), community, token != null, ref)
+        if (ref != null) binding.kind.visibility = View.GONE
+        model.controls.observe(this) { target ->
+            binding.actions.visibility = if (target == null) View.GONE else View.VISIBLE
+            binding.actions.setOnClickListener {
+                if (target != null) showActions(model, target)
+            }
+        }
+        val filterKeys = resources.getStringArray(R.array.mod_action_values)
+        binding.logFilter.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
+            resources.getStringArray(R.array.mod_action_labels))
+        binding.logFilter.setSelection(filterKeys.indexOf(model.actionFilter ?: "All").coerceAtLeast(0))
+        binding.logFilter.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val value = filterKeys[position].takeUnless { it == "All" }
+                if (value != model.actionFilter) model.filterLog(value)
+            }
+        }
         binding.filter.setOnCheckedChangeListener { _, checked ->
             if (checked != model.unresolved) model.select(model.kind, checked)
         }
@@ -89,13 +132,20 @@ class ModerationActivity : BaseActivity() {
         model.state.observe(this) { state ->
             val busy = state == ModerationModel.State.BUSY
             binding.progress.visibility = if (busy) View.VISIBLE else View.GONE
+            binding.actions.isEnabled = state == ModerationModel.State.READY
+            binding.logFilter.isEnabled = !busy
+            binding.logFilter.visibility = if (model.kind == "log") View.VISIBLE else View.GONE
             binding.kind.isEnabled = !busy
             binding.filter.isEnabled = !busy
             binding.filter.visibility = if (model.kind == "log") View.GONE else View.VISIBLE
             binding.previous.isEnabled = !busy && model.page > 1
             binding.next.isEnabled = !busy && model.data.hasMore
             binding.status.visibility = if (state == ModerationModel.State.ERROR || (!busy && model.data.entries.isEmpty())) View.VISIBLE else View.GONE
-            binding.status.setText(if (state == ModerationModel.State.ERROR) R.string.moderation_retry else R.string.moderation_empty)
+            binding.status.setText(when {
+                state != ModerationModel.State.ERROR -> R.string.moderation_empty
+                model.confirmingChange -> R.string.mod_change_unknown
+                else -> R.string.moderation_retry
+            })
             binding.entries.isEnabled = !busy
             binding.entries.adapter = object : ArrayAdapter<ModerationEntry>(this, android.R.layout.simple_list_item_2, android.R.id.text1, model.data.entries) {
                 override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
@@ -137,6 +187,27 @@ class ModerationActivity : BaseActivity() {
         }
     }
 
+    private fun showActions(model: ModerationModel, target: ModeratedContent) {
+        val labels = target.actions.map { getString(target.label(it)) }.toTypedArray()
+        MaterialAlertDialogBuilder(this).setTitle(R.string.mod_actions)
+            .setItems(labels) { _, index ->
+                val action = target.actions[index]
+                val confirmation = MaterialAlertDialogBuilder(this).setTitle(labels[index])
+                    .setMessage(if (action == ContentAction.BAN) getString(R.string.mod_ban_subject, target.authorName, target.communityName)
+                        else target.title.take(300))
+                    .setNegativeButton(android.R.string.cancel, null)
+                var reason: EditText? = null
+                if (action == ContentAction.REMOVE || action == ContentAction.BAN) {
+                    val form = layoutInflater.inflate(R.layout.dialog_report, null)
+                    reason = form.findViewById<EditText>(R.id.reasonEditText).apply { setHint(R.string.mod_optional_reason) }
+                    confirmation.setView(form)
+                }
+                confirmation.setPositiveButton(labels[index]) { _, _ ->
+                    if (owner() == intent.getStringExtra("owner")) model.applyAction(target, action, reason?.text?.toString().orEmpty())
+                }.show()
+            }.show()
+    }
+
     private fun date(entry: ModerationEntry) = if (entry.timestamp > 0) DateFormat.getDateTimeInstance().format(Date(entry.timestamp)) else ""
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -171,30 +242,43 @@ class ModerationModel : ViewModel() {
     var data = ModerationPage(emptyList(), false)
         private set
     private var community: Int? = null
+    val controls = MutableLiveData<ModeratedContent?>()
+    var actionFilter: String? = null
+        private set
+    var confirmingChange = false
+        private set
+    private var ref: ContentRef? = null
+    private var subject: JSONObject? = null
+    private var roles: ModeratorRoles? = null
+    private lateinit var lemmy: LemmyAPI
     private lateinit var api: ModerationAPI
     private var call: Call<String>? = null
     private var site: Call<String>? = null
 
-    fun start(client: Retrofit, communityId: Int?, signedIn: Boolean) {
+    fun start(client: Retrofit, communityId: Int?, signedIn: Boolean, content: ContentRef?) {
         if (::api.isInitialized) return
         community = communityId
+        ref = content
+        lemmy = client.create(LemmyAPI::class.java)
         api = client.create(ModerationAPI::class.java)
         if (signedIn) {
-            site = client.create(LemmyAPI::class.java).getSiteInfo(null)
+            site = lemmy.getSiteInfo(null)
             site!!.enqueue(object : Callback<String> {
                 override fun onFailure(call: Call<String>, error: Throwable) {}
                 override fun onResponse(call: Call<String>, response: Response<String>) {
                     val user = runCatching { JSONObject(response.body() ?: "").getJSONObject("my_user") }.getOrNull() ?: return
-                    val profile = user.optJSONObject("local_user_view")
-                    val admin = listOf("local_user", "person").any { profile?.optJSONObject(it)?.optBoolean("admin") == true }
-                    val mods = user.optJSONArray("moderates")
-                    val mod = mods != null && (0 until mods.length()).any {
-                        community == null || mods.optJSONObject(it)?.optJSONObject("community")?.optInt("id") == community
+                    roles = runCatching { ModeratorRoles.from(user) }.getOrNull()
+                    val actor = roles ?: return
+                    if (ref != null) {
+                        updateControls()
+                        return
                     }
+                    val canReadReports = if (communityId == null) actor.admin || actor.communities.isNotEmpty()
+                        else actor.moderates(communityId)
                     kinds.value = buildList {
                         add("log")
-                        if (mod || admin) addAll(listOf("post", "comment"))
-                        if (admin && community == null) add("private_message")
+                        if (canReadReports) addAll(listOf("post", "comment"))
+                        if (actor.admin && community == null) add("private_message")
                     }
                 }
             })
@@ -209,12 +293,49 @@ class ModerationModel : ViewModel() {
         load(1)
     }
 
+    private fun updateControls() {
+        val target = ref ?: return
+        val view = subject ?: return
+        val actor = roles ?: return
+        controls.value = runCatching { ModeratedContent(target, view, actor) }.getOrNull()
+    }
+
+    fun filterLog(filter: String?) {
+        actionFilter = filter
+        data = ModerationPage(emptyList(), false)
+        load(1)
+    }
+
+    fun applyAction(content: ModeratedContent, action: ContentAction, reason: String) {
+        if (state.value != State.READY || controls.value !== content || action !in content.actions) return
+        val request = api.moderate(content.route(action), action.route, content.form(action, reason))
+        controls.value = null
+        subject = null
+        confirmingChange = true
+        run(request) { load(1) }
+    }
+
     fun load(target: Int) {
-        val request = if (kind == "log") api.log(community, target, ModerationPage.LIMIT)
+        val item = ref
+        if (item != null && subject == null) {
+            val request = if (item.kind == "post") lemmy.postInfo(item.id, null, null) else lemmy.getComment(item.id, null)
+            run(request) { json ->
+                val view = json.getJSONObject(item.kind + "_view")
+                val content = view.getJSONObject(item.kind)
+                require(content.getInt("id") == item.id && content.getString("ap_id") == item.permalink)
+                subject = view
+                updateControls()
+                load(target)
+            }
+            return
+        }
+        val request = if (kind == "log") api.log(community, target, ModerationPage.LIMIT, actionFilter,
+                item?.takeIf { it.kind == "post" }?.id, item?.takeIf { it.kind == "comment" }?.id)
             else api.reports(kind, community, unresolved, target, ModerationPage.LIMIT)
         run(request) {
             data = if (kind == "log") ModerationPage.log(it) else ModerationPage.reports(it, kind)
             page = target
+            confirmingChange = false
             state.value = State.READY
         }
     }

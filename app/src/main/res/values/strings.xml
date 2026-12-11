@@ -1329,4 +1329,17 @@
     <integer-array name="user_tag_colors">
         <item>0</item><item>0xff4584ca</item><item>0xff368a84</item><item>0xff9876c6</item><item>0xffbd7232</item>
     </integer-array>
+    <string name="mod_actions">Moderator actions</string>
+    <string name="mod_remove">Remove from community</string>
+    <string name="mod_restore">Restore to community</string>
+    <string name="mod_lock">Lock post</string>
+    <string name="mod_unlock">Unlock post</string>
+    <string name="mod_feature">Pin in community</string>
+    <string name="mod_unfeature">Unpin from community</string>
+    <string name="mod_ban">Ban author from community</string>
+    <string name="mod_unban">Unban author from community</string>
+    <string name="mod_ban_subject">User %1$s in community %2$s</string>
+    <string name="mod_optional_reason">Reason (optional)</string>
+    <string name="mod_change_unknown">Could not confirm the change. Tap to refresh.</string>
+    <string name="mod_filter_action">Filter the moderation log by action</string>
 </resources>

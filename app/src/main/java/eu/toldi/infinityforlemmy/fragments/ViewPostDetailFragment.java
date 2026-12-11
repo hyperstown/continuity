@@ -22,6 +22,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
+import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -1064,6 +1065,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                         .setPositiveButton(android.R.string.ok, null)
                         .show();
             }
+            return true;
+        } else if (itemId == R.id.action_moderation_content) {
+            if (mPost != null) startActivity(ModerationActivity.forContent(activity, "post", mPost.getId(), mPost.getPermalink()));
             return true;
         } else if (itemId == R.id.action_hide_view_post_detail_fragment) {
             if (mPost != null) togglePostVisibility(item);

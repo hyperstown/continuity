@@ -7,6 +7,11 @@
             android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" />
     </com.google.android.material.appbar.AppBarLayout>
     <Spinner android:id="@+id/kind" android:layout_width="match_parent" android:layout_height="48dp" />
+    <Spinner android:id="@+id/log_filter" android:contentDescription="@string/mod_filter_action"
+        android:layout_width="match_parent" android:layout_height="48dp" />
+    <Button android:id="@+id/actions" style="?android:attr/borderlessButtonStyle"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/mod_actions" android:visibility="gone" />
     <CheckBox android:id="@+id/filter" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:text="@string/moderation_unresolved" android:checked="true" />
     <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
