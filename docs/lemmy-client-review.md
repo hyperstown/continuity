@@ -54,7 +54,7 @@ The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
 the patch-level decisions made so far. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. On December 11, 851 rows still carried the
+at those shared hunks before they can be ruled out. On December 11, 844 rows still carried the
 Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper.

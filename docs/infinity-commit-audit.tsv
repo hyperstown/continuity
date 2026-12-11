@@ -8,7 +8,7 @@ cfcba539fa01bcd21c26d86d00ece3e36eeee6e6	Reddit only	Continue implementing Creat
 17649df5bbc9f557baf2861aa14d103800590f2c	Reddit only	Continue implementing CreateModMailConversationActivity.	3	Changes the Reddit Mod Mail composer. Only Mod Mail components are touched.
 eb5385eb30f48004ac3254bdf75b17d7b09e7b31	Reddit only	Continue implementing CreateModMailConversationActivity.	1	Changes the Reddit Mod Mail composer. Only Mod Mail components are touched.
 651a4292451e2671d965e1825b2a71223b062b7f	Review	Continue implementing CreateModMailConversationActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
-9a0e248c4ce8af0ed67e0d35adec797a825e658a	Review	Continue implementing CreateModMailConversationActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
+9a0e248c4ce8af0ed67e0d35adec797a825e658a	Reddit only	Continue implementing CreateModMailConversationActivity.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 472a696155c7df8a159a8f45e315360953c1bad0	Review	Continue implementing CreateModMailConversationActivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
 fbff3965e1ea27a321e88338e5e7fa95defd725b	Review	Continue implementing CreateModMailConversationActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 151b97f1b71e18a5c97a02d4cc33acb04508dddb	Review	Continue implementing CreateModMailConversationActivity.	4	Potentially reusable or mixed change. Patch-level decision pending.
@@ -24,7 +24,7 @@ f15655499789f190a11057f315ffe53de7e61581	Review	Version 9.0.0-beta1. Update chan
 41472672277a05346b9255b896b1e7ea3024f51b	Reddit-related	Hide Mod Mail entry in the navigation drawer if the user is not a mod.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 a8b22bfb810940d971350e5ad25331918c50e221	Review	Start implementing CreateModMailConversationActivity.	6	Potentially reusable or mixed change. Patch-level decision pending.
 b85950b6abacdd66e6d3602696400a5677315c1c	Review	Support switching account in ModMailActivity.	6	Potentially reusable or mixed change. Patch-level decision pending.
-2de1d49064c0707fda182d2eeaeffa4a8f8b6668	Review	Show conversation info in ModMailActivity and ModMailSingleConversationActivity.	4	Potentially reusable or mixed change. Patch-level decision pending.
+2de1d49064c0707fda182d2eeaeffa4a8f8b6668	Reddit only	Show conversation info in ModMailActivity and ModMailSingleConversationActivity.	4	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 1420446438db066864bf057275c3b1a4979b69e6	Reddit only	Fix layout issues in ModMailSingleConversationActivity and ModMailActivity.	3	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 0bf3ed8dbcb340dd5f40233d069cfd7ae26f97e5	Reddit only	Fix some issues in ModMailSingleConversationActivity.	3	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 96f960d19bc76c5524cb830964abf3e1a339bac7	Review	Support switching account in	13	Potentially reusable or mixed change. Patch-level decision pending.
@@ -42,13 +42,13 @@ c0f80af16efccc8bf3f9f660a15656c7940d49e8	Reddit only	Continue implementing mod m
 0d442012d03006a5542fe52ea1d1a635d31500a8	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 45a2fe2646281b7e14bf18163eb4d0f02f3dcc09	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 0cf9ce159d95e13dedaf0eb8e3db8c49c6b9faa8	Reddit only	Continue implementing mod mail.	4	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-d53fcfc16c9eb905c4935e3cfd88013f7e9fc673	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-e1724aef113dfdcb64f39de8cdb2204ecef6fca5	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+d53fcfc16c9eb905c4935e3cfd88013f7e9fc673	Reddit only	Continue implementing mod mail.	4	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints.
+e1724aef113dfdcb64f39de8cdb2204ecef6fca5	Reddit only	Continue implementing mod mail.	4	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints.
 9b9a607d1df7a369dfea0cb81be9d07b4bfb7947	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-8e4655daeef0e29f47f1026b9899fe98823f4307	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+8e4655daeef0e29f47f1026b9899fe98823f4307	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 144de3acae36f97a5744d0da56368803d85872f1	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 be58056283e12fbd8ff15941dfb4a0284bbee945	Reddit-related	Continue implementing mod mail.	5	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-3ead1c58fb82499c0eef855efcea6f81cc4c8e11	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+3ead1c58fb82499c0eef855efcea6f81cc4c8e11	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints.
 7461b7b3eb978b05274f4554ffd549a0a6a6dbfb	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 76ffd3384a751e4847a02715c5a16e234e62ec55	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 4c93399607e89dfbc36ece45bd9be871d4e05f6b	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
@@ -56,32 +56,32 @@ b65482d74fe909ea2ab41e850b98afb586b6ef47	Reddit-related	Continue implementing mo
 1cf9fcaf17d5a94095dfb3618b5413bac5a57485	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 15281e6e4b724e217644de926ab880fe73c1a01b	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 5f5c3cff4f8c104916d9df5453ea0be3fca8c5eb	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-b2ea77d3ea9d15d8b2f7349acded2c3d0b8c2ace	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+b2ea77d3ea9d15d8b2f7349acded2c3d0b8c2ace	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 c0dcb11be0885a1c7f9dd84d23190be7eca645a0	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-9bf79323b890f4c0fd6b947fcb49bed9bf36f0fc	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+9bf79323b890f4c0fd6b947fcb49bed9bf36f0fc	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 4363fa98d8f7125967308db77ee268ff7cffeb40	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 5bb7f219c1941a28aab5e5e7964b8ac2de110b15	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 c76ca281d7c5c3b86e4d828894fb2e3eb061bdb4	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 eafb18f981f9dd19498715e32fad16d4436fcd3a	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-bc8c56df5d1ab577081f924dda758460705f4ba5	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+bc8c56df5d1ab577081f924dda758460705f4ba5	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 9b20ba352ccfa622db22acda2e0c532b2f02c668	Reddit-related	Continue implementing mod mail.	8	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-7f554445dbb1fbb9f151a1e324d9b9d9be9c80d0	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+7f554445dbb1fbb9f151a1e324d9b9d9be9c80d0	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 bed3ac45af3fe30c832cc00faa9d6f23782ce443	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 6d72890ee1dde4c8e45d72eb500d39cf1e1c414b	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 4de72ac2eeb0f55df03eea045dbc42378e4bbdd9	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 05a84adb0ab3579c4d8f1be1a6e72a3aa08d5f0f	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 a773edbd9d1d56446ecb777b2a985052b1ad62e4	Reddit-related	Continue implementing mod mail.	6	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-17e6b9c9b53e2f63984a38f25df4d84bcead9881	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+17e6b9c9b53e2f63984a38f25df4d84bcead9881	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 485ae228931f8f2f16f856696015378f09ac234b	Reddit-related	Continue implementing mod mail.	9	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 1e874c280c8ddb91911e16511dd7e1234a666a7e	Reddit-related	Continue implementing mod mail.	5	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-36c0027d2ed9cbae99b488d42411ca99727f7f10	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+36c0027d2ed9cbae99b488d42411ca99727f7f10	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 e469426847b4dff8817ff90f33e0368d9bbf681d	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 6e30506af4d0e0b5d36bae5e3f04acdf28a8736e	Reddit-related	Ban user in mod mail.	7	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-f89ed4deba87db5e034bea9b43bb384d912f3a23	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+f89ed4deba87db5e034bea9b43bb384d912f3a23	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 f57a45d576577ed6d385b651f82f1460525a40cf	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 d2077c9a735ba186c80ec060943b778f859aff33	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-9ea35dded8daec41d47f93ebdc670fe7777a38fc	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-2eb2b5aed4ef062be5628806af5719862ead1713	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+9ea35dded8daec41d47f93ebdc670fe7777a38fc	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
+2eb2b5aed4ef062be5628806af5719862ead1713	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 e83cc325aa5f460de7cd881a4d271e9f6918192b	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 e75ea97554d4fda8f481a77346f744701cb0801b	Upstream metadata	Version 8.4.0. Remove R.string.whats_new_changelogs in zh-rCN/strings.xml.	1	Infinity docs, release files, automation or localization
 69177a31c3f27693533bd019802ac070e90f506a	Review	Version 8.4.0.	2	Potentially reusable or mixed change. Patch-level decision pending.
@@ -96,15 +96,15 @@ eb2dfd18ff2e5d8e13bed6963db3390548ea8fe9	Review	Use a new instance of Retrofit f
 5fbfbad63aa8c72e198a4ddc57e30241c912c9c7	Review	Fix submitted gallery posts shown as link posts.	2	Potentially reusable or mixed change. Patch-level decision pending.
 8191e8d20709835ac509fcbdfb3f58fdf4e97e64	Reddit-related	Continue implementing mod mail.	14	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 1e0867a470192a61658d22a35a0c626c0f41c7bc	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-6fbb7080a5494ccc9e7aa34190d0a4982bc5ed26	Reddit-related	Continue implementing mod mail.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-066e1641f59130e325d7f033f9154487fb575844	Reddit-related	Continue implementing mod mail.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-403790534ead998a3488f3e70ab2c2ba5995032f	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-3cf1c92bc8f6cecc35563ee2875ba03ff2a66606	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-2d916f7ea2dffe119dcde82bfd12d0f7f612b772	Reddit-related	Continue implementing mod mail.	6	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+6fbb7080a5494ccc9e7aa34190d0a4982bc5ed26	Reddit only	Continue implementing mod mail.	1	Adds the conversationIds field for Reddit Mod Mail.
+066e1641f59130e325d7f033f9154487fb575844	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation model or screen.
+403790534ead998a3488f3e70ab2c2ba5995032f	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints.
+3cf1c92bc8f6cecc35563ee2875ba03ff2a66606	Reddit only	Continue implementing mod mail.	4	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints. Includes labels for the Mod Mail interface.
+2d916f7ea2dffe119dcde82bfd12d0f7f612b772	Reddit only	Continue implementing mod mail.	6	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints. Includes labels for the Mod Mail interface.
 0a727e5da964ab9de3e51af2d2ba9aa56071baa4	Reddit-related	Continue implementing mod mail.	32	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-ccc9c1d5f265dbaddd07ec89118df1dec1af9e7c	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+ccc9c1d5f265dbaddd07ec89118df1dec1af9e7c	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 74ce7f25f5bdb2fb851d06534c56b3a26bb5788c	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-493de72054a7d0044143edbe6749716defc20936	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+493de72054a7d0044143edbe6749716defc20936	Reddit only	Continue implementing mod mail.	4	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints.
 04fc61a523eee5b627722c4c5ec8d5cdc0e35d3b	Reddit-related	Continue implementing mod mail.	9	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 8d61e265816d0500305dc0959cf78a1b204e7e13	Reddit-related	Continue implementing mod mail.	6	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 a5e213289cabbb1afb9f60184a8f934df2f500ec	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
@@ -112,18 +112,18 @@ a5e213289cabbb1afb9f60184a8f934df2f500ec	Reddit only	Continue implementing mod m
 29ef51defea3fad0b2c67369b7656a0313047999	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 1c877d45ba3d225c3b1ec0b12644be1c5f74f1ed	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 1bbcd29802affebcc72733489821742539f34851	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-2488f5022a04be01b1be4cc0f83ba1748fe1abd1	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-c18d5cbf2fba7a5db4e5f3f8ebc51d3cd98b3ffb	Reddit-related	Continue implementing mod mail.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+2488f5022a04be01b1be4cc0f83ba1748fe1abd1	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
+c18d5cbf2fba7a5db4e5f3f8ebc51d3cd98b3ffb	Reddit only	Continue implementing mod mail.	1	Adds field names for hidden moderator authors, internal notes and bodies in Reddit Mod Mail.
 4dbdf12ced9d56619f26c1609e33424bec55ba9b	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-86a9935fd070f933707b9f4cbff6b586a786c1c1	Reddit-related	Continue implementing mod mail.	6	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+86a9935fd070f933707b9f4cbff6b586a786c1c1	Reddit only	Continue implementing mod mail.	6	Changes the Reddit Mod Mail conversation model or screen. Its network changes use Reddit API endpoints. Includes labels for the Mod Mail interface.
 2ca30bfa60fa6502dd935e7352effd93de9e852d	Reddit-related	Continue implementing mod mail.	20	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 fd03b2b7769292e70d1bbb6b9eeeb6361fb62979	Reddit-related	Continue implementing mod mail.	6	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 9baae9405c4b5e59f8d9b714b266ed9326edbd35	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-01640c93784c51d8405697897c6a420666a840a2	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+01640c93784c51d8405697897c6a420666a840a2	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 717e56f73c10fbfd5720cf80f2cd63da8854f1cf	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-32fa99f9f9ea97f314a45ab984e4e63f118371da	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+32fa99f9f9ea97f314a45ab984e4e63f118371da	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 2aba17527bab2104f699c578952adf6dac6af262	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
-b9d1e5ea84dae3eddb9f52063f99f80e6f392396	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+b9d1e5ea84dae3eddb9f52063f99f80e6f392396	Reddit only	Continue implementing mod mail.	4	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 c48b1f8daf1d39447213da2d0ccfc0a2e53c896a	Reddit-related	Continue implementing mod mail.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 f722d17eaf645ff126bd7661d192bfa16ad3e6f1	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 8372a7aca28a9bd46d95218feb08dfe02ce40bda	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
@@ -399,7 +399,7 @@ a2da38e65013720af2f18fd214f956d2e19573b4	Review	Try fixing issues with inconsist
 2935662d1b31f726db600d47adbd78654fd51013	Review	Fix mute option not remembered. Rename Remember Muting Option in Post Feed to Remember Mute. The mute option will be saved across the app now.	21	Potentially reusable or mixed change. Patch-level decision pending.
 13fdf9c5122427c6b5ec9958173bac3f79146a25	Review	v8.1.3 again (#1896)	19	Potentially reusable or mixed change. Patch-level decision pending.
 71e343beb0a3bef1c0b56ebfe9460d7a9ee521ed	Review	Fix UI issues related to insets in ViewVideoActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-18fd23a10619439f3607b560c5eb662598acb5d9	Review	Restore ViewRedditGalleryActivity.SectionsPagerAdapter.getItem.	1	Potentially reusable or mixed change. Patch-level decision pending.
+18fd23a10619439f3607b560c5eb662598acb5d9	Covered	Restore ViewRedditGalleryActivity.SectionsPagerAdapter.getItem.	1	The gallery pager already selects the fragment using the item media type.
 1a136ee96183ea981b8a83cb10eb75317a17926d	Review	Fix UI issues related to insets in ViewImgurImageFragment and ViewImgurVideoFragment.	4	Potentially reusable or mixed change. Patch-level decision pending.
 0576126710ba62063019b43aaa782a75ac1e8b0b	Review	Fix UI issues related to insets in ViewRedditGalleryImageOrGifFragment and ViewRedditGalleryVideoFragment.	5	Potentially reusable or mixed change. Patch-level decision pending.
 90983ed261772a5a78db146a176c774a8493f948	Review	Vote posts anonymously in PostDetailRecyclerViewAdapter.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -449,7 +449,7 @@ d78e778b771c25b9d3224cb04a85bb49b1524000	Review	Continue implementing anonymous 
 85c2072d7241256021d2fd98061fc90add5aab70	Review	Show a warning dialog (not dismissable) when entering a sensitive post with sensitive content turned off.	2	Potentially reusable or mixed change. Patch-level decision pending.
 a7d39c2a47d6b9bc1a81e8bb4d07b939d6e8d567	Review	Fix gif not showing in comments. Thanks to the commit https://github.com/cygnusx-1-org/continuum/commit/6f4f85fcf7d9980cdb5de4a347d0443aa4ae736f from @edgan	1	Potentially reusable or mixed change. Patch-level decision pending.
 fb3b7ac005fc69de99289b9c6f4a264eed9a4a21	Upstream metadata	Version 8.1.1.	1	Verified that the patch only changes Infinity versionCode or versionName
-9b5e983a94382fb6c65734d5aa4ddb80aac44071	Review	Fix null name in MessageRecyclerViewAdapter. Go to the correct destination in MessageRecyclerViewAdapter and ViewPrivateMessagesActivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
+9b5e983a94382fb6c65734d5aa4ddb80aac44071	Covered	Fix null name in MessageRecyclerViewAdapter. Go to the correct destination in MessageRecyclerViewAdapter and ViewPrivateMessagesActivity.	3	PrivateMessage.peerName and peerId select the other Lemmy participant for the toolbar, profile and replies. Subreddit mail destinations apply only to Reddit.
 f2fb407659f043ecd0172fc68f8fe5138b25487b	Review	Hide crosspost option in the anonymous mode. Fix NullPointerException in SubmitCrosspostActivity.onActivityResult.	3	Potentially reusable or mixed change. Patch-level decision pending.
 adebf2769e4fb056d4ebe7f16726b1af85e5122e	Review	Fix submit post button not working in the bottom app bar.	4	Potentially reusable or mixed change. Patch-level decision pending.
 bc969cf7ed4a8b8b9c026ea2be0be5176dce2b4a	Review	Fix PostFragment's recyclerview lose scroll position after orientation change.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -461,7 +461,7 @@ b020acfcfc80d11e0119cf8bb48e5b0a32e1ada0	Review	Continue implementing Tab Switch
 46c3ce124fb7c559bbdbd572dd665eca2b33df0f	Review	Start implementing options to change swipe gesture sensitivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
 463101e6476696491e87f3cf2468af54979bad5e	Review	Fix gallery posts not parsed due to the media being invalid.	2	Potentially reusable or mixed change. Patch-level decision pending.
 a16ca118fbf7cbc7664d9d3c89ba70b6741a37d1	Upstream metadata	Version 8.1.0.	1	Verified that the patch only changes Infinity versionCode or versionName
-6147235ce07554bc81dee7c5b00c220379f2dfcc	Review	Fix username display in MessageRecyclerViewAdapter.	3	Potentially reusable or mixed change. Patch-level decision pending.
+6147235ce07554bc81dee7c5b00c220379f2dfcc	Covered	Fix username display in MessageRecyclerViewAdapter.	3	PrivateMessageRecycleViewAdapter binds the correspondent for both incoming and outgoing conversation previews.
 bf2f0f2f4436706e1c1cb60e7831c8d47c094131	Upstream metadata	Version 8.1.0-beta4.	1	Verified that the patch only changes Infinity versionCode or versionName
 0c4ba3a889544ea3cd5b70d96ee9c3d42a224876	Review	Continue implementing more options for Hide Read Posts Automatically. Respect mark posts as read in SearchResultActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 5e069c23b5ccb53f570859ea91ffaa07a0b8de70	Review	Start adding more options for Hide Read Posts Automatically.	4	Potentially reusable or mixed change. Patch-level decision pending.
@@ -1009,7 +1009,7 @@ f16c1dc4ec67555f855c74510d7518e567cf1b37	Review	Fix progress bar shown on top of
 b07dc816fd3b21911c12dec66206b0cde240c29e	Review	Click the corresponding layout group to open subreddit listing in PostXXXActivity.	10	Potentially reusable or mixed change. Patch-level decision pending.
 edc370ff7dfe13915247cc5f60dec61654ad8fed	Review	Add superscript to MarkdownBottomBarRecyclerViewAdapter.	8	Potentially reusable or mixed change. Patch-level decision pending.
 41daebf702f150d7f3df0fa722d2c749931d859e	Binding migration	Migrate to ViewBinding in some activities.	9	Review the affected views as a series to preserve Eternity layouts
-8e6a4d1e14f55fb7ce41b252f9335a08e35de791	Review	Fix app crashes after selecting capture image in UploadedImagesBottomSheetFragment	6	Potentially reusable or mixed change. Patch-level decision pending.
+8e6a4d1e14f55fb7ce41b252f9335a08e35de791	Covered	Fix app crashes after selecting capture image in UploadedImagesBottomSheetFragment	6	The camera intents for comments, edits, gallery and text use the current package FileProvider authority. The poll composer has no such camera call.
 da6191f60f08aaa3f1801f24ddff05d78bdc718e	Covered	Submit video posts with text content (without embedded images).	7	Lemmy media posts already include body text
 70672fdc401b4425b1be172bbfd84ee35ef02a94	Covered	Submit image posts with text content (without embedded images).	6	Lemmy media posts already include body text
 540b64a0d29ca27f7017905bc7b383243200f5a5	Covered	Submit link posts with text content (without embedded images).	5	Lemmy link posts already include body text
@@ -1136,7 +1136,7 @@ f1030b721e5919a7b00cdcb7cd5d7dfa5ec9874f	Reddit-related	Continue deleting awards
 6a9b5b3d8917387765192efec3c086653aee0232	Review	Fix wrong tint on the vote buttons after voting fails.	3	Potentially reusable or mixed change. Patch-level decision pending.
 cf327fe8ae48c1eb93e1cfcaa73f903ab7073e55	Ported	"Fix showing double ""no comments"" message in CommentsRecyclerViewAdapter if it's in single thread mode and the comment is filtered out."	1	e5cc72de adapts this change to Continuity’s current Android UI and player.
 fc462849ec206ddc5f85d733a2ed2767e345c3f4	Upstream metadata	Version 6.4.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
-bba5553e0e9b73eaa804df197efdbfd62e156c7b	Review	Adjust the padding of bottom toolbar in post and comment.	25	Potentially reusable or mixed change. Patch-level decision pending.
+bba5553e0e9b73eaa804df197efdbfd62e156c7b	Covered	Adjust the padding of bottom toolbar in post and comment.	25	The post and comment composer layouts already contain the adjusted toolbar padding.
 b50b5a1e9ab2f27771927e3d5b86123b92241d46	Review	Center the score of a comment. Switch the number of comment and the share button back on a comment.	3	Potentially reusable or mixed change. Patch-level decision pending.
 3725db7c02f94b2c123b4482413062308ffac7f6	Review	Switch the number of comment and the share button back in compact layout.	2	Potentially reusable or mixed change. Patch-level decision pending.
 7c6ee5beba83522ad49b54a3fdfdf6d03de107ba	Review	Center the score of a post. Switch the number of comment and the share button back.	28	Potentially reusable or mixed change. Patch-level decision pending.
