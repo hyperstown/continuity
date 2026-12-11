@@ -445,8 +445,12 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
             ZoomSurfaceView zoomSurfaceView = findViewById(R.id.zoom_surface_view_view_video_activity);
             player.addListener(new Player.Listener() {
                 @Override
-                public void onVideoSizeChanged(VideoSize videoSize) {
-                    zoomSurfaceView.setContentSize(videoSize.width, videoSize.height);
+                public void onVideoSizeChanged(@NonNull VideoSize videoSize) {
+                    try {
+                        zoomSurfaceView.setContentSize(videoSize.width, videoSize.height);
+                    } catch (java.nio.BufferOverflowException e) {
+                        android.util.Log.w("ViewVideoActivity", "Unable to resize the video surface", e);
+                    }
                 }
             });
             zoomSurfaceView.addCallback(new ZoomSurfaceView.Callback() {
@@ -892,8 +896,8 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     }
 
     public void setPlaybackSpeed(int speed100X) {
-        this.playbackSpeed = speed100X;
-        player.setPlaybackParameters(new PlaybackParameters((float) (speed100X / 100.0)));
+        this.playbackSpeed = speed100X <= 0 ? 100 : speed100X;
+        player.setPlaybackParameters(new PlaybackParameters(this.playbackSpeed / 100.0f));
     }
 
     private void requestPermissionAndDownload() {

@@ -95,8 +95,10 @@ public class PostGalleryTypeImageRecyclerViewAdapter extends RecyclerView.Adapte
         holder.binding.imageViewItemGalleryImageInPostFeed.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
             @Override
             public void onLayoutChange(View v, int left, int top, int right, int bottom, int oldLeft, int oldTop, int oldRight, int oldBottom) {
-                holder.binding.imageViewItemGalleryImageInPostFeed.removeOnLayoutChangeListener(this);
-                loadImage(holder);
+                v.removeOnLayoutChangeListener(this);
+                v.post(() -> {
+                    if (holder.getBindingAdapterPosition() != RecyclerView.NO_POSITION) loadImage(holder);
+                });
             }
         });
 
