@@ -26,10 +26,10 @@ public interface ReadPostDao {
     @Query("SELECT * FROM read_posts WHERE id = :id LIMIT 1")
     ReadPost getReadPost(String id);
 
-    @Query("SELECT COUNT(id) FROM read_posts")
-    int getReadPostsCount();
+    @Query("SELECT COUNT(id) FROM read_posts WHERE username = :username")
+    int getReadPostsCount(String username);
 
-    @Query("DELETE FROM read_posts WHERE rowid IN (SELECT rowid FROM read_posts LIMIT 100) AND username = :username")
+    @Query("DELETE FROM read_posts WHERE rowid IN (SELECT rowid FROM read_posts WHERE username = :username ORDER BY time, rowid LIMIT 100)")
     void deleteOldestReadPosts(String username);
 
     @Query("DELETE FROM read_posts")
