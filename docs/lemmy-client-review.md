@@ -15,14 +15,14 @@ same client features. The comparison below tracks the Android workflows.
 | --- | --- |
 | Feeds and communities | Local, All, and subscription feeds with paging, sorting, subscriptions, favorites, and grouped community feeds. Voyager’s community exploration, cross-instance discovery, and combined feed behavior still need comparison and testing. |
 | Search and links | Post, comment, user, and community search. Existing Lemmy link resolution and sharing. Shared URL titles now use Android’s title or subject. Test searches and links on an instance other than the signed-in account’s. |
-| Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. Voyager’s sign-up, server discovery, and registration flows are missing. |
-| Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Upload management, progress, cancellation, and cleanup of abandoned media still need work. |
+| Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. The sign-in screen suggests instance domains. Native registration supports open instances, application questions, email verification, and CAPTCHAs with an image or a playable audio challenge. The form links to the instance’s own registration page. Voyager’s curated server discovery still needs comparison. |
+| Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Upload progress, cancellation, and cleanup of abandoned media still need work. |
 | Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. Voyager’s controls for new-comment highlighting, jump navigation, and per-community sort preferences still need comparison. |
 | Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. Test the history filters on a signed-in Lemmy 0.19 account. |
-| Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Local multi-community filtering, undo, swipe actions, and the complete read/hide settings still need work. |
-| User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Voyager’s user tags, vote tracking, source links, and tracking controls are missing. |
-| Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. Conversation threads and grouped read state still need work. |
-| Moderation | Existing report actions. Voyager’s moderator report queue, mod log, and full post, comment, and user moderation workflows are missing. |
+| Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Undo, swipe-to-hide and the complete read/hide settings still need work. |
+| User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
+| Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. The Messages tab groups by correspondent. Opening a conversation fetches sent and received messages from the active instance, marks loaded incoming messages read, and supports loading older pages. Compose accepts typed handles and search results. Replying to a sent message goes to the other person. Read and send failures retain retry paths. Voyager also lets readers report an incoming message or block a correspondent directly from the inbox. Continuity offers blocking from the user profile. |
+| Moderation | Instance and community moderation logs, paginated post and comment report queues for moderators, and private message reports for instance administrators. Moderators can resolve or reopen reports and open the affected content. Post and comment menus open their moderation history. Moderators can remove or restore content, lock or unlock posts, pin or unpin them in the community, and ban or unban the author there. Logs can be filtered by action. Instance-wide bans, role assignments, and purge actions still need comparison. |
 | Appearance and navigation | Eternity’s feed layouts, gestures, filtering, and customization with Infinity’s dark and AMOLED palettes. Compare the remaining Voyager controls for media, layouts, accessibility, and tablets. Continuity’s Android layout remains based on Eternity. |
 | Device access and preferences | Biometric launch protection and local settings backup. Voyager’s full backup coverage, settings sharing, and biometric timeout behavior still need comparison. |
 | Server support | Lemmy 0.19 is the implemented API. Voyager’s Lemmy 1.0 and PieFed support require additional client adapters. |
@@ -46,7 +46,7 @@ filters and media descriptions, and the v4 migration guide for Lemmy 1.0.
 ## Infinity sync
 
 Continuity started from Eternity `55bbef25`. The Infinity `master` branch was
-fetched through `17649df5`, with 1,234 commits since the common ancestor
+fetched through `c0618a96`, with 1,240 commits since the common ancestor
 `d0a9d9af`. Continuity takes the applicable Android changes with Lemmy-specific
 request and storage code retained.
 
@@ -54,12 +54,15 @@ The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
 the patch-level decisions made so far. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out.
+at those shared hunks before they can be ruled out. On December 11, 871 rows still carried the
+Review status. The six newer changes since `17649df5` implement Reddit’s
+Mod Mail composer. Each patch was inspected, including the shared paging
+imports, shrinker rules, and Compose sizing helper.
 
 | Upstream area | Decision |
 | --- | --- |
-| Build and palette | The initial port brought across AGP, Gradle, compatible library updates, and dark and AMOLED color values. |
-| Sharing and media | Ported shared-link titles, video screen timeout, GIF and bitmap stream cleanup, and media-download response cleanup. Continuity’s media shares use its Lemmy composer. |
+| Build and palette | The initial port brought across AGP, Gradle, compatible library updates, and dark and AMOLED color values. The theme picker uses the selected background color. Dagger 2.51.1 matches the reviewed Infinity version and processes Continuity’s Kotlin activities. |
+| Sharing and media | Ported shared-link titles, video screen timeout, GIF and bitmap stream cleanup, and media-download response cleanup. Continuity’s media shares use its Lemmy composer. Streamable share URLs use the video path segment. Post title suggestions tolerate missing metadata. |
 | Paging | Adopted the independent page result used by Infinity to avoid retaining a mutable list view. Post lists use Lemmy’s API and local filters. |
 | Filters and sorting | Merged title filters keep every configured pattern. The comment sort picker handles missing sort state. |
 | Account notifications | Continuity already handles account-aware routing for reply notifications. Infinity’s Reddit Mod Mail implementation uses a different server API. |
@@ -75,3 +78,16 @@ unhide, media description serialization, the vote filter, and replies, mentions,
 and private messages. The memory guard stopped both Android 6 emulator runs
 during installation. Those HTTP checks do not cover the Android UI or
 notification delivery.
+
+On December 5, the optimized release and debug builds passed. Four JVM
+regressions cover remote recipient resolution, send/read JSON and account
+routing, unread conversation previews, moderation report IDs and mod-log order.
+The release APK uses the Continuity signing identity and includes ARMv7,
+ARM64, x86 and x86_64. The release variant sets minSdk 23 and targetSdk 34.
+
+
+On December 11, the signed 0.1.0 APK installed on Android 6 but crashed in
+`LemmyAPI.userUnreadCount` during launch. R8 erased the generic return type.
+A compiled-APK regression check also caught an intermediate build where Gson’s
+response class had been replaced with `Object`. The check inspects the startup,
+private-message and paged-feed method signatures in the release DEX.

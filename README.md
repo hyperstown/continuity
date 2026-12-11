@@ -9,7 +9,7 @@ features people use on current Lemmy instances.
 - Browse, post, and reply across Lemmy communities with multiple accounts.
 - Attach images to comments and upload videos on instances that accept them.
 - Browse your upvoted and downvoted posts and comments from the account drawer.
-- Open reply notifications with the account that received them.
+- Read and reply to private conversations. Open inbox notifications with the account that received them.
 - Switch between light, dark, and AMOLED themes.
 
 ## Build
@@ -45,6 +45,9 @@ the desktop keyring under **Continuity Android release signing**. Back up
 both before replacing the development machine. The `init` command creates a
 new identity for a first release. To sign updates from another machine,
 restore the existing identity.
+
+The SHA-256 fingerprint of the Continuity Android signing certificate is
+`B7:EF:E8:9A:13:A1:A7:89:CA:52:E5:51:40:AE:6D:15:4F:9F:17:DB:A2:0A:7E:2E:A3:7E:DD:23:0D:88:D9:40`.
 
 ## Credits and license
 
