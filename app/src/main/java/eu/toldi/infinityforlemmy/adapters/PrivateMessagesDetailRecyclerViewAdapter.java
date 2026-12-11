@@ -192,6 +192,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
             ((MessageViewHolder) holder).messageTextView.setBackground(null);
             ((MessageViewHolder) holder).timeTextView.setVisibility(View.GONE);
             ((MessageViewHolder) holder).copyImageView.setVisibility(View.GONE);
+            if (((MessageViewHolder) holder).reportButton != null) ((MessageViewHolder) holder).reportButton.setVisibility(View.GONE);
         }
         if (holder instanceof ReceivedMessageViewHolder) {
             mGlide.clear(((ReceivedMessageViewHolder) holder).userAvatarImageView);
@@ -202,6 +203,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
         TextView messageTextView;
         TextView timeTextView;
         ImageView copyImageView;
+        ImageView reportButton;
 
         public MessageViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -223,6 +225,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
                     timeTextView.setVisibility(View.GONE);
                     copyImageView.setVisibility(View.GONE);
                 }
+                if (reportButton != null) reportButton.setVisibility(timeTextView.getVisibility());
                 mViewPrivateMessagesActivity.delayTransition();
             });
 
@@ -232,6 +235,14 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
                 }
             });
 
+            reportButton = itemView.findViewById(R.id.report_received_message);
+            if (reportButton != null) {
+                reportButton.setColorFilter(mSecondaryTextColor);
+                reportButton.setOnClickListener(v -> {
+                    int position = getBindingAdapterPosition();
+                    if (position != RecyclerView.NO_POSITION) mViewPrivateMessagesActivity.report(getItem(position));
+                });
+            }
             copyImageView.setColorFilter(mSecondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
 
             copyImageView.setOnClickListener(view -> {

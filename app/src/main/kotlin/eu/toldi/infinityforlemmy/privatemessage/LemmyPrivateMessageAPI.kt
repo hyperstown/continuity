@@ -2,6 +2,8 @@ package eu.toldi.infinityforlemmy.privatemessage
 
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.dto.PrivateMessageDTO
+import eu.toldi.infinityforlemmy.dto.PrivateMessageReportDTO
+import eu.toldi.infinityforlemmy.dto.UserBlockDTO
 import eu.toldi.infinityforlemmy.dto.PrivateMessageReadDTO
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import org.json.JSONObject
@@ -27,6 +29,17 @@ class LemmyPrivateMessageAPI(val accountName: String?, retrofit: Retrofit?, priv
     fun markRead(id: Int, listener: Result<Boolean>) =
         request(api?.privateMessageMarkAsRead(PrivateMessageReadDTO(id, legacyAuth, true)), listener) {
             it.getJSONObject("private_message_view").getJSONObject("private_message").getBoolean("read")
+        }
+
+    fun report(messageId: Int, reason: String, listener: Result<Boolean>) =
+        request(api?.privateMessageReport(PrivateMessageReportDTO(messageId, legacyAuth, reason)), listener) {
+            it.getJSONObject("private_message_report_view").getJSONObject("private_message_report")
+                .getInt("private_message_id") == messageId
+        }
+
+    fun block(personId: Int, listener: Result<Boolean>) =
+        request(api?.userBlock(UserBlockDTO(personId, true, legacyAuth)), listener) {
+            it.getBoolean("blocked") && it.getJSONObject("person_view").getJSONObject("person").getInt("id") == personId
         }
 
     fun send(recipientId: Int, content: String, listener: Result<PrivateMessage>) =

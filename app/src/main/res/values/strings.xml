@@ -1342,4 +1342,10 @@
     <string name="mod_optional_reason">Reason (optional)</string>
     <string name="mod_change_unknown">Could not confirm the change. Tap to refresh.</string>
     <string name="mod_filter_action">Filter the moderation log by action</string>
+    <string name="pm_report">Report message</string>
+    <string name="pm_report_explanation">Your instance’s administrators will receive this message and your reason for reporting it.</string>
+    <string name="pm_report_reason">Reason for reporting</string>
+    <string name="pm_also_block">Also block %1$s</string>
+    <string name="pm_block_person">Block %1$s?</string>
+    <string name="pm_partial_failure">The message was reported. Blocking failed. You can retry the block.</string>
 </resources>

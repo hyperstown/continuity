@@ -107,6 +107,28 @@ public class PrivateMessageTest {
         last.get().body().writeTo(bytes);
         assertEquals(12, new JSONObject(bytes.readUtf8()).getInt("private_message_id"));
 
+        json.set("{\"private_message_report_view\":{\"private_message_report\":{\"private_message_id\":12}}}");
+        Result<Boolean> report = new Result<>();
+        api.report(12, "Unwanted message", report);
+        assertTrue(report.get());
+        assertEquals("/api/v3/private_message/report", last.get().url().encodedPath());
+        last.get().body().writeTo(bytes);
+        JSONObject reportForm = new JSONObject(bytes.readUtf8());
+        assertEquals(12, reportForm.getInt("private_message_id"));
+        assertEquals("Unwanted message", reportForm.getString("reason"));
+        assertFalse(reportForm.has("auth"));
+
+        json.set("{\"person_view\":{\"person\":{\"id\":7}},\"blocked\":true}");
+        Result<Boolean> block = new Result<>();
+        api.block(7, block);
+        assertTrue(block.get());
+        assertEquals("/api/v3/user/block", last.get().url().encodedPath());
+        last.get().body().writeTo(bytes);
+        JSONObject blockForm = new JSONObject(bytes.readUtf8());
+        assertEquals(7, blockForm.getInt("person_id"));
+        assertTrue(blockForm.getBoolean("block"));
+        assertFalse(blockForm.has("auth"));
+
         json.set("{\"unexpected\":true}");
         Result<List<PrivateMessage>> invalid = new Result<>();
         api.fetch(1, null, invalid);

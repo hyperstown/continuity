@@ -5,6 +5,9 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
+import android.view.Menu;
+import eu.toldi.infinityforlemmy.privatemessage.PrivateMessage;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -154,6 +157,35 @@ public class ViewPrivateMessagesActivity extends BaseActivity implements Activit
         });
     }
 
+    boolean ownsConversation() {
+        String owner = getIntent().getStringExtra(EXTRA_ACCOUNT);
+        return owner != null && owner.equalsIgnoreCase(mCurrentAccountSharedPreferences.getString(
+                SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null)) && owner.equalsIgnoreCase(api.getAccountName());
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        if (!ownsConversation()) finish();
+    }
+
+    public void report(PrivateMessage message) {
+        if (message == null || !ownsConversation() || message.getDeleted() || message.sentBy(api.getAccountName())
+                || !message.belongsTo(api.getAccountName())
+                || message.getCreatorId() != getIntent().getIntExtra(EXTRA_PEER_ID, 0)) return;
+        openConversationDialog(message.getId());
+    }
+
+    private void openConversationDialog(int messageId) {
+        if (ownsConversation() && getSupportFragmentManager().findFragmentByTag("conversation_actions") == null) {
+            PrivateMessageActionDialog.newInstance(messageId).show(getSupportFragmentManager(), "conversation_actions");
+        }
+    }
+
+    @Override public boolean onCreateOptionsMenu(Menu menu) {
+        menu.add(Menu.NONE, R.id.block_conversation_peer, Menu.NONE, R.string.block_user);
+        return true;
+    }
+
     public void delayTransition() {
         TransitionManager.beginDelayedTransition(mRecyclerView, new AutoTransition());
     }
@@ -165,7 +197,11 @@ public class ViewPrivateMessagesActivity extends BaseActivity implements Activit
             return true;
         }
 
-        return false;
+        if (item.getItemId() == R.id.block_conversation_peer) {
+            openConversationDialog(0);
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     @Override
