@@ -18,8 +18,8 @@ mouse actions on post titles. The comparison below tracks Android workflows.
 | Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. The sign-in screen suggests instance domains. Native registration supports open instances, application questions, email verification, and CAPTCHAs with an image or a playable audio challenge. The form links to the instance’s own registration page. Voyager’s curated server discovery still needs comparison. |
 | Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Upload progress, cancellation, and cleanup of abandoned media still need work. |
 | Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. The comment sort picker supports Hot, Top, New, Controversial, and Old. Sort settings can remember each community’s choice per account. New-comment highlighting and jump navigation still need comparison. |
-| Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. The Android 6 release test opened both post lists and verified their Lemmy 0.19 vote filters. Comment history still needs the same UI check. |
-| Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Undo, swipe-to-hide and the complete read/hide settings still need work. |
+| Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. The Android 6 release test displayed upvoted and downvoted posts and comments and checked each authenticated request. |
+| Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Post details offer Undo after hiding or unhiding an item. Swipe-to-hide and the remaining read/hide settings still need comparison. |
 | User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
 | Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. The Messages tab groups by correspondent. Opening a conversation fetches sent and received messages from the active instance, marks loaded incoming messages read, and supports loading older pages. Compose accepts typed handles and search results. Replying to a sent message goes to the other person. Read and send failures retain retry paths. Tap a received message to report it. Its report dialog also offers to block the sender. The conversation menu can block the correspondent directly. |
 | Moderation | Instance and community moderation logs, paginated post and comment report queues for moderators, and private message reports for instance administrators. Moderators can resolve or reopen reports and open the affected content. Post and comment menus open their moderation history. Moderators can remove or restore content, lock or unlock posts, pin or unpin them in the community, and ban or unban the author there. Logs can be filtered by action. Instance-wide bans, role assignments, and purge actions still need comparison. |
@@ -54,7 +54,7 @@ The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
 the patch-level decisions made so far. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. As of December 12, 828 rows
+at those shared hunks before they can be ruled out. As of December 12, 826 rows
 still carry the Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper.
@@ -112,3 +112,17 @@ starts its own loopback server and signs in two fixture accounts.
 ```sh
 python3 tools/tests/release-inbox.py --serial emulator-5554
 ```
+
+
+On December 12, the signed 0.1.3 APK upgraded the Android 6 installation from
+0.1.2. The two-account inbox test passed with a delayed site response. Both
+vote-history tabs displayed the matching posts and comments for each vote
+direction. A second emulator started with a fresh app profile. Android’s
+background worker posted a notification for the first account while the second
+was selected. Tapping that notification in the system shade opened the first
+account’s Messages tab and loaded its conversation through its own credentials.
+The release build used at most 2.2 GiB and zero swap. The Android 15 emulator
+reached the VM memory guard before launching the app.
+
+To exercise delivery through the Android 6 notification shade on a fresh
+disposable emulator profile, use the same test with `--system-notification`.

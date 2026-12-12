@@ -596,7 +596,7 @@ b80768123a7a134fb10bbba6fa70a0cf58f1d644	Review	Use getOnBackPressedDispatcher()
 822b050020185c2ea4d51722d3782ad0ae7c14f3	Review	Use getOnBackPressedDispatcher().addCallback in PostTextActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 bfa3e284a28121db218f462eb02edfa591873dd5	Review	Use getOnBackPressedDispatcher().addCallback in PostLinkActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 c2128ad47e60abce0ac3a0fb00c84fc987878e33	Review	Use getOnBackPressedDispatcher().addCallback in EditPostActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-95642991fa0958e40f25e4be6e978eea29dc9080	Review	Use getOnBackPressedDispatcher().addCallback in LockScreenActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
+95642991fa0958e40f25e4be6e978eea29dc9080	Ported	Use getOnBackPressedDispatcher().addCallback in LockScreenActivity.	1	LockScreenActivity registers its Back callback with the AndroidX dispatcher.
 caa90cf1178c8e6e29bf9f81bd9f31f914a447c7	Review	Use getOnBackPressedDispatcher().addCallback in EditCommentActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 341104e37acd91a3cbad50baaa21b1224b06a4be	Review	Use getOnBackPressedDispatcher().addCallback in CustomizeThemeActivity.	5	Potentially reusable or mixed change. Patch-level decision pending.
 5fe3041b9f753d250861a76b61f958431530386a	Review	Use getOnBackPressedDispatcher().addCallback in MainActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -778,7 +778,7 @@ e23f547a25c28acfa91ccef20900b2be0a5ed541	Review	Long click menu for compact layo
 9959d76829ccd4e1aa07d207550d538b9e8c9bb6	Review	Reduce ItemTouchHelper sensitivity in CommentsListingFragment.	1	Potentially reusable or mixed change. Patch-level decision pending.
 8663477f6a6d7f51eb1508879868004fce5bb26c	Review	Reduce ItemTouchHelper sensitivity in ViewPostDetailFragment by using AdjustableTouchSlopItemTouchHelper. Refine ItemTouchHelper onChildDraw in CommentsListingFragment.	7	Potentially reusable or mixed change. Patch-level decision pending.
 14bcbd5f58494efe044543e943976faea523d650	Review	Refine ItemTouchHelper onChildDraw in ViewPostDetailFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
-a1ba02402e5bb8a3b8c20072541f49af48dd3385	Review	Reduce SliderPanel sensitivity to improve compatibility with ItemTouchHelper.	1	Potentially reusable or mixed change. Patch-level decision pending.
+a1ba02402e5bb8a3b8c20072541f49af48dd3385	Ported	Reduce SliderPanel sensitivity to improve compatibility with ItemTouchHelper.	1	Uses the upstream 0.1 swipe sensitivity as the default. Explicit SlidrConfig overrides still take effect.
 169ebe7ac176ab6372303c3f0f5cd5cd251403d2	Review	Move workers to the worker package.	8	Potentially reusable or mixed change. Patch-level decision pending.
 27152bf1d5f2f329d7afd578073fc718215957c2	Review	Refine TableHorizontalScrollView MotionEvent processing.	3	Potentially reusable or mixed change. Patch-level decision pending.
 ec3a0930e9919ce8ccdb382a983d8430c1533c7b	Review	Improve MovableFloatingActionButton gesture.	1	Potentially reusable or mixed change. Patch-level decision pending.
