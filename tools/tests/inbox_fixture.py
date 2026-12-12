@@ -36,21 +36,22 @@ class InboxFixture(ThreadingHTTPServer):
         ]
         self.events = []
         self.delay_site = False
+        self.hidden = set()
 
     def vote_view(self, kind, direction):
         score = 1 if direction == "Upvoted" else -1
         ident = 21 if score > 0 else 22
-        post = {"id": ident, "name": f"{direction} fixture post", "community_id": 2, "creator_id": 7,
+        post = {"id": ident, "name": f"{direction} fixture post", "community_id": 2, "creator_id": 8,
                 "ap_id": f"{self.origin}/post/{ident}", "published": "2026-01-01T10:00:00Z",
                 "nsfw": False, "locked": False, "deleted": False, "removed": False,
                 "featured_community": False, "featured_local": False}
-        view = {"post": post, "creator": self.peer, "creator_is_moderator": False, "creator_is_admin": False,
-                "saved": False, "read": True, "hidden": False,
+        view = {"post": post, "creator": person(self.origin, "robin", 8), "creator_is_moderator": False, "creator_is_admin": False,
+                "saved": False, "read": True, "hidden": ident in self.hidden,
                 "community": {"id": 2, "name": "sample", "title": "Sample", "actor_id": self.origin + "/c/sample"},
                 "counts": {"upvotes": int(score > 0), "downvotes": int(score < 0), "score": score,
                            "comments": 1, "child_count": 0}, "my_vote": score}
         if kind == "comment":
-            view["comment"] = {"id": ident, "post_id": ident, "creator_id": 7, "path": f"0.{ident}",
+            view["comment"] = {"id": ident, "post_id": ident, "creator_id": 8, "path": f"0.{ident}",
                                "content": f"{direction} fixture comment", "published": post["published"],
                                "ap_id": f"{self.origin}/comment/{ident}", "deleted": False, "removed": False}
         return view
@@ -105,6 +106,9 @@ class Handler(BaseHTTPRequestHandler):
             else:
                 self.server.events.append(("inbox", account["name"]))
             self.send_json(200, {"private_messages": rows if query.get("page", ["1"]) == ["1"] else []})
+        elif uri.path == "/api/v3/post" and query.get("id") == ["22"]:
+            view = self.server.vote_view("post", "Downvoted")
+            self.send_json(200, {"post_view": view, "moderators": [], "cross_posts": []})
         elif uri.path == "/api/v3/user/unread_count":
             self.send_json(200, {"replies": 0, "mentions": 0, "private_messages": 0})
         elif uri.path in ("/api/v3/post/list", "/api/v3/comment/list"):
@@ -145,6 +149,13 @@ class Handler(BaseHTTPRequestHandler):
             fx.messages.insert(0, row)
             fx.events.append(("reply", 7))
             self.send_json(200, {"private_message_view": row})
+        elif self.path == "/api/v3/post/hide" and data.get("post_ids") == [22] and isinstance(data.get("hide"), bool):
+            if data["hide"]:
+                fx.hidden.add(22)
+            else:
+                fx.hidden.discard(22)
+            fx.events.append(("hide", 22, data["hide"]))
+            self.send_json(200, {"success": True})
         elif self.path == "/api/v3/private_message/report" and data == {"private_message_id": 1, "reason": "FixtureReason"}:
             fx.events.append(("report", 1))
             self.send_json(200, {"private_message_report_view": {"private_message_report": {"private_message_id": 1}}})

@@ -130,6 +130,19 @@ def check_inbox(phone, fixture):
                 raise AssertionError(f"Missing authenticated {direction} {kind} request")
 
 
+def check_post_undo(phone, fixture):
+    phone.element("Posts", tap=True)
+    phone.element("Downvoted fixture post", tap=True)
+    phone.element("More options", tap=True)
+    phone.element("Hide Post", tap=True)
+    phone.element("snackbar_action", tap=True)
+    phone.element("More options", tap=True)
+    phone.element("Hide Post")
+    visibility = [event for event in fixture.events if event[0] == "hide"]
+    if visibility != [("hide", 22, True), ("hide", 22, False)] or fixture.hidden:
+        raise AssertionError(f"Unexpected hide/undo requests: {visibility}")
+
+
 def check_system_notification(phone, fixture):
     # A fresh app profile schedules its first periodic poll when MainActivity starts.
     for row in fixture.messages:
@@ -169,7 +182,10 @@ def main():
     parser.add_argument("--serial", required=True, help="ADB serial of a disposable rooted emulator")
     parser.add_argument("--system-notification", action="store_true",
                         help="Test the notification shade on a fresh Android 6 app profile")
+    parser.add_argument("--post-actions", action="store_true", help="Also test Hide and Undo on Continuity 0.1.4+")
     args = parser.parse_args()
+    if args.system_notification and args.post_actions:
+        parser.error("--post-actions runs after the inbox and vote-history test")
     phone = Emulator(args.serial)
     if phone.adb("shell", "getprop", "ro.kernel.qemu").strip() != "1" or phone.adb("shell", "id", "-u").strip() != "0":
         parser.error("Use a disposable emulator with adb root so internal activities can be opened.")
@@ -190,6 +206,8 @@ def main():
                 check_system_notification(phone, fixture)
             else:
                 check_inbox(phone, fixture)
+                if args.post_actions:
+                    check_post_undo(phone, fixture)
         except AssertionError:
             print(f"Fixture requests: {fixture.events}", flush=True)
             raise
