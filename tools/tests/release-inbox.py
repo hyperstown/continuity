@@ -120,6 +120,15 @@ def check_inbox(phone, fixture):
     if [event for event in fixture.events if event[0] not in ("inbox", "poll")] != expected:
         raise AssertionError(f"Unexpected inbox actions: {fixture.events}")
 
+    for vote, direction in ((1, "Upvoted"), (-1, "Downvoted")):
+        phone.start("AccountSavedThingActivity", "--ei", "vote_filter", str(vote))
+        phone.element(f"{direction} fixture post")
+        phone.element("Comments", tap=True)
+        phone.element(f"{direction} fixture comment")
+        for kind in ("post", "comment"):
+            if ("votes", kind, direction) not in fixture.events:
+                raise AssertionError(f"Missing authenticated {direction} {kind} request")
+
 
 def check_system_notification(phone, fixture):
     # A fresh app profile schedules its first periodic poll when MainActivity starts.

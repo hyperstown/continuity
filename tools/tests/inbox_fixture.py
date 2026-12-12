@@ -37,6 +37,23 @@ class InboxFixture(ThreadingHTTPServer):
         self.events = []
         self.delay_site = False
 
+    def vote_view(self, kind, direction):
+        score = 1 if direction == "Upvoted" else -1
+        ident = 21 if score > 0 else 22
+        post = {"id": ident, "name": f"{direction} fixture post", "community_id": 2, "creator_id": 7,
+                "ap_id": f"{self.origin}/post/{ident}", "published": "2026-01-01T10:00:00Z",
+                "nsfw": False, "locked": False, "deleted": False, "removed": False,
+                "featured_community": False, "featured_local": False}
+        view = {"post": post, "creator": self.peer, "saved": False, "read": True, "hidden": False,
+                "community": {"id": 2, "name": "sample", "title": "Sample", "actor_id": self.origin + "/c/sample"},
+                "counts": {"upvotes": int(score > 0), "downvotes": int(score < 0), "score": score,
+                           "comments": 1, "child_count": 0}, "my_vote": score}
+        if kind == "comment":
+            view["comment"] = {"id": ident, "post_id": ident, "creator_id": 7, "path": f"0.{ident}",
+                               "content": f"{direction} fixture comment", "published": post["published"],
+                               "ap_id": f"{self.origin}/comment/{ident}", "deleted": False, "removed": False}
+        return view
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
@@ -89,7 +106,19 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, {"private_messages": rows if query.get("page", ["1"]) == ["1"] else []})
         elif uri.path == "/api/v3/user/unread_count":
             self.send_json(200, {"replies": 0, "mentions": 0, "private_messages": 0})
-        elif uri.path in ("/api/v3/post/list", "/api/v3/comment/list", "/api/v3/user/replies",
+        elif uri.path in ("/api/v3/post/list", "/api/v3/comment/list"):
+            kind = uri.path.split("/")[3]
+            direction = {(True, False): "Upvoted", (False, True): "Downvoted"}.get(
+                (query.get("liked_only") == ["true"], query.get("disliked_only") == ["true"]))
+            rows = []
+            if direction:
+                if account != self.server.owner:
+                    return self.send_json(403, {})
+                self.server.events.append(("votes", kind, direction))
+                if query.get("page", ["1"]) == ["1"]:
+                    rows.append(self.server.vote_view(kind, direction))
+            self.send_json(200, {kind + "s": rows})
+        elif uri.path in ("/api/v3/user/replies",
                           "/api/v3/user/mention", "/api/v3/community/list"):
             self.send_json(200, {"posts": [], "comments": [], "replies": [], "mentions": [], "communities": []})
         else:
