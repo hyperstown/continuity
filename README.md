@@ -8,7 +8,8 @@ features people use on current Lemmy instances.
 
 - Browse, post, and reply across Lemmy communities with multiple accounts.
 - Attach images to comments and upload videos on instances that accept them.
-- Browse your upvoted and downvoted posts and comments from the account drawer.
+- Browse upvoted and downvoted posts and comments from the account drawer or a navigation-bar shortcut.
+- Hide a post, undo the change, or find it later in Hidden posts.
 - Read and reply to private conversations. Open inbox notifications with the account that received them.
 - Switch between light, dark, and AMOLED themes.
 
