@@ -18,7 +18,7 @@ same client features. The comparison below tracks the Android workflows.
 | Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. The sign-in screen suggests instance domains. Native registration supports open instances, application questions, email verification, and CAPTCHAs with an image or a playable audio challenge. The form links to the instance’s own registration page. Voyager’s curated server discovery still needs comparison. |
 | Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Upload progress, cancellation, and cleanup of abandoned media still need work. |
 | Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. The comment sort picker supports Hot, Top, New, Controversial, and Old. Sort settings can remember each community’s choice per account. New-comment highlighting and jump navigation still need comparison. |
-| Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. Test the history filters on a signed-in Lemmy 0.19 account. |
+| Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. The Android 6 release test opened both post lists and verified their Lemmy 0.19 vote filters. Comment history still needs the same UI check. |
 | Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Undo, swipe-to-hide and the complete read/hide settings still need work. |
 | User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
 | Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. The Messages tab groups by correspondent. Opening a conversation fetches sent and received messages from the active instance, marks loaded incoming messages read, and supports loading older pages. Compose accepts typed handles and search results. Replying to a sent message goes to the other person. Read and send failures retain retry paths. Tap a received message to report it. Its report dialog also offers to block the sender. The conversation menu can block the correspondent directly. |
@@ -83,12 +83,32 @@ notification delivery.
 On December 5, the optimized release and debug builds passed. Four JVM
 regressions cover remote recipient resolution, send/read JSON and account
 routing, unread conversation previews, moderation report IDs and mod-log order.
-The release APK uses the Continuity signing identity and includes ARMv7,
+That release APK uses the Continuity signing identity and includes ARMv7,
 ARM64, x86 and x86_64. The release variant sets minSdk 23 and targetSdk 34.
-
 
 On December 11, the signed 0.1.0 APK installed on Android 6 but crashed in
 `LemmyAPI.userUnreadCount` during launch. R8 erased the generic return type.
 A compiled-APK regression check also caught an intermediate build where Gson’s
 response class had been replaced with `Object`. The check inspects the startup,
 private-message and paged-feed method signatures in the release DEX.
+
+The signed 0.1.2 APK passed ten JVM tests and the release DEX check. An Android
+6 emulator installed it over 0.1.1 and opened the home screen. Using a local
+Lemmy 0.19 fixture, the app displayed incoming and outgoing messages, marked the
+incoming message read, and sent a reply to the correspondent. With a second
+account active, the same intent used by inbox notifications switched back to
+the receiving account and opened its Messages tab. Reporting a received message
+and blocking its sender both reached the correct endpoints. The emulator also
+locked a test post, displayed the updated Unlock action, and loaded both
+upvoted and downvoted post lists. Delivery of a system notification by the
+background worker still needs an end-to-end test. A repeat on December 12
+exposed a race in 0.1.2. The receiving account’s inbox showed a load error
+when its first request ran before the instance authentication mode was restored.
+
+To repeat the inbox test, install the signed release on a disposable Android 6
+emulator, run `adb root` for that emulator, and pass its ADB serial. The test
+starts its own loopback server and signs in two fixture accounts.
+
+```sh
+python3 tools/tests/release-inbox.py --serial emulator-5554
+```
