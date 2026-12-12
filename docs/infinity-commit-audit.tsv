@@ -221,7 +221,7 @@ aa3e407d25faefe567263fd3b411d4651e015737	Upstream metadata	New changelog.	1	Chan
 dc62396f6552f7f62176dc68dcf1a8d3a734731b	Review	Fix app crash with custom font in Compose.	1	Potentially reusable or mixed change. Patch-level decision pending.
 e45ac10e5628dfb71cf5bf5a2dfa0be8bbeed720	Reddit-related	RedditError in HistoryPostPagingSource.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 10a07a44d485aef9370409b1b199269ef8ccda56	Reddit-related	Fix app crashes when RedditError is not available when loading posts fails in PostPagingSource.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-2e715e9cbcda1d115c784eb5d90388371221f75e	Reddit-related	Include RedditError class in proguard-rules.pro.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+2e715e9cbcda1d115c784eb5d90388371221f75e	Reddit only	Include RedditError class in proguard-rules.pro.	1	Keeps the RedditError transport class in R8. Continuity exercises its own Lemmy Retrofit response signatures in the compiled release.
 59fce4fced73706ef5af9775f123ee04cf7ea9bc	Review	Hide toolbar icons in PostDetailRecyclerViewAdapterNew when item width drops below threshold.	1	Potentially reusable or mixed change. Patch-level decision pending.
 12f777b98bb29e241e54273296d1cd8f2a6900c8	Review	Hide certain UI elements in fully collapsed comments when item width drops below threshold in CommentsRecyclerViewAdapterNew.	1	Potentially reusable or mixed change. Patch-level decision pending.
 a25a247fc733542ee680711d529733a2089f5a7e	Review	Don't show the expand button when there is no reply in CommentsRecyclerViewAdapterNew.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -1018,7 +1018,7 @@ da6191f60f08aaa3f1801f24ddff05d78bdc718e	Covered	Submit video posts with text co
 04377b9eb090befd1cd17500971eee3078340650	Review	Order history reverse chronologically (#1601)	3	Potentially reusable or mixed change. Patch-level decision pending.
 532fab53ed8b10ff9e72a2d38e2894696e5ac21e	Ported	Delete oldest read posts first (#1600)	1	efca3e8f evicts the oldest hundred read posts for the current account and scopes the threshold to that account.
 b2af137bf2192bf1764f9f982b1d62e6420c5ea5	Covered	Edit comments with embedded images.	7	Lemmy edit-comment composer already attaches Markdown images
-1a2d0c397c453ae16cf6ae68aa88755e79e609bc	Review	Handle null alignment value in TableCell in RichTextJSONConverter.	2	Potentially reusable or mixed change. Patch-level decision pending.
+1a2d0c397c453ae16cf6ae68aa88755e79e609bc	Reddit only	Handle null alignment value in TableCell in RichTextJSONConverter.	2	Handles a null table alignment during richtext_json serialization. The only other change uses diamond syntax on an existing edit-comment callback.
 21b1e3f51232e56c1e4e112ec222cf7a924c1ddc	Covered	Submit comment with up to one embedded image.	12	Lemmy comment composer already attaches Markdown images
 705eef901173c8515a51f1554232702a576d037e	Review	Submit text post with embedded images.	7	Potentially reusable or mixed change. Patch-level decision pending.
 3e00a7a738e57ca058aa15f32bfe5b4909109da6	Reddit-related	Uploaded image richtext_json. Enable uploading images in markdown editor.	15	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
@@ -1032,8 +1032,8 @@ ec380b2c079cc9df76284b4a5a876fa2b010b961	Reddit only	FencedCodeBlock and Indente
 2a725b490b184f88d97460c6ef8160db9c553603	Reddit only	Heading richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
 8ca2efa24445f8f1533f37b3e21afd3ea6218ccf	Reddit only	Superscript richtext_json. Still some issues though.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
 1a4a15d4572c0c0fa7144dba8a6df01b08b0a841	Reddit only	Continue adding the richtext_json feature.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
-5617e46cb3a03e47f129311e810ce5ccabdaab60	Review	Use Visitor pattern to convert nodes to rich text json.	3	Potentially reusable or mixed change. Patch-level decision pending.
-00ae2c39320f599564547b1ed2f8e4d1c84f968c	Reddit-related	Experiment: Use richtext_json when submitting posts.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+5617e46cb3a03e47f129311e810ce5ccabdaab60	Reddit only	Use Visitor pattern to convert nodes to rich text json.	3	Replaces the Markdown-to-Reddit-JSON converter with a visitor. The Markwon adapter only changes which converter it calls.
+00ae2c39320f599564547b1ed2f8e4d1c84f968c	Reddit only	Experiment: Use richtext_json when submitting posts.	2	Adds the experimental Reddit rich-text serializer and a commented diagnostic in CustomMarkwonAdapter.
 40b3df6752c6425a859fe5a306994880c5a9de45	Upstream metadata	Version 7.0.2.	1	Verified that the patch only changes Infinity versionCode or versionName
 f851293b53b7a956f9ff6afe0a641c5777716dc4	Review	Add a message about subscription in LoginActivity.	15	Potentially reusable or mixed change. Patch-level decision pending.
 ce7981534699aa7fef1a321a76b67be73c45210b	Review	Fix NullPointerException in when loading fallback video.	4	Potentially reusable or mixed change. Patch-level decision pending.
