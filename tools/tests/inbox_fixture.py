@@ -44,7 +44,8 @@ class InboxFixture(ThreadingHTTPServer):
                 "ap_id": f"{self.origin}/post/{ident}", "published": "2026-01-01T10:00:00Z",
                 "nsfw": False, "locked": False, "deleted": False, "removed": False,
                 "featured_community": False, "featured_local": False}
-        view = {"post": post, "creator": self.peer, "saved": False, "read": True, "hidden": False,
+        view = {"post": post, "creator": self.peer, "creator_is_moderator": False, "creator_is_admin": False,
+                "saved": False, "read": True, "hidden": False,
                 "community": {"id": 2, "name": "sample", "title": "Sample", "actor_id": self.origin + "/c/sample"},
                 "counts": {"upvotes": int(score > 0), "downvotes": int(score < 0), "score": score,
                            "comments": 1, "child_count": 0}, "my_vote": score}
