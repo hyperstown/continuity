@@ -9,20 +9,20 @@ cfcba539fa01bcd21c26d86d00ece3e36eeee6e6	Reddit only	Continue implementing Creat
 eb5385eb30f48004ac3254bdf75b17d7b09e7b31	Reddit only	Continue implementing CreateModMailConversationActivity.	1	Changes the Reddit Mod Mail composer. Only Mod Mail components are touched.
 651a4292451e2671d965e1825b2a71223b062b7f	Review	Continue implementing CreateModMailConversationActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 9a0e248c4ce8af0ed67e0d35adec797a825e658a	Reddit only	Continue implementing CreateModMailConversationActivity.	2	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
-472a696155c7df8a159a8f45e315360953c1bad0	Review	Continue implementing CreateModMailConversationActivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
-fbff3965e1ea27a321e88338e5e7fa95defd725b	Review	Continue implementing CreateModMailConversationActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
-151b97f1b71e18a5c97a02d4cc33acb04508dddb	Review	Continue implementing CreateModMailConversationActivity.	4	Potentially reusable or mixed change. Patch-level decision pending.
+472a696155c7df8a159a8f45e315360953c1bad0	Reddit only	Continue implementing CreateModMailConversationActivity.	3	Adds a Compose icon button and recipient-picker label for the Reddit Mod Mail composer.
+fbff3965e1ea27a321e88338e5e7fa95defd725b	Reddit only	Continue implementing CreateModMailConversationActivity.	2	Adds a character limit and counter to the Compose text field used by the Reddit Mod Mail composer. Continuity’s Lemmy forms use native text fields.
+151b97f1b71e18a5c97a02d4cc33acb04508dddb	Reddit only	Continue implementing CreateModMailConversationActivity.	4	Connects the two Mod Mail screens, renames their string resources and removes unused imports from their text field.
 009ed727e297d7f74b727a00355efb28a9627328	Review	Allow entering ModMailActivity and ModMailSingleConversationActivity in the anonymous mode if newAccountName is not null.	11	Potentially reusable or mixed change. Patch-level decision pending.
 83e912da3c1dffc813d04974af5b0ca2365f5574	Review	Allow entering ModMailActivity and ModMailSingleConversationActivity in the anonymous mode if newAccountName is not null.	9	Potentially reusable or mixed change. Patch-level decision pending.
 8f7c558bd00fd765ab2f727513beb89a30c6feeb	Covered	Automatically mark the mod mail conversation as read when opening it in ModMailSingleConversationActivity.	1	Continuity already marks loaded incoming private messages read. The upstream patch uses the separate Mod Mail read action.
 7e10723d973f5e9a619cf21fc2b08444b9dc13e5	Reddit only	Fix wrong mod mail conversation id embedded in the PendingIntent of a notification. Refine error UI in ModMailSingleConversationActivity.	3	Fixes Mod Mail child/conversation ID selection in a notification. Continuity routes Lemmy notifications by account, mailbox and Lemmy entity ID.
 8c07ee03565606313961035aaca266c9e81695e1	Review	Version 9.0.0-beta1. Finish MainActivity when confirming exit.	1	Potentially reusable or mixed change. Patch-level decision pending.
-f15655499789f190a11057f315ffe53de7e61581	Review	Version 9.0.0-beta1. Update changelogs.	1	Potentially reusable or mixed change. Patch-level decision pending.
-6c80d3070c65ddf294b87cf111a1a245b82d649b	Review	Version 9.0.0-beta1. Update changelogs.	1	Potentially reusable or mixed change. Patch-level decision pending.
+f15655499789f190a11057f315ffe53de7e61581	Upstream metadata	Version 9.0.0-beta1. Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
+6c80d3070c65ddf294b87cf111a1a245b82d649b	Upstream metadata	Version 9.0.0-beta1. Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 60839c969683a1b86fa1b889c9798a60ad012171	Upstream metadata	Version 9.0.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 283a0976e9f86964a623eddddbc165351afdfc33	Reddit-related	Refine Reddit share link handling in LinkResolver.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 41472672277a05346b9255b896b1e7ea3024f51b	Reddit-related	Hide Mod Mail entry in the navigation drawer if the user is not a mod.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-a8b22bfb810940d971350e5ad25331918c50e221	Review	Start implementing CreateModMailConversationActivity.	6	Potentially reusable or mixed change. Patch-level decision pending.
+a8b22bfb810940d971350e5ad25331918c50e221	Reddit only	Start implementing CreateModMailConversationActivity.	6	Adds Reddit’s /api/mod/conversations endpoint and registers its new composer in the manifest, dependency injector and strings.
 b85950b6abacdd66e6d3602696400a5677315c1c	Review	Support switching account in ModMailActivity.	6	Potentially reusable or mixed change. Patch-level decision pending.
 2de1d49064c0707fda182d2eeaeffa4a8f8b6668	Reddit only	Show conversation info in ModMailActivity and ModMailSingleConversationActivity.	4	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 1420446438db066864bf057275c3b1a4979b69e6	Reddit only	Fix layout issues in ModMailSingleConversationActivity and ModMailActivity.	3	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
@@ -84,7 +84,7 @@ d2077c9a735ba186c80ec060943b778f859aff33	Reddit-related	Continue implementing mo
 2eb2b5aed4ef062be5628806af5719862ead1713	Reddit only	Continue implementing mod mail.	3	Changes the Reddit Mod Mail conversation model or screen. Includes labels for the Mod Mail interface.
 e83cc325aa5f460de7cd881a4d271e9f6918192b	Reddit-related	Continue implementing mod mail.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 e75ea97554d4fda8f481a77346f744701cb0801b	Upstream metadata	Version 8.4.0. Remove R.string.whats_new_changelogs in zh-rCN/strings.xml.	1	Infinity docs, release files, automation or localization
-69177a31c3f27693533bd019802ac070e90f506a	Review	Version 8.4.0.	2	Potentially reusable or mixed change. Patch-level decision pending.
+69177a31c3f27693533bd019802ac070e90f506a	Upstream metadata	Version 8.4.0.	2	Only Infinity’s version number and release or subscription notices change.
 b891b68929edd7a66f8efbf86db1a14b85df7a8b	Ported	Fix issues in parsing the streamable shortcode. Handle another type of streamable links.	2	baaa64e5 validates Streamable shortcodes for plain and /s/ links in Lemmy feeds and the link handler.
 0b1b6ca2237df564fc22657cded2c7296288b29c	Review	Fixed snackbar being covered by the keyboard in some activities.	12	Potentially reusable or mixed change. Patch-level decision pending.
 f0bdfa3820cb780a2b5b59a0a01966059b8c4ba5	Review	Fixed snackbar being covered by the keyboard in some activities.	9	Potentially reusable or mixed change. Patch-level decision pending.
@@ -132,7 +132,7 @@ f722d17eaf645ff126bd7661d192bfa16ad3e6f1	Reddit only	Continue implementing mod m
 5c03a7685e85bd33a1b096199fa5fb3cf3edbba5	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 9418f4c0b02990e9a9e52cbe61c0745327dc5d38	Reddit-related	Continue implementing mod mail.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 3668c0f3d39a20627319a751609b13c203a17d8f	Review	Version 8.3.4. Fix wrong mediaType in the Post.Gallery constructor.	1	Potentially reusable or mixed change. Patch-level decision pending.
-4b9119011f8a8c0a8722c70c67014ae546fbbd7c	Review	Version 8.3.4. Update changelogs.	1	Potentially reusable or mixed change. Patch-level decision pending.
+4b9119011f8a8c0a8722c70c67014ae546fbbd7c	Upstream metadata	Version 8.3.4. Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 36e11cf5943fd3c74ed8af9df8a015708cdf7f34	Upstream metadata	Version 8.3.4.	1	Verified that the patch only changes Infinity versionCode or versionName
 4b0013e970a34087634998ba03bdfce234ad09fb	Reddit-related	Temporarily remove entry to mod mail.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 89dacee3cdb9feb3791660492025973c47d53e37	Reddit only	Continue implementing mod mail.	2	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
@@ -150,7 +150,7 @@ f9de94a1f8e6237960eefd6e337952379d7f7c96	Feature absent	Fix Main Page Back Butto
 d8edf2bfd486d4ae5b9f3612ceb5519140f5f2a5	Review	Add complete Simplified Chinese translations (#1966)	3	Potentially reusable or mixed change. Patch-level decision pending.
 8a4f4a091f29701655faf211bb6f403f5615363e	Review	Fix code optimization issues.	2	Potentially reusable or mixed change. Patch-level decision pending.
 a5b0176c20a086570e33490afb73da7a6ee67ea6	Review	android.r8.optimizedResourceShrinking=true	2	Potentially reusable or mixed change. Patch-level decision pending.
-ed172cd38c704c7dc99f488735f28aa1a068bd4f	Review	Version 8.3.3.	2	Potentially reusable or mixed change. Patch-level decision pending.
+ed172cd38c704c7dc99f488735f28aa1a068bd4f	Upstream metadata	Version 8.3.3.	2	Only Infinity’s version number and release or subscription notices change.
 1f53522a814eb2e52b53adbb699e86941b9e1238	Review	Fix incorrect notification title when downloading the mp4 version of a gif file.	1	Potentially reusable or mixed change. Patch-level decision pending.
 b52c046315ab9883b45bca9d71441a3729b55a2e	Review	Fix incorrect file extensions for downloaded videos when using the “Download as video” option for GIFs in some cases.	1	Potentially reusable or mixed change. Patch-level decision pending.
 4ac2ebed15e447584b6b6a246f73fdec58185a52	Review	Fix the set reminder option in PostOptionsBottomSheetFragment not working in anonymous mode.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -161,13 +161,13 @@ b21355e364a877461f57952bebc15e558319cc36	Review	Continue implementing editing an
 936a9a32814fe17d9d5ef60d9a03c223c9522316	Review	Continue implementing editing and deleting reminders.	1	Potentially reusable or mixed change. Patch-level decision pending.
 4b68d9851296b30b6a6e3c3a3d932873c05e4d8a	Review	Continue implementing editing and deleting reminders.	7	Potentially reusable or mixed change. Patch-level decision pending.
 c731f6d51dee79452053b01eb1795545b4489179	Review	Start implementing editing and deleting reminders.	3	Potentially reusable or mixed change. Patch-level decision pending.
-fa760292df4df79a19d814605b27cefe236ac862	Review	Version 8.3.2.	2	Potentially reusable or mixed change. Patch-level decision pending.
+fa760292df4df79a19d814605b27cefe236ac862	Upstream metadata	Version 8.3.2.	2	Only Infinity’s version number and release or subscription notices change.
 91993076b6759b618f24e02d930d3e56d501d44e	Review	Add a skip button in OnboardingActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 fb351a9458860461a67ad914aaf8ce8bb1e04cfd	Review	Use glide to load images in OnboardingActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 1ec42b5b15d304b997652b547359fdc65d77cfb9	Upstream metadata	Version 8.3.1.	1	Verified that the patch only changes Infinity versionCode or versionName
-867a73d350d09f7e82cc17dd0cb953980a8ac2bb	Review	Update changelogs.	1	Potentially reusable or mixed change. Patch-level decision pending.
+867a73d350d09f7e82cc17dd0cb953980a8ac2bb	Upstream metadata	Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 609925b5ea62b28d3c91c33d384f3ce539cfd7d3	Review	Added options to copy and share mp4 variant link for gif posts in ShareBottomSheetFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
-80396b1d56a70f5cbc86d20496050598cb0a807f	Reddit-related	PostRequirements.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+80396b1d56a70f5cbc86d20496050598cb0a807f	Reddit only	PostRequirements.	1	Models the subreddit post submission requirements returned by Reddit’s API.
 f58b528b82e817719dbc8be4c87574d8deee29e6	Review	"New ""Download Video"" option in PostOptionsBottomSheetFragment for gif posts."	2	Potentially reusable or mixed change. Patch-level decision pending.
 ea8957d39952c8cdc9e648a124961a900cfaed3c	Review	Fix extra extension in downloaded files.	2	Potentially reusable or mixed change. Patch-level decision pending.
 f07c8a26aa5426f33728d66f77006ff907d52b61	Review	Choose gif or video when downloading a gif.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -185,7 +185,7 @@ b154b66a9f73cd7f4e103c7ed485c67d3ed07984	Ported	Auto close the http response in 
 08eaf85500a78cc184cad1e7771959f08280cbd0	Review	Catch exceptions in DownloadMediaService.writeResponseBodyToDisk.	1	Potentially reusable or mixed change. Patch-level decision pending.
 75632840382304990cd11312254afb7169bdfa5f	Review	Handle exceptions in Utils.getFileName.	1	Potentially reusable or mixed change. Patch-level decision pending.
 4a9141b4b94f0e32ae5ad7849c267af4272254df	Review	Version 8.3.0. New changelogs.	3	Potentially reusable or mixed change. Patch-level decision pending.
-3a8e0cdf91f59edf27f8b462d2877ea411303d7a	Review	Version 8.3.0.	2	Potentially reusable or mixed change. Patch-level decision pending.
+3a8e0cdf91f59edf27f8b462d2877ea411303d7a	Upstream metadata	Version 8.3.0.	2	Only Infinity’s version number and release or subscription notices change.
 9ddc46d852f61d520efe4ab388be95c78344de81	Review	Fix UI issues of the subreddit info in ViewSubredditDetailActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 6f362edd4b4d46d6efc2578fc5b05a440c844339	Review	Fix UI issues of cake day and karma in ViewUserDetailActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 0ba013a0b28593e2534f604034e084c4d05a071d	Feature absent	Fix issue 1959 by deferring DNS resolution to actual connection time (#1961)	2	Continuity has no in-app proxy selector or ProxyEnabledGlideModule
@@ -217,7 +217,7 @@ c1d44bb75873b861db06518bceaf8fb185c9fdf7	Review	Continue implementing grid layou
 e80112d6065c30b13d06e2387e6e489420ec9ff7	Review	Show the reply option on CommentMoreButtonSheetFragment when applicable in CommentsRecyclerViewAdapterNew.	1	Potentially reusable or mixed change. Patch-level decision pending.
 6ebea4f7927ce8c1a2c5168e740cada75c6cc88d	Upstream metadata	Version 8.3.0-beta5.	1	Verified that the patch only changes Infinity versionCode or versionName
 e249f6984ddeca4a07ca550498f90c6be3dde3c3	Upstream metadata	Version 8.3.0-beta4.	1	Verified that the patch only changes Infinity versionCode or versionName
-aa3e407d25faefe567263fd3b411d4651e015737	Review	New changelog.	1	Potentially reusable or mixed change. Patch-level decision pending.
+aa3e407d25faefe567263fd3b411d4651e015737	Upstream metadata	New changelog.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 dc62396f6552f7f62176dc68dcf1a8d3a734731b	Review	Fix app crash with custom font in Compose.	1	Potentially reusable or mixed change. Patch-level decision pending.
 e45ac10e5628dfb71cf5bf5a2dfa0be8bbeed720	Reddit-related	RedditError in HistoryPostPagingSource.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 10a07a44d485aef9370409b1b199269ef8ccda56	Reddit-related	Fix app crashes when RedditError is not available when loading posts fails in PostPagingSource.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
@@ -241,8 +241,8 @@ dd53f48bd8c08507737a68125d1cf932d890e353	Reddit-related	Fixed incorrect group us
 488ebf588b02e3d9e77619bbdf3fb0251f72a911	Review	Show specific reasons when posts fail to load.	6	Potentially reusable or mixed change. Patch-level decision pending.
 6b6f7bb0197bcb4cf907686e5c315dfc17da01e0	Review	Backup and restore comment drafts, read posts, reminders.	5	Potentially reusable or mixed change. Patch-level decision pending.
 b74775a0532d58a4c18c0c9f4b8919d2c02bbf61	Upstream metadata	Version 8.3.0-beta3.	1	Verified that the patch only changes Infinity versionCode or versionName
-6cb6c05313f540b1cb7e0661fe50aaae1f38c2e4	Review	Update changelogs.	1	Potentially reusable or mixed change. Patch-level decision pending.
-8e31eaf970426add1d92806cb00e1bc1f3ee5533	Review	Update changelogs.	2	Potentially reusable or mixed change. Patch-level decision pending.
+6cb6c05313f540b1cb7e0661fe50aaae1f38c2e4	Upstream metadata	Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
+8e31eaf970426add1d92806cb00e1bc1f3ee5533	Upstream metadata	Update changelogs.	2	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 7bc244f00b79a4b921e9ca12805be1a607cb9de2	Review	Continue implementing OnboardingActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 5ff90492daf1127fd8eb15ad6f8c5f00fa129401	Review	Continue implementing OnboardingActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 76badb5bae6ef2e1595fcf4d59be881afa14feb6	Review	Continue implementing OnboardingActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
@@ -253,7 +253,7 @@ b74775a0532d58a4c18c0c9f4b8919d2c02bbf61	Upstream metadata	Version 8.3.0-beta3.	
 1288ae5ce02f89a7a42f408371029425e2bdb6f5	Ported	Allow screen timeout when video is paused in ViewVideoActivity.	3	Screen timeout in 56815204
 400031798ad112951cf047f4125d94cc4784759c	Review	Continue implementing reminders.	5	Potentially reusable or mixed change. Patch-level decision pending.
 a456f5fcf3677811ee6885404b4c4eb7b379f8d1	Review	Add BootCompletedBroadcastReceiver to set up reminders after reboot.	6	Potentially reusable or mixed change. Patch-level decision pending.
-87889585c68d36028696dc0c3c6c0d5757abb028	Review	Fix issues in AnonymousAccessTokenInterceptor. Suggesting title is working again now.	1	Potentially reusable or mixed change. Patch-level decision pending.
+87889585c68d36028696dc0c3c6c0d5757abb028	Reddit only	Fix issues in AnonymousAccessTokenInterceptor. Suggesting title is working again now.	1	Skips the Reddit anonymous OAuth token interceptor on Reddit token, authorization and title-suggestion paths.
 26bc48d607c60527c86ee57032002fb506ccf4c7	Review	Support getting title from shared data in PostLinkActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 75306fbe1b01cd2d409fa14494dbdbadc75b78fc	Review	Allow following unfollowable users in the anonymous mode.	1	Potentially reusable or mixed change. Patch-level decision pending.
 441ed63c2da6e9df509a7174d8d7e7ab3dc24344	Review	Fix deleted users cannot be unfollowed in anonymous mode.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -499,7 +499,7 @@ b301d99f82153a6828ee341afbc99ad310c3a978	Review	Start bringing back non-immersiv
 2d984d586259ee2381769d926924fbe2b92bd18f	Review	Fix incorrect profile icon on the bottom app bar.	4	Potentially reusable or mixed change. Patch-level decision pending.
 170b7a36ef919f0503f04f639245f70e8dbf9f08	Review	Fix UI issues related to insets in some settings page.	6	Potentially reusable or mixed change. Patch-level decision pending.
 811d65a00385c261435d5f9122559e6173047287	Upstream metadata	Update README.	1	Infinity docs, release files, automation or localization
-9f8d0c94161bacd159b2b3cd64591a1269658c73	Reddit-related	Fix downloaded videos have no audio.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+9f8d0c94161bacd159b2b3cd64591a1269658c73	Reddit only	Fix downloaded videos have no audio.	1	Adds Reddit’s CMAF audio suffix when looking for the audio stream of a v.redd.it download.
 3a0983a3721c3843dae8f9454010b896a4dae3b2	Covered	Fix java.lang.NoClassDefFoundError: Failed resolution of: Ljava/util/function/Supplier on Android < 6.	1	Core library desugaring 2.1.5 already enabled in 5ccc6dad
 b19c19e89f3e5b120da5bce3080a63d3963af50d	Upstream metadata	Version 8.0.7.	1	Verified that the patch only changes Infinity versionCode or versionName
 2f5ab4e17585fe18c94ef33f3bf4daf086c1a41e	Review	Fix app crashes when selecting go to top option in customize bottom navigation setting in anonymous mode.	6	Potentially reusable or mixed change. Patch-level decision pending.
@@ -1022,16 +1022,16 @@ b2af137bf2192bf1764f9f982b1d62e6420c5ea5	Covered	Edit comments with embedded ima
 21b1e3f51232e56c1e4e112ec222cf7a924c1ddc	Covered	Submit comment with up to one embedded image.	12	Lemmy comment composer already attaches Markdown images
 705eef901173c8515a51f1554232702a576d037e	Review	Submit text post with embedded images.	7	Potentially reusable or mixed change. Patch-level decision pending.
 3e00a7a738e57ca058aa15f32bfe5b4909109da6	Reddit-related	Uploaded image richtext_json. Enable uploading images in markdown editor.	15	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-b3ddebcbb456295d79d5f67fbb2985d653b6b43c	Reddit-related	Table richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-6d2e2bed67658fb49e225a1c008a6c080ec7511a	Reddit-related	Optimize spoiler richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-15f1845aeecf922ce058533d670c716ed4b6b9e0	Reddit-related	Spoiler richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-ec380b2c079cc9df76284b4a5a876fa2b010b961	Reddit-related	FencedCodeBlock and IndentedCodeBlock richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-9afcb05eb534595d30791fce21e3b865a4beda8c	Reddit-related	Inline code richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-3ef64e2a170f91617d9e86a866d39b4ba4aa13e9	Reddit-related	BlockQuote richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-14a451bdc871e263b6a015e6c570b446e11e7af5	Reddit-related	List richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-2a725b490b184f88d97460c6ef8160db9c553603	Reddit-related	Heading richtext_json.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-8ca2efa24445f8f1533f37b3e21afd3ea6218ccf	Reddit-related	Superscript richtext_json. Still some issues though.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-1a4a15d4572c0c0fa7144dba8a6df01b08b0a841	Reddit-related	Continue adding the richtext_json feature.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+b3ddebcbb456295d79d5f67fbb2985d653b6b43c	Reddit only	Table richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+6d2e2bed67658fb49e225a1c008a6c080ec7511a	Reddit only	Optimize spoiler richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+15f1845aeecf922ce058533d670c716ed4b6b9e0	Reddit only	Spoiler richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+ec380b2c079cc9df76284b4a5a876fa2b010b961	Reddit only	FencedCodeBlock and IndentedCodeBlock richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+9afcb05eb534595d30791fce21e3b865a4beda8c	Reddit only	Inline code richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+3ef64e2a170f91617d9e86a866d39b4ba4aa13e9	Reddit only	BlockQuote richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+14a451bdc871e263b6a015e6c570b446e11e7af5	Reddit only	List richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+2a725b490b184f88d97460c6ef8160db9c553603	Reddit only	Heading richtext_json.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+8ca2efa24445f8f1533f37b3e21afd3ea6218ccf	Reddit only	Superscript richtext_json. Still some issues though.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
+1a4a15d4572c0c0fa7144dba8a6df01b08b0a841	Reddit only	Continue adding the richtext_json feature.	1	Changes serialization to Reddit’s richtext_json in RichTextJSONConverter. Lemmy accepts Markdown directly.
 5617e46cb3a03e47f129311e810ce5ccabdaab60	Review	Use Visitor pattern to convert nodes to rich text json.	3	Potentially reusable or mixed change. Patch-level decision pending.
 00ae2c39320f599564547b1ed2f8e4d1c84f968c	Reddit-related	Experiment: Use richtext_json when submitting posts.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 40b3df6752c6425a859fe5a306994880c5a9de45	Upstream metadata	Version 7.0.2.	1	Verified that the patch only changes Infinity versionCode or versionName

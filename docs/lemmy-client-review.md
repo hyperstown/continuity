@@ -1,12 +1,12 @@
 # Lemmy client review
 
 Continuity keeps Eternity’s native Android interface. This review compares its
-Lemmy workflows with Voyager `aa0e587`, the upstream main revision inspected
-on December 4, 2026. Voyager’s Android, iOS, desktop, and web apps share the
-same client features. The comparison below tracks the Android workflows.
+Lemmy workflows with Voyager through `b929b36`, checked on December 12, 2026.
+The two changes after the December 4 snapshot cover horizontal safe areas and
+mouse actions on post titles. The comparison below tracks Android workflows.
 
-[Voyager source](https://github.com/aeharding/voyager/tree/aa0e58796585eb6cd9ccb14a018a55faf581c204)
-· [Voyager routes](https://github.com/aeharding/voyager/tree/aa0e58796585eb6cd9ccb14a018a55faf581c204/src/routes/pages)
+[Voyager source](https://github.com/aeharding/voyager/tree/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb)
+· [Voyager routes](https://github.com/aeharding/voyager/tree/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/routes/pages)
 · [Lemmy 0.19 client API](https://join-lemmy.org/lemmy-js-client-docs/v0.19/classes/LemmyHttp.html)
 
 ## Feature coverage
@@ -54,8 +54,8 @@ The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
 the patch-level decisions made so far. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. On December 11, 844 rows still carried the
-Review status. The six newer changes since `17649df5` implement Reddit’s
+at those shared hunks before they can be ruled out. As of December 12, 828 rows
+still carry the Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper.
 
