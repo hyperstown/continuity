@@ -34,9 +34,12 @@ server-side hiding for signed-in accounts.
 [Lemmy post list implementation](https://github.com/LemmyNet/lemmy/blob/0.19.21/crates/db_views/src/post_view.rs)
 · [HidePost](https://join-lemmy.org/lemmy-js-client-docs/v0.19/interfaces/HidePost.html)
 
-The review uses the stable 0.19.21 server, the v0.19 request types for vote
+The review uses the 0.19.21 server source, the v0.19 request types for vote
 filters and media descriptions, and the v4 migration guide for Lemmy 1.0.
+The local test fixture models these v3 requests and responses. Lemmy published
+0.19.22 on December 8.
 [Lemmy 0.19.21](https://github.com/LemmyNet/lemmy/releases/tag/0.19.21)
+· [Lemmy 0.19.22](https://github.com/LemmyNet/lemmy/releases/tag/0.19.22)
 · [GetPosts](https://join-lemmy.org/lemmy-js-client-docs/v0.19/interfaces/GetPosts.html)
 · [GetComments](https://join-lemmy.org/lemmy-js-client-docs/v0.19/interfaces/GetComments.html)
 · [CreatePost](https://join-lemmy.org/lemmy-js-client-docs/v0.19/interfaces/CreatePost.html)
@@ -126,3 +129,10 @@ reached the VM memory guard before launching the app.
 
 To exercise delivery through the Android 6 notification shade on a fresh
 disposable emulator profile, use the same test with `--system-notification`.
+
+
+The signed 0.1.4 APK passed 11 JVM tests and the release DEX check. On Android
+6 it installed over 0.1.3, switched between two inboxes, and displayed upvoted
+and downvoted posts and comments. Hiding a post and tapping Undo sent two
+authenticated requests for the same post and restored the Hide Post menu item.
+Add `--post-actions` to the inbox test to cover this workflow.
