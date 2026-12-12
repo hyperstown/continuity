@@ -7,6 +7,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
@@ -45,6 +46,12 @@ public class LockScreenActivity extends BaseActivity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lock_screen);
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                // Authentication controls when this screen closes.
+            }
+        });
 
         ButterKnife.bind(this);
 
@@ -104,6 +111,4 @@ public class LockScreenActivity extends BaseActivity {
         }
     }
 
-    @Override
-    public void onBackPressed() { }
 }
