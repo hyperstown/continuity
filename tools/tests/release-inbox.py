@@ -2,87 +2,13 @@
 """Exercise the installed Continuity release on a disposable Android emulator."""
 
 import argparse
-from contextlib import ExitStack
-from pathlib import Path
-import os
 import re
-import shutil
-import subprocess
-import threading
 import time
-from xml.etree import ElementTree
 
+from android_ui import APP, Emulator, serve_fixture
 from inbox_fixture import InboxFixture
 
-APP = "io.github.hyperstown.continuity"
-ACTIVITIES = APP + "/eu.toldi.infinityforlemmy.activities."
 GUEST_PORT = 19126
-
-
-class Emulator:
-    def __init__(self, serial):
-        sdk = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk"))
-        self.command = [shutil.which("adb") or str(sdk / "platform-tools/adb"), "-s", serial]
-
-    def adb(self, *args):
-        return subprocess.check_output(self.command + list(args), timeout=40, text=True)
-
-    def start(self, activity, *extras):
-        print(f"Opening {activity}", flush=True)
-        result = self.adb("shell", "am", "start", "-n", ACTIVITIES + activity, *extras)
-        if "Exception" in result or "Error:" in result:
-            raise RuntimeError(result)
-
-    def element(self, name, tap=False):
-        deadline = time.monotonic() + 40
-        labels = []
-        while time.monotonic() < deadline:
-            path = "/sdcard/continuity-inbox-ui.xml"
-            result = self.adb("shell", "uiautomator", "dump", path)
-            if "dumped to:" not in result.lower():
-                time.sleep(0.5)
-                continue
-            xml = self.adb("exec-out", "cat", path)
-            try:
-                nodes = ElementTree.fromstring(xml).iter("node")
-            except ElementTree.ParseError:
-                time.sleep(0.5)
-                continue
-            labels = []
-            for node in nodes:
-                resource = node.get("resource-id", "")
-                label = node.get("text", "")
-                labels.append(label or resource)
-                if name not in (resource, resource.removeprefix(APP + ":id/"), label, node.get("content-desc")):
-                    continue
-                if tap:
-                    if node.get("enabled") != "true":
-                        continue
-                    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
-                    self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-                return
-            time.sleep(0.5)
-        raise AssertionError(f"Missing UI element {name}. Visible elements: {[label for label in labels if label]}")
-
-    def enter(self, field, text):
-        self.element(field, tap=True)
-        self.adb("shell", "input", "text", text)
-        if "mInputShown=true" in self.adb("shell", "dumpsys", "input_method"):
-            self.adb("shell", "input", "keyevent", "4")
-
-    def sign_in(self, name, origin):
-        self.start("LoginActivity", "--es", "INPUT_INSTANCE", origin, "--es", "INPUT_USERNAME", name)
-        self.enter("user_password_input", "fixture")
-        self.element("user_login_button", tap=True)
-        deadline = time.monotonic() + 30
-        while time.monotonic() < deadline:
-            activity = self.adb("shell", "dumpsys", "activity", "activities")
-            resumed = [s for s in activity.splitlines() if
-                       "mResumedActivity:" in s or "topResumedActivity=" in s]
-            if resumed and all("LoginActivity" not in s for s in resumed):
-                return
-            time.sleep(0.5)
-        raise AssertionError(f"Sign-in for {name} did not finish")
 
 
 def check_inbox(phone, fixture):
@@ -187,20 +113,8 @@ def main():
     if args.system_notification and args.post_actions:
         parser.error("--post-actions runs after the inbox and vote-history test")
     phone = Emulator(args.serial)
-    if phone.adb("shell", "getprop", "ro.kernel.qemu").strip() != "1" or phone.adb("shell", "id", "-u").strip() != "0":
-        parser.error("Use a disposable emulator with adb root so internal activities can be opened.")
-    guest = f"tcp:{GUEST_PORT}"
-    if any(line.split()[1:2] == [guest] for line in phone.adb("reverse", "--list").splitlines()):
-        parser.error(f"The emulator already uses {guest}")
-    with ExitStack() as cleanup:
-        fixture = InboxFixture(GUEST_PORT)
-        cleanup.callback(fixture.server_close)
-        serving = threading.Thread(target=fixture.serve_forever)
-        serving.start()
-        cleanup.callback(serving.join)
-        cleanup.callback(fixture.shutdown)
-        phone.adb("reverse", guest, f"tcp:{fixture.server_port}")
-        cleanup.callback(phone.adb, "reverse", "--remove", guest)
+    phone.check_disposable()
+    with serve_fixture(phone, InboxFixture(GUEST_PORT), GUEST_PORT) as fixture:
         try:
             if args.system_notification:
                 check_system_notification(phone, fixture)

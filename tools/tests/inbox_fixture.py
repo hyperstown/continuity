@@ -22,8 +22,8 @@ def message(ident, sender, recipient, content, read=False):
 
 
 class InboxFixture(ThreadingHTTPServer):
-    def __init__(self, guest_port):
-        super().__init__(("127.0.0.1", 0), Handler)
+    def __init__(self, guest_port, handler=None):
+        super().__init__(("127.0.0.1", 0), handler or Handler)
         self.origin = f"http://127.0.0.1:{guest_port}"
         self.owner = person(self.origin, "tester", 1)
         self.second = person(self.origin, "second", 9)
