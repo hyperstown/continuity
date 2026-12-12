@@ -536,14 +536,14 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                 }
                 break;
             case SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_OPTION_UPVOTED: {
-                Intent intent = new Intent(this, AccountPostsActivity.class);
-                intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_UPVOTED);
+                Intent intent = new Intent(this, AccountSavedThingActivity.class);
+                intent.putExtra(AccountSavedThingActivity.EXTRA_VOTE_FILTER, 1);
                 startActivity(intent);
                 break;
             }
             case SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_OPTION_DOWNVOTED: {
-                Intent intent = new Intent(this, AccountPostsActivity.class);
-                intent.putExtra(AccountPostsActivity.EXTRA_USER_WHERE, PostPagingSource.USER_WHERE_DOWNVOTED);
+                Intent intent = new Intent(this, AccountSavedThingActivity.class);
+                intent.putExtra(AccountSavedThingActivity.EXTRA_VOTE_FILTER, -1);
                 startActivity(intent);
                 break;
             }

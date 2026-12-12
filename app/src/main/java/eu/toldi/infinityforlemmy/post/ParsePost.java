@@ -135,7 +135,7 @@ public class ParsePost {
         JSONObject creator = data.getJSONObject("creator");
         JSONObject community = data.getJSONObject("community");
         JSONObject counts = data.getJSONObject("counts");
-        boolean isModerator = data.getBoolean("creator_is_moderator");
+        boolean isModerator = data.optBoolean("creator_is_moderator");
         boolean isAdmin = creator.optBoolean("admin") || data.optBoolean("creator_is_admin");
 
         int id = post.getInt("id");

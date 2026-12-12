@@ -15,6 +15,15 @@ public class LemmyPostMediaTest {
                 .put("counts", new JSONObject().put("upvotes", 1).put("downvotes", 0).put("comments", 2));
     }
 
+    @Test public void postsWithoutCreatorRoleFieldsRemainVisible() throws Exception {
+        JSONObject view = view();
+        view.remove("creator_is_moderator");
+        Post post = ParsePost.parseBasicData(view);
+        assertEquals("Post", post.getTitle());
+        assertFalse(post.isModerator());
+        assertFalse(post.isAdmin());
+    }
+
     @Test public void videoWithLemmyThumbnailKeepsUploadAndCaption() throws Exception {
         JSONObject view = view();
         String url = "https://a.test/pictrs/123.MP4?download=1";
