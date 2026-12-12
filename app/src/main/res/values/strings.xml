@@ -290,6 +290,7 @@
     <string name="post_saved_failed">Unable to save post</string>
     <string name="post_unsaved_success">Post unsaved</string>
     <string name="post_unsaved_failed">Unable to unsave post</string>
+    <string name="undo">Undo</string>
     <string name="post_hide_success">Post hidden</string>
     <string name="post_hide_failed">Unable to hide post</string>
     <string name="post_unhide_success">Post unhidden</string>

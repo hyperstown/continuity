@@ -54,6 +54,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 import com.evernote.android.state.State;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 import com.livefront.bridge.Bridge;
 
 import org.greenrobot.eventbus.EventBus;
@@ -697,26 +698,41 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, getString(title));
     }
 
-    private void togglePostVisibility(MenuItem item) {
-        Post post = mPost;
-        boolean hidden = !isPostHidden();
+    private void changePostVisibility(Post post, boolean hidden, boolean offerUndo) {
+        MenuItem item = mMenu.findItem(R.id.action_hide_view_post_detail_fragment);
+        if (!item.isEnabled()) return;
+        View view = getView();
+        String account = mAccountQualifiedName;
+        String token = mAccessToken;
+        Retrofit api = mRetrofit.getRetrofit();
         item.setEnabled(false);
-        HidePost.setHidden(mRetrofit.getRetrofit(), mSharedPreferences, mAccountQualifiedName, mAccessToken,
-                post.getId(), hidden, new HidePost.HidePostListener() {
+        HidePost.setHidden(api, mSharedPreferences, account, token, post.getId(), hidden,
+                new HidePost.HidePostListener() {
                     @Override
                     public void success() {
                         post.setHidden(hidden);
-                        if (isAdded() && mPost == post) {
+                        if (isAdded() && view != null && getView() == view && mPost == post) {
                             item.setEnabled(true);
                             updateHideItem(item, hidden);
-                            showMessage(hidden ? R.string.post_hide_success : R.string.post_unhide_success);
+                            int message = hidden ? R.string.post_hide_success : R.string.post_unhide_success;
+                            if (offerUndo) {
+                                Snackbar.make(view, message, Snackbar.LENGTH_LONG).setAction(R.string.undo, v -> {
+                                    if (getView() == view && mPost == post && post.isHidden() == hidden
+                                            && java.util.Objects.equals(account, mAccountQualifiedName)
+                                            && api.baseUrl().equals(mRetrofit.getRetrofit().baseUrl())) {
+                                        changePostVisibility(post, !hidden, false);
+                                    }
+                                }).show();
+                            } else {
+                                showMessage(message);
+                            }
                         }
                         EventBus.getDefault().post(new PostVisibilityChangedEvent());
                     }
 
                     @Override
                     public void failed() {
-                        if (isAdded() && mPost == post) {
+                        if (isAdded() && view != null && getView() == view && mPost == post) {
                             item.setEnabled(true);
                             showMessage(hidden ? R.string.post_hide_failed : R.string.post_unhide_failed);
                         }
@@ -1081,7 +1097,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             if (mPost != null) startActivity(ModerationActivity.forContent(activity, "post", mPost.getId(), mPost.getPermalink()));
             return true;
         } else if (itemId == R.id.action_hide_view_post_detail_fragment) {
-            if (mPost != null) togglePostVisibility(item);
+            if (mPost != null) changePostVisibility(mPost, !isPostHidden(), true);
             return true;
         } else if (itemId == R.id.action_edit_view_post_detail_fragment) {
             Intent editPostIntent = new Intent(activity, EditPostActivity.class);
