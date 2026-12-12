@@ -2,10 +2,6 @@ package eu.toldi.infinityforlemmy.asynctasks;
 
 import android.content.SharedPreferences;
 import android.os.Handler;
-import android.util.Log;
-
-import java.util.Objects;
-import java.util.concurrent.Executor;
 
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
@@ -16,11 +12,11 @@ import eu.toldi.infinityforlemmy.user.MyUserInfo;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class SwitchAccount {
-    public static void switchAccount(RedditDataRoomDatabase redditDataRoomDatabase,RetrofitHolder retrofitHolder,
-                                     SharedPreferences currentAccountSharedPreferences, Executor executor,
+    public static void switchAccount(RedditDataRoomDatabase redditDataRoomDatabase, RetrofitHolder retrofitHolder,
+                                     SharedPreferences currentAccountSharedPreferences,
                                      Handler handler, String newAccountName,
                                      SwitchAccountListener switchAccountListener) {
-        executor.execute(() -> {
+        redditDataRoomDatabase.getTransactionExecutor().execute(() -> {
             Account account = redditDataRoomDatabase.runInTransaction(() -> {
                 Account selected = redditDataRoomDatabase.accountDao().getAccountData(newAccountName);
                 if (selected != null) {
@@ -29,44 +25,57 @@ public class SwitchAccount {
                 }
                 return selected;
             });
-            if (account == null) {
-                handler.post(() -> switchAccountListener.switched(null));
-                return;
-            }
-            currentAccountSharedPreferences.edit()
-                    .putString(SharedPreferencesUtils.ACCESS_TOKEN, account.getAccessToken())
-                    .putString(SharedPreferencesUtils.ACCOUNT_NAME, account.getDisplay_name())
-                    .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, account.getAccountName())
-                    .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, account.getInstance_url())
-                    .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, false)
-                    .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, account.canDownvote())
-                    .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, account.getProfileImageUrl()).apply();
-            retrofitHolder.setAccount(account.getInstance_url(), null);
-            FetchSiteInfo.fetchSiteInfo(retrofitHolder.forAccount(account.getInstance_url(), account.getAccessToken()),
-                    account.getAccessToken(), new FetchSiteInfo.FetchSiteInfoListener() {
-                @Override
-                public void onFetchSiteInfoSuccess(SiteInfo siteInfo, MyUserInfo myUserInfo) {
-                    String selected = currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
-                    String token = currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-                    if (!account.getAccountName().equals(selected) || !Objects.equals(account.getAccessToken(), token)) {
-                        return;
-                    }
-                    boolean bearerAuth = siteInfo.supportsBearerAuth();
-                    retrofitHolder.setAccount(account.getInstance_url(), bearerAuth ? token : null);
-                    currentAccountSharedPreferences.edit()
-                            .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, siteInfo.isEnable_downvotes())
-                            .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
-                            .apply();
-                }
-
-                @Override
-                public void onFetchSiteInfoFailed(boolean parseFailed) {
-                    Log.e("SwitchAccount", "Failed to fetch site info");
+            handler.post(() -> {
+                if (account == null) {
+                    switchAccountListener.switched(null);
+                } else {
+                    selectAccount(account, retrofitHolder, currentAccountSharedPreferences, switchAccountListener);
                 }
             });
-            handler.post(() -> switchAccountListener.switched(account));
         });
+    }
 
+    private static void selectAccount(Account account, RetrofitHolder holder, SharedPreferences prefs,
+                                      SwitchAccountListener listener) {
+        String instance = account.getInstance_url();
+        String token = account.getAccessToken();
+        String modeKey = SharedPreferencesUtils.instanceBearerAuthKey(instance);
+        boolean knownMode = prefs.contains(modeKey);
+        // Existing installations learn the instance mode on their first switch after upgrading.
+        boolean bearer = prefs.getBoolean(modeKey, true);
+        holder.setAccount(instance, bearer ? token : null);
+        prefs.edit()
+                .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
+                .putString(SharedPreferencesUtils.ACCOUNT_NAME, account.getDisplay_name())
+                .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, account.getAccountName())
+                .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
+                .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearer)
+                .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, account.canDownvote())
+                .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, account.getProfileImageUrl()).apply();
+        if (knownMode) {
+            listener.switched(account);
+            return;
+        }
+
+        FetchSiteInfo.fetchSiteInfo(holder.forAccount(instance, token), null, new FetchSiteInfo.FetchSiteInfoListener() {
+            @Override
+            public void onFetchSiteInfoSuccess(SiteInfo site, MyUserInfo user) {
+                if (!SharedPreferencesUtils.isCurrentAccount(prefs, account.getAccountName(), instance, token)) return;
+                boolean useBearer = site.supportsBearerAuth();
+                holder.setAccount(instance, useBearer ? token : null);
+                prefs.edit().putBoolean(modeKey, useBearer)
+                        .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, useBearer)
+                        .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes()).apply();
+                listener.switched(account);
+            }
+
+            @Override
+            public void onFetchSiteInfoFailed(boolean parseFailed) {
+                if (SharedPreferencesUtils.isCurrentAccount(prefs, account.getAccountName(), instance, token)) {
+                    listener.switched(account);
+                }
+            }
+        });
     }
 
     public interface SwitchAccountListener {

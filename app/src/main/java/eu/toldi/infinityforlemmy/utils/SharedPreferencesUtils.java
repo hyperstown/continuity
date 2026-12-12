@@ -1,5 +1,9 @@
 package eu.toldi.infinityforlemmy.utils;
 
+import android.content.SharedPreferences;
+
+import java.util.Objects;
+
 /**
  * Created by alex on 2/23/18.
  */
@@ -367,6 +371,15 @@ public class SharedPreferencesUtils {
     public static final String ACCESS_TOKEN = "access_token";
 
     public static final String BEARER_TOKEN_AUTH = "bearer_token_auth";
+    public static String instanceBearerAuthKey(String instance) {
+        return BEARER_TOKEN_AUTH + ":" + (instance.endsWith("/") ? instance.substring(0, instance.length() - 1) : instance);
+    }
+
+    public static boolean isCurrentAccount(SharedPreferences preferences, String account, String instance, String token) {
+        return Objects.equals(account, preferences.getString(ACCOUNT_QUALIFIED_NAME, null))
+                && Objects.equals(instance, preferences.getString(ACCOUNT_INSTANCE, null))
+                && Objects.equals(token, preferences.getString(ACCESS_TOKEN, null));
+    }
     public static final String ACCOUNT_IMAGE_URL = "account_image_url";
     public static final String REDGIFS_ACCESS_TOKEN = "redgifs_access_token";
 

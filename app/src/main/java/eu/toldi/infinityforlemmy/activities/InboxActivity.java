@@ -198,7 +198,7 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
         if (mNewAccountName != null) {
             if (mAccountName == null || !mAccountName.equals(mNewAccountName)) {
                 SwitchAccount.switchAccount(mRedditDataRoomDatabase,mRetrofit, mCurrentAccountSharedPreferences,
-                        mExecutor, new Handler(), mNewAccountName, newAccount -> {
+                        new Handler(), mNewAccountName, newAccount -> {
                             if (newAccount == null) {
                                 Toast.makeText(this, R.string.notification_account_removed, Toast.LENGTH_SHORT).show();
                                 finish();

@@ -227,7 +227,7 @@ public class LinkResolverActivity extends AppCompatActivity {
                             } else {
                                 if (mAccountQualifedName == null || newAccountName != null && !mAccountQualifedName.equals(newAccountName)) {
                                     SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
-                                            mExecutor, new Handler(), newAccountName, newAccount -> {
+                                            new Handler(), newAccountName, newAccount -> {
                                                 EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
                                                 Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
                                                 openPost(uri, segments, messageFullname);
@@ -262,7 +262,7 @@ public class LinkResolverActivity extends AppCompatActivity {
                             } else {
                                 if (mAccountQualifedName == null || newAccountName != null && !mAccountQualifedName.equals(newAccountName)) {
                                     SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
-                                            mExecutor, new Handler(), newAccountName, newAccount -> {
+                                            new Handler(), newAccountName, newAccount -> {
                                                 EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
                                                 Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
                                                 openComment(uri, segments, messageFullname);

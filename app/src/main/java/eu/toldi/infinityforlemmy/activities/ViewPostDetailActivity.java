@@ -367,7 +367,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
         if (mNewAccountName != null) {
             if (!mNewAccountName.equals(mAccountQalifiedName)) {
                 SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
-                        mExecutor, new Handler(), mNewAccountName, newAccount -> {
+                        new Handler(), mNewAccountName, newAccount -> {
                             if (newAccount == null) {
                                 Toast.makeText(this, R.string.notification_account_removed, Toast.LENGTH_SHORT).show();
                                 finish();

@@ -14,7 +14,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -351,7 +350,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
         mAccountQualifiedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
         String instance = (mAccessToken == null) ? mSharedPreferences.getString(SharedPreferencesUtils.ANONYMOUS_ACCOUNT_INSTANCE, APIUtils.API_BASE_URI) : mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
-        mRetrofit.setAccount(instance == null ? APIUtils.API_BASE_URI : instance, mAccessToken);
+        mRetrofit.setAccount(instance == null ? APIUtils.API_BASE_URI : instance, mBearerTokenUsed ? mAccessToken : null);
 
         if (savedInstanceState != null) {
             mFetchUserInfoSuccess = savedInstanceState.getBoolean(FETCH_USER_INFO_STATE);
@@ -422,9 +421,9 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         WorkManager workManager = WorkManager.getInstance(this);
 
         if (mNewAccountName != null) {
-            if (mAccountQualifiedName == null || !mAccountName.equals(mNewAccountName)) {
+            if (mAccountQualifiedName == null || !mAccountQualifiedName.equalsIgnoreCase(mNewAccountName)) {
                 SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
-                        mExecutor, new Handler(), mNewAccountName, newAccount -> {
+                        new Handler(), mNewAccountName, newAccount -> {
                             EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
                             Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
 
@@ -433,6 +432,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                                 mAccessToken = newAccount.getAccessToken();
                                 mAccountName = newAccount.getDisplay_name();
                                 mAccountQualifiedName = newAccount.getAccountName();
+                                mBearerTokenUsed = mCurrentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true);
                             }
 
                             setNotification(workManager, notificationInterval, timeUnit, enableNotification);
@@ -914,7 +914,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     @Override
                     public void onAccountClick(String accountName) {
                         SwitchAccount.switchAccount(mRedditDataRoomDatabase,mRetrofit, mCurrentAccountSharedPreferences,
-                                mExecutor, new Handler(), accountName, newAccount -> {
+                                new Handler(), accountName, newAccount -> {
                             Intent intent = new Intent(MainActivity.this, MainActivity.class);
                             startActivity(intent);
                             finish();
@@ -1103,7 +1103,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                             .setPositiveButton(R.string.ok, (dialogInterface, i) -> {
                                 Intent intent = new Intent(MainActivity.this, LoginActivity.class);
                                 // Username without instance
-                                String username = mAccountName.substring(0, mAccountQualifiedName.indexOf("@"));
+                                String username = mAccountQualifiedName.split("@", 2)[0];
                                 intent.putExtra(LoginActivity.EXTRA_INPUT_USERNAME, username);
                                 intent.putExtra(LoginActivity.EXTRA_INPUT_INSTANCE, mRetrofit.getBaseURL());
                                 startActivity(intent);
@@ -1149,23 +1149,21 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         }
                     });
             if (mAccessToken != null) {
-                FetchSiteInfo.fetchSiteInfo(mRetrofit.getRetrofit(), mAccessToken, new FetchSiteInfo.FetchSiteInfoListener() {
+                String instance = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
+                String account = mAccountQualifiedName;
+                String token = mAccessToken;
+                if (instance == null || !SharedPreferencesUtils.isCurrentAccount(mCurrentAccountSharedPreferences, account, instance, token)) return;
+                FetchSiteInfo.fetchSiteInfo(mRetrofit.forAccount(instance, token), null, new FetchSiteInfo.FetchSiteInfoListener() {
                     @Override
                     public void onFetchSiteInfoSuccess(SiteInfo siteInfo, MyUserInfo myUserInfo) {
-                        String[] version = siteInfo.getVersion().split("\\.");
-                        if (version.length > 0) {
-                            Log.d("MainActvity", "Lemmy Version: " + version[0] + "." + version[1]);
-                            int majorVersion = Integer.parseInt(version[0]);
-                            int minorVersion = Integer.parseInt(version[1]);
-                            if (majorVersion > 0 || (majorVersion == 0 && minorVersion >= 19)) {
-                                mRetrofit.setAccessToken(mAccessToken);
-                                mCurrentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true).apply();
-                                checkUserToken();
-                            } else {
-                                mRetrofit.setAccessToken(null);
-                                mCurrentAccountSharedPreferences.edit().putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, false).apply();
-                            }
-                        }
+                        if (!SharedPreferencesUtils.isCurrentAccount(mCurrentAccountSharedPreferences, account, instance, token)) return;
+                        mBearerTokenUsed = siteInfo.supportsBearerAuth();
+                        mRetrofit.setAccount(instance, mBearerTokenUsed ? token : null);
+                        mCurrentAccountSharedPreferences.edit()
+                                .putBoolean(SharedPreferencesUtils.instanceBearerAuthKey(instance), mBearerTokenUsed)
+                                .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, mBearerTokenUsed)
+                                .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, siteInfo.isEnable_downvotes()).apply();
+                        if (!isFinishing() && !isDestroyed()) checkUserToken();
                     }
 
                     @Override
