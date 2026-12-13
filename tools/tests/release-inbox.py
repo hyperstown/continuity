@@ -46,6 +46,9 @@ def check_inbox(phone, fixture):
     if [event for event in fixture.events if event[0] not in ("inbox", "poll")] != expected:
         raise AssertionError(f"Unexpected inbox actions: {fixture.events}")
 
+    # The block callback finishes the conversation after the server acknowledges it.
+    phone.await_activity("InboxActivity")
+
     for vote, direction in ((1, "Upvoted"), (-1, "Downvoted")):
         phone.start("AccountSavedThingActivity", "--ei", "vote_filter", str(vote))
         phone.element(f"{direction} fixture post")
@@ -60,8 +63,25 @@ def check_post_undo(phone, fixture):
     phone.element("Posts", tap=True)
     phone.element("Downvoted fixture post", tap=True)
     phone.element("More options", tap=True)
-    phone.element("Hide Post", tap=True)
-    phone.element("snackbar_action", tap=True)
+    # UI Automator can take longer than a snackbar's default lifetime on a slow AVD.
+    # Android 10+ supplies Material's timeout through the system accessibility preference.
+    key = "accessibility_interactive_ui_timeout_ms"
+    extended = int(phone.adb("shell", "getprop", "ro.build.version.sdk").strip()) >= 29
+    if extended:
+        previous = phone.adb("shell", "settings", "get", "secure", key).strip()
+        phone.adb("shell", "settings", "put", "secure", key, "30000")
+    try:
+        phone.element("Hide Post", tap=True)
+        phone.element("snackbar_action", tap=True)
+        deadline = time.monotonic() + 10
+        while fixture.hidden and time.monotonic() < deadline:
+            time.sleep(0.1)
+    finally:
+        if extended:
+            if previous == "null":
+                phone.adb("shell", "settings", "delete", "secure", key)
+            else:
+                phone.adb("shell", "settings", "put", "secure", key, previous)
     phone.element("More options", tap=True)
     phone.element("Hide Post")
     visibility = [event for event in fixture.events if event[0] == "hide"]
