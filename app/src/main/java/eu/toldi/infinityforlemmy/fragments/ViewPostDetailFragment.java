@@ -827,7 +827,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
         if (mCommentsAdapter != null) {
             Integer parentId = comment.getParentId();
-            if (parentId == null) {
+            if (parentId == null || parentId == 0) {
                 mCommentsAdapter.addComment(comment);
             } else {
                 mCommentsAdapter.addChildComment(comment, parentId, parentPosition);
