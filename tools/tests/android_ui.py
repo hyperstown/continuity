@@ -28,8 +28,8 @@ class Emulator:
         if "Exception" in result or "Error:" in result:
             raise RuntimeError(result)
 
-    def element(self, name, tap=False, resource_id=None):
-        deadline = time.monotonic() + 40
+    def element(self, name, tap=False, resource_id=None, timeout=40):
+        deadline = time.monotonic() + timeout
         labels = []
         while time.monotonic() < deadline:
             path = "/sdcard/continuity-inbox-ui.xml"

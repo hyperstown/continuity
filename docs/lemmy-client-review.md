@@ -124,8 +124,8 @@ direction. A second emulator started with a fresh app profile. Android’s
 background worker posted a notification for the first account while the second
 was selected. Tapping that notification in the system shade opened the first
 account’s Messages tab and loaded its conversation through its own credentials.
-The release build used at most 2.2 GiB and zero swap. The Android 15 emulator
-reached the VM memory guard before launching the app.
+The release build used at most 2.2 GiB and zero swap. The first Android 15
+launch attempts stopped at the VM memory guard.
 
 To exercise delivery through the Android 6 notification shade on a fresh
 disposable emulator profile, use the same test with `--system-notification`.
@@ -136,3 +136,20 @@ The signed 0.1.4 APK passed 11 JVM tests and the release DEX check. On Android
 and downvoted posts and comments. Hiding a post and tapping Undo sent two
 authenticated requests for the same post and restored the Hide Post menu item.
 Add `--post-actions` to the inbox test to cover this workflow.
+
+On a fresh Android 6 profile, tapping a background notification for the first
+account opened its inbox while the second account was active. The 0.1.4 media
+test switched between light and dark themes, published a WebM video to the
+local instance, and opened the published post. It then selected a PNG in the
+Android document picker and submitted a comment containing its Markdown image
+link. The fixture checked the bytes and MIME type of each upload, the post’s
+community and URL, and the authenticated comment body.
+
+```sh
+python3 tools/tests/release-media.py --serial emulator-5554 --video ./sample.webm
+```
+
+The same signed APK installed and displayed the home screen on Android 15.
+The test used the x86_64 AOSP automated test device with 1,536 MiB of guest
+RAM and one virtual CPU. The systemd service peaked at 2.2 GiB with zero swap.
+Android 17 remains untested.
