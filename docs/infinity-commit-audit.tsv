@@ -1,4 +1,8 @@
 Commit	Status	Subject	Files	Reason
+e82334824a7f278231459d4cdea16d4252b9dbba	Feature absent	Continue implementing CreateModMailConversationActivity.	6	Adds a snackbar host to Infinity’s Compose scaffold for posting Reddit Mod Mail. Its error and action-state objects now distinguish repeated events. Continuity uses Android views for message composition.
+a5f8cce7a9272d9c5e58f282b755aec8621c7795	Feature absent	Continue implementing CreateModMailConversationActivity. AppError.getFullErrorMessage.	7	Formats API errors for the Compose Mod Mail and Copy MultiReddit screens. Continuity’s Lemmy inbox and grouped community feeds use separate UI and errors.
+727db92449767e8c0c5687e25be8cd67f0023eb4	Feature absent	Refine ActionState.	12	Moves APIError and makes the upstream Compose action state generic. The notification worker and user fetcher only update imports.
+f0945c8c4efb9ca2f1935cefd1a000e4bb62b373	Reddit only	Continue implementing CreateModMailConversationActivity.	3	Opens the newly created Reddit Mod Mail thread. The link resolver change renames only the Mod Mail activity launch method.
 c0618a96ac0275fb433fc3e63552e35a55593fd0	Reddit only	Continue implementing CreateModMailConversationActivity.	2	Displays and clears Reddit Mod Mail creation errors in its Compose screen.
 cfcba539fa01bcd21c26d86d00ece3e36eeee6e6	Reddit only	Continue implementing CreateModMailConversationActivity.	1	Adds the r/ prefix to subreddit Mod Mail recipients.
 499968f3de74af169e0d582d71a91200c9386645	Reddit only	Continue implementing CreateModMailConversationActivity.	4	Subreddit, internal-note and user recipient controls. The new pixel-to-dp helper is used only by the Compose Mod Mail picker.
@@ -363,7 +367,7 @@ eb0681973c678a3ffd44884cd0249276f0367aea	Review	Only use ViewPostDetailActivity.
 ceae7496678b8e3becabdf7962c5b5344bbe6d4e	Review	Rewrite ViewPostDetailFragmentNew.tryMarkingPostAsRead. ViewPostDetailFragmentViewModel.savePost.	10	Potentially reusable or mixed change. Patch-level decision pending.
 57894eba113565140e9953b4d53c2a0f65d0aba1	Covered	Rewrite ViewPostDetailFragmentNew.addChildComment.	2	The release increments the post comment count on a successful nested reply. Continuity stores the thread in its adapter.
 fbde2bf01d7d5e365b9377a82c0d3db0a9b578fe	Covered	Rewrite ViewPostDetailFragmentNew.addComment.	3	Top-level and nested submissions update the post count through the same fragment callback. The upstream change publishes the count from its newer view model.
-3ae12d10e0a292884c543dfe035594ced4cd386b	Review	Rewrite ViewPostDetailFragmentNew.changeFlair.	4	Potentially reusable or mixed change. Patch-level decision pending.
+3ae12d10e0a292884c543dfe035594ced4cd386b	Reddit only	Rewrite ViewPostDetailFragmentNew.changeFlair.	4	Selects subreddit-specific link flair and emits flair-change events in the new post-detail UI.
 27c3d844bbcd85e4c554dd5229a8dd6628d8979c	Review	Rewrite ViewPostDetailFragmentNew.resetSearchedPosition.	4	Potentially reusable or mixed change. Patch-level decision pending.
 be73b2e64e4a0cbb21dedfb8b3f47dff7bcb84bf	Review	Rewrite ViewPostDetailFragmentNew.searchComment.	3	Potentially reusable or mixed change. Patch-level decision pending.
 2b526b71f765d953d4cf4a13dde7f14d7398d58d	Covered	Rewrite ViewPostDetailFragmentNew.scrollToParentComment.	3	Continuity locates the parent by Lemmy comment ID and converts its adapter row to a layout position, including focused-thread headers.
@@ -371,17 +375,17 @@ b980a9127292ae7d9e302b74414e08e2bb0836e1	Covered	Rewrite ViewPostDetailFragmentN
 3c30708b0f3749eaa73261861f9c3b351a216a42	Covered	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment.	4	The comment adapter finds the next visible top-level comment. The fragment accounts for the post row in the combined layout.
 114099b658985d2e6e0a3cb3803ab81d8005b6a9	Review	Use ViewPostDetailFragmentViewModelNew's methods for toggling nsfw and spoiler in ViewPostDetailFragmentNew's menu.	3	Potentially reusable or mixed change. Patch-level decision pending.
 02158a1b64ee4301ed55b582b7cea7f606009447	Review	ViewPostDetailFragmentViewModel.toggleNotification for comments.	4	Potentially reusable or mixed change. Patch-level decision pending.
-72c18b9682f06ef3002222e112af41c3ff5e89bc	Review	Rewrite ViewPostDetailFragmentNew.toggleNotification.	2	Potentially reusable or mixed change. Patch-level decision pending.
-160550da03b6b9e27ecb1c2d2919ece4a574be4c	Review	Rewrite ViewPostDetailFragmentNew.toggleMod.	1	Potentially reusable or mixed change. Patch-level decision pending.
-58236bfb56bfba0314bb48ebfbc6fb0c58e7a0f7	Review	Rewrite ViewPostDetailFragmentNew.toggleNSFW.	2	Potentially reusable or mixed change. Patch-level decision pending.
-10f885227d8f5e0b7c06cf5ad514c2e00c765972	Review	Rewrite ViewPostDetailFragmentNew.toggleNSFW.	2	Potentially reusable or mixed change. Patch-level decision pending.
-2cedc8fee9e4e02d34b61bf7d153cadba50b6ba3	Review	Rewrite ViewPostDetailFragmentNew.toggleLock.	1	Potentially reusable or mixed change. Patch-level decision pending.
-2a69580c071d092988e015f36d2d317a3b5f4fb2	Review	Rewrite ViewPostDetailFragmentNew.toggleSticky.	1	Potentially reusable or mixed change. Patch-level decision pending.
-4d6cd0d92b97ad2b2a2bdcc5d46f1108a2a50a09	Review	Rewrite ViewPostDetailFragmentNew.removePost.	1	Potentially reusable or mixed change. Patch-level decision pending.
-0117dd38fc04c41e1acae1e22a36546e57df099b	Review	Rewrite ViewPostDetailFragmentNew.approvePost.	2	Potentially reusable or mixed change. Patch-level decision pending.
-c732681adcc348e78293d7c1bc8df48b8a9ad00b	Review	Rewrite ViewPostDetailFragmentNew.toggleLock for comments.	2	Potentially reusable or mixed change. Patch-level decision pending.
-c97af0e620fda21315a098d42c8481621c4a2f12	Review	Rewrite ViewPostDetailFragmentNew.removeComment.	1	Potentially reusable or mixed change. Patch-level decision pending.
-762264a049e8407f67069121d590f39ff162ef6f	Review	Rewrite ViewPostDetailFragmentNew.approveComment.	3	Potentially reusable or mixed change. Patch-level decision pending.
+72c18b9682f06ef3002222e112af41c3ff5e89bc	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleNotification.	2	Changes the /api/sendreplies call and emits Reddit post moderation events for the send_replies flag.
+160550da03b6b9e27ecb1c2d2919ece4a574be4c	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleMod.	1	Distinguishes a Reddit post through the OAuth distinguish endpoint, then emits its moderation event.
+58236bfb56bfba0314bb48ebfbc6fb0c58e7a0f7	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleNSFW.	2	Implements Reddit /api/spoiler and /api/unspoiler for the post flag. Lemmy 0.19 has no corresponding post flag.
+10f885227d8f5e0b7c06cf5ad514c2e00c765972	Covered	Rewrite ViewPostDetailFragmentNew.toggleNSFW.	2	Continuity changes the author’s NSFW flag through Lemmy EditPost. The upstream implementation calls Reddit marknsfw and unmarknsfw.
+2cedc8fee9e4e02d34b61bf7d153cadba50b6ba3	Covered	Rewrite ViewPostDetailFragmentNew.toggleLock.	1	The moderation screen uses Lemmy post/lock and displays the returned locked state. Upstream changes its Reddit lock and unlock calls.
+2a69580c071d092988e015f36d2d317a3b5f4fb2	Covered	Rewrite ViewPostDetailFragmentNew.toggleSticky.	1	Community pinning in Continuity uses Lemmy post/feature with Community scope. The upstream action toggles a subreddit sticky.
+4d6cd0d92b97ad2b2a2bdcc5d46f1108a2a50a09	Covered	Rewrite ViewPostDetailFragmentNew.removePost.	1	Continuity removes and restores Lemmy posts through its moderation screen. Upstream also distinguishes Reddit spam removal in its event.
+0117dd38fc04c41e1acae1e22a36546e57df099b	Reddit only	Rewrite ViewPostDetailFragmentNew.approvePost.	2	Approves a Reddit post in its moderation queue and raises the corresponding moderation event. Continuity uses Lemmy report resolution and content restoration.
+c732681adcc348e78293d7c1bc8df48b8a9ad00b	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleLock for comments.	2	Changes Reddit lock and unlock of individual comments. Lemmy 0.19 provides a post lock operation.
+c97af0e620fda21315a098d42c8481621c4a2f12	Covered	Rewrite ViewPostDetailFragmentNew.removeComment.	1	Continuity removes and restores comments with the Lemmy moderation endpoint. The upstream event separately flags removal as Reddit spam.
+762264a049e8407f67069121d590f39ff162ef6f	Reddit only	Rewrite ViewPostDetailFragmentNew.approveComment.	3	Introduces OAuth form endpoints for Reddit approval, spam, stickies, lock, distinguish and user info. It wires comment approval to the new view model.
 018006f7b0c31252b7a3b8bae9be130867809a8c	Upstream metadata	Version 8.2.1.	1	Verified that the patch only changes Infinity versionCode or versionName
 ba6c3706d96bc8393e7f394d03278d900eb523b5	Review	Continue adding option to control the number of comment thread cache.	2	Potentially reusable or mixed change. Patch-level decision pending.
 99489822326e30238fe5e77d62165ea75b83702c	Review	Continue adding option to control the number of comment thread cache.	6	Potentially reusable or mixed change. Patch-level decision pending.

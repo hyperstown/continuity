@@ -49,7 +49,7 @@ The local test fixture models these v3 requests and responses. Lemmy published
 ## Infinity sync
 
 Continuity started from Eternity `55bbef25`. The Infinity `master` branch was
-fetched through `c0618a96`, with 1,240 commits since the common ancestor
+fetched through `e8233482`, with 1,244 commits since the common ancestor
 `d0a9d9af`. Continuity takes the applicable Android changes with Lemmy-specific
 request and storage code retained.
 
@@ -57,10 +57,12 @@ The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
 the patch-level decisions made so far. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. As of December 13, 811 rows
+at those shared hunks before they can be ruled out. As of December 13, 799 rows
 still carry the Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
-imports, shrinker rules, and Compose sizing helper.
+imports, shrinker rules, and Compose sizing helper. Four more commits through
+`e8233482` change the Mod Mail launch, shared error types and Compose snackbar
+host. The notification worker change only moves an import.
 
 | Upstream area | Decision |
 | --- | --- |
