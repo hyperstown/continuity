@@ -256,6 +256,23 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
             Utils.setFontToAllTextViews(rootView, activity.typeface);
         }
 
+        Integer parentId = comment.getParentId();
+        if (parentId != null && parentId > 0) {
+            TextView jump = rootView.findViewById(R.id.jump_to_parent_comment);
+            jump.setVisibility(View.VISIBLE);
+            jump.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
+            jump.setOnClickListener(v -> {
+                if (!(activity instanceof ViewPostDetailActivity)
+                        || !((ViewPostDetailActivity) activity).scrollToComment(parentId)) {
+                    Intent intent = new Intent(activity, ViewPostDetailActivity.class);
+                    intent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId());
+                    intent.putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, parentId.intValue());
+                    startActivity(intent);
+                }
+                dismiss();
+            });
+        }
+
         TextView moderate = rootView.findViewById(R.id.moderate_comment);
         moderate.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
         moderate.setOnClickListener(v -> {

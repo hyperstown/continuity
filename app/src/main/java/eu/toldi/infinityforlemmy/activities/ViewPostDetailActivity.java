@@ -288,7 +288,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
             if (sectionsPagerAdapter != null) {
                 ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
                 if (fragment != null) {
-                    fragment.scrollToNextParentComment();
+                    fragment.scrollToAdjacentTopLevelComment(true);
                 }
             }
         });
@@ -297,7 +297,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
             if (sectionsPagerAdapter != null) {
                 ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
                 if (fragment != null) {
-                    fragment.scrollToPreviousParentComment();
+                    fragment.scrollToAdjacentTopLevelComment(false);
                     return true;
                 }
             }
@@ -430,6 +430,11 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
 
             searchPanelMaterialCardView.setVisibility(View.GONE);
         });
+    }
+
+    public boolean scrollToComment(int commentId) {
+        ViewPostDetailFragment fragment = sectionsPagerAdapter == null ? null : sectionsPagerAdapter.getCurrentFragment();
+        return fragment != null && fragment.scrollToComment(commentId);
     }
 
     public boolean isNsfwSubreddit() {
@@ -816,10 +821,10 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
             if (fragment != null) {
                 switch (keyCode) {
                     case KeyEvent.KEYCODE_VOLUME_UP:
-                        fragment.scrollToPreviousParentComment();
+                        fragment.scrollToAdjacentTopLevelComment(false);
                         return true;
                     case KeyEvent.KEYCODE_VOLUME_DOWN:
-                        fragment.scrollToNextParentComment();
+                        fragment.scrollToAdjacentTopLevelComment(true);
                         return true;
                 }
             }

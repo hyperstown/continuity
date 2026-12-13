@@ -1095,42 +1095,23 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
         }
     }
 
-    public int getNextParentCommentPosition(int currentPosition) {
-        if (mVisibleComments != null && !mVisibleComments.isEmpty()) {
-            if (mIsSingleCommentThreadMode) {
-                for (int i = currentPosition + 1; i - 1 < mVisibleComments.size() && i - 1 >= 0; i++) {
-                    if (mVisibleComments.get(i - 1).getDepth() == 0) {
-                        return i;
-                    }
-                }
-            } else {
-                for (int i = currentPosition + 1; i < mVisibleComments.size(); i++) {
-                    if (mVisibleComments.get(i).getDepth() == 0) {
-                        return i;
-                    }
-                }
-            }
-        }
-        return -1;
+    public int getCommentAdapterPosition(int commentId) {
+        int index = findCommentPosition(commentId, -1);
+        return index < 0 ? RecyclerView.NO_POSITION : index + (mIsSingleCommentThreadMode ? 1 : 0);
     }
 
-    public int getPreviousParentCommentPosition(int currentPosition) {
-        if (mVisibleComments != null && !mVisibleComments.isEmpty()) {
-            if (mIsSingleCommentThreadMode) {
-                for (int i = currentPosition - 1; i - 1 >= 0; i--) {
-                    if (mVisibleComments.get(i - 1).getDepth() == 0) {
-                        return i;
-                    }
-                }
-            } else {
-                for (int i = currentPosition - 1; i >= 0; i--) {
-                    if (mVisibleComments.get(i).getDepth() == 0) {
-                        return i;
-                    }
-                }
+    public int getAdjacentTopLevelPosition(int adapterPosition, boolean forward) {
+        int headerCount = mIsSingleCommentThreadMode ? 1 : 0;
+        int index = adapterPosition - headerCount;
+        int step = forward ? 1 : -1;
+        int first = forward ? Math.max(0, index + 1) : Math.min(mVisibleComments.size() - 1, index - 1);
+        for (int i = first; i >= 0 && i < mVisibleComments.size(); i += step) {
+            Comment comment = mVisibleComments.get(i);
+            if (comment.getDepth() == 0 && comment.getPlaceholderType() == Comment.NOT_PLACEHOLDER) {
+                return i + headerCount;
             }
         }
-        return -1;
+        return RecyclerView.NO_POSITION;
     }
 
     public void onItemSwipe(RecyclerView.ViewHolder viewHolder, int direction, int swipeLeftAction, int swipeRightAction) {

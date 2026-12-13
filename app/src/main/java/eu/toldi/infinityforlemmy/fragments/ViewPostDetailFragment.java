@@ -1773,34 +1773,33 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         refresh(false, true);
     }
 
-    public void scrollToNextParentComment() {
-        RecyclerView chooseYourView = mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView;
-        if (mCommentsAdapter != null && chooseYourView != null) {
-            int currentPosition = ((LinearLayoutManagerBugFixed) chooseYourView.getLayoutManager()).findFirstVisibleItemPosition();
-            //int nextParentPosition = mCommentsAdapter.getNextParentCommentPosition(mCommentsRecyclerView == null ? currentPosition - 1 : currentPosition);
-            int nextParentPosition = mCommentsAdapter.getNextParentCommentPosition(mCommentsRecyclerView == null && !isSingleCommentThreadMode ? currentPosition - 1 : currentPosition);
-            if (nextParentPosition < 0) {
-                return;
-            }
-            mSmoothScroller.setTargetPosition(mCommentsRecyclerView == null && !isSingleCommentThreadMode ? nextParentPosition + 1 : nextParentPosition);
-            mIsSmoothScrolling = true;
-            chooseYourView.getLayoutManager().startSmoothScroll(mSmoothScroller);
+    public void scrollToAdjacentTopLevelComment(boolean forward) {
+        RecyclerView list = mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView;
+        if (mCommentsAdapter == null || list == null || list.getLayoutManager() == null) {
+            return;
+        }
+        LinearLayoutManager layout = (LinearLayoutManager) list.getLayoutManager();
+        int first = layout.findFirstVisibleItemPosition();
+        if (first != RecyclerView.NO_POSITION) {
+            int postRows = mCommentsRecyclerView == null ? mPostAdapter.getItemCount() : 0;
+            scrollToCommentPosition(mCommentsAdapter.getAdjacentTopLevelPosition(first - postRows, forward));
         }
     }
 
-    public void scrollToPreviousParentComment() {
-        RecyclerView chooseYourView = mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView;
-        if (mCommentsAdapter != null && chooseYourView != null) {
-            int currentPosition = ((LinearLayoutManagerBugFixed) chooseYourView.getLayoutManager()).findFirstVisibleItemPosition();
-            //int previousParentPosition = mCommentsAdapter.getPreviousParentCommentPosition(mCommentsRecyclerView == null ? currentPosition - 1 : currentPosition);
-            int previousParentPosition = mCommentsAdapter.getPreviousParentCommentPosition(mCommentsRecyclerView == null && !isSingleCommentThreadMode ? currentPosition - 1 : currentPosition);
-            if (previousParentPosition < 0) {
-                return;
-            }
-            mSmoothScroller.setTargetPosition(mCommentsRecyclerView == null && !isSingleCommentThreadMode ? previousParentPosition + 1 : previousParentPosition);
-            mIsSmoothScrolling = true;
-            chooseYourView.getLayoutManager().startSmoothScroll(mSmoothScroller);
+    public boolean scrollToComment(int commentId) {
+        return mCommentsAdapter != null && scrollToCommentPosition(mCommentsAdapter.getCommentAdapterPosition(commentId));
+    }
+
+    private boolean scrollToCommentPosition(int adapterPosition) {
+        RecyclerView list = mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView;
+        if (adapterPosition == RecyclerView.NO_POSITION || list == null || list.getLayoutManager() == null) {
+            return false;
         }
+        int postRows = mCommentsRecyclerView == null ? mPostAdapter.getItemCount() : 0;
+        mSmoothScroller.setTargetPosition(adapterPosition + postRows);
+        mIsSmoothScrolling = true;
+        list.getLayoutManager().startSmoothScroll(mSmoothScroller);
+        return true;
     }
 
     public void delayTransition() {

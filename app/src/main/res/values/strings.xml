@@ -1350,4 +1350,5 @@
     <string name="pm_also_block">Also block %1$s</string>
     <string name="pm_block_person">Block %1$s?</string>
     <string name="pm_partial_failure">The message was reported. Blocking failed. You can retry the block.</string>
+    <string name="jump_to_parent_comment">Jump to parent comment</string>
 </resources>
