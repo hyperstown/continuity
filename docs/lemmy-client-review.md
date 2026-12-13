@@ -76,7 +76,7 @@ the patch-level decisions made so far. All 7,471 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. As of December 13, 795 rows
+at those shared hunks before they can be ruled out. As of December 14, 786 rows
 still carry the Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
@@ -91,7 +91,7 @@ The shared Markdown preview change renames an intent extra across all callers.
 | Sharing and media | Ported shared-link titles, video screen timeout, GIF and bitmap stream cleanup, and media-download response cleanup. Continuity’s media shares use its Lemmy composer. Streamable share URLs use the video path segment. Post title suggestions tolerate missing metadata. |
 | Paging | Adopted the independent page result used by Infinity to avoid retaining a mutable list view. Post lists use Lemmy’s API and local filters. |
 | Filters and sorting | Merged title filters keep every configured pattern. The comment sort picker handles missing sort state. |
-| Account notifications | Continuity already handles account-aware routing for reply notifications. Infinity’s Reddit Mod Mail implementation uses a different server API. |
+| Account notifications | Continuity already handles account-aware routing for reply notifications. Infinity’s Reddit Mod Mail implementation uses a different server API. Continuity shows the unread count in the account drawer. The corresponding badge on configurable bottom bars is still pending. |
 | Feed and settings UI | Ported compact-card comment icons, the empty single-thread comment screen, the settings toolbar title, text selection colors, and an additional timestamp format. Read-history cleanup keeps each account’s newest entries. |
 | Video tracks | Continuity already checks that a second audio track exists before selecting it. |
 | Newer Android changes | Target SDK, insets, storage, and background scheduling changes need their respective platform tests. The Android 17 phone emulator exceeded the development VM’s memory budget. |

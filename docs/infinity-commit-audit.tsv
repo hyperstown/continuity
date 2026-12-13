@@ -377,7 +377,7 @@ be73b2e64e4a0cbb21dedfb8b3f47dff7bcb84bf	Review	Rewrite ViewPostDetailFragmentNe
 b980a9127292ae7d9e302b74414e08e2bb0836e1	Covered	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment and ViewPostDetailFragmentNew.scrollToPreviousParentComment.	4	Previous and next top-level navigation both convert between comment-adapter and layout positions in 25d42e7d.
 3c30708b0f3749eaa73261861f9c3b351a216a42	Covered	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment.	4	The comment adapter finds the next visible top-level comment. The fragment accounts for the post row in the combined layout.
 114099b658985d2e6e0a3cb3803ab81d8005b6a9	Review	Use ViewPostDetailFragmentViewModelNew's methods for toggling nsfw and spoiler in ViewPostDetailFragmentNew's menu.	3	Potentially reusable or mixed change. Patch-level decision pending.
-02158a1b64ee4301ed55b582b7cea7f606009447	Review	ViewPostDetailFragmentViewModel.toggleNotification for comments.	4	Potentially reusable or mixed change. Patch-level decision pending.
+02158a1b64ee4301ed55b582b7cea7f606009447	Reddit only	ViewPostDetailFragmentViewModel.toggleNotification for comments.	4	Moves the per-comment Reddit send_replies toggle into the newer post-detail view model and dispatches its moderation event.
 72c18b9682f06ef3002222e112af41c3ff5e89bc	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleNotification.	2	Changes the /api/sendreplies call and emits Reddit post moderation events for the send_replies flag.
 160550da03b6b9e27ecb1c2d2919ece4a574be4c	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleMod.	1	Distinguishes a Reddit post through the OAuth distinguish endpoint, then emits its moderation event.
 58236bfb56bfba0314bb48ebfbc6fb0c58e7a0f7	Reddit only	Rewrite ViewPostDetailFragmentNew.toggleNSFW.	2	Implements Reddit /api/spoiler and /api/unspoiler for the post flag. Lemmy 0.19 has no corresponding post flag.
@@ -450,7 +450,7 @@ d78e778b771c25b9d3224cb04a85bb49b1524000	Review	Continue implementing anonymous 
 764e528781a60725b28024eb8c3db62d70bf0f0f	Upstream metadata	Version 8.1.2.	1	Verified that the patch only changes Infinity versionCode or versionName
 737bbbba85fd06b2c7a56781a83464c9ee5fbfec	Review	Fix issues in ViewPostDetailFragment.showSensitiveWarning.	1	Potentially reusable or mixed change. Patch-level decision pending.
 0c9dfd4f6ffd52637b5a028dd0d5847734552861	Review	Fix nav bar UI issues in some activities.	4	Potentially reusable or mixed change. Patch-level decision pending.
-8b6d58761579fd36b167fc7ea8a37c1876a81013	Review	Toggle receiving reply notifications in PostOptionsBottomSheetFragment.	10	Potentially reusable or mixed change. Patch-level decision pending.
+8b6d58761579fd36b167fc7ea8a37c1876a81013	Reddit only	Toggle receiving reply notifications in PostOptionsBottomSheetFragment.	10	Adds the Reddit per-post send_replies flag, its moderation action and result events to the post options menu.
 294fec20b0af45237cb35b52b7b80ac3e51743a3	Review	Fix posts from certain subreddits not loading.	1	Potentially reusable or mixed change. Patch-level decision pending.
 281980bf043967b158edabeb537297822dc51e7c	Review	Fix posts from certain subreddits not loading.	3	Potentially reusable or mixed change. Patch-level decision pending.
 85c2072d7241256021d2fd98061fc90add5aab70	Review	Show a warning dialog (not dismissable) when entering a sensitive post with sensitive content turned off.	2	Potentially reusable or mixed change. Patch-level decision pending.
@@ -517,7 +517,7 @@ d0f9763cca606fbf72ca52d0645dde4c27385fb7	Review	Fix saved posts not having prope
 1038790afc9410d1c09baff79f274d631e5154b6	Review	Fix RecyclerView not scrollable in some other bottom sheets.	2	Potentially reusable or mixed change. Patch-level decision pending.
 69bf9fd6e00e158a9ef008d822941fc8ec9bf3d9	Review	Fix RecyclerView not scrollable in fragment_flair_bottom_sheet.xml.	1	Potentially reusable or mixed change. Patch-level decision pending.
 0eda465696e105a9698f543b3f081e8d98531cce	Review	Fix images loading slowly in ViewRedditGalleryImageOrGifFragment.	1	Potentially reusable or mixed change. Patch-level decision pending.
-3dc02d4e075b8c0df32ce2fc3db9ed1322baf22d	Review	Fix inbox badge showing 0.	1	Potentially reusable or mixed change. Patch-level decision pending.
+3dc02d4e075b8c0df32ce2fc3db9ed1322baf22d	Pending port	Fix inbox badge showing 0.	1	Avoids attaching a zero-count badge when the third bottom-bar slot is the inbox. Include the zero transition with the badge port.
 532797cb381d0128af415571b7481872e143f7a2	Review	"Fix crash on Android 5: Don't define android:visibility=""gone"" on LoadingIndicator."	6	Potentially reusable or mixed change. Patch-level decision pending.
 035a08f74ea5156c86b9259f20103ee0f7723356	Review	"Fix crash on Android 5: Don't define android:visibility=""gone"" on LoadingIndicator CustomizeThemeActivity and ViewVideoActivity."	5	Potentially reusable or mixed change. Patch-level decision pending.
 587bb9541374faa20db2123a6fac860e023ac040	Pending port	Fix app crashes when proxy is set to direct.	2	Skips construction of a socket-address proxy in DIRECT mode for both API and Glide clients. Include this behavior when porting proxy preferences.
@@ -568,8 +568,8 @@ fdf8e6e71a1ac34549558f483de2314b2d2e1f35	Upstream metadata	Version 8.0.0-beta1.	
 62d31c4c72fb817dee2b1f78540d5038f2c412c6	Upstream metadata	Prepare to add Floating Toolbar.	1	The only added layout is a commented-out FloatingToolbar sample with no runtime effect.
 dd081e543f8e2a8f48a61f053e55faa3f15cbda1	Review	Fix UI issues related to insets in AcknowledgementFragment and TranslationFragment.	4	Potentially reusable or mixed change. Patch-level decision pending.
 8ac338ef44021ffd8cf5c731dedd9c733132cc84	Review	Remove RoundedBottomSheetDialogFragment and LandscapeExpandedBottomSheetDialogFragment. LandscapeExpandedRoundedBottomSheetDialogFragment extends BottomSheetDialogFragment now. Add a BottomSheetDragHandleView to every bottom sheet.	46	Potentially reusable or mixed change. Patch-level decision pending.
-303bdb5cb91c38c871d29d2b950407b232cba2fb	Review	Change inbox badge color to color accent.	1	Potentially reusable or mixed change. Patch-level decision pending.
-ee8f5cd70c39ff40f18d9a4b94ac564e7fe20ba0	Review	Offset inbox badge position. Fix badge number not updating.	2	Potentially reusable or mixed change. Patch-level decision pending.
+303bdb5cb91c38c871d29d2b950407b232cba2fb	Pending port	Change inbox badge color to color accent.	1	Uses the active theme accent for the bottom-bar inbox badge. The Android drawer already has separate unread-count styling.
+ee8f5cd70c39ff40f18d9a4b94ac564e7fe20ba0	Pending port	Offset inbox badge position. Fix badge number not updating.	2	Updates each badge using its own button anchor and applies the badge offset. Include with bottom-bar unread counts.
 0d76c700340a5d8425295849559f800b65366f88	Review	Moderation is available in ViewPostDetailFragment.	7	Potentially reusable or mixed change. Patch-level decision pending.
 7fe8443a16d594ac60245a333867dffd56dfbd8b	Review	New mod option: (Un)distinguish as mod.	1	Potentially reusable or mixed change. Patch-level decision pending.
 32cbcb1f892f05c5f0f9b58e3c702061ec5685fe	Review	New mod option: (Un)distinguish as mod.	12	Potentially reusable or mixed change. Patch-level decision pending.
@@ -696,7 +696,7 @@ a405b66dfba074d606dc48905fa36667a296826b	Review	Minor bugs fixed in ViewVideoAct
 bac56b1fe39d84e3ba867192c464d45b3415f0a7	Review	Minor bugs fixed in PostFragment and ViewPostDetailFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
 dfcbbc2b67bf369a057addcb0722591efb5e4f6a	Review	Minor bugs fixed in PostFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
 2e388765b6b8944a0500ea11ac98da68d17eed4d	Review	Fix google play link.	1	Potentially reusable or mixed change. Patch-level decision pending.
-6d21fa83b364f75f2b6dcd2ee8f8666ee5961364	Review	Hide some options when the post is not loaded in ViewPostDetailFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
+6d21fa83b364f75f2b6dcd2ee8f8666ee5961364	Pending port	Hide some options when the post is not loaded in ViewPostDetailFragment.	2	Hides report, crosspost and filter actions until a post loads. Continuity restores its toolbar on an ID lookup, while these three actions still start visible.
 a5354fe26276a1c88ae4daf544d22c024dfcce9e	Upstream metadata	Version 7.5.0.	1	Verified that the patch only changes Infinity versionCode or versionName
 11be143e9dfa37db3f3f229d36ead3602cf4b827	Playback migration	Proxy support for Media3.	6	Review the player and autoplay dependency changes together
 d505e058484204eb06f5cacf91477a8f69109d51	Pending port	Proxy support for Glide.	2	Registers a proxied OkHttpUrlLoader for Glide and reads proxy parameters only when enabled. The media loader must follow the same setting as the API client.
@@ -724,8 +724,8 @@ ccb04d4c0c86bc4c87b8795be85850fce2e8c67f	Review	Fix java.lang.IllegalArgumentExc
 e51acece858b193a659943ab281738356ad661f8	Review	"Decode user icon url (replace ""&amp;"" with ""&"") in UserProfileImagesBatchLoader.` Don't load author icons if Show Author Avatar is disabled."	2	Potentially reusable or mixed change. Patch-level decision pending.
 d4adf6bd4ecce68698ecdf5f1d29e6fcd8043ea0	Review	Ignore single comment parsing error.	1	Potentially reusable or mixed change. Patch-level decision pending.
 2d63c6da69f0e3313278305714881fe2191b1b0f	Review	Fix for broken comments (#1773)	1	Potentially reusable or mixed change. Patch-level decision pending.
-37756845bb303d57075ef9bc32c4ba8ee2257cbf	Review	Show a badge indicating the number of new messages on BottomAppBar's inbox option on other activities. Save the number of new messages in current_account SharedPreferences.	5	Potentially reusable or mixed change. Patch-level decision pending.
-69380391154e3e53066fe4b7a2557168daa92f26	Review	Show a badge indicating the number of new messages on BottomAppBar's inbox option.	5	Potentially reusable or mixed change. Patch-level decision pending.
+37756845bb303d57075ef9bc32c4ba8ee2257cbf	Pending port	Show a badge indicating the number of new messages on BottomAppBar's inbox option on other activities. Save the number of new messages in current_account SharedPreferences.	5	Shares the bottom-bar unread count across the home, grouped feed, community and user screens. Any stored count in Continuity must correspond to the displayed Lemmy account.
+69380391154e3e53066fe4b7a2557168daa92f26	Pending port	Show a badge indicating the number of new messages on BottomAppBar's inbox option.	5	Attaches an unread count to the configurable Inbox button. Continuity currently updates the drawer, independently of the bottom bar.
 b4b408eabfb4c46e72ab24c48ce5addf82b04b6c	Review	Optimize the loading of comment author profile images.	11	Potentially reusable or mixed change. Patch-level decision pending.
 84ceed139ce933039ad3abafc71153f29c23dc3b	Review	New option: Settings->Interface->Post Details->Hide Floating Action Button.	5	Potentially reusable or mixed change. Patch-level decision pending.
 0319060247a752a120b9617f9bc8988fccd00419	Review	Fix urls and spoilers cannot be clicked or long clicked in markdown tables.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -834,7 +834,7 @@ c15f117810eb2be5b93fcd06b3d018060520e00a	Review	Add an option to download media 
 04c8a6d33685efc5d95d1869b573de63cfa9f3e6	History	Merge remote-tracking branch 'origin/master'	0	Merge or commit without a standalone path list
 b2fb513cc48f7d704e0e557f076d9047b06e66cd	Review	Rearrange files and packages.	200	Potentially reusable or mixed change. Patch-level decision pending.
 1aa313c812adf259379f53ba0bc8c0ab1d1435cb	Upstream metadata	Update README.md	1	Infinity docs, release files, automation or localization
-56379101e1e9fd05a1ec3c652ecb9d208dd4b653	Review	Enabling or disabling reply notifications in CommentMoreBottomSheetFragment.	14	Potentially reusable or mixed change. Patch-level decision pending.
+56379101e1e9fd05a1ec3c652ecb9d208dd4b653	Reddit only	Enabling or disabling reply notifications in CommentMoreBottomSheetFragment.	14	Adds the Reddit send_replies comment field, /api/sendreplies form and corresponding preference in comment menus.
 707aec6b2dc7a03a4dc5835ade7ede3aeef8a158	Review	Continue implementing PostOptionsBottomSheetFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
 747f5f1a239925958ba1e7dce3c422d4b42a6767	Review	Start implementing PostOptionsBottomSheetFragment. Rename some drawables.	452	Potentially reusable or mixed change. Patch-level decision pending.
 fbc00b1cb9d2d813a0ea07123850633b0392b86d	Review	New UI design in CreateMultiRedditActivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
