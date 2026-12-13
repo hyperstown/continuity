@@ -176,3 +176,14 @@ The same signed APK installed and displayed the home screen on Android 15.
 The test used the x86_64 AOSP automated test device with 1,536 MiB of guest
 RAM and one virtual CPU. The systemd service peaked at 2.2 GiB with zero swap.
 Android 17 remains untested.
+
+On December 13 the signed 0.1.5 APK upgraded the Android 6 installation from
+0.1.4 and passed all 11 JVM tests and the release DEX signature check. In
+a local three-level discussion, a reply in vote history opened its immediate
+parent. With that parent loaded, the same action moved back to it inside the
+thread. Replying from that row sent the correct Lemmy parent ID and displayed
+the newly submitted reply.
+
+```sh
+python3 tools/tests/release-comments.py --serial emulator-5554
+```
