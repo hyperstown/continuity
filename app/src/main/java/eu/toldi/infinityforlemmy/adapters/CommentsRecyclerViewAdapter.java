@@ -965,14 +965,10 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
         }
     }
 
-    public void addChildComment(Comment comment, int parentFullname, int parentPosition) {
-        if (parentFullname == mVisibleComments.get(parentPosition).getId()) {
-            for (int i = 0; i < mVisibleComments.size(); i++) {
-                if (parentFullname == mVisibleComments.get(i).getId()) {
-                    parentPosition = i;
-                    break;
-                }
-            }
+    public void addChildComment(Comment comment, int parentId, int positionHint) {
+        int parentPosition = findCommentPosition(parentId, positionHint);
+        if (parentPosition < 0) {
+            return;
         }
 
         mVisibleComments.get(parentPosition).addChild(comment);

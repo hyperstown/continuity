@@ -774,15 +774,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
                     ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
                     if (fragment != null) {
                         Comment comment = data.getParcelableExtra(RETURN_EXTRA_COMMENT_DATA_KEY);
-                        if (comment != null && comment.getDepth() == 0) {
-                            fragment.addComment(comment);
-                        } else {
-                            int parentFullname = data.getIntExtra(CommentActivity.EXTRA_POST_ID_KEY,0);
-                            int parentPosition = data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1);
-                            if (parentFullname > 0) {
-                                fragment.addChildComment(comment, parentFullname, parentPosition);
-                            }
-                        }
+                        fragment.onCommentSubmitted(comment, data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1));
                     }
                 } else {
                     Toast.makeText(this, R.string.send_comment_failed, Toast.LENGTH_SHORT).show();

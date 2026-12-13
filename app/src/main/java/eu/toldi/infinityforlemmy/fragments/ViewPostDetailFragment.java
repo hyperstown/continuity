@@ -821,19 +821,17 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         return icon;
     }
 
-    public void addComment(Comment comment) {
-        if (mCommentsAdapter != null) {
-            mCommentsAdapter.addComment(comment);
+    public void onCommentSubmitted(@Nullable Comment comment, int parentPosition) {
+        if (comment == null) {
+            return;
         }
-        if (mPostAdapter != null) {
-            mPostAdapter.addOneComment();
-        }
-        EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
-    }
-
-    public void addChildComment(Comment comment, int parentFullname, int parentPosition) {
         if (mCommentsAdapter != null) {
-            mCommentsAdapter.addChildComment(comment, parentFullname, parentPosition);
+            Integer parentId = comment.getParentId();
+            if (parentId == null) {
+                mCommentsAdapter.addComment(comment);
+            } else {
+                mCommentsAdapter.addChildComment(comment, parentId, parentPosition);
+            }
         }
         if (mPostAdapter != null) {
             mPostAdapter.addOneComment();
@@ -1269,15 +1267,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             if (data != null && resultCode == Activity.RESULT_OK) {
                 if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
                     Comment comment = data.getParcelableExtra(RETURN_EXTRA_COMMENT_DATA_KEY);
-                    if (comment != null && comment.getDepth() == 0) {
-                        addComment(comment);
-                    } else {
-                        int parentFullname = data.getIntExtra(CommentActivity.EXTRA_POST_ID_KEY,0);
-                        int parentPosition = data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1);
-                        if (parentFullname > 0) {
-                            addChildComment(comment, parentFullname, parentPosition);
-                        }
-                    }
+                    onCommentSubmitted(comment, data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1));
                 } else {
                     Toast.makeText(activity, R.string.send_comment_failed, Toast.LENGTH_SHORT).show();
                 }
