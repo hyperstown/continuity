@@ -449,6 +449,11 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
                         }
 
                         @Override
+                        public void targetUnavailable() {
+                            sendCommentFailed(getString(R.string.comment_target_unavailable));
+                        }
+
+                        @Override
                         public void sendCommentFailed(@Nullable String errorMessage) {
                             isSubmitting = false;
                             binding.commentAccountLinearLayout.setEnabled(true);

@@ -29,7 +29,7 @@ public class SendComment {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
                 if (!response.isSuccessful() || response.body() == null) {
-                    listener.sendCommentFailed(null);
+                    listener.targetUnavailable();
                     return;
                 }
                 try {
@@ -38,19 +38,19 @@ public class SendComment {
                     int id = target.getInt("id");
                     int localPostId = parentId == null ? id : target.getInt("post_id");
                     if (id <= 0 || localPostId <= 0) {
-                        listener.sendCommentFailed(null);
+                        listener.targetUnavailable();
                         return;
                     }
                     publish(executor, handler, api, new CommentDTO(commentMarkdown, localPostId,
                             parentId == null ? null : id, null, null, legacyAuth), listener);
                 } catch (JSONException e) {
-                    listener.sendCommentFailed(null);
+                    listener.targetUnavailable();
                 }
             }
 
             @Override
             public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                listener.sendCommentFailed(null);
+                listener.targetUnavailable();
             }
         });
     }
@@ -86,6 +86,8 @@ public class SendComment {
 
     public interface SendCommentListener {
         void sendCommentSuccess(Comment comment);
+
+        void targetUnavailable();
 
         void sendCommentFailed(String errorMessage);
     }
