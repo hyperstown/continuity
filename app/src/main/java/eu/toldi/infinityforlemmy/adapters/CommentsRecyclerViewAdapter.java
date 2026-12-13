@@ -1433,6 +1433,7 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
                     intent.putExtra(CommentActivity.EXTRA_PARENT_DEPTH_KEY, comment.getDepth() + 1);
                     intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY, comment.getCommentMarkdown());
                     intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_KEY, comment.getCommentRawText());
+                    intent.putExtra(CommentActivity.EXTRA_TARGET_PERMALINK, comment.getPermalink());
                     intent.putExtra(CommentActivity.EXTRA_POST_ID_KEY, mPost.getId());
                     intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_ID_KEY, comment.getId());
                     intent.putExtra(CommentActivity.EXTRA_IS_REPLYING_KEY, true);

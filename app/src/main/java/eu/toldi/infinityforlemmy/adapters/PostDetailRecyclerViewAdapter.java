@@ -1612,6 +1612,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                     }
 
                     Intent intent = new Intent(mActivity, CommentActivity.class);
+                    intent.putExtra(CommentActivity.EXTRA_TARGET_PERMALINK, mPost.getPermalink());
                     intent.putExtra(CommentActivity.EXTRA_POST_ID_KEY, mPost.getId());
                     intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_TITLE_KEY, mPost.getTitle());
                     intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY, mPost.getSelfText());

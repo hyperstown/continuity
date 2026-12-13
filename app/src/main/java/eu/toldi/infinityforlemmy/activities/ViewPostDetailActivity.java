@@ -770,7 +770,10 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
             }
         } else if (requestCode == CommentActivity.WRITE_COMMENT_REQUEST_CODE) {
             if (data != null && resultCode == Activity.RESULT_OK) {
-                if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
+                if (data.getBooleanExtra(CommentActivity.RETURN_REFRESH_THREAD, false)) {
+                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
+                    if (fragment != null) fragment.refresh(true, true);
+                } else if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
                     ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
                     if (fragment != null) {
                         Comment comment = data.getParcelableExtra(RETURN_EXTRA_COMMENT_DATA_KEY);

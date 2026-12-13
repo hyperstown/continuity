@@ -66,6 +66,7 @@ import io.noties.markwon.MarkwonPlugin;
 import io.noties.markwon.core.MarkwonTheme;
 import io.noties.markwon.recycler.MarkwonAdapter;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
+import okhttp3.HttpUrl;
 import retrofit2.Retrofit;
 
 public class CommentActivity extends BaseActivity implements UploadImageEnabledActivity, AccountChooserBottomSheetFragment.AccountChooserListener {
@@ -73,6 +74,8 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
     public static final String EXTRA_COMMENT_PARENT_TITLE_KEY = "ECPTK";
     public static final String EXTRA_COMMENT_PARENT_BODY_KEY = "ECPBK";
     public static final String EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY = "ECPBMK";
+    public static final String EXTRA_TARGET_PERMALINK = "target_permalink";
+    public static final String RETURN_REFRESH_THREAD = "refresh_thread";
     public static final String EXTRA_POST_ID_KEY = "EPIK";
 
     public static final String EXTRA_COMMENT_PARENT_ID_KEY = "ECPIDK";
@@ -85,6 +88,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
     private static final int CAPTURE_IMAGE_REQUEST_CODE = 200;
     private static final int MARKDOWN_PREVIEW_REQUEST_CODE = 300;
 
+    private static final String SOURCE_INSTANCE_STATE = "source_instance";
     private static final String SELECTED_ACCOUNT_STATE = "SAS";
     private static final String UPLOADED_IMAGES_STATE = "UIS";
 
@@ -109,6 +113,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
     Executor mExecutor;
     private RequestManager mGlide;
     private Account selectedAccount;
+    private HttpUrl sourceInstance;
     private String mAccessToken;
     private int postId;
 
@@ -216,9 +221,15 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
             markwonAdapter.notifyDataSetChanged();
         }
 
-        postId = intent.getIntExtra(EXTRA_POST_ID_KEY,0);
-        if(postId == 0)
+        String activeInstance = mCurrentAccountSharedPreferences.getString(
+                SharedPreferencesUtils.ACCOUNT_INSTANCE, mRetrofit.getBaseURL());
+        sourceInstance = HttpUrl.get(savedInstanceState == null ? activeInstance
+                : savedInstanceState.getString(SOURCE_INSTANCE_STATE, activeInstance));
+        postId = intent.getIntExtra(EXTRA_POST_ID_KEY, 0);
+        if (postId <= 0) {
             finish();
+            return;
+        }
         parentDepth = intent.getExtras().getInt(EXTRA_PARENT_DEPTH_KEY);
         parentPosition = intent.getExtras().getInt(EXTRA_PARENT_POSITION_KEY);
         if (isReplying) {
@@ -284,9 +295,9 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
         Handler handler = new Handler();
         mExecutor.execute(() -> {
             Account account = mRedditDataRoomDatabase.accountDao().getCurrentAccount();
-            selectedAccount = account;
             handler.post(() -> {
-                if (!isFinishing() && !isDestroyed() && account != null) {
+                if (!isFinishing() && !isDestroyed() && account != null && selectedAccount == null) {
+                    selectedAccount = account;
                     mGlide.load(account.getProfileImageUrl())
                             .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
                             .error(mGlide.load(R.drawable.subreddit_default_icon)
@@ -302,6 +313,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        if (sourceInstance != null) outState.putString(SOURCE_INSTANCE_STATE, sourceInstance.toString());
         outState.putParcelable(SELECTED_ACCOUNT_STATE, selectedAccount);
         outState.putParcelableArrayList(UPLOADED_IMAGES_STATE, uploadedImages);
     }
@@ -376,6 +388,11 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
 
     public void sendComment(@Nullable MenuItem item) {
         if (!isSubmitting) {
+            Account author = selectedAccount;
+            if (author == null || TextUtils.isEmpty(author.getAccessToken())) {
+                Snackbar.make(binding.commentCoordinatorLayout, R.string.login_first, Snackbar.LENGTH_SHORT).show();
+                return;
+            }
             isSubmitting = true;
             if (binding.commentCommentEditText.getText() == null || binding.commentCommentEditText.getText().toString().equals("")) {
                 isSubmitting = false;
@@ -390,8 +407,24 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
             Snackbar sendingSnackbar = Snackbar.make(binding.commentCoordinatorLayout, R.string.sending_comment, Snackbar.LENGTH_INDEFINITE);
             sendingSnackbar.show();
 
+            String instance = author.getInstance_url();
+            String token = author.getAccessToken();
+            String modeKey = SharedPreferencesUtils.instanceBearerAuthKey(instance);
+            // Accounts added before the per-instance cache can use either Lemmy 0.18 or 0.19.
+            boolean legacyAuth = !mCurrentAccountSharedPreferences.getBoolean(modeKey, false);
+            Retrofit client = mRetrofit.forAccount(instance, token);
+            HttpUrl destination = client.baseUrl();
+            boolean sameInstance = sourceInstance.scheme().equals(destination.scheme())
+                    && sourceInstance.host().equals(destination.host()) && sourceInstance.port() == destination.port();
+            String permalink = getIntent().getStringExtra(EXTRA_TARGET_PERMALINK);
+            if (!sameInstance && TextUtils.isEmpty(permalink)) {
+                permalink = sourceInstance.resolve(parentId == null ? "/post/" + postId : "/comment/" + parentId).toString();
+            }
+            boolean viewingAsAuthor = sameInstance && author.getAccountName().equals(
+                    mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null));
+            binding.commentAccountLinearLayout.setEnabled(false);
             SendComment.sendComment(mExecutor, new Handler(), binding.commentCommentEditText.getText().toString(),
-                   postId, parentId, mRetrofit.getRetrofit(), selectedAccount,
+                    postId, parentId, sameInstance ? null : permalink, client, legacyAuth ? token : null,
                     new SendComment.SendCommentListener() {
                         @Override
                         public void sendCommentSuccess(Comment comment) {
@@ -402,7 +435,11 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
                             }
                             Toast.makeText(CommentActivity.this, R.string.send_comment_success, Toast.LENGTH_SHORT).show();
                             Intent returnIntent = new Intent();
-                            returnIntent.putExtra(RETURN_EXTRA_COMMENT_DATA_KEY, comment);
+                            if (viewingAsAuthor) {
+                                returnIntent.putExtra(RETURN_EXTRA_COMMENT_DATA_KEY, comment);
+                            } else {
+                                returnIntent.putExtra(RETURN_REFRESH_THREAD, true);
+                            }
                             returnIntent.putExtra(EXTRA_POST_ID_KEY, postId);
                             if (isReplying) {
                                 returnIntent.putExtra(EXTRA_PARENT_POSITION_KEY, parentPosition);
@@ -414,13 +451,14 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
                         @Override
                         public void sendCommentFailed(@Nullable String errorMessage) {
                             isSubmitting = false;
+                            binding.commentAccountLinearLayout.setEnabled(true);
                             sendingSnackbar.dismiss();
                             if (item != null) {
                                 item.setEnabled(true);
                                 item.getIcon().setAlpha(255);
                             }
 
-                            if (errorMessage == null || !errorMessage.equals("")) {
+                            if (TextUtils.isEmpty(errorMessage)) {
                                 Snackbar.make(binding.commentCoordinatorLayout, R.string.send_comment_failed, Snackbar.LENGTH_SHORT).show();
                             } else {
                                 Snackbar.make(binding.commentCoordinatorLayout, errorMessage, Snackbar.LENGTH_SHORT).show();

@@ -5,15 +5,12 @@ import android.os.Handler;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.util.HashMap;
-import java.util.Map;
+import org.json.JSONException;
+import org.json.JSONObject;
 import java.util.concurrent.Executor;
 
-import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
-import eu.toldi.infinityforlemmy.apis.RedditAPI;
 import eu.toldi.infinityforlemmy.dto.CommentDTO;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -21,16 +18,49 @@ import retrofit2.Retrofit;
 
 public class SendComment {
     public static void sendComment(Executor executor, Handler handler, String commentMarkdown,
-                                   Integer post_id, Integer parent_id,
-                                   Retrofit retrofit, Account account,
-                                   SendCommentListener sendCommentListener) {
-
-
-
-        retrofit.create(LemmyAPI.class).postComment(new CommentDTO(commentMarkdown, post_id,parent_id, null,null,account.getAccessToken())).enqueue(new Callback<String>() {
+                                   int postId, @Nullable Integer parentId, @Nullable String targetPermalink,
+                                   Retrofit client, @Nullable String legacyAuth, SendCommentListener listener) {
+        LemmyAPI api = client.create(LemmyAPI.class);
+        if (targetPermalink == null) {
+            publish(executor, handler, api, new CommentDTO(commentMarkdown, postId, parentId, null, null, legacyAuth), listener);
+            return;
+        }
+        api.resolveObject(targetPermalink, legacyAuth).enqueue(new Callback<String>() {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                if (response.isSuccessful()) {
+                if (!response.isSuccessful() || response.body() == null) {
+                    listener.sendCommentFailed(null);
+                    return;
+                }
+                try {
+                    String kind = parentId == null ? "post" : "comment";
+                    JSONObject target = new JSONObject(response.body()).getJSONObject(kind).getJSONObject(kind);
+                    int id = target.getInt("id");
+                    int localPostId = parentId == null ? id : target.getInt("post_id");
+                    if (id <= 0 || localPostId <= 0) {
+                        listener.sendCommentFailed(null);
+                        return;
+                    }
+                    publish(executor, handler, api, new CommentDTO(commentMarkdown, localPostId,
+                            parentId == null ? null : id, null, null, legacyAuth), listener);
+                } catch (JSONException e) {
+                    listener.sendCommentFailed(null);
+                }
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
+                listener.sendCommentFailed(null);
+            }
+        });
+    }
+
+    private static void publish(Executor executor, Handler handler, LemmyAPI api, CommentDTO form,
+                                SendCommentListener sendCommentListener) {
+        api.postComment(form).enqueue(new Callback<String>() {
+            @Override
+            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
+                if (response.isSuccessful() && response.body() != null) {
                     ParseComment.parseSentComment(executor, handler, response.body(), new ParseComment.ParseSentCommentListener() {
                         @Override
                         public void onParseSentCommentSuccess(Comment comment) {

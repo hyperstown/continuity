@@ -1011,6 +1011,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                 intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_TITLE_KEY, mPost.getTitle());
                 intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY, mPost.getSelfText());
                 intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_KEY, mPost.getSelfTextPlain());
+                intent.putExtra(CommentActivity.EXTRA_TARGET_PERMALINK, mPost.getPermalink());
                 intent.putExtra(CommentActivity.EXTRA_POST_ID_KEY, mPost.getId());
                 intent.putExtra(CommentActivity.EXTRA_PARENT_DEPTH_KEY, 0);
                 intent.putExtra(CommentActivity.EXTRA_IS_REPLYING_KEY, false);
@@ -1265,7 +1266,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         if (requestCode == WRITE_COMMENT_REQUEST_CODE) {
             if (data != null && resultCode == Activity.RESULT_OK) {
-                if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
+                if (data.getBooleanExtra(CommentActivity.RETURN_REFRESH_THREAD, false)) {
+                    refresh(true, true);
+                } else if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
                     Comment comment = data.getParcelableExtra(RETURN_EXTRA_COMMENT_DATA_KEY);
                     onCommentSubmitted(comment, data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1));
                 } else {
