@@ -188,3 +188,10 @@ the newly submitted reply.
 ```sh
 python3 tools/tests/release-comments.py --serial emulator-5554
 ```
+
+On Android 15, 0.1.5 passed the two-account inbox, all four vote-history lists,
+Hide and Undo, parent navigation, and nested reply tests. The Undo test restored
+the emulator’s accessibility timeout after tapping the snackbar. On a fresh
+Android 6 profile, tapping a background notification opened the receiving
+account. That same release also switched themes, posted a WebM video, and
+attached a PNG to a comment using the document picker.
