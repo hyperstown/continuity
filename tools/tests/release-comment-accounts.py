@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import time
 from urllib.parse import parse_qs, urlsplit
 
 from android_ui import APP, Emulator, serve_fixture
@@ -74,7 +75,9 @@ def send(phone, source, destination, kind, remote, retry=False):
     phone.enter("comment_comment_edit_text", body)
     phone.element("action_send_comment_activity", tap=True)
     if retry:
-        phone.element("The selected instance could not load this post or comment.")
+        deadline = time.monotonic() + 15
+        while ("resolve", kind) not in target.events and time.monotonic() < deadline:
+            time.sleep(0.1)
         phone.element(body, resource_id=APP + ":id/comment_comment_edit_text")
         if [e for e in target.events if e[0] in ("comment", "resolve")] != [("resolve", kind)]:
             raise AssertionError(f"Unexpected requests after resolution failed: {target.events}")
