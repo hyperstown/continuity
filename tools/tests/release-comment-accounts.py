@@ -17,6 +17,9 @@ REMOTE_POST, REMOTE_PARENT = 182, 881
 class ComposerHandler(Handler):
     def do_GET(self):
         uri = urlsplit(self.path)
+        if uri.path == "/api/v3/post" and parse_qs(uri.query).get("id") == [str(POST)]:
+            account = self.account()
+            self.server.events.append(("view", account["name"] if account else None))
         if uri.path != "/api/v3/resolve_object":
             return super().do_GET()
         query = parse_qs(uri.query)
@@ -68,7 +71,17 @@ def send(phone, source, destination, kind, remote, retry=False):
     extras = ["--ei", "EPIK", str(POST), "--es", "target_permalink", f"{source.origin}/{kind}/{ident}"]
     if kind == "comment":
         extras += ["--ez", "EIRK", "true", "--ei", "ECPIDK", str(PARENT)]
-    phone.start("CommentActivity", *extras)
+    from_thread = kind == "post" and remote
+    if from_thread:
+        phone.start("ViewPostDetailActivity", "--ei", "EPI", str(POST))
+        phone.element("Downvoted fixture post")
+        try:
+            phone.element("Add a comment", tap=True, timeout=5)
+        except AssertionError:
+            phone.element("More options", tap=True)
+            phone.element("Add a comment", tap=True)
+    else:
+        phone.start("CommentActivity", *extras)
     phone.element(f"tester@127.0.0.1:{SOURCE_PORT}", resource_id=APP + ":id/comment_account_name_text_view")
     select_author(phone, target.guest_port)
     body = "AccountReply" if kind == "comment" else "AccountComment"
@@ -92,6 +105,13 @@ def send(phone, source, destination, kind, remote, retry=False):
         raise AssertionError(f"Unexpected composer requests: {target.events}")
     if remote and any(e[0] in ("comment", "resolve") for e in source.events):
         raise AssertionError("The source instance received a federated compose request")
+    if from_thread:
+        phone.await_activity("ViewPostDetailActivity")
+        deadline = time.monotonic() + 15
+        while source.events.count(("view", "tester")) < 2 and time.monotonic() < deadline:
+            time.sleep(0.1)
+        if source.events.count(("view", "tester")) < 2:
+            raise AssertionError(f"The original thread did not reload under the browsing account: {source.events}")
     print(f"{kind} passed on {'another' if remote else 'the same'} instance", flush=True)
 
 
