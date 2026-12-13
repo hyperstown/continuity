@@ -520,7 +520,7 @@ d0f9763cca606fbf72ca52d0645dde4c27385fb7	Review	Fix saved posts not having prope
 3dc02d4e075b8c0df32ce2fc3db9ed1322baf22d	Review	Fix inbox badge showing 0.	1	Potentially reusable or mixed change. Patch-level decision pending.
 532797cb381d0128af415571b7481872e143f7a2	Review	"Fix crash on Android 5: Don't define android:visibility=""gone"" on LoadingIndicator."	6	Potentially reusable or mixed change. Patch-level decision pending.
 035a08f74ea5156c86b9259f20103ee0f7723356	Review	"Fix crash on Android 5: Don't define android:visibility=""gone"" on LoadingIndicator CustomizeThemeActivity and ViewVideoActivity."	5	Potentially reusable or mixed change. Patch-level decision pending.
-587bb9541374faa20db2123a6fac860e023ac040	Review	Fix app crashes when proxy is set to direct.	2	Potentially reusable or mixed change. Patch-level decision pending.
+587bb9541374faa20db2123a6fac860e023ac040	Pending port	Fix app crashes when proxy is set to direct.	2	Skips construction of a socket-address proxy in DIRECT mode for both API and Glide clients. Include this behavior when porting proxy preferences.
 848787297e59c430f111f85385b1586dd89d1c66	Upstream metadata	Version 8.0.5.	1	Verified that the patch only changes Infinity versionCode or versionName
 8f3092f6c33d1517aef42227862b37ae52ec0667	Review	Fix UI issues in MainPreferenceFragment.	4	Potentially reusable or mixed change. Patch-level decision pending.
 c11b0735b06b5a4926b2848e7a84b83e442ed113	Review	Try different cache locations.	9	Potentially reusable or mixed change. Patch-level decision pending.
@@ -699,7 +699,7 @@ dfcbbc2b67bf369a057addcb0722591efb5e4f6a	Review	Minor bugs fixed in PostFragment
 6d21fa83b364f75f2b6dcd2ee8f8666ee5961364	Review	Hide some options when the post is not loaded in ViewPostDetailFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
 a5354fe26276a1c88ae4daf544d22c024dfcce9e	Upstream metadata	Version 7.5.0.	1	Verified that the patch only changes Infinity versionCode or versionName
 11be143e9dfa37db3f3f229d36ead3602cf4b827	Playback migration	Proxy support for Media3.	6	Review the player and autoplay dependency changes together
-d505e058484204eb06f5cacf91477a8f69109d51	Review	Proxy support for Glide.	2	Potentially reusable or mixed change. Patch-level decision pending.
+d505e058484204eb06f5cacf91477a8f69109d51	Pending port	Proxy support for Glide.	2	Registers a proxied OkHttpUrlLoader for Glide and reads proxy parameters only when enabled. The media loader must follow the same setting as the API client.
 30c7b90eb83218fcc5466683a468b9705085b5b0	Review	Use color primary light theme for badge background.	1	Potentially reusable or mixed change. Patch-level decision pending.
 0b2ed14e6911e9ca9d615e7eae65ab1eb80fbf21	Review	Use Retrofit's enqueue() instead of execute() in some places.	6	Potentially reusable or mixed change. Patch-level decision pending.
 a99e608ab72ed3013712a6bef8e5f1fac337a327	Review	Use Executor instead of AsyncTask in ViewUserDetailActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
@@ -732,9 +732,9 @@ b4b408eabfb4c46e72ab24c48ce5addf82b04b6c	Review	Optimize the loading of comment 
 bd0adddc5796208941bcbe45e582b54fe9a2ebc7	Upstream metadata	Version 7.4.4. This is only for the Patreon version.	1	Verified that the patch only changes Infinity versionCode or versionName
 6ea6ee13532ea81c21f79b47a045e63279cc6b60	Upstream metadata	Fix Korean translation.	1	Infinity docs, release files, automation or localization
 9944a13e4b7b1b4584af8d059d0f070c3a03bfd6	Reddit-related	Setting Reddit video default resolution when data saving mode is not enabled is available. Fix setting Reddit video default resolution in data saving mode not working.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-cec606a44b1fbb2e0af5ce44b1eecafe4d6f4924	Review	Put proxy settings in a separate shared preferences file.	4	Potentially reusable or mixed change. Patch-level decision pending.
+cec606a44b1fbb2e0af5ce44b1eecafe4d6f4924	Pending port	Put proxy settings in a separate shared preferences file.	4	Moves proxy settings to a dedicated preferences file. Port together with the proxy setup so the settings UI and client factory read the same values.
 d34f578e15ba1008242b49a76c87dbfc75d81e85	Review	Add compact layout 2 to default link post layout option.	1	Potentially reusable or mixed change. Patch-level decision pending.
-7c58c83f5761bfab3fde251d6de9e8531e855876	Review	Implement proxy support (#1754)	11	Potentially reusable or mixed change. Patch-level decision pending.
+7c58c83f5761bfab3fde251d6de9e8531e855876	Pending port	Implement proxy support (#1754)	11	Adds app-level HTTP/SOCKS proxy preferences and a proxied OkHttp client. Continuity needs equivalent routing across its instance-specific clients.
 56263cc9657dd222f5bad07b58a5aca23d969490	Review	Fix LinkResolverActivity handleUri coding style.	1	Potentially reusable or mixed change. Patch-level decision pending.
 6d6124ad66beb9b10c6ebd525759e0c33bef465b	Review	Correctly display reddit.com/media images (#1679)	1	Potentially reusable or mixed change. Patch-level decision pending.
 bc8254f8e9495e6a7135929e6b16e2d06f81180a	Review	Fix index creation error.	1	Potentially reusable or mixed change. Patch-level decision pending.

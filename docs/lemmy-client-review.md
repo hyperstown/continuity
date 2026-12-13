@@ -76,7 +76,7 @@ the patch-level decisions made so far. All 7,471 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. As of December 13, 799 rows
+at those shared hunks before they can be ruled out. As of December 13, 795 rows
 still carry the Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
@@ -95,6 +95,7 @@ The shared Markdown preview change renames an intent extra across all callers.
 | Feed and settings UI | Ported compact-card comment icons, the empty single-thread comment screen, the settings toolbar title, text selection colors, and an additional timestamp format. Read-history cleanup keeps each account’s newest entries. |
 | Video tracks | Continuity already checks that a second audio track exists before selecting it. |
 | Newer Android changes | Target SDK, insets, storage, and background scheduling changes need their respective platform tests. The Android 17 phone emulator exceeded the development VM’s memory budget. |
+| Network proxy | Four reviewed upstream patches implement proxy settings for the API client and Glide, including direct mode. Porting the shared setting to Continuity’s per-instance clients and media loader remains open. |
 | Larger refactors | Media3 upgrades, binding migration, post-detail state management, and UI restructuring need a file-level review of their dependencies and Lemmy behavior. |
 
 ## Verification
