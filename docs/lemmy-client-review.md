@@ -1,7 +1,7 @@
 # Lemmy client review
 
 Continuity keeps Eternity’s native Android interface. This review compares its
-Lemmy workflows with Voyager through `b929b36`, checked on December 12, 2026.
+Lemmy workflows with Voyager through `b929b36`, checked on December 13, 2026.
 The two changes after the December 4 snapshot cover horizontal safe areas and
 mouse actions on post titles. The comparison below tracks Android workflows.
 
@@ -46,6 +46,23 @@ The local test fixture models these v3 requests and responses. Lemmy published
 · [Media API](https://join-lemmy.org/docs/contributors/04-api.html#images)
 · [API v4 upgrade guide](https://join-lemmy.org/docs/contributors/09-api-v4.html)
 
+### Differences visible in the Android UI
+
+| Workflow | Voyager | Continuity |
+| --- | --- | --- |
+| Revisiting a discussion | Can highlight comments posted since the previous visit. | Search can highlight a matching comment. New-since-last-visit highlighting is missing. |
+| Moving between replies | Tap the jump button to advance or hold to go back. A focused discussion can load five additional levels of parent context. | Tap or hold the navigation button to move between top-level comments. “Jump to parent comment” follows one Lemmy parent ID at a time. |
+| Reading comment links and images | Can put links into separate touch targets and replace inline images with links. | Authors can insert Markdown images. The comment settings have no corresponding controls for readers. |
+| Saving a post | An optional setting also upvotes the saved post. | The vote and save actions are independent. |
+| Finding a random community | Uses the backend’s random-community method where available and samples the community list on older servers. | The inherited random-community menu still uses a Reddit random-post request. It needs a Lemmy implementation. |
+| Reading private messages | Supports selecting part of a message and opening its sender’s profile from the message menu. | The conversation can copy a whole message. Received messages have an action to report or block the sender. |
+
+[Voyager comment controls](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/settings/general/comments/Comments.tsx)
+· [Parent context](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/comment/inTree/LoadParentComments.tsx)
+· [Random community selection](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/community/useGetRandomCommunity.ts)
+· [Saving and voting](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/post/postSlice.ts)
+· [Private message actions](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/inbox/PrivateMessageMoreActions.tsx)
+
 ## Infinity sync
 
 Continuity started from Eternity `55bbef25`. The Infinity `master` branch was
@@ -55,7 +72,9 @@ request and storage code retained.
 
 The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
-the patch-level decisions made so far. Rows marked Review still need patch-level
+the patch-level decisions made so far. All 7,457 distinct objects changed
+across these commits, including the before and after versions, are available
+in the local Git checkout for offline patch review. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
 at those shared hunks before they can be ruled out. As of December 13, 799 rows
 still carry the Review status. The six newer changes since `17649df5` implement Reddit’s

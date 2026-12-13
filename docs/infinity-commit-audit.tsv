@@ -1242,4 +1242,4 @@ f8159ea7d0b7f521d72884f53cd46af4d2f62d42	Upstream metadata	Version 6.0.6.	1	Veri
 0805b5bed38c207225d54e52641731d6f54b2b83	Review	Please update Infinity after August 30th.	3	Potentially reusable or mixed change. Patch-level decision pending.
 27e84d18f6d6cbfc47f2ec370eb7f6fa8432dde3	Review	Probably fixed key reuse in PostPagingSource caused by NSFW posts being disabled by Reddit.	1	Potentially reusable or mixed change. Patch-level decision pending.
 054d5985b1faa3217a648b7dfd1b003afbc0aed6	Upstream metadata	Version 6.0.4	1	Verified that the patch only changes Infinity versionCode or versionName
-c5243ade5647b6a788b6c0a318863caad57a18f7	Reddit-related	Fix Reddit video downloaded without sound.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+c5243ade5647b6a788b6c0a318863caad57a18f7	Covered	Fix Reddit video downloaded without sound.	1	DownloadMediaService already contains the full upstream audio-suffix retry patch. This handles media hosted on Reddit video servers.
