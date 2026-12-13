@@ -741,7 +741,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     }
 
     private void setupMenu() {
-        if (mMenu != null) {
+        if (mMenu != null && mPost != null) {
             MenuItem saveItem = mMenu.findItem(R.id.action_save_view_post_detail_fragment);
             MenuItem hideItem = mMenu.findItem(R.id.action_hide_view_post_detail_fragment);
             mMenu.findItem(R.id.action_view_media_alt_text)
@@ -1848,11 +1848,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         if (mPostAdapter != null) {
             mPostAdapter.setBlurNsfwAndDoNotBlurNsfwInNsfwSubreddits(event.needBlurNSFW, event.doNotBlurNsfwInNsfwSubreddits);
         }
-        if (mCommentsRecyclerView != null) {
-            refreshAdapter(mRecyclerView, mConcatAdapter);
-        } else {
-            refreshAdapter(mRecyclerView, mPostAdapter);
-        }
+        refreshAdapter(mRecyclerView);
     }
 
     @Subscribe
@@ -1860,14 +1856,11 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         if (mPostAdapter != null) {
             mPostAdapter.setBlurSpoiler(event.needBlurSpoiler);
         }
-        if (mCommentsRecyclerView != null) {
-            refreshAdapter(mRecyclerView, mConcatAdapter);
-        } else {
-            refreshAdapter(mRecyclerView, mPostAdapter);
-        }
+        refreshAdapter(mRecyclerView);
     }
 
-    private void refreshAdapter(RecyclerView recyclerView, RecyclerView.Adapter<RecyclerView.ViewHolder> adapter) {
+    private void refreshAdapter(RecyclerView recyclerView) {
+        RecyclerView.Adapter<?> adapter = recyclerView.getAdapter();
         int previousPosition = -1;
         if (recyclerView.getLayoutManager() != null) {
             previousPosition = ((LinearLayoutManagerBugFixed) recyclerView.getLayoutManager()).findFirstVisibleItemPosition();
@@ -1900,11 +1893,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             }
 
             if (stateChanged) {
-                if (mCommentsRecyclerView == null) {
-                    refreshAdapter(mRecyclerView, mConcatAdapter);
-                } else {
-                    refreshAdapter(mRecyclerView, mPostAdapter);
-                    refreshAdapter(mCommentsRecyclerView, mCommentsAdapter);
+                refreshAdapter(mRecyclerView);
+                if (mCommentsRecyclerView != null) {
+                    refreshAdapter(mCommentsRecyclerView);
                 }
             }
         }

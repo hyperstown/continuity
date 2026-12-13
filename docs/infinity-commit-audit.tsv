@@ -294,7 +294,7 @@ b3645270b5e35a57c720193d06d0319ac5d6602e	Review	Fix status bar inset handling in
 3127d49b3fa66c84c2dca7880ce6a362351ec97c	Ported	Fix MediaScannerConnection ServiceConnectionLeaked issue in DownloadMediaService and DownloadRedditVideoService.	2	Scan only file downloads in da1767c1
 38a12198b12c96736f4bb38cc452fce9af306396	Review	Fix swipe actions not working in CommentsRecyclerViewAdapterNew.	1	Potentially reusable or mixed change. Patch-level decision pending.
 e5c99a899859193efc69236180c838c94406158a	Review	Fix lazy mode issue in gallery layout.	1	Potentially reusable or mixed change. Patch-level decision pending.
-3e04eda66e69f669dbeb2e12742527e50e4b4e27	Review	Fix NullPointerException in ViewPostDetailFragmentNew.	1	Potentially reusable or mixed change. Patch-level decision pending.
+3e04eda66e69f669dbeb2e12742527e50e4b4e27	Ported	Fix NullPointerException in ViewPostDetailFragmentNew.	1	Post menus wait for the Lemmy post before accessing its media description, author and saved state.
 72af0f3596e396293bad0095bcd76be09613cab3	Review	Fix wrong posts showing when swiping between posts.	4	Potentially reusable or mixed change. Patch-level decision pending.
 34c9772145359e9ef5cfa23801cca65eacc1a754	Upstream metadata	Version 8.3.0-beta2.	1	Verified that the patch only changes Infinity versionCode or versionName
 f2cbb2a6229b7ee622b4a1b4f2a1960bebaecfeb	Review	Fix Error Processing Video when submitting video posts.	2	Potentially reusable or mixed change. Patch-level decision pending.
@@ -352,7 +352,7 @@ eb0681973c678a3ffd44884cd0249276f0367aea	Review	Only use ViewPostDetailActivity.
 1be6709c74b56495922fe50c128003260c1c16b2	Review	Fix app crashes after orientation changes in ViewPostDetailFragmentNew. Save SortType.Type as @State in ViewPostDetailFragmentNew.	2	Potentially reusable or mixed change. Patch-level decision pending.
 3d8c5ff2a319fc662632e8d22ed8a0f4e799d312	Review	Fix comments being reloaded after orientation change.	2	Potentially reusable or mixed change. Patch-level decision pending.
 96873a83c97a83b5a9ebba257351ffc59df9837f	Review	Use the correct adapter in ViewPostDetailFragmentNew.	1	Potentially reusable or mixed change. Patch-level decision pending.
-86eb2f9481b612875903db1436722748a8108017	Review	Rewrite ViewPostDetailFragmentNew.refreshAdapter.	1	Potentially reusable or mixed change. Patch-level decision pending.
+86eb2f9481b612875903db1436722748a8108017	Ported	Rewrite ViewPostDetailFragmentNew.refreshAdapter.	1	Refreshes the attached adapter in both post layouts. This preserves the comment list when blur or network preferences change.
 7ae1716ac790914143f9d572a67cf78d35c7180e	Review	Remove mSingleCommentId in ViewPostDetailFragmentNew.	2	Potentially reusable or mixed change. Patch-level decision pending.
 969afc1abbbb0bb897d8462380f00a68b4847e73	Review	Various fixes for ViewPostDetailFragmentViewModelNew.refresh and ViewPostDetailFragmentNew.changeToNormalThreadMode.	2	Potentially reusable or mixed change. Patch-level decision pending.
 492b24b247f5ae4d2c83efd098d0f6230aaeaf65	Review	Fix ViewPostDetailFragmentViewModelNew.refresh not working.	2	Potentially reusable or mixed change. Patch-level decision pending.
@@ -361,14 +361,14 @@ eb0681973c678a3ffd44884cd0249276f0367aea	Review	Only use ViewPostDetailActivity.
 20e340f23bc3e60d48e2a2853818b92a2fd21c99	Review	Rewrite ViewPostDetailFragmentNew.onPostUpdateEvent.	2	Potentially reusable or mixed change. Patch-level decision pending.
 7a6513751a1a1ff97d5e00b6876f4f594e8f10af	Review	ViewPostDetailFragmentViewModel.toggleHidePost.	6	Potentially reusable or mixed change. Patch-level decision pending.
 ceae7496678b8e3becabdf7962c5b5344bbe6d4e	Review	Rewrite ViewPostDetailFragmentNew.tryMarkingPostAsRead. ViewPostDetailFragmentViewModel.savePost.	10	Potentially reusable or mixed change. Patch-level decision pending.
-57894eba113565140e9953b4d53c2a0f65d0aba1	Review	Rewrite ViewPostDetailFragmentNew.addChildComment.	2	Potentially reusable or mixed change. Patch-level decision pending.
-fbde2bf01d7d5e365b9377a82c0d3db0a9b578fe	Review	Rewrite ViewPostDetailFragmentNew.addComment.	3	Potentially reusable or mixed change. Patch-level decision pending.
+57894eba113565140e9953b4d53c2a0f65d0aba1	Covered	Rewrite ViewPostDetailFragmentNew.addChildComment.	2	The release increments the post comment count on a successful nested reply. Continuity stores the thread in its adapter.
+fbde2bf01d7d5e365b9377a82c0d3db0a9b578fe	Covered	Rewrite ViewPostDetailFragmentNew.addComment.	3	Top-level and nested submissions update the post count through the same fragment callback. The upstream change publishes the count from its newer view model.
 3ae12d10e0a292884c543dfe035594ced4cd386b	Review	Rewrite ViewPostDetailFragmentNew.changeFlair.	4	Potentially reusable or mixed change. Patch-level decision pending.
 27c3d844bbcd85e4c554dd5229a8dd6628d8979c	Review	Rewrite ViewPostDetailFragmentNew.resetSearchedPosition.	4	Potentially reusable or mixed change. Patch-level decision pending.
 be73b2e64e4a0cbb21dedfb8b3f47dff7bcb84bf	Review	Rewrite ViewPostDetailFragmentNew.searchComment.	3	Potentially reusable or mixed change. Patch-level decision pending.
-2b526b71f765d953d4cf4a13dde7f14d7398d58d	Review	Rewrite ViewPostDetailFragmentNew.scrollToParentComment.	3	Potentially reusable or mixed change. Patch-level decision pending.
-b980a9127292ae7d9e302b74414e08e2bb0836e1	Review	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment and ViewPostDetailFragmentNew.scrollToPreviousParentComment.	4	Potentially reusable or mixed change. Patch-level decision pending.
-3c30708b0f3749eaa73261861f9c3b351a216a42	Review	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment.	4	Potentially reusable or mixed change. Patch-level decision pending.
+2b526b71f765d953d4cf4a13dde7f14d7398d58d	Covered	Rewrite ViewPostDetailFragmentNew.scrollToParentComment.	3	Continuity locates the parent by Lemmy comment ID and converts its adapter row to a layout position, including focused-thread headers.
+b980a9127292ae7d9e302b74414e08e2bb0836e1	Covered	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment and ViewPostDetailFragmentNew.scrollToPreviousParentComment.	4	Previous and next top-level navigation both convert between comment-adapter and layout positions in 25d42e7d.
+3c30708b0f3749eaa73261861f9c3b351a216a42	Covered	Rewrite ViewPostDetailFragmentNew.scrollToNextParentComment.	4	The comment adapter finds the next visible top-level comment. The fragment accounts for the post row in the combined layout.
 114099b658985d2e6e0a3cb3803ab81d8005b6a9	Review	Use ViewPostDetailFragmentViewModelNew's methods for toggling nsfw and spoiler in ViewPostDetailFragmentNew's menu.	3	Potentially reusable or mixed change. Patch-level decision pending.
 02158a1b64ee4301ed55b582b7cea7f606009447	Review	ViewPostDetailFragmentViewModel.toggleNotification for comments.	4	Potentially reusable or mixed change. Patch-level decision pending.
 72c18b9682f06ef3002222e112af41c3ff5e89bc	Review	Rewrite ViewPostDetailFragmentNew.toggleNotification.	2	Potentially reusable or mixed change. Patch-level decision pending.
