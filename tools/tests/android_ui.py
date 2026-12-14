@@ -73,8 +73,8 @@ class Emulator:
         self.element("user_login_button", tap=True)
         self.await_activity("LoginActivity", active=False)
 
-    def await_activity(self, name, active=True):
-        deadline = time.monotonic() + 30
+    def await_activity(self, name, active=True, timeout=30):
+        deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             activities = self.adb("shell", "dumpsys", "activity", "activities")
             resumed = [s for s in activities.splitlines() if

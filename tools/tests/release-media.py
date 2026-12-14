@@ -128,11 +128,12 @@ def check_composers(phone, fixture, video, image):
     phone.start("CommentActivity", "--ei", "EPIK", "21")
     phone.element("Upload an image", tap=True)
     phone.element("upload_button_uploaded_images_bottom_sheet_fragment", tap=True)
-    # The system chooser can offer the Documents provider alongside Gallery.
-    foreground = phone.adb("shell", "dumpsys", "activity", "activities")
-    if any("ChooserActivity" in line for line in foreground.splitlines() if "mResumedActivity:" in line):
+    # With a single provider Android can briefly show the chooser, then open Documents itself.
+    try:
+        phone.await_activity("DocumentsActivity", timeout=5)
+    except AssertionError:
         phone.element("Documents", tap=True)
-    phone.await_activity("DocumentsActivity")
+        phone.await_activity("DocumentsActivity")
     # Android 6 omits image filenames from the accessibility tree in grid mode.
     phone.element("More options", tap=True)
     try:
