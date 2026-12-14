@@ -24,7 +24,7 @@ mouse actions on post titles. The comparison below tracks Android workflows.
 | Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. The Messages tab groups by correspondent. Opening a conversation fetches sent and received messages from the active instance, marks loaded incoming messages read, and supports loading older pages. Compose accepts typed handles and search results. Replying to a sent message goes to the other person. Read and send failures retain retry paths. Tap a received message to report it. Its report dialog also offers to block the sender. The conversation menu can block the correspondent directly. |
 | Moderation | Instance and community moderation logs, paginated post and comment report queues for moderators, and private message reports for instance administrators. Moderators can resolve or reopen reports and open the affected content. Post and comment menus open their moderation history. Moderators can remove or restore content, lock or unlock posts, pin or unpin them in the community, and ban or unban the author there. Logs can be filtered by action. Instance-wide bans, role assignments, and purge actions still need comparison. |
 | Appearance and navigation | Eternity’s feed layouts, gestures, filtering, and customization with Infinity’s dark and AMOLED palettes. Compare the remaining Voyager controls for media, layouts, accessibility, and tablets. Continuity’s Android layout remains based on Eternity. |
-| Device access and preferences | Biometric launch protection and local settings backup. Voyager’s full backup coverage, settings sharing, and biometric timeout behavior still need comparison. |
+| Device access and preferences | App lock supports immediate locking and delays from one minute to 24 hours, including every timeout offered by Voyager. Continuity’s ZIP backup includes themes, filters, and anonymous subscriptions. It omits the per-account user tags that Voyager includes in its export. Backup and restore still need a device round-trip test. |
 | Server support | Lemmy 0.19 is the implemented API. Voyager’s Lemmy 1.0 and PieFed support require additional client adapters. |
 
 Lemmy’s `show_hidden` option includes ordinary posts alongside hidden posts. The
@@ -62,6 +62,8 @@ The local test fixture models these v3 requests and responses. Lemmy published
 · [Random community selection](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/community/useGetRandomCommunity.ts)
 · [Saving and voting](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/post/postSlice.ts)
 · [Private message actions](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/inbox/PrivateMessageMoreActions.tsx)
+· [Settings backup](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/settings/general/other/backup/helpers.ts)
+· [App lock delays](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/settings/biometric/settings/BiometricTimeout.tsx)
 
 ## Infinity sync
 
