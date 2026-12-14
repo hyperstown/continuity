@@ -100,7 +100,7 @@ cc2845af8c4bb9375ee56b93944c5a0fa3ad70e0	Review	Version 8.3.5.	3	Potentially reu
 e8899b55a33aaf0ba100fe65341307aa78f07621	Reddit-related	Use a new instance of Retrofit for every download in DownloadRedditVideoService.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 eb2dfd18ff2e5d8e13bed6963db3390548ea8fe9	Review	Use a new instance of Retrofit for every download in DownloadMediaService.	1	Potentially reusable or mixed change. Patch-level decision pending.
 890b19face7b42313a2763430829c27934c4f4ac	Review	Fix rendering of submitted gallery posts that were shown as link posts before.	11	Potentially reusable or mixed change. Patch-level decision pending.
-5fbfbad63aa8c72e198a4ddc57e30241c912c9c7	Review	Fix submitted gallery posts shown as link posts.	2	Potentially reusable or mixed change. Patch-level decision pending.
+5fbfbad63aa8c72e198a4ddc57e30241c912c9c7	Pending port	Fix submitted gallery posts shown as link posts.	2	The Reddit gallery lease and AWS response parsing are specific to Reddit. Detecting the image format from its header also helps Lemmy attachments when a provider omits or misreports its MIME type. Continuity currently trusts the provider type.
 8191e8d20709835ac509fcbdfb3f58fdf4e97e64	Reddit-related	Continue implementing mod mail.	14	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 1e0867a470192a61658d22a35a0c626c0f41c7bc	Reddit only	Continue implementing mod mail.	1	Changes the Reddit Mod Mail conversation UI and model. Only Mod Mail components are touched.
 6fbb7080a5494ccc9e7aa34190d0a4982bc5ed26	Reddit only	Continue implementing mod mail.	1	Adds the conversationIds field for Reddit Mod Mail.
@@ -184,7 +184,7 @@ f07c8a26aa5426f33728d66f77006ff907d52b61	Review	Choose gif or video when downloa
 f34375493b8f38cd46508610a8d33d96a7c217ed	Review	Close resources in RestoreSettings.	1	Potentially reusable or mixed change. Patch-level decision pending.
 6f6ef1924db409bf4f38ca0e9c703cf7fc3e2311	Review	Close resources in EditProfileService.	1	Potentially reusable or mixed change. Patch-level decision pending.
 0a5a47f4a8b1e7729718f56fe01156ba770b071e	Review	Close resources in BackupSettings.	2	Potentially reusable or mixed change. Patch-level decision pending.
-852e242213b52fe5000cdbdba09d528483b28d36	Review	Close resources in SubmitPostService. Check if InputStream is null before submitting the video post in SubmitPostService.submitVideoPost.	2	Potentially reusable or mixed change. Patch-level decision pending.
+852e242213b52fe5000cdbdba09d528483b28d36	Covered	Close resources in SubmitPostService. Check if InputStream is null before submitting the video post in SubmitPostService.submitVideoPost.	2	The Lemmy media uploader checks openInputStream for null and closes the Okio source after streaming the URI. It writes directly into the request body.
 a1377f8597833f51ab5b6fbe70ffc55ba237216c	Ported	Close resources in DownloadMediaService.	1	Close media streams in da1767c1
 193b8b33a134e859c2d922d92972f7643f4b0d3f	Reddit-related	Close resources in DownloadRedditVideoService.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 b154b66a9f73cd7f4e103c7ed485c67d3ed07984	Ported	Auto close the http response in DownloadMediaService.downloadMedia.	1	Close HTTP download responses in da1767c1
@@ -304,7 +304,7 @@ e5c99a899859193efc69236180c838c94406158a	Review	Fix lazy mode issue in gallery l
 3e04eda66e69f669dbeb2e12742527e50e4b4e27	Ported	Fix NullPointerException in ViewPostDetailFragmentNew.	1	Post menus wait for the Lemmy post before accessing its media description, author and saved state.
 72af0f3596e396293bad0095bcd76be09613cab3	Review	Fix wrong posts showing when swiping between posts.	4	Potentially reusable or mixed change. Patch-level decision pending.
 34c9772145359e9ef5cfa23801cca65eacc1a754	Upstream metadata	Version 8.3.0-beta2.	1	Verified that the patch only changes Infinity versionCode or versionName
-f2cbb2a6229b7ee622b4a1b4f2a1960bebaecfeb	Review	Fix Error Processing Video when submitting video posts.	2	Potentially reusable or mixed change. Patch-level decision pending.
+f2cbb2a6229b7ee622b4a1b4f2a1960bebaecfeb	Covered	Fix Error Processing Video when submitting video posts.	2	Lemmy video posts stream the selected URI directly to the instance. The provider path never becomes an SD card cache filename. The other hunk renames a gallery menu field.
 38ef096faa1002f74b62dc081a9717ecf36954b5	Review	Fix post not updating after edit.	5	Potentially reusable or mixed change. Patch-level decision pending.
 4722cd3e4dd45ea57232a8e333db7e50805c2e7e	Review	Fix anonymous post history not showing certain posts.	1	Potentially reusable or mixed change. Patch-level decision pending.
 fd78ab2affdfec01c6edeef8abd80edf7253e84f	Ported	Fix first gallery image not loading.	1	e5cc72de adapts this change to Continuity’s current Android UI and player.
@@ -561,7 +561,7 @@ a9c49560c10f215e9f875c144a05e09e7902c32f	Review	Moderation tools for comments. R
 37fe4eb551786cd3e46c891be691daf0e9a3981c	Review	Prepare to add moderation tools for comments. Rename ModerationActionBottomSheetFragment to PostModerationActionBottomSheetFragment.	14	Potentially reusable or mixed change. Patch-level decision pending.
 b3cbe38b574805ddd75a137101ab2c62505818d1	Review	Fix always opening the first image in a gallery.	1	Potentially reusable or mixed change. Patch-level decision pending.
 dcdb00760b409c5129b2400ef1d2bef446c7a3e6	Review	Thread safe data structures in UserProfileImagesBatchLoader.	1	Potentially reusable or mixed change. Patch-level decision pending.
-db138b6523f24ed86db58d5e485f9f62af9f5b31	Review	Detach badge drawable when there are no new messages.	1	Potentially reusable or mixed change. Patch-level decision pending.
+db138b6523f24ed86db58d5e485f9f62af9f5b31	Pending port	Detach badge drawable when there are no new messages.	1	Clears the unread badge on a configurable bottom-bar Inbox shortcut when the last message is read. Continuity updates the account drawer count but has no corresponding bottom-bar badge.
 6b4eebfac525d1db44acc42638f95f44c99b00ff	Upstream metadata	Version 8.0.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 fdf8e6e71a1ac34549558f483de2314b2d2e1f35	Upstream metadata	Version 8.0.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 50b6b2f92c8b0bff2f9081ea665122212fdcebe3	Review	Add some categories in gestures_and_buttons_preferences.xml	3	Potentially reusable or mixed change. Patch-level decision pending.
@@ -859,7 +859,7 @@ e217d6222eec6b3cb21f99458446e9d6dae96585	Review	Use SubscribedThingListingActivi
 2352b0466eef62fcb5d1412d8e725447c08a3a9d	Review	Preparing to use SubscribedThingListingActivity to select subreddits or users.	1	Potentially reusable or mixed change. Patch-level decision pending.
 651ee7437271bfd01cdd6950ec63b38edc8c4acc	Review	Fix profile image not showing in SubscribedThingListingActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 bd7f0f506ebb7adae24711abc8b6fe6bef0634ea	Review	Fix submitting posts and downloading media not working on Android >= 14 with VPN on.	4	Potentially reusable or mixed change. Patch-level decision pending.
-0fe8be5d3287ec500e934f25023b77896d83cd80	Review	Fix notification not dismissed after submitting a post on Android < 14.	1	Potentially reusable or mixed change. Patch-level decision pending.
+0fe8be5d3287ec500e934f25023b77896d83cd80	Covered	Fix notification not dismissed after submitting a post on Android < 14.	1	Infinity cancels its JobService notification explicitly before Android 14. Continuity publishes through a foreground Service and calls stopForeground(true) on completion and failure.
 bc6896946c87de72b0ad3291ef5f710ba09a67d1	Reddit-related	Use keys in SelectThingReturnKey to pass return intent data for users and multireddits.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 3111919260d722691742a6375d79b0926532a35d	Review	Use keys in SelectThingReturnKey to pass return intent data.	10	Potentially reusable or mixed change. Patch-level decision pending.
 5d1466b5498eb2be7ff8c0ad5983e2833ad15115	JobService migration	"Fix ""You're trying to build a job with no constraints, this is not allowed."" error when starting a JobService on Android < Q."	4	Review together with the upstream background service migration
