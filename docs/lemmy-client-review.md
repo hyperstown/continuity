@@ -215,6 +215,13 @@ account returned to the original thread and reloaded it as the browsing user.
 python3 tools/tests/release-comment-accounts.py --serial emulator-5554
 ```
 
+On the same signed APK, the Android 6 system notification opened the receiving
+account while another account was active. The inbox test read, sent, and
+reported messages, blocked the sender, and opened both directions of post and
+comment vote history. The media test switched themes, posted a WebM video,
+picked a PNG through Android’s Documents picker, and submitted it in a
+comment. The local instance verified both files’ bytes and the comment body.
+
 A separate read-only check on lemmy.ml and lemmy.world resolved the same public
 post and comment on both servers. Their canonical URLs matched, while the
 numeric IDs on each server differed. The Android tests use the same response
