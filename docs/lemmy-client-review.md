@@ -100,7 +100,7 @@ toolbar. Continuity’s native Android message composer uses neither component.
 | Account notifications | Continuity already handles account-aware routing for reply notifications. Infinity’s Reddit Mod Mail implementation uses a different server API. Continuity shows the unread count in the account drawer. The corresponding badge on configurable bottom bars is still pending. |
 | Feed and settings UI | Ported compact-card comment icons, the empty single-thread comment screen, the settings toolbar title, text selection colors, and an additional timestamp format. Read-history cleanup keeps each account’s newest entries. |
 | Video tracks | Continuity already checks that a second audio track exists before selecting it. |
-| Newer Android changes | Target SDK, insets, storage, and background scheduling changes need their respective platform tests. The Android 17 phone emulator exceeded the development VM’s memory budget. |
+| Newer Android changes | The signed 0.1.6 APK passed the comment composer tests on Android 15 and installed on an Android 17 automated test device. Launcher and runtime behavior on Android 17 remain unverified. Insets, storage, and background scheduling still need platform tests. |
 | Network proxy | Four reviewed upstream patches implement proxy settings for the API client and Glide, including direct mode. Porting the shared setting to Continuity’s per-instance clients and media loader remains open. |
 | Larger refactors | Media3 upgrades, binding migration, post-detail state management, and UI restructuring need a file-level review of their dependencies and Lemmy behavior. |
 
@@ -182,7 +182,7 @@ python3 tools/tests/release-media.py --serial emulator-5554 --video ./sample.web
 The same signed APK installed and displayed the home screen on Android 15.
 The test used the x86_64 AOSP automated test device with 1,536 MiB of guest
 RAM and one virtual CPU. The systemd service peaked at 2.2 GiB with zero swap.
-Android 17 remains untested.
+That run covered Android 15.
 
 On December 13 the signed 0.1.5 APK upgraded the Android 6 installation from
 0.1.4 and passed all 11 JVM tests and the release DEX signature check. In
@@ -204,8 +204,8 @@ attached a PNG to a comment using the document picker.
 
 On December 14 the signed 0.1.6 APK passed all 11 JVM tests and the release DEX
 check. Android Build Tools verified 16 KiB APK alignment, and the GIF decoder
-has 16 KiB ELF load segment alignment on all four packaged ABIs. The Android 6 composer test signed in three accounts across two local
-instances. Its checks covered changing the author on the same instance and
+has 16 KiB ELF load segment alignment on all four packaged ABIs. The Android 6
+composer test signed in three accounts across two local instances. Its checks covered changing the author on the same instance and
 replying on another instance where both the post and comment IDs differed.
 When the destination could not resolve the parent, the composer kept the draft
 and the user could retry. The post toolbar also offered Add a comment after a
@@ -222,6 +222,17 @@ reported messages, blocked the sender, and opened both directions of post and
 comment vote history. The media test switched themes, posted a WebM video,
 picked a PNG through Android’s Documents picker, and submitted it in a
 comment. The local instance verified both files’ bytes and the comment body.
+
+On Android 15 the same APK also passed same-instance author selection,
+cross-instance replies, draft recovery, and posting from the thread toolbar.
+The test worker peaked at 2.2 GiB and used no swap.
+
+On Android 17 the AOSP automated test image booted and installed the signed
+APK. A package-scoped launcher intent did not resolve. A separate boot showed
+the package recorded as installed for the owner but returned no launcher
+activity during startup. The follow-up emulator runs hit a boot timeout or
+the VM’s memory-pressure limit before the launcher could be verified. Android
+17 startup, messaging, and posting remain open device checks.
 
 A separate read-only check on lemmy.ml and lemmy.world resolved the same public
 post and comment on both servers. Their canonical URLs matched, while the
