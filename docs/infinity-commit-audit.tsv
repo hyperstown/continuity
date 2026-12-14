@@ -176,7 +176,7 @@ fb351a9458860461a67ad914aaf8ce8bb1e04cfd	Optional feature	Use glide to load imag
 867a73d350d09f7e82cc17dd0cb953980a8ac2bb	Upstream metadata	Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 609925b5ea62b28d3c91c33d384f3ce539cfd7d3	Feature absent	Added options to copy and share mp4 variant link for gif posts in ShareBottomSheetFragment.	2	The action requires a separate MP4 variant for a GIF in Infinity’s post model. Offer it only for media sources that supply a distinct playable or downloadable URL.
 80396b1d56a70f5cbc86d20496050598cb0a807f	Reddit only	PostRequirements.	1	Models the subreddit post submission requirements returned by Reddit’s API.
-f58b528b82e817719dbc8be4c87574d8deee29e6	Feature absent	New "Download Video" option in PostOptionsBottomSheetFragment for gif posts.	2	The action requires a separate MP4 variant for a GIF in Infinity’s post model. Offer it only for media sources that supply a distinct playable or downloadable URL.
+f58b528b82e817719dbc8be4c87574d8deee29e6	Feature absent	"New ""Download Video"" option in PostOptionsBottomSheetFragment for gif posts."	2	The action requires a separate MP4 variant for a GIF in Infinity’s post model. Offer it only for media sources that supply a distinct playable or downloadable URL.
 ea8957d39952c8cdc9e648a124961a900cfaed3c	Port candidate	Fix extra extension in downloaded files.	2	Separate the existing extension from the destination name before appending the detected media extension. Test custom filenames and extensionless downloads.
 f07c8a26aa5426f33728d66f77006ff907d52b61	Feature absent	Choose gif or video when downloading a gif.	1	The action requires a separate MP4 variant for a GIF in Infinity’s post model. Offer it only for media sources that supply a distinct playable or downloadable URL.
 2c19bc6d5132b849a2dc585d23f9f4a2d84cbe90	Ported	Close resources in SaveGIFToFile.	1	Close GIF output in 56815204
@@ -519,8 +519,8 @@ d0f9763cca606fbf72ca52d0645dde4c27385fb7	Review	Fix saved posts not having prope
 69bf9fd6e00e158a9ef008d822941fc8ec9bf3d9	Review	Fix RecyclerView not scrollable in fragment_flair_bottom_sheet.xml.	1	Potentially reusable or mixed change. Patch-level decision pending.
 0eda465696e105a9698f543b3f081e8d98531cce	Review	Fix images loading slowly in ViewRedditGalleryImageOrGifFragment.	1	Potentially reusable or mixed change. Patch-level decision pending.
 3dc02d4e075b8c0df32ce2fc3db9ed1322baf22d	Pending port	Fix inbox badge showing 0.	1	Avoids attaching a zero-count badge when the third bottom-bar slot is the inbox. Include the zero transition with the badge port.
-532797cb381d0128af415571b7481872e143f7a2	Review	Fix crash on Android 5: Don't define android:visibility="gone" on LoadingIndicator.	6	Potentially reusable or mixed change. Patch-level decision pending.
-035a08f74ea5156c86b9259f20103ee0f7723356	Review	Fix crash on Android 5: Don't define android:visibility="gone" on LoadingIndicator CustomizeThemeActivity and ViewVideoActivity.	5	Potentially reusable or mixed change. Patch-level decision pending.
+532797cb381d0128af415571b7481872e143f7a2	Review	"Fix crash on Android 5: Don't define android:visibility=""gone"" on LoadingIndicator."	6	Potentially reusable or mixed change. Patch-level decision pending.
+035a08f74ea5156c86b9259f20103ee0f7723356	Review	"Fix crash on Android 5: Don't define android:visibility=""gone"" on LoadingIndicator CustomizeThemeActivity and ViewVideoActivity."	5	Potentially reusable or mixed change. Patch-level decision pending.
 587bb9541374faa20db2123a6fac860e023ac040	Pending port	Fix app crashes when proxy is set to direct.	2	Skips construction of a socket-address proxy in DIRECT mode for both API and Glide clients. Include this behavior when porting proxy preferences.
 848787297e59c430f111f85385b1586dd89d1c66	Upstream metadata	Version 8.0.5.	1	Verified that the patch only changes Infinity versionCode or versionName
 8f3092f6c33d1517aef42227862b37ae52ec0667	Review	Fix UI issues in MainPreferenceFragment.	4	Potentially reusable or mixed change. Patch-level decision pending.
@@ -576,7 +576,7 @@ ee8f5cd70c39ff40f18d9a4b94ac564e7fe20ba0	Pending port	Offset inbox badge positio
 32cbcb1f892f05c5f0f9b58e3c702061ec5685fe	Review	New mod option: (Un)distinguish as mod.	12	Potentially reusable or mixed change. Patch-level decision pending.
 73ff709340b187ca77141a62e9948af86d6e3a47	Review	New mod options: (Un)mark NSFW and (Un)mark spoiler.	11	Potentially reusable or mixed change. Patch-level decision pending.
 bdc7ce142adbeb8045fd9bbbe91e1ee2ea2c2ff7	Review	New mod options: Sticky post and lock post.	14	Potentially reusable or mixed change. Patch-level decision pending.
-f517ea91ead434c1c65b67909190782678f0a76f	Review	Start adding "approve" mod action.	15	Potentially reusable or mixed change. Patch-level decision pending.
+f517ea91ead434c1c65b67909190782678f0a76f	Review	"Start adding ""approve"" mod action."	15	Potentially reusable or mixed change. Patch-level decision pending.
 a698f32fd6c4305c7382c03d720d2cfdf5d99be4	Review	New option in PostOptionsBottomSheetFragment: Moderation.	8	Potentially reusable or mixed change. Patch-level decision pending.
 d3d3556fda790e3f6e800c9625fc21666dd887e6	Review	Custom style edit text preference.	2	Potentially reusable or mixed change. Patch-level decision pending.
 2f104fa1533bad3620090fe0164b0e53a55eb5ce	Review	Set style and theme in SecurityPreferenceFragment.	2	Potentially reusable or mixed change. Patch-level decision pending.
@@ -667,7 +667,7 @@ c9dec29e711026256d9b431fe2efcec26a48408e	Review	Rename ColorUtils.getMaterialSwi
 35efe4f555d9863e321ee53be70c3e0c94106e72	Review	ThemedMaterialSwitch.	19	Potentially reusable or mixed change. Patch-level decision pending.
 4da3215217929810a0ec883614bb4ed4606d02d3	Review	Set theme for MaterialSwitch in CustomFontSwitchPreference.	64	Potentially reusable or mixed change. Patch-level decision pending.
 2ad647da608918ccae2a8def9f36e14353fab4d8	Review	Save and restore comment draft in CommentActivity.	7	Potentially reusable or mixed change. Patch-level decision pending.
-38ed861c0dd83ad85c5453f0352115cae05a19d8	Ported	Change "Jump to Top-Level Comment" to "Jump to parent Comment" in CommentMoreBottomSheetFragment.	6	Adds Jump to parent comment. Uses the Lemmy parent ID for in-place navigation and opens its thread when the parent is outside the visible tree.
+38ed861c0dd83ad85c5453f0352115cae05a19d8	Ported	"Change ""Jump to Top-Level Comment"" to ""Jump to parent Comment"" in CommentMoreBottomSheetFragment."	6	Adds Jump to parent comment. Uses the Lemmy parent ID for in-place navigation and opens its thread when the parent is outside the visible tree.
 96444057377e511c9876d2d4aa2bc5b80a78c55a	Review	Fix missing settings in PostDetailsPreferenceFragment for tablets.	1	Potentially reusable or mixed change. Patch-level decision pending.
 225be409667c8c710d4560bd9ed6ea18a0d1b1d6	Review	Add isMod to UserData.	3	Potentially reusable or mixed change. Patch-level decision pending.
 557884eb1f4fae5cd24c640efc2afdebf8307f68	Review	Start adding comment draft. Start adding mod features.	9	Potentially reusable or mixed change. Patch-level decision pending.
@@ -722,7 +722,7 @@ cae844b4a84d5c9c6e76d8dae4b703bbc299aded	Review	Remove ParseUserData. Use Execut
 027e49521f673306d5bf5a82bb9892a29d64be30	Review	Use Executor in FetchFlairs instead of AsyncTask.	4	Potentially reusable or mixed change. Patch-level decision pending.
 11106626a7ba852d764e16dc25dd489a73aab240	Review	Remove insert function from SubredditRepository.	3	Potentially reusable or mixed change. Patch-level decision pending.
 ccb04d4c0c86bc4c87b8795be85850fce2e8c67f	Review	Fix java.lang.IllegalArgumentException: You cannot start a load for a destroyed activity in EmotePlugin.	1	Potentially reusable or mixed change. Patch-level decision pending.
-e51acece858b193a659943ab281738356ad661f8	Review	Decode user icon url (replace "&amp;" with "&") in UserProfileImagesBatchLoader.` Don't load author icons if Show Author Avatar is disabled.	2	Potentially reusable or mixed change. Patch-level decision pending.
+e51acece858b193a659943ab281738356ad661f8	Review	"Decode user icon url (replace ""&amp;"" with ""&"") in UserProfileImagesBatchLoader.` Don't load author icons if Show Author Avatar is disabled."	2	Potentially reusable or mixed change. Patch-level decision pending.
 d4adf6bd4ecce68698ecdf5f1d29e6fcd8043ea0	Review	Ignore single comment parsing error.	1	Potentially reusable or mixed change. Patch-level decision pending.
 2d63c6da69f0e3313278305714881fe2191b1b0f	Review	Fix for broken comments (#1773)	1	Potentially reusable or mixed change. Patch-level decision pending.
 37756845bb303d57075ef9bc32c4ba8ee2257cbf	Pending port	Show a badge indicating the number of new messages on BottomAppBar's inbox option on other activities. Save the number of new messages in current_account SharedPreferences.	5	Shares the bottom-bar unread count across the home, grouped feed, community and user screens. Any stored count in Continuity must correspond to the displayed Lemmy account.
@@ -777,7 +777,7 @@ d3f56ff30964f74b9de978e5253d84f1900d43cf	Review	Continue implementing online the
 0f0ef4c74c8ffe36f49670f50a2f1dd74a35fb73	Review	Continue implementing online themes.	1	Potentially reusable or mixed change. Patch-level decision pending.
 3a9e1df771463596b9d38d9dd3a9da2cee64fe22	Review	Continue implementing online themes. Remove pushshift and reveddit retrofit.	10	Potentially reusable or mixed change. Patch-level decision pending.
 b0a00e7b7af9f8270d008996a3f4847a8a3444fd	Review	Preserve line info in proguard rules.	1	Potentially reusable or mixed change. Patch-level decision pending.
-f087bc526010d57b99b51635bedb2177c76aaa72	Review	Hide "Edit Theme" and "Change Name" options if the online theme is not created by the current user.	1	Potentially reusable or mixed change. Patch-level decision pending.
+f087bc526010d57b99b51635bedb2177c76aaa72	Review	"Hide ""Edit Theme"" and ""Change Name"" options if the online theme is not created by the current user."	1	Potentially reusable or mixed change. Patch-level decision pending.
 8a96e4f20ef1f49c3a7d4ff1db1b7979b1ad4edc	Review	Fix NullPointerException in ParsePost.parsePostsSync.	1	Potentially reusable or mixed change. Patch-level decision pending.
 bb5d5019ea2cf8ba26c85769ad3f709192cfb351	Upstream metadata	Version 7.4.0-beta2.	1	Verified that the patch only changes Infinity versionCode or versionName
 b3bfe2f3ca37f036343d6c0e10938b1f5762d4f6	Review	Remove NSFW toggle in the navigation drawer to comply with the stupid Google Play policy.	3	Potentially reusable or mixed change. Patch-level decision pending.
@@ -863,9 +863,9 @@ bd7f0f506ebb7adae24711abc8b6fe6bef0634ea	Review	Fix submitting posts and downloa
 0fe8be5d3287ec500e934f25023b77896d83cd80	Covered	Fix notification not dismissed after submitting a post on Android < 14.	1	Infinity cancels its JobService notification explicitly before Android 14. Continuity publishes through a foreground Service and calls stopForeground(true) on completion and failure.
 bc6896946c87de72b0ad3291ef5f710ba09a67d1	Reddit-related	Use keys in SelectThingReturnKey to pass return intent data for users and multireddits.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 3111919260d722691742a6375d79b0926532a35d	Review	Use keys in SelectThingReturnKey to pass return intent data.	10	Potentially reusable or mixed change. Patch-level decision pending.
-5d1466b5498eb2be7ff8c0ad5983e2833ad15115	JobService migration	Fix "You're trying to build a job with no constraints, this is not allowed." error when starting a JobService on Android < Q.	4	Review together with the upstream background service migration
+5d1466b5498eb2be7ff8c0ad5983e2833ad15115	JobService migration	"Fix ""You're trying to build a job with no constraints, this is not allowed."" error when starting a JobService on Android < Q."	4	Review together with the upstream background service migration
 5f80ada130a53d5c5b6addc16bca6b37c76734ca	Reddit-related	Save multireddit path and display name in RecentSearchQuery. App data should be removed before opening Infinity cuz RedditDataRoomDatabase's migration method is changed without bumping version.	8	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-2314a9458c6914d6e4ef8abc1aa9ee2f093aaabb	Reddit-related	Set "Search In" after opening SearchActivity from ViewMultiRedditDetailActivity.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+2314a9458c6914d6e4ef8abc1aa9ee2f093aaabb	Reddit-related	"Set ""Search In"" after opening SearchActivity from ViewMultiRedditDetailActivity."	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 d270378ecdecd2760ec237d09a0e0b3470001325	Reddit-related	Searching posts inside a multireddit is available.	5	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 7b9ece76fd7a5daf68a43b3aa05946e4d374ad5e	Reddit-related	Pass multireddit data back to SearchActivity after selecting a multireddit in the original SearchActivity and opening SearchResultActivity.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 8625b3bf1c0f2c215388116da3c91f182fce2937	Reddit-related	Continue adding searching in multireddit feature.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
@@ -873,7 +873,7 @@ d270378ecdecd2760ec237d09a0e0b3470001325	Reddit-related	Searching posts inside a
 e42a1ed9d3cb9b62f1b15cda9797ed69a2f7b066	Review	Update database migration.	1	Potentially reusable or mixed change. Patch-level decision pending.
 c715284619bd8cb9990c01877f9d2a86534ee57f	Reddit-related	Continue adding support for searching in multireddit. App data should be cleared because the database schema is changed in RecentSearchQuery.	22	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 4c40d645ab99a28fc32b0273c74d087c994d6649	Review	Pass data back to the original SearchActivity after selecting a subreddit or user in SearchResultActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-6fd0b836a732c529420f0008c381bad40255c6d7	Reddit-related	Start adding searching in multireddit feature. Start showing subscribed users when clicking "Search In" button in SearchActivity.	13	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
+6fd0b836a732c529420f0008c381bad40255c6d7	Reddit-related	"Start adding searching in multireddit feature. Start showing subscribed users when clicking ""Search In"" button in SearchActivity."	13	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 2e96ba22d8b203447c70a58fde07d4dbc9639006	Review	Refine landscape and tablet UI in CustomizeCommentFilterActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
 3f5d298ff5a65436b9922206ab067bd28c34bbe6	Review	Refine UI in CustomizePostFilterActivity and CustomizeCommentFilterActivity.	6	Potentially reusable or mixed change. Patch-level decision pending.
 e4abfc6e38dc80b4376e86a28813d5c098ace5d6	Review	Refine UI and add explanations for the name in CustomizeCommentFilterActivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
@@ -1142,7 +1142,7 @@ f1030b721e5919a7b00cdcb7cd5d7dfa5ec9874f	Reddit-related	Continue deleting awards
 975046f923456e3387892b1c53cb27cc74c8ff82	Upstream metadata	Version 6.4.0.	1	Verified that the patch only changes Infinity versionCode or versionName
 1e3bf79d062c5541bfc8d891e7d7e6b4d2282217	Upstream metadata	Version 6.4.0-beta2	1	Verified that the patch only changes Infinity versionCode or versionName
 6a9b5b3d8917387765192efec3c086653aee0232	Review	Fix wrong tint on the vote buttons after voting fails.	3	Potentially reusable or mixed change. Patch-level decision pending.
-cf327fe8ae48c1eb93e1cfcaa73f903ab7073e55	Ported	Fix showing double "no comments" message in CommentsRecyclerViewAdapter if it's in single thread mode and the comment is filtered out.	1	e5cc72de adapts this change to Continuity’s current Android UI and player.
+cf327fe8ae48c1eb93e1cfcaa73f903ab7073e55	Ported	"Fix showing double ""no comments"" message in CommentsRecyclerViewAdapter if it's in single thread mode and the comment is filtered out."	1	e5cc72de adapts this change to Continuity’s current Android UI and player.
 fc462849ec206ddc5f85d733a2ed2767e345c3f4	Upstream metadata	Version 6.4.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 bba5553e0e9b73eaa804df197efdbfd62e156c7b	Covered	Adjust the padding of bottom toolbar in post and comment.	25	The post and comment composer layouts already contain the adjusted toolbar padding.
 b50b5a1e9ab2f27771927e3d5b86123b92241d46	Review	Center the score of a comment. Switch the number of comment and the share button back on a comment.	3	Potentially reusable or mixed change. Patch-level decision pending.
@@ -1151,7 +1151,7 @@ b50b5a1e9ab2f27771927e3d5b86123b92241d46	Review	Center the score of a comment. S
 415b6d2ec599965adb800b5a0709420c77de9b98	Upstream metadata	Fix https://github.com/Docile-Alligator/Infinity-For-Reddit/issues/1565	1	Infinity docs, release files, automation or localization
 05e061c5777926625ac5a39956fd012363afaf47	Review	Fix app crashes in HistoryPostRecyclerViewAdapter when video autoplay is enabled.	1	Potentially reusable or mixed change. Patch-level decision pending.
 faca5adc3b74914de870b5615a92f62172cde2cd	Review	Fix card color issue in HistoryPostRecyclerViewAdapter.	1	Potentially reusable or mixed change. Patch-level decision pending.
-2afbba4b682eade2cf1b999309a760cab5afd5aa	Review	Add "exclude users" entry in CustomizeCommentFilterActivity.	3	Potentially reusable or mixed change. Patch-level decision pending.
+2afbba4b682eade2cf1b999309a760cab5afd5aa	Review	"Add ""exclude users"" entry in CustomizeCommentFilterActivity."	3	Potentially reusable or mixed change. Patch-level decision pending.
 3d4bb32cbf55440e249c5c335131aeacb4067d19	Review	Remove USER_TYPE in CommentFilterUsage. Add exclude users in comment filter.	8	Potentially reusable or mixed change. Patch-level decision pending.
 bfec1912bd30a4ec2d684dc2a54bae351dd601e2	Covered	Ignore case when comparing name_of_usage in PostFilterDao.	1	Each changed hunk is already present in Continuity at e5cc72de, verified with a reverse patch check after mapping the Java package.
 fe51e3b9dd504db1b8d9ac7b2ce6df2217359ecb	Covered	Finish applying comment filter.	1	Each changed hunk is already present in Continuity at e5cc72de, verified with a reverse patch check after mapping the Java package.
