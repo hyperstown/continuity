@@ -1,12 +1,14 @@
 # Lemmy client review
 
 Continuity keeps Eternity’s native Android interface. This review compares its
-Lemmy workflows with Voyager through `b929b36`, checked on December 13, 2026.
-The two changes after the December 4 snapshot cover horizontal safe areas and
-mouse actions on post titles. The comparison below tracks Android workflows.
+Lemmy workflows with Voyager through `33470c1`, checked on December 14, 2026.
+Voyager’s four latest changes cover comment collapse animations, server-specific
+actions, rapid swipe-to-hide, and which visible posts a scroll marks as read.
+Continuity’s Android 6 tests cover Hide and Undo from post details. Rapid swipes,
+scrolling after switching feeds, and server-specific controls still need coverage.
 
-[Voyager source](https://github.com/aeharding/voyager/tree/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb)
-· [Voyager routes](https://github.com/aeharding/voyager/tree/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/routes/pages)
+[Voyager source](https://github.com/aeharding/voyager/tree/33470c173cc29d4b899ec12b01e2cf40129c16b7)
+· [Voyager routes](https://github.com/aeharding/voyager/tree/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/routes/pages)
 · [Lemmy 0.19 client API](https://join-lemmy.org/lemmy-js-client-docs/v0.19/classes/LemmyHttp.html)
 
 ## Feature coverage
@@ -57,24 +59,24 @@ The local test fixture models these v3 requests and responses. Lemmy published
 | Finding a random community | Uses the backend’s random-community method where available and samples the community list on older servers. | The inherited random-community menu still uses a Reddit random-post request. It needs a Lemmy implementation. |
 | Reading private messages | Supports selecting part of a message and opening its sender’s profile from the message menu. | The conversation can copy a whole message. Received messages have an action to report or block the sender. |
 
-[Voyager comment controls](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/settings/general/comments/Comments.tsx)
-· [Parent context](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/comment/inTree/LoadParentComments.tsx)
-· [Random community selection](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/community/useGetRandomCommunity.ts)
-· [Saving and voting](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/post/postSlice.ts)
-· [Private message actions](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/inbox/PrivateMessageMoreActions.tsx)
-· [Settings backup](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/settings/general/other/backup/helpers.ts)
-· [App lock delays](https://github.com/aeharding/voyager/blob/b929b36cbe8b8a5c5d009a1167ae8b66674cc8bb/src/features/settings/biometric/settings/BiometricTimeout.tsx)
+[Voyager comment controls](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/settings/general/comments/Comments.tsx)
+· [Parent context](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/comment/inTree/LoadParentComments.tsx)
+· [Random community selection](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/community/useGetRandomCommunity.ts)
+· [Saving and voting](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/post/postSlice.ts)
+· [Private message actions](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/inbox/PrivateMessageMoreActions.tsx)
+· [Settings backup](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/settings/general/other/backup/helpers.ts)
+· [App lock delays](https://github.com/aeharding/voyager/blob/33470c173cc29d4b899ec12b01e2cf40129c16b7/src/features/settings/biometric/settings/BiometricTimeout.tsx)
 
 ## Infinity sync
 
 Continuity started from Eternity `55bbef25`. The Infinity `master` branch was
-fetched through `d7193be8`, with 1,247 commits since the common ancestor
+fetched through `33ffe86a`, with 1,248 commits since the common ancestor
 `d0a9d9af`. Continuity takes the applicable Android changes with Lemmy-specific
 request and storage code retained.
 
 The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
-the patch-level decisions made so far. All 7,471 distinct objects changed
+the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
@@ -85,7 +87,9 @@ imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
 host. The notification worker change only moves an import. The three commits
 through `d7193be8` add Reddit Mod Mail recipient validation and preview.
-The shared Markdown preview change renames an intent extra across all callers.
+The shared Markdown preview change renames an intent extra across all callers. The next
+commit, `33ffe86a`, updates the Reddit Mod Mail text field and its Compose
+toolbar. Continuity’s native Android message composer uses neither component.
 
 | Upstream area | Decision |
 | --- | --- |

@@ -1,4 +1,5 @@
 Commit	Status	Subject	Files	Reason
+33ffe86a04b4c0b15bf27995f31f48e0087147ac	Feature absent	Continue implementing CreateModMailConversationActivity. Changes in CustomTextField.	3	Adds Compose text-field state, styling, and character-count helpers for Reddit Mod Mail, and changes shared Compose toolbar scrolling. Continuity’s native message composer uses Android views.
 d7193be8642a69566176524b2bef833eae8070fd	Covered	Continue implementing CreateModMailConversationActivity.	9	Enables preview and send in Reddit Mod Mail. All shared Markdown preview callers only rename the submit intent extra; Continuity’s callers already agree on the existing extra. BaseActivity changes a blank line.
 90a04d1587fdbf30c620dc0d4679d8776d53b3d6	Reddit only	Continue implementing CreateModMailConversationActivity.	2	Changes the Mod Mail composer and its Compose navigation and controls in ModMailActivity.
 01f6e7e52ada8de67308649eb43bda79345c8484	Reddit only	Continue implementing CreateModMailConversationActivity.	3	Adds validation and error messages to the Reddit Mod Mail composer and clears its recipient on conversation-type changes.
