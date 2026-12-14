@@ -80,7 +80,7 @@ the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. As of December 14, 781 rows
+at those shared hunks before they can be ruled out. As of December 14, 775 rows
 still carry the Review status. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
@@ -203,7 +203,8 @@ account. That same release also switched themes, posted a WebM video, and
 attached a PNG to a comment using the document picker.
 
 On December 14 the signed 0.1.6 APK passed all 11 JVM tests and the release DEX
-check. The Android 6 composer test signed in three accounts across two local
+check. Android Build Tools verified 16 KiB APK alignment, and the GIF decoder
+has 16 KiB ELF load segment alignment on all four packaged ABIs. The Android 6 composer test signed in three accounts across two local
 instances. Its checks covered changing the author on the same instance and
 replying on another instance where both the post and comment IDs differed.
 When the destination could not resolve the parent, the composer kept the draft

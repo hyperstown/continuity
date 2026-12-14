@@ -24,7 +24,7 @@ fbff3965e1ea27a321e88338e5e7fa95defd725b	Reddit only	Continue implementing Creat
 83e912da3c1dffc813d04974af5b0ca2365f5574	Reddit only	Allow entering ModMailActivity and ModMailSingleConversationActivity in the anonymous mode if newAccountName is not null.	9	Restores the selected account for Reddit Mod Mail repositories and screens. Its shared button change only removes unused imports.
 8f7c558bd00fd765ab2f727513beb89a30c6feeb	Covered	Automatically mark the mod mail conversation as read when opening it in ModMailSingleConversationActivity.	1	Continuity already marks loaded incoming private messages read. The upstream patch uses the separate Mod Mail read action.
 7e10723d973f5e9a619cf21fc2b08444b9dc13e5	Reddit only	Fix wrong mod mail conversation id embedded in the PendingIntent of a notification. Refine error UI in ModMailSingleConversationActivity.	3	Fixes Mod Mail child/conversation ID selection in a notification. Continuity routes Lemmy notifications by account, mailbox and Lemmy entity ID.
-8c07ee03565606313961035aaca266c9e81695e1	Review	Version 9.0.0-beta1. Finish MainActivity when confirming exit.	1	Potentially reusable or mixed change. Patch-level decision pending.
+8c07ee03565606313961035aaca266c9e81695e1	Covered	Version 9.0.0-beta1. Finish MainActivity when confirming exit.	1	The confirm-exit dialog in MainActivity already calls finish() when the user confirms.
 f15655499789f190a11057f315ffe53de7e61581	Upstream metadata	Version 9.0.0-beta1. Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 6c80d3070c65ddf294b87cf111a1a245b82d649b	Upstream metadata	Version 9.0.0-beta1. Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
 60839c969683a1b86fa1b889c9798a60ad012171	Upstream metadata	Version 9.0.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
@@ -226,7 +226,7 @@ e80112d6065c30b13d06e2387e6e489420ec9ff7	Review	Show the reply option on Comment
 6ebea4f7927ce8c1a2c5168e740cada75c6cc88d	Upstream metadata	Version 8.3.0-beta5.	1	Verified that the patch only changes Infinity versionCode or versionName
 e249f6984ddeca4a07ca550498f90c6be3dde3c3	Upstream metadata	Version 8.3.0-beta4.	1	Verified that the patch only changes Infinity versionCode or versionName
 aa3e407d25faefe567263fd3b411d4651e015737	Upstream metadata	New changelog.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
-dc62396f6552f7f62176dc68dcf1a8d3a734731b	Review	Fix app crash with custom font in Compose.	1	Potentially reusable or mixed change. Patch-level decision pending.
+dc62396f6552f7f62176dc68dcf1a8d3a734731b	Feature absent	Fix app crash with custom font in Compose.	1	Fixes custom-font loading by passing the screen context into the Compose AppTheme instead of using a Giphy context. Continuity has no Compose theme.
 e45ac10e5628dfb71cf5bf5a2dfa0be8bbeed720	Reddit-related	RedditError in HistoryPostPagingSource.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 10a07a44d485aef9370409b1b199269ef8ccda56	Reddit-related	Fix app crashes when RedditError is not available when loading posts fails in PostPagingSource.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 2e715e9cbcda1d115c784eb5d90388371221f75e	Reddit only	Include RedditError class in proguard-rules.pro.	1	Keeps the RedditError transport class in R8. Continuity exercises its own Lemmy Retrofit response signatures in the compiled release.
@@ -481,12 +481,12 @@ b991c31b1b4ff96b5213eda5acf9a370a0b45c51	Review	Fix theme issues in AppTheme.	5	
 69b4ea34ffdbddcc7f764ce27eef028a01b75b9f	Upstream metadata	Version 8.1.0-beta2.	1	Verified that the patch only changes Infinity versionCode or versionName
 f7d83948b71afce01e7a3ade529f805c09bcb36c	Covered	Fix NullPointerException in EditMultiRedditActivity.	1	The combined-community editor already calls setSubreddits with the parcelable list returned by the picker.
 1fba837dc0a8ecf42794e67935aae15ae3e03713	Ported	Fix NullPointerException in PostCommentSortTypeBottomSheetFragment.	1	Accept missing sort state in 640eb81e
-c8ebe175f0a1f61d86063a1f936fb1181641c279	Review	Fix compose theming issues.	3	Potentially reusable or mixed change. Patch-level decision pending.
+c8ebe175f0a1f61d86063a1f936fb1181641c279	Feature absent	Fix compose theming issues.	3	Changes theme collection, background and status-bar icon colors in the Compose app bar and CopyMultiReddit screen. Continuity uses native Android views for these screens.
 90e30608c7e2422b97fbcef9ccccdefb58e78b33	Upstream metadata	Version 8.1.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 5033f5721c498b0b50b3fa62098357b6318d5d01	Covered	Correct fab onclick in MainActivity.	1	MainActivity already uses the configured FAB action
 1e92df75521eac31eee5b3031882c19bf276849d	Reddit-related	Continue implementing copying multireddits. Minor bugs fixed in CreateMultiRedditActivity.	28	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 cd899496f5c447dac1113b62c1e6b2c49c5255ec	Reddit-related	Copy multireddit.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-736f9f38fd02d2e112b48c419eb64aaff8873b4d	Review	Optimize insets handling in Compose.	3	Potentially reusable or mixed change. Patch-level decision pending.
+736f9f38fd02d2e112b48c419eb64aaff8873b4d	Feature absent	Optimize insets handling in Compose.	3	Reworks Compose app-bar and IME padding for CopyMultiReddit. The shared BaseActivity change exposes the existing immersive-mode flag to that Compose screen.
 ccc3e3889dfe4669bbdaf439c496b39b0eda615f	Reddit-related	Continue implementing copying multireddits.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 7433082d1d2b770ff8d0e786fcd73294a1380854	Reddit-related	Continue implementing copying multireddits.	3	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 471abcf80c9af2b228901da2cb718c69177c6ee6	Reddit-related	Continue implementing copying multireddits.	10	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
@@ -1105,7 +1105,7 @@ e2af6dc9091b000d358e76474729a32d19136bf4	Reddit-related	Combine regex for previe
 a535f9473712f0872a64e3b065e621067fdb3bb9	Upstream metadata	Version 6.5.6.	1	Verified that the patch only changes Infinity versionCode or versionName
 1bcfae3aaed0efbf85ee070a16f9d703c1532d1c	Covered	Fix app crashes when downloading videos.	1	DownloadMediaService chooses the MediaStore collection and MIME type explicitly. It has no fall-through MIME switch.
 6065dc84548e2111cabb23565e8789cf091fd75b	Review	Fix OnClickListener's onlick being called even if it's null. Fix the double haptic feedback issue in markdown text.	16	Potentially reusable or mixed change. Patch-level decision pending.
-fd2ee38e8d98eef92e1ea7c1fe2b68506b696569	Review	Version 6.5.0-beta1.	1	Potentially reusable or mixed change. Patch-level decision pending.
+fd2ee38e8d98eef92e1ea7c1fe2b68506b696569	Covered	Version 6.5.0-beta1.	1	Bumps the native GIF decoder to 1.2.28 alongside upstream version metadata. Continuity ships 1.2.29. The signed 0.1.6 APK and all four packaged decoder binaries passed 16 KiB alignment checks.
 53acf695b64cbaa8c220df376ceee81d82152adb	Reddit-related	Emotes are now clickable. Fix IndexOutOfBoundsException in Utils.parseRedditImagesBlock when parsing i.redd.it media.	12	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 e0cbdcbcc0bfd48e9e1ae70193cb37e2143dbf95	Review	Refresh CommentsListingRecyclerViewAdapter after network changes. Fix wrong post opens after on click performed on ImageAndGifBlock.	2	Potentially reusable or mixed change. Patch-level decision pending.
 776f0aa01f7387a6d7a03fb9d965af969800799f	Review	Hide images and gifs in ImageAndGifEntry and EmotePlugin if corresponding data saving settings are enabled.	13	Potentially reusable or mixed change. Patch-level decision pending.
@@ -1125,7 +1125,7 @@ a22600ceefdb43c3a74292d92fb3e26fbbf1504d	Review	Enable gif playback in EmotePlug
 1a104d9033075b3b466c22b3577b636ff25f8990	Reddit-related	Continue implementing showing images from preview.redd.it in posts.	7	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 7ce5aee434f2c18db9f75db04ff8a4977fd391f3	Review	Fix MediaMetadata's fileName is always null.	38	Potentially reusable or mixed change. Patch-level decision pending.
 3cd686bfd8db39525ac45b45c0254b23979e3ab9	Reddit-related	Click to open reddit preview images in posts. Fix IllegalArgumentException in writeResponseBodyToDisk in DownloadMediaService.	11	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-7f50cf5be08c3e182af2aa58184fd5884306c736	Review	Version 6.4.1.	1	Potentially reusable or mixed change. Patch-level decision pending.
+7f50cf5be08c3e182af2aa58184fd5884306c736	Covered	Version 6.4.1.	1	Adds the Markwon Glide image module. Continuity already includes image-glide with the same version as its other Markwon modules.
 93c076bf2367268f55408137973781cb492cc0c0	Reddit-related	Temporarily disable showing Reddit preview images in posts.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 c5e1c5ddd000b071342f905ebf61d9bdcaa9ed47	Reddit-related	Fix crashes related to gilded posts.	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 9b20b783d22fcbf363a6cfbe1f87691e8ff22d81	Reddit-related	Fix crashes related to gilded posts.	4	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
