@@ -17,7 +17,7 @@ mouse actions on post titles. The comparison below tracks Android workflows.
 | Search and links | Post, comment, user, and community search. Existing Lemmy link resolution and sharing. Shared URL titles now use Android’s title or subject. Test searches and links on an instance other than the signed-in account’s. |
 | Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. The sign-in screen suggests instance domains. Native registration supports open instances, application questions, email verification, and CAPTCHAs with an image or a playable audio challenge. The form links to the instance’s own registration page. Voyager’s curated server discovery still needs comparison. |
 | Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Upload progress, cancellation, and cleanup of abandoned media still need work. |
-| Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. The comment sort picker supports Hot, Top, New, Controversial, and Old. Sort settings can remember each community’s choice per account. Tap the comment navigation button to advance to the next top-level comment or hold it to go back. A reply’s menu can jump directly to its parent, including from a comment list. New-comment highlighting still needs comparison. |
+| Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. The composer submits as the selected account. When that account belongs to another instance, it resolves the post or parent comment there and reloads the original thread after sending. The comment sort picker supports Hot, Top, New, Controversial, and Old. Sort settings can remember each community’s choice per account. Tap the comment navigation button to advance to the next top-level comment or hold it to go back. A reply’s menu can jump directly to its parent, including from a comment list. New-comment highlighting still needs comparison. |
 | Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. The Android 6 release test displayed upvoted and downvoted posts and comments and checked each authenticated request. |
 | Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Post details offer Undo after hiding or unhiding an item. Swipe-to-hide and the remaining read/hide settings still need comparison. |
 | User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
@@ -195,3 +195,22 @@ the emulator’s accessibility timeout after tapping the snackbar. On a fresh
 Android 6 profile, tapping a background notification opened the receiving
 account. That same release also switched themes, posted a WebM video, and
 attached a PNG to a comment using the document picker.
+
+On December 14 the signed 0.1.6 APK passed all 11 JVM tests and the release DEX
+check. The Android 6 composer test signed in three accounts across two local
+instances. Its checks covered changing the author on the same instance and
+replying on another instance where both the post and comment IDs differed.
+When the destination could not resolve the parent, the composer kept the draft
+and the user could retry. The post toolbar also offered Add a comment after a
+direct post lookup. Sending from that toolbar under the other instance’s
+account returned to the original thread and reloaded it as the browsing user.
+
+```sh
+python3 tools/tests/release-comment-accounts.py --serial emulator-5554
+```
+
+A separate read-only check on lemmy.ml and lemmy.world resolved the same public
+post and comment on both servers. Their canonical URLs matched, while the
+numeric IDs on each server differed. The Android tests use the same response
+shape in their local fixtures for submissions.
+[Lemmy 0.19 ResolveObjectResponse](https://join-lemmy.org/lemmy-js-client-docs/v0.19/interfaces/ResolveObjectResponse.html)
