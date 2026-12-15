@@ -48,7 +48,9 @@ public class ParseUserData {
         boolean isBot = personJson.getBoolean("bot_account");
         boolean isBanned = personJson.getBoolean("banned");
         boolean isLocal = personJson.getBoolean("local");
-        boolean isAdmin = personJson.optBoolean("admin");
+        // Lemmy 0.19 reports the role on the person view; older versions put it on the person.
+        JSONObject personView = userDataJson.has("person_view") ? userDataJson.getJSONObject("person_view") : userDataJson;
+        boolean isAdmin = personView.optBoolean("is_admin", personJson.optBoolean("admin"));
         boolean isDeleted = personJson.getBoolean("deleted");
 
         String description = "";

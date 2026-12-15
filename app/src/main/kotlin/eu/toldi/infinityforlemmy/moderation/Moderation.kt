@@ -79,6 +79,17 @@ data class ModerationPage(val entries: List<ModerationEntry>, val hasMore: Boole
             return ModerationPage(entries, rows.length() >= LIMIT)
         }
 
+        /** Reads a BannedPersonsResponse. The entry's report id is the person id, used to unban them. */
+        fun banned(json: JSONObject): ModerationPage {
+            val rows = json.getJSONArray("banned")
+            val entries = (0 until rows.length()).map { rows.getJSONObject(it).getJSONObject("person") }.map { person ->
+                val expires = if (person.isNull("ban_expires")) 0L else LemmyUtils.dateStringToMills(person.getString("ban_expires"))
+                ModerationEntry(LemmyUtils.actorID2FullName(person.getString("actor_id")), "", expires, null, null,
+                    person.getInt("id"), false)
+            }
+            return ModerationPage(entries, false)
+        }
+
         /** Reads a ListRegistrationApplicationsResponse. An application is resolved once an admin decided it. */
         fun applications(json: JSONObject): ModerationPage {
             val rows = json.getJSONArray("registration_applications")

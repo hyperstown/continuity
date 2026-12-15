@@ -21,6 +21,8 @@ import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityModerationBinding
+import eu.toldi.infinityforlemmy.moderation.AdminAPI
+import eu.toldi.infinityforlemmy.moderation.AdminForms
 import eu.toldi.infinityforlemmy.moderation.ContentAction
 import eu.toldi.infinityforlemmy.moderation.ContentRef
 import eu.toldi.infinityforlemmy.moderation.ModeratedContent
@@ -126,6 +128,7 @@ class ModerationActivity : BaseActivity() {
                     "comment" -> R.string.moderation_comments
                     "private_message" -> R.string.moderation_messages
                     "application" -> R.string.moderation_applications
+                    "banned" -> R.string.moderation_banned
                     else -> R.string.moderation_log
                 })
             }
@@ -168,7 +171,7 @@ class ModerationActivity : BaseActivity() {
                     }
                     row.findViewById<TextView>(android.R.id.text2).apply {
                         maxLines = 3
-                        text = listOf(date(entry), entry.detail).filter(String::isNotBlank).joinToString("\n")
+                        text = listOf(date(entry, model.kind), entry.detail).filter(String::isNotBlank).joinToString("\n")
                         setTextColor(colors.secondaryTextColor)
                     }
                     return row
@@ -177,9 +180,11 @@ class ModerationActivity : BaseActivity() {
             binding.entries.setOnItemClickListener { _, _, position, _ ->
                 val item = model.data.entries[position]
                 val dialog = MaterialAlertDialogBuilder(this).setTitle(item.title)
-                    .setMessage(listOf(date(item), item.detail).filter(String::isNotBlank).joinToString("\n\n"))
+                    .setMessage(listOf(date(item, model.kind), item.detail).filter(String::isNotBlank).joinToString("\n\n"))
                     .setNegativeButton(android.R.string.cancel, null)
-                if (item.report != null && model.kind == "application") {
+                if (item.report != null && model.kind == "banned") {
+                    dialog.setPositiveButton(R.string.admin_unban_person) { _, _ -> model.unban(item) }
+                } else if (item.report != null && model.kind == "application") {
                     dialog.setPositiveButton(R.string.application_approve) { _, _ -> model.decideApplication(item, true, "") }
                     dialog.setNeutralButton(R.string.application_deny) { _, _ ->
                         val form = layoutInflater.inflate(R.layout.dialog_report, null)
@@ -248,7 +253,13 @@ class ModerationActivity : BaseActivity() {
         dialog.show()
     }
 
-    private fun date(entry: ModerationEntry) = if (entry.timestamp > 0) DateFormat.getDateTimeInstance().format(Date(entry.timestamp)) else ""
+    private fun date(entry: ModerationEntry, kind: String) = when {
+        kind == "banned" && entry.timestamp > 0 -> getString(R.string.admin_banned_until,
+            DateFormat.getDateTimeInstance().format(Date(entry.timestamp)))
+        kind == "banned" -> getString(R.string.admin_banned_permanently)
+        entry.timestamp > 0 -> DateFormat.getDateTimeInstance().format(Date(entry.timestamp))
+        else -> ""
+    }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
@@ -291,6 +302,7 @@ class ModerationModel : ViewModel() {
     private var subject: JSONObject? = null
     private var roles: ModeratorRoles? = null
     private lateinit var lemmy: LemmyAPI
+    private lateinit var admin: AdminAPI
     private lateinit var api: ModerationAPI
     private var call: Call<String>? = null
     private var site: Call<String>? = null
@@ -304,6 +316,7 @@ class ModerationModel : ViewModel() {
         community = communityId
         ref = content
         lemmy = client.create(LemmyAPI::class.java)
+        admin = client.create(AdminAPI::class.java)
         api = client.create(ModerationAPI::class.java)
         if (signedIn) {
             site = lemmy.getSiteInfo(null)
@@ -322,7 +335,7 @@ class ModerationModel : ViewModel() {
                     kinds.value = buildList {
                         add("log")
                         if (canReadReports) addAll(listOf("post", "comment"))
-                        if (actor.admin && community == null) addAll(listOf("private_message", "application"))
+                        if (actor.admin && community == null) addAll(listOf("private_message", "application", "banned"))
                     }
                 }
             })
@@ -384,7 +397,8 @@ class ModerationModel : ViewModel() {
             }
             return
         }
-        val request = if (kind == "application") api.applications(unresolved, target, ModerationPage.LIMIT)
+        val request = if (kind == "banned") admin.banned()
+            else if (kind == "application") api.applications(unresolved, target, ModerationPage.LIMIT)
             else if (kind == "log") api.log(community, target, ModerationPage.LIMIT, actionFilter,
                 item?.takeIf { it.kind == "post" }?.id, item?.takeIf { it.kind == "comment" }?.id)
             else api.reports(kind, community, unresolved, target, ModerationPage.LIMIT)
@@ -392,12 +406,19 @@ class ModerationModel : ViewModel() {
             data = when (kind) {
                 "log" -> ModerationPage.log(it)
                 "application" -> ModerationPage.applications(it)
+                "banned" -> ModerationPage.banned(it)
                 else -> ModerationPage.reports(it, kind)
             }
             page = target
             confirmingChange = false
             state.value = State.READY
         }
+    }
+
+    fun unban(entry: ModerationEntry) {
+        val person = entry.report ?: return
+        if (state.value != State.READY) return
+        run(admin.ban(AdminForms.ban(person, false, "", false, null, System.currentTimeMillis()))) { load(1) }
     }
 
     fun decideApplication(entry: ModerationEntry, approve: Boolean, reason: String) {

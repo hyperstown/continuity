@@ -1172,7 +1172,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                         mCurrentAccountSharedPreferences.edit()
                                 .putBoolean(SharedPreferencesUtils.instanceBearerAuthKey(instance), mBearerTokenUsed)
                                 .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, mBearerTokenUsed)
-                                .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, siteInfo.isEnable_downvotes()).apply();
+                                .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, siteInfo.isEnable_downvotes())
+                                .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, myUserInfo != null && myUserInfo.isAdmin()).apply();
                         if (!isFinishing() && !isDestroyed()) checkUserToken();
                     }
 

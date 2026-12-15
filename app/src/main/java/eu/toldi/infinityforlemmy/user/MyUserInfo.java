@@ -12,13 +12,21 @@ public class MyUserInfo {
     private final String displayName;
     private final String profileImageUrl;
     private final String bannerImageUrl;
+    private final boolean admin;
 
-    private MyUserInfo(String qualifiedName, String name, String displayName, String profileImageUrl, String bannerImageUrl) {
+    private MyUserInfo(String qualifiedName, String name, String displayName, String profileImageUrl, String bannerImageUrl,
+                       boolean admin) {
         this.qualifiedName = qualifiedName;
         this.name = name;
         this.displayName = displayName;
         this.profileImageUrl = profileImageUrl;
         this.bannerImageUrl = bannerImageUrl;
+        this.admin = admin;
+    }
+
+    /** Whether the signed-in user administers their instance. */
+    public boolean isAdmin() {
+        return admin;
     }
 
     public String getQualifiedName() {
@@ -52,10 +60,13 @@ public class MyUserInfo {
 
         String qualifiedName = LemmyUtils.actorID2FullName(person.getString("actor_id"));
         String name = person.getString("name");
-        String displayName = person.has("display_name") ? person.getString("display_name") : name;
+        String displayName = person.isNull("display_name") || person.optString("display_name").isEmpty()
+                ? name : person.getString("display_name");
         String avatar = person.optString("avatar");
         String banner = person.optString("banner");
 
-        return new MyUserInfo(qualifiedName, name, displayName, avatar, banner);
+        boolean admin = localUserView.optJSONObject("local_user") != null && localUserView.getJSONObject("local_user").optBoolean("admin")
+                || person.optBoolean("admin");
+        return new MyUserInfo(qualifiedName, name, displayName, avatar, banner, admin);
     }
 }

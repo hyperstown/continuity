@@ -51,6 +51,8 @@ public class SwitchAccount {
                 .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
                 .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearer)
                 .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, account.canDownvote())
+                // The home screen restores the role after it fetches the new account's site.
+                .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, false)
                 .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, account.getProfileImageUrl()).apply();
         if (knownMode) {
             listener.switched(account);
@@ -65,7 +67,8 @@ public class SwitchAccount {
                 holder.setAccount(instance, useBearer ? token : null);
                 prefs.edit().putBoolean(modeKey, useBearer)
                         .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, useBearer)
-                        .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes()).apply();
+                        .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes())
+                        .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, user != null && user.isAdmin()).apply();
                 listener.switched(account);
             }
 

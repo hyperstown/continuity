@@ -1526,4 +1526,20 @@
     <string name="settings_highlight_new_comments">Highlight new comments</string>
     <string name="settings_highlight_new_comments_summary">Tint comments posted since you last opened the post</string>
     <string name="swipe_action_hide">Hide post / collapse comment</string>
+    <string name="admin_administer_user">Administer user</string>
+    <string name="admin_ban_person">Ban from instance</string>
+    <string name="admin_unban_person">Unban from instance</string>
+    <string name="admin_unban_person_message">%1$s will be able to post and comment on this instance again.</string>
+    <string name="admin_ban_days">Days (leave empty for a permanent ban)</string>
+    <string name="admin_ban_remove_content">Also remove their posts and comments</string>
+    <string name="admin_appoint_admin">Appoint as administrator</string>
+    <string name="admin_appoint_admin_message">%1$s will be able to administer this instance.</string>
+    <string name="admin_remove_admin">Remove administrator role</string>
+    <string name="admin_remove_admin_message">%1$s will no longer administer this instance.</string>
+    <string name="admin_purge_person">Purge user</string>
+    <string name="admin_purge_person_message">This deletes %1$s and everything they posted from the database. It cannot be undone.</string>
+    <string name="admin_action_done">Done</string>
+    <string name="moderation_banned">Banned users</string>
+    <string name="admin_banned_until">Banned until %1$s</string>
+    <string name="admin_banned_permanently">Banned permanently</string>
 </resources>

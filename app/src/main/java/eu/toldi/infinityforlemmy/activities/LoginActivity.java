@@ -275,6 +275,7 @@ public class LoginActivity extends BaseActivity {
                                     .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
                                     .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, user.getProfileImageUrl())
                                     .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote)
+                                    .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, user.isAdmin())
                                     .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
                                     .putBoolean(SharedPreferencesUtils.instanceBearerAuthKey(instance), bearerAuth)
                                     .apply();

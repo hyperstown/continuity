@@ -106,6 +106,7 @@ import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
+import eu.toldi.infinityforlemmy.moderation.AdminActions;
 import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
 import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
@@ -1158,6 +1159,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                     mUserData = userData;
                     username = userData.getDisplayName();
                     setupVisibleElements();
+                    invalidateOptionsMenu();
                     FetchBlockedThings.fetchBlockedThings(mRetrofit.getRetrofit(), mAccessToken, mAccountQualifiedName, new FetchBlockedThings.FetchBlockedThingsListener() {
 
                         @Override
@@ -1213,7 +1215,10 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.view_user_detail_activity, menu);
-        if (username.equals(mAccountName)) {
+        boolean ownProfile = qualifiedName != null && qualifiedName.equalsIgnoreCase(mAccountQualifiedName);
+        menu.findItem(R.id.administer_user).setVisible(!ownProfile && mUserData != null && mAccessToken != null
+                && mCurrentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, false));
+        if (ownProfile) {
             menu.findItem(R.id.action_send_private_message_view_user_detail_activity).setVisible(false);
             menu.findItem(R.id.action_block_user_view_user_detail_activity).setVisible(false);
         } else {
@@ -1259,6 +1264,17 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
+        if (itemId == R.id.administer_user) {
+            UserData target = mUserData;
+            if (target != null) {
+                AdminActions.show(this, mRetrofit.getRetrofit(), target.getId(), qualifiedName, target.isBanned(), target.isAdmin(),
+                        () -> {
+                            mFetchUserInfoSuccess = false;
+                            fetchUserInfo();
+                        });
+            }
+            return true;
+        }
         if (itemId == R.id.edit_user_tag) {
             editUserTag();
             return true;

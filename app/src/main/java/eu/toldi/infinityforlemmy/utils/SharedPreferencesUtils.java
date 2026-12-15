@@ -391,6 +391,7 @@ public class SharedPreferencesUtils {
     }
     public static final String ACCOUNT_IMAGE_URL = "account_image_url";
     public static final String INBOX_COUNT = "inbox_count";
+    public static final String ACCOUNT_IS_ADMIN = "account_is_admin";
     public static final String INBOX_COUNT_ACCOUNT = "inbox_count_account";
 
     /** The last unread inbox count fetched for the current account, so every screen's Inbox button can show it. */
