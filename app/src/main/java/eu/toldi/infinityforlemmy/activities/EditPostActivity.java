@@ -19,6 +19,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -144,6 +145,8 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
         setImmersiveModeNotApplicable();
 
         super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
 
         setContentView(R.layout.activity_edit_post);
 
@@ -414,8 +417,14 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
                 .show();
     }
 
-    @Override
-    public void onBackPressed() {
+    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+            handleBack();
+        }
+    };
+
+    private void handleBack() {
         if (isSubmitting) {
             promptAlertDialog(R.string.exit_when_submit, R.string.exit_when_edit_post_detail);
         } else {
@@ -425,6 +434,13 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
                 promptAlertDialog(R.string.discard, R.string.discard_detail);
             }
         }
+    }
+
+    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
+    private void defaultBack() {
+        backCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        backCallback.setEnabled(true);
     }
 
     @Override

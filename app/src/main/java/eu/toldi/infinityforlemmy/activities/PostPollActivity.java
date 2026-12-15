@@ -16,6 +16,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -204,6 +205,8 @@ public class PostPollActivity extends BaseActivity implements FlairBottomSheetFr
         setImmersiveModeNotApplicable();
 
         super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
         setContentView(R.layout.activity_post_poll);
 
         ButterKnife.bind(this);
@@ -617,8 +620,14 @@ public class PostPollActivity extends BaseActivity implements FlairBottomSheetFr
         return false;
     }
 
-    @Override
-    public void onBackPressed() {
+    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+            handleBack();
+        }
+    };
+
+    private void handleBack() {
         if (isPosting) {
             promptAlertDialog(R.string.exit_when_submit, R.string.exit_when_submit_post_detail);
         } else {
@@ -634,6 +643,13 @@ public class PostPollActivity extends BaseActivity implements FlairBottomSheetFr
                 finish();
             }
         }
+    }
+
+    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
+    private void defaultBack() {
+        backCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        backCallback.setEnabled(true);
     }
 
     @Override

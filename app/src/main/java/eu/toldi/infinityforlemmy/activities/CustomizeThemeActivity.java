@@ -9,6 +9,7 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -94,6 +95,8 @@ public class CustomizeThemeActivity extends BaseActivity {
         setImmersiveModeNotApplicable();
 
         super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
         setContentView(R.layout.activity_customize_theme);
 
         ButterKnife.bind(this);
@@ -234,14 +237,27 @@ public class CustomizeThemeActivity extends BaseActivity {
         }
     }
 
-    @Override
-    public void onBackPressed() {
+    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+            handleBack();
+        }
+    };
+
+    private void handleBack() {
         new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.discard)
                 .setPositiveButton(R.string.discard_dialog_button, (dialogInterface, i)
                         -> super.onBackPressed())
                 .setNegativeButton(R.string.no, null)
                 .show();
+    }
+
+    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
+    private void defaultBack() {
+        backCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        backCallback.setEnabled(true);
     }
 
     @Override

@@ -24,6 +24,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
@@ -266,6 +267,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         setHasDrawerLayout();
 
         super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
 
         setContentView(R.layout.activity_main);
 
@@ -1236,8 +1239,14 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         return false;
     }
 
-    @Override
-    public void onBackPressed() {
+    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+            handleBack();
+        }
+    };
+
+    private void handleBack() {
         if (drawer.isOpen()) {
             drawer.close();
         } else {
@@ -1251,9 +1260,16 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
             } else if (mBackButtonAction == SharedPreferencesUtils.MAIN_PAGE_BACK_BUTTON_ACTION_OPEN_NAVIGATION_DRAWER) {
                 drawer.open();
             } else {
-                super.onBackPressed();
+                defaultBack();
             }
         }
+    }
+
+    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
+    private void defaultBack() {
+        backCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        backCallback.setEnabled(true);
     }
 
     @Override

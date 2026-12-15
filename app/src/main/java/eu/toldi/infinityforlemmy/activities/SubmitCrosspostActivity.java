@@ -19,6 +19,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
@@ -187,6 +188,8 @@ public class SubmitCrosspostActivity extends BaseActivity implements
         setImmersiveModeNotApplicable();
 
         super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
         setContentView(R.layout.activity_submit_crosspost);
 
         ButterKnife.bind(this);
@@ -541,8 +544,14 @@ public class SubmitCrosspostActivity extends BaseActivity implements
         return false;
     }
 
-    @Override
-    public void onBackPressed() {
+    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+            handleBack();
+        }
+    };
+
+    private void handleBack() {
         if (isPosting) {
             promptAlertDialog(R.string.exit_when_submit, R.string.exit_when_submit_post_detail);
         } else {
@@ -552,6 +561,13 @@ public class SubmitCrosspostActivity extends BaseActivity implements
                 finish();
             }
         }
+    }
+
+    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
+    private void defaultBack() {
+        backCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        backCallback.setEnabled(true);
     }
 
     @Override

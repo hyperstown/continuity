@@ -16,6 +16,7 @@ import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -118,6 +119,8 @@ public class BlockedThingListingActivity extends BaseActivity implements Activit
         ((Infinity) getApplication()).getAppComponent().inject(this);
 
         super.onCreate(savedInstanceState);
+
+        getOnBackPressedDispatcher().addCallback(this, backCallback);
 
         setContentView(R.layout.activity_subscribed_thing_listing);
 
@@ -256,8 +259,14 @@ public class BlockedThingListingActivity extends BaseActivity implements Activit
         return false;
     }
 
-    @Override
-    public void onBackPressed() {
+    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
+        @Override
+        public void handleOnBackPressed() {
+            handleBack();
+        }
+    };
+
+    private void handleBack() {
         if (searchEditText.getVisibility() == View.VISIBLE) {
             Utils.hideKeyboard(this);
             searchEditText.setVisibility(View.GONE);
@@ -265,8 +274,15 @@ public class BlockedThingListingActivity extends BaseActivity implements Activit
             mMenu.findItem(R.id.action_search_subscribed_thing_listing_activity).setVisible(true);
             sectionsPagerAdapter.changeSearchQuery("");
         } else {
-            super.onBackPressed();
+            defaultBack();
         }
+    }
+
+    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
+    private void defaultBack() {
+        backCallback.setEnabled(false);
+        getOnBackPressedDispatcher().onBackPressed();
+        backCallback.setEnabled(true);
     }
 
     @Override
