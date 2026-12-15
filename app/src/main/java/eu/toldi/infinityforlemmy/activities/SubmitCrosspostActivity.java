@@ -63,6 +63,7 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.events.SubmitCrosspostEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.post.Post;
+import eu.toldi.infinityforlemmy.post.PostLanguageChooser;
 import eu.toldi.infinityforlemmy.services.SubmitPostService;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
@@ -112,6 +113,7 @@ public class SubmitCrosspostActivity extends BaseActivity implements
     View divider1;
     @BindView(R.id.nsfw_custom_text_view_submit_crosspost_activity)
     CustomTextView nsfwTextView;
+    private PostLanguageChooser languageChooser;
     @BindView(R.id.divider_2_submit_crosspost_activity)
     View divider2;
     @BindView(R.id.receive_post_reply_notifications_linear_layout_submit_crosspost_activity)
@@ -333,6 +335,8 @@ public class SubmitCrosspostActivity extends BaseActivity implements
             }
         });
 
+        languageChooser = PostLanguageChooser.attach(this, nsfwTextView, mRetrofit.getRetrofit(), savedInstanceState,
+                mCustomThemeWrapper.getPrimaryTextColor());
         nsfwTextView.setOnClickListener(view -> {
             if (!isNSFW) {
                 nsfwTextView.setBackgroundColor(nsfwBackgroundColor);
@@ -526,6 +530,7 @@ public class SubmitCrosspostActivity extends BaseActivity implements
             intent.putExtra(SubmitPostService.EXTRA_FLAIR, flair);
             intent.putExtra(SubmitPostService.EXTRA_IS_SPOILER, isSpoiler);
             intent.putExtra(SubmitPostService.EXTRA_IS_NSFW, isNSFW);
+            languageChooser.putExtra(intent);
             intent.putExtra(SubmitPostService.EXTRA_RECEIVE_POST_REPLY_NOTIFICATIONS, receivePostReplyNotificationsSwitchMaterial.isChecked());
             intent.putExtra(SubmitPostService.EXTRA_POST_TYPE, SubmitPostService.EXTRA_POST_TYPE_CROSSPOST);
             ContextCompat.startForegroundService(this, intent);
@@ -552,6 +557,9 @@ public class SubmitCrosspostActivity extends BaseActivity implements
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        if (languageChooser != null) {
+            languageChooser.save(outState);
+        }
         outState.putParcelable(SELECTED_ACCOUNT_STATE, selectedAccount);
         outState.putParcelable(COMMUNITY_DATA_STATE, communityData);
         outState.putString(SUBREDDIT_NAME_STATE, subredditName);

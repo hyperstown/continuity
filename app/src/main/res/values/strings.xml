@@ -1542,4 +1542,8 @@
     <string name="moderation_banned">Banned users</string>
     <string name="admin_banned_until">Banned until %1$s</string>
     <string name="admin_banned_permanently">Banned permanently</string>
+    <string name="post_language">Language: %1$s</string>
+    <string name="post_language_title">Post language</string>
+    <string name="post_language_automatic">Automatic</string>
+    <string name="post_language_unavailable">Could not load the instance\'s languages</string>
 </resources>

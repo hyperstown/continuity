@@ -72,6 +72,7 @@ import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.events.SubmitImagePostEvent;
 import eu.toldi.infinityforlemmy.events.SubmitVideoOrGifPostEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
+import eu.toldi.infinityforlemmy.post.PostLanguageChooser;
 import eu.toldi.infinityforlemmy.services.SubmitPostService;
 import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
@@ -129,6 +130,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
     MaterialDivider divider1;
     @BindView(R.id.nsfw_custom_text_view_post_image_activity)
     CustomTextView nsfwTextView;
+    private PostLanguageChooser languageChooser;
     @BindView(R.id.receive_post_reply_notifications_linear_layout_post_image_activity)
     LinearLayout receivePostReplyNotificationsLinearLayout;
     @BindView(R.id.receive_post_reply_notifications_text_view_post_image_activity)
@@ -354,6 +356,8 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
         });
 
 
+        languageChooser = PostLanguageChooser.attach(this, nsfwTextView, mRetrofit.getRetrofit(), savedInstanceState,
+                mCustomThemeWrapper.getPrimaryTextColor());
         nsfwTextView.setOnClickListener(view -> {
             if (!isNSFW) {
                 nsfwTextView.setBackgroundColor(nsfwBackgroundColor);
@@ -607,6 +611,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
             intent.putExtra(SubmitPostService.EXTRA_FLAIR, flair);
             intent.putExtra(SubmitPostService.EXTRA_IS_SPOILER, isSpoiler);
             intent.putExtra(SubmitPostService.EXTRA_IS_NSFW, isNSFW);
+            languageChooser.putExtra(intent);
             intent.putExtra(SubmitPostService.EXTRA_RECEIVE_POST_REPLY_NOTIFICATIONS, receivePostReplyNotificationsSwitchMaterial.isChecked());
             String mimeType = getContentResolver().getType(imageUri);
             if (mimeType != null && mimeType.startsWith("video/")) {
@@ -640,6 +645,9 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        if (languageChooser != null) {
+            languageChooser.save(outState);
+        }
         outState.putParcelable(COMMUNITY_DATA_STATE, communityData);
         outState.putParcelable(SELECTED_ACCOUNT_STATE, selectedAccount);
         outState.putString(SUBREDDIT_NAME_STATE, subredditName);

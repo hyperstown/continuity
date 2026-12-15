@@ -73,6 +73,8 @@ public class SubmitPostService extends Service {
     public static final String EXTRA_FLAIR = "EF";
     public static final String EXTRA_IS_SPOILER = "EIS";
     public static final String EXTRA_IS_NSFW = "EIN";
+    /** The Lemmy language id of the post. Absent when Lemmy should choose. */
+    public static final String EXTRA_LANGUAGE_ID = "language_id";
     public static final String EXTRA_RECEIVE_POST_REPLY_NOTIFICATIONS = "ERPRN";
     public static final String EXTRA_POST_TYPE = "EPT";
     public static final int EXTRA_POST_TEXT_OR_LINK = 0;
@@ -131,6 +133,7 @@ public class SubmitPostService extends Service {
             Flair flair = bundle.getParcelable(EXTRA_FLAIR);
             boolean isSpoiler = bundle.getBoolean(EXTRA_IS_SPOILER, false);
             boolean isNSFW = bundle.getBoolean(EXTRA_IS_NSFW, false);
+            Integer languageId = bundle.containsKey(EXTRA_LANGUAGE_ID) ? bundle.getInt(EXTRA_LANGUAGE_ID) : null;
             boolean receivePostReplyNotifications = bundle.getBoolean(EXTRA_RECEIVE_POST_REPLY_NOTIFICATIONS, true);
             int postType = bundle.getInt(EXTRA_POST_TYPE, EXTRA_POST_TEXT_OR_LINK);
             String body = bundle.getString(EXTRA_BODY);
@@ -140,14 +143,14 @@ public class SubmitPostService extends Service {
 
                 String kind = bundle.getString(EXTRA_KIND);
                 submitTextOrLinkPost(mRetrofit.getRetrofit(), account, subredditName, title, body, url, flair, isSpoiler, isNSFW,
-                        receivePostReplyNotifications, kind);
+                        receivePostReplyNotifications, kind, languageId);
             } else if (postType == EXTRA_POST_TYPE_CROSSPOST) {
                 submitCrosspost(mExecutor, handler, mRetrofit.getRetrofit(), account, subredditName, title, body,
-                        url, isSpoiler, isNSFW, receivePostReplyNotifications);
+                        url, isSpoiler, isNSFW, receivePostReplyNotifications, languageId);
             } else if (postType == EXTRA_POST_TYPE_IMAGE || postType == EXTRA_POST_TYPE_VIDEO) {
                 Uri mediaUri = Uri.parse(bundle.getString(EXTRA_MEDIA_URI));
                 submitMediaPost(account, mediaUri, subredditName, title, body, bundle.getString(EXTRA_ALT_TEXT),
-                        isNSFW, postType == EXTRA_POST_TYPE_VIDEO);
+                        isNSFW, postType == EXTRA_POST_TYPE_VIDEO, languageId);
             } else if (postType == EXTRA_POST_TYPE_GALLERY) {
                 submitGalleryPost(mRetrofit.getRetrofit(), account, bundle.getString(EXTRA_REDDIT_GALLERY_PAYLOAD));
             } else {
@@ -220,10 +223,10 @@ public class SubmitPostService extends Service {
 
     private void submitTextOrLinkPost(Retrofit newAuthenticatorOauthRetrofit, Account selectedAccount, int communityId, String title, String body, String url,
                                       Flair flair, boolean isSpoiler, boolean isNSFW, boolean receivePostReplyNotifications,
-                                      String kind) {
+                                      String kind, Integer languageId) {
         SubmitPost.submitTextOrLinkPost(mExecutor, handler, newAuthenticatorOauthRetrofit, selectedAccount.getAccessToken(),
                 communityId, title, body, url, flair, isSpoiler,
-                isNSFW, receivePostReplyNotifications, kind, postEnricher, new SubmitPost.SubmitPostListener() {
+                isNSFW, receivePostReplyNotifications, kind, languageId, postEnricher, new SubmitPost.SubmitPostListener() {
                     @Override
                     public void submitSuccessful(Post post) {
                         handler.post(() -> EventBus.getDefault().post(new SubmitTextOrLinkPostEvent(true, post, null)));
@@ -243,9 +246,9 @@ public class SubmitPostService extends Service {
     private void submitCrosspost(Executor executor, Handler handler, Retrofit newAuthenticatorOauthRetrofit,
                                  Account selectedAccount, int communityId,
                                  String title, String content, String url, boolean isSpoiler, boolean isNSFW,
-                                 boolean receivePostReplyNotifications) {
+                                 boolean receivePostReplyNotifications, Integer languageId) {
         SubmitPost.submitCrosspost(executor, handler, newAuthenticatorOauthRetrofit, selectedAccount.getAccessToken(), communityId, title,
-                content, url, isSpoiler, isNSFW, receivePostReplyNotifications, APIUtils.KIND_CROSSPOST, postEnricher,
+                content, url, isSpoiler, isNSFW, receivePostReplyNotifications, APIUtils.KIND_CROSSPOST, languageId, postEnricher,
                 new SubmitPost.SubmitPostListener() {
                     @Override
                     public void submitSuccessful(Post post) {
@@ -264,14 +267,14 @@ public class SubmitPostService extends Service {
     }
 
     private void submitMediaPost(Account selectedAccount, Uri mediaUri, int communityId, String title,
-                                 String body, String altText, boolean nsfw, boolean video) {
+                                 String body, String altText, boolean nsfw, boolean video, Integer languageId) {
         try {
             String token = selectedAccount.getAccessToken();
             Retrofit retrofit = mRetrofit.forAccount(selectedAccount.getInstance_url(), token);
             String assetUrl = LemmyMediaUploader.upload(retrofit, token, getContentResolver(), mediaUri, video);
             SubmitPost.submitMediaPost(mExecutor, handler, retrofit, token, communityId, title, body,
                     assetUrl, altText, nsfw, video ? APIUtils.KIND_VIDEO : APIUtils.KIND_IMAGE,
-                    postEnricher,
+                    languageId, postEnricher,
                     new SubmitPost.SubmitPostListener() {
                         @Override
                         public void submitSuccessful(Post post) {
