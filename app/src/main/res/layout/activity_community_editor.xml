@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.CommunityEditorActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/AppTheme.AppBarOverlay">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            app:layout_scrollFlags="scroll|enterAlways"
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:popupTheme="@style/AppTheme.PopupOverlay" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:fontFamily="?attr/font_family"
+                android:gravity="center"
+                android:padding="24dp"
+                android:textSize="?attr/font_16"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/form"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/banner"
+                        android:layout_width="match_parent"
+                        android:layout_height="140dp"
+                        android:background="?attr/colorControlHighlight"
+                        android:clickable="true"
+                        android:contentDescription="@string/community_editor_banner"
+                        android:focusable="true"
+                        android:scaleType="centerCrop" />
+
+                    <ImageView
+                        android:id="@+id/icon"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="104dp"
+                        android:background="@drawable/ic_dot_outline"
+                        android:clickable="true"
+                        android:contentDescription="@string/community_editor_icon"
+                        android:elevation="4dp"
+                        android:focusable="true"
+                        android:padding="2dp"
+                        android:scaleType="centerCrop" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/image_hint"
+                    style="@style/AccountSettingsHint"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/community_editor_image_hint" />
+
+                <EditText
+                    android:id="@+id/name"
+                    style="@style/AccountSettingsField"
+                    android:layout_marginTop="16dp"
+                    android:digits="abcdefghijklmnopqrstuvwxyz0123456789_"
+                    android:hint="@string/community_editor_name"
+                    android:importantForAutofill="no"
+                    android:inputType="textNoSuggestions|textVisiblePassword" />
+
+                <TextView
+                    android:id="@+id/name_hint"
+                    style="@style/AccountSettingsHint"
+                    android:text="@string/community_editor_name_hint" />
+
+                <EditText
+                    android:id="@+id/title"
+                    style="@style/AccountSettingsField"
+                    android:hint="@string/community_editor_title"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences" />
+
+                <EditText
+                    android:id="@+id/description"
+                    style="@style/AccountSettingsField"
+                    android:gravity="top"
+                    android:hint="@string/community_editor_description"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="4" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/nsfw"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/community_editor_nsfw" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/restricted"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/community_editor_restricted" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/local_only"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/community_editor_local_only" />
+
+                <TextView
+                    android:id="@+id/languages"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_languages" />
+
+                <LinearLayout
+                    android:id="@+id/moderation_section"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/moderators_header"
+                        style="@style/AccountSettingsHeader"
+                        android:text="@string/community_editor_moderators" />
+
+                    <LinearLayout
+                        android:id="@+id/moderators"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        android:id="@+id/add_moderator"
+                        style="@style/AccountSettingsAction"
+                        android:text="@string/community_editor_add_moderator" />
+
+                    <TextView
+                        android:id="@+id/transfer"
+                        style="@style/AccountSettingsAction"
+                        android:text="@string/community_editor_transfer" />
+
+                    <TextView
+                        android:id="@+id/delete"
+                        style="@style/AccountSettingsAction"
+                        android:text="@string/community_editor_delete" />
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

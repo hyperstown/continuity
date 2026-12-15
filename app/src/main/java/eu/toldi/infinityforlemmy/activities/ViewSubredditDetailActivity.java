@@ -116,6 +116,7 @@ import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditViewModel;
+import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -788,6 +789,7 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                     communityId = communityData.getId();
                     ViewSubredditDetailActivity.this.communityData = communityData;
                     setupSubscribeChip();
+                    invalidateOptionsMenu();
 
                     mNCurrentOnlineSubscribers = nCurrentOnlineSubscribers;
 
@@ -1214,6 +1216,14 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         }
     }
 
+    private boolean isModerator() {
+        if (communityData == null || mAccessToken == null || mAccountQualifiedName == null) return false;
+        for (BasicUserInfo moderator : communityData.getModerators()) {
+            if (mAccountQualifiedName.equalsIgnoreCase(moderator.getQualifiedName())) return true;
+        }
+        return false;
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.view_subreddit_detail_activity, menu);
@@ -1222,12 +1232,17 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         } else {
             menu.findItem(R.id.unblock_community_view_subreddit_detail_activity).setVisible(false);
         }
+        menu.findItem(R.id.edit_community).setVisible(isModerator());
         applyMenuItemTheme(menu);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.edit_community) {
+            if (communityId > 0) startActivity(CommunityEditorActivity.edit(this, communityId));
+            return true;
+        }
         if (item.getItemId() == R.id.open_moderation) {
             Intent moderation = new Intent(this, ModerationActivity.class);
             if (communityId <= 0) return true;

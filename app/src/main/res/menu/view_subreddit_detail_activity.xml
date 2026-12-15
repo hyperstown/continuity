@@ -70,6 +70,10 @@
         android:orderInCategory="10"
         android:title="@string/action_contact_mods"
         app:showAsAction="never" />
+    <item android:id="@+id/edit_community"
+        android:title="@string/community_editor_edit"
+        android:visible="false"
+        app:showAsAction="never" />
     <item android:id="@+id/open_moderation"
         android:title="@string/moderation"
         app:showAsAction="never" />

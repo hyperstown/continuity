@@ -72,6 +72,13 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".activities.CommunityEditorActivity"
+            android:exported="false"
+            android:label="@string/community_editor_edit"
+            android:parentActivityName=".activities.MainActivity"
+            android:theme="@style/AppTheme.Slidable"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activities.AccountSettingsActivity"
             android:exported="false"
             android:label="@string/account_settings"

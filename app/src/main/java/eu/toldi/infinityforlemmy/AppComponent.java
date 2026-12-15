@@ -24,6 +24,7 @@ import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
 import eu.toldi.infinityforlemmy.activities.EditMultiRedditActivity;
 import eu.toldi.infinityforlemmy.activities.EditPostActivity;
 import eu.toldi.infinityforlemmy.activities.AccountSettingsActivity;
+import eu.toldi.infinityforlemmy.activities.CommunityEditorActivity;
 import eu.toldi.infinityforlemmy.activities.FetchRandomSubredditOrPostActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.FullMarkdownActivity;
@@ -300,6 +301,8 @@ public interface AppComponent {
 
 
     void inject(AccountSettingsActivity accountSettingsActivity);
+
+    void inject(CommunityEditorActivity communityEditorActivity);
 
     void inject(FontPreferenceFragment fontPreferenceFragment);
 

@@ -66,6 +66,14 @@ open class LemmyFormModel : ViewModel() {
             "invalid_matrix_id" to R.string.account_settings_invalid_matrix,
             "bio_length_overflow" to R.string.account_settings_bio_too_long,
             "rate_limit_error" to R.string.account_settings_rate_limited,
+            "community_already_exists" to R.string.community_editor_name_taken,
+            "invalid_name" to R.string.community_editor_name_hint,
+            "only_admins_can_create_communities" to R.string.community_editor_admins_only,
+            "not_a_moderator" to R.string.community_editor_not_moderator,
+            "not_top_mod" to R.string.community_editor_not_top_mod,
+            "couldnt_find_person" to R.string.community_editor_person_not_found,
+            "couldnt_find_object" to R.string.community_editor_person_not_found,
+            "banned_from_community" to R.string.community_editor_banned,
         )
 
         /** Text for [message] in the user's language. */

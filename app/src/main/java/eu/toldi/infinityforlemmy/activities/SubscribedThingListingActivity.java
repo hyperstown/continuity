@@ -267,12 +267,17 @@ public class SubscribedThingListingActivity extends BaseActivity implements Acti
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.subscribed_thing_listing_activity, menu);
         mMenu = menu;
+        menu.findItem(R.id.action_create_community_subscribed_thing_listing_activity).setVisible(mAccessToken != null);
         applyMenuItemTheme(menu);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_create_community_subscribed_thing_listing_activity) {
+            startActivity(CommunityEditorActivity.create(this));
+            return true;
+        }
         if (item.getItemId() == R.id.action_search_subscribed_thing_listing_activity) {
             item.setVisible(false);
             searchEditText.setVisibility(View.VISIBLE);
