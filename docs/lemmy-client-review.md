@@ -81,7 +81,7 @@ across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Rows marked Review still need patch-level
 inspection. Reddit-related rows with shared Android changes also need a look
 at those shared hunks before they can be ruled out. As of December 15, 175 rows
-still carry the Review status and 234 are port candidates. The six newer changes since `17649df5` implement Reddit’s
+still carry the Review status, 216 are port candidates and 76 have been ported. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
