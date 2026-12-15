@@ -447,11 +447,13 @@
     <string-array name="settings_swipe_actions">
         <item>@string/upvote</item>
         <item>@string/downvote</item>
+        <item>@string/swipe_action_hide</item>
     </string-array>
 
     <string-array name="settings_swipe_actions_values">
         <item>0</item>
         <item>1</item>
+        <item>2</item>
     </string-array>
 
     <string-array name="settings_language">

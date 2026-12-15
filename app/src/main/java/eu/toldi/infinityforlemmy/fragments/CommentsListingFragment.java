@@ -51,6 +51,7 @@ import eu.toldi.infinityforlemmy.comment.CommentViewModel;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.SwipeActionDrawables;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 
@@ -338,21 +339,10 @@ public class CommentsListingFragment extends Fragment implements FragmentCommuni
     }
 
     private void initializeSwipeActionDrawable() {
-        if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-            backgroundSwipeRight = new ColorDrawable(customThemeWrapper.getDownvoted());
-            drawableSwipeRight = ResourcesCompat.getDrawable(mActivity.getResources(), R.drawable.ic_arrow_downward_black_24dp, null);
-        } else {
-            backgroundSwipeRight = new ColorDrawable(customThemeWrapper.getUpvoted());
-            drawableSwipeRight = ResourcesCompat.getDrawable(mActivity.getResources(), R.drawable.ic_arrow_upward_black_24dp, null);
-        }
-
-        if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-            backgroundSwipeLeft = new ColorDrawable(customThemeWrapper.getUpvoted());
-            drawableSwipeLeft = ResourcesCompat.getDrawable(mActivity.getResources(), R.drawable.ic_arrow_upward_black_24dp, null);
-        } else {
-            backgroundSwipeLeft = new ColorDrawable(customThemeWrapper.getDownvoted());
-            drawableSwipeLeft = ResourcesCompat.getDrawable(mActivity.getResources(), R.drawable.ic_arrow_downward_black_24dp, null);
-        }
+        backgroundSwipeRight = SwipeActionDrawables.background(customThemeWrapper, swipeRightAction);
+        drawableSwipeRight = SwipeActionDrawables.icon(getResources(), swipeRightAction, false);
+        backgroundSwipeLeft = SwipeActionDrawables.background(customThemeWrapper, swipeLeftAction);
+        drawableSwipeLeft = SwipeActionDrawables.icon(getResources(), swipeLeftAction, false);
     }
 
     @Override

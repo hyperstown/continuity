@@ -21,6 +21,8 @@ import androidx.paging.PagingSource;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Set;
 import java.util.concurrent.Executor;
 import java.util.regex.Pattern;
 
@@ -92,7 +94,7 @@ public class PostViewModel extends ViewModel {
                         posts,
                         postPagingData -> PagingDataTransforms.filter(
                                 postPagingData, executor,
-                                post -> !post.isRead() || !currentlyReadPostIdsLiveData.getValue()))), ViewModelKt.getViewModelScope(this));
+                                post -> !hiddenFromFeed.contains(post.getId()) && (!post.isRead() || !currentlyReadPostIdsLiveData.getValue())))), ViewModelKt.getViewModelScope(this));
 
         currentlyReadPostIdsLiveData.setValue(postHistorySharedPreferences != null
                 && postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_BASE, false));
@@ -133,7 +135,7 @@ public class PostViewModel extends ViewModel {
                         posts,
                         postPagingData -> PagingDataTransforms.filter(
                                 postPagingData, executor,
-                                post -> !post.isRead() || !currentlyReadPostIdsLiveData.getValue()))), ViewModelKt.getViewModelScope(this));
+                                post -> !hiddenFromFeed.contains(post.getId()) && (!post.isRead() || !currentlyReadPostIdsLiveData.getValue())))), ViewModelKt.getViewModelScope(this));
 
         currentlyReadPostIdsLiveData.setValue(postHistorySharedPreferences != null
                 && postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_BASE, false));
@@ -177,7 +179,7 @@ public class PostViewModel extends ViewModel {
                         posts,
                         postPagingData -> PagingDataTransforms.filter(
                                 postPagingData, executor,
-                                post -> !post.isRead() || !currentlyReadPostIdsLiveData.getValue()))), ViewModelKt.getViewModelScope(this));
+                                post -> !hiddenFromFeed.contains(post.getId()) && (!post.isRead() || !currentlyReadPostIdsLiveData.getValue())))), ViewModelKt.getViewModelScope(this));
         boolean dontHideSaved = postHistorySharedPreferences != null && postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.DONT_HIDE_SAVED_READ_POSTS, false) && userWhere.equals(PostPagingSource.USER_WHERE_SAVED);
         boolean dontHideOwn = postHistorySharedPreferences != null && postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.DONT_HIDE_OWN_READ_POSTS, false) && name.equals(accountName);
         currentlyReadPostIdsLiveData.setValue(postHistorySharedPreferences != null
@@ -222,10 +224,22 @@ public class PostViewModel extends ViewModel {
                         posts,
                         postPagingData -> PagingDataTransforms.filter(
                                 postPagingData, executor,
-                                post -> !post.isRead() || !currentlyReadPostIdsLiveData.getValue()))), ViewModelKt.getViewModelScope(this));
+                                post -> !hiddenFromFeed.contains(post.getId()) && (!post.isRead() || !currentlyReadPostIdsLiveData.getValue())))), ViewModelKt.getViewModelScope(this));
 
         currentlyReadPostIdsLiveData.setValue(postHistorySharedPreferences != null
                 && postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_BASE, false));
+    }
+
+    /** Posts hidden from this feed by a swipe, removed without reloading the feed. */
+    private final Set<Integer> hiddenFromFeed = ConcurrentHashMap.newKeySet();
+
+    public void setHiddenFromFeed(int postId, boolean hidden) {
+        if (hidden) {
+            hiddenFromFeed.add(postId);
+        } else {
+            hiddenFromFeed.remove(postId);
+        }
+        currentlyReadPostIdsLiveData.setValue(currentlyReadPostIdsLiveData.getValue());
     }
 
     public LiveData<PagingData<Post>> getPosts() {

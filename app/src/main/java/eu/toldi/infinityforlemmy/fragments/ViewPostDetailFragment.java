@@ -128,6 +128,7 @@ import eu.toldi.infinityforlemmy.user.FetchUserData;
 import eu.toldi.infinityforlemmy.user.UserData;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.SwipeActionDrawables;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
 import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
@@ -795,21 +796,10 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     }
 
     private void initializeSwipeActionDrawable() {
-        if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-            backgroundSwipeRight = new ColorDrawable(mCustomThemeWrapper.getDownvoted());
-            drawableSwipeRight = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_arrow_downward_black_24dp, null);
-        } else {
-            backgroundSwipeRight = new ColorDrawable(mCustomThemeWrapper.getUpvoted());
-            drawableSwipeRight = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_arrow_upward_black_24dp, null);
-        }
-
-        if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-            backgroundSwipeLeft = new ColorDrawable(mCustomThemeWrapper.getUpvoted());
-            drawableSwipeLeft = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_arrow_upward_black_24dp, null);
-        } else {
-            backgroundSwipeLeft = new ColorDrawable(mCustomThemeWrapper.getDownvoted());
-            drawableSwipeLeft = ResourcesCompat.getDrawable(getResources(), R.drawable.ic_arrow_downward_black_24dp, null);
-        }
+        backgroundSwipeRight = SwipeActionDrawables.background(mCustomThemeWrapper, swipeRightAction);
+        drawableSwipeRight = SwipeActionDrawables.icon(getResources(), swipeRightAction, false);
+        backgroundSwipeLeft = SwipeActionDrawables.background(mCustomThemeWrapper, swipeLeftAction);
+        drawableSwipeLeft = SwipeActionDrawables.icon(getResources(), swipeLeftAction, false);
     }
 
     private Drawable getMenuItemIcon(int drawableId) {

@@ -49,6 +49,7 @@ import androidx.transition.TransitionManager;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
+import com.google.android.material.snackbar.Snackbar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
@@ -133,6 +134,7 @@ import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
 import eu.toldi.infinityforlemmy.events.ProvidePostListToViewPostDetailActivityEvent;
 import eu.toldi.infinityforlemmy.events.ShowDividerInCompactLayoutPreferenceEvent;
 import eu.toldi.infinityforlemmy.events.ShowThumbnailOnTheRightInCompactLayoutEvent;
+import eu.toldi.infinityforlemmy.post.HidePost;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
@@ -140,6 +142,7 @@ import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.SwipeActionDrawables;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
 import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
@@ -1134,7 +1137,11 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                     }
                 } else {
                     if (exceedThreshold) {
-                        mAdapter.onItemSwipe(viewHolder, dX > 0 ? ItemTouchHelper.END : ItemTouchHelper.START, swipeLeftAction, swipeRightAction);
+                        if ((dX > 0 ? swipeRightAction : swipeLeftAction) == SharedPreferencesUtils.SWIPE_ACITON_HIDE) {
+                            hideSwipedPost(viewHolder.getBindingAdapterPosition());
+                        } else {
+                            mAdapter.onItemSwipe(viewHolder, dX > 0 ? ItemTouchHelper.END : ItemTouchHelper.START, swipeLeftAction, swipeRightAction);
+                        }
                         exceedThreshold = false;
                     }
                 }
@@ -1420,22 +1427,47 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
         }
     }
 
-    private void initializeSwipeActionDrawable() {
-        if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-            backgroundSwipeRight = new ColorDrawable(mCustomThemeWrapper.getDownvoted());
-            drawableSwipeRight = ResourcesCompat.getDrawable(activity.getResources(), R.drawable.ic_arrow_downward_black_24dp, null);
-        } else {
-            backgroundSwipeRight = new ColorDrawable(mCustomThemeWrapper.getUpvoted());
-            drawableSwipeRight = ResourcesCompat.getDrawable(activity.getResources(), R.drawable.ic_arrow_upward_black_24dp, null);
-        }
+    /** Hides a post on the instance (or locally for guests) and drops it from this feed, offering Undo. */
+    private void hideSwipedPost(int position) {
+        if (mAdapter == null || mPostViewModel == null || position < 0 || position >= mAdapter.getItemCount()) return;
+        Post post = mAdapter.peek(position);
+        if (post == null) return;
+        int postId = post.getId();
+        mPostViewModel.setHiddenFromFeed(postId, true);
+        changeSwipedPostVisibility(postId, true);
+    }
 
-        if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-            backgroundSwipeLeft = new ColorDrawable(mCustomThemeWrapper.getUpvoted());
-            drawableSwipeLeft = ResourcesCompat.getDrawable(activity.getResources(), R.drawable.ic_arrow_upward_black_24dp, null);
-        } else {
-            backgroundSwipeLeft = new ColorDrawable(mCustomThemeWrapper.getDownvoted());
-            drawableSwipeLeft = ResourcesCompat.getDrawable(activity.getResources(), R.drawable.ic_arrow_downward_black_24dp, null);
-        }
+    private void changeSwipedPostVisibility(int postId, boolean hidden) {
+        View view = getView();
+        retrofit2.Retrofit api = mRetrofit.getRetrofit();
+        HidePost.setHidden(api, mSharedPreferences, accountName, accessToken, postId, hidden, new HidePost.HidePostListener() {
+            @Override
+            public void success() {
+                if (!isAdded() || getView() != view || view == null) return;
+                if (hidden) {
+                    Snackbar.make(view, R.string.post_hide_success, Snackbar.LENGTH_LONG).setAction(R.string.undo, v -> {
+                        if (getView() == view && mPostViewModel != null) {
+                            mPostViewModel.setHiddenFromFeed(postId, false);
+                            changeSwipedPostVisibility(postId, false);
+                        }
+                    }).show();
+                }
+            }
+
+            @Override
+            public void failed() {
+                if (!isAdded() || mPostViewModel == null) return;
+                mPostViewModel.setHiddenFromFeed(postId, !hidden);
+                Toast.makeText(activity, hidden ? R.string.post_hide_failed : R.string.post_unhide_failed, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void initializeSwipeActionDrawable() {
+        backgroundSwipeRight = SwipeActionDrawables.background(mCustomThemeWrapper, swipeRightAction);
+        drawableSwipeRight = SwipeActionDrawables.icon(activity.getResources(), swipeRightAction, true);
+        backgroundSwipeLeft = SwipeActionDrawables.background(mCustomThemeWrapper, swipeLeftAction);
+        drawableSwipeLeft = SwipeActionDrawables.icon(activity.getResources(), swipeLeftAction, true);
     }
 
     public long getPostFragmentId() {

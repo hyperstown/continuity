@@ -1525,4 +1525,5 @@
     <string name="application_deny">Deny</string>
     <string name="settings_highlight_new_comments">Highlight new comments</string>
     <string name="settings_highlight_new_comments_summary">Tint comments posted since you last opened the post</string>
+    <string name="swipe_action_hide">Hide post / collapse comment</string>
 </resources>

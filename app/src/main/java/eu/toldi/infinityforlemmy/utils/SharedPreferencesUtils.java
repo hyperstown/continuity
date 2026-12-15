@@ -190,6 +190,8 @@ public class SharedPreferencesUtils {
     public static final String SWIPE_RIGHT_ACTION = "swipe_right_action";
     public static final int SWIPE_ACITON_UPVOTE = 0;
     public static final int SWIPE_ACITON_DOWNVOTE = 1;
+    /** Hides a post in a feed, or collapses the replies of a comment. */
+    public static final int SWIPE_ACITON_HIDE = 2;
     public static final String LANGUAGE = "language";
     public static final String LANGUAGE_DEFAULT_VALUE = "auto";
 
