@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy;
 
+import android.app.Application;
+
 import android.content.SharedPreferences;
 
 import java.util.concurrent.TimeUnit;
@@ -15,6 +17,7 @@ import eu.toldi.infinityforlemmy.comment.LemmyCommentAPI;
 import eu.toldi.infinityforlemmy.post.LemmyPostAPI;
 import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
+import eu.toldi.infinityforlemmy.utils.ProxySettings;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.ConnectionPool;
 import okhttp3.Interceptor;
@@ -28,8 +31,9 @@ abstract class NetworkModule {
     @Provides
     @Named("base")
     @Singleton
-    static OkHttpClient provideBaseOkhttp() {
-        return new OkHttpClient.Builder()
+    static OkHttpClient provideBaseOkhttp(Application application) {
+        // Every API, media and Glide client derives from this one, so they all follow the proxy setting.
+        return ProxySettings.apply(new OkHttpClient.Builder(), ProxySettings.preferences(application))
                 .connectTimeout(30, TimeUnit.SECONDS)
                 .readTimeout(30, TimeUnit.SECONDS)
                 .writeTimeout(30, TimeUnit.SECONDS)

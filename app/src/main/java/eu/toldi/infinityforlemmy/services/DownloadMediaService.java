@@ -45,6 +45,7 @@ import eu.toldi.infinityforlemmy.broadcastreceivers.DownloadedMediaDeleteActionB
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
+import eu.toldi.infinityforlemmy.utils.ProxySettings;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
@@ -121,7 +122,7 @@ public class DownloadMediaService extends Service {
                 }
             };
 
-            OkHttpClient client = new OkHttpClient.Builder()
+            OkHttpClient client = ProxySettings.apply(new OkHttpClient.Builder(), ProxySettings.preferences(DownloadMediaService.this))
                     .addNetworkInterceptor(chain -> {
                         okhttp3.Response originalResponse = chain.proceed(chain.request());
                         return originalResponse.newBuilder()

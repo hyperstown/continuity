@@ -52,6 +52,7 @@ import eu.toldi.infinityforlemmy.apis.DownloadFile;
 import eu.toldi.infinityforlemmy.broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
+import eu.toldi.infinityforlemmy.utils.ProxySettings;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.OkHttpClient;
@@ -125,7 +126,7 @@ public class DownloadRedditVideoService extends Service {
                 }
             };
 
-            OkHttpClient client = new OkHttpClient.Builder()
+            OkHttpClient client = ProxySettings.apply(new OkHttpClient.Builder(), ProxySettings.preferences(DownloadRedditVideoService.this))
                     .addNetworkInterceptor(chain -> {
                         okhttp3.Response originalResponse = chain.proceed(chain.request());
                         return originalResponse.newBuilder()

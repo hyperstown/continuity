@@ -83,6 +83,11 @@
         app:fragment="eu.toldi.infinityforlemmy.settings.MiscellaneousPreferenceFragment" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
+        android:icon="@drawable/ic_call_split_24"
+        app:title="@string/settings_proxy_title"
+        app:fragment="eu.toldi.infinityforlemmy.settings.ProxyPreferenceFragment" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         android:icon="@drawable/ic_advanced_24dp"
         app:title="@string/settings_advanced_master_title"
         app:fragment="eu.toldi.infinityforlemmy.settings.AdvancedPreferenceFragment" />

@@ -1505,4 +1505,14 @@
     <string name="community_browser_counts">%1$d subscribers · %2$d active this month</string>
     <string name="community_browser_empty">No communities</string>
     <string name="community_browser_failed">Could not load communities. Tap to retry.</string>
+    <string name="settings_proxy_title">Proxy</string>
+    <string name="settings_proxy_enabled">Use a proxy</string>
+    <string name="settings_proxy_type">Proxy type</string>
+    <string name="settings_proxy_hostname">Host name</string>
+    <string name="settings_proxy_port">Port</string>
+    <string name="not_a_valid_ip_or_hostname">Not a valid IP address or host name</string>
+    <string name="not_a_valid_port">Not a valid port (0–65535)</string>
+    <string name="proxy_http">HTTP</string>
+    <string name="proxy_socks">SOCKS</string>
+    <string name="proxy_direct">Direct (ignore the system proxy)</string>
 </resources>
