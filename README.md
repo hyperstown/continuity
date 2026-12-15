@@ -12,6 +12,10 @@ features people use on current Lemmy instances.
 - Hide a post, undo the change, or find it later in Hidden posts.
 - Read and reply to private conversations. Open inbox notifications with the account that received them.
 - Switch between light, dark, and AMOLED themes.
+- Edit your Lemmy profile and account settings, including the password, two-factor authentication, discussion languages, and settings export and import.
+- Explore, create, and edit communities, and manage their moderators.
+- Moderate with instance pins, distinguished comments, site bans, purges, vote lists, and registration applications.
+- Save drafts of replies and edits, and use an optional proxy for all traffic.
 
 ## Build
 
