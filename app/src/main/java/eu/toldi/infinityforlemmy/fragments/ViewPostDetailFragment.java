@@ -777,20 +777,12 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     Utils.setTitleWithCustomFontToMenuItem(activity.typeface, nsfwItem, activity.getString(R.string.action_mark_nsfw));
                 }
 
-                MenuItem spoilerItem = mMenu.findItem(R.id.action_spoiler_view_post_detail_fragment);
-                spoilerItem.setVisible(true);
 
                 mMenu.findItem(R.id.action_block_user_view_post_detail_fragment).setVisible(false);
             }
 
             mMenu.findItem(R.id.action_view_crosspost_parent_view_post_detail_fragment).setVisible(mPost.getCrosspostParentId() != null);
 
-            if ("[deleted]".equals(mPost.getAuthor()) ||
-                    "[deleted]".equals(mPost.getSelfText()) ||
-                    "[removed]".equals(mPost.getSelfText())
-            ) {
-                mMenu.findItem(R.id.action_see_removed_view_post_detail_fragment).setVisible(true);
-            }
         }
     }
 
