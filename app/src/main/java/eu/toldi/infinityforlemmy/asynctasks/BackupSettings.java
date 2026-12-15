@@ -41,6 +41,7 @@ import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserData;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.Utils;
 
 public class BackupSettings {
     public static void backupSettings(Context context, Executor executor, Handler handler,
@@ -59,7 +60,12 @@ public class BackupSettings {
                                       SharedPreferences postHistorySharedPreferences,
                                       BackupSettingsListener backupSettingsListener) {
         executor.execute(() -> {
-            String backupDir = context.getExternalCacheDir() + "/Backup/" + BuildConfig.VERSION_NAME;
+            File cacheDir = Utils.getCacheDir(context);
+            if (cacheDir == null) {
+                handler.post(() -> backupSettingsListener.failed(context.getString(R.string.restore_settings_failed_cannot_get_cache_dir)));
+                return;
+            }
+            String backupDir = cacheDir + "/Backup/" + BuildConfig.VERSION_NAME;
             File backupDirFile = new File(backupDir);
             if (new File(backupDir).exists()) {
                 try {
@@ -126,10 +132,10 @@ public class BackupSettings {
             String postFilterUsageJson = new Gson().toJson(postFilterUsage);
             boolean res17 = saveDatabaseTableToFile(postFilterUsageJson, databaseDirFile.getAbsolutePath(), "/post_filter_usage.json");
 
-            boolean zipRes = zipAndMoveToDestinationDir(context, contentResolver, destinationDirUri);
+            boolean zipRes = zipAndMoveToDestinationDir(context, cacheDir, contentResolver, destinationDirUri);
 
             try {
-                FileUtils.deleteDirectory(new File(context.getExternalCacheDir() + "/Backup/"));
+                FileUtils.deleteDirectory(new File(cacheDir + "/Backup/"));
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -152,26 +158,13 @@ public class BackupSettings {
 
     private static boolean saveSharedPreferencesToFile(SharedPreferences sharedPreferences,
                                                        String backupDir, String fileName) {
-        boolean result = false;
-
-        ObjectOutputStream output = null;
-        try {
-            output = new ObjectOutputStream(new FileOutputStream(backupDir + "/" + fileName + ".txt"));
+        try (ObjectOutputStream output = new ObjectOutputStream(new FileOutputStream(backupDir + "/" + fileName + ".txt"))) {
             output.writeObject(sharedPreferences.getAll());
-
-            result = true;
+            return true;
         } catch (IOException e) {
             e.printStackTrace();
-        } finally {
-            try {
-                if (output != null) {
-                    output.flush();
-                }
-            } catch (IOException ex) {
-                ex.printStackTrace();
-            }
+            return false;
         }
-        return result;
     }
 
     private static boolean saveDatabaseTableToFile(String dataJson, String backupDir, String fileName) {
@@ -189,64 +182,49 @@ public class BackupSettings {
         return true;
     }
 
-    private static boolean zipAndMoveToDestinationDir(Context context, ContentResolver contentResolver, Uri destinationDirUri) {
-        OutputStream outputStream = null;
-        boolean result = false;
-        try {
-            String time = new SimpleDateFormat("yyyyMMdd-HHmmss").format(new Date(System.currentTimeMillis()));
-            String fileName = "Infinity_For_Reddit_Settings_Backup_v" + BuildConfig.VERSION_NAME + "-" + BuildConfig.VERSION_CODE + "-" + time + ".zip";
-            String filePath = context.getExternalCacheDir() + "/Backup/" + fileName;
-            ZipFile zip = new ZipFile(filePath, "123321".toCharArray());
-            ZipParameters zipParameters = new ZipParameters();
-            zipParameters.setEncryptFiles(true);
-            zipParameters.setEncryptionMethod(EncryptionMethod.AES);
-            zip.addFolder(new File(context.getExternalCacheDir() + "/Backup/" + BuildConfig.VERSION_NAME + "/"), zipParameters);
+    private static boolean zipAndMoveToDestinationDir(Context context, File cacheDir, ContentResolver contentResolver,
+                                                      Uri destinationDirUri) {
+        String time = new SimpleDateFormat("yyyyMMdd-HHmmss").format(new Date(System.currentTimeMillis()));
+        String fileName = "Continuity_Settings_Backup_v" + BuildConfig.VERSION_NAME + "-" + BuildConfig.VERSION_CODE + "-" + time + ".zip";
+        String filePath = cacheDir + "/Backup/" + fileName;
+        ZipParameters zipParameters = new ZipParameters();
+        zipParameters.setEncryptFiles(true);
+        zipParameters.setEncryptionMethod(EncryptionMethod.AES);
+        try (ZipFile zip = new ZipFile(filePath, "123321".toCharArray())) {
+            zip.addFolder(new File(cacheDir + "/Backup/" + BuildConfig.VERSION_NAME + "/"), zipParameters);
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
 
-            DocumentFile dir = DocumentFile.fromTreeUri(context, destinationDirUri);
-            if (dir == null) {
-                return false;
-            }
-            DocumentFile checkForDuplicate = dir.findFile(fileName);
-            if (checkForDuplicate != null) {
-                checkForDuplicate.delete();
-            }
-            DocumentFile destinationFile = dir.createFile("application/zip", fileName);
-            if (destinationFile == null) {
-                return false;
-            }
+        DocumentFile dir = DocumentFile.fromTreeUri(context, destinationDirUri);
+        if (dir == null) {
+            return false;
+        }
+        DocumentFile checkForDuplicate = dir.findFile(fileName);
+        if (checkForDuplicate != null) {
+            checkForDuplicate.delete();
+        }
+        DocumentFile destinationFile = dir.createFile("application/zip", fileName);
+        if (destinationFile == null) {
+            return false;
+        }
 
-            outputStream = contentResolver.openOutputStream(destinationFile.getUri());
+        try (OutputStream outputStream = contentResolver.openOutputStream(destinationFile.getUri());
+             FileInputStream inputStream = new FileInputStream(filePath)) {
             if (outputStream == null) {
                 return false;
             }
-
-            byte[] fileReader = new byte[1024];
-
-            FileInputStream inputStream = new FileInputStream(filePath);
-            while (true) {
-                int read = inputStream.read(fileReader);
-
-                if (read == -1) {
-                    break;
-                }
-
+            byte[] fileReader = new byte[8192];
+            int read;
+            while ((read = inputStream.read(fileReader)) != -1) {
                 outputStream.write(fileReader, 0, read);
             }
-            result = true;
-        } catch (IOException e) {
+            return true;
+        } catch (IOException | RuntimeException e) {
             e.printStackTrace();
-
-        } finally {
-            if (outputStream != null) {
-                try {
-                    outputStream.flush();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
+            return false;
         }
-
-        return result;
     }
 
     public interface BackupSettingsListener {

@@ -136,13 +136,15 @@ public class DownloadMediaService extends Service {
                     ))
                     .build();
 
-            retrofit = retrofit.newBuilder().client(client).build();
+            // Keep this download's client local: the service handles several downloads, and replacing the shared
+            // field let one download stream through another's progress listener.
+            Retrofit downloadRetrofit = retrofit.newBuilder().client(client).build();
 
             boolean separateDownloadFolder = mSharedPreferences.getBoolean(SharedPreferencesUtils.SEPARATE_FOLDER_FOR_EACH_SUBREDDIT, false);
 
             Response<ResponseBody> response;
             try {
-                response = retrofit.create(DownloadFile.class).downloadFile(fileUrl).execute();
+                response = downloadRetrofit.create(DownloadFile.class).downloadFile(fileUrl).execute();
             } catch (IOException e) {
                 downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_DOWNLOAD);
                 return;

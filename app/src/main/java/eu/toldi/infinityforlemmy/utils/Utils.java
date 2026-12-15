@@ -40,6 +40,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -413,8 +414,21 @@ public final class Utils {
                     return extension > 0 ? name.substring(0, extension) : name;
                 }
             }
+        } catch (RuntimeException e) {
+            // A document provider can refuse the query or disappear while it runs.
+            e.printStackTrace();
         }
         return null;
+    }
+
+    /** The external cache directory, or internal storage when external storage is unavailable. */
+    @Nullable
+    public static File getCacheDir(Context context) {
+        File cacheDir = context.getExternalCacheDir();
+        if (cacheDir != null) return cacheDir;
+        cacheDir = context.getCacheDir();
+        if (cacheDir != null) return cacheDir;
+        return context.getExternalFilesDir(null);
     }
 
     public static void setTitleWithCustomFontToMenuItem(Typeface typeface, MenuItem item, String desiredTitle) {

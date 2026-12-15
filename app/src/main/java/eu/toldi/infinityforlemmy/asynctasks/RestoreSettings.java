@@ -42,6 +42,7 @@ import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserData;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.Utils;
 
 public class RestoreSettings {
     public static void restoreSettings(Context context, Executor executor, Handler handler,
@@ -61,32 +62,33 @@ public class RestoreSettings {
                                 RestoreSettingsListener restoreSettingsListener) {
         executor.execute(() -> {
             try {
-                InputStream zipFileInputStream = contentResolver.openInputStream(zipFileUri);
-                if (zipFileInputStream == null) {
-                    handler.post(() -> restoreSettingsListener.failed(context.getString(R.string.restore_settings_failed_cannot_get_file)));
+                File cacheDir = Utils.getCacheDir(context);
+                if (cacheDir == null) {
+                    handler.post(() -> restoreSettingsListener.failed(context.getString(R.string.restore_settings_failed_cannot_get_cache_dir)));
                     return;
                 }
-
-                String cachePath = context.getExternalCacheDir() + "/Restore/";
+                String cachePath = cacheDir + "/Restore/";
                 if (new File(cachePath).exists()) {
                     FileUtils.deleteDirectory(new File(cachePath));
                 }
                 new File(cachePath).mkdir();
-                FileOutputStream zipCacheOutputStream = new FileOutputStream(new File(cachePath + "restore.zip"));
-
-                byte[] fileReader = new byte[1024];
-
-                while (true) {
-                    int read = zipFileInputStream.read(fileReader);
-
-                    if (read == -1) {
-                        break;
+                try (InputStream zipFileInputStream = contentResolver.openInputStream(zipFileUri)) {
+                    if (zipFileInputStream == null) {
+                        handler.post(() -> restoreSettingsListener.failed(context.getString(R.string.restore_settings_failed_cannot_get_file)));
+                        return;
                     }
-
-                    zipCacheOutputStream.write(fileReader, 0, read);
+                    try (FileOutputStream zipCacheOutputStream = new FileOutputStream(cachePath + "restore.zip")) {
+                        byte[] fileReader = new byte[8192];
+                        int read;
+                        while ((read = zipFileInputStream.read(fileReader)) != -1) {
+                            zipCacheOutputStream.write(fileReader, 0, read);
+                        }
+                    }
                 }
 
-                new ZipFile(cachePath + "restore.zip", "123321".toCharArray()).extractAll(cachePath);
+                try (ZipFile zipFile = new ZipFile(cachePath + "restore.zip", "123321".toCharArray())) {
+                    zipFile.extractAll(cachePath);
+                }
                 new File(cachePath + "restore.zip").delete();
                 File[] files = new File(cachePath).listFiles();
                 if (files == null || files.length <= 0) {

@@ -53,6 +53,7 @@ import eu.toldi.infinityforlemmy.broadcastreceivers.DownloadedMediaDeleteActionB
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
 import retrofit2.Response;
@@ -139,7 +140,7 @@ public class DownloadRedditVideoService extends Service {
 
             boolean separateDownloadFolder = sharedPreferences.getBoolean(SharedPreferencesUtils.SEPARATE_FOLDER_FOR_EACH_SUBREDDIT, false);
 
-            File externalCacheDirectory = getExternalCacheDir();
+            File externalCacheDirectory = Utils.getCacheDir(DownloadRedditVideoService.this);
             if (externalCacheDirectory != null) {
                 String destinationFileName = fileNameWithoutExtension + ".mp4";
 

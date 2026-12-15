@@ -748,6 +748,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     .setVisible(mPost.getAltText() != null && !mPost.getAltText().isEmpty());
 
             mMenu.findItem(R.id.action_comment_view_post_detail_fragment).setVisible(true);
+            mMenu.findItem(R.id.action_report_view_post_detail_fragment).setVisible(true);
+            mMenu.findItem(R.id.action_crosspost_view_post_detail_fragment).setVisible(true);
+            mMenu.findItem(R.id.action_add_to_post_filter_view_post_detail_fragment).setVisible(true);
             mMenu.findItem(R.id.action_sort_view_post_detail_fragment).setVisible(true);
 
             if (mAccessToken != null) {
