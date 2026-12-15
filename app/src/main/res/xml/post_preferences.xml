@@ -24,6 +24,12 @@
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
+        app:key="upvote_on_save"
+        app:title="@string/settings_upvote_on_save"
+        app:summary="@string/settings_upvote_on_save_summary" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="false"
         app:key="hide_post_type"
         app:title="@string/settings_hide_post_type" />
 

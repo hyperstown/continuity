@@ -158,6 +158,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
     private boolean mDoNotBlurNsfwInNsfwSubreddits;
     private boolean mNeedBlurSpoiler;
     private boolean mVoteButtonsOnTheRight;
+    private final boolean mUpvoteOnSave;
     private boolean mShowElapsedTime;
     private String mTimeFormatPattern;
     private boolean mShowAbsoluteNumberOfVotes;
@@ -314,6 +315,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         mDoNotBlurNsfwInNsfwSubreddits = nsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS, false);
         mNeedBlurSpoiler = nsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.BLUR_SPOILER_BASE, false);
         mVoteButtonsOnTheRight = sharedPreferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
+        mUpvoteOnSave = sharedPreferences.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false);
         mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
         mTimeFormatPattern = sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
         mShowAbsoluteNumberOfVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true);
@@ -1090,6 +1092,28 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         notifyItemChanged(0);
     }
 
+    /** Upvotes the post for the "upvote on save" setting, unless the reader has already voted on it. */
+    public void upvoteIfNotVoted() {
+        if (mPost == null || mAccessToken == null || mPost.isArchived() || mPost.getVoteType() != 0) return;
+        Post post = mPost;
+        post.setVoteType(1);
+        notifyItemChanged(0);
+        mPostDetailRecyclerViewAdapterCallback.updatePost(post);
+        VoteThing.votePost(mActivity, mRetrofit.getRetrofit(), mAccessToken, new VoteThing.VoteThingWithoutPositionListener() {
+            @Override
+            public void onVoteThingSuccess() {
+            }
+
+            @Override
+            public void onVoteThingFail() {
+                Toast.makeText(mActivity, R.string.vote_failed, Toast.LENGTH_SHORT).show();
+                post.setVoteType(0);
+                if (mPost == post) notifyItemChanged(0);
+                mPostDetailRecyclerViewAdapterCallback.updatePost(post);
+            }
+        }, post.getId(), Integer.parseInt(APIUtils.DIR_UPVOTE));
+    }
+
     public void setBlurNsfwAndDoNotBlurNsfwInNsfwSubreddits(boolean needBlurNsfw, boolean doNotBlurNsfwInNsfwSubreddits) {
         mNeedBlurNsfw = needBlurNsfw;
         mDoNotBlurNsfwInNsfwSubreddits = doNotBlurNsfwInNsfwSubreddits;
@@ -1661,6 +1685,9 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                                     PostDetailBaseViewHolder.this.saveButton.setIconResource(R.drawable.ic_bookmark_grey_24dp);
                                     Toast.makeText(mActivity, R.string.post_saved_success, Toast.LENGTH_SHORT).show();
                                     mPostDetailRecyclerViewAdapterCallback.updatePost(mPost);
+                                    if (mUpvoteOnSave) {
+                                        upvoteIfNotVoted();
+                                    }
                                 }
 
                                 @Override

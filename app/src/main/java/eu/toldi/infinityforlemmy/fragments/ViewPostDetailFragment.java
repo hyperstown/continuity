@@ -1047,6 +1047,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                         mPost.setSaved(true);
                                         item.setIcon(mSavedIcon);
                                         showMessage(R.string.post_saved_success);
+                                        if (mPostAdapter != null && mSharedPreferences.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false)) {
+                                            mPostAdapter.upvoteIfNotVoted();
+                                        }
                                     }
                                     EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
                                 }

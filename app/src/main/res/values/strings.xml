@@ -1496,4 +1496,6 @@
     <string name="login_application_denied">The instance\'s administrators denied your registration.</string>
     <string name="login_banned">This account is banned on the instance.</string>
     <string name="login_account_deleted">This account has been deleted.</string>
+    <string name="settings_upvote_on_save">Upvote posts when saving them</string>
+    <string name="settings_upvote_on_save_summary">Saving a post that you have not voted on also upvotes it</string>
 </resources>
