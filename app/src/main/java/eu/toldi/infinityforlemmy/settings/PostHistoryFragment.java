@@ -56,6 +56,24 @@ public class PostHistoryFragment extends Fragment {
     TextView hideReadPostsAutomaticallyTextView;
     @BindView(R.id.hide_read_posts_automatically_switch_post_history_fragment)
     MaterialSwitch hideReadPostsAutomaticallySwitch;
+    @BindView(R.id.hide_read_posts_automatically_in_communities_linear_layout_post_history_fragment)
+    LinearLayout hideReadPostsAutomaticallyInCommunitiesLinearLayout;
+    @BindView(R.id.hide_read_posts_automatically_in_communities_text_view_post_history_fragment)
+    TextView hideReadPostsAutomaticallyInCommunitiesTextView;
+    @BindView(R.id.hide_read_posts_automatically_in_communities_switch_post_history_fragment)
+    MaterialSwitch hideReadPostsAutomaticallyInCommunitiesSwitch;
+    @BindView(R.id.hide_read_posts_automatically_in_users_linear_layout_post_history_fragment)
+    LinearLayout hideReadPostsAutomaticallyInUsersLinearLayout;
+    @BindView(R.id.hide_read_posts_automatically_in_users_text_view_post_history_fragment)
+    TextView hideReadPostsAutomaticallyInUsersTextView;
+    @BindView(R.id.hide_read_posts_automatically_in_users_switch_post_history_fragment)
+    MaterialSwitch hideReadPostsAutomaticallyInUsersSwitch;
+    @BindView(R.id.hide_read_posts_automatically_in_search_linear_layout_post_history_fragment)
+    LinearLayout hideReadPostsAutomaticallyInSearchLinearLayout;
+    @BindView(R.id.hide_read_posts_automatically_in_search_text_view_post_history_fragment)
+    TextView hideReadPostsAutomaticallyInSearchTextView;
+    @BindView(R.id.hide_read_posts_automatically_in_search_switch_post_history_fragment)
+    MaterialSwitch hideReadPostsAutomaticallyInSearchSwitch;
     @BindView(R.id.dont_hide_saved_read_posts_automatically_linear_layout_post_history_fragment)
     LinearLayout dontHideSavedReadPostsAutomaticallyLinearLayout;
     @BindView(R.id.dont_hide_saved_read_posts_automatically_text_view_post_history_fragment)
@@ -116,13 +134,25 @@ public class PostHistoryFragment extends Fragment {
                 accountName + SharedPreferencesUtils.DONT_HIDE_SAVED_READ_POSTS, false));
         dontHideOwnReadPostsAutomaticallySwitch.setChecked(postHistorySharedPreferences.getBoolean(
                 accountName + SharedPreferencesUtils.DONT_HIDE_OWN_READ_POSTS, false));
+        hideReadPostsAutomaticallyInCommunitiesSwitch.setChecked(postHistorySharedPreferences.getBoolean(
+                accountName + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_COMMUNITIES_BASE, false));
+        hideReadPostsAutomaticallyInUsersSwitch.setChecked(postHistorySharedPreferences.getBoolean(
+                accountName + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_USERS_BASE, false));
+        hideReadPostsAutomaticallyInSearchSwitch.setChecked(postHistorySharedPreferences.getBoolean(
+                accountName + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_SEARCH_BASE, false));
 
         if (hideReadPostsAutomaticallySwitch.isChecked()) {
             dontHideSavedReadPostsAutomaticallyLinearLayout.setVisibility(View.VISIBLE);
             dontHideOwnReadPostsAutomaticallyLinearLayout.setVisibility(View.VISIBLE);
+            hideReadPostsAutomaticallyInCommunitiesLinearLayout.setVisibility(View.VISIBLE);
+            hideReadPostsAutomaticallyInUsersLinearLayout.setVisibility(View.VISIBLE);
+            hideReadPostsAutomaticallyInSearchLinearLayout.setVisibility(View.VISIBLE);
         } else {
             dontHideSavedReadPostsAutomaticallyLinearLayout.setVisibility(View.GONE);
             dontHideOwnReadPostsAutomaticallyLinearLayout.setVisibility(View.GONE);
+            hideReadPostsAutomaticallyInCommunitiesLinearLayout.setVisibility(View.GONE);
+            hideReadPostsAutomaticallyInUsersLinearLayout.setVisibility(View.GONE);
+            hideReadPostsAutomaticallyInSearchLinearLayout.setVisibility(View.GONE);
         }
 
         markPostsAsReadLinearLayout.setOnClickListener(view -> {
@@ -148,11 +178,26 @@ public class PostHistoryFragment extends Fragment {
             if (b) {
                 dontHideSavedReadPostsAutomaticallyLinearLayout.setVisibility(View.VISIBLE);
                 dontHideOwnReadPostsAutomaticallyLinearLayout.setVisibility(View.VISIBLE);
+                hideReadPostsAutomaticallyInCommunitiesLinearLayout.setVisibility(View.VISIBLE);
+                hideReadPostsAutomaticallyInUsersLinearLayout.setVisibility(View.VISIBLE);
+                hideReadPostsAutomaticallyInSearchLinearLayout.setVisibility(View.VISIBLE);
             } else {
                 dontHideSavedReadPostsAutomaticallyLinearLayout.setVisibility(View.GONE);
                 dontHideOwnReadPostsAutomaticallyLinearLayout.setVisibility(View.GONE);
+                hideReadPostsAutomaticallyInCommunitiesLinearLayout.setVisibility(View.GONE);
+                hideReadPostsAutomaticallyInUsersLinearLayout.setVisibility(View.GONE);
+                hideReadPostsAutomaticallyInSearchLinearLayout.setVisibility(View.GONE);
             }
         });
+
+        hideReadPostsAutomaticallyInCommunitiesLinearLayout.setOnClickListener(view -> hideReadPostsAutomaticallyInCommunitiesSwitch.performClick());
+        hideReadPostsAutomaticallyInCommunitiesSwitch.setOnCheckedChangeListener((compoundButton, b) -> postHistorySharedPreferences.edit().putBoolean(accountName + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_COMMUNITIES_BASE, b).apply());
+
+        hideReadPostsAutomaticallyInUsersLinearLayout.setOnClickListener(view -> hideReadPostsAutomaticallyInUsersSwitch.performClick());
+        hideReadPostsAutomaticallyInUsersSwitch.setOnCheckedChangeListener((compoundButton, b) -> postHistorySharedPreferences.edit().putBoolean(accountName + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_USERS_BASE, b).apply());
+
+        hideReadPostsAutomaticallyInSearchLinearLayout.setOnClickListener(view -> hideReadPostsAutomaticallyInSearchSwitch.performClick());
+        hideReadPostsAutomaticallyInSearchSwitch.setOnCheckedChangeListener((compoundButton, b) -> postHistorySharedPreferences.edit().putBoolean(accountName + SharedPreferencesUtils.HIDE_READ_POSTS_AUTOMATICALLY_IN_SEARCH_BASE, b).apply());
 
         dontHideSavedReadPostsAutomaticallyLinearLayout.setOnClickListener(view -> dontHideSavedReadPostsAutomaticallySwitch.performClick());
 
@@ -174,6 +219,9 @@ public class PostHistoryFragment extends Fragment {
         markPostsAsReadAfterVotingTextView.setTextColor(primaryTextColor);
         markPostsAsReadOnScrollTextView.setTextColor(primaryTextColor);
         hideReadPostsAutomaticallyTextView.setTextColor(primaryTextColor);
+        hideReadPostsAutomaticallyInCommunitiesTextView.setTextColor(primaryTextColor);
+        hideReadPostsAutomaticallyInUsersTextView.setTextColor(primaryTextColor);
+        hideReadPostsAutomaticallyInSearchTextView.setTextColor(primaryTextColor);
         dontHideSavedReadPostsAutomaticallyTextView.setTextColor(primaryTextColor);
         dontHideOwnReadPostsAutomaticallyTextView.setTextColor(primaryTextColor);
     }

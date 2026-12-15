@@ -1555,4 +1555,7 @@
     <string name="uploaded_media_empty">You have not uploaded any images</string>
     <string name="uploaded_media_failed">Could not load your uploads. Tap to retry.</string>
     <string name="uploaded_media_unsupported">This instance cannot list uploads. Lemmy 0.19.4 or later is needed.</string>
+    <string name="settings_hide_read_posts_automatically_in_communities_title">Also in communities</string>
+    <string name="settings_hide_read_posts_automatically_in_users_title">Also on profiles and saved or voted lists</string>
+    <string name="settings_hide_read_posts_automatically_in_search_title">Also in search results</string>
 </resources>
