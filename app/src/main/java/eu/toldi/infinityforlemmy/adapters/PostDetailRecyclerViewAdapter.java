@@ -21,6 +21,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -113,6 +114,7 @@ import eu.toldi.infinityforlemmy.videoautoplay.ExoPlayerViewHelper;
 import eu.toldi.infinityforlemmy.videoautoplay.Playable;
 import eu.toldi.infinityforlemmy.videoautoplay.ToroPlayer;
 import eu.toldi.infinityforlemmy.videoautoplay.ToroUtil;
+import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
 import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
 import eu.toldi.infinityforlemmy.videoautoplay.widget.Container;
 import io.noties.markwon.AbstractMarkwonPlugin;
@@ -159,6 +161,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
     private boolean mNeedBlurSpoiler;
     private boolean mVoteButtonsOnTheRight;
     private final boolean mUpvoteOnSave;
+    private final boolean mRememberMute;
     private boolean mShowElapsedTime;
     private String mTimeFormatPattern;
     private boolean mShowAbsoluteNumberOfVotes;
@@ -316,6 +319,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         mNeedBlurSpoiler = nsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.BLUR_SPOILER_BASE, false);
         mVoteButtonsOnTheRight = sharedPreferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
         mUpvoteOnSave = sharedPreferences.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false);
+        mRememberMute = sharedPreferences.getBoolean(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED, false);
         mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
         mTimeFormatPattern = sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
         mShowAbsoluteNumberOfVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true);
@@ -709,7 +713,10 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                     ((PostDetailBaseVideoAutoplayViewHolder) holder).aspectRatioFrameLayout.setAspectRatio(1);
                 }
                 if (!((PostDetailBaseVideoAutoplayViewHolder) holder).isManuallyPaused) {
-                    ((PostDetailBaseVideoAutoplayViewHolder) holder).setVolume((mMuteAutoplayingVideos || (mPost.isNSFW() && mMuteNSFWVideo)) ? 0f : 1f);
+                    Boolean rememberedMute = mRememberMute ? VideoMuteState.get() : null;
+                    ((PostDetailBaseVideoAutoplayViewHolder) holder).setVolume(rememberedMute != null
+                            ? (rememberedMute ? 0f : 1f)
+                            : (mMuteAutoplayingVideos || (mPost.isNSFW() && mMuteNSFWVideo)) ? 0f : 1f);
                 }
 
                 if (mPost.isRedgifs() && !mPost.isLoadVideoSuccess()) {
@@ -1915,6 +1922,9 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                         helper.setVolume(1f);
                         volume = 1f;
                     }
+                    if (mRememberMute) {
+                        VideoMuteState.set(volume == 0f);
+                    }
                 }
             });
 
@@ -2068,13 +2078,18 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                     helper.setVolume(volume);
                 } else {
                     helper.play();
+                    // Autoplaying videos keep the screen awake, as the full-screen player does.
+                    mActivity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 }
             }
         }
 
         @Override
         public void pause() {
-            if (helper != null) helper.pause();
+            if (helper != null) {
+                helper.pause();
+                mActivity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
         }
 
         @Override

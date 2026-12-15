@@ -142,6 +142,7 @@ import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
+import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
 import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
 import eu.toldi.infinityforlemmy.videoautoplay.media.VolumeInfo;
 import retrofit2.Retrofit;
@@ -236,7 +237,6 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
     private boolean savePostFeedScrolledPosition;
     private boolean rememberMutingOptionInPostFeed;
     private boolean swipeActionEnabled;
-    private Boolean masterMutingOption;
     private PostRecyclerViewAdapter mAdapter;
     private RecyclerView.SmoothScroller smoothScroller;
     private Window window;
@@ -1735,12 +1735,12 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
 
     @Nullable
     public Boolean getMasterMutingOption() {
-        return masterMutingOption;
+        return rememberMutingOptionInPostFeed ? VideoMuteState.get() : null;
     }
 
     public void videoAutoplayChangeMutingOption(boolean isMute) {
         if (rememberMutingOptionInPostFeed) {
-            masterMutingOption = isMute;
+            VideoMuteState.set(isMute);
         }
     }
 
@@ -2123,7 +2123,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
     public void onChangeRememberMutingOptionInPostFeedEvent(ChangeRememberMutingOptionInPostFeedEvent event) {
         rememberMutingOptionInPostFeed = event.rememberMutingOptionInPostFeedEvent;
         if (!event.rememberMutingOptionInPostFeedEvent) {
-            masterMutingOption = null;
+            VideoMuteState.clear();
         }
     }
 

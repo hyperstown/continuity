@@ -17,6 +17,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -3828,13 +3829,18 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     helper.setVolume(volume);
                 } else {
                     helper.play();
+                    // Autoplaying videos keep the screen awake, as the full-screen player does.
+                    mActivity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 }
             }
         }
 
         @Override
         public void pause() {
-            if (helper != null) helper.pause();
+            if (helper != null) {
+                helper.pause();
+                mActivity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
         }
 
         @Override
@@ -5610,13 +5616,18 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     helper.setVolume(volume);
                 } else {
                     helper.play();
+                    // Autoplaying videos keep the screen awake, as the full-screen player does.
+                    mActivity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 }
             }
         }
 
         @Override
         public void pause() {
-            if (helper != null) helper.pause();
+            if (helper != null) {
+                helper.pause();
+                mActivity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
         }
 
         @Override
@@ -6652,13 +6663,18 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     helper.setVolume(volume);
                 } else {
                     helper.play();
+                    // Autoplaying videos keep the screen awake, as the full-screen player does.
+                    mActivity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                 }
             }
         }
 
         @Override
         public void pause() {
-            if (helper != null) helper.pause();
+            if (helper != null) {
+                helper.pause();
+                mActivity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
         }
 
         @Override

@@ -861,6 +861,15 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     }
 
     @Override
+    public void finish() {
+        // Stop the sound as soon as the viewer starts closing rather than when it is destroyed.
+        if (player != null) {
+            player.stop();
+        }
+        super.finish();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         player.seekToDefaultPosition();
