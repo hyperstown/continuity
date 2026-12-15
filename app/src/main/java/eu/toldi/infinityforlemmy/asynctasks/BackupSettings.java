@@ -38,6 +38,7 @@ import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserData;
+import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -103,6 +104,8 @@ public class BackupSettings {
                     SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE);
             boolean userTags = saveSharedPreferencesToFile(context.getSharedPreferences(UserTags.PREFERENCES_FILE,
                     Context.MODE_PRIVATE), backupDir, UserTags.PREFERENCES_FILE);
+            boolean commentDrafts = saveSharedPreferencesToFile(context.getSharedPreferences(CommentDrafts.PREFERENCES_FILE,
+                    Context.MODE_PRIVATE), backupDir, CommentDrafts.PREFERENCES_FILE);
 
             List<SubscribedSubredditData> anonymousSubscribedSubredditsData = redditDataRoomDatabase.subscribedSubredditDao().getAllSubscribedSubredditsList("-");
             String anonymousSubscribedSubredditsDataJson = new Gson().toJson(anonymousSubscribedSubredditsData);
@@ -142,7 +145,7 @@ public class BackupSettings {
 
             handler.post(() -> {
                 boolean finalResult = res && res1 && res2 && res3 && res4 && res5 && res6 && res7 && res8
-                        && res9 && res10 && userTags && res11 && res12 && res13 && res14 && res15 && res16 && res17 && zipRes;
+                        && res9 && res10 && userTags && commentDrafts && res11 && res12 && res13 && res14 && res15 && res16 && res17 && zipRes;
                 if (finalResult) {
                     backupSettingsListener.success();
                 } else {

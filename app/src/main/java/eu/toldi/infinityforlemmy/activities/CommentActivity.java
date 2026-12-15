@@ -50,6 +50,7 @@ import eu.toldi.infinityforlemmy.adapters.MarkdownBottomBarRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UploadedImagesBottomSheetFragment;
+import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.SendComment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
@@ -118,6 +119,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
     private int postId;
 
     private Integer parentId = null;
+    private String draftKey;
     private int parentDepth;
     private int parentPosition;
     private boolean isSubmitting = false;
@@ -238,6 +240,17 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
         }
 
         setSupportActionBar(binding.commentToolbar);
+
+        draftKey = CommentDrafts.key(mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null),
+                sourceInstance.toString(), CommentDrafts.REPLY, parentId == null ? "post:" + postId : "comment:" + parentId);
+        if (savedInstanceState == null) {
+            String draft = CommentDrafts.load(this, draftKey);
+            if (draft != null && binding.commentCommentEditText.getText().toString().isEmpty()) {
+                binding.commentCommentEditText.setText(draft);
+                binding.commentCommentEditText.setSelection(draft.length());
+                Toast.makeText(this, R.string.comment_draft_restored, Toast.LENGTH_SHORT).show();
+            }
+        }
 
         if (savedInstanceState != null) {
             selectedAccount = savedInstanceState.getParcelable(SELECTED_ACCOUNT_STATE);
@@ -434,6 +447,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
                                 item.getIcon().setAlpha(255);
                             }
                             Toast.makeText(CommentActivity.this, R.string.send_comment_success, Toast.LENGTH_SHORT).show();
+                            CommentDrafts.delete(CommentActivity.this, draftKey);
                             Intent returnIntent = new Intent();
                             if (viewingAsAuthor) {
                                 returnIntent.putExtra(RETURN_EXTRA_COMMENT_DATA_KEY, comment);
@@ -483,6 +497,22 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
                 .show();
     }
 
+    private void promptSaveDraft(String text) {
+        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+                .setTitle(R.string.comment_draft_save_title)
+                .setMessage(R.string.comment_draft_save_detail)
+                .setPositiveButton(R.string.comment_draft_save, (dialogInterface, i) -> {
+                    CommentDrafts.save(this, draftKey, text);
+                    finish();
+                })
+                .setNegativeButton(R.string.comment_draft_discard, (dialogInterface, i) -> {
+                    CommentDrafts.delete(this, draftKey);
+                    finish();
+                })
+                .setNeutralButton(R.string.cancel, null)
+                .show();
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -517,10 +547,12 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
         if (isSubmitting) {
             promptAlertDialog(R.string.exit_when_submit, R.string.exit_when_edit_comment_detail);
         } else {
-            if (binding.commentCommentEditText.getText().toString().equals("")) {
+            String text = binding.commentCommentEditText.getText().toString();
+            if (text.trim().isEmpty()) {
+                CommentDrafts.delete(this, draftKey);
                 finish();
             } else {
-                promptAlertDialog(R.string.discard, R.string.discard_detail);
+                promptSaveDraft(text);
             }
         }
     }

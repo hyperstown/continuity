@@ -39,6 +39,7 @@ import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserData;
+import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -122,6 +123,9 @@ public class RestoreSettings {
                                     result = result & importSharedPreferencsFromFile(bottomAppBarSharedPreferences, f.toString());
                                 } else if (f.getName().startsWith(SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE)) {
                                     result = result & importSharedPreferencsFromFile(postHistorySharedPreferences, f.toString());
+                                } else if (f.getName().startsWith(CommentDrafts.PREFERENCES_FILE)) {
+                                    result = result & importSharedPreferencsFromFile(context.getSharedPreferences(
+                                            CommentDrafts.PREFERENCES_FILE, Context.MODE_PRIVATE), f.toString());
                                 } else if (f.getName().startsWith(UserTags.PREFERENCES_FILE)) {
                                     result = result & importSharedPreferencsFromFile(context.getSharedPreferences(
                                             UserTags.PREFERENCES_FILE, Context.MODE_PRIVATE), f.toString());

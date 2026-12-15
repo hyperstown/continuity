@@ -41,6 +41,7 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.UploadImageEnabledActivity;
 import eu.toldi.infinityforlemmy.UploadedImage;
@@ -101,6 +102,7 @@ public class EditCommentActivity extends BaseActivity implements UploadImageEnab
     private int mCommentId;
     private String mAccessToken;
     private String mCommentContent;
+    private String draftKey;
     private boolean isSubmitting = false;
     private Uri capturedImageUri;
     private ArrayList<UploadedImage> uploadedImages = new ArrayList<>();
@@ -135,6 +137,16 @@ public class EditCommentActivity extends BaseActivity implements UploadImageEnab
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
         mCommentContent = getIntent().getStringExtra(EXTRA_CONTENT);
         contentEditText.setText(mCommentContent);
+        draftKey = CommentDrafts.key(mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null),
+                mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, retrofit.getBaseURL()),
+                CommentDrafts.EDIT, "comment:" + mCommentId);
+        if (savedInstanceState == null) {
+            String draft = CommentDrafts.load(this, draftKey);
+            if (draft != null && !draft.equals(mCommentContent)) {
+                contentEditText.setText(draft);
+                Toast.makeText(this, R.string.comment_draft_restored, Toast.LENGTH_SHORT).show();
+            }
+        }
 
         if (savedInstanceState != null) {
             uploadedImages = savedInstanceState.getParcelableArrayList(UPLOADED_IMAGES_STATE);
@@ -234,6 +246,7 @@ public class EditCommentActivity extends BaseActivity implements UploadImageEnab
                             isSubmitting = false;
                             if (response.isSuccessful()) {
                                 Toast.makeText(EditCommentActivity.this, R.string.edit_success, Toast.LENGTH_SHORT).show();
+                                CommentDrafts.delete(EditCommentActivity.this, draftKey);
 
                                 Intent returnIntent = new Intent();
                                 returnIntent.putExtra(EXTRA_EDITED_COMMENT_CONTENT, Utils.modifyMarkdown(content));
@@ -297,10 +310,24 @@ public class EditCommentActivity extends BaseActivity implements UploadImageEnab
         if (isSubmitting) {
             promptAlertDialog(R.string.exit_when_submit, R.string.exit_when_edit_comment_detail);
         } else {
-            if (contentEditText.getText().toString().equals(mCommentContent)) {
+            String text = contentEditText.getText().toString();
+            if (text.equals(mCommentContent) || text.trim().isEmpty()) {
+                CommentDrafts.delete(this, draftKey);
                 finish();
             } else {
-                promptAlertDialog(R.string.discard, R.string.discard_detail);
+                new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+                        .setTitle(R.string.comment_draft_save_title)
+                        .setMessage(R.string.comment_draft_save_detail)
+                        .setPositiveButton(R.string.comment_draft_save, (dialogInterface, i) -> {
+                            CommentDrafts.save(this, draftKey, text);
+                            finish();
+                        })
+                        .setNegativeButton(R.string.comment_draft_discard, (dialogInterface, i) -> {
+                            CommentDrafts.delete(this, draftKey);
+                            finish();
+                        })
+                        .setNeutralButton(R.string.cancel, null)
+                        .show();
             }
         }
     }
