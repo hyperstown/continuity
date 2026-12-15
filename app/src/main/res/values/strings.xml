@@ -1523,4 +1523,6 @@
     <string name="moderation_applications">Registration applications</string>
     <string name="application_approve">Approve</string>
     <string name="application_deny">Deny</string>
+    <string name="settings_highlight_new_comments">Highlight new comments</string>
+    <string name="settings_highlight_new_comments_summary">Tint comments posted since you last opened the post</string>
 </resources>

@@ -22,6 +22,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.ColorUtils;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
@@ -115,6 +116,9 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
     private RequestManager mGlide;
     private RecyclerView.RecycledViewPool recycledViewPool;
     private Integer mSingleCommentId;
+    /** Comments published after this time are new since the reader's previous visit. 0 turns highlighting off. */
+    private long mNewCommentsSince;
+    private int mNewCommentBackgroundColor;
     private boolean mIsSingleCommentThreadMode;
     private boolean mVoteButtonsOnTheRight;
     private boolean mShowElapsedTime;
@@ -268,6 +272,7 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
 
         mColorPrimaryLightTheme = customThemeWrapper.getColorPrimaryLightTheme();
         mColorAccent = customThemeWrapper.getColorAccent();
+        mNewCommentBackgroundColor = ColorUtils.blendARGB(customThemeWrapper.getCommentBackgroundColor(), mColorAccent, 0.15f);
         mCircularProgressBarBackgroundColor = customThemeWrapper.getCircularProgressBarBackground();
         mPrimaryTextColor = customThemeWrapper.getPrimaryTextColor();
         mDividerColor = customThemeWrapper.getDividerColor();
@@ -385,6 +390,8 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
             if (comment != null) {
                 if (mIsSingleCommentThreadMode && comment.getId() == mSingleCommentId) {
                     holder.itemView.setBackgroundColor(mSingleCommentThreadBackgroundColor);
+                } else if (isNewSinceLastVisit(comment)) {
+                    holder.itemView.setBackgroundColor(mNewCommentBackgroundColor);
                 }
                 String authorDisplayName = (mShowUserDisplayName) ? comment.getAuthorName() : comment.getAuthor().getUsername();
                 String authorInstance = (mHideUserInstance) ? "" : "@" + comment.getAuthor().getQualifiedName().split(Pattern.quote("@"))[1];
@@ -1137,6 +1144,15 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
 
     public int getSearchCommentIndex() {
         return mSearchCommentIndex;
+    }
+
+    public void setNewCommentsSince(long since) {
+        mNewCommentsSince = since;
+    }
+
+    private boolean isNewSinceLastVisit(Comment comment) {
+        return mNewCommentsSince > 0 && comment.getCommentTimeMillis() > mNewCommentsSince
+                && !comment.getAuthorQualifiedName().equals(mAccountQualifiedName);
     }
 
     public void highlightSearchResult(int searchCommentIndex) {

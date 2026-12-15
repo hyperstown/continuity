@@ -97,6 +97,7 @@ import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.FetchComment;
 import eu.toldi.infinityforlemmy.comment.FetchRemovedComment;
 import eu.toldi.infinityforlemmy.comment.FetchRemovedCommentReveddit;
+import eu.toldi.infinityforlemmy.comment.PostVisits;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
 import eu.toldi.infinityforlemmy.commentfilter.FetchCommentFilter;
 import eu.toldi.infinityforlemmy.community.BlockCommunity;
@@ -214,6 +215,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     boolean isRefreshing = false;
     @State
     boolean isSingleCommentThreadMode = false;
+    /** The previous visit's time for new-comment highlighting, recorded once per visit. -1 until known. */
+    @State
+    long newCommentsSince = -1;
     @State
     ArrayList<Comment> comments;
     @State
@@ -642,6 +646,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                             return sortType;
                         }
                     });
+            highlightNewComments();
             if (mCommentsRecyclerView != null) {
                 mRecyclerView.setAdapter(mPostAdapter);
                 mCommentsRecyclerView.setAdapter(mCommentsAdapter);
@@ -1318,6 +1323,19 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
     }
 
+    /** Highlights comments posted since the reader last opened this post, when the setting is on. */
+    private void highlightNewComments() {
+        if (mCommentsAdapter == null || mPost == null) return;
+        if (newCommentsSince < 0) {
+            newCommentsSince = PostVisits.visit(activity, mAccountQualifiedName,
+                    mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, mRetrofit.getBaseURL()),
+                    mPost.getId(), System.currentTimeMillis());
+        }
+        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.HIGHLIGHT_NEW_COMMENTS, true)) {
+            mCommentsAdapter.setNewCommentsSince(newCommentsSince);
+        }
+    }
+
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
@@ -1414,6 +1432,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                                 return sortType;
                                             }
                                         });
+                                highlightNewComments();
                                 if (mCommentsRecyclerView != null) {
                                     mRecyclerView.setAdapter(mPostAdapter);
                                     mCommentsRecyclerView.setAdapter(mCommentsAdapter);

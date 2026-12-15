@@ -42,6 +42,7 @@ public class SharedPreferencesUtils {
     public static final String DISABLE_IMMERSIVE_INTERFACE_IN_LANDSCAPE_MODE = "disable_immersive_interface_in_landscape_mode";
     public static final String BOTTOM_APP_BAR_KEY = "bottom_app_bar";
     public static final String UPVOTE_ON_SAVE = "upvote_on_save";
+    public static final String HIGHLIGHT_NEW_COMMENTS = "highlight_new_comments";
     public static final String PROXY_SHARED_PREFERENCES_FILE = "eu.toldi.infinityforlemmy.proxy";
     public static final String PROXY_ENABLED = "proxy_enabled";
     public static final String PROXY_TYPE = "proxy_type";

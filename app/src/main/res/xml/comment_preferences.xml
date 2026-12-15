@@ -3,6 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="true"
+        app:key="highlight_new_comments"
+        app:summary="@string/settings_highlight_new_comments_summary"
+        app:title="@string/settings_highlight_new_comments" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="show_top_level_comments_first"
         app:title="@string/settings_show_top_level_comments_first_title" />
