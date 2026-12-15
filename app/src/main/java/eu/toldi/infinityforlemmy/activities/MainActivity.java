@@ -363,6 +363,7 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
         } else {
             mMessageFullname = getIntent().getIntExtra(EXTRA_MESSSAGE_FULLNAME, 0);
             mNewAccountName = getIntent().getStringExtra(EXTRA_NEW_ACCOUNT_NAME);
+            inboxCount = SharedPreferencesUtils.inboxCount(mCurrentAccountSharedPreferences);
         }
 
 
@@ -636,6 +637,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
 
             if (optionCount == 2) {
                 navigationWrapper.bindOptionDrawableResource(getBottomAppBarOptionDrawableResource(option1), getBottomAppBarOptionDrawableResource(option2));
+                navigationWrapper.bindOptions(option1, option2);
+                showInboxBadge();
 
                 if (navigationWrapper.navigationRailView == null) {
                     navigationWrapper.option2BottomAppBar.setOnClickListener(view -> {
@@ -665,6 +668,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                 navigationWrapper.bindOptionDrawableResource(getBottomAppBarOptionDrawableResource(option1),
                         getBottomAppBarOptionDrawableResource(option2), getBottomAppBarOptionDrawableResource(option3),
                         getBottomAppBarOptionDrawableResource(option4));
+                navigationWrapper.bindOptions(option1, option2, option3, option4);
+                showInboxBadge();
 
                 if (navigationWrapper.navigationRailView == null) {
                     navigationWrapper.option1BottomAppBar.setOnClickListener(view -> {
@@ -1129,9 +1134,11 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                 @Override
                 public void onFetchUserUnreadCountSuccess(int inboxCount) {
                     MainActivity.this.inboxCount = inboxCount;
+                    SharedPreferencesUtils.storeInboxCount(mCurrentAccountSharedPreferences, inboxCount);
                     if (adapter != null) {
                         adapter.setInboxCount(inboxCount);
                     }
+                    showInboxBadge();
                 }
 
                 @Override
@@ -1404,8 +1411,18 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
 
     @Subscribe
     public void onChangeInboxCountEvent(ChangeInboxCountEvent event) {
+        // The sender has already applied the change to the stored count.
+        inboxCount = SharedPreferencesUtils.inboxCount(mCurrentAccountSharedPreferences);
         if (adapter != null) {
-            adapter.setInboxCount(event.inboxCount);
+            adapter.setInboxCount(inboxCount);
+        }
+        showInboxBadge();
+    }
+
+    private void showInboxBadge() {
+        if (navigationWrapper != null) {
+            navigationWrapper.setInboxCount(this, mAccessToken == null ? 0 : inboxCount,
+                    mCustomThemeWrapper.getColorAccent(), mCustomThemeWrapper.getButtonTextColor());
         }
     }
 

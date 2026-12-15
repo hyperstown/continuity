@@ -98,6 +98,7 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.UserThingSortTypeBottomShe
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.NavigationWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
+import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent;
 import eu.toldi.infinityforlemmy.events.GoBackToMainPageEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
@@ -796,6 +797,8 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
 
             if (optionCount == 2) {
                 navigationWrapper.bindOptionDrawableResource(getBottomAppBarOptionDrawableResource(option1), getBottomAppBarOptionDrawableResource(option2));
+                navigationWrapper.bindOptions(option1, option2);
+                showInboxBadge();
 
                 if (navigationWrapper.navigationRailView == null) {
                     navigationWrapper.option2BottomAppBar.setOnClickListener(view -> {
@@ -825,6 +828,8 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                 navigationWrapper.bindOptionDrawableResource(getBottomAppBarOptionDrawableResource(option1),
                         getBottomAppBarOptionDrawableResource(option2), getBottomAppBarOptionDrawableResource(option3),
                         getBottomAppBarOptionDrawableResource(option4));
+                navigationWrapper.bindOptions(option1, option2, option3, option4);
+                showInboxBadge();
 
                 if (navigationWrapper.navigationRailView == null) {
                     navigationWrapper.option1BottomAppBar.setOnClickListener(view -> {
@@ -1689,6 +1694,19 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
         if (showBottomAppBar && !lockBottomAppBar) {
             navigationWrapper.hideNavigation();
         }
+    }
+
+    @Subscribe
+    public void onChangeInboxCountEvent(ChangeInboxCountEvent event) {
+        showInboxBadge();
+    }
+
+    /** Shows the current account's stored unread count on the Inbox option. */
+    private void showInboxBadge() {
+        if (navigationWrapper == null) return;
+        int count = SharedPreferencesUtils.inboxCount(mCurrentAccountSharedPreferences);
+        navigationWrapper.setInboxCount(this, mAccessToken == null ? 0 : count,
+                mCustomThemeWrapper.getColorAccent(), mCustomThemeWrapper.getButtonTextColor());
     }
 
     @Subscribe

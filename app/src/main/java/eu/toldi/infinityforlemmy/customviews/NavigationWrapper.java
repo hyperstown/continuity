@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.customviews;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -11,11 +12,14 @@ import android.widget.LinearLayout;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.core.view.MenuItemCompat;
 
+import com.google.android.material.badge.BadgeDrawable;
+import com.google.android.material.badge.BadgeUtils;
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.navigationrail.NavigationRailView;
 
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class NavigationWrapper {
     public BottomAppBar bottomAppBar;
@@ -27,6 +31,12 @@ public class NavigationWrapper {
 
     public NavigationRailView navigationRailView;
     public FloatingActionButton floatingActionButton;
+
+    /** The option shown in each slot, as bound by {@link #bindOptions}. Main and other screens share the Inbox value. */
+    private int[] options = new int[0];
+    private int inboxCount;
+    private BadgeDrawable badge;
+    private View badgeAnchor;
 
     public NavigationWrapper(BottomAppBar bottomAppBar, LinearLayout linearLayoutBottomAppBar,
                              ImageView option1BottomAppBar, ImageView option2BottomAppBar,
@@ -135,5 +145,64 @@ public class NavigationWrapper {
         if (navigationRailView == null) {
             floatingActionButton.hide();
         }
+    }
+
+    /** Records which option each visible slot shows, in the order passed to {@link #bindOptionDrawableResource}. */
+    public void bindOptions(int... options) {
+        this.options = options.clone();
+    }
+
+    /**
+     * Shows the unread inbox count on the Inbox option, if one is bound. A negative value is a change to the
+     * current count, as sent when a single message is read.
+     */
+    @SuppressLint("UnsafeOptInUsageError")
+    public void setInboxCount(Context context, int count, int backgroundColor, int textColor) {
+        inboxCount = count < 0 ? Math.max(0, inboxCount + count) : count;
+        int slot = -1;
+        for (int i = 0; i < options.length; i++) {
+            if (options[i] == SharedPreferencesUtils.MAIN_ACTIVITY_BOTTOM_APP_BAR_OPTION_INBOX) {
+                slot = i;
+                break;
+            }
+        }
+        if (navigationRailView != null) {
+            int[] items = {R.id.navigation_rail_option_1, R.id.navigation_rail_option_2,
+                    R.id.navigation_rail_option_3, R.id.navigation_rail_option_4};
+            for (int item : items) navigationRailView.removeBadge(item);
+            if (slot >= 0 && inboxCount > 0) {
+                BadgeDrawable railBadge = navigationRailView.getOrCreateBadge(items[slot]);
+                railBadge.setNumber(inboxCount);
+                railBadge.setBackgroundColor(backgroundColor);
+                railBadge.setBadgeTextColor(textColor);
+            }
+            return;
+        }
+        if (badge != null && badgeAnchor != null) {
+            BadgeUtils.detachBadgeDrawable(badge, badgeAnchor);
+            badge = null;
+            badgeAnchor = null;
+        }
+        if (slot < 0 || inboxCount <= 0) return;
+        // With two options the bar shows only the second and fourth slots.
+        ImageView[] anchors = options.length == 2
+                ? new ImageView[]{option2BottomAppBar, option4BottomAppBar}
+                : new ImageView[]{option1BottomAppBar, option2BottomAppBar, option3BottomAppBar, option4BottomAppBar};
+        ImageView anchor = anchors[slot];
+        BadgeDrawable drawable = BadgeDrawable.create(context);
+        drawable.setNumber(inboxCount);
+        drawable.setBackgroundColor(backgroundColor);
+        drawable.setBadgeTextColor(textColor);
+        badge = drawable;
+        badgeAnchor = anchor;
+        anchor.post(() -> {
+            if (badge != drawable) return;
+            drawable.setHorizontalOffset(anchor.getWidth() / 4);
+            BadgeUtils.attachBadgeDrawable(drawable, anchor);
+        });
+    }
+
+    public int getInboxCount() {
+        return inboxCount;
     }
 }

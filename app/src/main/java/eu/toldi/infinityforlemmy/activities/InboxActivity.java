@@ -285,6 +285,7 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
                         if (sectionsPagerAdapter != null) {
                             sectionsPagerAdapter.readAllMessages();
                         }
+                        SharedPreferencesUtils.changeInboxCount(mCurrentAccountSharedPreferences, 0);
                         EventBus.getDefault().post(new ChangeInboxCountEvent(0));
                     }
 

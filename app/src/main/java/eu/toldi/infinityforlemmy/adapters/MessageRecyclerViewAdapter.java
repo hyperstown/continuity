@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.adapters;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
@@ -36,6 +37,7 @@ import eu.toldi.infinityforlemmy.markdown.SuperscriptPlugin;
 import eu.toldi.infinityforlemmy.message.CommentInteraction;
 import eu.toldi.infinityforlemmy.message.FetchMessage;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
@@ -198,6 +200,8 @@ public class MessageRecyclerViewAdapter extends PagedListAdapter<CommentInteract
                                     @Override
                                     public void readSuccess() {
                                         message.markAsRead();
+                                        SharedPreferencesUtils.changeInboxCount(mActivity.getSharedPreferences(
+                                                SharedPreferencesUtils.CURRENT_ACCOUNT_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE), -1);
                                         EventBus.getDefault().post(new ChangeInboxCountEvent(-1));
                                     }
 
