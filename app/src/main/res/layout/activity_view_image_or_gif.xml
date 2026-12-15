@@ -70,6 +70,7 @@
 
             <ImageView
                 android:id="@+id/download_image_view_view_image_or_gif_activity"
+                android:contentDescription="@string/content_description_download"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
@@ -78,6 +79,7 @@
 
             <ImageView
                 android:id="@+id/share_image_view_view_image_or_gif_activity"
+                android:contentDescription="@string/content_description_share"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:padding="16dp"
@@ -86,6 +88,7 @@
 
             <ImageView
                 android:id="@+id/wallpaper_image_view_view_image_or_gif_activity"
+                android:contentDescription="@string/content_description_set_as_wallpaper"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="16dp"

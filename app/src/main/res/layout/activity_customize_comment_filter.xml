@@ -110,6 +110,7 @@
 
                 <ImageView
                     android:id="@+id/add_users_image_view_customize_comment_filter_activity"
+                    android:contentDescription="@string/content_description_comment_filter_add_user"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"

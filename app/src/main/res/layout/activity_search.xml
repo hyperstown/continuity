@@ -41,6 +41,7 @@
 
                 <ImageView
                     android:id="@+id/clear_search_edit_view_search_activity"
+                    android:contentDescription="@string/content_description_delete_texts"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="8dp"
@@ -51,6 +52,7 @@
 
                 <ImageView
                     android:id="@+id/link_handler_image_view_search_activity"
+                    android:contentDescription="@string/content_description_handle_link"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:padding="8dp"

@@ -150,6 +150,7 @@
 
             <ImageView
                 android:id="@+id/subscriptions_bottom_app_bar_theme_preview_activity"
+                android:contentDescription="@string/content_description_bottom_navigation_bar_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -161,6 +162,7 @@
 
             <ImageView
                 android:id="@+id/multi_reddit_bottom_app_bar_theme_preview_activity"
+                android:contentDescription="@string/content_description_bottom_navigation_bar_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -178,6 +180,7 @@
 
             <ImageView
                 android:id="@+id/message_bottom_app_bar_theme_preview_activity"
+                android:contentDescription="@string/content_description_bottom_navigation_bar_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -189,6 +192,7 @@
 
             <ImageView
                 android:id="@+id/profile_bottom_app_bar_theme_preview_activity"
+                android:contentDescription="@string/content_description_bottom_navigation_bar_button"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -205,6 +209,7 @@
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fab_theme_preview_activity"
+        android:contentDescription="@string/content_description_fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="@dimen/fab_margin"

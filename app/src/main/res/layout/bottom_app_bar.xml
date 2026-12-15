@@ -17,6 +17,7 @@
 
         <ImageView
             android:id="@+id/option_1_bottom_app_bar"
+            android:contentDescription="@null"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -27,6 +28,7 @@
 
         <ImageView
             android:id="@+id/option_2_bottom_app_bar"
+            android:contentDescription="@null"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -43,6 +45,7 @@
 
         <ImageView
             android:id="@+id/option_3_bottom_app_bar"
+            android:contentDescription="@null"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -53,6 +56,7 @@
 
         <ImageView
             android:id="@+id/option_4_bottom_app_bar"
+            android:contentDescription="@null"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"

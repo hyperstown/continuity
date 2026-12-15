@@ -210,6 +210,7 @@
 
                 <ImageView
                     android:id="@+id/play_button_image_view_submit_crosspost_activity"
+                    android:contentDescription="@string/content_description_video_indicator"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_margin="16dp"

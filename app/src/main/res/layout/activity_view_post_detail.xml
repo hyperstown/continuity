@@ -87,6 +87,7 @@
 
             <ImageView
                 android:id="@+id/previous_result_image_view_view_post_detail_activity"
+                android:contentDescription="@string/content_description_previous_result"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
@@ -98,6 +99,7 @@
 
             <ImageView
                 android:id="@+id/next_result_image_view_view_post_detail_activity"
+                android:contentDescription="@string/content_description_next_result"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
@@ -109,6 +111,7 @@
 
             <ImageView
                 android:id="@+id/close_search_panel_image_view_view_post_detail_activity"
+                android:contentDescription="@string/content_description_close_search_panel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
