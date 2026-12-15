@@ -72,11 +72,12 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.EditProfileActivity"
-            android:label="@string/edit_profile_activity_label"
+            android:name=".activities.AccountSettingsActivity"
+            android:exported="false"
+            android:label="@string/account_settings"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable"
-            android:windowSoftInputMode="adjustPan" />
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.WikiActivity"
             android:label="@string/wiki_activity_label"
@@ -542,12 +543,6 @@
             android:enabled="true"
             android:foregroundServiceType="dataSync"
             android:exported="false" />
-        <service
-            android:name=".services.EditProfileService"
-            android:enabled="true"
-            android:foregroundServiceType="dataSync"
-            android:exported="false" />
-
         <receiver android:name=".broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver" />
     </application>
 

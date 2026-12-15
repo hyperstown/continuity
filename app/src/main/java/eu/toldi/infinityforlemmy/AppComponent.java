@@ -23,7 +23,7 @@ import eu.toldi.infinityforlemmy.activities.CustomizeThemeActivity;
 import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
 import eu.toldi.infinityforlemmy.activities.EditMultiRedditActivity;
 import eu.toldi.infinityforlemmy.activities.EditPostActivity;
-import eu.toldi.infinityforlemmy.activities.EditProfileActivity;
+import eu.toldi.infinityforlemmy.activities.AccountSettingsActivity;
 import eu.toldi.infinityforlemmy.activities.FetchRandomSubredditOrPostActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.FullMarkdownActivity;
@@ -94,7 +94,6 @@ import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryImageOrGifFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryVideoFragment;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
 import eu.toldi.infinityforlemmy.services.DownloadRedditVideoService;
-import eu.toldi.infinityforlemmy.services.EditProfileService;
 import eu.toldi.infinityforlemmy.services.SubmitPostService;
 import eu.toldi.infinityforlemmy.settings.AdvancedPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.CommentPreferenceFragment;
@@ -299,9 +298,8 @@ public interface AppComponent {
 
     void inject(Infinity infinity);
 
-    void inject(EditProfileService editProfileService);
 
-    void inject(EditProfileActivity editProfileActivity);
+    void inject(AccountSettingsActivity accountSettingsActivity);
 
     void inject(FontPreferenceFragment fontPreferenceFragment);
 

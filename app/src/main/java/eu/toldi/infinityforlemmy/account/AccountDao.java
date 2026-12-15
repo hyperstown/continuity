@@ -49,6 +49,9 @@ public interface AccountDao {
     @Query("UPDATE accounts SET profile_image_url = :profileImageUrl, banner_image_url = :bannerImageUrl WHERE username = :username")
     void updateAccountInfo(String username, String profileImageUrl, String bannerImageUrl);
 
+    @Query("UPDATE accounts SET display_name = :displayName, profile_image_url = :profileImageUrl, banner_image_url = :bannerImageUrl WHERE username = :username")
+    void updateProfile(String username, String displayName, String profileImageUrl, String bannerImageUrl);
+
     @Query("SELECT * FROM accounts WHERE is_current_user = 0 AND username != '-' ORDER BY username COLLATE NOCASE ASC")
     LiveData<List<Account>> getAccountsExceptCurrentAccountLiveData();
 

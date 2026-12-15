@@ -1348,7 +1348,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                     .show();
             return true;
         } else if (itemId == R.id.action_edit_profile_view_user_detail_activity) {
-            startActivity(new Intent(this, EditProfileActivity.class));
+            startActivity(new Intent(this, AccountSettingsActivity.class));
             return true;
         } else if (itemId == R.id.action_unblock_user_view_user_detail_activity) {
             if (mAccessToken == null) {

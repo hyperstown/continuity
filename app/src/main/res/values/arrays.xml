@@ -746,4 +746,30 @@
         <item>Post purges</item>
         <item>Comment purges</item>
     </string-array>
+    <string-array name="account_settings_sort_labels">
+        <item>Active</item>
+        <item>Hot</item>
+        <item>New</item>
+        <item>Old</item>
+        <item>Scaled</item>
+        <item>Controversial</item>
+        <item>Most comments</item>
+        <item>New comments</item>
+        <item>Top hour</item>
+        <item>Top 6 hours</item>
+        <item>Top 12 hours</item>
+        <item>Top day</item>
+        <item>Top week</item>
+        <item>Top month</item>
+        <item>Top 3 months</item>
+        <item>Top 6 months</item>
+        <item>Top 9 months</item>
+        <item>Top year</item>
+        <item>Top all time</item>
+    </string-array>
+    <string-array name="account_settings_listing_labels">
+        <item>All</item>
+        <item>Local</item>
+        <item>Subscribed</item>
+    </string-array>
 </resources>

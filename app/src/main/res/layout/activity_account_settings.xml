@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.AccountSettingsActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/AppTheme.AppBarOverlay">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="?attr/actionBarSize"
+            app:layout_scrollFlags="scroll|enterAlways"
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:popupTheme="@style/AppTheme.PopupOverlay" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="32dp">
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:accessibilityLiveRegion="polite"
+                android:fontFamily="?attr/font_family"
+                android:gravity="center"
+                android:padding="24dp"
+                android:textSize="?attr/font_16"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/form"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/banner"
+                        android:layout_width="match_parent"
+                        android:layout_height="160dp"
+                        android:background="?attr/colorControlHighlight"
+                        android:contentDescription="@string/account_settings_banner"
+                        android:focusable="true"
+                        android:clickable="true"
+                        android:scaleType="centerCrop" />
+
+                    <ImageView
+                        android:id="@+id/avatar"
+                        android:layout_width="80dp"
+                        android:layout_height="80dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="120dp"
+                        android:background="@drawable/ic_dot_outline"
+                        android:clickable="true"
+                        android:contentDescription="@string/account_settings_avatar"
+                        android:elevation="4dp"
+                        android:focusable="true"
+                        android:padding="2dp"
+                        android:scaleType="centerCrop" />
+
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/image_hint"
+                    style="@style/AccountSettingsHint"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/account_settings_image_hint" />
+
+                <TextView
+                    android:id="@+id/profile_header"
+                    style="@style/AccountSettingsHeader"
+                    android:text="@string/account_settings_profile" />
+
+                <EditText
+                    android:id="@+id/display_name"
+                    style="@style/AccountSettingsField"
+                    android:hint="@string/display_name_text"
+                    android:importantForAutofill="no"
+                    android:inputType="textPersonName" />
+
+                <EditText
+                    android:id="@+id/bio"
+                    style="@style/AccountSettingsField"
+                    android:gravity="top"
+                    android:hint="@string/account_settings_bio"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="3" />
+
+                <EditText
+                    android:id="@+id/matrix"
+                    style="@style/AccountSettingsField"
+                    android:hint="@string/account_settings_matrix"
+                    android:importantForAutofill="no"
+                    android:inputType="text" />
+
+                <EditText
+                    android:id="@+id/email"
+                    style="@style/AccountSettingsField"
+                    android:autofillHints="emailAddress"
+                    android:hint="@string/account_settings_email"
+                    android:inputType="textEmailAddress" />
+
+                <TextView
+                    android:id="@+id/email_status"
+                    style="@style/AccountSettingsHint" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/bot_account"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_bot_account" />
+
+                <TextView
+                    android:id="@+id/content_header"
+                    style="@style/AccountSettingsHeader"
+                    android:text="@string/account_settings_content" />
+
+                <TextView
+                    android:id="@+id/content_hint"
+                    style="@style/AccountSettingsHint"
+                    android:text="@string/account_settings_content_hint" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/show_nsfw"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_show_nsfw" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/blur_nsfw"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_blur_nsfw" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/show_bot_accounts"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_show_bots" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/show_read_posts"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_show_read_posts" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/show_scores"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_show_scores" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/show_avatars"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_show_avatars" />
+
+                <TextView
+                    android:id="@+id/languages"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_languages" />
+
+                <TextView
+                    android:id="@+id/defaults_header"
+                    style="@style/AccountSettingsHeader"
+                    android:text="@string/account_settings_defaults" />
+
+                <TextView
+                    android:id="@+id/defaults_hint"
+                    style="@style/AccountSettingsHint"
+                    android:text="@string/account_settings_defaults_hint" />
+
+                <TextView
+                    android:id="@+id/sort_label"
+                    style="@style/AccountSettingsHint"
+                    android:layout_marginTop="8dp"
+                    android:labelFor="@id/sort_type"
+                    android:text="@string/account_settings_sort" />
+
+                <Spinner
+                    android:id="@+id/sort_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/listing_label"
+                    style="@style/AccountSettingsHint"
+                    android:labelFor="@id/listing_type"
+                    android:text="@string/account_settings_listing" />
+
+                <Spinner
+                    android:id="@+id/listing_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/notifications_header"
+                    style="@style/AccountSettingsHeader"
+                    android:text="@string/account_settings_notifications" />
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/email_notifications"
+                    style="@style/AccountSettingsSwitch"
+                    android:text="@string/account_settings_email_notifications" />
+
+                <TextView
+                    android:id="@+id/security_header"
+                    style="@style/AccountSettingsHeader"
+                    android:text="@string/account_settings_security" />
+
+                <TextView
+                    android:id="@+id/change_password"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_change_password" />
+
+                <TextView
+                    android:id="@+id/two_factor"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_enable_2fa" />
+
+                <TextView
+                    android:id="@+id/data_header"
+                    style="@style/AccountSettingsHeader"
+                    android:text="@string/account_settings_data" />
+
+                <TextView
+                    android:id="@+id/export_settings"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_export" />
+
+                <TextView
+                    android:id="@+id/import_settings"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_import" />
+
+                <TextView
+                    android:id="@+id/delete_account"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/account_settings_delete" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
