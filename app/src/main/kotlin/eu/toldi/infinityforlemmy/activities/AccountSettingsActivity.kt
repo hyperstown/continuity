@@ -119,6 +119,7 @@ class AccountSettingsActivity : BaseActivity() {
         }
         binding.importSettings.setOnClickListener { importFrom.launch(arrayOf("application/json", "text/plain", "*/*")) }
         binding.deleteAccount.setOnClickListener { deleteAccount() }
+        binding.uploadedMedia.setOnClickListener { startActivity(Intent(this, UploadedMediaActivity::class.java)) }
 
         model.state.observe(this) { state -> render(state) }
         model.avatar.observe(this) { url -> showImage(binding.avatar, url) }
@@ -172,7 +173,7 @@ class AccountSettingsActivity : BaseActivity() {
         listOf<View>(binding.avatar, binding.banner, binding.displayName, binding.bio, binding.matrix, binding.email,
             binding.botAccount, binding.showNsfw, binding.blurNsfw, binding.showBotAccounts, binding.showReadPosts,
             binding.showScores, binding.showAvatars, binding.languages, binding.sortType, binding.listingType,
-            binding.emailNotifications, binding.changePassword, binding.twoFactor, binding.exportSettings,
+            binding.emailNotifications, binding.changePassword, binding.twoFactor, binding.uploadedMedia, binding.exportSettings,
             binding.importSettings, binding.deleteAccount).forEach { it.isEnabled = enabled }
     }
 
@@ -498,7 +499,7 @@ class AccountSettingsActivity : BaseActivity() {
             it.setTextColor(primary)
             it.setHintTextColor(secondary)
         }
-        listOf(binding.languages, binding.changePassword, binding.twoFactor, binding.exportSettings,
+        listOf(binding.languages, binding.changePassword, binding.twoFactor, binding.uploadedMedia, binding.exportSettings,
             binding.importSettings).forEach { it.setTextColor(primary) }
         binding.deleteAccount.setTextColor(colors.downvoted)
         listOf<SwitchMaterial>(binding.botAccount, binding.showNsfw, binding.blurNsfw, binding.showBotAccounts,

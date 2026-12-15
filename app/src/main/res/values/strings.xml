@@ -1546,4 +1546,13 @@
     <string name="post_language_title">Post language</string>
     <string name="post_language_automatic">Automatic</string>
     <string name="post_language_unavailable">Could not load the instance\'s languages</string>
+    <string name="uploaded_media">Uploaded images</string>
+    <string name="uploaded_media_item">Image uploaded %1$s</string>
+    <string name="uploaded_media_view">View</string>
+    <string name="uploaded_media_delete">Delete image?</string>
+    <string name="uploaded_media_delete_message">Posts, comments or profiles that use this image will show a broken image.</string>
+    <string name="uploaded_media_deleted">Image deleted</string>
+    <string name="uploaded_media_empty">You have not uploaded any images</string>
+    <string name="uploaded_media_failed">Could not load your uploads. Tap to retry.</string>
+    <string name="uploaded_media_unsupported">This instance cannot list uploads. Lemmy 0.19.4 or later is needed.</string>
 </resources>

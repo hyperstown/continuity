@@ -256,6 +256,11 @@
                     android:text="@string/account_settings_data" />
 
                 <TextView
+                    android:id="@+id/uploaded_media"
+                    style="@style/AccountSettingsAction"
+                    android:text="@string/uploaded_media" />
+
+                <TextView
                     android:id="@+id/export_settings"
                     style="@style/AccountSettingsAction"
                     android:text="@string/account_settings_export" />
