@@ -1520,4 +1520,7 @@
     <string name="comment_draft_save_detail">The draft will be offered the next time you reply here. Drafts are kept for 30 days.</string>
     <string name="comment_draft_save">Save draft</string>
     <string name="comment_draft_discard">Discard</string>
+    <string name="moderation_applications">Registration applications</string>
+    <string name="application_approve">Approve</string>
+    <string name="application_deny">Deny</string>
 </resources>

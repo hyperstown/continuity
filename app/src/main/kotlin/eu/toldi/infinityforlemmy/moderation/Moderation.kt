@@ -26,6 +26,12 @@ interface ModerationAPI {
     @PUT("api/v3/{kind}/report/resolve")
     fun resolve(@Path("kind") kind: String, @Body form: Map<String, @JvmSuppressWildcards Any>): Call<String>
 
+    @GET("api/v3/admin/registration_application/list")
+    fun applications(@Query("unread_only") unread: Boolean, @Query("page") page: Int, @Query("limit") limit: Int): Call<String>
+
+    @PUT("api/v3/admin/registration_application/approve")
+    fun decideApplication(@Body form: Map<String, @JvmSuppressWildcards Any>): Call<String>
+
     /** Lists who voted on a post or comment. Lemmy 0.19 allows this for admins, and for moderators from 0.19.4. */
     @GET("api/v3/{kind}/like/list")
     fun votes(@Path("kind") kind: String, @Query("post_id") post: Int?, @Query("comment_id") comment: Int?,
@@ -69,6 +75,24 @@ data class ModerationPage(val entries: List<ModerationEntry>, val hasMore: Boole
                 ModerationEntry(content, listOf(author, reason).filter(String::isNotBlank).joinToString("\n"),
                     LemmyUtils.dateStringToMills(report.getString("published")), row.optJSONObject("post")?.getInt("id"),
                     row.optJSONObject("comment")?.getInt("id"), report.getInt("id"), report.getBoolean("resolved"))
+            }
+            return ModerationPage(entries, rows.length() >= LIMIT)
+        }
+
+        /** Reads a ListRegistrationApplicationsResponse. An application is resolved once an admin decided it. */
+        fun applications(json: JSONObject): ModerationPage {
+            val rows = json.getJSONArray("registration_applications")
+            val entries = (0 until rows.length()).map { index ->
+                val row = rows.getJSONObject(index)
+                val application = row.getJSONObject("registration_application")
+                val creator = row.getJSONObject("creator")
+                val email = row.optJSONObject("creator_local_user")?.let { if (it.isNull("email")) "" else it.optString("email") }.orEmpty()
+                val decided = !application.isNull("admin_id")
+                val denial = if (application.isNull("deny_reason")) "" else application.optString("deny_reason")
+                ModerationEntry(LemmyUtils.actorID2FullName(creator.getString("actor_id")),
+                    listOf(application.optString("answer"), email, denial).filter(String::isNotBlank).joinToString("\n"),
+                    LemmyUtils.dateStringToMills(application.getString("published")), null, null,
+                    application.getInt("id"), decided)
             }
             return ModerationPage(entries, rows.length() >= LIMIT)
         }

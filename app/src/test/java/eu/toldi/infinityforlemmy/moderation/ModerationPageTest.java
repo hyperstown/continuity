@@ -29,4 +29,25 @@ public class ModerationPageTest {
         assertEquals(Integer.valueOf(7), entries.get(0).getPost());
         assertEquals("Locked post", entries.get(1).getTitle());
     }
+
+    @Test public void registrationApplicationsShowTheAnswerAndDecision() throws Exception {
+        JSONObject json = new JSONObject("{\"registration_applications\":["
+                + "{\"registration_application\":{\"id\":5,\"answer\":\"I like gardens\",\"admin_id\":null,"
+                + "\"deny_reason\":null,\"published\":\"2026-12-01T10:00:00Z\"},"
+                + "\"creator_local_user\":{\"email\":\"new@example.org\"},"
+                + "\"creator\":{\"name\":\"newbie\",\"actor_id\":\"https://lemmy.test/u/newbie\"}},"
+                + "{\"registration_application\":{\"id\":6,\"answer\":\"spam\",\"admin_id\":1,"
+                + "\"deny_reason\":\"No answer\",\"published\":\"2026-12-02T10:00:00Z\"},"
+                + "\"creator_local_user\":{\"email\":null},"
+                + "\"creator\":{\"name\":\"bot\",\"actor_id\":\"https://lemmy.test/u/bot\"}}]}");
+        ModerationPage page = ModerationPage.Companion.applications(json);
+        assertEquals(2, page.getEntries().size());
+        ModerationEntry pending = page.getEntries().get(0);
+        assertEquals("newbie@lemmy.test", pending.getTitle());
+        assertEquals("I like gardens\nnew@example.org", pending.getDetail());
+        assertEquals(Integer.valueOf(5), pending.getReport());
+        assertFalse(pending.getResolved());
+        assertTrue(page.getEntries().get(1).getResolved());
+        assertEquals("spam\nNo answer", page.getEntries().get(1).getDetail());
+    }
 }

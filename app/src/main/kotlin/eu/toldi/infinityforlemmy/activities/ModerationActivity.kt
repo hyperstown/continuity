@@ -125,6 +125,7 @@ class ModerationActivity : BaseActivity() {
                     "post" -> R.string.moderation_posts
                     "comment" -> R.string.moderation_comments
                     "private_message" -> R.string.moderation_messages
+                    "application" -> R.string.moderation_applications
                     else -> R.string.moderation_log
                 })
             }
@@ -178,7 +179,16 @@ class ModerationActivity : BaseActivity() {
                 val dialog = MaterialAlertDialogBuilder(this).setTitle(item.title)
                     .setMessage(listOf(date(item), item.detail).filter(String::isNotBlank).joinToString("\n\n"))
                     .setNegativeButton(android.R.string.cancel, null)
-                if (item.report != null) {
+                if (item.report != null && model.kind == "application") {
+                    dialog.setPositiveButton(R.string.application_approve) { _, _ -> model.decideApplication(item, true, "") }
+                    dialog.setNeutralButton(R.string.application_deny) { _, _ ->
+                        val form = layoutInflater.inflate(R.layout.dialog_report, null)
+                        val reason = form.findViewById<EditText>(R.id.reasonEditText).apply { setHint(R.string.mod_optional_reason) }
+                        MaterialAlertDialogBuilder(this).setTitle(R.string.application_deny).setView(form)
+                            .setPositiveButton(R.string.application_deny) { _, _ -> model.decideApplication(item, false, reason.text.toString()) }
+                            .setNegativeButton(android.R.string.cancel, null).show()
+                    }
+                } else if (item.report != null) {
                     dialog.setPositiveButton(if (item.resolved) R.string.reopen_report else R.string.resolve_report) { _, _ ->
                         model.resolve(item)
                     }
@@ -312,7 +322,7 @@ class ModerationModel : ViewModel() {
                     kinds.value = buildList {
                         add("log")
                         if (canReadReports) addAll(listOf("post", "comment"))
-                        if (actor.admin && community == null) add("private_message")
+                        if (actor.admin && community == null) addAll(listOf("private_message", "application"))
                     }
                 }
             })
@@ -374,15 +384,30 @@ class ModerationModel : ViewModel() {
             }
             return
         }
-        val request = if (kind == "log") api.log(community, target, ModerationPage.LIMIT, actionFilter,
+        val request = if (kind == "application") api.applications(unresolved, target, ModerationPage.LIMIT)
+            else if (kind == "log") api.log(community, target, ModerationPage.LIMIT, actionFilter,
                 item?.takeIf { it.kind == "post" }?.id, item?.takeIf { it.kind == "comment" }?.id)
             else api.reports(kind, community, unresolved, target, ModerationPage.LIMIT)
         run(request) {
-            data = if (kind == "log") ModerationPage.log(it) else ModerationPage.reports(it, kind)
+            data = when (kind) {
+                "log" -> ModerationPage.log(it)
+                "application" -> ModerationPage.applications(it)
+                else -> ModerationPage.reports(it, kind)
+            }
             page = target
             confirmingChange = false
             state.value = State.READY
         }
+    }
+
+    fun decideApplication(entry: ModerationEntry, approve: Boolean, reason: String) {
+        if (state.value != State.READY || entry.report == null) return
+        val form = buildMap<String, Any> {
+            put("id", entry.report)
+            put("approve", approve)
+            if (!approve && reason.isNotBlank()) put("deny_reason", reason.trim())
+        }
+        run(api.decideApplication(form)) { load(page) }
     }
 
     fun resolve(entry: ModerationEntry) {
