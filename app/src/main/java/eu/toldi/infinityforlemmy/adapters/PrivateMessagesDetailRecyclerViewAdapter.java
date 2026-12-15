@@ -1,8 +1,5 @@
 package eu.toldi.infinityforlemmy.adapters;
 
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -14,7 +11,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -33,6 +29,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPrivateMessagesActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.markdown.ClickableGlideImagesPlugin;
 import eu.toldi.infinityforlemmy.markdown.RedditHeadingPlugin;
@@ -245,23 +242,22 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
             }
             copyImageView.setColorFilter(mSecondaryTextColor, android.graphics.PorterDuff.Mode.SRC_IN);
 
-            copyImageView.setOnClickListener(view -> {
-                int position = getBindingAdapterPosition();
-                if (position == RecyclerView.NO_POSITION) return;
-                PrivateMessage message = getItem(position);
-                if (message != null) {
-                    ClipboardManager clipboard = (ClipboardManager) mViewPrivateMessagesActivity.getSystemService(Context.CLIPBOARD_SERVICE);
-                    if (clipboard != null) {
-                        ClipData clip = ClipData.newPlainText("simple text", message.getContent());
-                        clipboard.setPrimaryClip(clip);
-                        if (android.os.Build.VERSION.SDK_INT < 33) {
-                            Toast.makeText(mViewPrivateMessagesActivity, R.string.copy_success, Toast.LENGTH_SHORT).show();
-                        }
-                    } else {
-                        Toast.makeText(mViewPrivateMessagesActivity, R.string.copy_failed, Toast.LENGTH_SHORT).show();
-                    }
-                }
+            copyImageView.setContentDescription(mViewPrivateMessagesActivity.getString(R.string.copy_text));
+            copyImageView.setOnClickListener(view -> showCopyOptions());
+            messageTextView.setOnLongClickListener(view -> {
+                showCopyOptions();
+                return true;
             });
+        }
+
+        /** Offers copying or selecting part of the rendered text or its Markdown source. */
+        private void showCopyOptions() {
+            int position = getBindingAdapterPosition();
+            if (position == RecyclerView.NO_POSITION) return;
+            PrivateMessage message = getItem(position);
+            if (message == null) return;
+            CopyTextBottomSheetFragment.show(mViewPrivateMessagesActivity.getSupportFragmentManager(),
+                    messageTextView.getText().toString(), message.getContent());
         }
     }
 
