@@ -7,6 +7,8 @@ import android.os.Handler;
 import android.widget.RelativeLayout;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -18,9 +20,8 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
+import eu.toldi.infinityforlemmy.community.LemmyRandom;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.post.FetchPost;
-import retrofit2.Retrofit;
 
 public class FetchRandomSubredditOrPostActivity extends BaseActivity {
 
@@ -50,35 +51,35 @@ public class FetchRandomSubredditOrPostActivity extends BaseActivity {
 
         int option = getIntent().getIntExtra(EXTRA_RANDOM_OPTION, RandomBottomSheetFragment.RANDOM_SUBREDDIT);
 
-        FetchPost.fetchRandomPost(mExecutor, new Handler(), mRetrofit.getRetrofit(), option == RandomBottomSheetFragment.RANDOM_NSFW_SUBREDDIT
-                || option == RandomBottomSheetFragment.RANDOM_NSFW_POST, new FetchPost.FetchRandomPostListener() {
+        boolean post = option == RandomBottomSheetFragment.RANDOM_POST || option == RandomBottomSheetFragment.RANDOM_NSFW_POST;
+        boolean nsfw = option == RandomBottomSheetFragment.RANDOM_NSFW_SUBREDDIT || option == RandomBottomSheetFragment.RANDOM_NSFW_POST;
+        LemmyRandom.fetch(mRetrofit.getRetrofit(), post, nsfw, mExecutor, new Handler(), new LemmyRandom.Listener() {
             @Override
-            public void fetchRandomPostSuccess(String postId, String subredditName) {
+            public void community(@NonNull String qualifiedName) {
                 if (!isCanceled) {
-                    switch (option) {
-                        case RandomBottomSheetFragment.RANDOM_SUBREDDIT:
-                        case RandomBottomSheetFragment.RANDOM_NSFW_SUBREDDIT: {
-                            Intent intent = new Intent(FetchRandomSubredditOrPostActivity.this, ViewSubredditDetailActivity.class);
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditName);
-                            startActivity(intent);
-                        }
-                        break;
-                        case RandomBottomSheetFragment.RANDOM_POST:
-                        case RandomBottomSheetFragment.RANDOM_NSFW_POST:
-                            Intent intent = new Intent(FetchRandomSubredditOrPostActivity.this, ViewPostDetailActivity.class);
-                            intent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, postId);
-                            startActivity(intent);
-                            break;
-                    }
-
+                    Intent intent = new Intent(FetchRandomSubredditOrPostActivity.this, ViewSubredditDetailActivity.class);
+                    intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, qualifiedName);
+                    startActivity(intent);
                     finish();
                 }
             }
 
             @Override
-            public void fetchRandomPostFailed() {
-                Toast.makeText(FetchRandomSubredditOrPostActivity.this, R.string.fetch_random_thing_failed, Toast.LENGTH_SHORT).show();
-                finish();
+            public void post(int id) {
+                if (!isCanceled) {
+                    Intent intent = new Intent(FetchRandomSubredditOrPostActivity.this, ViewPostDetailActivity.class);
+                    intent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, id);
+                    startActivity(intent);
+                    finish();
+                }
+            }
+
+            @Override
+            public void failed() {
+                if (!isCanceled) {
+                    Toast.makeText(FetchRandomSubredditOrPostActivity.this, R.string.fetch_random_thing_failed, Toast.LENGTH_SHORT).show();
+                    finish();
+                }
             }
         });
     }
