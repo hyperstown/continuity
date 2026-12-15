@@ -12,6 +12,9 @@ import java.util.Locale;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public final class UserTags {
+    /** The preferences file holding tags. Settings backups include it. */
+    public static final String PREFERENCES_FILE = "continuity_user_tags";
+
     private UserTags() {}
 
     public static String owner(Context context) {
@@ -20,7 +23,7 @@ public final class UserTags {
     }
 
     private static SharedPreferences tags(Context context) {
-        return context.getSharedPreferences("continuity_user_tags", Context.MODE_PRIVATE);
+        return context.getSharedPreferences(PREFERENCES_FILE, Context.MODE_PRIVATE);
     }
 
     private static String key(String owner, String handle) {
