@@ -274,6 +274,10 @@ public class SubscribedThingListingActivity extends BaseActivity implements Acti
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_explore_communities_subscribed_thing_listing_activity) {
+            startActivity(new Intent(this, CommunityBrowserActivity.class));
+            return true;
+        }
         if (item.getItemId() == R.id.action_create_community_subscribed_thing_listing_activity) {
             startActivity(CommunityEditorActivity.create(this));
             return true;

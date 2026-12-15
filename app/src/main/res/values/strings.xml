@@ -1498,4 +1498,10 @@
     <string name="login_account_deleted">This account has been deleted.</string>
     <string name="settings_upvote_on_save">Upvote posts when saving them</string>
     <string name="settings_upvote_on_save_summary">Saving a post that you have not voted on also upvotes it</string>
+    <string name="community_browser">Explore communities</string>
+    <string name="community_browser_listing">Which communities to show</string>
+    <string name="community_browser_sort">Sort order</string>
+    <string name="community_browser_counts">%1$d subscribers · %2$d active this month</string>
+    <string name="community_browser_empty">No communities</string>
+    <string name="community_browser_failed">Could not load communities. Tap to retry.</string>
 </resources>

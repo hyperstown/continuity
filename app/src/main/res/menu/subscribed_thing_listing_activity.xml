@@ -8,6 +8,11 @@
         android:icon="@drawable/ic_search_toolbar_24dp"
         app:showAsAction="ifRoom" />
     <item
+        android:id="@+id/action_explore_communities_subscribed_thing_listing_activity"
+        android:orderInCategory="2"
+        android:title="@string/community_browser"
+        app:showAsAction="never" />
+    <item
         android:id="@+id/action_create_community_subscribed_thing_listing_activity"
         android:orderInCategory="2"
         android:title="@string/community_editor_create"

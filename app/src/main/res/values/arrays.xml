@@ -772,4 +772,16 @@
         <item>Local</item>
         <item>Subscribed</item>
     </string-array>
+    <string-array name="community_browser_listings">
+        <item>Local</item>
+        <item>All</item>
+        <item>Subscribed</item>
+    </string-array>
+    <string-array name="community_browser_sorts">
+        <item>Active</item>
+        <item>Hot</item>
+        <item>New</item>
+        <item>Top this month</item>
+        <item>Top all time</item>
+    </string-array>
 </resources>
