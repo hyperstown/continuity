@@ -37,6 +37,19 @@ interface AccountSettingsAPI {
     @Headers("Content-Type: application/json")
     @POST("api/v3/user/import_settings")
     fun importSettings(@Body settings: okhttp3.RequestBody): Call<String>
+
+    /** Invalidates the token used for this request (Lemmy 0.19). */
+    @Headers("Content-Type: application/json")
+    @POST("api/v3/user/logout")
+    fun logout(@Body form: Map<String, String>): Call<String>
+
+    @Headers("Content-Type: application/json")
+    @POST("api/v3/user/password_reset")
+    fun passwordReset(@Body form: Map<String, String>): Call<String>
+
+    @Headers("Content-Type: application/json")
+    @POST("api/v3/user/resend_verification_email")
+    fun resendVerificationEmail(@Body form: Map<String, String>): Call<String>
 }
 
 data class LemmyLanguage(val id: Int, val code: String, val name: String)

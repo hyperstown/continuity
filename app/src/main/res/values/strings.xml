@@ -1485,4 +1485,15 @@
     <string name="mod_vote_up">▲ %1$s</string>
     <string name="mod_vote_down">▼ %1$s</string>
     <string name="mod_no_votes">No votes, or the instance does not let you see them.</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_email_prompt">Enter the email address of your account on %1$s.</string>
+    <string name="login_email_sent">If an account uses this address, the instance has sent an email.</string>
+    <string name="login_email_failed">The instance could not send the email. Check the address and try again.</string>
+    <string name="login_email_not_verified_title">Verify your email</string>
+    <string name="login_email_not_verified">Open the verification link that the instance emailed you, then sign in again.</string>
+    <string name="login_resend_verification">Resend verification email</string>
+    <string name="login_application_pending">The instance\'s administrators have not approved your registration yet.</string>
+    <string name="login_application_denied">The instance\'s administrators denied your registration.</string>
+    <string name="login_banned">This account is banned on the instance.</string>
+    <string name="login_account_deleted">This account has been deleted.</string>
 </resources>

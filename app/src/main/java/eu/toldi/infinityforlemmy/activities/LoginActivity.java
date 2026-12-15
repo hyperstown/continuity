@@ -12,6 +12,7 @@ import android.view.InflateException;
 import android.view.MenuItem;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -22,6 +23,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 
 import com.google.android.material.appbar.AppBarLayout;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 
 import org.json.JSONException;
@@ -41,6 +43,7 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
+import eu.toldi.infinityforlemmy.account.AccountSettingsAPI;
 import eu.toldi.infinityforlemmy.adapters.CustomArrayAdapter;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.asynctasks.ParseAndInsertNewAccount;
@@ -182,6 +185,7 @@ public class LoginActivity extends BaseActivity {
             String origin = instanceOrigin();
             if (origin != null) SignupDialog.forInstance(origin).show(getSupportFragmentManager(), "registration");
         });
+        findViewById(R.id.forgot_password).setOnClickListener(v -> askForEmail(false));
         getSupportFragmentManager().setFragmentResultListener("registration", this, (key, result) -> {
             String origin = result.getString("origin");
             instance_input.setText(origin);
@@ -296,6 +300,24 @@ public class LoginActivity extends BaseActivity {
                 String error = new JSONObject(body.string()).optString("error");
                 if ("incorrect_login".equals(error)) {
                     message = getString(R.string.invalid_username_or_password);
+                } else if ("email_not_verified".equals(error)) {
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.login_email_not_verified_title)
+                            .setMessage(R.string.login_email_not_verified)
+                            .setPositiveButton(R.string.login_resend_verification, (d, w) -> askForEmail(true))
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show();
+                    return;
+                } else if ("registration_application_is_pending".equals(error)) {
+                    message = getString(R.string.login_application_pending);
+                } else if ("registration_denied".equals(error)) {
+                    message = getString(R.string.login_application_denied);
+                } else if ("site_ban".equals(error) || "banned".equals(error)) {
+                    message = getString(R.string.login_banned);
+                } else if ("deleted".equals(error)) {
+                    message = getString(R.string.login_account_deleted);
+                } else if ("rate_limit_error".equals(error)) {
+                    message = getString(R.string.account_settings_rate_limited);
                 } else if ("missing_totp_token".equals(error) || "incorrect_totp_token".equals(error)) {
                     token_2fa_input.setError(getString(R.string.login_activity_2fa_prompt));
                     token_2fa_input.requestFocus();
@@ -308,9 +330,50 @@ public class LoginActivity extends BaseActivity {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
+    /** Asks the instance to email a password reset link, or a new verification link. */
+    private void askForEmail(boolean verification) {
+        String instance = instanceOrigin();
+        if (instance == null) return;
+        EditText email = new EditText(this);
+        email.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        email.setHint(R.string.account_settings_email);
+        String typed = username_input.getText().toString().trim();
+        if (typed.contains("@")) email.setText(typed);
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        int padding = (int) (20 * getResources().getDisplayMetrics().density);
+        frame.setPadding(padding, padding / 2, padding, 0);
+        frame.addView(email);
+        new MaterialAlertDialogBuilder(this)
+                .setTitle(verification ? R.string.login_resend_verification : R.string.login_forgot_password)
+                .setMessage(getString(R.string.login_email_prompt, instance))
+                .setView(frame)
+                .setPositiveButton(R.string.action_send, (d, w) -> {
+                    String address = email.getText().toString().trim();
+                    if (address.isEmpty()) return;
+                    AccountSettingsAPI api = mRetrofit.forAccount(instance, null).create(AccountSettingsAPI.class);
+                    java.util.Map<String, String> form = java.util.Collections.singletonMap("email", address);
+                    (verification ? api.resendVerificationEmail(form) : api.passwordReset(form)).enqueue(new Callback<String>() {
+                        @Override
+                        public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
+                            int message = response.isSuccessful() ? R.string.login_email_sent : R.string.login_email_failed;
+                            if (response.errorBody() != null) response.errorBody().close();
+                            Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
+                        }
+
+                        @Override
+                        public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
+                            Toast.makeText(LoginActivity.this, R.string.login_email_failed, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     private void setLoginInProgress(boolean inProgress) {
         loginButton.setEnabled(!inProgress);
         findViewById(R.id.register_on_instance).setEnabled(!inProgress);
+        findViewById(R.id.forgot_password).setEnabled(!inProgress);
         progressBar.setVisibility(inProgress ? ProgressBar.VISIBLE : ProgressBar.GONE);
     }
 

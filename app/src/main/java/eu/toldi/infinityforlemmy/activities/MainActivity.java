@@ -85,6 +85,7 @@ import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
+import eu.toldi.infinityforlemmy.account.AccountSettingsAPI;
 import eu.toldi.infinityforlemmy.account.AccountViewModel;
 import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.adapters.navigationdrawer.NavigationDrawerRecyclerViewMergedAdapter;
@@ -883,6 +884,8 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                                         finish();
                                     });
                         } else if (stringId == R.string.log_out) {
+                            invalidateSession(mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null),
+                                    mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null));
                             SwitchToAnonymousMode.switchToAnonymousMode(mRedditDataRoomDatabase, mCurrentAccountSharedPreferences,
                                     mExecutor, new Handler(), true,
                                     () -> {
@@ -1696,6 +1699,23 @@ public class MainActivity extends BaseActivity implements SortTypeSelectionCallb
                     Utils.hideKeyboard(this);
                 })
                 .show();
+    }
+
+    /** Asks the instance to invalidate a token that the app is about to forget. Failures are ignored. */
+    private void invalidateSession(String instance, String token) {
+        if (instance == null || token == null || token.isEmpty()) return;
+        mRetrofit.forAccount(instance, token).create(AccountSettingsAPI.class)
+                .logout(java.util.Collections.singletonMap("auth", token))
+                .enqueue(new Callback<String>() {
+                    @Override
+                    public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
+                        if (response.errorBody() != null) response.errorBody().close();
+                    }
+
+                    @Override
+                    public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
+                    }
+                });
     }
 
     private void randomThing() {
