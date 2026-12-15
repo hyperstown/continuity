@@ -25,6 +25,26 @@ interface ModerationAPI {
 
     @PUT("api/v3/{kind}/report/resolve")
     fun resolve(@Path("kind") kind: String, @Body form: Map<String, @JvmSuppressWildcards Any>): Call<String>
+
+    /** Lists who voted on a post or comment. Lemmy 0.19 allows this for admins, and for moderators from 0.19.4. */
+    @GET("api/v3/{kind}/like/list")
+    fun votes(@Path("kind") kind: String, @Query("post_id") post: Int?, @Query("comment_id") comment: Int?,
+              @Query("page") page: Int, @Query("limit") limit: Int): Call<String>
+}
+
+data class Vote(val voter: String, val score: Int)
+
+object Votes {
+    const val LIMIT = 50
+
+    /** Reads a ListPostLikesResponse or ListCommentLikesResponse. */
+    @JvmStatic
+    fun parse(json: JSONObject, kind: String): List<Vote> {
+        val rows = json.optJSONArray(kind + "_likes") ?: return emptyList()
+        return (0 until rows.length()).map { rows.getJSONObject(it) }.map {
+            Vote(LemmyUtils.actorID2FullName(it.getJSONObject("creator").getString("actor_id")), it.getInt("score"))
+        }
+    }
 }
 
 data class ModerationEntry(val title: String, val detail: String, val timestamp: Long,

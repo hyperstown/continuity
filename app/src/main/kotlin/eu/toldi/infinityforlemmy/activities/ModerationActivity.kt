@@ -28,6 +28,8 @@ import eu.toldi.infinityforlemmy.moderation.ModeratorRoles
 import eu.toldi.infinityforlemmy.moderation.ModerationAPI
 import eu.toldi.infinityforlemmy.moderation.ModerationEntry
 import eu.toldi.infinityforlemmy.moderation.ModerationPage
+import eu.toldi.infinityforlemmy.moderation.Vote
+import eu.toldi.infinityforlemmy.moderation.Votes
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import org.json.JSONObject
 import retrofit2.Call
@@ -86,6 +88,13 @@ class ModerationActivity : BaseActivity() {
         }
         model.start(holder.forAccount(origin, token), community, token != null, ref)
         if (ref != null) binding.kind.visibility = View.GONE
+        model.votes.observe(this) { page -> if (page != null) showVotes(model, page) }
+        model.purged.observe(this) { purged ->
+            if (purged == true) {
+                android.widget.Toast.makeText(this, R.string.admin_purged, android.widget.Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        }
         model.controls.observe(this) { target ->
             binding.actions.visibility = if (target == null) View.GONE else View.VISIBLE
             binding.actions.setOnClickListener {
@@ -188,16 +197,25 @@ class ModerationActivity : BaseActivity() {
     }
 
     private fun showActions(model: ModerationModel, target: ModeratedContent) {
-        val labels = target.actions.map { getString(target.label(it)) }.toTypedArray()
+        val labels = target.actions.map { getString(target.label(it)) } + getString(R.string.mod_view_votes)
         MaterialAlertDialogBuilder(this).setTitle(R.string.mod_actions)
-            .setItems(labels) { _, index ->
+            .setItems(labels.toTypedArray()) { _, index ->
+                if (index == target.actions.size) {
+                    model.votes.value = null
+                    model.loadVotes(target, 1)
+                    return@setItems
+                }
                 val action = target.actions[index]
                 val confirmation = MaterialAlertDialogBuilder(this).setTitle(labels[index])
-                    .setMessage(if (action == ContentAction.BAN) getString(R.string.mod_ban_subject, target.authorName, target.communityName)
-                        else target.title.take(300))
+                    .setMessage(when (action) {
+                        ContentAction.BAN -> getString(R.string.mod_ban_subject, target.authorName, target.communityName)
+                        ContentAction.BAN_SITE -> getString(R.string.admin_ban_subject, target.authorName)
+                        ContentAction.PURGE -> getString(R.string.admin_purge_warning, target.title.take(200))
+                        else -> target.title.take(300)
+                    })
                     .setNegativeButton(android.R.string.cancel, null)
                 var reason: EditText? = null
-                if (action == ContentAction.REMOVE || action == ContentAction.BAN) {
+                if (action.takesReason) {
                     val form = layoutInflater.inflate(R.layout.dialog_report, null)
                     reason = form.findViewById<EditText>(R.id.reasonEditText).apply { setHint(R.string.mod_optional_reason) }
                     confirmation.setView(form)
@@ -206,6 +224,18 @@ class ModerationActivity : BaseActivity() {
                     if (owner() == intent.getStringExtra("owner")) model.applyAction(target, action, reason?.text?.toString().orEmpty())
                 }.show()
             }.show()
+    }
+
+    private fun showVotes(model: ModerationModel, page: ModerationModel.VotePage) {
+        model.votes.value = null
+        val lines = page.votes.map { getString(if (it.score > 0) R.string.mod_vote_up else R.string.mod_vote_down, it.voter) }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.mod_votes_page, page.page))
+            .setNegativeButton(android.R.string.cancel, null)
+        if (lines.isEmpty()) dialog.setMessage(R.string.mod_no_votes) else dialog.setItems(lines.toTypedArray(), null)
+        if (page.votes.size >= Votes.LIMIT) dialog.setPositiveButton(R.string.next_page) { _, _ -> model.loadVotes(page.target, page.page + 1) }
+        if (page.page > 1) dialog.setNeutralButton(R.string.previous_page) { _, _ -> model.loadVotes(page.target, page.page - 1) }
+        dialog.show()
     }
 
     private fun date(entry: ModerationEntry) = if (entry.timestamp > 0) DateFormat.getDateTimeInstance().format(Date(entry.timestamp)) else ""
@@ -254,6 +284,10 @@ class ModerationModel : ViewModel() {
     private lateinit var api: ModerationAPI
     private var call: Call<String>? = null
     private var site: Call<String>? = null
+
+    data class VotePage(val target: ModeratedContent, val page: Int, val votes: List<Vote>)
+    val votes = MutableLiveData<VotePage?>()
+    val purged = MutableLiveData(false)
 
     fun start(client: Retrofit, communityId: Int?, signedIn: Boolean, content: ContentRef?) {
         if (::api.isInitialized) return
@@ -312,7 +346,18 @@ class ModerationModel : ViewModel() {
         controls.value = null
         subject = null
         confirmingChange = true
-        run(request) { load(1) }
+        run(request) { if (action == ContentAction.PURGE) purged.value = true else load(1) }
+    }
+
+    fun loadVotes(content: ModeratedContent, target: Int) {
+        if (state.value != State.READY) return
+        val item = ref ?: return
+        val request = api.votes(content.kind, item.id.takeIf { item.kind == "post" }, item.id.takeIf { item.kind == "comment" },
+            target, Votes.LIMIT)
+        run(request) {
+            state.value = State.READY
+            votes.value = VotePage(content, target, Votes.parse(it, item.kind))
+        }
     }
 
     fun load(target: Int) {

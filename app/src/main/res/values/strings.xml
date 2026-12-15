@@ -1470,4 +1470,19 @@
     <string name="community_editor_not_top_mod">Only the top moderator can do this.</string>
     <string name="community_editor_person_not_found">The instance could not find this user.</string>
     <string name="community_editor_banned">This user is banned from the community.</string>
+    <string name="admin_feature_local">Pin on instance</string>
+    <string name="admin_unfeature_local">Unpin from instance</string>
+    <string name="mod_distinguish">Distinguish as moderator</string>
+    <string name="mod_undistinguish">Remove moderator distinction</string>
+    <string name="admin_ban">Ban author from instance</string>
+    <string name="admin_unban">Unban author from instance</string>
+    <string name="admin_ban_subject">%1$s will be banned from the whole instance.</string>
+    <string name="admin_purge">Purge permanently</string>
+    <string name="admin_purge_warning">This deletes the item and its data from the database. It cannot be undone.\n\n%1$s</string>
+    <string name="admin_purged">Purged</string>
+    <string name="mod_view_votes">View votes</string>
+    <string name="mod_votes_page">Votes (page %1$d)</string>
+    <string name="mod_vote_up">▲ %1$s</string>
+    <string name="mod_vote_down">▼ %1$s</string>
+    <string name="mod_no_votes">No votes, or the instance does not let you see them.</string>
 </resources>

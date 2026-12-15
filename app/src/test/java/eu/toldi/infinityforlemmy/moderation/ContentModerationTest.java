@@ -40,4 +40,30 @@ public class ContentModerationTest {
         assertFalse(new ModeratedContent(ref, view, new ModeratorRoles(41, true, Collections.emptySet()))
                 .getActions().contains(ContentAction.BAN));
     }
+
+    @Test public void adminsCanPinOnTheInstanceBanSiteWideAndPurge() throws Exception {
+        ModeratorRoles admin = new ModeratorRoles(4, true, Collections.emptySet());
+        JSONObject view = view("post");
+        view.getJSONObject("post").put("featured_local", true);
+        ModeratedContent post = new ModeratedContent(new ContentRef("post", 1, canonical), view, admin);
+        assertTrue(post.getActions().containsAll(java.util.List.of(ContentAction.FEATURE_LOCAL,
+                ContentAction.BAN_SITE, ContentAction.PURGE)));
+        assertEquals(Map.of("post_id", 1, "featured", false, "feature_type", "Local"),
+                post.form(ContentAction.FEATURE_LOCAL, ""));
+        assertEquals("user", post.route(ContentAction.BAN_SITE));
+        assertEquals(Map.of("person_id", 41, "ban", true, "remove_data", false, "reason", "spam"),
+                post.form(ContentAction.BAN_SITE, "spam"));
+        assertEquals(Map.of("post_id", 1, "reason", "illegal"), post.form(ContentAction.PURGE, "illegal"));
+        assertFalse(new ModeratedContent(new ContentRef("post", 1, canonical), view("post"), mod)
+                .getActions().contains(ContentAction.PURGE));
+    }
+
+    @Test public void moderatorsDistinguishOnlyTheirOwnComments() throws Exception {
+        ModeratorRoles author = new ModeratorRoles(41, false, Collections.singleton(8));
+        ModeratedContent own = new ModeratedContent(new ContentRef("comment", 1, canonical), view("comment"), author);
+        assertTrue(own.getActions().contains(ContentAction.DISTINGUISH));
+        assertEquals(Map.of("comment_id", 1, "distinguished", true), own.form(ContentAction.DISTINGUISH, "ignored"));
+        assertFalse(new ModeratedContent(new ContentRef("comment", 1, canonical), view("comment"), mod)
+                .getActions().contains(ContentAction.DISTINGUISH));
+    }
 }
