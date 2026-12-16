@@ -135,6 +135,7 @@ import eu.toldi.infinityforlemmy.events.ProvidePostListToViewPostDetailActivityE
 import eu.toldi.infinityforlemmy.events.ShowDividerInCompactLayoutPreferenceEvent;
 import eu.toldi.infinityforlemmy.events.ShowThumbnailOnTheRightInCompactLayoutEvent;
 import eu.toldi.infinityforlemmy.post.HidePost;
+import eu.toldi.infinityforlemmy.post.LoadFailure;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
@@ -1294,7 +1295,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                 }
             } else if (refreshLoadState instanceof LoadState.Error) {
                 mFetchPostInfoLinearLayout.setOnClickListener(view -> refresh());
-                showErrorView(R.string.load_posts_error);
+                showErrorView(loadErrorMessage(((LoadState.Error) refreshLoadState).getError()));
             }
             if (!(refreshLoadState instanceof LoadState.Loading) && appendLoadState instanceof LoadState.NotLoading) {
                 if (appendLoadState.getEndOfPaginationReached() && mAdapter.getItemCount() < 1) {
@@ -1525,6 +1526,28 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
         saveCache();
         mAdapter.refresh();
         goBackToTop();
+    }
+
+    /** Explains a failed feed load with the instance's error code or a network problem. */
+    private String loadErrorMessage(Throwable error) {
+        if (error instanceof LoadFailure) {
+            LoadFailure failure = (LoadFailure) error;
+            return getString(R.string.load_posts_error_with_reason,
+                    failure.getReason() != null ? failure.getReason() : "HTTP " + failure.getStatus());
+        }
+        if (error instanceof java.io.IOException) {
+            return getString(R.string.load_posts_error_with_reason, getString(R.string.load_posts_error_network));
+        }
+        return getString(R.string.load_posts_error);
+    }
+
+    private void showErrorView(String message) {
+        if (activity != null && isAdded()) {
+            mSwipeRefreshLayout.setRefreshing(false);
+            mFetchPostInfoLinearLayout.setVisibility(View.VISIBLE);
+            mFetchPostInfoTextView.setText(message);
+            mGlide.load(R.mipmap.ic_launcher_round).into(mFetchPostInfoImageView);
+        }
     }
 
     private void showErrorView(int stringResId) {

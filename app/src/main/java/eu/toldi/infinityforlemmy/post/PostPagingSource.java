@@ -224,7 +224,7 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
                 return new LoadResult.Page<>(trulyNewPosts, null, nextKey);
             }
         } else {
-            return new LoadResult.Error<>(new Exception("Response failed"));
+            return new LoadResult.Error<>(LoadFailure.from(response));
         }
     }
 
@@ -245,8 +245,7 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
                     continue;
                 }
                 if (!response.isSuccessful() || response.body() == null) {
-                    if (response.errorBody() != null) response.errorBody().close();
-                    return new LoadResult.Error<>(new HttpException(response));
+                    return new LoadResult.Error<>(LoadFailure.from(response));
                 }
                 Post post = ParsePost.parseBasicData(new JSONObject(response.body()).getJSONObject("post_view"));
                 post.setHidden(true);
