@@ -31,8 +31,27 @@ alongside Eternity. The app uses the Lemmy 0.19 API. See the [upstream and API
 review](docs/lemmy-client-review.md) for the initial port and remaining gaps.
 
 On Linux with a systemd user session, use `./tools/vm-job.sh ./gradlew
-:app:assembleDebug` to build in a memory-limited service. The same runner can
-launch the Android emulator after the build finishes.
+:app:assembleDebug` to build in a memory-limited service. Builds get a 3 GiB
+budget. Build release APKs in three runs so that no step needs more than that:
+`:app:testReleaseUnitTest`, then `:app:lintVitalRelease`, then
+`:app:assembleRelease -x lintVitalRelease`.
+
+`tools/tests/run-smoke.sh` boots a test device, installs an APK and opens the
+account, community, moderation and composer screens against a local Lemmy
+fixture, saving a screenshot of each. Emulators use the larger `emulator`
+budget:
+
+```sh
+CONTINUITY_JOB_PROFILE=emulator ANDROID_AVD_HOME=~/.cache/continuity-test/avd \
+  ./tools/vm-job.sh env AVD=Continuity_API35 EMULATOR_MEMORY=1536 \
+  WM_SIZE=1080x2400 WM_DENSITY=420 tools/tests/run-smoke.sh --shots /tmp/shots
+```
+
+1536 MB of guest RAM is enough for Android 15 phones and 1024 MB for
+Android 6; with more, a 1080p phone fills the 4 GiB soft limit and stalls. `APK`
+and `APP_ID` choose another package than the debug build. The emulator
+starts with transparent huge pages turned off, because memory compaction for
+them stalls a virtual machine with fragmented memory.
 
 ### Release signing
 

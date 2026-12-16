@@ -101,5 +101,13 @@ def serve_fixture(phone, fixture, guest_port):
         cleanup.callback(serving.join)
         cleanup.callback(fixture.shutdown)
         phone.adb("reverse", guest, f"tcp:{fixture.server_port}")
-        cleanup.callback(phone.adb, "reverse", "--remove", guest)
+        cleanup.callback(remove_reverse, phone, guest)
         yield fixture
+
+
+def remove_reverse(phone, guest):
+    # The emulator is thrown away after the run, so a flaky adb daemon here must not fail it.
+    try:
+        phone.adb("reverse", "--remove", guest)
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        print(f"Could not remove the {guest} reverse: {error}", flush=True)

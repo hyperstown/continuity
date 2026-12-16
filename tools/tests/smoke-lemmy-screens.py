@@ -7,6 +7,7 @@ written to --shots. The test fails if a screen does not show its expected conten
 import argparse
 import base64
 import json
+import re
 import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -90,12 +91,44 @@ class ScreensHandler(Handler):
         return super().do_GET()
 
 
-def screen(phone, shots, name, activity, expected, *extras, resource_id=None):
-    phone.start(activity, *extras)
-    phone.element(expected, resource_id=resource_id, timeout=30)
+def dismiss_not_responding(phone):
+    """Taps Wait on an "isn't responding" dialog, which slow software rendering can raise, and names the app."""
+    xml = phone.adb("exec-out", "uiautomator", "dump", "/dev/tty")
+    title = re.search(r'text="([^"]*isn.t responding)"', xml)
+    if not title:
+        return
+    print(f"Dismissed: {title.group(1)}", flush=True)
+    try:
+        phone.element("Wait", tap=True, timeout=5)
+    except AssertionError:
+        pass
+    time.sleep(2)
+
+
+def scroll_down(phone):
+    size = re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1]
+    width, height = int(size[0]), int(size[1])
+    phone.adb("shell", "input", "swipe", str(width // 2), str(height * 4 // 5), str(width // 2), str(height // 4), "400")
     time.sleep(1)
+
+
+def shot(phone, shots, name):
     with open(shots / f"{name}.png", "wb") as out:
         out.write(phone.adb_bytes("exec-out", "screencap", "-p"))
+
+
+def screen(phone, shots, name, activity, expected, *extras, resource_id=None):
+    dismiss_not_responding(phone)
+    phone.start(activity, *extras)
+    try:
+        phone.element(expected, resource_id=resource_id, timeout=25)
+    except AssertionError:
+        # A system dialog may cover the app, or the element may sit below the fold on a small screen.
+        dismiss_not_responding(phone)
+        scroll_down(phone)
+        phone.element(expected, resource_id=resource_id, timeout=20)
+    time.sleep(1)
+    shot(phone, shots, name)
     print(f"{name}: shows {expected}", flush=True)
     phone.adb("shell", "input", "keyevent", "4")
     time.sleep(1)
@@ -116,26 +149,42 @@ def main():
     phone.adb_bytes = lambda *a: __import__("subprocess").check_output(phone.command + list(a), timeout=40)
     phone.adb("logcat", "-b", "crash", "-c")
     fixture = InboxFixture(GUEST_PORT, ScreensHandler)
-    with serve_fixture(phone, fixture, GUEST_PORT):
-        phone.sign_in("tester", fixture.origin)
-        time.sleep(3)
-        screen(phone, args.shots, "account-settings", "AccountSettingsActivity", "Fixture Tester")
-        # The uploads grid has no text, so wait for the thumbnails and keep a screenshot.
-        phone.start("UploadedMediaActivity")
-        time.sleep(4)
-        with open(args.shots / "uploaded-media.png", "wb") as out:
-            out.write(phone.adb_bytes("exec-out", "screencap", "-p"))
-        phone.adb("shell", "input", "keyevent", "4")
-        time.sleep(1)
-        screen(phone, args.shots, "community-browser", "CommunityBrowserActivity", "Gardens")
-        screen(phone, args.shots, "community-create", "CommunityEditorActivity", "name", resource_id=args.app + ":id/name")
-        screen(phone, args.shots, "community-edit", "CommunityEditorActivity", "add_moderator", "--ei", "community", "2",
-               resource_id=args.app + ":id/add_moderator")
-        screen(phone, args.shots, "moderation", "ModerationActivity", "kind", resource_id=args.app + ":id/kind")
-        screen(phone, args.shots, "post-text", "PostTextActivity", "Language: Automatic")
-    crashes = phone.adb("logcat", "-b", "crash", "-d")
-    if "FATAL EXCEPTION" in crashes:
-        raise AssertionError(crashes)
+    try:
+        with serve_fixture(phone, fixture, GUEST_PORT):
+            # The sign-in form and its instance suggestions, before signing in.
+            dismiss_not_responding(phone)
+            phone.start("LoginActivity")
+            phone.element("user_login_button", resource_id=args.app + ":id/user_login_button", timeout=30)
+            time.sleep(1)
+            shot(phone, args.shots, "login")
+            phone.element("instance_url_input", tap=True, resource_id=args.app + ":id/instance_url_input")
+            # The suggestions open in a popup window that UI dumps do not include, so keep a screenshot.
+            time.sleep(2)
+            shot(phone, args.shots, "login-instances")
+            phone.adb("shell", "am", "force-stop", args.app)
+            time.sleep(1)
+            phone.sign_in("tester", fixture.origin)
+            phone.start("MainActivity")
+            time.sleep(5)
+            shot(phone, args.shots, "home")
+            screen(phone, args.shots, "account-settings", "AccountSettingsActivity", "Fixture Tester")
+            # The uploads grid has no text, so wait for the thumbnails and keep a screenshot.
+            phone.start("UploadedMediaActivity")
+            time.sleep(4)
+            shot(phone, args.shots, "uploaded-media")
+            phone.adb("shell", "input", "keyevent", "4")
+            time.sleep(1)
+            screen(phone, args.shots, "community-browser", "CommunityBrowserActivity", "Gardens")
+            screen(phone, args.shots, "community-create", "CommunityEditorActivity", "name", resource_id=args.app + ":id/name")
+            screen(phone, args.shots, "community-edit", "CommunityEditorActivity",
+                   f"tester@127.0.0.1:{GUEST_PORT} (top moderator)", "--ei", "community", "2")
+            screen(phone, args.shots, "moderation", "ModerationActivity", "kind", resource_id=args.app + ":id/kind")
+            screen(phone, args.shots, "post-text", "PostTextActivity", "Language: Automatic")
+    finally:
+        crashes = phone.adb("logcat", "-b", "crash", "-d")
+        if "FATAL EXCEPTION" in crashes:
+            print(crashes, flush=True)
+            raise AssertionError("The app crashed")
     print("No crashes", flush=True)
 
 
