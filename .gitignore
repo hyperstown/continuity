@@ -114,3 +114,6 @@ fabric.properties
 !/gradle/wrapper/gradle-wrapper.jar
 
 # End of https://www.gitignore.io/api/androidstudio
+
+# Local scratch space, for example signing key backups in transit. Never commit it.
+/temp/
