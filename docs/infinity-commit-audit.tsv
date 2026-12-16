@@ -959,18 +959,18 @@ a7a142af8c4a84651a06630994be6378619fd16a	Upstream metadata	Version 7.2.3.	1	Veri
 52b265bf59a4107bb977aa21a359614f70fb17be	Upstream metadata	Version 7.2.2-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
 8494195064d9ffe83d8d285f9ee42f885cadbe46	Review	Remove unnecessary logs in ViewVideoActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
 392ea8ee9b62b8bcf2c03399d56e47a0394758d4	Review	Fix user posts not loading by a stupid workaround.	2	Potentially reusable or mixed change. Patch-level decision pending.
-da93713f5c3c90df6af07fb99f164ec109c20f63	Review	Version 7.2.0-beta1	2	Potentially reusable or mixed change. Patch-level decision pending.
+da93713f5c3c90df6af07fb99f164ec109c20f63	Upstream metadata	Version 7.2.0-beta1	2	Infinity version bumps.
 66620912dec69dc9ed45725c7e42357bbacd5c53	Upstream metadata	Fix string resource issue.	19	Infinity docs, release files, automation or localization
 e4f6b4b57cbd4a69ebcd1c5a676f5b1a5b4bc42a	History	Merge remote-tracking branch 'origin/master'	0	Merge or commit without a standalone path list
-9725d5e411e4c33d5d274749006811e17531d961	Review	Login using Chrome custom tab. Remove option to set setDomStorageEnabled() in LoginActivity.	8	Potentially reusable or mixed change. Patch-level decision pending.
+9725d5e411e4c33d5d274749006811e17531d961	Reddit only	Login using Chrome custom tab. Remove option to set setDomStorageEnabled() in LoginActivity.	8	Reddit OAuth sign-in through a Chrome custom tab and Reddit's API subscription notice. Continuity signs in with Lemmy's username, password and optional TOTP.
 943b1574cad03ead354190bea7665c1ccaeeb94a	Upstream metadata	Update codeql-analysis.yml to use Java 17.	1	Infinity docs, release files, automation or localization
-18aec38d9f4d79afe0748b4bae1dfe11a3ee24ef	Review	Bare bone login using Chrome custom tab.	8	Potentially reusable or mixed change. Patch-level decision pending.
+18aec38d9f4d79afe0748b4bae1dfe11a3ee24ef	Reddit only	Bare bone login using Chrome custom tab.	8	Reddit OAuth sign-in through a Chrome custom tab and Reddit's API subscription notice. Continuity signs in with Lemmy's username, password and optional TOTP.
 5d050204e7f533958215004c0cdf24ec664c8437	Review	Fix https://github.com/Docile-Alligator/Infinity-For-Reddit/issues/1625	13	Potentially reusable or mixed change. Patch-level decision pending.
 f6474881a0983d954e0b246f7f03cb92d9f69654	Review	Bold title in PostXXXActivity.	5	Potentially reusable or mixed change. Patch-level decision pending.
 e666e6774e87fcaeb0405ee5bca941928af7dee6	Review	Back up and restore comment filters.	2	Potentially reusable or mixed change. Patch-level decision pending.
 382f3e8167f20f1f3042439c10c546d38e5edfb9	Review	Fix https://github.com/Docile-Alligator/Infinity-For-Reddit/issues/1636	1	Potentially reusable or mixed change. Patch-level decision pending.
 cc9880cadd93cccfc211fde90a73a4ce2113da81	Review	Fix mute and resolution buttons not shown and not able to swipe vertically to finish in ViewVideoActivity.	2	Potentially reusable or mixed change. Patch-level decision pending.
-9b6033b2dbfb750a8f8afc4ce86532b913abc434	Review	Update dependencies.	4	Potentially reusable or mixed change. Patch-level decision pending.
+9b6033b2dbfb750a8f8afc4ce86532b913abc434	Build tooling	Update dependencies.	4	Upstream dependency, compileSdk and Gradle upgrades, superseded by Continuity's build configuration from the initial port.
 ff91d33a88f9da04949662efa595e55d5efa1544	Playback migration	Migrate to AndroidX Media3.	41	Review the player and autoplay dependency changes together
 4abb494709e36bba2b384258e9cb36aaa3494a34	Review	Fix app crashes when going into ViewVideoActivity, ViewImgurVideoFragment and ViewRedditGalleryVideoFragment.	4	Potentially reusable or mixed change. Patch-level decision pending.
 3f6842f27ac8bd406647c58c0cc640779b1bb15e	Review	Fix play button not shown in ViewVideoActivity when pinch to zoom video is enabled.	6	Potentially reusable or mixed change. Patch-level decision pending.
@@ -980,8 +980,8 @@ b0fad500b940840f41210833fbc9b98eeb5ff6ad	Playback migration	Migrate from PlayerV
 e773ec69296b8861bd9d514e18bbe6713707fb90	History	Merge remote-tracking branch 'origin/master'	0	Merge or commit without a standalone path list
 16d926fdf8ce5f3e0354ad78fc0e97f57fab82c8	Review	Save pending intent flags in a variable to not show error in DownloadMediaService and DownloadRedditVideoService.	2	Potentially reusable or mixed change. Patch-level decision pending.
 275a068ac2bcf04c1cf439cf316e01f1a8985bf0	Upstream metadata	Update GitHub workflows JDK version to 17.	1	Infinity docs, release files, automation or localization
-d85ce883f41f826861eb867224b37d711ca5da2a	Review	Upgrade dependencies and compileSdk.	7	Potentially reusable or mixed change. Patch-level decision pending.
-a91556ca71a02ee1a45b0bb786247520eb6554a2	Review	Upgrade gradle.	5	Potentially reusable or mixed change. Patch-level decision pending.
+d85ce883f41f826861eb867224b37d711ca5da2a	Build tooling	Upgrade dependencies and compileSdk.	7	Upstream dependency, compileSdk and Gradle upgrades, superseded by Continuity's build configuration from the initial port.
+a91556ca71a02ee1a45b0bb786247520eb6554a2	Build tooling	Upgrade gradle.	5	Upstream dependency, compileSdk and Gradle upgrades, superseded by Continuity's build configuration from the initial port.
 cc772b532496c455f16266003699553e2b65b6d3	Binding migration	Remove Butter Knife. Optimize imports.	56	Review the affected views as a series to preserve Eternity layouts
 4604e1b366c71620da1862acdbe10937bd90436d	Binding migration	Migrate to ViewBinding in all components.	8	Review the affected views as a series to preserve Eternity layouts
 1cdec1200a2b4d8f43f3a60efe2eb1876b0e21a6	Binding migration	Migrate to ViewBinding in some adapters.	15	Review the affected views as a series to preserve Eternity layouts
@@ -1000,9 +1000,9 @@ a5da575fd0682859a013e51bfc9fad7af32e3bbd	Binding migration	Migrate to ViewBindin
 254b99eb9c2bbdbcb816e847b175c3fd2eac4150	Binding migration	Migrate to ViewBinding in some activities.	3	Review the affected views as a series to preserve Eternity layouts
 99a18440db6e5f5c6f60d4548121dae2a531618f	Binding migration	Migrate to ViewBinding in some activities.	11	Review the affected views as a series to preserve Eternity layouts
 065ee9aaa4f74cdb7f2ce5548adddd5d6740a14a	Review	Minor bugs fixed.	2	Potentially reusable or mixed change. Patch-level decision pending.
-bccf455de20c2992d88cbccedb088c569aa60b34	Review	Show online themes from local server.	1	Potentially reusable or mixed change. Patch-level decision pending.
-1bd50ef7651f8455e8703e2cd08bc4a315bed28b	Review	Show online themes from local server.	14	Potentially reusable or mixed change. Patch-level decision pending.
-b598da636053154670642ec326b104c9a11914d2	Review	Start adding support for online themes.	7	Potentially reusable or mixed change. Patch-level decision pending.
+bccf455de20c2992d88cbccedb088c569aa60b34	Optional feature	Show online themes from local server.	1	Downloads shared themes from Infinity's theme server. Continuity has no equivalent service.
+1bd50ef7651f8455e8703e2cd08bc4a315bed28b	Optional feature	Show online themes from local server.	14	Downloads shared themes from Infinity's theme server. Continuity has no equivalent service.
+b598da636053154670642ec326b104c9a11914d2	Optional feature	Start adding support for online themes.	7	Downloads shared themes from Infinity's theme server. Continuity has no equivalent service.
 7d3f23473546e151977c52f5e073c7341ff59fbc	Review	Fixed CommentsRecyclerViewAdapter inconsistent update this time?	2	Potentially reusable or mixed change. Patch-level decision pending.
 c199a78799b1e53ced01be9d5e18d758d1883bf7	Review	Maybe fixed CommentsRecyclerViewAdapter inconsistent update.	1	Potentially reusable or mixed change. Patch-level decision pending.
 8503e78a8e42f8e29b57f0017dafcfc615512d69	Reddit-related	Fix issues related to PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT. Fix crashes when loading anonymous front page or anonymous multireddit on ViewPostDetailActivity when swipe between posts is enabled.	7	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
@@ -1010,10 +1010,10 @@ dbc36bee6fb98b2b513f4a7f35f47ea5175e1665	Upstream metadata	Version 7.1.1.	1	Veri
 f16c1dc4ec67555f855c74510d7518e567cf1b37	Review	Fix progress bar shown on top of the image when going back from ViewPostDetailActivity after voting.	3	Potentially reusable or mixed change. Patch-level decision pending.
 8ed6cc88d400aff27eb9522faf8dcd925a308de7	Review	Fix UploadedImagesBottomSheetFragment not scrolling.	2	Potentially reusable or mixed change. Patch-level decision pending.
 52eb5cb37663e79d96fb4eab7e49ada4a273d3dc	Upstream metadata	Version 7.1.0.	1	Verified that the patch only changes Infinity versionCode or versionName
-22dcbdd8dbe4b021b18a7263cd2bf97a4c18598a	Review	Version 7.1.0-beta1. Submit gallery posts with text content (without embedded images).	13	Potentially reusable or mixed change. Patch-level decision pending.
-7f1ec33b4f93b91baf4cb14a8549bf125f346327	Review	Version 7.1.0-beta1.	1	Potentially reusable or mixed change. Patch-level decision pending.
+22dcbdd8dbe4b021b18a7263cd2bf97a4c18598a	Reddit only	Version 7.1.0-beta1. Submit gallery posts with text content (without embedded images).	13	Reddit gallery and poll submissions. Lemmy has no gallery or poll post types, and Continuity hides those composers.
+7f1ec33b4f93b91baf4cb14a8549bf125f346327	Upstream metadata	Version 7.1.0-beta1.	1	Infinity version bumps.
 601fea22a6ed1d3919f289cd6b0816f34cdbda55	Review	Fix spoiler cannot be shown in FullMarkdownActivity.	15	Potentially reusable or mixed change. Patch-level decision pending.
-951c893d77e7a8e0ef3e6852e2d1fc2d6489ab33	Review	Showing content preview in PostPollActivity is available.	4	Potentially reusable or mixed change. Patch-level decision pending.
+951c893d77e7a8e0ef3e6852e2d1fc2d6489ab33	Reddit only	Showing content preview in PostPollActivity is available.	4	Reddit gallery and poll submissions. Lemmy has no gallery or poll post types, and Continuity hides those composers.
 b07dc816fd3b21911c12dec66206b0cde240c29e	Review	Click the corresponding layout group to open subreddit listing in PostXXXActivity.	10	Potentially reusable or mixed change. Patch-level decision pending.
 edc370ff7dfe13915247cc5f60dec61654ad8fed	Review	Add superscript to MarkdownBottomBarRecyclerViewAdapter.	8	Potentially reusable or mixed change. Patch-level decision pending.
 41daebf702f150d7f3df0fa722d2c749931d859e	Binding migration	Migrate to ViewBinding in some activities.	9	Review the affected views as a series to preserve Eternity layouts
@@ -1021,7 +1021,7 @@ edc370ff7dfe13915247cc5f60dec61654ad8fed	Review	Add superscript to MarkdownBotto
 da6191f60f08aaa3f1801f24ddff05d78bdc718e	Covered	Submit video posts with text content (without embedded images).	7	Lemmy media posts already include body text
 70672fdc401b4425b1be172bbfd84ee35ef02a94	Covered	Submit image posts with text content (without embedded images).	6	Lemmy media posts already include body text
 540b64a0d29ca27f7017905bc7b383243200f5a5	Covered	Submit link posts with text content (without embedded images).	5	Lemmy link posts already include body text
-4297f9375045a18ccc6319dc94cde2d2cea093c3	Review	Submit poll posts with text content (of course with embedded images).	9	Potentially reusable or mixed change. Patch-level decision pending.
+4297f9375045a18ccc6319dc94cde2d2cea093c3	Reddit only	Submit poll posts with text content (of course with embedded images).	9	Reddit gallery and poll submissions. Lemmy has no gallery or poll post types, and Continuity hides those composers.
 8f9fecd1d05cee22f18b1e5627e23a0b26a0a3b7	Review	Fix rounded corners in blurred images in ImageAndGifEntry.	1	Potentially reusable or mixed change. Patch-level decision pending.
 04377b9eb090befd1cd17500971eee3078340650	Review	Order history reverse chronologically (#1601)	3	Potentially reusable or mixed change. Patch-level decision pending.
 532fab53ed8b10ff9e72a2d38e2894696e5ac21e	Ported	Delete oldest read posts first (#1600)	1	efca3e8f evicts the oldest hundred read posts for the current account and scopes the threshold to that account.
@@ -1043,17 +1043,17 @@ ec380b2c079cc9df76284b4a5a876fa2b010b961	Reddit only	FencedCodeBlock and Indente
 5617e46cb3a03e47f129311e810ce5ccabdaab60	Reddit only	Use Visitor pattern to convert nodes to rich text json.	3	Replaces the Markdown-to-Reddit-JSON converter with a visitor. The Markwon adapter only changes which converter it calls.
 00ae2c39320f599564547b1ed2f8e4d1c84f968c	Reddit only	Experiment: Use richtext_json when submitting posts.	2	Adds the experimental Reddit rich-text serializer and a commented diagnostic in CustomMarkwonAdapter.
 40b3df6752c6425a859fe5a306994880c5a9de45	Upstream metadata	Version 7.0.2.	1	Verified that the patch only changes Infinity versionCode or versionName
-f851293b53b7a956f9ff6afe0a641c5777716dc4	Review	Add a message about subscription in LoginActivity.	15	Potentially reusable or mixed change. Patch-level decision pending.
-ce7981534699aa7fef1a321a76b67be73c45210b	Review	Fix NullPointerException in when loading fallback video.	4	Potentially reusable or mixed change. Patch-level decision pending.
-28acf9933dd3f5eedfae857155306b6140fab0b5	Review	Version 7.0.1. Fix fallback video file name in ViewVideoActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-0ae49fc19f390758a3300c29704bb4e677fbabcf	Review	Version 7.0.1. Fix fallback video unable to play in ViewVideoActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-4a58527d1bdac6564c48b06e27fb2206088c76ca	Review	Version 7.0.1. Load fallback video for failed redgifs and streamable links in ViewVideoActivity.	1	Potentially reusable or mixed change. Patch-level decision pending.
-60677f3c2b6a3248566041c6ec779719e9bf870a	Review	Version 7.0.1.	2	Potentially reusable or mixed change. Patch-level decision pending.
-bf8bbcb0cd3149aa42e78e06452cf8d37a10d085	Review	Load fallback video in other adapters.	4	Potentially reusable or mixed change. Patch-level decision pending.
-f0e5bcb477029a095fd0794e9e25ea0169f4af29	Review	Loading fallback video in PostRecyclerViewAdapter	1	Potentially reusable or mixed change. Patch-level decision pending.
-378b65b84f6d32f3a9335913b26165303765e1ec	Review	Try loading fallback video in PostRecyclerViewAdapter	2	Potentially reusable or mixed change. Patch-level decision pending.
-5d41c996b0c2d5d2a951fd81b57355c6fdfd0f40	Review	Use mp4 version of the fallback video.	3	Potentially reusable or mixed change. Patch-level decision pending.
-4b167f91bc6facaa9f35a2a38ce0fc017cb8974a	Review	Load a fallback video when the video link is not working.	3	Potentially reusable or mixed change. Patch-level decision pending.
+f851293b53b7a956f9ff6afe0a641c5777716dc4	Reddit only	Add a message about subscription in LoginActivity.	15	Reddit OAuth sign-in through a Chrome custom tab and Reddit's API subscription notice. Continuity signs in with Lemmy's username, password and optional TOTP.
+ce7981534699aa7fef1a321a76b67be73c45210b	Reddit only	Fix NullPointerException in when loading fallback video.	4	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+28acf9933dd3f5eedfae857155306b6140fab0b5	Reddit only	Version 7.0.1. Fix fallback video file name in ViewVideoActivity.	1	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+0ae49fc19f390758a3300c29704bb4e677fbabcf	Reddit only	Version 7.0.1. Fix fallback video unable to play in ViewVideoActivity.	1	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+4a58527d1bdac6564c48b06e27fb2206088c76ca	Reddit only	Version 7.0.1. Load fallback video for failed redgifs and streamable links in ViewVideoActivity.	1	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+60677f3c2b6a3248566041c6ec779719e9bf870a	Upstream metadata	Version 7.0.1.	2	Infinity version bumps.
+bf8bbcb0cd3149aa42e78e06452cf8d37a10d085	Reddit only	Load fallback video in other adapters.	4	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+f0e5bcb477029a095fd0794e9e25ea0169f4af29	Reddit only	Loading fallback video in PostRecyclerViewAdapter	1	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+378b65b84f6d32f3a9335913b26165303765e1ec	Reddit only	Try loading fallback video in PostRecyclerViewAdapter	2	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+5d41c996b0c2d5d2a951fd81b57355c6fdfd0f40	Reddit only	Use mp4 version of the fallback video.	3	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
+4b167f91bc6facaa9f35a2a38ce0fc017cb8974a	Reddit only	Load a fallback video when the video link is not working.	3	Falls back to Reddit's own transcoded video when a Redgifs or Streamable link fails. Lemmy posts carry no fallback video.
 82b6cb16f6f36a5e687a81759942d9a8fccfedf2	Ported	Fix comment button not shown in post compact layout.	2	e5cc72de adapts this change to Continuity’s current Android UI and player.
 67da3ba53124c252adb81045114a0ae1d4d652b0	Upstream metadata	Version 7.0.0.	1	Verified that the patch only changes Infinity versionCode or versionName
 ee34fa0da0cf311b63e7d9f19df36a234cfa0f60	Upstream metadata	Version 7.0.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
@@ -1071,7 +1071,7 @@ adaa1d3dc8ff37f911aa36f9f7bf12c66d6a0112	Review	Version 6.7.1. Fix FetchSubreddi
 ff1609cd00039ae6064fbc6821ab39ec815e00ce	Review	Fix anonymous mode not loading anything.	55	Potentially reusable or mixed change. Patch-level decision pending.
 b9397e87ad28be35a0f242149f9567a53df2e3e5	Upstream metadata	Version 6.7.0.	1	Verified that the patch only changes Infinity versionCode or versionName
 7600d1f5dd2da58e657987f93704f5cfa4c9f69b	Review	Fix explanations of some color options.	1	Potentially reusable or mixed change. Patch-level decision pending.
-883e4ef9ebe7568b9387d238322bd8d4a9323de9	Review	Fix handling reddit.com/[ru]/xxx/s/xxxx urls.	2	Potentially reusable or mixed change. Patch-level decision pending.
+883e4ef9ebe7568b9387d238322bd8d4a9323de9	Reddit only	Fix handling reddit.com/[ru]/xxx/s/xxxx urls.	2	Resolves reddit.com share-link redirects. Continuity resolves Lemmy links.
 af7b27666732c384ffd33c1971f78080478a33d6	Reddit-related	feat: Add ShareLinkHandler to handle resolving of new reddit share link URLs (#1580)	2	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
 7777a6d6756b6b2631ea24548bd69ff42bd39034	Review	Start CustomizePostFilterActivity instead of FilteredPostsActivity when pressing the filter posts option.	4	Potentially reusable or mixed change. Patch-level decision pending.
 f14ef4a8bb8792dbf57058da329f6a74448baaa8	Upstream metadata	Version 6.7.0-beta1.	1	Verified that the patch only changes Infinity versionCode or versionName
