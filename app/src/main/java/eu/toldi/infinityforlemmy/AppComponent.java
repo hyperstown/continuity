@@ -61,7 +61,6 @@ import eu.toldi.infinityforlemmy.activities.SubredditMultiselectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.SuicidePreventionActivity;
-import eu.toldi.infinityforlemmy.activities.TrendingActivity;
 import eu.toldi.infinityforlemmy.activities.ViewImageOrGifActivity;
 import eu.toldi.infinityforlemmy.activities.ViewImgurMediaActivity;
 import eu.toldi.infinityforlemmy.activities.ViewMultiRedditDetailActivity;
@@ -295,7 +294,6 @@ public interface AppComponent {
 
     void inject(PostGalleryActivity postGalleryActivity);
 
-    void inject(TrendingActivity trendingActivity);
 
     void inject(WikiActivity wikiActivity);
 

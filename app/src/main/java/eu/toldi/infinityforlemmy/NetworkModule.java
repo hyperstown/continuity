@@ -193,24 +193,6 @@ abstract class NetworkModule {
     }
 
     @Provides
-    @Named("pushshift")
-    @Singleton
-    static Retrofit providePushshiftRetrofit(@Named("base") RetrofitHolder retrofit) {
-        return retrofit.getRetrofit().newBuilder()
-                .baseUrl(APIUtils.PUSHSHIFT_API_BASE_URI)
-                .build();
-    }
-
-    @Provides
-    @Named("reveddit")
-    @Singleton
-    static Retrofit provideRevedditRetrofit(@Named("base") RetrofitHolder retrofit) {
-        return retrofit.getRetrofit().newBuilder()
-                .baseUrl(APIUtils.REVEDDIT_API_BASE_URI)
-                .build();
-    }
-
-    @Provides
     @Named("vReddIt")
     @Singleton
     static Retrofit provideVReddItRetrofit(@Named("base") RetrofitHolder retrofit) {

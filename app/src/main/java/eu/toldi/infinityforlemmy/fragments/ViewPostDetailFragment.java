@@ -95,8 +95,6 @@ import eu.toldi.infinityforlemmy.asynctasks.LoadUserData;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostCommentSortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.FetchComment;
-import eu.toldi.infinityforlemmy.comment.FetchRemovedComment;
-import eu.toldi.infinityforlemmy.comment.FetchRemovedCommentReveddit;
 import eu.toldi.infinityforlemmy.comment.PostVisits;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
 import eu.toldi.infinityforlemmy.commentfilter.FetchCommentFilter;
@@ -113,7 +111,6 @@ import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostDetailFragment;
 import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostList;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
 import eu.toldi.infinityforlemmy.post.FetchPost;
-import eu.toldi.infinityforlemmy.post.FetchRemovedPost;
 import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
 import eu.toldi.infinityforlemmy.post.HidePost;
 import eu.toldi.infinityforlemmy.post.LemmyPostAPI;
@@ -165,12 +162,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     @Inject
     @Named("no_oauth")
     RetrofitHolder mRetrofit;
-    @Inject
-    @Named("pushshift")
-    Retrofit pushshiftRetrofit;
-    @Inject
-    @Named("reveddit")
-    Retrofit revedditRetrofit;
     @Inject
     @Named("redgifs")
     Retrofit mRedgifsRetrofit;
@@ -1238,9 +1229,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             positiveButton.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
             negativeButton.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
             return true;
-        } else if (itemId == R.id.action_see_removed_view_post_detail_fragment) {
-            showRemovedPost();
-            return true;
         } else if (itemId == R.id.action_crosspost_view_post_detail_fragment) {
             Intent submitCrosspostIntent = new Intent(activity, SubmitCrosspostActivity.class);
             submitCrosspostIntent.putExtra(SubmitCrosspostActivity.EXTRA_POST, mPost);
@@ -1737,36 +1725,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                 .show();
     }
 
-    public void showRemovedComment(Comment comment, int position) {
-        Toast.makeText(activity, R.string.fetching_removed_comment, Toast.LENGTH_SHORT).show();
-        FetchRemovedComment.fetchRemovedComment(
-                mExecutor, new Handler(), pushshiftRetrofit, comment,
-                new FetchRemovedComment.FetchRemovedCommentListener() {
-                    @Override
-                    public void fetchSuccess(Comment fetchedComment, Comment originalComment) {
-                        mCommentsAdapter.editComment(fetchedComment, originalComment, position);
-                    }
-
-                    @Override
-                    public void fetchFailed() {
-                        // Reveddit fallback
-                        FetchRemovedCommentReveddit.fetchRemovedComment(mExecutor, new Handler(), revedditRetrofit,
-                                comment, mPost.getPostTimeMillis(), mPost.getNComments(),
-                                new FetchRemovedCommentReveddit.FetchRemovedCommentListener() {
-                                    @Override
-                                    public void fetchSuccess(Comment fetchedComment, Comment originalComment) {
-                                        mCommentsAdapter.editComment(fetchedComment, originalComment, position);
-                                    }
-
-                                    @Override
-                                    public void fetchFailed() {
-                                        Toast.makeText(activity, R.string.show_removed_comment_failed, Toast.LENGTH_SHORT).show();
-                                    }
-                                });
-                    }
-                });
-    }
-
     public void changeToNormalThreadMode() {
         isSingleCommentThreadMode = false;
         mSingleCommentId = null;
@@ -1805,28 +1763,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
     public void delayTransition() {
         TransitionManager.beginDelayedTransition((mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView), new AutoTransition());
-    }
-
-    public void showRemovedPost() {
-        Toast.makeText(activity, R.string.fetching_removed_post, Toast.LENGTH_SHORT).show();
-        FetchRemovedPost.fetchRemovedPost(
-                pushshiftRetrofit,
-                mPost,
-                new FetchRemovedPost.FetchRemovedPostListener() {
-                    @Override
-                    public void fetchSuccess(Post post) {
-                        mPost = post;
-                        tryMarkingPostAsRead();
-                        if (mPostAdapter != null) {
-                            mPostAdapter.updatePost(post);
-                        }
-                    }
-
-                    @Override
-                    public void fetchFailed() {
-                        Toast.makeText(activity, R.string.show_removed_post_failed, Toast.LENGTH_SHORT).show();
-                    }
-                });
     }
 
     public boolean getIsNsfwSubreddit() {
