@@ -64,7 +64,7 @@ public class CustomThemeWrapper {
 
     public int getColorAccent() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.COLOR_ACCENT,
-                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getColorPrimaryLightTheme() {
@@ -294,7 +294,7 @@ public class CustomThemeWrapper {
 
     public int getCrosspostIconTint() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.CROSSPOST_ICON_TINT,
-                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getUpvoteRatioIconTint() {
@@ -314,7 +314,7 @@ public class CustomThemeWrapper {
 
     public int getSubscribed() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SUBSCRIBED,
-                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getUnsubscribed() {
@@ -329,7 +329,7 @@ public class CustomThemeWrapper {
 
     public int getSubreddit() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.SUBREDDIT,
-                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getAuthorFlairTextColor() {
@@ -429,7 +429,7 @@ public class CustomThemeWrapper {
 
     public int getLinkColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.LINK_COLOR,
-                getDefaultColor("#285BA7", "#8BB9FF", "#8BB9FF"));
+                getDefaultColor("#FF1868", "#FF1868", "#FF1868"));
     }
 
     public int getReceivedMessageTextColor() {
