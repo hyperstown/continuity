@@ -246,7 +246,7 @@ bf0f9fbdb164b0b79cb31c1021faa82ffc06214b	Port candidate	Remove Switch to Landsca
 6ddcb27639d6bfccb3b18b624fed92c6117d72b2	Platform upgrade	targetSdk 36.	1	Applicable after Android 15 and 16 insets and behavior changes are tested
 65e216d9cde3e55b9e698d5dbe04d6cd40d813b4	Port candidate	Minor bugs fixed.	2	Shares a null-safe anonymous-account comparison with changes in the replacement detail adapter. Keep Continuity’s account-specific paging keys.
 dd53f48bd8c08507737a68125d1cf932d890e353	Reddit-related	Fixed incorrect group used in Utils.parseRedditImagesBlock when matching i.redd.it media.	1	Reddit topic or component in commit metadata. Mixed fixes may contain reusable code.
-488ebf588b02e3d9e77619bbdf3fb0251f72a911	Port candidate	Show specific reasons when posts fail to load.	6	Carry HTTP and parse errors out of paging into the feed error UI and close error bodies. Build messages from Lemmy responses.
+488ebf588b02e3d9e77619bbdf3fb0251f72a911	Ported	Show specific reasons when posts fail to load.	6	Failed feed requests keep the HTTP status and Lemmy's error code in a LoadFailure, and the feed error view shows it, or a network message, instead of a generic error.
 6b6f7bb0197bcb4cf907686e5c315dfc17da01e0	Ported	Backup and restore comment drafts, read posts, reminders.	5	Settings backups include comment drafts with user tags. Read posts and reminders are not included: read state is per instance and Continuity has no reminders.
 b74775a0532d58a4c18c0c9f4b8919d2c02bbf61	Upstream metadata	Version 8.3.0-beta3.	1	Verified that the patch only changes Infinity versionCode or versionName
 6cb6c05313f540b1cb7e0661fe50aaae1f38c2e4	Upstream metadata	Update changelogs.	1	Changes Infinity’s in-app release or beta notices. No application behavior changes.
@@ -1078,10 +1078,10 @@ f14ef4a8bb8792dbf57058da329f6a74448baaa8	Upstream metadata	Version 6.7.0-beta1.	
 cec83ca91726c69e174938106a33bc73daf20f17	Binding migration	Continue migrating to view binding.	2	Review the affected views as a series to preserve Eternity layouts
 de7bc2de08bb82d666cf92f9e462de4c33d487ad	Review	Fix inserting the anonymous account even when it was already inserted.	2	Potentially reusable or mixed change. Patch-level decision pending.
 d98c02d0adc026dfca3bcc9a294ee3e9fddb80f3	Review	Fix NullPointerException when invoking onClick.	1	Potentially reusable or mixed change. Patch-level decision pending.
-0e4027fbbea76ee30ded1e5c9c09f1d592619250	Review	Remove trending.	1	Potentially reusable or mixed change. Patch-level decision pending.
-0f38b26710286f1df713386986b89e64d928572d	Review	Remove see removed posts and comments.	32	Potentially reusable or mixed change. Patch-level decision pending.
+0e4027fbbea76ee30ded1e5c9c09f1d592619250	Ported	Remove trending.	1	Continuity removed TrendingActivity, its adapter, layouts, menu and Reddit endpoints. It was already unreachable from the drawer.
+0f38b26710286f1df713386986b89e64d928572d	Ported	Remove see removed posts and comments.	32	Continuity removed the Pushshift and Reveddit lookups for deleted posts and comments, with their Retrofit clients and menu item.
 af6b92ffa3e28ef56ececa23fa30aef21aa41e98	Review	Show gifs in ViewVideoActivity if possible.	6	Potentially reusable or mixed change. Patch-level decision pending.
-48624cc34aa6c57bfb809cca873e3ec0eb68380a	Review	Remove Gfycat.	54	Potentially reusable or mixed change. Patch-level decision pending.
+48624cc34aa6c57bfb809cca873e3ec0eb68380a	Covered	Remove Gfycat.	54	Eternity had already removed Gfycat support.
 2b3405f368b35bd678b467da2828e289ce73831a	Review	Continue changing anonymous mode.	19	Potentially reusable or mixed change. Patch-level decision pending.
 e54776153a44285f143f931e605bc111b042ef8e	Review	Continue changing anonymous mode.	20	Potentially reusable or mixed change. Patch-level decision pending.
 ecf6a0b33869053e2da5af65eb82dce33d9fefef	Review	Fix issues in AccessTokenAuthenticator.	1	Potentially reusable or mixed change. Patch-level decision pending.
