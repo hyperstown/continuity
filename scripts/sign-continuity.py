@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 """Create or use the local Continuity release key with the desktop Secret Service."""
 import argparse
+import getpass
 import os
 from pathlib import Path
 import secrets
@@ -67,6 +68,35 @@ def sign(source, destination):
         os.replace(output, destination)
 
 
+def restore(source):
+    """Install a backed-up keystore and put its password back into the desktop keyring."""
+    if keystore.exists() or Secret.password_lookup_sync(schema, attributes, None) is not None:
+        raise SystemExit("A Continuity signing identity already exists here. Move it aside before restoring.")
+    if not source.is_file():
+        raise SystemExit(f"{source} is not a file.")
+    password = getpass.getpass("Password of the backed-up keystore: ")
+    environment = {**os.environ, "CONTINUITY_SIGNING_PASS": password}
+    listing = subprocess.run(["keytool", "-J-Xmx64m", "-list", "-v", "-keystore", source, "-storetype", "PKCS12",
+                              "-storepass:env", "CONTINUITY_SIGNING_PASS", "-alias", alias],
+                             env=environment, capture_output=True, text=True)
+    if listing.returncode != 0:
+        raise SystemExit(f"The password does not open {source}, or it holds no {alias} key.")
+    key_dir.mkdir(parents=True, mode=0o700, exist_ok=True)
+    shutil.copyfile(source, keystore)
+    os.chmod(keystore, 0o600)
+    try:
+        if not Secret.password_store_sync(schema, attributes, Secret.COLLECTION_DEFAULT,
+                                          "Continuity Android release signing", password, None):
+            raise RuntimeError("The keyring could not store the password.")
+    except Exception:
+        keystore.unlink()
+        raise
+    for line in listing.stdout.splitlines():
+        if line.strip().startswith("SHA256:"):
+            print("Restored certificate", line.strip())
+    print(f"Release keystore: {keystore}")
+
+
 if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -75,8 +105,12 @@ if __name__ == "__main__":
     signing = commands.add_parser("sign")
     signing.add_argument("unsigned", type=Path)
     signing.add_argument("output", type=Path)
+    restoring = commands.add_parser("restore", help="install a backed-up keystore and its password")
+    restoring.add_argument("backup", type=Path)
     args = parser.parse_args()
     if args.action == "init":
         initialize()
+    elif args.action == "restore":
+        restore(args.backup)
     else:
         sign(args.unsigned, args.output)

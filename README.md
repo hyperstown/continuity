@@ -46,13 +46,19 @@ Service (Python GObject and its Secret bindings).
 
 The signing helper uses the `continuity-release` alias in
 `~/.local/share/continuity/signing/continuity-release.p12`. Its password is in
-the desktop keyring under **Continuity Android release signing**. Back up
-both before replacing the development machine. The `init` command creates a
-new identity for a first release. To sign updates from another machine,
-restore the existing identity.
+the desktop keyring under **Continuity Android release signing**. Keep a copy
+of both outside the build machine: losing either means existing installs can
+no longer be updated. To sign on another machine, copy the keystore there and
+run `./scripts/sign-continuity.py restore continuity-release.p12`, which asks
+for the password, checks that it opens the key and stores it in that machine's
+keyring. The `init` command creates a new identity and refuses to replace an
+existing one.
 
-The SHA-256 fingerprint of the Continuity Android signing certificate is
-`B7:EF:E8:9A:13:A1:A7:89:CA:52:E5:51:40:AE:6D:15:4F:9F:17:DB:A2:0A:7E:2E:A3:7E:DD:23:0D:88:D9:40`.
+Releases from 0.2.0-alpha1 on are signed with the certificate whose SHA-256
+fingerprint is
+`8C:02:EE:67:FD:19:33:29:F7:D3:20:A2:0B:04:08:FF:0B:78:B4:3B:3D:39:5F:9E:72:DA:28:39:BB:6A:78:56`.
+Versions 0.1.0 to 0.1.6 used an earlier key whose password was lost. Uninstall
+those versions once before installing a newer release.
 
 ## Credits and license
 
