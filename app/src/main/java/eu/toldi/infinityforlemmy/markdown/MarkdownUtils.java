@@ -43,15 +43,31 @@ public class MarkdownUtils {
                                                   int markdownColor,
                                                   int spoilerBackgroundColor, RequestManager mGlide,
                                                   @Nullable BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener, boolean dataSaverEnabled) {
+        return createFullRedditMarkwon(context, miscPlugin, markdownColor, spoilerBackgroundColor, mGlide,
+                onLinkLongClickListener, dataSaverEnabled, false);
+    }
+
+    /**
+     * @param imagesAsLinks show images as links to open them, as data-saving mode does, without loading them inline
+     */
+    public static Markwon createFullRedditMarkwon(@NonNull Activity context,
+                                                  @NonNull MarkwonPlugin miscPlugin,
+                                                  int markdownColor,
+                                                  int spoilerBackgroundColor, RequestManager mGlide,
+                                                  @Nullable BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener,
+                                                  boolean dataSaverEnabled, boolean imagesAsLinks) {
         Markwon result;
-        if (dataSaverEnabled) {
+        if (dataSaverEnabled || imagesAsLinks) {
             result = Markwon.builder(context)
+                    .usePlugin(new ImagesAsLinksPlugin(context.getString(R.string.markdown_image_link)))
                     .usePlugin(miscPlugin)
                     .usePlugin(new ScriptRewriteSupportPlugin())
                     .usePlugin(new MarkwonSpoilerPlugin(true))
                     .usePlugin(HtmlPlugin.create())
                     .usePlugin(StrikethroughPlugin.create())
                     .usePlugin(TablePlugin.create(context))
+                    .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
+                            .setOnLinkLongClickListener(onLinkLongClickListener)))
                     .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
                     .usePlugin(new MarkwonLemmyLinkPlugin())
                     .build();

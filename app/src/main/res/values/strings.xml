@@ -1586,4 +1586,9 @@
     <string name="content_description_set_as_wallpaper">Set as wallpaper</string>
     <string name="content_description_share">Share</string>
     <string name="content_description_video_indicator">Video indicator</string>
+    <string name="settings_comment_images_as_links">Show images in comments as links</string>
+    <string name="settings_comment_images_as_links_summary">Images load only when you tap them</string>
+    <string name="markdown_image_link">Image</string>
+    <string name="show_parent_comments">Show parent comments</string>
+    <string name="view_all_comments_short">View all comments</string>
 </resources>

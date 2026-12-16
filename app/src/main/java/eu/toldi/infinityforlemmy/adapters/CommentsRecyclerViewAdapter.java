@@ -33,6 +33,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestManager;
 import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.lsjwzh.widget.materialloadingprogressbar.CircleProgressBar;
 
 import java.util.ArrayList;
@@ -228,7 +229,8 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
             return true;
         };
         mCommentMarkwon = MarkdownUtils.createFullRedditMarkwon(mActivity,
-                miscPlugin, mCommentTextColor, commentSpoilerBackgroundColor, mGlide, onLinkLongClickListener, sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+                miscPlugin, mCommentTextColor, commentSpoilerBackgroundColor, mGlide, onLinkLongClickListener, sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false),
+                sharedPreferences.getBoolean(SharedPreferencesUtils.COMMENT_IMAGES_AS_LINKS, false));
         recycledViewPool = new RecyclerView.RecycledViewPool();
         mAccessToken = accessToken;
         mAccountQualifiedName = accountName;
@@ -2082,13 +2084,24 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
             super(itemView);
 
             itemView.setOnClickListener(view -> {
-                if (mActivity != null && mActivity instanceof ViewPostDetailActivity) {
-                    mIsSingleCommentThreadMode = false;
-                    mSingleCommentId = null;
-                    loadedComments.clear();
-                    notifyItemRemoved(0);
-                    mFragment.changeToNormalThreadMode();
+                if (mActivity == null || !(mActivity instanceof ViewPostDetailActivity)) return;
+                Integer ancestor = parentContextTarget();
+                if (ancestor == null) {
+                    viewAllComments();
+                    return;
                 }
+                new MaterialAlertDialogBuilder(mActivity, R.style.MaterialAlertDialogTheme)
+                        .setItems(new CharSequence[]{mActivity.getString(R.string.show_parent_comments),
+                                mActivity.getString(R.string.view_all_comments_short)}, (dialog, which) -> {
+                            if (which == 0) {
+                                mSingleCommentId = ancestor;
+                                loadedComments.clear();
+                                mFragment.changeToSingleThreadMode(ancestor);
+                            } else {
+                                viewAllComments();
+                            }
+                        })
+                        .show();
             });
 
             if (mActivity.typeface != null) {
@@ -2098,6 +2111,37 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
             ((TextView) itemView).setTextColor(mColorAccent);
         }
     }
+
+    private void viewAllComments() {
+        mIsSingleCommentThreadMode = false;
+        mSingleCommentId = null;
+        loadedComments.clear();
+        notifyItemRemoved(0);
+        mFragment.changeToNormalThreadMode();
+    }
+
+    /**
+     * The comment up to {@link #PARENT_CONTEXT_LEVELS} levels above the focused one, from its Lemmy path
+     * ("0.<ancestors>.<id>"), or null when the focused comment is top-level.
+     */
+    @Nullable
+    private Integer parentContextTarget() {
+        if (mSingleCommentId == null) return null;
+        for (Comment comment : mVisibleComments) {
+            if (comment.getId() != mSingleCommentId) continue;
+            java.util.List<String> path = comment.getPath();
+            if (path == null || path.size() < 3) return null;
+            int index = Math.max(1, path.size() - 1 - PARENT_CONTEXT_LEVELS);
+            try {
+                return Integer.parseInt(path.get(index));
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    private static final int PARENT_CONTEXT_LEVELS = 5;
 
     public void clearLoadedComments() {
         loadedComments.clear();

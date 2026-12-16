@@ -1725,6 +1725,14 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                 .show();
     }
 
+    /** Shows the thread from an ancestor of the focused comment so that more parent context is visible. */
+    public void changeToSingleThreadMode(int commentId) {
+        isSingleCommentThreadMode = true;
+        mSingleCommentId = commentId;
+        mSingleCommentParentId = 0;
+        refresh(false, true);
+    }
+
     public void changeToNormalThreadMode() {
         isSingleCommentThreadMode = false;
         mSingleCommentId = null;

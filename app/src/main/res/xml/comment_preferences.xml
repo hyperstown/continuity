@@ -10,6 +10,12 @@
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
+        app:key="comment_images_as_links"
+        app:summary="@string/settings_comment_images_as_links_summary"
+        app:title="@string/settings_comment_images_as_links" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="false"
         app:key="show_top_level_comments_first"
         app:title="@string/settings_show_top_level_comments_first_title" />
 
