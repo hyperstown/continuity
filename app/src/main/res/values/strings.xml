@@ -964,7 +964,7 @@
     <string name="set_to_both">Set to Both</string>
     <string name="default_font_font_preview">Default</string>
     <string name="top_score">%1$s pts</string>
-    <string name="login_activity_2fa_prompt">If you have 2-factor authentication enabled, you need to fill the 2FA token field. Leave empty otherwise</string>
+    <string name="login_activity_2fa_prompt">Enter the code from your authenticator app only if two-factor authentication is on for this account.</string>
     <string name="block_user">Block User</string>
     <string name="block_user_success">Blocked</string>
     <string name="block_user_failed">Failed to block user</string>
@@ -1221,7 +1221,7 @@
     <string name="instance_url_hint">The URL of you preferred Lemmy instance with or without the https:// prefix</string>
     <string name="user_username">Username or email</string>
     <string name="user_password">Password</string>
-    <string name="user_2fa_token">2FA token (if needed)</string>
+    <string name="user_2fa_token">Two-factor code (if enabled)</string>
     <string name="user_login">Login</string>
     <string name="sort_time_6hours">6 Hours</string>
     <string name="sort_time_12hours">12 Hours</string>
@@ -1593,4 +1593,7 @@
     <string name="view_all_comments_short">View all comments</string>
     <string name="load_posts_error_with_reason">Error loading posts: %1$s.\nTap to retry.</string>
     <string name="load_posts_error_network">the instance could not be reached</string>
+    <string name="login_title">Sign in with your Lemmy account</string>
+    <string name="login_instance">Instance</string>
+    <string name="login_instance_hint">Pick a popular instance or type your own, for example lemmy.world</string>
 </resources>

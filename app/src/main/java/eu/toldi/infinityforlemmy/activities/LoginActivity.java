@@ -25,6 +25,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -96,6 +97,27 @@ public class LoginActivity extends BaseActivity {
 
     @BindView(R.id.login_progress)
     ProgressBar progressBar;
+    @BindView(R.id.login_title)
+    TextView titleTextView;
+    @BindView(R.id.instance_layout)
+    TextInputLayout instanceLayout;
+    @BindView(R.id.username_layout)
+    TextInputLayout usernameLayout;
+    @BindView(R.id.password_layout)
+    TextInputLayout passwordLayout;
+    @BindView(R.id.token_layout)
+    TextInputLayout tokenLayout;
+    @BindView(R.id.register_on_instance)
+    Button registerButton;
+    @BindView(R.id.forgot_password)
+    Button forgotPasswordButton;
+
+    /** Large general-purpose instances, offered before the full list from Lemmyverse loads. */
+    private static final String[] POPULAR_INSTANCES = {
+            "lemmy.world", "lemmy.ml", "sh.itjust.works", "lemmy.dbzer0.com", "programming.dev", "feddit.org",
+            "lemmy.zip", "lemmy.ca", "lemmy.blahaj.zone", "sopuli.xyz", "discuss.tchncs.de", "beehaw.org",
+            "reddthat.com", "ani.social"
+    };
 
     @Inject
     @Named("no_oauth")
@@ -166,6 +188,11 @@ public class LoginActivity extends BaseActivity {
             instance_input.setText(instance_intent);
         }
 
+        showInstances(java.util.Collections.emptyList());
+        instance_input.setOnClickListener(view -> showInstanceListIfEmpty());
+        instance_input.setOnFocusChangeListener((view, hasFocus) -> {
+            if (hasFocus) showInstanceListIfEmpty();
+        });
         LemmyVerseFetchInstances.INSTANCE.fetchInstances(mLemmyVerseRetrofit, new FetchInstancesListener() {
 
             @Override
@@ -174,18 +201,17 @@ public class LoginActivity extends BaseActivity {
                 for (LemmyInstance instance : instances) {
                     instanceNames.add(instance.getFqdn());
                 }
-                ArrayAdapter<String> adapter = new CustomArrayAdapter(LoginActivity.this, android.R.layout.simple_dropdown_item_1line, instanceNames, mCustomThemeWrapper);
-                instance_input.setAdapter(adapter);
+                showInstances(instanceNames);
             }
         });
 
 
         loginButton.setOnClickListener(view -> login());
-        findViewById(R.id.register_on_instance).setOnClickListener(v -> {
+        registerButton.setOnClickListener(v -> {
             String origin = instanceOrigin();
             if (origin != null) SignupDialog.forInstance(origin).show(getSupportFragmentManager(), "registration");
         });
-        findViewById(R.id.forgot_password).setOnClickListener(v -> askForEmail(false));
+        forgotPasswordButton.setOnClickListener(v -> askForEmail(false));
         getSupportFragmentManager().setFragmentResultListener("registration", this, (key, result) -> {
             String origin = result.getString("origin");
             instance_input.setText(origin);
@@ -199,6 +225,20 @@ public class LoginActivity extends BaseActivity {
                         .setMessage(result.getString("message")).setPositiveButton(android.R.string.ok, null).show();
             }
         });
+    }
+
+    /** Offers the popular instances first, then every other known instance. */
+    private void showInstances(List<String> more) {
+        java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>(java.util.Arrays.asList(POPULAR_INSTANCES));
+        names.addAll(more);
+        instance_input.setAdapter(new CustomArrayAdapter(this, android.R.layout.simple_dropdown_item_1line,
+                new ArrayList<>(names), mCustomThemeWrapper));
+    }
+
+    private void showInstanceListIfEmpty() {
+        if (instance_input.getText().length() == 0 && !isFinishing()) {
+            instance_input.showDropDown();
+        }
     }
 
     private void login() {
@@ -373,8 +413,8 @@ public class LoginActivity extends BaseActivity {
 
     private void setLoginInProgress(boolean inProgress) {
         loginButton.setEnabled(!inProgress);
-        findViewById(R.id.register_on_instance).setEnabled(!inProgress);
-        findViewById(R.id.forgot_password).setEnabled(!inProgress);
+        registerButton.setEnabled(!inProgress);
+        forgotPasswordButton.setEnabled(!inProgress);
         progressBar.setVisibility(inProgress ? ProgressBar.VISIBLE : ProgressBar.GONE);
     }
 
@@ -431,14 +471,29 @@ public class LoginActivity extends BaseActivity {
     protected void applyCustomTheme() {
         coordinatorLayout.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(appBarLayout, null, toolbar);
-        twoFAInfoTextView.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-        Drawable infoDrawable = Utils.getTintedDrawable(this, R.drawable.ic_info_preference_24dp, mCustomThemeWrapper.getPrimaryIconColor());
+        int primary = mCustomThemeWrapper.getPrimaryTextColor();
+        int secondary = mCustomThemeWrapper.getSecondaryTextColor();
+        int accent = mCustomThemeWrapper.getColorAccent();
+        titleTextView.setTextColor(primary);
+        twoFAInfoTextView.setTextColor(secondary);
+        Drawable infoDrawable = Utils.getTintedDrawable(this, R.drawable.ic_info_preference_24dp, secondary);
         twoFAInfoTextView.setCompoundDrawablesWithIntrinsicBounds(infoDrawable, null, null, null);
-        applyButtonTheme(loginButton);
-        if (typeface != null) {
-            twoFAInfoTextView.setTypeface(typeface);
+        for (TextInputLayout layout : new TextInputLayout[]{instanceLayout, usernameLayout, passwordLayout, tokenLayout}) {
+            layout.setBoxStrokeColor(accent);
+            layout.setHintTextColor(android.content.res.ColorStateList.valueOf(accent));
+            layout.setDefaultHintTextColor(android.content.res.ColorStateList.valueOf(secondary));
+            layout.setHelperTextColor(android.content.res.ColorStateList.valueOf(secondary));
+            layout.setEndIconTintList(android.content.res.ColorStateList.valueOf(secondary));
         }
-        instance_input.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
+        for (TextView field : new TextView[]{instance_input, username_input, password_input, token_2fa_input}) {
+            field.setTextColor(primary);
+        }
+        applyButtonTheme(loginButton);
+        registerButton.setTextColor(accent);
+        forgotPasswordButton.setTextColor(accent);
+        if (typeface != null) {
+            Utils.setFontToAllTextViews(coordinatorLayout, typeface);
+        }
     }
 
     @Override
