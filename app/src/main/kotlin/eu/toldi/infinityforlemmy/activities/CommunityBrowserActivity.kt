@@ -182,7 +182,7 @@ class CommunityBrowserActivity : BaseActivity() {
             val community = rows[position]
             row.name.text = community.title
             row.name.setTextColor(colors.primaryTextColor)
-            row.instance.text = community.qualifiedName
+            row.instance.text = "@" + community.qualifiedName.substringAfter('@')
             row.instance.setTextColor(colors.secondaryTextColor)
             row.count.text = getString(R.string.community_browser_counts, community.subscribers, community.activeMonthly)
             row.count.setTextColor(colors.secondaryTextColor)
