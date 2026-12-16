@@ -1,7 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-memory_limit=3221225472
+# Builds get a 3 GiB budget and 1.5 CPUs. CONTINUITY_JOB_PROFILE=emulator gives Android emulators, which
+# draw the screen in software, 5 GiB and 3 CPUs, and needs 7 GiB free to start. The desktop guard below
+# applies to both.
+case ${CONTINUITY_JOB_PROFILE:-build} in
+    build) memory_limit=3221225472 memory_high=2304M start_needed=4194304 cpu_quota=150% ;;
+    emulator) memory_limit=5368709120 memory_high=4096M start_needed=7340032 cpu_quota=300% ;;
+    *) printf 'Unknown CONTINUITY_JOB_PROFILE %s (use build or emulator).\n' "$CONTINUITY_JOB_PROFILE" >&2; exit 2 ;;
+esac
 swap_limit=268435456
 
 memory_available() {
@@ -54,8 +61,8 @@ if (( $# == 0 )); then
     printf 'Usage: %s COMMAND [ARGUMENT ...]\n' "$0" >&2
     exit 2
 fi
-if (( $(memory_available) < 4194304 )) || memory_stalled; then
-    printf 'Continuity needs 4 GiB of available VM memory and low memory pressure to start a job.\n' >&2
+if (( $(memory_available) < start_needed )) || memory_stalled; then
+    printf 'Continuity needs %d GiB of available VM memory and low memory pressure to start a job.\n' $(( start_needed / 1048576 )) >&2
     exit 75
 fi
 
@@ -75,8 +82,9 @@ esac
 exec systemd-run --user --wait --pipe --collect --expand-environment=no \
     --unit=continuity-heavy-work \
     --working-directory="$project" \
-    --property=MemoryHigh=2304M --property="MemoryMax=$memory_limit" --property="MemorySwapMax=$swap_limit" \
-    --property=OOMPolicy=kill --property=CPUQuota=150% --property=TimeoutStopSec=10s \
+    --property="MemoryHigh=$memory_high" --property="MemoryMax=$memory_limit" --property="MemorySwapMax=$swap_limit" \
+    --property=OOMPolicy=kill --property="CPUQuota=$cpu_quota" --property=TimeoutStopSec=10s \
+    --setenv="CONTINUITY_JOB_PROFILE=${CONTINUITY_JOB_PROFILE:-build}" \
     --setenv="ANDROID_HOME=${ANDROID_HOME:-$HOME/Android/Sdk}" \
     --setenv="ANDROID_AVD_HOME=$avd_home" \
     --setenv="GRADLE_USER_HOME=${GRADLE_USER_HOME:-$HOME/.gradle}" \
