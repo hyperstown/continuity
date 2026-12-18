@@ -48,6 +48,7 @@ public class CustomizeCommentFilterActivity extends BaseActivity {
 
     public static final String EXTRA_COMMENT_FILTER = "ECF";
     public static final String EXTRA_FROM_SETTINGS = "EFS";
+    public static final String EXTRA_EXCLUDE_USER = "EEU";
     public static final String RETURN_EXTRA_COMMENT_FILTER = "RECF";
     private static final String COMMENT_FILTER_STATE = "CFS";
     private static final String ORIGINAL_NAME_STATE = "ONS";
@@ -135,7 +136,25 @@ public class CustomizeCommentFilterActivity extends BaseActivity {
                 }
             }
             bindView();
+            appendExcludedUser(getIntent().getStringExtra(EXTRA_EXCLUDE_USER));
         }
+    }
+
+    /** Adds a user, such as a comment's author chosen from its menu, to the excluded users unless already listed. */
+    private void appendExcludedUser(String user) {
+        if (user == null || user.trim().isEmpty()) {
+            return;
+        }
+        String current = binding.excludeUsersTextInputEditTextCustomizeCommentFilterActivity.getText().toString();
+        for (String listed : current.split(",")) {
+            if (listed.trim().equalsIgnoreCase(user.trim())) {
+                return;
+            }
+        }
+        if (!current.trim().isEmpty()) {
+            binding.excludeUsersTextInputEditTextCustomizeCommentFilterActivity.append(",");
+        }
+        binding.excludeUsersTextInputEditTextCustomizeCommentFilterActivity.append(user.trim());
     }
 
     private void bindView() {

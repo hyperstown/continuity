@@ -15,6 +15,7 @@ import javax.inject.Named;
 
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
+import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.adapters.CommentFilterWithUsageRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentFilterOptionsBottomSheetFragment;
@@ -26,6 +27,9 @@ import eu.toldi.infinityforlemmy.commentfilter.CommentFilterWithUsageViewModel;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class CommentFilterPreferenceActivity extends BaseActivity {
+
+    /** The qualified name of a user to exclude in the new or chosen filter. */
+    public static final String EXTRA_EXCLUDE_USER = "EEU";
 
     private ActivityCommentFilterPreferenceBinding binding;
 
@@ -59,13 +63,28 @@ public class CommentFilterPreferenceActivity extends BaseActivity {
         setSupportActionBar(binding.toolbarCommentFilterPreferenceActivity);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        // Opened from a comment's menu: the new or chosen filter opens with the comment's author excluded.
+        String excludeUser = getIntent().getStringExtra(EXTRA_EXCLUDE_USER);
+        if (excludeUser != null) {
+            getSupportActionBar().setSubtitle(getString(R.string.choose_comment_filter_to_exclude_user, excludeUser));
+        }
+
         binding.fabCommentFilterPreferenceActivity.setOnClickListener(view -> {
             Intent intent = new Intent(this, CustomizeCommentFilterActivity.class);
             intent.putExtra(CustomizeCommentFilterActivity.EXTRA_FROM_SETTINGS, true);
+            intent.putExtra(CustomizeCommentFilterActivity.EXTRA_EXCLUDE_USER, excludeUser);
             startActivity(intent);
         });
 
         adapter = new CommentFilterWithUsageRecyclerViewAdapter(this, commentFilter -> {
+            if (excludeUser != null) {
+                Intent intent = new Intent(this, CustomizeCommentFilterActivity.class);
+                intent.putExtra(CustomizeCommentFilterActivity.EXTRA_COMMENT_FILTER, commentFilter);
+                intent.putExtra(CustomizeCommentFilterActivity.EXTRA_FROM_SETTINGS, true);
+                intent.putExtra(CustomizeCommentFilterActivity.EXTRA_EXCLUDE_USER, excludeUser);
+                startActivity(intent);
+                return;
+            }
             CommentFilterOptionsBottomSheetFragment commentFilterOptionsBottomSheetFragment = new CommentFilterOptionsBottomSheetFragment();
             Bundle bundle = new Bundle();
             bundle.putParcelable(CommentFilterOptionsBottomSheetFragment.EXTRA_POST_FILTER, commentFilter);

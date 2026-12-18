@@ -33,6 +33,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.activities.CommentActivity;
+import eu.toldi.infinityforlemmy.activities.CommentFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
@@ -273,6 +274,15 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
                 dismiss();
             });
         }
+
+        TextView addToCommentFilter = rootView.findViewById(R.id.add_to_comment_filter_comment_more_bottom_sheet_fragment);
+        addToCommentFilter.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
+        addToCommentFilter.setOnClickListener(v -> {
+            Intent intent = new Intent(activity, CommentFilterPreferenceActivity.class);
+            intent.putExtra(CommentFilterPreferenceActivity.EXTRA_EXCLUDE_USER, comment.getAuthor().getQualifiedName());
+            startActivity(intent);
+            dismiss();
+        });
 
         TextView moderate = rootView.findViewById(R.id.moderate_comment);
         moderate.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());

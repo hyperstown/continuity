@@ -1084,6 +1084,8 @@
     <string name="select">Select</string>
     <string name="exclude_community">Exclude this community</string>
     <string name="exclude_user">Exclude this user</string>
+    <string name="add_to_comment_filter">Add author to a comment filter</string>
+    <string name="choose_comment_filter_to_exclude_user">Choose a filter to exclude %1$s</string>
     <string name="exclude_domain">Exclude this domain</string>
     <string name="contain_domain">Contain this domain</string>
     <string name="suggest_title">Suggest Title</string>
