@@ -32,6 +32,8 @@ import java.util.concurrent.Executor;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.account.Account;
+import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
+import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
 import eu.toldi.infinityforlemmy.multireddit.AnonymousMultiredditSubreddit;
 import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
@@ -142,6 +144,8 @@ public class RestoreSettings {
                                 File customThemesFile = new File(f.getAbsolutePath() + "/custom_themes.json");
                                 File postFiltersFile = new File(f.getAbsolutePath() + "/post_filters.json");
                                 File postFilterUsageFile = new File(f.getAbsolutePath() + "/post_filter_usage.json");
+                                File commentFiltersFile = new File(f.getAbsolutePath() + "/comment_filters.json");
+                                File commentFilterUsageFile = new File(f.getAbsolutePath() + "/comment_filter_usage.json");
 
                                 if (anonymousSubscribedSubredditsFile.exists()) {
                                     List<SubscribedSubredditData> anonymousSubscribedSubreddits = getListFromFile(anonymousSubscribedSubredditsFile, new TypeToken<List<SubscribedSubredditData>>() {}.getType());
@@ -171,6 +175,15 @@ public class RestoreSettings {
                                     if (postFilterUsageFile.exists()) {
                                         List<PostFilterUsage> postFilterUsage = getListFromFile(postFilterUsageFile, new TypeToken<List<PostFilterUsage>>() {}.getType());
                                         redditDataRoomDatabase.postFilterUsageDao().insertAll(postFilterUsage);
+                                    }
+                                }
+                                if (commentFiltersFile.exists()) {
+                                    List<CommentFilter> commentFilters = getListFromFile(commentFiltersFile, new TypeToken<List<CommentFilter>>() {}.getType());
+                                    redditDataRoomDatabase.commentFilterDao().insertAll(commentFilters);
+
+                                    if (commentFilterUsageFile.exists()) {
+                                        List<CommentFilterUsage> commentFilterUsage = getListFromFile(commentFilterUsageFile, new TypeToken<List<CommentFilterUsage>>() {}.getType());
+                                        redditDataRoomDatabase.commentFilterUsageDao().insertAll(commentFilterUsage);
                                     }
                                 }
                             }

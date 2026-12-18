@@ -31,6 +31,8 @@ import java.util.concurrent.Executor;
 import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
+import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
+import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
 import eu.toldi.infinityforlemmy.multireddit.AnonymousMultiredditSubreddit;
 import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
@@ -135,6 +137,14 @@ public class BackupSettings {
             String postFilterUsageJson = new Gson().toJson(postFilterUsage);
             boolean res17 = saveDatabaseTableToFile(postFilterUsageJson, databaseDirFile.getAbsolutePath(), "/post_filter_usage.json");
 
+            List<CommentFilter> commentFilters = redditDataRoomDatabase.commentFilterDao().getAllCommentFilters();
+            String commentFiltersJson = new Gson().toJson(commentFilters);
+            boolean res18 = saveDatabaseTableToFile(commentFiltersJson, databaseDirFile.getAbsolutePath(), "/comment_filters.json");
+
+            List<CommentFilterUsage> commentFilterUsage = redditDataRoomDatabase.commentFilterUsageDao().getAllCommentFilterUsageForBackup();
+            String commentFilterUsageJson = new Gson().toJson(commentFilterUsage);
+            boolean res19 = saveDatabaseTableToFile(commentFilterUsageJson, databaseDirFile.getAbsolutePath(), "/comment_filter_usage.json");
+
             boolean zipRes = zipAndMoveToDestinationDir(context, cacheDir, contentResolver, destinationDirUri);
 
             try {
@@ -145,7 +155,7 @@ public class BackupSettings {
 
             handler.post(() -> {
                 boolean finalResult = res && res1 && res2 && res3 && res4 && res5 && res6 && res7 && res8
-                        && res9 && res10 && userTags && commentDrafts && res11 && res12 && res13 && res14 && res15 && res16 && res17 && zipRes;
+                        && res9 && res10 && userTags && commentDrafts && res11 && res12 && res13 && res14 && res15 && res16 && res17 && res18 && res19 && zipRes;
                 if (finalResult) {
                     backupSettingsListener.success();
                 } else {
