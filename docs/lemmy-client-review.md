@@ -20,7 +20,7 @@ scrolling after switching feeds, and server-specific controls still need coverag
 | Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. The sign-in screen suggests instance domains. Native registration supports open instances, application questions, email verification, and CAPTCHAs with an image or a playable audio challenge. The form links to the instance’s own registration page. Sign-in can request a password reset email, explains unverified, pending, denied, banned and deleted accounts, and can resend the verification email. Logging out invalidates the token on the instance. Account settings on the profile menu edit the avatar, banner, display name, bio, Matrix user, email and bot flag; the instance’s NSFW, bot, read-post, score and avatar filters; discussion languages; default sort and feed; and email notifications. They can also change the password, set up or turn off two-factor authentication, export and import Lemmy settings, and delete the account. Voyager’s curated server discovery still needs comparison. |
 | Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Text, link, media and crosspost composers can set the post language, or leave Lemmy to choose; editing a post keeps its language. Account settings list the images you uploaded (Lemmy 0.19.4 and later), which you can view, copy or delete, including those left by abandoned drafts. Upload progress and cancellation still need work. |
 | Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. The composer submits as the selected account. When that account belongs to another instance, it resolves the post or parent comment there and reloads the original thread after sending. The comment sort picker supports Hot, Top, New, Controversial, and Old. Sort settings can remember each community’s choice per account. Tap the comment navigation button to advance to the next top-level comment or hold it to go back. A reply’s menu can jump directly to its parent, including from a comment list. Leaving a reply or edit with unsent text offers to save a draft for 30 days. Comments posted since the previous visit to a post are tinted, which a comment setting can turn off. |
-| Markdown | Continuity's renderer and Markdown toolbar follow Reddit's syntax: they render and insert `>!spoiler!<`, and superscript as `^word` or `^(text)`. Lemmy writes spoilers as `::: spoiler title` blocks and superscript and subscript as `^text^` and `~text~`. Continuity has no renderer for Lemmy spoiler blocks, and spoilers written with its toolbar do not render on Lemmy's web interface. |
+| Markdown | Continuity renders Lemmy's Markdown dialect. A `::: spoiler title` block shows its title and opens or closes on tap, in posts, comments, messages and the composer preview. `^superscript^` and `~subscript~` follow Lemmy's rules: no spaces inside, and never inside code or URLs. Raw HTML shows as typed, as on Lemmy. Feed previews are plain text that names a spoiler without its content. The Markdown toolbar writes Lemmy's spoiler block, superscript and subscript. Footnotes and custom emoji, which Lemmy's web interface renders, are not supported yet. |
 | Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. An optional setting upvotes posts that are saved without a vote. The Android 6 release test displayed upvoted and downvoted posts and comments and checked each authenticated request. |
 | Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Post details offer Undo after hiding or unhiding an item. A swipe action can hide a post from a feed, with Undo, or collapse a comment’s replies in a thread. The remaining read/hide settings still need comparison. |
 | User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
@@ -237,6 +237,27 @@ the package recorded as installed for the owner but returned no launcher
 activity during startup. The follow-up emulator runs hit a boot timeout or
 the VM’s memory-pressure limit before the launcher could be verified. Android
 17 startup, messaging, and posting remain open device checks.
+
+On December 18 a debug build passed the Markdown test on the Android 15
+automated test image at 480×800. The test checks:
+- the feed preview: plain text, with no spoiler content;
+- the post body: superscript, subscript, `~5 minutes` text, a sourcehut URL,
+  HTML shown as typed, and a spoiler that opens and closes on tap;
+- a comment whose spoiler holds a paragraph and a list;
+- the composer toolbar writing `^2^`, `~x~` and a spoiler block, and the
+  preview hiding that spoiler until tapped;
+- a spoiler in the private message list and in the conversation.
+
+The same test on 0.2.0-alpha2 found these problems:
+- the feed preview showed raw Markdown, spoiler content included;
+- `~5 minutes, maybe ~10` became subscript;
+- a sourcehut link lost its tildes;
+- `<user>` disappeared;
+- the private message list showed the spoiler as text.
+
+```sh
+python3 tools/tests/release-markdown.py --serial emulator-5554
+```
 
 A separate read-only check on lemmy.ml and lemmy.world resolved the same public
 post and comment on both servers. Their canonical URLs matched, while the
