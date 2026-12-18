@@ -20,6 +20,11 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
 import eu.toldi.infinityforlemmy.adapters.AcknowledgementRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -39,6 +44,18 @@ public class AcknowledgementFragment extends Fragment {
                              Bundle savedInstanceState) {
         View rootView = inflater.inflate(R.layout.fragment_acknowledgement, container, false);
         ButterKnife.bind(this, rootView);
+
+        if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, activity.isForcedImmersiveInterface());
+                    rootView.setPadding(allInsets.left, 0, allInsets.right, allInsets.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
+        }
 
         ArrayList<Acknowledgement> acknowledgements = new ArrayList<>();
         acknowledgements.add(new Acknowledgement("ExoPlayer",

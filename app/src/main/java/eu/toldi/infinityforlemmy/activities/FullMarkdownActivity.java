@@ -46,6 +46,12 @@ import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.MarkwonPlugin;
 import io.noties.markwon.core.MarkwonTheme;
 import io.noties.markwon.recycler.MarkwonAdapter;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
+import android.view.View;
 
 public class FullMarkdownActivity extends BaseActivity {
 
@@ -98,14 +104,33 @@ public class FullMarkdownActivity extends BaseActivity {
                 addOnOffsetChangedListener(appBarLayout);
             }
 
-            if (isImmersiveInterface()) {
+            if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     window.setDecorFitsSystemWindows(false);
                 } else {
                     window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
                 }
-                adjustToolbar(toolbar);
-                markdownRecyclerView.setPadding(markdownRecyclerView.getPaddingLeft(), 0, markdownRecyclerView.getPaddingRight(), getNavBarHeight());
+                ViewCompat.setOnApplyWindowInsetsListener(coordinatorLayout, new OnApplyWindowInsetsListener() {
+                    @NonNull
+                    @Override
+                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                        Insets allInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
+
+                        setMargins(toolbar,
+                                allInsets.left,
+                                allInsets.top,
+                                allInsets.right,
+                                BaseActivity.IGNORE_MARGIN);
+
+                        markdownRecyclerView.setPadding(
+                                (int) Utils.convertDpToPixel(16, FullMarkdownActivity.this) + allInsets.left,
+                                0,
+                                (int) Utils.convertDpToPixel(16, FullMarkdownActivity.this) + allInsets.right,
+                                allInsets.bottom);
+
+                        return WindowInsetsCompat.CONSUMED;
+                    }
+                });
             }
         }
 

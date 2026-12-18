@@ -13,6 +13,11 @@ import androidx.fragment.app.Fragment;
 
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public class FontPreviewFragment extends Fragment {
 
@@ -26,6 +31,18 @@ public class FontPreviewFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         View rootView = inflater.inflate(R.layout.fragment_font_preview, container, false);
+
+        if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, activity.isForcedImmersiveInterface());
+                    rootView.setPadding(allInsets.left, 0, allInsets.right, allInsets.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
+        }
 
         rootView.setBackgroundColor(activity.customThemeWrapper.getBackgroundColor());
         LinearLayout linearLayout = rootView.findViewById(R.id.linear_layout_font_preview_fragment);

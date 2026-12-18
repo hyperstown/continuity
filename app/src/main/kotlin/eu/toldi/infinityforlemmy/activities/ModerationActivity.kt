@@ -72,6 +72,7 @@ class ModerationActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityModerationBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyEdgeToEdgeInsets(binding.root, binding.toolbar, true)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         applyCustomTheme()

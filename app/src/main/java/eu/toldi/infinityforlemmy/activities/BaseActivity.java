@@ -27,12 +27,17 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.graphics.Insets;
 import androidx.core.view.MenuItemCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -65,6 +70,8 @@ import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 public abstract class BaseActivity extends AppCompatActivity implements CustomFontReceiver {
+    public static final int IGNORE_MARGIN = -1;
+
     private boolean immersiveInterface;
     private boolean changeStatusBarIconColor;
     private boolean transparentStatusBarAfterToolbarCollapsed;
@@ -208,7 +215,22 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 }
             }
             decorView.setSystemUiVisibility(systemVisibilityToolbarExpanded);
-            if (!(immersiveInterface && isImmersiveInterfaceApplicable)) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                // Android 15 always draws apps edge to edge. Without the immersive interface, keep content below the
+                // status bar and beside the cutout on a bar-colored background, as older versions do.
+                ViewCompat.setOnApplyWindowInsetsListener(window.getDecorView(), new OnApplyWindowInsetsListener() {
+                    @Override
+                    public @NonNull WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                        if (!isImmersiveInterface()) {
+                            Insets inset = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                            v.setBackgroundColor(customThemeWrapper.getColorPrimary());
+                            v.setPadding(inset.left, inset.top, inset.right, 0);
+                        }
+                        return insets;
+                    }
+                });
+            }
+            if (!isImmersiveInterface()) {
                 window.setNavigationBarColor(customThemeWrapper.getNavBarColor());
                 if (!hasDrawerLayout) {
                     window.setStatusBarColor(customThemeWrapper.getColorPrimaryDark());
@@ -252,6 +274,26 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         return immersiveInterface && isImmersiveInterfaceApplicable;
     }
 
+    /** Whether the screen must apply window insets itself: always on Android 15, which draws edge to edge. */
+    public boolean isImmersiveInterfaceRespectForcedEdgeToEdge() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return true;
+        }
+        return immersiveInterface && isImmersiveInterfaceApplicable;
+    }
+
+    /**
+     * Edge to edge only because Android 15 forces it. The window then pads the top and sides itself, so screens apply
+     * only the bottom inset.
+     */
+    public boolean isForcedImmersiveInterface() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && !immersiveInterface;
+    }
+
+    public boolean isImmersiveInterfaceEnabled() {
+        return immersiveInterface;
+    }
+
     protected void setToolbarGoToTop(Toolbar toolbar) {
         toolbar.setOnLongClickListener(view -> {
             if (BaseActivity.this instanceof ActivityToolbarInterface) {
@@ -259,15 +301,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
             }
             return true;
         });
-    }
-
-    protected void adjustToolbar(Toolbar toolbar) {
-        int statusBarResourceId = getResources().getIdentifier("status_bar_height", "dimen", "android");
-        if (statusBarResourceId > 0) {
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) toolbar.getLayoutParams();
-            params.topMargin = getResources().getDimensionPixelSize(statusBarResourceId);
-            toolbar.setLayoutParams(params);
-        }
     }
 
     protected void addOnOffsetChangedListener(AppBarLayout appBarLayout) {
@@ -284,28 +317,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         });
     }
 
-    public int getNavBarHeight() {
-        if (isImmersiveInterfaceApplicable && immersiveInterface && getDefaultSharedPreferences().getBoolean(SharedPreferencesUtils.IMMERSIVE_INTERFACE_IGNORE_NAV_BAR_KEY, false)) {
-            return 0;
-        }
-
-        Resources resources = getResources();
-        int navBarResourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android");
-        if (navBarResourceId > 0) {
-            return resources.getDimensionPixelSize(navBarResourceId);
-        }
-        return 0;
-    }
-
-    public int getStatusBarHeight() {
-        int result = 0;
-        int resourceId = getResources().getIdentifier("status_bar_height", "dimen", "android");
-        if (resourceId > 0) {
-            result = getResources().getDimensionPixelSize(resourceId);
-        }
-        return result;
-    }
-
     protected void setTransparentStatusBarAfterToolbarCollapsed() {
         this.transparentStatusBarAfterToolbarCollapsed = true;
     }
@@ -314,8 +325,59 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         hasDrawerLayout = true;
     }
 
-    public void setImmersiveModeNotApplicable() {
+    public void setImmersiveModeNotApplicableBelowAndroid16() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return;
+        }
         isImmersiveInterfaceApplicable = false;
+    }
+
+    /**
+     * Window insets for a screen that Infinity has no counterpart for. The toolbar moves below the status bar inside
+     * its colored app bar; the root keeps clear of the cutout, the navigation bar and, with includeIME, the keyboard.
+     * Without a toolbar the root also keeps clear of the status bar. Below Android 15 these screens are not drawn
+     * edge to edge, so nothing changes there.
+     */
+    public void applyEdgeToEdgeInsets(@NonNull View root, @Nullable View toolbar, boolean includeIME) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return;
+        }
+        int left = root.getPaddingLeft();
+        int top = root.getPaddingTop();
+        int right = root.getPaddingRight();
+        int bottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets allInsets = Utils.getInsets(insets, includeIME, isForcedImmersiveInterface());
+            root.setPadding(left + allInsets.left, top + (toolbar == null ? allInsets.top : 0),
+                    right + allInsets.right, bottom + allInsets.bottom);
+            if (toolbar != null) {
+                setMargins(toolbar, IGNORE_MARGIN, allInsets.top, IGNORE_MARGIN, IGNORE_MARGIN);
+            }
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    /** Sets the margins that are not {@link #IGNORE_MARGIN}. */
+    public static <T extends View> void setMargins(T view, int left, int top, int right, int bottom) {
+        ViewGroup.LayoutParams lp = view.getLayoutParams();
+        if (lp instanceof ViewGroup.MarginLayoutParams) {
+            ViewGroup.MarginLayoutParams marginParams = (ViewGroup.MarginLayoutParams) lp;
+
+            if (top >= 0) {
+                marginParams.topMargin = top;
+            }
+            if (bottom >= 0) {
+                marginParams.bottomMargin = bottom;
+            }
+            if (left >= 0) {
+                marginParams.setMarginStart(left);
+            }
+            if (right >= 0) {
+                marginParams.setMarginEnd(right);
+            }
+
+            view.setLayoutParams(marginParams);
+        }
     }
 
     protected void applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(AppBarLayout appBarLayout, @Nullable CollapsingToolbarLayout collapsingToolbarLayout, Toolbar toolbar) {

@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/recycler_view_translation_fragment"
     app:layoutManager="eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed"

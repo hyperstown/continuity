@@ -80,6 +80,7 @@ class CommunityBrowserActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCommunityBrowserBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyEdgeToEdgeInsets(binding.root, binding.toolbar, true)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setTitle(R.string.community_browser)

@@ -122,9 +122,10 @@ public class InstanceInfoActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         mInstanceInfoActivityViewBinding = ActivityInstanceInfoBinding.inflate(getLayoutInflater());
         View view = mInstanceInfoActivityViewBinding.getRoot();
-        setImmersiveModeNotApplicable();
+        setImmersiveModeNotApplicableBelowAndroid16();
 
         setContentView(view);
+        applyEdgeToEdgeInsets(view, mInstanceInfoActivityViewBinding.toolbarInstanceInfoActivity, false);
         setSupportActionBar(mInstanceInfoActivityViewBinding.toolbarInstanceInfoActivity);
 
         if (savedInstanceState != null) {

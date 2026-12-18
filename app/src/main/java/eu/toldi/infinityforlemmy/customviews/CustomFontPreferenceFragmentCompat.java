@@ -13,6 +13,11 @@ import androidx.preference.PreferenceScreen;
 import eu.toldi.infinityforlemmy.CustomFontReceiver;
 import eu.toldi.infinityforlemmy.CustomThemeWrapperReceiver;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public abstract class CustomFontPreferenceFragmentCompat extends PreferenceFragmentCompat {
     protected SettingsActivity activity;
@@ -37,6 +42,18 @@ public abstract class CustomFontPreferenceFragmentCompat extends PreferenceFragm
         }
 
         view.setBackgroundColor(activity.customThemeWrapper.getBackgroundColor());
+
+        if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(view, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, activity.isForcedImmersiveInterface());
+                    getListView().setPadding(allInsets.left, 0, allInsets.right, allInsets.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
+        }
     }
 
     @Override

@@ -20,7 +20,7 @@ android {
     defaultConfig {
         applicationId "io.github.hyperstown.continuity"
         minSdk 23
-        targetSdk 34
+        targetSdk 35
         versionCode 10
         versionName "0.2.0-alpha3"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -136,6 +136,8 @@ dependencies {
     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 /** AndroidX **/
     implementation 'androidx.appcompat:appcompat:1.7.0-alpha01'
+    // 1.16 for ViewGroupCompat.installCompatInsetsDispatch, which Android 10 and older need for edge-to-edge insets.
+    implementation 'androidx.core:core:1.16.0'
     implementation 'androidx.biometric:biometric:1.2.0-alpha05'
     implementation 'androidx.browser:browser:1.4.0'
     implementation 'androidx.cardview:cardview:1.0.0'

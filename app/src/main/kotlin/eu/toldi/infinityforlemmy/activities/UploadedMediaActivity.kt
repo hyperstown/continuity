@@ -47,6 +47,7 @@ class UploadedMediaActivity : BaseActivity() {
         // The browser layout provides a toolbar, progress bar, status line and list; the filters are not used here.
         binding = ActivityCommunityBrowserBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyEdgeToEdgeInsets(binding.root, binding.toolbar, false)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setTitle(R.string.uploaded_media)

@@ -78,6 +78,7 @@ class CommunityEditorActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityCommunityEditorBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        applyEdgeToEdgeInsets(binding.root, binding.toolbar, true)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         val communityId = intent.getIntExtra(EXTRA_COMMUNITY, 0)

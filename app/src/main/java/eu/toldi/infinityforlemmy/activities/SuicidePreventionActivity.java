@@ -47,6 +47,7 @@ public class SuicidePreventionActivity extends BaseActivity {
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_suicide_prevention);
+        applyEdgeToEdgeInsets(findViewById(R.id.linear_layout_suicide_prevention_activity), null, false);
 
         ButterKnife.bind(this);
 

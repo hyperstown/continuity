@@ -51,6 +51,11 @@ import eu.toldi.infinityforlemmy.subreddit.SubredditListingViewModel;
 import eu.toldi.infinityforlemmy.subreddit.SubredditWithSelection;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 
 /**
@@ -120,14 +125,16 @@ public class SubredditListingFragment extends Fragment implements FragmentCommun
 
         Resources resources = getResources();
 
-        if ((mActivity != null && ((BaseActivity) mActivity).isImmersiveInterface())) {
-            mSubredditListingRecyclerView.setPadding(0, 0, 0, ((BaseActivity) mActivity).getNavBarHeight());
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
-                && mSharedPreferences.getBoolean(SharedPreferencesUtils.IMMERSIVE_INTERFACE_KEY, true)) {
-            int navBarResourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android");
-            if (navBarResourceId > 0) {
-                mSubredditListingRecyclerView.setPadding(0, 0, 0, resources.getDimensionPixelSize(navBarResourceId));
-            }
+        if ((mActivity != null && ((BaseActivity) mActivity).isImmersiveInterfaceRespectForcedEdgeToEdge())) {
+            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, ((BaseActivity) mActivity).isForcedImmersiveInterface());
+                    mSubredditListingRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
         }
 
         mLinearLayoutManager = new LinearLayoutManagerBugFixed(getActivity());

@@ -134,6 +134,10 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public class ViewPostDetailFragment extends Fragment implements FragmentCommunicator {
 
@@ -318,11 +322,22 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             mSeparatePostAndComments = true;
         }
 
-        if (activity != null && activity.isImmersiveInterface()) {
-            mRecyclerView.setPadding(0, 0, 0, activity.getNavBarHeight() + mRecyclerView.getPaddingBottom());
-            if (mCommentsRecyclerView != null) {
-                mCommentsRecyclerView.setPadding(0, 0, 0, activity.getNavBarHeight() + mCommentsRecyclerView.getPaddingBottom());
-            }
+        if (activity != null && activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            // The lists keep the bottom padding their layout gives them for the floating button.
+            int postPaddingBottom = mRecyclerView.getPaddingBottom();
+            int commentsPaddingBottom = mCommentsRecyclerView == null ? 0 : mCommentsRecyclerView.getPaddingBottom();
+            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, activity.isForcedImmersiveInterface());
+                    mRecyclerView.setPadding(0, 0, 0, postPaddingBottom + allInsets.bottom);
+                    if (mCommentsRecyclerView != null) {
+                        mCommentsRecyclerView.setPadding(0, 0, 0, commentsPaddingBottom + allInsets.bottom);
+                    }
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
             showToast = true;
         }
 

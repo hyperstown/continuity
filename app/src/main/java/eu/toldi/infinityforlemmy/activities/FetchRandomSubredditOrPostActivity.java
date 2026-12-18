@@ -48,6 +48,7 @@ public class FetchRandomSubredditOrPostActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         getOnBackPressedDispatcher().addCallback(this, backCallback);
         setContentView(R.layout.activity_fetch_random_subreddit_or_post);
+        applyEdgeToEdgeInsets(findViewById(R.id.relative_layout_fetch_random_subreddit_or_post_activity), null, false);
 
         ButterKnife.bind(this);
 

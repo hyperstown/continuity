@@ -51,6 +51,11 @@ import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.SavePostFilter;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
+import android.view.View;
 
 public class CustomizePostFilterActivity extends BaseActivity {
 
@@ -203,7 +208,7 @@ public class CustomizePostFilterActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Infinity) getApplication()).getAppComponent().inject(this);
 
-        setImmersiveModeNotApplicable();
+        setImmersiveModeNotApplicableBelowAndroid16();
 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_customize_post_filter);
@@ -214,6 +219,38 @@ public class CustomizePostFilterActivity extends BaseActivity {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && isChangeStatusBarIconColor()) {
             addOnOffsetChangedListener(appBarLayout);
+        }
+
+        if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(coordinatorLayout, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets windowInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
+                    Insets imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime());
+
+                    setMargins(toolbar,
+                            windowInsets.left,
+                            windowInsets.top,
+                            windowInsets.right,
+                            BaseActivity.IGNORE_MARGIN);
+
+                    findViewById(R.id.content_wrapper_view_customize_post_filter_activity).setPadding(
+                            windowInsets.left,
+                            0,
+                            windowInsets.right,
+                            windowInsets.bottom
+                    );
+
+                    setMargins(findViewById(R.id.content_wrapper_view_customize_post_filter_activity),
+                            BaseActivity.IGNORE_MARGIN,
+                            BaseActivity.IGNORE_MARGIN,
+                            BaseActivity.IGNORE_MARGIN,
+                            imeInsets.bottom);
+
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
         }
 
         setSupportActionBar(toolbar);

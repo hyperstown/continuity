@@ -92,6 +92,11 @@ import okhttp3.OkHttpClient;
 import retrofit2.Call;
 import retrofit2.Response;
 import retrofit2.Retrofit;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public class ViewPostDetailActivity extends BaseActivity implements SortTypeSelectionCallback, ActivityToolbarInterface {
 
@@ -226,25 +231,37 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
                 addOnOffsetChangedListener(mAppBarLayout);
             }
 
-            if (isImmersiveInterface()) {
+            if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                     window.setDecorFitsSystemWindows(false);
                 } else {
                     window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
                 }
-                adjustToolbar(mToolbar);
+                ViewCompat.setOnApplyWindowInsetsListener(mCoordinatorLayout, new OnApplyWindowInsetsListener() {
+                    @NonNull
+                    @Override
+                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                        Insets allInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
 
-                int navBarHeight = getNavBarHeight();
-                if (navBarHeight > 0) {
-                    CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) fab.getLayoutParams();
-                    params.bottomMargin += navBarHeight;
-                    fab.setLayoutParams(params);
+                        setMargins(mToolbar,
+                                allInsets.left,
+                                allInsets.top,
+                                allInsets.right,
+                                BaseActivity.IGNORE_MARGIN);
 
-                    searchPanelMaterialCardView.setContentPadding(searchPanelMaterialCardView.getPaddingStart(),
-                            searchPanelMaterialCardView.getPaddingTop(),
-                            searchPanelMaterialCardView.getPaddingEnd(),
-                            searchPanelMaterialCardView.getPaddingBottom() + navBarHeight);
-                }
+                        viewPager2.setPadding(allInsets.left, 0, allInsets.right, 0);
+
+                        searchPanelMaterialCardView.setContentPadding(0, 0, 0, allInsets.bottom);
+
+                        setMargins(fab,
+                                BaseActivity.IGNORE_MARGIN,
+                                BaseActivity.IGNORE_MARGIN,
+                                (int) Utils.convertDpToPixel(16, ViewPostDetailActivity.this) + allInsets.right,
+                                (int) Utils.convertDpToPixel(16, ViewPostDetailActivity.this) + allInsets.bottom);
+
+                        return insets;
+                    }
+                });
             }
         }
 
@@ -410,7 +427,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
         });
 
         searchPanelMaterialCardView.setOnClickListener(null);
-        
+
         nextResultImageView.setOnClickListener(view -> {
             ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
             if (fragment != null) {

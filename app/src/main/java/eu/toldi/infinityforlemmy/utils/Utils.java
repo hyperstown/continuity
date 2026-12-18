@@ -31,6 +31,8 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.text.HtmlCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
@@ -477,6 +479,25 @@ public final class Utils {
             }
         } else if (rootView instanceof TextView) {
             ((TextView) rootView).setTypeface(typeface);
+        }
+    }
+
+    /**
+     * The system bar and cutout insets, plus the keyboard's when includeIME. When Android 15 forces edge to edge
+     * without the immersive interface, the window already pads the top and sides, so only the bottom is returned.
+     */
+    public static Insets getInsets(WindowInsetsCompat insets, boolean includeIME, boolean forcedImmersiveMode) {
+        int insetTypes = WindowInsetsCompat.Type.systemBars()
+                | WindowInsetsCompat.Type.displayCutout();
+        if (includeIME) {
+            insetTypes |= WindowInsetsCompat.Type.ime();
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            // For Android 10 and below
+            return insets.getInsetsIgnoringVisibility(insetTypes);
+        } else {
+            Insets originalInsets = insets.getInsets(insetTypes);
+            return forcedImmersiveMode ? Insets.of(0, 0, 0, originalInsets.bottom) : originalInsets;
         }
     }
 }

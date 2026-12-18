@@ -42,6 +42,11 @@ import eu.toldi.infinityforlemmy.commentfilter.SaveCommentFilter;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.ActivityCustomizeCommentFilterBinding;
 import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
+import android.view.View;
 
 
 public class CustomizeCommentFilterActivity extends BaseActivity {
@@ -73,7 +78,7 @@ public class CustomizeCommentFilterActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         ((Infinity) getApplication()).getAppComponent().inject(this);
 
-        setImmersiveModeNotApplicable();
+        setImmersiveModeNotApplicableBelowAndroid16();
 
         super.onCreate(savedInstanceState);
         binding = ActivityCustomizeCommentFilterBinding.inflate(getLayoutInflater());
@@ -83,6 +88,38 @@ public class CustomizeCommentFilterActivity extends BaseActivity {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && isChangeStatusBarIconColor()) {
             addOnOffsetChangedListener(binding.appbarLayoutCustomizeCommentFilterActivity);
+        }
+
+        if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets windowInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
+                    Insets imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime());
+
+                    setMargins(binding.toolbarCustomizeCommentFilterActivity,
+                            windowInsets.left,
+                            windowInsets.top,
+                            windowInsets.right,
+                            BaseActivity.IGNORE_MARGIN);
+
+                    binding.contentWrapperViewCustomizeCommentFilterActivity.setPadding(
+                            windowInsets.left,
+                            0,
+                            windowInsets.right,
+                            windowInsets.bottom
+                    );
+
+                    setMargins(binding.contentWrapperViewCustomizeCommentFilterActivity,
+                            BaseActivity.IGNORE_MARGIN,
+                            BaseActivity.IGNORE_MARGIN,
+                            BaseActivity.IGNORE_MARGIN,
+                            imeInsets.bottom);
+
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
         }
 
         setSupportActionBar(binding.toolbarCustomizeCommentFilterActivity);

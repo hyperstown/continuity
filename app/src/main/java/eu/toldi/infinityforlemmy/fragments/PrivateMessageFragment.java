@@ -34,6 +34,11 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
 import eu.toldi.infinityforlemmy.privatemessage.PrivateMessageViewModel;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public class PrivateMessageFragment extends Fragment implements FragmentCommunicator {
 
@@ -79,8 +84,16 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
 
         mGlide = Glide.with(this);
 
-        if (mActivity.isImmersiveInterface()) {
-            mRecyclerView.setPadding(0, 0, 0, mActivity.getNavBarHeight());
+        if (mActivity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, mActivity.isForcedImmersiveInterface());
+                    mRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
         }
 
 

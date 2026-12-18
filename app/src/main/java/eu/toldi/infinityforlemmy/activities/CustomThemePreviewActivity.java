@@ -63,6 +63,11 @@ import eu.toldi.infinityforlemmy.fragments.ThemePreviewCommentsFragment;
 import eu.toldi.infinityforlemmy.fragments.ThemePreviewPostsFragment;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewGroupCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public class CustomThemePreviewActivity extends AppCompatActivity implements CustomFontReceiver {
 
@@ -115,6 +120,7 @@ public class CustomThemePreviewActivity extends AppCompatActivity implements Cus
     @Named("default")
     SharedPreferences mSharedPreferences;
     private ArrayList<CustomThemeSettingsItem> customThemeSettingsItems;
+    private int topSystemBarHeight;
     private CustomTheme customTheme;
     private int expandedTabTextColor;
     private int expandedTabBackgroundColor;
@@ -169,8 +175,9 @@ public class CustomThemePreviewActivity extends AppCompatActivity implements Cus
                 }
         }
 
-        boolean immersiveInterface = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
-                mSharedPreferences.getBoolean(SharedPreferencesUtils.IMMERSIVE_INTERFACE_KEY, true);
+        boolean immersiveInterface = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                mSharedPreferences.getBoolean(SharedPreferencesUtils.IMMERSIVE_INTERFACE_KEY, true))
+                || Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM;
         boolean changeStatusBarIconColor = false;
         if (immersiveInterface) {
             changeStatusBarIconColor = customTheme.isChangeStatusBarIconColorAfterToolbarCollapsedInImmersiveInterface;
@@ -242,20 +249,60 @@ public class CustomThemePreviewActivity extends AppCompatActivity implements Cus
                 } else {
                     window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
                 }
-                adjustToolbar(toolbar);
-
-                Resources resources = getResources();
-                int navBarResourceId = resources.getIdentifier("navigation_bar_height", "dimen", "android");
-                if (navBarResourceId > 0) {
-                    int navBarHeight = resources.getDimensionPixelSize(navBarResourceId);
-                    if (navBarHeight > 0) {
-                        CoordinatorLayout.LayoutParams params = (CoordinatorLayout.LayoutParams) fab.getLayoutParams();
-                        params.bottomMargin = navBarHeight;
-                        fab.setLayoutParams(params);
-                        linearLayoutBottomAppBar.setPadding(0,
-                                (int) (6 * getResources().getDisplayMetrics().density), 0, navBarHeight);
-                    }
+                if (!mSharedPreferences.getBoolean(SharedPreferencesUtils.IMMERSIVE_INTERFACE_KEY, true)) {
+                    // Android 15 draws edge to edge even with the immersive interface off: pad the window instead.
+                    ViewCompat.setOnApplyWindowInsetsListener(window.getDecorView(), new OnApplyWindowInsetsListener() {
+                        @Override
+                        public @NonNull WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                            Insets inset = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+                            v.setBackgroundColor(customTheme.colorPrimary);
+                            v.setPadding(inset.left, inset.top, inset.right, 0);
+                            return insets;
+                        }
+                    });
                 }
+
+                ViewGroupCompat.installCompatInsetsDispatch(coordinatorLayout);
+                ViewCompat.setOnApplyWindowInsetsListener(coordinatorLayout, new OnApplyWindowInsetsListener() {
+                    @NonNull
+                    @Override
+                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                        Insets allInsets = Utils.getInsets(insets, false, !mSharedPreferences.getBoolean(SharedPreferencesUtils.IMMERSIVE_INTERFACE_KEY, true));
+                        topSystemBarHeight = allInsets.top;
+                        int padding16 = (int) Utils.convertDpToPixel(16, CustomThemePreviewActivity.this);
+
+                        BaseActivity.setMargins(fab,
+                                BaseActivity.IGNORE_MARGIN,
+                                BaseActivity.IGNORE_MARGIN,
+                                BaseActivity.IGNORE_MARGIN,
+                                allInsets.bottom);
+
+                        linearLayout.setPadding(
+                                padding16 + allInsets.left,
+                                toolbar.getPaddingTop(),
+                                padding16 + allInsets.right,
+                                toolbar.getPaddingBottom());
+
+                        viewPager.setPadding(allInsets.left, 0, allInsets.right, 0);
+
+                        linearLayoutBottomAppBar.setPadding(
+                                linearLayoutBottomAppBar.getPaddingLeft(),
+                                linearLayoutBottomAppBar.getPaddingTop(),
+                                linearLayoutBottomAppBar.getPaddingRight(),
+                                allInsets.bottom
+                        );
+
+                        BaseActivity.setMargins(toolbar,
+                                allInsets.left,
+                                allInsets.top,
+                                allInsets.right,
+                                BaseActivity.IGNORE_MARGIN);
+
+                        tabLayout.setPadding(allInsets.left, 0, allInsets.right, 0);
+
+                        return WindowInsetsCompat.CONSUMED;
+                    }
+                });
             }
 
             if (changeStatusBarIconColor) {
@@ -342,7 +389,7 @@ public class CustomThemePreviewActivity extends AppCompatActivity implements Cus
             @Override
             public void onGlobalLayout() {
                 appBarLayout.getViewTreeObserver().removeOnGlobalLayoutListener(this);
-                collapsingToolbarLayout.setScrimVisibleHeightTrigger(toolbar.getHeight() + tabLayout.getHeight() + getStatusBarHeight() * 2);
+                collapsingToolbarLayout.setScrimVisibleHeightTrigger(toolbar.getHeight() + tabLayout.getHeight() + topSystemBarHeight * 2);
             }
         });
         collapsingToolbarLayout.setContentScrimColor(customTheme.colorPrimary);
@@ -381,15 +428,6 @@ public class CustomThemePreviewActivity extends AppCompatActivity implements Cus
         }
     }
 
-    private int getStatusBarHeight() {
-        int result = 0;
-        int resourceId = getResources().getIdentifier("status_bar_height", "dimen", "android");
-        if (resourceId > 0) {
-            result = getResources().getDimensionPixelSize(resourceId);
-        }
-        return result;
-    }
-
     protected void applyAppBarLayoutAndToolbarTheme(AppBarLayout appBarLayout, Toolbar toolbar) {
         appBarLayout.setBackgroundColor(customTheme.colorPrimary);
         toolbar.setTitleTextColor(customTheme.toolbarPrimaryTextAndIconColor);
@@ -408,21 +446,6 @@ public class CustomThemePreviewActivity extends AppCompatActivity implements Cus
                     }
                 }
             });
-        }
-    }
-
-    private void adjustToolbar(Toolbar toolbar) {
-        int statusBarResourceId = getResources().getIdentifier("status_bar_height", "dimen", "android");
-        if (statusBarResourceId > 0) {
-            ViewGroup.MarginLayoutParams params = (ViewGroup.MarginLayoutParams) toolbar.getLayoutParams();
-            int statusBarHeight = getResources().getDimensionPixelSize(statusBarResourceId);
-            params.topMargin = statusBarHeight;
-            toolbar.setLayoutParams(params);
-            TypedValue tv = new TypedValue();
-            if (getTheme().resolveAttribute(android.R.attr.actionBarSize, tv, true)) {
-                ((ViewGroup.MarginLayoutParams) linearLayout.getLayoutParams()).setMargins(0,
-                        TypedValue.complexToDimensionPixelSize(tv.data, getResources().getDisplayMetrics()) + statusBarHeight, 0, 0);
-            }
         }
     }
 

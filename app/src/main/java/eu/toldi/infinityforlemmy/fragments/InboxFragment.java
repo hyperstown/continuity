@@ -44,6 +44,11 @@ import eu.toldi.infinityforlemmy.events.RepliedToPrivateMessageEvent;
 import eu.toldi.infinityforlemmy.message.CommentInteraction;
 import eu.toldi.infinityforlemmy.message.FetchMessage;
 import eu.toldi.infinityforlemmy.message.MessageViewModel;
+import eu.toldi.infinityforlemmy.utils.Utils;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.graphics.Insets;
 
 public class InboxFragment extends Fragment implements FragmentCommunicator {
 
@@ -101,8 +106,16 @@ public class InboxFragment extends Fragment implements FragmentCommunicator {
         mAccessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
         mGlide = Glide.with(this);
 
-        if (mActivity.isImmersiveInterface()) {
-            mRecyclerView.setPadding(0, 0, 0, mActivity.getNavBarHeight());
+        if (mActivity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
+                @NonNull
+                @Override
+                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
+                    Insets allInsets = Utils.getInsets(insets, false, mActivity.isForcedImmersiveInterface());
+                    mRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
+                    return WindowInsetsCompat.CONSUMED;
+                }
+            });
         }
 
         mWhere = arguments.getString(EXTRA_MESSAGE_WHERE, FetchMessage.WHERE_INBOX);
