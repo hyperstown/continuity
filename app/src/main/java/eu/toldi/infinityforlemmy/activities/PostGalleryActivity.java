@@ -340,6 +340,9 @@ public class PostGalleryActivity extends BaseActivity implements FlairBottomShee
 
         iconGifImageView.setOnClickListener(view -> subredditNameTextView.performClick());
 
+        // The whole community row opens community selection, not only its icon and name.
+        findViewById(R.id.subreddit_relative_layout_post_gallery_activity).setOnClickListener(view -> subredditNameTextView.performClick());
+
         subredditNameTextView.setOnClickListener(view -> {
             Intent intent = new Intent(this, SubredditSelectionActivity.class);
             intent.putExtra(SubredditSelectionActivity.EXTRA_SPECIFIED_ACCOUNT, selectedAccount);

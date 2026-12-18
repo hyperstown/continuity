@@ -68,6 +68,7 @@
                 </LinearLayout>
 
                 <RelativeLayout
+                    android:id="@+id/subreddit_relative_layout_post_link_activity"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingTop="8dp"
@@ -184,7 +185,8 @@
                         android:inputType="textCapSentences|textMultiLine"
                         android:padding="16dp"
                         android:textColor="?attr/primaryTextColor"
-                        android:textSize="?attr/title_font_18" />
+                        android:textSize="?attr/title_font_18"
+                        android:textStyle="bold" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/suggest_title_button_post_link_activity"
