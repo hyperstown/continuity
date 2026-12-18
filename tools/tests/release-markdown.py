@@ -3,6 +3,8 @@
 feed previews that keep spoilers hidden, and a Markdown toolbar that writes Lemmy's syntax."""
 
 import argparse
+import os
+import subprocess
 import re
 import time
 from urllib.parse import parse_qs, urlsplit
@@ -63,8 +65,21 @@ class MarkdownHandler(Handler):
 
 def nodes(phone):
     path = "/sdcard/continuity-markdown-ui.xml"
-    phone.adb("shell", "uiautomator", "dump", path)
-    return list(ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node"))
+    for attempt in range(5):
+        phone.adb("shell", "uiautomator", "dump", path)
+        try:
+            found = list(ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node"))
+        except ElementTree.ParseError:
+            # A dump taken while System UI is not responding can come back empty.
+            time.sleep(1)
+            continue
+        if not phone.dismiss_not_responding(found):
+            return found
+    raise AssertionError("Could not read the screen")
+
+
+def density(phone):
+    return int(re.findall(r"(\d+)", phone.adb("shell", "wm", "density"))[-1]) / 160
 
 
 def texts(phone):
@@ -96,7 +111,7 @@ def find_text(phone, part, scrolls=4, wait=10):
 
 def tap_title(phone, title, hidden):
     """Taps the first line of the text that starts with title until hidden appears or disappears. A line is about
-    20 px on the test device, and these offsets stay within the first two lines, so they can't open another spoiler."""
+    20 dp, and these offsets stay within the first two lines and any padding, so they can't open another spoiler."""
     deadline = time.monotonic() + 10
     while True:
         node = next((n for n in nodes(phone) if n.get("text", "").startswith(title)), None)
@@ -106,10 +121,11 @@ def tap_title(phone, title, hidden):
     require(node is not None, f"No text starts with {title!r}: {[t for t in texts(phone) if t]}")
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
     shown = hidden in "\n".join(texts(phone))
-    for offset in (6, 12, 20, 28):
+    scale = density(phone)
+    for offset in (round(dp * scale) for dp in (4, 10, 16, 22, 28, 34)):
         if top + offset >= bottom:
             break
-        phone.adb("shell", "input", "tap", str(left + 30), str(top + offset))
+        phone.adb("shell", "input", "tap", str(left + round(30 * scale)), str(top + offset))
         time.sleep(1.5)
         if (hidden in "\n".join(texts(phone))) != shown:
             return
@@ -120,6 +136,37 @@ def tap_button(phone, name):
     # A view's click runs after the tap's events, so text typed straight away could arrive first.
     phone.element(name, tap=True)
     time.sleep(1)
+
+
+SHOTS = None
+
+
+def shot(phone, name):
+    """Saves a screenshot when --shots is given, to check window insets by eye."""
+    if SHOTS:
+        time.sleep(1)
+        with open(os.path.join(SHOTS, name + ".png"), "wb") as out:
+            out.write(subprocess.check_output(phone.command + ["exec-out", "screencap", "-p"], timeout=40))
+
+
+def set_immersive_interface(phone, enabled):
+    """Writes the immersive interface setting into the app's default preferences while the app is stopped."""
+    # Signing in saves the account in the background, so let it finish before stopping the app.
+    time.sleep(5)
+    phone.adb("shell", "am", "force-stop", APP)
+    prefs = f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml"
+    current = subprocess.run(phone.command + ["shell", f"cat {prefs}"], capture_output=True, text=True).stdout
+    if "</map>" not in current:
+        # Never replace preferences that could not be read: that would also drop the instance and account settings.
+        raise AssertionError(f"Could not read {prefs}: {current[:200]!r}")
+    current = re.sub(r'\s*<boolean name="immersive_interface" value="\w+" />', "", current)
+    value = "true" if enabled else "false"
+    updated = current.replace("</map>", f'    <boolean name="immersive_interface" value="{value}" />\n</map>')
+    subprocess.run(phone.command + ["shell", f"cat > {prefs}"], input=updated, text=True, check=True)
+    owner = phone.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{APP}").strip()
+    phone.adb("shell", "chown", owner, prefs)
+    phone.adb("shell", "restorecon", prefs)
+    print(f"Immersive interface {value}", flush=True)
 
 
 def require(condition, message):
@@ -141,6 +188,7 @@ def edit_text(phone):
 def check_feed_preview(phone):
     phone.start("AccountSavedThingActivity", "--ei", "vote_filter", "-1")
     preview = find_text(phone, "Plot twist").get("text")
+    shot(phone, "feed")
     require("The butler did it" not in preview, f"The feed preview shows a spoiler's content: {preview!r}")
     require("H2O" in preview and "~2~" not in preview and "**" not in preview,
             f"The feed preview should be plain text: {preview!r}")
@@ -150,6 +198,7 @@ def check_post(phone):
     phone.element("Downvoted fixture post", tap=True)
     phone.await_activity("ViewPostDetailActivity")
     find_text(phone, "Water is")
+    shot(phone, "post-detail")
     shown = "\n".join(texts(phone))
     for part in ("Water is H2O and E = mc2.", LITERAL, HTML, "▶ Plot twist", "▶ Two parts"):
         require(part in shown, f"The post body should show {part!r}: {shown!r}")
@@ -165,6 +214,7 @@ def check_comment(phone):
     require("Hidden in comment" not in comment and "After the comment spoiler" in comment,
             f"A comment should hide its spoiler and show the text after it: {comment!r}")
     tap_title(phone, "▶ Comment spoiler", "Hidden in comment")
+    shot(phone, "comment-open")
     require("Hidden list item" in "\n".join(texts(phone)), "Opening a spoiler should show all of its blocks")
 
 
@@ -193,22 +243,31 @@ def check_toolbar(phone):
     time.sleep(1)
     expected = "^2^~x~\n::: spoiler Spoiler\nsecret\n:::\n"
     require(edit_text(phone) == expected, f"The spoiler button should write a Lemmy spoiler block: {edit_text(phone)!r}")
+    if SHOTS:
+        # With the keyboard up, the toolbar and the text must stay above it.
+        phone.element("comment_comment_edit_text", tap=True)
+        time.sleep(2)
+        shot(phone, "composer-keyboard")
+        hide_keyboard(phone)
     tap_button(phone, "action_preview_comment_activity")
     phone.await_activity("FullMarkdownActivity")
     shown = "\n".join(texts(phone))
     require("▶ Spoiler" in shown and "secret" not in shown, f"The preview should hide the spoiler: {shown!r}")
     tap_title(phone, "▶ Spoiler", "secret")
+    shot(phone, "preview")
 
 
 def check_messages(phone):
     phone.start("InboxActivity", "--ei", "inbox_tab", "2")
     row = find_text(phone, "Message spoiler", scrolls=0).get("text")
+    shot(phone, "inbox")
     require("Hidden in message" not in row, f"The conversation list shows a spoiler's content: {row!r}")
     phone.element("bob@remote.test", tap=True)
     phone.await_activity("ViewPrivateMessagesActivity")
     shown = "\n".join(texts(phone))
     require("▶ Message spoiler" in shown and "Hidden in message" not in shown, f"A message should hide its spoiler: {shown!r}")
     tap_title(phone, "▶ Message spoiler", "Hidden in message")
+    shot(phone, "conversation")
 
 
 def main():
@@ -216,7 +275,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
     parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
+    parser.add_argument("--shots", help="Directory for screenshots of each checked screen")
+    parser.add_argument("--no-immersive", action="store_true", help="Turn the immersive interface off first")
     args = parser.parse_args()
+    global SHOTS
+    SHOTS = args.shots
     APP = android_ui.APP = args.app
     android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
     phone = Emulator(args.serial)
@@ -225,6 +288,8 @@ def main():
     failed = []
     with serve_fixture(phone, MarkdownFixture(GUEST_PORT), GUEST_PORT) as fixture:
         phone.sign_in("tester", fixture.origin)
+        if args.no_immersive:
+            set_immersive_interface(phone, False)
         for check in (check_feed_preview, check_post, check_comment, check_toolbar, check_messages):
             try:
                 check(phone)

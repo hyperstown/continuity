@@ -26,7 +26,7 @@ scrolling after switching feeds, and server-specific controls still need coverag
 | User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
 | Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. The Messages tab groups by correspondent. Opening a conversation fetches sent and received messages from the active instance, marks loaded incoming messages read, and supports loading older pages. Compose accepts typed handles and search results. Replying to a sent message goes to the other person. Read and send failures retain retry paths. Tap a received message to report it. Its report dialog also offers to block the sender. The conversation menu can block the correspondent directly. |
 | Moderation | Instance and community moderation logs, paginated post and comment report queues for moderators, and private message reports for instance administrators. Moderators can resolve or reopen reports and open the affected content. Post and comment menus open their moderation history. Moderators can remove or restore content, lock or unlock posts, pin or unpin them in the community, and ban or unban the author there. Logs can be filtered by action. Moderators can distinguish their own comments and list who voted on an item. Administrators can pin posts on the instance, ban authors from the instance, purge posts and comments, and approve or deny registration applications. From a profile, administrators can ban or unban the person on the instance (optionally for a number of days and removing their content), appoint or remove administrators and purge the person. The moderation screen lists banned users with their ban expiry and can unban them. Purging or hiding communities remains. |
-| Appearance and navigation | Eternity’s feed layouts, gestures, filtering, and customization with Infinity’s dark and AMOLED palettes. Compare the remaining Voyager controls for media, layouts, accessibility, and tablets. Continuity’s Android layout remains based on Eternity. |
+| Appearance and navigation | Eternity’s feed layouts, gestures, filtering, and customization with Infinity’s dark and AMOLED palettes. Continuity targets Android 15 (API 35) and draws edge to edge the way Infinity does: each screen keeps its toolbar below the status bar, its lists and buttons above the navigation bar, and its text fields above the keyboard. With the immersive interface off, the window keeps content below the status bar instead. Compare the remaining Voyager controls for media, layouts, accessibility, and tablets. Continuity’s Android layout remains based on Eternity. |
 | Device access and preferences | App lock supports immediate locking and delays from one minute to 24 hours, including every timeout offered by Voyager. Continuity’s ZIP backup includes themes, post and comment filters with their usages, anonymous subscriptions, user tags and comment drafts. Backup and restore still need a device round-trip test. Settings > Proxy routes API, image and download traffic through an HTTP or SOCKS proxy. |
 | Server support | Lemmy 0.19 is the implemented API. Voyager’s Lemmy 1.0 and PieFed support require additional client adapters. |
 
@@ -258,6 +258,22 @@ The same test on 0.2.0-alpha2 found these problems:
 ```sh
 python3 tools/tests/release-markdown.py --serial emulator-5554
 ```
+
+Also on December 18, a debug build targeting API 35 was checked on the Android 15
+Google APIs image with screenshots, with the immersive interface on:
+- the feed, post detail, comments, the comment composer with the keyboard open,
+  the Markdown preview, the inbox, login, account settings, community browsing
+  and editing, moderation and uploaded images all kept their toolbars below the
+  status bar and their content above the gesture bar and the keyboard;
+- the screen smoke test also passed on Android 6, with no doubled padding.
+
+Still open on a device:
+- Android 15 with the immersive interface off;
+- the Settings pages;
+- the media viewers.
+
+The Google APIs image ran at the job's 4 GiB memory cap during these runs, so
+repeated runs there were unreliable.
 
 A separate read-only check on lemmy.ml and lemmy.world resolved the same public
 post and comment on both servers. Their canonical URLs matched, while the

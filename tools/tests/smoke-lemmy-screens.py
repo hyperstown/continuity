@@ -180,6 +180,7 @@ def main():
                    f"tester@127.0.0.1:{GUEST_PORT} (top moderator)", "--ei", "community", "2")
             screen(phone, args.shots, "moderation", "ModerationActivity", "kind", resource_id=args.app + ":id/kind")
             screen(phone, args.shots, "post-text", "PostTextActivity", "Language: Automatic")
+            screen(phone, args.shots, "settings", "SettingsActivity", "Interface")
     finally:
         crashes = phone.adb("logcat", "-b", "crash", "-d")
         if "FATAL EXCEPTION" in crashes:
