@@ -16,6 +16,8 @@ trap '$adb emu kill >/dev/null 2>&1; wait $emulator' EXIT
 $adb wait-for-device
 until [[ $($adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r') == 1 ]]; do sleep 3; done
 $adb root >/dev/null; sleep 3; $adb wait-for-device
+# boot_completed can come before the package service answers, and an install then fails.
+until $adb shell pm path android 2>/dev/null | grep -q package:; do sleep 3; done
 # Keep the display on so screenshots show the app rather than a sleeping, black screen.
 $adb shell svc power stayon true; $adb shell input keyevent KEYCODE_WAKEUP; $adb shell wm dismiss-keyguard
 # WM_SIZE and WM_DENSITY turn the device into another phone or a tablet, for example 1080x2400 at 420.
@@ -35,4 +37,5 @@ if [[ $installed != *Success* ]]; then
 fi
 # Start from a signed-out app without wiping the device, which the VM memory guard does not tolerate.
 $adb shell pm clear "$app" >/dev/null
-PYTHONDONTWRITEBYTECODE=1 python3 tools/tests/smoke-lemmy-screens.py --serial emulator-5554 --app "$app" "$@"
+# TEST picks another device test that takes --serial and --app, for example tools/tests/release-comments.py.
+PYTHONDONTWRITEBYTECODE=1 python3 "${TEST:-tools/tests/smoke-lemmy-screens.py}" --serial emulator-5554 --app "$app" "$@"

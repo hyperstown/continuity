@@ -910,37 +910,29 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
     }
 
     public void addComments(@NonNull ArrayList<Comment> comments, boolean hasMoreComments) {
-        if (mVisibleComments.size() == 0) {
+        List<Comment> newComments = new ArrayList<>();
+        for (Comment comment : comments) {
+            if (loadedComments.add(comment.getId())) {
+                newComments.add(comment);
+            }
+        }
+
+        if (mVisibleComments.isEmpty()) {
+            // The first page replaces the loading, empty or failed rows. Compare the item counts so that the
+            // header row of a single comment thread is counted exactly once.
+            int itemCountBefore = getItemCount();
             isInitiallyLoading = false;
             isInitiallyLoadingFailed = false;
-            if (comments.size() == 0) {
-                notifyItemChanged(0);
-            } else {
-                notifyItemRemoved(0);
-            }
+            mVisibleComments.addAll(newComments);
+            mHasMoreComments = hasMoreComments;
+            notifyItemCountChanged(itemCountBefore, getItemCount());
+            return;
         }
 
-        List<Comment> newComments = new ArrayList<>();
-        for (int i = 0; i < comments.size(); i++) {
-            if (loadedComments.contains(comments.get(i).getId())) {
-                continue;
-            }
-            newComments.add(comments.get(i));
-            loadedComments.add(comments.get(i).getId());
-        }
-        comments = (ArrayList<Comment>) newComments;
-
-        int sizeBefore = mVisibleComments.size();
-        mVisibleComments.addAll(comments);
-        for (int i = 0; i < comments.size(); i++) {
-            loadedComments.add(comments.get(i).getId());
-        }
-        if (mIsSingleCommentThreadMode) {
-            int offset = (comments.size() > 0) ? 1 : 0;
-            notifyItemRangeInserted(sizeBefore, comments.size() + offset);
-        } else {
-            notifyItemRangeInserted(sizeBefore, comments.size());
-        }
+        // Later pages go after the loaded comments, which follow the header row in a single comment thread.
+        int firstNewPosition = mVisibleComments.size() + (mIsSingleCommentThreadMode ? 1 : 0);
+        mVisibleComments.addAll(newComments);
+        notifyItemRangeInserted(firstNewPosition, newComments.size());
 
         if (mHasMoreComments != hasMoreComments) {
             if (hasMoreComments) {
@@ -958,6 +950,15 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
             }
         }
         mHasMoreComments = hasMoreComments;
+    }
+
+    private void notifyItemCountChanged(int itemCountBefore, int itemCountAfter) {
+        notifyItemRangeChanged(0, Math.min(itemCountBefore, itemCountAfter));
+        if (itemCountAfter > itemCountBefore) {
+            notifyItemRangeInserted(itemCountBefore, itemCountAfter - itemCountBefore);
+        } else if (itemCountBefore > itemCountAfter) {
+            notifyItemRangeRemoved(itemCountAfter, itemCountBefore - itemCountAfter);
+        }
     }
 
     public void addComment(Comment comment) {
@@ -1025,6 +1026,7 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
         resetCommentSearchIndex();
         int removedItemCount = getItemCount();
         mVisibleComments.clear();
+        loadedComments.clear();
         notifyItemRangeRemoved(0, removedItemCount);
         isInitiallyLoading = true;
         isInitiallyLoadingFailed = false;

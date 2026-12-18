@@ -39,7 +39,7 @@ class Emulator:
                 continue
             xml = self.adb("exec-out", "cat", path)
             try:
-                nodes = ElementTree.fromstring(xml).iter("node")
+                nodes = list(ElementTree.fromstring(xml).iter("node"))
             except ElementTree.ParseError:
                 time.sleep(0.5)
                 continue
@@ -58,8 +58,22 @@ class Emulator:
                     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
                     self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
                 return
+            if self.dismiss_not_responding(nodes):
+                continue
             time.sleep(0.5)
         raise AssertionError(f"Missing UI element {name}. Visible elements: {[label for label in labels if label]}")
+
+    def dismiss_not_responding(self, nodes):
+        """Taps Wait on a system "isn't responding" dialog, which slow software rendering raises, and names the app."""
+        title = next((n.get("text") for n in nodes if re.search(r"isn.t responding", n.get("text", ""))), None)
+        wait = next((n for n in nodes if n.get("text") == "Wait" and n.get("enabled") == "true"), None)
+        if title is None or wait is None:
+            return False
+        print(f"Dismissed: {title}", flush=True)
+        left, top, right, bottom = map(int, re.findall(r"\d+", wait.get("bounds")))
+        self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+        time.sleep(2)
+        return True
 
     def enter(self, field, text):
         self.element(field, tap=True)

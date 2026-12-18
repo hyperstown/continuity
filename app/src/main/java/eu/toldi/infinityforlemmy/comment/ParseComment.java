@@ -81,16 +81,19 @@ public class ParseComment {
 
                 expandChildren(newComments, expandedNewComments, expandChildren);
 
-                if (topLevelComments.isEmpty() && !parsedComments.isEmpty() && parentComment != null) {
-                    for (int i = 0; i < orderedComments.size(); i++) {
-                        Comment c = orderedComments.get(i);
-                        if (c.getParentId() == parentComment.getId()) {
-                            if (!CommentFilter.isCommentAllowed(c, commentFilter)) {
-                                continue;
-                            }
+                if (topLevelComments.isEmpty() && commentId != null) {
+                    // A single comment thread shows the replies to its comment. That comment is only in the
+                    // first page's response, so replies on later pages are matched by its ID.
+                    boolean showsReplies = false;
+                    for (Comment c : orderedComments) {
+                        if (commentId.equals(c.getParentId()) && CommentFilter.isCommentAllowed(c, commentFilter)) {
                             expandedNewComments.add(c);
+                            showsReplies = true;
                         }
-
+                    }
+                    if (parentComment != null && showsReplies) {
+                        // Its replies are visible, so a new reply must not expand them a second time.
+                        parentComment.setExpanded(true);
                     }
                 }
 

@@ -1421,8 +1421,12 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
 
                                 ViewPostDetailFragment.this.children = children;
-                                hasMoreChildren = false;
+                                // Like fetchComments, ask for the next page while pages keep returning comments.
+                                hasMoreChildren = !expandedComments.isEmpty();
                                 mCommentsAdapter.addComments(expandedComments, hasMoreChildren);
+                                if (hasMoreChildren) {
+                                    fetchMoreComments();
+                                }
                             }
 
 
@@ -1448,6 +1452,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
     private void fetchComments(boolean changeRefreshState, SortType.Type sortType) {
         isFetchingComments = true;
+        // A fresh load replaces every comment, so it starts again from the first page.
+        pages_loaded = 0;
         mCommentsAdapter.setSingleComment(mSingleCommentId, isSingleCommentThreadMode);
         mCommentsAdapter.initiallyLoading();
         Integer commentId = null;
