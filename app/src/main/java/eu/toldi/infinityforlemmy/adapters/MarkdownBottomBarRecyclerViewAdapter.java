@@ -16,6 +16,7 @@ import com.google.android.material.textfield.TextInputEditText;
 
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.markdown.MarkdownSyntax;
 
 public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -30,8 +31,10 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
     public static final int QUOTE = 8;
     public static final int CODE_BLOCK = 9;
     public static final int UPLOAD_IMAGE = 10;
+    public static final int SUPERSCRIPT = 11;
+    public static final int SUBSCRIPT = 12;
 
-    private static final int[] ACTIONS = {UPLOAD_IMAGE, BOLD, ITALIC, LINK, STRIKE_THROUGH,
+    private static final int[] ACTIONS = {UPLOAD_IMAGE, BOLD, ITALIC, LINK, STRIKE_THROUGH, SUPERSCRIPT, SUBSCRIPT,
             HEADER, ORDERED_LIST, UNORDERED_LIST, SPOILER, QUOTE, CODE_BLOCK};
 
     private CustomThemeWrapper customThemeWrapper;
@@ -57,43 +60,41 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if (holder instanceof MarkdownBottomBarItemViewHolder) {
-            switch (ACTIONS[position]) {
-                case BOLD:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_bold_black_24dp);
-                    break;
-                case ITALIC:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_italic_black_24dp);
-                    break;
-                case LINK:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_link_round_black_24dp);
-                    break;
-                case STRIKE_THROUGH:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_strikethrough_black_24dp);
-                    break;
-                case HEADER:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_title_24dp);
-                    break;
-                case ORDERED_LIST:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_ordered_list_black_24dp);
-                    break;
-                case UNORDERED_LIST:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_unordered_list_black_24dp);
-                    break;
-                case SPOILER:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_spoiler_black_24dp);
-                    break;
-                case QUOTE:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_quote_24dp);
-                    break;
-                case CODE_BLOCK:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_code_24dp);
-                    break;
-                case UPLOAD_IMAGE:
-                    ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(R.drawable.ic_image_24dp);
-                    break;
-            }
-            holder.itemView.setContentDescription(ACTIONS[position] == UPLOAD_IMAGE
-                    ? holder.itemView.getContext().getString(R.string.upload_image) : null);
+            int[] button = button(ACTIONS[position]);
+            ((MarkdownBottomBarItemViewHolder) holder).imageView.setImageResource(button[0]);
+            holder.itemView.setContentDescription(holder.itemView.getContext().getString(button[1]));
+        }
+    }
+
+    /** The icon and the name of an action's button. */
+    private static int[] button(int action) {
+        switch (action) {
+            case BOLD:
+                return new int[]{R.drawable.ic_bold_black_24dp, R.string.markdown_bold};
+            case ITALIC:
+                return new int[]{R.drawable.ic_italic_black_24dp, R.string.markdown_italic};
+            case LINK:
+                return new int[]{R.drawable.ic_link_round_black_24dp, R.string.insert_link};
+            case STRIKE_THROUGH:
+                return new int[]{R.drawable.ic_strikethrough_black_24dp, R.string.markdown_strikethrough};
+            case SUPERSCRIPT:
+                return new int[]{R.drawable.ic_superscript_24dp, R.string.markdown_superscript};
+            case SUBSCRIPT:
+                return new int[]{R.drawable.ic_subscript_24dp, R.string.markdown_subscript};
+            case HEADER:
+                return new int[]{R.drawable.ic_title_24dp, R.string.markdown_heading};
+            case ORDERED_LIST:
+                return new int[]{R.drawable.ic_ordered_list_black_24dp, R.string.markdown_ordered_list};
+            case UNORDERED_LIST:
+                return new int[]{R.drawable.ic_unordered_list_black_24dp, R.string.markdown_unordered_list};
+            case SPOILER:
+                return new int[]{R.drawable.ic_spoiler_black_24dp, R.string.spoiler};
+            case QUOTE:
+                return new int[]{R.drawable.ic_quote_24dp, R.string.markdown_quote};
+            case CODE_BLOCK:
+                return new int[]{R.drawable.ic_code_24dp, R.string.markdown_code_block};
+            default:
+                return new int[]{R.drawable.ic_image_24dp, R.string.upload_image};
         }
     }
 
@@ -176,6 +177,12 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
                 }
                 break;
             }
+            case SUPERSCRIPT:
+                surround(commentEditText, "^");
+                break;
+            case SUBSCRIPT:
+                surround(commentEditText, "~");
+                break;
             case MarkdownBottomBarRecyclerViewAdapter.HEADER: {
                 View dialogView = activity.getLayoutInflater().inflate(R.layout.dialog_select_header, null);
                 Slider seekBar = dialogView.findViewById(R.id.seek_bar_dialog_select_header);
@@ -247,17 +254,12 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
                 break;
             }
             case MarkdownBottomBarRecyclerViewAdapter.SPOILER: {
-                int start = Math.max(commentEditText.getSelectionStart(), 0);
-                int end = Math.max(commentEditText.getSelectionEnd(), 0);
-                if (end != start) {
-                    String currentSelection = commentEditText.getText().subSequence(start, end).toString();
-                    commentEditText.getText().replace(Math.min(start, end), Math.max(start, end),
-                            ">!" + currentSelection + "!<", 0, ">!!<".length() + currentSelection.length());
-                } else {
-                    commentEditText.getText().replace(start, end,
-                            ">!!<", 0, ">!!<".length());
-                    commentEditText.setSelection(start + ">!".length());
-                }
+                int start = Math.max(Math.min(commentEditText.getSelectionStart(), commentEditText.getSelectionEnd()), 0);
+                int end = Math.max(Math.max(commentEditText.getSelectionStart(), commentEditText.getSelectionEnd()), 0);
+                MarkdownSyntax.Edit edit = MarkdownSyntax.spoiler(commentEditText.getText(), start, end,
+                        activity.getString(R.string.spoiler));
+                commentEditText.getText().replace(start, end, edit.replacement);
+                commentEditText.setSelection(edit.cursor);
                 break;
             }
             case QUOTE: {
@@ -289,6 +291,15 @@ public class MarkdownBottomBarRecyclerViewAdapter extends RecyclerView.Adapter<R
                 break;
             }
         }
+    }
+
+    /** Puts the marker on both sides of the selection, or two markers with the cursor between them. */
+    private static void surround(EditText editText, String marker) {
+        int start = Math.max(Math.min(editText.getSelectionStart(), editText.getSelectionEnd()), 0);
+        int end = Math.max(Math.max(editText.getSelectionStart(), editText.getSelectionEnd()), 0);
+        String selection = editText.getText().subSequence(start, end).toString();
+        editText.getText().replace(start, end, marker + selection + marker);
+        editText.setSelection(start + marker.length() + selection.length());
     }
 
     class MarkdownBottomBarItemViewHolder extends RecyclerView.ViewHolder {

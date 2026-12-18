@@ -1235,6 +1235,16 @@
     <string name="could_not_resolve_link">Could not resolve URL :(</string>
     <string name="mark_post_as_read_failed">Failed to mark post as read</string>
     <string name="upload_image">Upload an image</string>
+    <string name="markdown_bold">Bold</string>
+    <string name="markdown_italic">Italic</string>
+    <string name="markdown_strikethrough">Strikethrough</string>
+    <string name="markdown_superscript">Superscript</string>
+    <string name="markdown_subscript">Subscript</string>
+    <string name="markdown_heading">Heading</string>
+    <string name="markdown_ordered_list">Numbered list</string>
+    <string name="markdown_unordered_list">Bulleted list</string>
+    <string name="markdown_quote">Quote</string>
+    <string name="markdown_code_block">Code block</string>
     <string name="mentions">Mentions</string>
     <string name="replies">Replies</string>
     <string name="use_circular_fab">Use Circular FAB</string>
