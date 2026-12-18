@@ -78,10 +78,12 @@ The [commit inventory](infinity-commit-audit.tsv) records every commit in that
 range. It includes a metadata pass over titles and changed paths, and records
 the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
-in the local Git checkout for offline patch review. Rows marked Review still need patch-level
-inspection. Reddit-related rows with shared Android changes also need a look
-at those shared hunks before they can be ruled out. As of December 15, 175 rows
-still carry the Review status, 216 are port candidates and 76 have been ported. The six newer changes since `17649df5` implement Reddit’s
+in the local Git checkout for offline patch review. Reddit-related rows with
+shared Android changes still need a look at those shared hunks before they can
+be ruled out. As of December 18 every row has a decision: 234 are port
+candidates, one is a pending port and 79 have been ported. The last 147 rows
+were decided by comparing each added and removed line with Continuity and with
+Infinity master, so that code later rewritten upstream did not count as missing. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
