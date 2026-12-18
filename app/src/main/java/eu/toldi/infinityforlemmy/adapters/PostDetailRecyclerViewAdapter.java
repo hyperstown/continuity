@@ -223,7 +223,6 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
     private int mPostIconAndInfoColor;
     private int mCommentColor;
 
-    private Drawable mCommentIcon;
     private float mScale;
     private ExoCreator mExoCreator;
     private boolean canStartActivity = true;
@@ -396,10 +395,6 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         mPostIconAndInfoColor = customThemeWrapper.getPostIconAndInfoColor();
         mCommentColor = customThemeWrapper.getCommentColor();
 
-        mCommentIcon = AppCompatResources.getDrawable(activity, R.drawable.ic_comment_grey_24dp);
-        if (mCommentIcon != null) {
-            mCommentIcon.setTint(mPostIconAndInfoColor);
-        }
 
         mExoCreator = exoCreator;
     }
@@ -1396,8 +1391,8 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                     return;
                 }
 
-                int previousUpvoteButtonTextColor = upvoteButton.getCurrentTextColor();
-                int previousDownvoteButtonTextColor = downvoteButton.getCurrentTextColor();
+                ColorStateList previousUpvoteButtonIconTint = upvoteButton.getIconTint();
+                ColorStateList previousDownvoteButtonIconTint = downvoteButton.getIconTint();
                 int previousScoreTextViewColor = scoreTextView.getCurrentTextColor();
                 Drawable previousUpvoteButtonDrawable = upvoteButton.getIcon();
                 Drawable previousDownvoteButtonDrawable = downvoteButton.getIcon();
@@ -1489,10 +1484,10 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                             }
                         }
                         upvoteButton.setIcon(previousUpvoteButtonDrawable);
-                        upvoteButton.setIconTint(ColorStateList.valueOf(previousUpvoteButtonTextColor));
+                        upvoteButton.setIconTint(previousUpvoteButtonIconTint);
                         scoreTextView.setTextColor(previousScoreTextViewColor);
                         downvoteButton.setIcon(previousDownvoteButtonDrawable);
-                        downvoteButton.setIconTint(ColorStateList.valueOf(previousDownvoteButtonTextColor));
+                        downvoteButton.setIconTint(previousDownvoteButtonIconTint);
 
                         mPostDetailRecyclerViewAdapterCallback.updatePost(mPost);
                     }
@@ -1514,8 +1509,8 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                     return;
                 }
 
-                int previousUpvoteButtonTextColor = upvoteButton.getTextColors().getDefaultColor();
-                int previousDownvoteButtonTextColor = downvoteButton.getTextColors().getDefaultColor();
+                ColorStateList previousUpvoteButtonIconTint = upvoteButton.getIconTint();
+                ColorStateList previousDownvoteButtonIconTint = downvoteButton.getIconTint();
                 int previousScoreTextViewColor = scoreTextView.getCurrentTextColor();
                 Drawable previousUpvoteButtonDrawable = upvoteButton.getIcon();
                 Drawable previousDownvoteButtonDrawable = downvoteButton.getIcon();
@@ -1615,10 +1610,10 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                             }
                         }
                         upvoteButton.setIcon(previousUpvoteButtonDrawable);
-                        upvoteButton.setIconTint(ColorStateList.valueOf(previousUpvoteButtonTextColor));
+                        upvoteButton.setIconTint(previousUpvoteButtonIconTint);
                         scoreTextView.setTextColor(previousScoreTextViewColor);
                         downvoteButton.setIcon(previousDownvoteButtonDrawable);
-                        downvoteButton.setIconTint(ColorStateList.valueOf(previousDownvoteButtonTextColor));
+                        downvoteButton.setIconTint(previousDownvoteButtonIconTint);
 
                         mPostDetailRecyclerViewAdapterCallback.updatePost(mPost);
                     }
@@ -1810,7 +1805,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
             scoreTextView.setTextColor(mPostIconAndInfoColor);
             downvoteButton.setIconTint(ColorStateList.valueOf(mPostIconAndInfoColor));
             commentsCountButton.setTextColor(mPostIconAndInfoColor);
-            commentsCountButton.setIcon(mCommentIcon);
+            commentsCountButton.setIconTint(ColorStateList.valueOf(mPostIconAndInfoColor));
             saveButton.setIconTint(ColorStateList.valueOf(mPostIconAndInfoColor));
             shareButton.setIconTint(ColorStateList.valueOf(mPostIconAndInfoColor));
         }
