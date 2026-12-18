@@ -1,0 +1,144 @@
+package eu.toldi.infinityforlemmy.markdown;
+
+import static org.junit.Assert.assertEquals;
+
+import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension;
+import org.commonmark.ext.gfm.tables.TablesExtension;
+import org.commonmark.node.Code;
+import org.commonmark.node.Node;
+import org.commonmark.node.Text;
+import org.commonmark.parser.Parser;
+import org.junit.Test;
+
+import java.util.Arrays;
+
+public class LemmyMarkdownTest {
+    private static final Parser PARSER = LemmyMarkdown.configure(Parser.builder()
+            .extensions(Arrays.asList(StrikethroughExtension.create(), TablesExtension.create()))).build();
+
+    /** The document as nested node names, with the text of Text and Code nodes in parentheses. */
+    private static String tree(String markdown) {
+        StringBuilder out = new StringBuilder();
+        dump(PARSER.parse(markdown), out);
+        return out.toString();
+    }
+
+    private static void dump(Node parent, StringBuilder out) {
+        for (Node node = parent.getFirstChild(); node != null; node = node.getNext()) {
+            if (node.getPrevious() != null) {
+                out.append(' ');
+            }
+            if (node instanceof SpoilerBlock) {
+                out.append("Spoiler");
+            } else if (node instanceof ScriptNode) {
+                out.append(((ScriptNode) node).isSuperscript() ? "Sup" : "Sub");
+            } else {
+                out.append(node.getClass().getSimpleName());
+            }
+            if (node instanceof Text) {
+                out.append('(').append(((Text) node).getLiteral()).append(')');
+            } else if (node instanceof Code) {
+                out.append('(').append(((Code) node).getLiteral()).append(')');
+            } else if (node.getFirstChild() != null) {
+                out.append('[');
+                dump(node, out);
+                out.append(']');
+            }
+        }
+    }
+
+    @Test
+    public void spoilerHoldsTheLinesUpToItsClosingFence() {
+        assertEquals("Paragraph[Text(Intro)] Spoiler[Title[Text(Plot twist)] Paragraph[Text(The butler did it)]] Paragraph[Text(After)]",
+                tree("Intro\n\n::: spoiler Plot twist\nThe butler did it\n:::\n\nAfter"));
+    }
+
+    @Test
+    public void spoilerHoldsParagraphsListsAndQuotes() {
+        assertEquals("Spoiler[Title[Text(List)] Paragraph[Text(First)] BulletList[ListItem[Paragraph[Text(a)]] ListItem[Paragraph[Text(b)]]]"
+                        + " BlockQuote[Paragraph[Text(quote)]]] Paragraph[Text(Outside)]",
+                tree("::: spoiler List\nFirst\n\n- a\n- b\n\n> quote\n:::\nOutside"));
+        assertEquals("Spoiler[Title[Text(code)] FencedCodeBlock]", tree("::: spoiler code\n```\nfoo\n```\n:::"));
+    }
+
+    @Test
+    public void spoilerTitleIsInlineMarkdown() {
+        assertEquals("Spoiler[Title[StrongEmphasis[Text(Bold)] Text( title)] Paragraph[Text(x)]]",
+                tree("::: spoiler **Bold** title\nx\n:::"));
+    }
+
+    @Test
+    public void spoilerCanFollowTextOnTheNextLine() {
+        assertEquals("Paragraph[Text(Text before)] Spoiler[Title[Text(t)] Paragraph[Text(hidden)]]",
+                tree("Text before\n::: spoiler t\nhidden\n:::"));
+        assertEquals("Spoiler[Title[Text(t)] Paragraph[Text(x)]]", tree(":::spoiler t\nx\n:::"));
+    }
+
+    @Test
+    public void unclosedSpoilerRunsToTheEndOfItsContainer() {
+        assertEquals("Spoiler[Title[Text(t)] Paragraph[Text(hidden)] Paragraph[Text(still hidden)]]",
+                tree("::: spoiler t\nhidden\n\nstill hidden"));
+        assertEquals("BlockQuote[Spoiler[Title[Text(t)] Paragraph[Text(hidden)]] Paragraph[Text(after)]]",
+                tree("> ::: spoiler t\n> hidden\n> :::\n> after"));
+    }
+
+    @Test
+    public void spoilerWithoutTitleGetsTheDefaultOne() {
+        assertEquals("Spoiler[Title Paragraph[Text(x)]]", tree("::: spoiler\nx\n:::"));
+    }
+
+    @Test
+    public void colonsOutsideASpoilerStayText() {
+        assertEquals("Paragraph[Text(Ratio 3:2) SoftLineBreak Text(:::) SoftLineBreak Text(end)]", tree("Ratio 3:2\n:::\nend"));
+        assertEquals("Paragraph[Text(::: spoilers ahead)]", tree("::: spoilers ahead"));
+    }
+
+    @Test
+    public void nestedSpoilersCloseLikeLemmys() {
+        // markdown-it-container closes the outer block at the first fence at least as long as its own.
+        assertEquals("Spoiler[Title[Text(outer)] Spoiler[Title[Text(inner)] Paragraph[Text(x)]]] Paragraph[Text(y) SoftLineBreak Text(:::)]",
+                tree("::: spoiler outer\n::: spoiler inner\nx\n:::\ny\n:::"));
+        assertEquals("Spoiler[Title[Text(outer)] Spoiler[Title[Text(inner)] Paragraph[Text(x)]] Paragraph[Text(y)]]",
+                tree("::::: spoiler outer\n::: spoiler inner\nx\n:::\ny\n:::::"));
+    }
+
+    @Test
+    public void superscriptAndSubscript() {
+        assertEquals("Paragraph[Text(x) Sup[Text(2)] Text( and H) Sub[Text(2)] Text(O)]", tree("x^2^ and H~2~O"));
+        assertEquals("Paragraph[Sub[Text(<x>)]]", tree("~<x>~"));
+    }
+
+    @Test
+    public void scriptsCannotContainSpaces() {
+        assertEquals("Paragraph[Text(It takes ~5 minutes, maybe ~10 and 2^10 or 3^4)]",
+                tree("It takes ~5 minutes, maybe ~10 and 2^10 or 3^4"));
+        assertEquals("Paragraph[Text(^^ cute ^^)]", tree("^^ cute ^^"));
+    }
+
+    @Test
+    public void doubleTildesStayStrikethrough() {
+        assertEquals("Paragraph[Strikethrough[Text(gone)] Text( and ~~~)]", tree("~~gone~~ and ~~~"));
+    }
+
+    @Test
+    public void scriptsAreNotFoundInCodeOrUrls() {
+        assertEquals("Paragraph[Code(a^b^) Text( and)] FencedCodeBlock", tree("`a^b^` and\n\n```\nc~d~\n```"));
+        assertEquals("Paragraph[Text(https://git.sr.ht/~sircmpwn/hare~x and www.example.com/~a~ and example.org/~b~)]",
+                tree("https://git.sr.ht/~sircmpwn/hare~x and www.example.com/~a~ and example.org/~b~"));
+    }
+
+    @Test
+    public void htmlShowsAsTyped() {
+        assertEquals("Paragraph[Text(Run ssh <user>@host)] Paragraph[Text(<div>) SoftLineBreak Text(block) SoftLineBreak Text(</div>)]",
+                tree("Run ssh <user>@host\n\n<div>\nblock\n</div>"));
+    }
+
+    @Test
+    public void previewTextHasNoSyntaxAndNoSpoilerContent() {
+        assertEquals("Intro bold link\n▶ Ending\n• one\n• two\n1. first\n2. second\ncode x2\na b\n1 2",
+                LemmyMarkdown.toPreviewText("Intro **bold** [link](https://x.y)\n\n::: spoiler Ending\nThe butler did it\n:::\n\n"
+                        + "- one\n- two\n\n1. first\n2. second\n\n`code` x^2^\n\n| a | b |\n|---|---|\n| 1 | 2 |"));
+        assertEquals("", LemmyMarkdown.toPreviewText(null));
+        assertEquals("", LemmyMarkdown.toPreviewText("  \n"));
+    }
+}

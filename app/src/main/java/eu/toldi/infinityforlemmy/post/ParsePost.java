@@ -26,6 +26,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
+import eu.toldi.infinityforlemmy.markdown.LemmyMarkdown;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
@@ -191,7 +192,8 @@ public class ParsePost {
                 isModerator, isAdmin, "");
         result.setSelfText(body);
         result.setSelfTextPlain(body);
-        result.setSelfTextPlainTrimmed(body.trim());
+        // Feeds show this as plain text, so drop the Markdown syntax and anything a spoiler hides.
+        result.setSelfTextPlainTrimmed(LemmyMarkdown.toPreviewText(body));
 
         if (type == Post.VIDEO_TYPE) {
             String videoUrl = url;

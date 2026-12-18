@@ -5,7 +5,6 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.net.Uri;
 import android.text.Spanned;
-import android.text.util.Linkify;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,11 +30,6 @@ import eu.toldi.infinityforlemmy.activities.ViewPrivateMessagesActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.markdown.ClickableGlideImagesPlugin;
-import eu.toldi.infinityforlemmy.markdown.RedditHeadingPlugin;
-import eu.toldi.infinityforlemmy.markdown.SpoilerAwareMovementMethod;
-import eu.toldi.infinityforlemmy.markdown.SpoilerParserPlugin;
-import eu.toldi.infinityforlemmy.markdown.SuperscriptPlugin;
 import eu.toldi.infinityforlemmy.privatemessage.PrivateMessage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -43,13 +37,8 @@ import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.core.MarkwonTheme;
-import io.noties.markwon.ext.strikethrough.StrikethroughPlugin;
-import io.noties.markwon.image.glide.GlideImagesPlugin;
-import io.noties.markwon.inlineparser.HtmlInlineProcessor;
-import io.noties.markwon.inlineparser.MarkwonInlineParserPlugin;
-import io.noties.markwon.linkify.LinkifyPlugin;
-import io.noties.markwon.movement.MovementMethodPlugin;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
+import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 
 public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<PrivateMessage, RecyclerView.ViewHolder> {
     private static final int VIEW_TYPE_MESSAGE_SENT = 0;
@@ -81,13 +70,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
         mLocale = locale;
         mAccountName = accountName;
         int commentColor = customThemeWrapper.getCommentColor();
-        // todo:https://github.com/Docile-Alligator/Infinity-For-Reddit/issues/1027
-        //  add tables support and replace with MarkdownUtils#commonPostMarkwonBuilder
-        mMarkwon = Markwon.builder(viewPrivateMessagesActivity)
-                .usePlugin(MarkwonInlineParserPlugin.create(plugin -> {
-                    plugin.excludeInlineProcessor(HtmlInlineProcessor.class);
-                }))
-                .usePlugin(new AbstractMarkwonPlugin() {
+        mMarkwon = MarkdownUtils.createFullRedditMarkwon(viewPrivateMessagesActivity, new AbstractMarkwonPlugin() {
                     @Override
                     public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
                         if (mViewPrivateMessagesActivity.contentTypeface != null) {
@@ -109,16 +92,8 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
                     public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
                         builder.linkColor(customThemeWrapper.getLinkColor());
                     }
-                })
-                .usePlugin(GlideImagesPlugin.create(viewPrivateMessagesActivity))
-                .usePlugin(ClickableGlideImagesPlugin.create(viewPrivateMessagesActivity))
-                .usePlugin(SuperscriptPlugin.create())
-                .usePlugin(StrikethroughPlugin.create())
-                .usePlugin(SpoilerParserPlugin.create(commentColor, commentColor | 0xFF000000))
-                .usePlugin(RedditHeadingPlugin.create())
-                .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()))
-                .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
-                .build();
+                }, commentColor, commentColor | 0xFF000000, Glide.with(viewPrivateMessagesActivity), null,
+                sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
         mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
         mTimeFormatPattern = sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
         mSecondaryTextColor = customThemeWrapper.getSecondaryTextColor();

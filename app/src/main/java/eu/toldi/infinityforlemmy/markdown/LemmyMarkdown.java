@@ -1,0 +1,279 @@
+package eu.toldi.infinityforlemmy.markdown;
+
+import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension;
+import org.commonmark.ext.gfm.tables.TableCell;
+import org.commonmark.ext.gfm.tables.TableRow;
+import org.commonmark.ext.gfm.tables.TablesExtension;
+import org.commonmark.node.AbstractVisitor;
+import org.commonmark.node.Block;
+import org.commonmark.node.BlockQuote;
+import org.commonmark.node.BulletList;
+import org.commonmark.node.Code;
+import org.commonmark.node.CustomBlock;
+import org.commonmark.node.FencedCodeBlock;
+import org.commonmark.node.HardLineBreak;
+import org.commonmark.node.Heading;
+import org.commonmark.node.HtmlBlock;
+import org.commonmark.node.HtmlInline;
+import org.commonmark.node.IndentedCodeBlock;
+import org.commonmark.node.ListBlock;
+import org.commonmark.node.ListItem;
+import org.commonmark.node.Node;
+import org.commonmark.node.OrderedList;
+import org.commonmark.node.Paragraph;
+import org.commonmark.node.SoftLineBreak;
+import org.commonmark.node.Text;
+import org.commonmark.node.ThematicBreak;
+import org.commonmark.parser.Parser;
+import org.commonmark.parser.PostProcessor;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/**
+ * The parts of Lemmy's Markdown that commonmark lacks. Lemmy renders Markdown with markdown-it with raw HTML turned
+ * off, markdown-it-container for {@code ::: spoiler} blocks and markdown-it-sup and -sub for {@code ^sup^} and
+ * {@code ~sub~}. This class configures a commonmark parser to read the same text; {@link LemmyMarkdownPlugin} renders it.
+ */
+public final class LemmyMarkdown {
+    /** Shown before a spoiler's title while its content is hidden. */
+    public static final char COLLAPSED = '▶';
+
+    // markdown-it-sup and -sub: the text between the markers can't contain whitespace. A run of two or more tildes is
+    // strikethrough, so a single tilde opens a subscript only when no other tilde touches it.
+    private static final Pattern SCRIPT = Pattern.compile("(?<!~)~(?!~)([^\\s~]+)~|\\^([^\\s^]+)\\^");
+    private static final Pattern DOMAIN_PATH = Pattern.compile("[A-Za-z0-9-]\\.[A-Za-z]{2,}/");
+    private static final Parser PREVIEW_PARSER = configure(Parser.builder()
+            .extensions(Arrays.asList(StrikethroughExtension.create(), TablesExtension.create()))).build();
+
+    private LemmyMarkdown() {
+    }
+
+    /** Teaches a commonmark parser Lemmy's spoilers, superscript and subscript, and shows raw HTML as text. */
+    public static Parser.Builder configure(Parser.Builder builder) {
+        // Every block type except HtmlBlock: Lemmy shows HTML as typed.
+        Set<Class<? extends Block>> blocks = new HashSet<>(Arrays.asList(BlockQuote.class, Heading.class,
+                FencedCodeBlock.class, ThematicBreak.class, ListBlock.class, IndentedCodeBlock.class));
+        return builder.enabledBlockTypes(blocks)
+                .customBlockParserFactory(new SpoilerBlockParser.Factory())
+                .postProcessor(new LemmyPostProcessor());
+    }
+
+    /**
+     * Plain text for a post preview in a feed: no Markdown syntax, and spoilers reduced to their titles so a feed never
+     * shows what a spoiler hides.
+     */
+    public static String toPreviewText(String markdown) {
+        if (markdown == null || markdown.trim().isEmpty()) {
+            return "";
+        }
+        PreviewText preview = new PreviewText();
+        PREVIEW_PARSER.parse(markdown).accept(preview);
+        return preview.text.toString().replaceAll("[ \\t]+\\n", "\n").replaceAll("\\n{3,}", "\n\n").trim();
+    }
+
+    private static class LemmyPostProcessor implements PostProcessor {
+        @Override
+        public Node process(Node document) {
+            process(document, false);
+            return document;
+        }
+
+        private void process(Node parent, boolean inScript) {
+            Node node = parent.getFirstChild();
+            while (node != null) {
+                Node next = node.getNext();
+                if (node instanceof SpoilerBlock.Fence) {
+                    node.unlink();
+                } else if (node instanceof HtmlInline) {
+                    Text text = new Text(((HtmlInline) node).getLiteral());
+                    node.insertBefore(text);
+                    node.unlink();
+                    next = text;
+                } else if (node instanceof Text) {
+                    // Join text split around HTML or unmatched markers, so a script that spans them is found.
+                    while (next instanceof Text || next instanceof HtmlInline) {
+                        String literal = next instanceof Text ? ((Text) next).getLiteral() : ((HtmlInline) next).getLiteral();
+                        ((Text) node).setLiteral(((Text) node).getLiteral() + literal);
+                        Node after = next.getNext();
+                        next.unlink();
+                        next = after;
+                    }
+                    if (!inScript) {
+                        splitScripts((Text) node);
+                    }
+                } else {
+                    process(node, inScript || node instanceof ScriptNode);
+                }
+                node = next;
+            }
+        }
+
+        private void splitScripts(Text node) {
+            String literal = node.getLiteral();
+            Matcher matcher = SCRIPT.matcher(literal);
+            List<Node> parts = new ArrayList<>();
+            int copied = 0;
+            int from = 0;
+            while (from < literal.length() && matcher.find(from)) {
+                if (insideUrl(literal, matcher.start())) {
+                    // markdown-it links URLs before it looks for scripts, so a tilde in a URL is part of the URL.
+                    from = matcher.start() + 1;
+                    continue;
+                }
+                if (matcher.start() > copied) {
+                    parts.add(new Text(literal.substring(copied, matcher.start())));
+                }
+                boolean superscript = matcher.group(2) != null;
+                ScriptNode script = new ScriptNode(superscript);
+                script.appendChild(new Text(superscript ? matcher.group(2) : matcher.group(1)));
+                parts.add(script);
+                copied = from = matcher.end();
+            }
+            if (parts.isEmpty()) {
+                return;
+            }
+            if (copied < literal.length()) {
+                parts.add(new Text(literal.substring(copied)));
+            }
+            for (Node part : parts) {
+                node.insertBefore(part);
+            }
+            node.unlink();
+        }
+
+        private static boolean insideUrl(String text, int index) {
+            int wordStart = index;
+            while (wordStart > 0 && !Character.isWhitespace(text.charAt(wordStart - 1))) {
+                wordStart--;
+            }
+            String word = text.substring(wordStart, index);
+            return word.contains("://") || word.startsWith("www.") || DOMAIN_PATH.matcher(word).find();
+        }
+    }
+
+    private static class PreviewText extends AbstractVisitor {
+        final StringBuilder text = new StringBuilder();
+
+        private void endBlock() {
+            if (text.length() > 0 && text.charAt(text.length() - 1) != '\n') {
+                text.append('\n');
+            }
+        }
+
+        @Override
+        public void visit(Text node) {
+            text.append(node.getLiteral());
+        }
+
+        @Override
+        public void visit(Code node) {
+            text.append(node.getLiteral());
+        }
+
+        @Override
+        public void visit(HtmlInline node) {
+            text.append(node.getLiteral());
+        }
+
+        @Override
+        public void visit(SoftLineBreak node) {
+            text.append(' ');
+        }
+
+        @Override
+        public void visit(HardLineBreak node) {
+            text.append('\n');
+        }
+
+        @Override
+        public void visit(Paragraph node) {
+            visitChildren(node);
+            endBlock();
+        }
+
+        @Override
+        public void visit(Heading node) {
+            visitChildren(node);
+            endBlock();
+        }
+
+        @Override
+        public void visit(BlockQuote node) {
+            visitChildren(node);
+            endBlock();
+        }
+
+        @Override
+        public void visit(FencedCodeBlock node) {
+            text.append(node.getLiteral());
+            endBlock();
+        }
+
+        @Override
+        public void visit(IndentedCodeBlock node) {
+            text.append(node.getLiteral());
+            endBlock();
+        }
+
+        @Override
+        public void visit(HtmlBlock node) {
+            text.append(node.getLiteral());
+            endBlock();
+        }
+
+        @Override
+        public void visit(ThematicBreak node) {
+            endBlock();
+        }
+
+        @Override
+        public void visit(ListItem node) {
+            endBlock();
+            Node list = node.getParent();
+            if (list instanceof OrderedList) {
+                int number = ((OrderedList) list).getStartNumber();
+                for (Node item = list.getFirstChild(); item != node && item != null; item = item.getNext()) {
+                    number++;
+                }
+                text.append(number).append(((OrderedList) list).getDelimiter()).append(' ');
+            } else if (list instanceof BulletList) {
+                text.append("• ");
+            }
+            visitChildren(node);
+            endBlock();
+        }
+
+        @Override
+        public void visit(CustomBlock node) {
+            if (node instanceof SpoilerBlock) {
+                endBlock();
+                text.append(COLLAPSED).append(' ');
+                Node title = node.getFirstChild();
+                if (title instanceof SpoilerBlock.Title) {
+                    visitChildren(title);
+                }
+                endBlock();
+                return;
+            }
+            visitChildren(node);
+            endBlock();
+        }
+
+        @Override
+        public void visit(org.commonmark.node.CustomNode node) {
+            if (node instanceof TableCell && node.getPrevious() != null) {
+                text.append(' ');
+            }
+            visitChildren(node);
+            if (node instanceof TableRow) {
+                endBlock();
+            }
+        }
+    }
+}

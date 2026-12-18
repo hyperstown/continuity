@@ -3,7 +3,6 @@ package eu.toldi.infinityforlemmy.adapters;
 import android.content.Intent;
 import android.net.Uri;
 import android.text.method.LinkMovementMethod;
-import android.text.util.Linkify;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,21 +20,15 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPrivateMessagesActivity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.markdown.RedditHeadingPlugin;
-import eu.toldi.infinityforlemmy.markdown.SpoilerAwareMovementMethod;
-import eu.toldi.infinityforlemmy.markdown.SpoilerParserPlugin;
-import eu.toldi.infinityforlemmy.markdown.SuperscriptPlugin;
 import eu.toldi.infinityforlemmy.privatemessage.PrivateMessage;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.core.MarkwonTheme;
-import io.noties.markwon.ext.strikethrough.StrikethroughPlugin;
-import io.noties.markwon.image.glide.GlideImagesPlugin;
-import io.noties.markwon.inlineparser.HtmlInlineProcessor;
-import io.noties.markwon.inlineparser.MarkwonInlineParserPlugin;
-import io.noties.markwon.linkify.LinkifyPlugin;
-import io.noties.markwon.movement.MovementMethodPlugin;
+import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
+import com.bumptech.glide.Glide;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import androidx.preference.PreferenceManager;
 
 public class PrivateMessageRecycleViewAdapter extends ListAdapter<PrivateMessage, PrivateMessageRecycleViewAdapter.DataViewHolder> {
     private static final DiffUtil.ItemCallback<PrivateMessage> DIFF_CALLBACK = new DiffUtil.ItemCallback<>() {
@@ -70,13 +63,7 @@ public class PrivateMessageRecycleViewAdapter extends ListAdapter<PrivateMessage
         mUnreadMessageBackgroundColor = customThemeWrapper.getUnreadMessageBackgroundColor();
 
 
-        // todo:https://github.com/Docile-Alligator/Infinity-For-Reddit/issues/1027
-        //  add tables support and replace with MarkdownUtils#commonPostMarkwonBuilder
-        mMarkwon = Markwon.builder(mActivity)
-                .usePlugin(MarkwonInlineParserPlugin.create(plugin -> {
-                    plugin.excludeInlineProcessor(HtmlInlineProcessor.class);
-                }))
-                .usePlugin(new AbstractMarkwonPlugin() {
+        mMarkwon = MarkdownUtils.createFullRedditMarkwon(mActivity, new AbstractMarkwonPlugin() {
                     @Override
                     public void configureConfiguration(@NonNull MarkwonConfiguration.Builder builder) {
                         builder.linkResolver((view, link) -> {
@@ -91,15 +78,8 @@ public class PrivateMessageRecycleViewAdapter extends ListAdapter<PrivateMessage
                     public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
                         builder.linkColor(customThemeWrapper.getLinkColor());
                     }
-                })
-                .usePlugin(SuperscriptPlugin.create())
-                .usePlugin(SpoilerParserPlugin.create(mSecondaryTextColor, spoilerBackgroundColor))
-                .usePlugin(RedditHeadingPlugin.create())
-                .usePlugin(StrikethroughPlugin.create())
-                .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()))
-                .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
-                .usePlugin(GlideImagesPlugin.create(mActivity))
-                .build();
+                }, mSecondaryTextColor, spoilerBackgroundColor, Glide.with(mActivity), null,
+                PreferenceManager.getDefaultSharedPreferences(mActivity).getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
     }
 
     @NonNull

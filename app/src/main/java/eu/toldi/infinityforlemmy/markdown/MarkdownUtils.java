@@ -19,7 +19,6 @@ import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonPlugin;
 import io.noties.markwon.ext.strikethrough.StrikethroughPlugin;
 import io.noties.markwon.ext.tables.TablePlugin;
-import io.noties.markwon.html.HtmlPlugin;
 import io.noties.markwon.image.glide.GlideImagesPlugin;
 import io.noties.markwon.inlineparser.BangInlineProcessor;
 import io.noties.markwon.inlineparser.HtmlInlineProcessor;
@@ -33,7 +32,7 @@ import me.saket.bettermovementmethod.BetterLinkMovementMethod;
 
 public class MarkdownUtils {
     /**
-     * Creates a Markwon instance with all the plugins required for processing Reddit's markdown.
+     * Creates a Markwon instance with all the plugins required for processing Lemmy's markdown.
      *
      * @return configured Markwon instance
      */
@@ -58,34 +57,26 @@ public class MarkdownUtils {
                                                   boolean dataSaverEnabled, boolean imagesAsLinks) {
         Markwon result;
         if (dataSaverEnabled || imagesAsLinks) {
-            result = Markwon.builder(context)
+            result = buildWithLemmyMarkdown(Markwon.builder(context)
                     .usePlugin(new ImagesAsLinksPlugin(context.getString(R.string.markdown_image_link)))
                     .usePlugin(miscPlugin)
-                    .usePlugin(new ScriptRewriteSupportPlugin())
-                    .usePlugin(new MarkwonSpoilerPlugin(true))
-                    .usePlugin(HtmlPlugin.create())
                     .usePlugin(StrikethroughPlugin.create())
                     .usePlugin(TablePlugin.create(context))
                     .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
                             .setOnLinkLongClickListener(onLinkLongClickListener)))
                     .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
-                    .usePlugin(new MarkwonLemmyLinkPlugin())
-                    .build();
+                    .usePlugin(new MarkwonLemmyLinkPlugin()), context);
         } else {
-            result = Markwon.builder(context)
+            result = buildWithLemmyMarkdown(Markwon.builder(context)
                     .usePlugin(GlideImagesPlugin.create(new GlideMarkdownLoader(mGlide)))
                     .usePlugin(miscPlugin)
-                    .usePlugin(new ScriptRewriteSupportPlugin())
-                    .usePlugin(new MarkwonSpoilerPlugin(true))
-                    .usePlugin(HtmlPlugin.create())
                     .usePlugin(StrikethroughPlugin.create())
                     .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
                             .setOnLinkLongClickListener(onLinkLongClickListener)))
                     .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
                     .usePlugin(TablePlugin.create(context))
                     .usePlugin(ClickableGlideImagesPlugin.create(context))
-                    .usePlugin(new MarkwonLemmyLinkPlugin())
-                    .build();
+                    .usePlugin(new MarkwonLemmyLinkPlugin()), context);
         }
 
         return result;
@@ -96,31 +87,24 @@ public class MarkdownUtils {
                                                    BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener, boolean dataSaverEnabled) {
         Markwon result;
         if (dataSaverEnabled) {
-            result = Markwon.builder(context)
+            result = buildWithLemmyMarkdown(Markwon.builder(context)
                     .usePlugin(miscPlugin)
-                    .usePlugin(new ScriptRewriteSupportPlugin())
-                    .usePlugin(new MarkwonSpoilerPlugin(true))
-                    .usePlugin(HtmlPlugin.create())
                     .usePlugin(StrikethroughPlugin.create())
                     .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
                             .setOnLinkLongClickListener(onLinkLongClickListener)))
                     .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
                     .usePlugin(TablePlugin.create(context))
-                    .usePlugin(new MarkwonLemmyLinkPlugin())
-                    .build();
+                    .usePlugin(new MarkwonLemmyLinkPlugin()), context);
         } else {
-            result = Markwon.builder(context)
+            result = buildWithLemmyMarkdown(Markwon.builder(context)
                     .usePlugin(miscPlugin)
-                    .usePlugin(new ScriptRewriteSupportPlugin())
-                    .usePlugin(new MarkwonSpoilerPlugin(true))
-                    .usePlugin(HtmlPlugin.create())
+                    .usePlugin(StrikethroughPlugin.create())
                     .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
                             .setOnLinkLongClickListener(onLinkLongClickListener)))
                     .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
                     .usePlugin(TablePlugin.create(context))
                     .usePlugin(GlideImagesPlugin.create(context.getApplicationContext()))
-                    .usePlugin(new MarkwonLemmyLinkPlugin())
-                    .build();
+                    .usePlugin(new MarkwonLemmyLinkPlugin()), context);
         }
         return result;
     }
@@ -175,6 +159,18 @@ public class MarkdownUtils {
                         .tableLayout(R.layout.adapter_table_block, R.id.table_layout)
                         .textLayoutIsRoot(R.layout.view_table_entry_cell)))
                 .build();
+    }
+
+    /**
+     * Adds Lemmy's Markdown last, as {@link LemmyMarkdownPlugin} needs, and builds. Lemmy renders Markdown without raw
+     * HTML, so no HtmlPlugin: tags show as typed.
+     */
+    @NonNull
+    private static Markwon buildWithLemmyMarkdown(@NonNull Markwon.Builder builder, @NonNull Context context) {
+        LemmyMarkdownPlugin lemmyMarkdown = new LemmyMarkdownPlugin(context.getString(R.string.spoiler));
+        Markwon markwon = builder.usePlugin(lemmyMarkdown).build();
+        lemmyMarkdown.attach(markwon);
+        return markwon;
     }
 
     private static final Pattern emptyPattern = Pattern.compile("!\\[\\]\\((.*?)\\)");
