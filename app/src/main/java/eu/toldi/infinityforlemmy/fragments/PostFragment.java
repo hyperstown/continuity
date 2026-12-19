@@ -37,6 +37,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.paging.CombinedLoadStates;
 import androidx.paging.ItemSnapshotList;
 import androidx.paging.LoadState;
 import androidx.recyclerview.widget.ItemTouchHelper;
@@ -154,6 +155,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.graphics.Insets;
+import kotlin.jvm.functions.Function1;
+import kotlin.Unit;
 
 
 /**
@@ -918,8 +921,19 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
             mPostRecyclerView.addItemDecoration(itemDecoration);
         }
 
-        if (recyclerViewPosition > 0) {
-            mPostRecyclerView.scrollToPosition(recyclerViewPosition);
+        if (recyclerViewPosition > 0 && mAdapter != null) {
+            // After rotation the posts reload; scroll once they are there, or the position is lost.
+            final int restoredPosition = recyclerViewPosition;
+            mAdapter.addLoadStateListener(new Function1<CombinedLoadStates, Unit>() {
+                @Override
+                public Unit invoke(CombinedLoadStates combinedLoadStates) {
+                    if (combinedLoadStates.getRefresh() instanceof LoadState.NotLoading && mAdapter.getItemCount() > 0) {
+                        mPostRecyclerView.scrollToPosition(restoredPosition);
+                        mAdapter.removeLoadStateListener(this);
+                    }
+                    return Unit.INSTANCE;
+                }
+            });
         }
 
         if (activity instanceof ActivityToolbarInterface) {
@@ -1845,6 +1859,10 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
             Post post = posts.get(event.positionInList);
             if (post != null && post.getFullName().equals(event.post.getFullName())) {
                 post.setTitle(event.post.getTitle());
+                // An edited post comes back with its new body; the feed shows its preview.
+                post.setSelfText(event.post.getSelfText());
+                post.setSelfTextPlain(event.post.getSelfTextPlain());
+                post.setSelfTextPlainTrimmed(event.post.getSelfTextPlainTrimmed());
                 post.setVoteType(event.post.getVoteType());
                 post.setDownvotes(event.post.getDownvotes());
                 post.setUpvotes(event.post.getUpvotes());
@@ -2000,12 +2018,10 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
             String dataSavingMode = mSharedPreferences.getString(SharedPreferencesUtils.DATA_SAVING_MODE, SharedPreferencesUtils.DATA_SAVING_MODE_OFF);
             boolean stateChanged = false;
             if (autoplay.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI)) {
-                mAdapter.setAutoplay(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_WIFI);
-                stateChanged = true;
+                stateChanged = mAdapter.setAutoplay(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_WIFI);
             }
             if (dataSavingMode.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA)) {
-                mAdapter.setDataSavingMode(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_CELLULAR);
-                stateChanged = true;
+                stateChanged |= mAdapter.setDataSavingMode(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_CELLULAR);
             }
 
             if (stateChanged) {

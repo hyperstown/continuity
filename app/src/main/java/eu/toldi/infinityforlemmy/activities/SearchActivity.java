@@ -30,11 +30,13 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.snackbar.Snackbar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -204,7 +206,7 @@ public class SearchActivity extends BaseActivity {
         }
 
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-            Slidr.attach(this);
+            mSliderPanel = Slidr.attach(this);
         }
 
         setSupportActionBar(toolbar);
@@ -278,7 +280,7 @@ public class SearchActivity extends BaseActivity {
                     subredditAutocompleteCall.enqueue(new Callback<>() {
                         @Override
                         public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                            if (response.isSuccessful()) {
+                            if (response.isSuccessful() && !call.isCanceled()) {
                                 ParseSubredditData.parseSubredditListingData(response.body(), nsfw, new ParseSubredditData.ParseSubredditListingDataListener() {
                                     @Override
                                     public void onParseSubredditListingDataSuccess(ArrayList<SubredditData> subredditData, String after) {
@@ -301,6 +303,13 @@ public class SearchActivity extends BaseActivity {
                     });
                     clearSearchTextImageView.setVisibility(View.VISIBLE);
                 } else {
+                    // Back to recent searches; late suggestions for the old text must not replace them.
+                    if (subredditAutocompleteCall != null) {
+                        subredditAutocompleteCall.cancel();
+                    }
+                    if (adapter != null) {
+                        recyclerView.setAdapter(adapter);
+                    }
                     clearSearchTextImageView.setVisibility(View.GONE);
                 }
             }
@@ -334,7 +343,14 @@ public class SearchActivity extends BaseActivity {
                     .setTitle(R.string.confirm)
                     .setMessage(R.string.confirm_delete_all_recent_searches)
                     .setPositiveButton(R.string.yes, (dialogInterface, i) -> {
-                        executor.execute(() -> mRedditDataRoomDatabase.recentSearchQueryDao().deleteAllRecentSearchQueries(mAccountName));
+                        executor.execute(() -> {
+                            List<RecentSearchQuery> deletedQueries = mRedditDataRoomDatabase.recentSearchQueryDao().getAllRecentSearchQueries(mAccountName);
+                            mRedditDataRoomDatabase.recentSearchQueryDao().deleteAllRecentSearchQueries(mAccountName);
+                            coordinatorLayout.post(() -> Snackbar.make(coordinatorLayout, R.string.all_recent_searches_deleted, Snackbar.LENGTH_LONG)
+                                    .setAction(R.string.undo, v -> executor.execute(() ->
+                                            mRedditDataRoomDatabase.recentSearchQueryDao().insertAll(deletedQueries)))
+                                    .show());
+                        });
                     })
                     .setNegativeButton(R.string.no, null)
                     .show();
@@ -383,7 +399,13 @@ public class SearchActivity extends BaseActivity {
 
                 @Override
                 public void onDelete(RecentSearchQuery recentSearchQuery) {
-                    executor.execute(() -> mRedditDataRoomDatabase.recentSearchQueryDao().deleteRecentSearchQueries(recentSearchQuery));
+                    executor.execute(() -> {
+                        mRedditDataRoomDatabase.recentSearchQueryDao().deleteRecentSearchQueries(recentSearchQuery);
+                        coordinatorLayout.post(() -> Snackbar.make(coordinatorLayout, R.string.recent_search_deleted, Snackbar.LENGTH_SHORT)
+                                .setAction(R.string.undo, v -> executor.execute(() ->
+                                        mRedditDataRoomDatabase.recentSearchQueryDao().insert(recentSearchQuery)))
+                                .show());
+                    });
                 }
             });
             recyclerView.setVisibility(View.VISIBLE);

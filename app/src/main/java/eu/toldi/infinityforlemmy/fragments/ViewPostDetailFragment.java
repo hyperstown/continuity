@@ -621,6 +621,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         if (mPost == null) {
             fetchPostAndCommentsById(getArguments().getInt(EXTRA_POST_ID));
         } else {
+            if (showSensitiveWarning()) {
+                return;
+            }
             initializeCommentSort();
             setupMenu();
 
@@ -629,7 +632,10 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     mRedgifsRetrofit, mStreamableApiProvider, mRedditDataRoomDatabase, mGlide,
                     mSeparatePostAndComments, mAccessToken, mAccountName, mPost, mLocale,
                     mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostDetailsSharedPreferences,
-                    mExoCreator, post -> EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition)));
+                    mExoCreator, post -> {
+                        EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                        setupMenu();
+                    });
             mCommentsAdapter = new CommentsRecyclerViewAdapter(activity,
                     this, mCustomThemeWrapper, mExecutor, mRetrofit,
                     mAccessToken, mAccountQualifiedName, mPost, mLocale, mSingleCommentId
@@ -1029,6 +1035,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                         mPost.setSaved(false);
                                         item.setIcon(mUnsavedIcon);
                                         showMessage(R.string.post_unsaved_success);
+                                        if (mPostAdapter != null) {
+                                            mPostAdapter.updatePost(mPost);
+                                        }
                                     }
                                     EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
                                 }
@@ -1039,6 +1048,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                         mPost.setSaved(true);
                                         item.setIcon(mSavedIcon);
                                         showMessage(R.string.post_unsaved_failed);
+                                        if (mPostAdapter != null) {
+                                            mPostAdapter.updatePost(mPost);
+                                        }
                                     }
                                     EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
                                 }
@@ -1053,6 +1065,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                         mPost.setSaved(true);
                                         item.setIcon(mSavedIcon);
                                         showMessage(R.string.post_saved_success);
+                                        if (mPostAdapter != null) {
+                                            mPostAdapter.updatePost(mPost);
+                                        }
                                         if (mPostAdapter != null && mSharedPreferences.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false)) {
                                             mPostAdapter.upvoteIfNotVoted();
                                         }
@@ -1066,6 +1081,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                         mPost.setSaved(false);
                                         item.setIcon(mUnsavedIcon);
                                         showMessage(R.string.post_saved_failed);
+                                        if (mPostAdapter != null) {
+                                            mPostAdapter.updatePost(mPost);
+                                        }
                                     }
                                     EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
                                 }
@@ -1377,6 +1395,25 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         return true;
     }
 
+    /**
+     * With sensitive content turned off, an NSFW post opened directly, from a link or a notification, shows a warning
+     * instead of its content, and leaving is the only choice.
+     */
+    private boolean showSensitiveWarning() {
+        if (mPost != null && mPost.isNSFW()
+                && (mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false)
+                || !mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false))) {
+            new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
+                    .setTitle(R.string.warning)
+                    .setMessage(R.string.this_post_contains_sensitive_content)
+                    .setPositiveButton(R.string.leave, (dialogInterface, i) -> activity.finish())
+                    .setCancelable(false)
+                    .show();
+            return true;
+        }
+        return false;
+    }
+
     private void fetchPostAndCommentsById(int subredditId) {
         mFetchPostInfoLinearLayout.setVisibility(View.GONE);
         mSwipeRefreshLayout.setRefreshing(true);
@@ -1389,6 +1426,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                             return;
                         }
                         mPost = post;
+                        if (showSensitiveWarning()) {
+                            return;
+                        }
                         setupMenu();
                         initializeCommentSort();
                         mPostAdapter = new PostDetailRecyclerViewAdapter(activity,
@@ -1398,7 +1438,10 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                 mAccessToken, mAccountName, mPost, mLocale, mSharedPreferences,
                                 mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences,
                                 mPostDetailsSharedPreferences, mExoCreator,
-                                post1 -> EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition)));
+                                post1 -> {
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    setupMenu();
+                                });
                         mSwipeRefreshLayout.setRefreshing(false);
                         FetchComment.fetchComments(mExecutor, new Handler(), mRetrofit.getRetrofit(), mAccessToken, post.getId(), mSingleCommentId == null || mSingleCommentId == 0 ? null : mSingleCommentParentId == 0 ? mSingleCommentId : mSingleCommentParentId, sortType, mExpandChildren, 1, mCommentFilter, new FetchComment.FetchCommentListener() {
                             @Override
@@ -1862,12 +1905,10 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             String dataSavingMode = mSharedPreferences.getString(SharedPreferencesUtils.DATA_SAVING_MODE, SharedPreferencesUtils.DATA_SAVING_MODE_OFF);
             boolean stateChanged = false;
             if (autoplay.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI)) {
-                mPostAdapter.setAutoplay(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_WIFI);
-                stateChanged = true;
+                stateChanged = mPostAdapter.setAutoplay(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_WIFI);
             }
             if (dataSavingMode.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA)) {
-                mPostAdapter.setDataSavingMode(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_CELLULAR);
-                stateChanged = true;
+                stateChanged |= mPostAdapter.setDataSavingMode(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_CELLULAR);
             }
 
             if (stateChanged) {

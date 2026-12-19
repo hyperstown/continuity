@@ -1125,12 +1125,22 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         mNeedBlurSpoiler = needBlurSpoiler;
     }
 
-    public void setAutoplay(boolean autoplay) {
+    /** Returns whether autoplay changed, so callers redraw only when it did. */
+    public boolean setAutoplay(boolean autoplay) {
+        if (mAutoplay == autoplay) {
+            return false;
+        }
         mAutoplay = autoplay;
+        return true;
     }
 
-    public void setDataSavingMode(boolean dataSavingMode) {
+    /** Returns whether data saving changed, so callers redraw only when it did. */
+    public boolean setDataSavingMode(boolean dataSavingMode) {
+        if (mDataSavingMode == dataSavingMode) {
+            return false;
+        }
         mDataSavingMode = dataSavingMode;
+        return true;
     }
 
     public void onItemSwipe(RecyclerView.ViewHolder viewHolder, int direction, int swipeLeftAction, int swipeRightAction) {

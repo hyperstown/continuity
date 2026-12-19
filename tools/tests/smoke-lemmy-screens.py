@@ -18,6 +18,8 @@ from inbox_fixture import Handler, InboxFixture, person
 
 GUEST_PORT = 8547
 # A 1x1 PNG for uploaded-image thumbnails.
+# A post marked NSFW, for the sensitive content warning.
+NSFW_POST = 23
 PIXEL = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
 
 
@@ -95,6 +97,12 @@ class ScreensHandler(Handler):
             return
         if uri.path == "/api/v3/modlog":
             return self.send_json(200, {})
+        if uri.path == "/api/v3/post" and query.get("id") == [str(NSFW_POST)]:
+            # An NSFW post, opened directly while the account hides sensitive content.
+            view = fx.vote_view("post", "Upvoted")
+            view["post"] = dict(view["post"], id=NSFW_POST, name="Sensitive fixture post", nsfw=True,
+                                ap_id=f"{fx.origin}/post/{NSFW_POST}")
+            return self.send_json(200, {"post_view": view, "moderators": [], "cross_posts": []})
         return super().do_GET()
 
 
@@ -205,6 +213,24 @@ def main():
             phone.adb("shell", "input", "text", "gar")
             community_suggestion(phone)
             shot(phone, args.shots, "search-suggestions")
+            # Clearing the text goes back to recent searches; the suggestions must not stay.
+            phone.element("clear_search_edit_view_search_activity", tap=True)
+            deadline = time.monotonic() + 15
+            while "gardens" in phone.adb("exec-out", "uiautomator", "dump", "/dev/tty").lower():
+                if time.monotonic() > deadline:
+                    raise AssertionError("Clearing the search text left the community suggestions")
+                time.sleep(1)
+            print("search: clearing the text hides suggestions", flush=True)
+            # With sensitive content hidden, an NSFW post opened directly shows only a warning, and Leave closes it.
+            phone.adb("shell", "input", "keyevent", "4")
+            phone.start("ViewPostDetailActivity", "--ei", "EPI", str(NSFW_POST))
+            phone.element("This post contains sensitive content.", timeout=25)
+            shot(phone, args.shots, "sensitive-warning")
+            if "Sensitive fixture post" in phone.adb("exec-out", "uiautomator", "dump", "/dev/tty"):
+                raise AssertionError("The sensitive post was shown behind its warning")
+            phone.element("Leave", tap=True)
+            phone.await_activity("ViewPostDetailActivity", active=False)
+            print("sensitive-warning: shows the warning and Leave closes the post", flush=True)
     finally:
         crashes = phone.adb("logcat", "-b", "crash", "-d")
         if "FATAL EXCEPTION" in crashes:

@@ -2447,8 +2447,13 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
         mShowAbsoluteNumberOfVotes = showAbsoluteNumberOfVotes;
     }
 
-    public void setAutoplay(boolean autoplay) {
+    /** Returns whether autoplay changed, so callers redraw only when it did. */
+    public boolean setAutoplay(boolean autoplay) {
+        if (mAutoplay == autoplay) {
+            return false;
+        }
         mAutoplay = autoplay;
+        return true;
     }
 
     public boolean isAutoplay() {
@@ -2483,8 +2488,13 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
         mCompactLayoutToolbarHiddenByDefault = compactLayoutToolbarHiddenByDefault;
     }
 
-    public void setDataSavingMode(boolean dataSavingMode) {
+    /** Returns whether data saving changed, so callers redraw only when it did. */
+    public boolean setDataSavingMode(boolean dataSavingMode) {
+        if (mDataSavingMode == dataSavingMode) {
+            return false;
+        }
         mDataSavingMode = dataSavingMode;
+        return true;
     }
 
     public void setDisableImagePreview(boolean disableImagePreview) {
