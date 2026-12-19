@@ -158,7 +158,9 @@ def set_immersive_interface(phone, enabled):
     current = subprocess.run(phone.command + ["shell", f"cat {prefs}"], capture_output=True, text=True).stdout
     if "</map>" not in current:
         # Never replace preferences that could not be read: that would also drop the instance and account settings.
-        raise AssertionError(f"Could not read {prefs}: {current[:200]!r}")
+        files = subprocess.run(phone.command + ["shell", f"ls -la /data/data/{APP}/shared_prefs"],
+                               capture_output=True, text=True).stdout
+        raise AssertionError(f"Could not read {prefs}: {current[:200]!r}. Preference files:\n{files}")
     current = re.sub(r'\s*<boolean name="immersive_interface" value="\w+" />', "", current)
     value = "true" if enabled else "false"
     updated = current.replace("</map>", f'    <boolean name="immersive_interface" value="{value}" />\n</map>')

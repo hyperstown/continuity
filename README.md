@@ -48,7 +48,8 @@ CONTINUITY_JOB_PROFILE=emulator ANDROID_AVD_HOME=~/.cache/continuity-test/avd \
 ```
 
 1536 MB of guest RAM is enough for Android 15 phones and 1024 MB for
-Android 6; with more, a 1080p phone fills the 4 GiB soft limit and stalls. `APK`
+Android 6. The emulator job may use 7 GiB and is throttled above 5 GiB; the
+Android 15 Google APIs image needs about 4.6 GiB of that. `APK`
 and `APP_ID` choose another package than the debug build. The emulator
 starts with transparent huge pages turned off, because memory compaction for
 them stalls a virtual machine with fragmented memory.

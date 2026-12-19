@@ -2,11 +2,13 @@
 set -euo pipefail
 
 # Builds get a 3 GiB budget and 1.5 CPUs. CONTINUITY_JOB_PROFILE=emulator gives Android emulators, which
-# draw the screen in software, 5 GiB and 3 CPUs, and needs 7 GiB free to start. The desktop guard below
+# draw the screen in software, 7 GiB (throttled above 5 GiB) and 3 CPUs, and needs 8 GiB free to start. The
+# Android 15 Google APIs image needs about 4.6 GiB, so a 4 GiB soft limit throttled it into ANRs; a higher soft
+# limit lets the emulator's disk image cache grow until the whole VM stalls on reclaim. The desktop guard below
 # applies to both.
 case ${CONTINUITY_JOB_PROFILE:-build} in
     build) memory_limit=3221225472 memory_high=2304M start_needed=4194304 cpu_quota=150% ;;
-    emulator) memory_limit=5368709120 memory_high=4096M start_needed=7340032 cpu_quota=300% ;;
+    emulator) memory_limit=7516192768 memory_high=5120M start_needed=8388608 cpu_quota=300% ;;
     *) printf 'Unknown CONTINUITY_JOB_PROFILE %s (use build or emulator).\n' "$CONTINUITY_JOB_PROFILE" >&2; exit 2 ;;
 esac
 swap_limit=268435456

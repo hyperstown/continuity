@@ -81,10 +81,7 @@ the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Reddit-related rows with
 shared Android changes still need a look at those shared hunks before they can
-be ruled out. As of December 18 every row has a decision: 224 are port
-candidates, one is a pending port and 88 have been ported. The last 147 rows
-were decided by comparing each added and removed line with Continuity and with
-Infinity master, so that code later rewritten upstream did not count as missing. The six newer changes since `17649df5` implement Reddit’s
+be ruled out. As of December 19 the inventory covers 1267 commits through `3214e19a`. 151 are ported and 99 remain port candidates. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
@@ -93,6 +90,14 @@ through `d7193be8` add Reddit Mod Mail recipient validation and preview.
 The shared Markdown preview change renames an intent extra across all callers. The next
 commit, `33ffe86a`, updates the Reddit Mod Mail text field and its Compose
 toolbar. Continuity’s native Android message composer uses neither component.
+
+Infinity's Reddit API clients outlived the fork. Until December 19 the
+`oauth` Retrofit clients still pointed at `oauth.reddit.com`. Community
+suggestions in Search and the go-to dialogs sent the account's Lemmy token
+there in an `Authorization` header. So did a few Lemmy calls routed through
+those clients, such as marking a message read from a notification, with the
+token in their body. Both clients are now built on the account's instance,
+and community suggestions use Lemmy's search.
 
 | Upstream area | Decision |
 | --- | --- |
