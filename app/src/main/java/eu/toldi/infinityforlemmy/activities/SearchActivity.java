@@ -47,7 +47,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.adapters.SearchActivityRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.apis.RedditAPI;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
@@ -268,8 +268,13 @@ public class SearchActivity extends BaseActivity {
                         subredditAutocompleteCall.cancel();
                     }
 
-                    subredditAutocompleteCall = mOauthRetrofit.create(RedditAPI.class).subredditAutocomplete(APIUtils.getOAuthHeader(mAccessToken),
-                            s.toString(), nsfw);
+                    String communityQuery = s.toString().trim();
+                    if (communityQuery.isEmpty()) {
+                        return;
+                    }
+                    // Lemmy's community search; Reddit's autocomplete endpoint does not exist on Lemmy.
+                    subredditAutocompleteCall = mOauthRetrofit.create(LemmyAPI.class).search(communityQuery, null, null, null,
+                            "Communities", "TopAll", "All", 1, 10, mAccessToken);
                     subredditAutocompleteCall.enqueue(new Callback<>() {
                         @Override
                         public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {

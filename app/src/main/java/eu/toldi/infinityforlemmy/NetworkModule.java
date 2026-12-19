@@ -88,12 +88,15 @@ abstract class NetworkModule {
         return retrofit;
     }
 
+    /**
+     * The current account's Lemmy instance, with the access token authenticator. Infinity pointed this client at
+     * oauth.reddit.com; Continuity keeps every request that may carry the user's token on the instance that issued it.
+     */
     @Provides
     @Named("oauth")
     static Retrofit provideOAuthRetrofit(@Named("base") RetrofitHolder retrofit,
                                          @Named("default") OkHttpClient okHttpClient) {
         return retrofit.getRetrofit().newBuilder()
-                .baseUrl(APIUtils.OAUTH_API_BASE_URI)
                 .client(okHttpClient)
                 .build();
     }
@@ -116,27 +119,26 @@ abstract class NetworkModule {
     @Named("oauth_without_authenticator")
     @Singleton
     static Retrofit provideOauthWithoutAuthenticatorRetrofit(@Named("base") RetrofitHolder retrofit) {
-        return retrofit.getRetrofit().newBuilder()
-                .baseUrl(APIUtils.OAUTH_API_BASE_URI)
-                .build();
+        // The current account's instance, like @Named("oauth").
+        return retrofit.getRetrofit();
     }
 
     @Provides
     @Named("upload_media")
     @Singleton
     static Retrofit provideUploadMediaRetrofit(@Named("base") RetrofitHolder retrofit) {
-        return retrofit.getRetrofit().newBuilder()
-                .baseUrl(APIUtils.API_UPLOAD_MEDIA_URI)
-                .build();
+        // Infinity uploaded to Reddit's S3 buckets. Continuity uploads through Lemmy's pict-rs, so nothing needs
+        // this client; it stays on the current instance so no request can reach Reddit.
+        return retrofit.getRetrofit();
     }
 
     @Provides
     @Named("upload_video")
     @Singleton
     static Retrofit provideUploadVideoRetrofit(@Named("base") RetrofitHolder retrofit) {
-        return retrofit.getRetrofit().newBuilder()
-                .baseUrl(APIUtils.API_UPLOAD_VIDEO_URI)
-                .build();
+        // Infinity uploaded to Reddit's S3 buckets. Continuity uploads through Lemmy's pict-rs, so nothing needs
+        // this client; it stays on the current instance so no request can reach Reddit.
+        return retrofit.getRetrofit();
     }
 
     @Provides

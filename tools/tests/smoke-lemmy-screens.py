@@ -69,6 +69,13 @@ class ScreensHandler(Handler):
         if uri.path == "/api/v3/community/list":
             return self.send_json(200, {"communities": [self.community(2, "sample", "Sample"),
                                                         self.community(3, "gardens", "Gardens")]})
+        if uri.path == "/api/v3/search" and query.get("type_") == ["Communities"]:
+            # Community suggestions in Search and the go-to dialogs come from Lemmy's search.
+            wanted = query.get("q", [""])[0].lower()
+            found = [c for c in (self.community(2, "sample", "Sample"), self.community(3, "gardens", "Gardens"))
+                     if wanted in c["community"]["name"]]
+            return self.send_json(200, {"type_": "Communities", "comments": [], "posts": [],
+                                        "communities": found, "users": []})
         if uri.path == "/api/v3/community":
             return self.send_json(200, {"community_view": self.community(2, "sample", "Sample"),
                                         "moderators": [{"community": {"id": 2}, "moderator": fx.owner},
@@ -115,6 +122,18 @@ def scroll_down(phone):
 def shot(phone, shots, name):
     with open(shots / f"{name}.png", "wb") as out:
         out.write(phone.adb_bytes("exec-out", "screencap", "-p"))
+
+
+def community_suggestion(phone):
+    """Typing in Search must suggest the fixture's Gardens community."""
+    deadline = time.monotonic() + 20
+    while time.monotonic() < deadline:
+        xml = phone.adb("exec-out", "uiautomator", "dump", "/dev/tty")
+        if "gardens" in xml.lower():
+            print("search: suggests gardens", flush=True)
+            return
+        time.sleep(1)
+    raise AssertionError("Search did not suggest the Gardens community")
 
 
 def screen(phone, shots, name, activity, expected, *extras, resource_id=None):
@@ -181,6 +200,11 @@ def main():
             screen(phone, args.shots, "moderation", "ModerationActivity", "kind", resource_id=args.app + ":id/kind")
             screen(phone, args.shots, "post-text", "PostTextActivity", "Language: Automatic")
             screen(phone, args.shots, "settings", "SettingsActivity", "Interface")
+            phone.start("SearchActivity")
+            phone.element("search_edit_text_search_activity", tap=True)
+            phone.adb("shell", "input", "text", "gar")
+            community_suggestion(phone)
+            shot(phone, args.shots, "search-suggestions")
     finally:
         crashes = phone.adb("logcat", "-b", "crash", "-d")
         if "FATAL EXCEPTION" in crashes:
