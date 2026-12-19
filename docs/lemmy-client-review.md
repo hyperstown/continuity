@@ -1,6 +1,6 @@
 # Lemmy client review
 
-Continuity keeps Eternity’s native Android interface. This review compares its
+Continuity keeps Eternity’s native Android interface. Open work is listed in the [roadmap](roadmap.md). This review compares its
 Lemmy workflows with Voyager through `33470c1`, checked on December 14, 2026.
 Voyager’s four latest changes cover comment collapse animations, server-specific
 actions, rapid swipe-to-hide, and which visible posts a scroll marks as read.
@@ -81,7 +81,7 @@ the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Reddit-related rows with
 shared Android changes still need a look at those shared hunks before they can
-be ruled out. As of December 19 the inventory covers 1267 commits through `3214e19a`. 151 are ported and 99 remain port candidates. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
+be ruled out. As of December 19 the inventory covers 1,267 commits through `3214e19a`. 151 are ported and 99 remain port candidates. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
