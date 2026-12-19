@@ -10,14 +10,13 @@ it was checked; this page lists what is still open, in the planned order.
 [The commit inventory](infinity-commit-audit.tsv) has a decision for every
 Infinity commit since the fork. The rows still marked *Port candidate*, by
 area:
-- media: downloads, the full-screen viewers' insets, galleries, GIF
-  playback, Imgur and Redgifs;
-- comments, post detail and the post list;
-- main screens, navigation and themes;
-- gestures and Markdown table scrolling;
-- the post and comment filter editors;
-- search and recent searches;
-- read posts, translations and the go-to dialogs.
+- the full-screen media viewers' insets, and the video pages of galleries and
+  Imgur albums;
+- gestures: swipe action sensitivity, the swipe-back panel, Markdown table
+  scrolling and taps on links in Markdown;
+- read posts;
+- translations;
+- the uploaded images sheet.
 
 Refactor series stay under their own statuses until they are done as a
 whole: view binding, JobService, playback (Media3) and AsyncTask to
@@ -35,7 +34,9 @@ audit should make sure nothing similar is left:
 - **Network.** List every HTTP client and every host the app contacts on
   its own: link and media resolvers (Redgifs, Imgur, Streamable), instance
   lists and image loading. Check what each host learns. Confirm the token
-  only ever goes to the account's instance. Limit cleartext HTTP, which the
+  only ever goes to the account's instance. The User-Agent sent with images, videos,
+  downloads and Redgifs calls still names Eternity's package, version 5.3.0
+  and its Reddit user. Limit cleartext HTTP, which the
   manifest allows everywhere, to loopback for tests.
 - **Stored secrets.** Check where tokens and passwords are kept and what
   leaves the device with them: the settings backup, crash reports, logs,

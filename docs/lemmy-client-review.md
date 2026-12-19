@@ -81,7 +81,7 @@ the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Reddit-related rows with
 shared Android changes still need a look at those shared hunks before they can
-be ruled out. As of December 19 the inventory covers 1,267 commits through `3214e19a`. 151 are ported and 99 remain port candidates. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
+be ruled out. As of December 19 the inventory covers 1,267 commits through `3214e19a`. 176 are ported and 28 remain port candidates. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
@@ -102,7 +102,7 @@ and community suggestions use Lemmy's search.
 | Upstream area | Decision |
 | --- | --- |
 | Build and palette | The initial port brought across AGP, Gradle, compatible library updates, and dark and AMOLED color values. The theme picker uses the selected background color. Dagger 2.51.1 matches the reviewed Infinity version and processes Continuity’s Kotlin activities. |
-| Sharing and media | Ported shared-link titles, video screen timeout, GIF and bitmap stream cleanup, and media-download response cleanup. Continuity’s media shares use its Lemmy composer. The Lemmy uploader streams video directly from the selected URI and closes the stream. Image uploads still depend on the Android provider returning the correct MIME type. Streamable share URLs use the video path segment. Post title suggestions tolerate missing metadata. |
+| Sharing and media | Ported shared-link titles, video screen timeout, GIF and bitmap stream cleanup, and media-download response cleanup. Continuity’s media shares use its Lemmy composer. The Lemmy uploader streams video directly from the selected URI and closes the stream. Image uploads still depend on the Android provider returning the correct MIME type. Streamable share URLs use the video path segment. Post title suggestions tolerate missing metadata. Downloads are saved under the type the server sends, with a matching extension, and their names come from the URL's path without its query, or from the link behind Lemmy's image proxy. Redgifs uses the temporary tokens Redgifs hands out without credentials; Continuity no longer ships Infinity's Redgifs client ID and secret. |
 | Paging | Adopted the independent page result used by Infinity to avoid retaining a mutable list view. Post lists use Lemmy’s API and local filters. |
 | Filters and sorting | Merged title filters keep every configured pattern. The comment sort picker handles missing sort state. |
 | Account notifications | Continuity already handles account-aware routing for reply notifications. Infinity’s Reddit Mod Mail implementation uses a different server API. Continuity shows the unread count in the account drawer and on a configurable Inbox option of the bottom bar or navigation rail. |
@@ -285,3 +285,13 @@ post and comment on both servers. Their canonical URLs matched, while the
 numeric IDs on each server differed. The Android tests use the same response
 shape in their local fixtures for submissions.
 [Lemmy 0.19 ResolveObjectResponse](https://join-lemmy.org/lemmy-js-client-docs/v0.19/interfaces/ResolveObjectResponse.html)
+
+On December 19 the debug build passed 61 JVM tests, among them new ones for
+download names and types, Imgur IDs and the Redgifs token flow. On the Android
+15 test device the smoke test checked that clearing the search hides community
+suggestions, that an NSFW post opened directly shows only the sensitive content
+warning and that Leave closes it, and that an image the post names `.jpg`,
+behind a pict-rs URL ending in `.webp` and sent as PNG, downloads as
+`sample-7.png` with the type `image/png`. The comment and Markdown device tests
+passed. On the full Android 15 system image the image viewer's action bar sits
+below the status bar, and its Download action saves the file.
