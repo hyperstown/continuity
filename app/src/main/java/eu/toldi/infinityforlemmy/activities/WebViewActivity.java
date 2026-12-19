@@ -13,7 +13,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.InflateException;
-import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.webkit.WebView;
@@ -41,6 +40,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.graphics.Insets;
+import androidx.activity.OnBackPressedCallback;
 import android.view.View;
 
 public class WebViewActivity extends BaseActivity {
@@ -81,6 +81,18 @@ public class WebViewActivity extends BaseActivity {
         }
 
         ButterKnife.bind(this);
+
+        // Back first walks the page history, then leaves, through the dispatcher so predictive back keeps working.
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (webView.canGoBack()) {
+                    webView.goBack();
+                } else {
+                    finish();
+                }
+            }
+        });
 
         applyCustomTheme();
 
@@ -203,22 +215,6 @@ public class WebViewActivity extends BaseActivity {
             }
         }
         return false;
-    }
-
-    @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (event.getAction() == KeyEvent.ACTION_DOWN) {
-            if (keyCode == KeyEvent.KEYCODE_BACK) {
-                if (webView.canGoBack()) {
-                    webView.goBack();
-                } else {
-                    finish();
-                }
-                return true;
-            }
-
-        }
-        return super.onKeyDown(keyCode, event);
     }
 
     @Override

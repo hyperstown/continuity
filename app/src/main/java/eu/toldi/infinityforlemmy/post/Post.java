@@ -592,9 +592,9 @@ public class Post implements Parcelable {
             this.url = url;
             this.fallbackUrl = fallbackUrl;
             this.fileName = fileName;
-            if (mimeType.contains("gif")) {
+            if (mimeType.equals("image/gif")) {
                 mediaType = TYPE_GIF;
-            } else if (mimeType.contains("jpg") || mimeType.contains("png")) {
+            } else if (mimeType.startsWith("image/")) {
                 mediaType = TYPE_IMAGE;
             } else {
                 mediaType = TYPE_VIDEO;

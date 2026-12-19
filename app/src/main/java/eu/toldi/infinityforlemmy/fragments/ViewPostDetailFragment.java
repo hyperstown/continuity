@@ -776,6 +776,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
             } else {
                 saveItem.setVisible(false);
+                // Crossposting needs an account.
+                mMenu.findItem(R.id.action_crosspost_view_post_detail_fragment).setVisible(false);
             }
             hideItem.setVisible(true);
             updateHideItem(hideItem, isPostHidden());
