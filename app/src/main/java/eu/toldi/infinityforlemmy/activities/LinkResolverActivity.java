@@ -62,9 +62,6 @@ public class LinkResolverActivity extends AppCompatActivity {
     private static final String MULTIREDDIT_PATTERN_2 = "/[rR]/(\\w+\\+?)+/?";
     private static final String REDD_IT_POST_PATTERN = "/\\w+/?";
     private static final String REDGIFS_PATTERN = "/watch/[\\w-]+$";
-    private static final String IMGUR_GALLERY_PATTERN = "/gallery/\\w+/?";
-    private static final String IMGUR_ALBUM_PATTERN = "/(album|a)/\\w+/?";
-    private static final String IMGUR_IMAGE_PATTERN = "/\\w+/?";
     private static final String WIKI_PATTERN = "/[rR]/[\\w-]+/(wiki|w)(?:/[\\w-]+)*";
     private static final String GOOGLE_AMP_PATTERN = "/amp/s/amp.reddit.com/.*";
 
@@ -292,20 +289,22 @@ public class LinkResolverActivity extends AppCompatActivity {
                                 deepLinkError(uri);
                             }
                         } else if (authority.contains("imgur.com")) {
-                            if (path.matches(IMGUR_GALLERY_PATTERN)) {
-                                Intent intent = new Intent(this, ViewImgurMediaActivity.class);
-                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_TYPE, ViewImgurMediaActivity.IMGUR_TYPE_GALLERY);
-                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, segments.get(1));
-                                startActivity(intent);
-                            } else if (path.matches(IMGUR_ALBUM_PATTERN)) {
-                                Intent intent = new Intent(this, ViewImgurMediaActivity.class);
-                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_TYPE, ViewImgurMediaActivity.IMGUR_TYPE_ALBUM);
-                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, segments.get(1));
-                                startActivity(intent);
-                            } else if (path.matches(IMGUR_IMAGE_PATTERN)) {
+                            // Newer Imgur links put a title before the ID, as in /gallery/funny-cat-AbC123.
+                            String imgurKind = segments.size() == 2 ? segments.get(0) : "";
+                            if (segments.size() == 1 && !segments.get(0).contains(".")) {
                                 Intent intent = new Intent(this, ViewImgurMediaActivity.class);
                                 intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_TYPE, ViewImgurMediaActivity.IMGUR_TYPE_IMAGE);
-                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, path.substring(1));
+                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, imgurId(segments.get(0)));
+                                startActivity(intent);
+                            } else if (imgurKind.equalsIgnoreCase("gallery")) {
+                                Intent intent = new Intent(this, ViewImgurMediaActivity.class);
+                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_TYPE, ViewImgurMediaActivity.IMGUR_TYPE_GALLERY);
+                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, imgurId(segments.get(1)));
+                                startActivity(intent);
+                            } else if (imgurKind.equalsIgnoreCase("album") || imgurKind.equalsIgnoreCase("a")) {
+                                Intent intent = new Intent(this, ViewImgurMediaActivity.class);
+                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_TYPE, ViewImgurMediaActivity.IMGUR_TYPE_ALBUM);
+                                intent.putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, imgurId(segments.get(1)));
                                 startActivity(intent);
                             } else if (path.endsWith("gifv") || path.endsWith("mp4")) {
                                 String url = uri.toString();
@@ -446,6 +445,12 @@ public class LinkResolverActivity extends AppCompatActivity {
                 }
             });
         }
+    }
+
+    /** The Imgur ID in a path segment, which may start with a title slug: funny-cat-AbC123 is AbC123. */
+    static String imgurId(String pathSegment) {
+        int dash = pathSegment.lastIndexOf('-');
+        return dash < 0 || dash == pathSegment.length() - 1 ? pathSegment : pathSegment.substring(dash + 1);
     }
 
     private void deepLinkError(Uri uri) {

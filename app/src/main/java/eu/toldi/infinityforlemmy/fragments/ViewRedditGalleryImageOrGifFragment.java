@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.fragments;
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -45,7 +46,6 @@ import com.github.piasy.biv.BigImageViewer;
 import com.github.piasy.biv.loader.ImageLoader;
 import com.github.piasy.biv.loader.glide.GlideImageLoader;
 import com.github.piasy.biv.view.BigImageView;
-import com.github.piasy.biv.view.GlideImageViewFactory;
 import com.google.android.material.bottomappbar.BottomAppBar;
 
 import java.io.File;
@@ -60,6 +60,7 @@ import me.saket.bettermovementmethod.BetterLinkMovementMethod;
 import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
 import eu.toldi.infinityforlemmy.SetAsWallpaperCallback;
 import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.asynctasks.SaveBitmapImageToFile;
@@ -67,8 +68,10 @@ import eu.toldi.infinityforlemmy.asynctasks.SaveGIFToFile;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SetAsWallpaperBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
+import eu.toldi.infinityforlemmy.customviews.GlideGifImageViewFactory;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.OkHttpClient;
 
@@ -105,6 +108,9 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
     ImageView shareImageView;
     @BindView(R.id.wallpaper_image_view_view_reddit_gallery_image_or_gif_fragment)
     ImageView wallpaperImageView;
+    @Inject
+    @Named("default")
+    SharedPreferences mSharedPreferences;
     @Inject
     Executor mExecutor;
     @Inject
@@ -148,7 +154,8 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
             captionUrlTextView.setTypeface(activity.typeface);
         }
 
-        imageView.setImageViewFactory(new GlideImageViewFactory());
+        imageView.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(
+                Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000")))));
 
         imageView.setImageLoaderCallback(new ImageLoader.Callback() {
             @Override
@@ -217,8 +224,6 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
                 errorLinearLayout.setVisibility(View.VISIBLE);
             }
         });
-
-        loadImage();
 
         String caption = media.caption;
         String captionUrl = media.captionUrl;
@@ -558,10 +563,11 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
     }
 
     @Override
-    public void onDestroyView() {
-        super.onDestroyView();
+    public void onPause() {
+        super.onPause();
+        // The gallery keeps the pages next to the current one; stop their animations and free their images until
+        // they are shown again, which onResume does.
         imageView.cancel();
-        isFallback = false;
         SubsamplingScaleImageView subsamplingScaleImageView = imageView.getSSIV();
         if (subsamplingScaleImageView != null) {
             subsamplingScaleImageView.recycle();

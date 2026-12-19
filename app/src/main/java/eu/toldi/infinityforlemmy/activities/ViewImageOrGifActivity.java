@@ -46,7 +46,6 @@ import com.github.piasy.biv.BigImageViewer;
 import com.github.piasy.biv.loader.ImageLoader;
 import com.github.piasy.biv.loader.glide.GlideImageLoader;
 import com.github.piasy.biv.view.BigImageView;
-import com.github.piasy.biv.view.GlideImageViewFactory;
 import com.google.android.material.bottomappbar.BottomAppBar;
 
 import java.io.File;
@@ -61,11 +60,13 @@ import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.CustomFontReceiver;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
 import eu.toldi.infinityforlemmy.SetAsWallpaperCallback;
 import eu.toldi.infinityforlemmy.WallpaperSetter;
 import eu.toldi.infinityforlemmy.asynctasks.SaveBitmapImageToFile;
 import eu.toldi.infinityforlemmy.asynctasks.SaveGIFToFile;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SetAsWallpaperBottomSheetFragment;
+import eu.toldi.infinityforlemmy.customviews.GlideGifImageViewFactory;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.customviews.slidr.model.SlidrConfig;
 import eu.toldi.infinityforlemmy.customviews.slidr.model.SlidrPosition;
@@ -251,7 +252,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity implements SetAsWa
             }
         });
 
-        mImageView.setImageViewFactory(new GlideImageViewFactory());
+        mImageView.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(
+                Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000")))));
 
         mImageView.setImageLoaderCallback(new ImageLoader.Callback() {
             @Override

@@ -30,6 +30,7 @@ import eu.toldi.infinityforlemmy.markdown.LemmyMarkdown;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
+import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
@@ -222,7 +223,7 @@ public class ParsePost {
                 result.setPostType(Post.GALLERY_TYPE);
                 ArrayList<Post.Gallery> gallery = new ArrayList<>();
                 for (ImageInfo image : images) {
-                    String fileName = image.imageUrl.substring(image.imageUrl.lastIndexOf('/') + 1);
+                    String fileName = DownloadFileName.fromUrl(image.imageUrl, "image.jpg");
                     gallery.add(new Post.Gallery("image/jpeg", image.imageUrl, "", fileName, image.caption, ""));
                 }
                 result.setGallery(gallery);

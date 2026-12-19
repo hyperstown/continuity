@@ -144,6 +144,37 @@ def community_suggestion(phone):
     raise AssertionError("Search did not suggest the Gardens community")
 
 
+def check_download(phone, shots, origin):
+    """A download is saved under the type the server sent: this pict-rs URL ends in .webp and the post names it .jpg,
+    but the fixture sends a PNG."""
+    images = "content://media/external/images/media"
+    where = "_display_name LIKE 'sample-7%'"
+    phone.adb("shell", "content", "delete", "--uri", images, "--where", f"\"{where}\"")
+    phone.start("ViewImageOrGifActivity", "--es", "EIUK", f"'{origin}/pictrs/image/download7.webp?format=png'",
+                "--es", "EFNK", "sample-7.jpg", "--es", "EPTK", "'Viewer fixture'")
+    # By id: the action's label, Download, could also be a title.
+    phone.element("action_download_view_image_or_gif_activity", tap=True, timeout=25)
+    deadline = time.monotonic() + 30
+    rows = ""
+    while time.monotonic() < deadline:
+        rows = phone.adb("shell", "content", "query", "--uri", images, "--projection",
+                         "_display_name:mime_type:relative_path", "--where", f"\"{where}\"")
+        if "_display_name=" in rows:
+            break
+        time.sleep(1)
+    shot(phone, shots, "download")
+    if "_display_name=sample-7.png, mime_type=image/png" not in rows:
+        notifications = [line.strip() for line in phone.adb("shell", "dumpsys", "notification", "--noredact").splitlines()
+                         if "android.title=" in line or "android.text=" in line]
+        print("Notifications:", notifications[-6:], flush=True)
+        print("Pictures:", phone.adb("shell", "ls", "-R", "/sdcard/Pictures").strip(), flush=True)
+        print(phone.adb("logcat", "-d", "-t", "300", "*:W").strip()[-3000:], flush=True)
+        raise AssertionError(f"The download was not saved as sample-7.png (image/png): {rows.strip()}")
+    print("download: saved as sample-7.png, image/png", flush=True)
+    phone.adb("shell", "input", "keyevent", "4")
+    time.sleep(1)
+
+
 def screen(phone, shots, name, activity, expected, *extras, resource_id=None):
     dismiss_not_responding(phone)
     phone.start(activity, *extras)
@@ -231,6 +262,7 @@ def main():
             phone.element("Leave", tap=True)
             phone.await_activity("ViewPostDetailActivity", active=False)
             print("sensitive-warning: shows the warning and Leave closes the post", flush=True)
+            check_download(phone, args.shots, fixture.origin)
     finally:
         crashes = phone.adb("logcat", "-b", "crash", "-d")
         if "FATAL EXCEPTION" in crashes:

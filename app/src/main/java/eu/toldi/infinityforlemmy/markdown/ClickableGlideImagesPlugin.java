@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import org.commonmark.node.Image;
 
 import eu.toldi.infinityforlemmy.activities.ViewImageOrGifActivity;
+import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.MarkwonConfiguration;
 import io.noties.markwon.MarkwonSpansFactory;
@@ -43,7 +44,8 @@ public class ClickableGlideImagesPlugin extends AbstractMarkwonPlugin {
                 public void onClick(@NonNull View widget) {
                     Intent intent = new Intent(context, ViewImageOrGifActivity.class);
                     intent.putExtra(ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, image.getDrawable().getDestination());
-                    intent.putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, image.getDrawable().getDestination());
+                    intent.putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY,
+                            DownloadFileName.fromUrl(image.getDrawable().getDestination(), "image.jpg"));
                     context.startActivity(intent);
                 }
             };

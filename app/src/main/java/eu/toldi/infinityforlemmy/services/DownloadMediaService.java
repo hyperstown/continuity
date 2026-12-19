@@ -44,9 +44,11 @@ import eu.toldi.infinityforlemmy.apis.DownloadFile;
 import eu.toldi.infinityforlemmy.broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
+import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
 import eu.toldi.infinityforlemmy.utils.ProxySettings;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
 import retrofit2.Response;
@@ -161,6 +163,15 @@ public class DownloadMediaService extends Service {
                     downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_DOWNLOAD);
                     return;
                 }
+                // Save under the type the server sent, with an extension that matches it.
+                String defaultType = mediaType == EXTRA_MEDIA_TYPE_VIDEO ? "video/mp4"
+                        : mediaType == EXTRA_MEDIA_TYPE_GIF ? "image/gif" : "image/jpeg";
+                MediaType sentType = body.contentType();
+                DownloadFileName resolved = DownloadFileName.resolve(fileName, defaultType,
+                        sentType == null ? null : sentType.toString());
+                fileName = resolved.name;
+                mimeType = resolved.mimeType;
+                builder.setContentTitle(fileName);
                 String destinationFileUriString;
                 boolean isDefaultDestination;
                 String destinationFileDirectory = getDownloadLocation(mediaType, isNsfw);
@@ -182,7 +193,7 @@ public class DownloadMediaService extends Service {
                             return;
                         }
                     } else {
-                        String dir = mediaType == EXTRA_MEDIA_TYPE_VIDEO ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES;
+                        String dir = resolved.isVideo() ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES;
                         destinationFileUriString = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? dir + "/Eternity/" + subredditName + "/" : dir + "/Eternity/";
                     }
                     isDefaultDestination = true;
@@ -233,7 +244,7 @@ public class DownloadMediaService extends Service {
                     destinationFileUriString = picFile.getUri().toString();
                 }
                 Uri destinationFileUri = writeResponseBodyToDisk(body, isDefaultDestination,
-                        destinationFileUriString, fileName, mediaType);
+                        destinationFileUriString, fileName, mimeType);
                 downloadFinished(mediaType, randomNotificationIdOffset, mimeType, destinationFileUri, NO_ERROR);
             } catch (IOException | SecurityException | IllegalArgumentException e) {
                 downloadFinished(mediaType, randomNotificationIdOffset, mimeType, null, ERROR_FILE_CANNOT_SAVE);
@@ -242,7 +253,7 @@ public class DownloadMediaService extends Service {
 
         private Uri writeResponseBodyToDisk(ResponseBody body, boolean isDefaultDestination,
                                           String destinationFileUriString, String destinationFileName,
-                                          int mediaType) throws IOException {
+                                          String mimeType) throws IOException {
             ContentResolver contentResolver = getContentResolver();
             if (!isDefaultDestination) {
                 Uri destination = Uri.parse(destinationFileUriString);
@@ -255,10 +266,10 @@ public class DownloadMediaService extends Service {
                 return Uri.fromFile(destination);
             }
 
-            boolean video = mediaType == EXTRA_MEDIA_TYPE_VIDEO;
+            boolean video = mimeType.startsWith("video/");
             ContentValues values = new ContentValues();
             values.put(MediaStore.MediaColumns.DISPLAY_NAME, destinationFileName);
-            values.put(MediaStore.MediaColumns.MIME_TYPE, video ? "video/*" : "image/*");
+            values.put(MediaStore.MediaColumns.MIME_TYPE, mimeType);
             values.put(MediaStore.MediaColumns.RELATIVE_PATH, destinationFileUriString);
             values.put(MediaStore.MediaColumns.IS_PENDING, 1);
             Uri collection = video ? MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)

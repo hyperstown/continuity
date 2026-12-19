@@ -72,7 +72,6 @@ import com.google.common.collect.ImmutableList;
 import com.otaliastudios.zoom.ZoomEngine;
 import com.otaliastudios.zoom.ZoomSurfaceView;
 
-import org.apache.commons.io.FilenameUtils;
 
 import java.util.List;
 import java.util.concurrent.Executor;
@@ -109,6 +108,7 @@ import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
 import eu.toldi.infinityforlemmy.services.DownloadRedditVideoService;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
+import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import retrofit2.Call;
@@ -571,9 +571,9 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
         } else if (videoType == VIDEO_TYPE_DIRECT || videoType == VIDEO_TYPE_IMGUR) {
             videoDownloadUrl = mVideoUri.toString();
             if (videoType == VIDEO_TYPE_DIRECT) {
-                videoFileName = FilenameUtils.getName(videoDownloadUrl);
+                videoFileName = DownloadFileName.fromUrl(videoDownloadUrl, "video.mp4");
             } else {
-                videoFileName = "imgur-" + FilenameUtils.getName(videoDownloadUrl);
+                videoFileName = "imgur-" + DownloadFileName.fromUrl(videoDownloadUrl, "video.mp4");
             }
             // Produces DataSource instances through which media data is loaded.
             dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
@@ -776,7 +776,7 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
                                         mVideoUri = Uri.parse(post.getVideoUrl());
                                         videoDownloadUrl = post.getVideoDownloadUrl();
                                         videoType = VIDEO_TYPE_IMGUR;
-                                        videoFileName = "imgur-" + FilenameUtils.getName(videoDownloadUrl);
+                                        videoFileName = "imgur-" + DownloadFileName.fromUrl(videoDownloadUrl, "video.mp4");
                                         // Produces DataSource instances through which media data is loaded.
                                         dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
                                                 .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));

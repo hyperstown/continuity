@@ -60,8 +60,9 @@ public class FetchRedgifsVideoLinks {
     private static void parseRedgifsVideoLinks(Handler handler, String response,
                                               FetchRedgifsVideoLinksListener fetchRedgifsVideoLinksListener) {
         try {
-            String mp4 = new JSONObject(response).getJSONObject(JSONUtils.GIF_KEY).getJSONObject(JSONUtils.URLS_KEY)
-                    .getString(JSONUtils.HD_KEY);
+            JSONObject urls = new JSONObject(response).getJSONObject(JSONUtils.GIF_KEY).getJSONObject(JSONUtils.URLS_KEY);
+            // Not every clip has an HD version.
+            String mp4 = urls.has(JSONUtils.HD_KEY) ? urls.getString(JSONUtils.HD_KEY) : urls.getString("sd");
             // The HD link can be a silent variant; the same name without "-silent" has the sound.
             if (mp4.contains("-silent")) {
                 mp4 = mp4.substring(0, mp4.indexOf("-silent")) + ".mp4";
