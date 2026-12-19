@@ -141,6 +141,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.graphics.Insets;
+import androidx.appcompat.app.AlertDialog;
 
 public class ViewUserDetailActivity extends BaseActivity implements SortTypeSelectionCallback,
         PostTypeBottomSheetFragment.PostTypeSelectionCallback, PostLayoutBottomSheetFragment.PostLayoutSelectionCallback,
@@ -250,6 +251,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
     private RequestManager glide;
     private NavigationWrapper navigationWrapper;
     private Call<String> subredditAutocompleteCall;
+    private AlertDialog subredditOrUserDialog;
     private String mAccessToken;
     private String mAccountName;
     private String mAccountQualifiedName;
@@ -1624,6 +1626,9 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
             Intent intent = new Intent(ViewUserDetailActivity.this, ViewSubredditDetailActivity.class);
             intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditData.getName());
             startActivity(intent);
+            if (subredditOrUserDialog != null) {
+                subredditOrUserDialog.dismiss();
+            }
         });
         recyclerView.setAdapter(adapter);
         Utils.showKeyboard(this, new Handler(), thingEditText);
@@ -1631,12 +1636,15 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
             if (i == EditorInfo.IME_ACTION_DONE) {
                 Utils.hideKeyboard(this);
                 Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                String communityName = thingEditText.getText().toString();
+                String communityName = thingEditText.getText().toString().trim();
                 if (communityName.startsWith("!")) {
                     communityName = communityName.substring(1);
                 }
                 subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, communityName);
                 startActivity(subredditIntent);
+                if (subredditOrUserDialog != null) {
+                    subredditOrUserDialog.dismiss();
+                }
                 return true;
             }
             return false;
@@ -1691,14 +1699,14 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                 });
             }
         });
-        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.go_to_community)
                 .setView(rootView)
                 .setPositiveButton(R.string.ok, (dialogInterface, i)
                         -> {
                     Utils.hideKeyboard(this);
                     Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                    String communityName = thingEditText.getText().toString();
+                    String communityName = thingEditText.getText().toString().trim();
                     if (communityName.startsWith("!")) {
                         communityName = communityName.substring(1);
                     }
@@ -1709,6 +1717,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                     Utils.hideKeyboard(this);
                 })
                 .setOnDismissListener(dialogInterface -> {
+                    subredditOrUserDialog = null;
                     Utils.hideKeyboard(this);
                 })
                 .show();
@@ -1723,24 +1732,27 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
             if (i == EditorInfo.IME_ACTION_DONE) {
                 Utils.hideKeyboard(this);
                 Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                String userName = thingEditText.getText().toString();
+                String userName = thingEditText.getText().toString().trim();
                 if (userName.startsWith("@")) {
                     userName = userName.substring(1);
                 }
                 userIntent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, userName);
                 startActivity(userIntent);
+                if (subredditOrUserDialog != null) {
+                    subredditOrUserDialog.dismiss();
+                }
                 return true;
             }
             return false;
         });
-        new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.go_to_user)
                 .setView(rootView)
                 .setPositiveButton(R.string.ok, (dialogInterface, i)
                         -> {
                     Utils.hideKeyboard(this);
                     Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                    String userName = thingEditText.getText().toString();
+                    String userName = thingEditText.getText().toString().trim();
                     if (userName.startsWith("@")) {
                         userName = userName.substring(1);
                     }
@@ -1751,6 +1763,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                     Utils.hideKeyboard(this);
                 })
                 .setOnDismissListener(dialogInterface -> {
+                    subredditOrUserDialog = null;
                     Utils.hideKeyboard(this);
                 })
                 .show();

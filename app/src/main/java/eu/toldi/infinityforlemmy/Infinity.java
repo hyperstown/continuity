@@ -2,12 +2,17 @@ package eu.toldi.infinityforlemmy;
 
 import android.app.Activity;
 import android.app.Application;
+import android.app.WallpaperColors;
+import android.app.WallpaperManager;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Typeface;
 import android.net.ConnectivityManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.WindowManager;
 import android.widget.Toast;
 
@@ -29,6 +34,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 import java.io.InputStream;
+import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -36,12 +42,14 @@ import javax.inject.Named;
 import eu.toldi.infinityforlemmy.activities.LockScreenActivity;
 import eu.toldi.infinityforlemmy.broadcastreceivers.NetworkWifiStatusReceiver;
 import eu.toldi.infinityforlemmy.broadcastreceivers.WallpaperChangeReceiver;
+import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.events.ChangeAppLockEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
 import eu.toldi.infinityforlemmy.events.ToggleSecureModeEvent;
 import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
+import eu.toldi.infinityforlemmy.utils.MaterialYouUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.Call;
@@ -66,6 +74,47 @@ public class Infinity extends Application implements LifecycleObserver {
     @Inject
     @Named("glide")
     OkHttpClient glideOkHttpClient;
+    @Inject
+    @Named("internal")
+    SharedPreferences mInternalSharedPreferences;
+    @Inject
+    @Named("light_theme")
+    SharedPreferences lightThemeSharedPreferences;
+    @Inject
+    @Named("dark_theme")
+    SharedPreferences darkThemeSharedPreferences;
+    @Inject
+    @Named("amoled_theme")
+    SharedPreferences amoledThemeSharedPreferences;
+    @Inject
+    RedditDataRoomDatabase redditDataRoomDatabase;
+    @Inject
+    CustomThemeWrapper customThemeWrapper;
+    @Inject
+    Executor executor;
+
+    /**
+     * The wallpaper can change while the app is not running, and Android no longer tells apps that are not running.
+     * Compare the color the Material You themes were built from and rebuild them if it changed.
+     */
+    private void updateMaterialYouThemesIfColorsChanged() {
+        if (!mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_MATERIAL_YOU, false)) {
+            return;
+        }
+        int sentryColor = mInternalSharedPreferences.getInt(SharedPreferencesUtils.MATERIAL_YOU_SENTRY_COLOR, 0);
+        boolean colorChanged = false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            colorChanged = sentryColor != getColor(android.R.color.system_accent1_100);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            WallpaperColors wallpaperColors = WallpaperManager.getInstance(this).getWallpaperColors(WallpaperManager.FLAG_SYSTEM);
+            colorChanged = wallpaperColors != null && sentryColor != wallpaperColors.getPrimaryColor().toArgb();
+        }
+        if (colorChanged) {
+            MaterialYouUtils.changeThemeASync(this, executor, new Handler(Looper.getMainLooper()), redditDataRoomDatabase,
+                    customThemeWrapper, lightThemeSharedPreferences, darkThemeSharedPreferences,
+                    amoledThemeSharedPreferences, mInternalSharedPreferences, null);
+        }
+    }
 
     @Override
     public void onCreate() {
@@ -75,6 +124,8 @@ public class Infinity extends Application implements LifecycleObserver {
                 .create(this);
 
         mAppComponent.inject(this);
+
+        updateMaterialYouThemesIfColorsChanged();
 
         appLock = mSecuritySharedPreferences.getBoolean(SharedPreferencesUtils.APP_LOCK, false);
         appLockTimeout = Long.parseLong(mSecuritySharedPreferences.getString(SharedPreferencesUtils.APP_LOCK_TIMEOUT, "600000"));

@@ -119,7 +119,7 @@ public class SelectUserFlairActivity extends BaseActivity implements ActivityToo
         }
 
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-            Slidr.attach(this);
+            mSliderPanel = Slidr.attach(this);
         }
 
         setSupportActionBar(toolbar);

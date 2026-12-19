@@ -134,6 +134,8 @@ public class CustomThemeListingRecyclerViewAdapter extends RecyclerView.Adapter<
         PredefinedCustomThemeViewHolder(@NonNull View itemView) {
             super(itemView);
             ButterKnife.bind(this, itemView);
+            nameTextView.setTextColor(activity.customThemeWrapper.getPrimaryTextColor());
+            createThemeImageView.setColorFilter(activity.customThemeWrapper.getPrimaryIconColor());
             if (activity.typeface != null) {
                 nameTextView.setTypeface(activity.typeface);
             }
@@ -154,6 +156,9 @@ public class CustomThemeListingRecyclerViewAdapter extends RecyclerView.Adapter<
         UserCustomThemeViewHolder(@NonNull View itemView) {
             super(itemView);
             ButterKnife.bind(this, itemView);
+            nameTextView.setTextColor(activity.customThemeWrapper.getPrimaryTextColor());
+            createThemeImageView.setColorFilter(activity.customThemeWrapper.getPrimaryIconColor());
+            shareImageView.setColorFilter(activity.customThemeWrapper.getPrimaryIconColor());
             if (activity.typeface != null) {
                 nameTextView.setTypeface(activity.typeface);
             }
@@ -164,6 +169,7 @@ public class CustomThemeListingRecyclerViewAdapter extends RecyclerView.Adapter<
 
         PreDefinedThemeDividerViewHolder(@NonNull View itemView) {
             super(itemView);
+            ((TextView) itemView).setTextColor(activity.customThemeWrapper.getSecondaryTextColor());
             if (activity.typeface != null) {
                 ((TextView) itemView).setTypeface(activity.typeface);
             }
@@ -174,6 +180,7 @@ public class CustomThemeListingRecyclerViewAdapter extends RecyclerView.Adapter<
 
         UserThemeDividerViewHolder(@NonNull View itemView) {
             super(itemView);
+            ((TextView) itemView).setTextColor(activity.customThemeWrapper.getSecondaryTextColor());
             if (activity.typeface != null) {
                 ((TextView) itemView).setTypeface(activity.typeface);
             }

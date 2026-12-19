@@ -11,6 +11,7 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
@@ -56,6 +57,9 @@ public class ThemePreferenceFragment extends CustomFontPreferenceFragmentCompat 
     @Inject
     @Named("amoled_theme")
     SharedPreferences amoledThemeSharedPreferences;
+    @Inject
+    @Named("internal")
+    SharedPreferences mInternalSharedPreferences;
     @Inject
     RedditDataRoomDatabase redditDataRoomDatabase;
     @Inject
@@ -176,10 +180,10 @@ public class ThemePreferenceFragment extends CustomFontPreferenceFragmentCompat 
 
             enableMaterialYouSwitchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
                 if ((Boolean) newValue) {
-                    MaterialYouUtils.changeThemeASync(activity, executor, new Handler(),
+                    MaterialYouUtils.changeThemeASync(activity, executor, new Handler(Looper.getMainLooper()),
                             redditDataRoomDatabase, customThemeWrapper,
                             lightThemeSharedPreferences, darkThemeSharedPreferences,
-                            amoledThemeSharedPreferences, null);
+                            amoledThemeSharedPreferences, mInternalSharedPreferences, null);
                     applyMaterialYouPreference.setVisible(true);
                 } else {
                     applyMaterialYouPreference.setVisible(false);
@@ -188,10 +192,10 @@ public class ThemePreferenceFragment extends CustomFontPreferenceFragmentCompat 
             });
 
             applyMaterialYouPreference.setOnPreferenceClickListener(preference -> {
-                MaterialYouUtils.changeThemeASync(activity, executor, new Handler(),
+                MaterialYouUtils.changeThemeASync(activity, executor, new Handler(Looper.getMainLooper()),
                         redditDataRoomDatabase, customThemeWrapper,
                         lightThemeSharedPreferences, darkThemeSharedPreferences,
-                        amoledThemeSharedPreferences, null);
+                        amoledThemeSharedPreferences, mInternalSharedPreferences, null);
                 return true;
             });
         }

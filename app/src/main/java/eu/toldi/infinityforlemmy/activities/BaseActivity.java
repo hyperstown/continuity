@@ -18,6 +18,8 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -85,6 +87,7 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     public Typeface contentTypeface;
     @Nullable
     public SliderPanel mSliderPanel;
+    private final Handler translucencyHandler = new Handler(Looper.getMainLooper());
     @Nullable
     public ViewPager2 mViewPager2;
 
@@ -250,6 +253,32 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 systemVisibilityToolbarCollapsed = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
             }
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mSliderPanel != null) {
+            // A screen that comes back within the delay below must not turn opaque afterwards.
+            translucencyHandler.removeCallbacksAndMessages(null);
+            setTranslucent(true);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        // Swipe-to-go-back needs a translucent window, which keeps the screens below it drawing. Once another screen
+        // covers this one, stop being translucent so they can rest; onResume turns it back on.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mSliderPanel != null && !isFinishing()) {
+            translucencyHandler.postDelayed(() -> setTranslucent(false), 500);
+        }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        translucencyHandler.removeCallbacksAndMessages(null);
     }
 
     protected abstract SharedPreferences getDefaultSharedPreferences();

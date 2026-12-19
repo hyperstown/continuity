@@ -106,6 +106,7 @@ public class RulesActivity extends BaseActivity {
         SliderPanel sliderPanel = null;
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
             sliderPanel = Slidr.attach(this);
+            mSliderPanel = sliderPanel;
         }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {

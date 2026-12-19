@@ -45,11 +45,12 @@ public class MaterialYouUtils {
                                         CustomThemeWrapper customThemeWrapper,
                                         SharedPreferences lightThemeSharedPreferences,
                                         SharedPreferences darkThemeSharedPreferences,
-                                        SharedPreferences amoledThemeSharedPreferences) {
+                                        SharedPreferences amoledThemeSharedPreferences,
+                                        SharedPreferences internalSharedPreferences) {
         try {
             Thread.sleep(2000);
         } catch (InterruptedException ignored) { }
-        if (changeTheme(context, redditDataRoomDatabase, customThemeWrapper, lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences)) {
+        if (changeTheme(context, redditDataRoomDatabase, customThemeWrapper, lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences, internalSharedPreferences)) {
             EventBus.getDefault().post(new RecreateActivityEvent());
         }
     }
@@ -60,12 +61,13 @@ public class MaterialYouUtils {
                                         SharedPreferences lightThemeSharedPreferences,
                                         SharedPreferences darkThemeSharedPreferences,
                                         SharedPreferences amoledThemeSharedPreferences,
+                                        SharedPreferences internalSharedPreferences,
                                         @Nullable MaterialYouListener materialYouListener) {
         executor.execute(() -> {
             try {
                 Thread.sleep(2000);
             } catch (InterruptedException ignored) { }
-            if (changeTheme(context, redditDataRoomDatabase, customThemeWrapper, lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences)) {
+            if (changeTheme(context, redditDataRoomDatabase, customThemeWrapper, lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences, internalSharedPreferences)) {
                 handler.post(() -> {
                     if (materialYouListener != null) {
                         materialYouListener.applied();
@@ -81,7 +83,8 @@ public class MaterialYouUtils {
                              CustomThemeWrapper customThemeWrapper,
                              SharedPreferences lightThemeSharedPreferences,
                              SharedPreferences darkThemeSharedPreferences,
-                             SharedPreferences amoledThemeSharedPreferences) {
+                             SharedPreferences amoledThemeSharedPreferences,
+                             SharedPreferences internalSharedPreferences) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             CustomTheme lightTheme = CustomThemeWrapper.getIndigo(context);
             CustomTheme darkTheme = CustomThemeWrapper.getIndigoDark(context);
@@ -164,6 +167,8 @@ public class MaterialYouUtils {
             CustomThemeSharedPreferencesUtils.insertThemeToSharedPreferences(lightTheme, lightThemeSharedPreferences);
             CustomThemeSharedPreferencesUtils.insertThemeToSharedPreferences(darkTheme, darkThemeSharedPreferences);
             CustomThemeSharedPreferencesUtils.insertThemeToSharedPreferences(amoledTheme, amoledThemeSharedPreferences);
+            internalSharedPreferences.edit().putInt(SharedPreferencesUtils.MATERIAL_YOU_SENTRY_COLOR,
+                    context.getColor(android.R.color.system_accent1_100)).apply();
 
             return true;
         } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
@@ -171,6 +176,8 @@ public class MaterialYouUtils {
             WallpaperColors wallpaperColors = wallpaperManager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM);
 
             if (wallpaperColors != null) {
+                internalSharedPreferences.edit().putInt(SharedPreferencesUtils.MATERIAL_YOU_SENTRY_COLOR,
+                        wallpaperColors.getPrimaryColor().toArgb()).apply();
                 int colorPrimaryInt = lightenColor(wallpaperColors.getPrimaryColor().toArgb(), 0.4);
                 int colorPrimaryDarkInt = darkenColor(colorPrimaryInt, 0.3);
                 int backgroundColor = lightenColor(colorPrimaryInt, 0.2);
