@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.settings;
 
 
-import android.content.ActivityNotFoundException;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -14,6 +13,7 @@ import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
+import eu.toldi.infinityforlemmy.utils.ProjectLinks;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 /**
@@ -26,49 +26,23 @@ public class AboutPreferenceFragment extends CustomFontPreferenceFragmentCompat 
         setPreferencesFromResource(R.xml.about_preferences, rootKey);
 
         Preference openSourcePreference = findPreference(SharedPreferencesUtils.OPEN_SOURCE_KEY);
-        Preference ratePreference = findPreference(SharedPreferencesUtils.RATE_KEY);
-        Preference emailPreference = findPreference(SharedPreferencesUtils.EMAIL_KEY);
-        Preference redditAccountPreference = findPreference(SharedPreferencesUtils.REDDIT_ACCOUNT_KEY);
-        Preference subredditPreference = findPreference(SharedPreferencesUtils.SUBREDDIT_KEY);
+        Preference reportIssuePreference = findPreference(SharedPreferencesUtils.REPORT_ISSUE_KEY);
         Preference sharePreference = findPreference(SharedPreferencesUtils.SHARE_KEY);
         Preference versionPreference = findPreference(SharedPreferencesUtils.VERSION_KEY);
 
         if (openSourcePreference != null) {
             openSourcePreference.setOnPreferenceClickListener(preference -> {
                 Intent intent = new Intent(activity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://codeberg.org/Bazsalanszky/Infinity-For-Lemmy"));
+                intent.setData(Uri.parse(ProjectLinks.REPOSITORY));
                 activity.startActivity(intent);
                 return true;
             });
         }
 
-
-        if (emailPreference != null) {
-            emailPreference.setOnPreferenceClickListener(preference -> {
+        if (reportIssuePreference != null) {
+            reportIssuePreference.setOnPreferenceClickListener(preference -> {
                 Intent intent = new Intent(activity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://fosstodon.org/@bazsalanszky"));
-                try {
-                    activity.startActivity(intent);
-                } catch (ActivityNotFoundException e) {
-                    Toast.makeText(activity, R.string.no_email_client, Toast.LENGTH_SHORT).show();
-                }
-                return true;
-            });
-        }
-
-        if (redditAccountPreference != null) {
-            redditAccountPreference.setOnPreferenceClickListener(preference -> {
-                Intent intent = new Intent(activity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://lemmy.toldi.eu/u/bazsalanszky"));
-                activity.startActivity(intent);
-                return true;
-            });
-        }
-
-        if (subredditPreference != null) {
-            subredditPreference.setOnPreferenceClickListener(preference -> {
-                Intent intent = new Intent(activity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://lemdro.id/c/eternityapp"));
+                intent.setData(Uri.parse(ProjectLinks.ISSUES));
                 activity.startActivity(intent);
                 return true;
             });

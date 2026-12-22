@@ -1,1 +1,1 @@
-An Lemmy client for Android, forked from the Infinity for Reddit project.
+A Lemmy client for Android, continued from Eternity and Infinity for Reddit.

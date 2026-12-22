@@ -51,8 +51,6 @@
     <string name="action_delete_post">Удалить пост</string>
     <string name="action_mark_nsfw">Отметить как NSFW</string>
     <string name="action_unmark_nsfw">Убрать отметку NSFW</string>
-    <string name="action_mark_spoiler">Отметить как спойлер</string>
-    <string name="action_unmark_spoiler">Убрать отметку спойлер</string>
     <string name="action_change_post_layout">Выбрать вид поста</string>
     <string name="action_save">Сохранить</string>
     <string name="action_edit_multi_reddit">Изменить мультисообщество</string>
@@ -60,13 +58,8 @@
     <string name="action_share">Поделиться</string>
     <string name="action_preview">Предпросмотр</string>
     <string name="action_report">Пожаловаться</string>
-    <string name="action_see_removed">Просмотр удалённого</string>
     <string name="action_set_wallpaper">Установить как обои</string>
     <string name="action_send_private_message">Отправить личное сообщение</string>
-    <string name="parse_json_response_error">Произошла ошибка при анализе JSON-отчёта</string>
-    <string name="retrieve_token_error">Ошибка получения токена</string>
-    <string name="something_went_wrong">Что-то пошло не так. Попробуйте позже.</string>
-    <string name="access_denied">В доступе отказано</string>
     <string name="parse_user_info_error">Произошла ошибка во время обработки информации о пользователе</string>
     <string name="no_system_webview_error">Ошибка открытия системного WebView</string>
     <string name="error_loading_image_tap_to_retry">Произошла ошибка при загрузке изображения. Нажмите, чтобы повторить попытку.</string>
@@ -96,9 +89,6 @@
 \nНажмите для повтора.</string>
     <string name="no_messages">Пусто</string>
     <string name="nsfw">NSFW</string>
-    <string name="cakeday_info">День торта:
-\n%1$s</string>
-    <string name="since">Создан:</string>
     <string name="profile">Профиль</string>
     <string name="subscriptions">Подписки</string>
     <string name="multi_reddit">Мультисообщество</string>
@@ -110,11 +100,9 @@
     <string name="gilded">Позолоченные</string>
     <string name="settings">Настройки</string>
     <string name="subscribers_number_detail">%1$,d подписчиков</string>
-    <string name="online_subscribers_number_detail">Онлайн: %1$,d</string>
     <string name="cannot_fetch_community_info">Невозможно получить информацию о сообществе</string>
     <string name="cannot_fetch_user_info">Невозможно получить информацию о пользователе</string>
     <string name="cannot_fetch_sidebar">Невозможно получить боковую панель</string>
-    <string name="cannot_fetch_multireddit">Невозможно получить информацию о мультисообществе</string>
     <string name="subscribe">Подписаться</string>
     <string name="unsubscribe">Отписаться</string>
     <string name="subscribed">Вы подписаны</string>
@@ -128,8 +116,6 @@
     <string name="unfollowed">Вы не следите</string>
     <string name="unfollow_failed">Невозможно отписаться</string>
     <string name="content_description_banner_imageview">Изображение баннера сообщества</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Ищите что угодно</string>
     <string name="no_posts_no_lazy_mode">Нет доступных постов</string>
     <string name="lazy_mode_start">Ленивый режим начнётся через %1$.1fc</string>
     <string name="lazy_mode_stop">Ленивый режим остановлен</string>
@@ -139,14 +125,10 @@
     <string name="send_comment_success">Комментарий отправлен</string>
     <string name="send_comment_failed">Невозможно отправить данный комментарий</string>
     <string name="send_message_username_hint">Пользователь</string>
-    <string name="send_message_subject_hint">Тема (до 100 знаков)</string>
     <string name="send_message_content_hint">Сообщение</string>
     <string name="reply_message_failed">Невозможно ответить на это сообщение</string>
-    <string name="error_getting_message">Невозможно получить сообщение</string>
     <string name="message_username_required">А кому вы хотите отправить это сообщение\?</string>
-    <string name="message_subject_required">Сообщение должно содержать тему</string>
     <string name="message_content_required">Вам нужно что-то сказать получателю</string>
-    <string name="sending_message">Отправляем</string>
     <string name="send_message_success">Сообщение отправлено</string>
     <string name="send_message_failed">Невозможно отправить это сообщение</string>
     <string name="select_a_community">Пожалуйста, сначала выберите сообщество</string>
@@ -180,9 +162,6 @@
     <string name="error_getting_video">Невозможно получить видео</string>
     <string name="no_camera_available">Нет доступных приложений камеры</string>
     <string name="error_creating_temp_file">Невозможно создать временный файл</string>
-    <string name="video_is_processing">Видео обрабатывается. Пожалуйста, подождите.</string>
-    <string name="image_is_processing">Изображение обрабатывается. Пожалуйста, подождите.</string>
-    <string name="gif_is_processing">GIF обрабатывается. Пожалуйста, подождите.</string>
     <string name="spoiler">Спойлер</string>
     <string name="no_rule">Правил нет</string>
     <string name="error_loading_rules">Ошибка загрузки правил.
@@ -193,17 +172,11 @@
     <string name="sort_best">Активное</string>
     <string name="sort_hot">Горячее</string>
     <string name="sort_new">Новое</string>
-    <string name="sort_random">Случайное</string>
-    <string name="sort_rising">Набирающее популярность</string>
     <string name="sort_top">Лучшее</string>
     <string name="sort_controversial">Спорное</string>
     <string name="sort_relevance">Релевантное</string>
-    <string name="sort_comments">Комментарии</string>
     <string name="sort_activity">Активность</string>
-    <string name="sort_confidence">Надёжное</string>
     <string name="sort_old">Старые</string>
-    <string name="sort_qa">ЧаВО</string>
-    <string name="sort_live">Непрерывно</string>
     <string name="sort_time_hour">Час</string>
     <string name="sort_time_day">День</string>
     <string name="sort_time_week">Неделя</string>
@@ -241,19 +214,13 @@
     <string name="post_hide_success">Пост скрыт</string>
     <string name="post_hide_failed">Невозможно скрыть пост</string>
     <string name="post_unhide_success">Пост раскрыт</string>
-    <string name="thing_favorite_failed">Не удалось добавить в избранное</string>
-    <string name="thing_unfavorite_failed">Не удалось удалить из избранного</string>
     <string name="post_unhide_failed">Невозможно показать пост</string>
     <string name="delete_this_post">Удалить этот пост</string>
     <string name="delete_this_comment">Удалить этот комментарий</string>
     <string name="are_you_sure">Вы уверены\?</string>
     <string name="edit">Изменить</string>
     <string name="delete">Удалить</string>
-    <string name="see_removed_comment">Посмотреть удалённый комментарий</string>
-    <string name="fetching_removed_comment">Получение удалённого комментария</string>
     <string name="show_removed_comment_failed">Невозможно найти удалённый комментарий</string>
-    <string name="fetching_removed_post">Получение удалённого сообщения</string>
-    <string name="show_removed_post_failed">Невозможно найти удалённый пост</string>
     <string name="cancel">Отмена</string>
     <string name="ok">ОК</string>
     <string name="edit_success">Редактирование успешно</string>
@@ -263,15 +230,8 @@
     <string name="mark_nsfw_failed">Невозможно отметить как NSFW</string>
     <string name="unmark_nsfw_success">Отметка NSFW снята успешно</string>
     <string name="unmark_nsfw_failed">Невозможно снять отметку NSFW</string>
-    <string name="mark_spoiler_success">Успешно отмечено как спойлер</string>
-    <string name="mark_spoiler_failed">Невозможно отметить как спойлер</string>
-    <string name="unmark_spoiler_success">Отметка спойлера снята успешно</string>
-    <string name="unmark_spoiler_failed">Невозможно снять отметку спойлера</string>
     <string name="only_allow_64_chars">Допускается не более 64 символов</string>
     <string name="view_all_comments">Нажмите здесь, чтобы посмотреть все комментарии</string>
-    <string name="notification_summary_account">Аккаунт</string>
-    <string name="notification_summary_message">Новое сообщение</string>
-    <string name="notification_summary_community">Сообщество</string>
     <string name="notification_new_messages">%1$d новых сообщений</string>
     <string name="label_account">Аккаунт</string>
     <string name="label_post">Пост</string>
@@ -361,18 +321,9 @@
     <string name="settings_credits_best_rocket_icon_summary">Значок создан Freepik из www.flaticon.com</string>
     <string name="settings_credits_material_icons_title">Значки Material</string>
     <string name="settings_open_source_title">Открытый исходный код</string>
-    <string name="settings_open_source_summary">Оцените его на Codeberg, если вам нравится это приложение</string>
-    <string name="settings_rate_title">Оцените в Google Play</string>
-    <string name="settings_rate_summary">Поставьте мне оценку 5 звёзд, и я буду очень счастлив</string>
-    <string name="settings_email_title">Mastodon</string>
-    <string name="settings_email_summary">\@bazsalanszky@fosstodon.org</string>
-    <string name="settings_reddit_account_title">Аккаунт Lemmy</string>
-    <string name="settings_reddit_account_summary">\@bazsalanszky@lemmy.toldi.eu</string>
-    <string name="settings_community_title">Сообщество</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
+    <string name="settings_open_source_summary">Оцените его на GitHub, если вам нравится это приложение</string>
     <string name="settings_share_title">Поделиться</string>
     <string name="settings_share_summary">Поделитесь этим приложением с другими людьми, если оно вам нравится</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">Версия %s</string>
     <string name="settings_category_customization_title">Персонализация</string>
     <string name="settings_customize_light_theme_title">Светлая тема</string>
@@ -410,7 +361,6 @@
     <string name="no_video_path_received">Путь к видео не получен</string>
     <string name="cannot_handle_intent">Невозможно обработать запрос «Поделиться»</string>
     <string name="share">Поделиться</string>
-    <string name="no_email_client">Клиент электронной почты не найден</string>
     <string name="no_app">Приложение недоступно</string>
     <string name="comment_saved_success">Комментарий сохранён</string>
     <string name="comment_saved_failed">Невозможно сохранить комментарий</string>
@@ -435,8 +385,8 @@
     <string name="error_getting_multi_reddit_data">Ошибка при получении данных о мультисообществе</string>
     <string name="error_loading_multi_reddit_list">Невозможно синхронизировать мультисообщества</string>
     <string name="error_loading_subscriptions">Невозможно синхронизировать подписки</string>
-    <string name="share_this_app">Попробуйте Eternity - отличный клиент для Lemmy!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Попробуйте Continuity - отличный клиент для Lemmy!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Ошибка при получении названия сообщества</string>
     <string name="share_post_link">Поделиться ссылкой на пост</string>
     <string name="share_image_link">Поделиться ссылкой на изображение</string>
@@ -463,11 +413,7 @@
     <string name="multi_reddit_description_hint">Описание</string>
     <string name="private_multi_reddit">Приватный</string>
     <string name="no_multi_reddit_name">Где название\?</string>
-    <string name="create_multi_reddit_failed">Невозможно создать мультисообщество</string>
-    <string name="duplicate_multi_reddit">Мультисообщество уже существует</string>
-    <string name="edit_multi_reddit_failed">Невозможно изменить мультисообщество</string>
     <string name="delete_multi_reddit_success">Успешно удалено</string>
-    <string name="delete_multi_reddit_failed">Ошибка удаления</string>
     <string name="delete_multi_reddit_dialog_message">Вы уверены\?</string>
     <string name="enable_nsfw">Включить NSFW</string>
     <string name="disable_nsfw">Отключить NSFW</string>
@@ -665,8 +611,6 @@
     <string name="delete_all_themes_success">Все темы успешно удалены</string>
     <string name="delete_all_front_page_scrolled_positions_success">Все позиции прокрутки главной страницы в базе данных успешно удалены</string>
     <string name="reset_all_settings_success">Все настройки успешно сброшены</string>
-    <string name="username_preview">\@bazsalanszky@lemmy.toldi.eu</string>
-    <string name="community_preview">!eternityapp@lemdro.id</string>
     <string name="primary_text_preview">Основной текст</string>
     <string name="secondary_text_preview">Дополнительный текст</string>
     <string name="post_title_preview">Это пост</string>
@@ -687,7 +631,6 @@
     <string name="report_reason_general_abusive_content">Содержит оскорбительный контент</string>
     <string name="subscribed_feed">Подписки</string>
     <string name="local">Локальное</string>
-    <string name="notifications">Уведомления</string>
     <string name="messages">Сообщения</string>
     <string name="message">Сообщение</string>
     <string name="fetch_redgifs_video_failed">Невозможно получить видео Redgifs</string>
@@ -754,7 +697,6 @@
     <string name="settings_data_saving_mode">Режим экономии трафика</string>
     <string name="settings_data_saving_mode_info_summary">В режиме экономии трафика: Предпросмотр изображений – уменьшенное разрешение. Видео Lemmy – уменьшенное разрешение. Автовоспроизведение видео отключено.</string>
     <string name="settings_translation_title">Перевод</string>
-    <string name="settings_translation_summary">Переводите это приложение на POEditor. Благодарю всех за ваш вклад.</string>
     <string name="settings_credits_national_flags">Национальные флаги</string>
     <string name="settings_credits_national_flags_summary">Значок создан Freepik из www.flaticon.com</string>
     <string name="copy_failed">Невозможно скопировать</string>
@@ -792,9 +734,6 @@
     <string name="fetch_random_thing_failed">Попробуйте позже</string>
     <string name="downloading">Скачивание</string>
     <string name="settings_miscellaneous_title">Прочее</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Учитывать рекомендуемый тип сортировки сообщества</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Тип сортировки комментариев не будет сохранен</string>
-    <string name="settings_community_filter_category">Спрятать сообщества</string>
     <string name="settings_credits_ufo_capturing_animation_title">Анимация захвата НЛО</string>
     <string name="select_video_quality">Выбрать качество видео</string>
     <string name="settings_swipe_action_haptic_feedback_title">Тактильная отдача</string>
@@ -815,13 +754,11 @@
     <string name="multireddit_selection_activity_label">Выберите мультисообщество</string>
     <string name="action_save_to_database">Сохранить в базе данных</string>
     <string name="action_read_all_messages">Прочитать все сообщения</string>
-    <string name="action_add_to_multireddit">Добавить в мультисообщество</string>
     <string name="search_only_communities_hint">Искать сообщества</string>
     <string name="search_only_users_hint">Искать пользователя</string>
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Галерея</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Отключить режим погружения в альбомном режиме</string>
-    <string name="settings_privacy_policy_title">Политика конфиденциальности</string>
     <string name="settings_delete_read_posts_in_database_title">Удалить все прочтённые посты из базы данных</string>
     <string name="settings_post_filter_title">Фильтр постов</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Отключить предпросмотр только в постах с видео и GIF</string>
@@ -873,21 +810,16 @@
     <string name="community">Сообщество</string>
     <string name="user">Пользователь</string>
     <string name="edit_post_filter_name_of_usage_info">Оставьте пустым, чтобы применить этот фильтр постов ко всем сабреддитам / пользователям / мультиреддитам</string>
-    <string name="read_all_messages_time_limit">Вы делаете это слишком часто. Попробуйте позже. Это ограничение скорости Reddit API.</string>
     <string name="read_all_messages_success">Все сообщения успешно прочтены</string>
-    <string name="read_all_messages_failed">Невозможно прочитать все сообщения</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s добавлен в мультисообщество %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Невозможно добавить %1$s в мультисообщество %2$s</string>
     <string name="choose_a_user">Выберите пользователя</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Открывать мультимедиа нажатием в режиме галереи</string>
     <string name="settings_hide_post_type">Скрыть тип поста</string>
-    <string name="settings_hide_community_and_user_prefix">Скрыть префикс сообщества и пользователя</string>
     <string name="settings_hide_the_number_of_votes">Скрыть количество голосов</string>
     <string name="settings_hide_the_number_of_comments">Скрыть количество комментариев</string>
     <string name="post_layout_gallery">Галерея</string>
     <string name="post_layout_card_2">Карточный стиль 2</string>
-    <string name="have_trouble_login_title">Проблемы со входом</string>
-    <string name="have_trouble_login_message">Хотите попробовать другой способ авторизации\?</string>
     <string name="vote">Голос</string>
     <string name="action_share_link">Поделиться ссылкой</string>
     <string name="action_copy_link">Скопировать ссылку</string>
@@ -914,7 +846,6 @@
     <string name="theme_item_current_user_color">Текущий пользователь</string>
     <string name="theme_item_current_user_color_detail">Применяется к текущему пользователю в комментариях</string>
     <string name="exclude_domains_hint">Исключить домены</string>
-    <string name="anonymous_front_page_no_subscriptions">Начните с присоединения к сообществу!</string>
     <string name="backup_settings_success">Настройки успешно экспортированы в выбранную папку.</string>
     <string name="create_zip_in_destination_directory_failed">Невозможно создать zip-архив с резервной копией в выбранной папке</string>
     <string name="backup_some_settings_failed">Невозможно создать резервную копию некоторых настроек, но другие были успешно экспортированы в выбранную папку</string>
@@ -965,11 +896,7 @@
 \nВсё ещё хотите включить его\?</string>
     <string name="reply">Ответ</string>
     <string name="post_gallery_activity_label">Пост в галерее</string>
-    <string name="trending_activity_label">Популярное</string>
-    <string name="action_share_post_link">Поделиться ссылкой на пост</string>
-    <string name="trending">Популярное</string>
     <string name="receive_post_reply_notifications">Получать уведомления об ответах на пост</string>
-    <string name="bottom_sheet_post_gallery">Галерея</string>
     <string name="posting_gallery">Галерея постов</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Вид поста со ссылками по умолчанию</string>
@@ -980,9 +907,9 @@
 \n«Material You Amoled».
 \nВ противном случае переименуйте их перед включением «Material You».</string>
     <string name="settings_enable_material_you_title">Включить «Material You»</string>
-    <string name="settings_enable_material_you_summary">Персонализация Infinity на основе фонового изображения рабочего экрана</string>
+    <string name="settings_enable_material_you_summary">Персонализация Continuity на основе фонового изображения рабочего экрана</string>
     <string name="settings_apply_material_you_title">Применить «Material You»</string>
-    <string name="settings_apply_material_you_summary">В случае, если приложение Infinity не изменило тему</string>
+    <string name="settings_apply_material_you_summary">В случае, если приложение Continuity не изменило тему</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Показывать избранные мультисообщества</string>
     <string name="settings_more_tabs_show_multireddits_title">Показывать мультисообщества</string>
     <string name="settings_collapse_reddit_section_title">Свернуть раздел Lemmy</string>
@@ -998,12 +925,6 @@
     <string name="upload_image_failed">Невозможно загрузить изображение</string>
     <string name="search_comments">Поиск комментариев</string>
     <string name="please_wait_image_is_uploading">Изображение загружается, подождите.</string>
-    <string name="error_fetch_trending_search">Невозможно получить популярные поисковые запросы.
-\nНажмите, чтобы повторить попытку.</string>
-    <string name="error_parse_trending_search">Невозможно разобрать популярные поисковые запросы.
-\nНажмите, чтобы повторить попытку.</string>
-    <string name="no_trending_search">Невозможно найти популярные поисковые запросы.
-\nНажмите, чтобы повторить попытку.</string>
     <string name="wiki_activity_label">Вики</string>
     <string name="settings_post_details_title">Детали поста</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Разделять пост и комментарии в портретном режиме</string>
@@ -1011,12 +932,10 @@
     <string name="settings_separate_post_and_comments_summary">Автовоспроизведение видео будет отключено на странице подробной информации о посте</string>
     <string name="settings_use_bottom_toolbar_in_media_viewer_title">Нижняя панель инструментов при просмотре медиа</string>
     <string name="settings_secure_mode_title">Безопасный режим</string>
-    <string name="settings_secure_mode_summary">Снимки и запись экрана запрещены. Infinity не отображается в списке недавних приложений.</string>
+    <string name="settings_secure_mode_summary">Снимки и запись экрана запрещены. Continuity не отображается в списке недавних приложений.</string>
     <string name="discard_dialog_button">Отмена</string>
     <string name="error_loading_wiki">Ошибка загрузки вики</string>
     <string name="no_wiki">У сообщества нет вики-страницы</string>
-    <string name="material_you_notification_title">Применение «Material You»</string>
-    <string name="action_go_to_wiki">Перейти к Вики</string>
     <string name="action_playback_speed">Скорость воспроизведения</string>
     <string name="about">О приложении</string>
     <string name="settings_link_handler_title">Обработчик ссылок</string>
@@ -1066,39 +985,17 @@
     <string name="app_lock_timeout_6_hours">6 часов</string>
     <string name="app_lock_timeout_12_hours">12 часов</string>
     <string name="app_lock_timeout_24_hours">24 часа</string>
-    <string name="edit_profile_activity_label">Изменить профиль</string>
     <string name="action_contact_mods">Связь с модераторами</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Сохранять NSFW-материалы отдельно</string>
     <string name="settings_nsfw_download_location_title">Папка для NSFW</string>
     <string name="fetch_streamable_video_failed">Невозможно загрузить потоковое видео</string>
     <!-- EditProfileService Notification -->
-    <string name="submit_change_avatar">Изменить аватар</string>
-    <string name="submit_change_banner">Изменить баннер</string>
-    <string name="submit_save_profile">Сохранить профиль</string>
     <!-- EditProfileActivity -->
-    <string name="action_edit_profile">Изменить профиль</string>
-    <string name="remove_avatar">Удалить аватар</string>
-    <string name="remove_banner">Удалить баннер</string>
     <string name="display_name_text">Отображаемое имя</string>
-    <string name="display_name_hint">Отображается на странице вашего профиля</string>
-    <string name="display_name_description">Будет видно посетителям страницы вашего профиля и не изменит имя пользователя.</string>
-    <string name="about_you_text">О себе</string>
-    <string name="about_you_hint">Немного о себе</string>
-    <string name="message_remove_avatar_success">Аватар успешно удалён</string>
-    <string name="message_remove_avatar_failed">Невозможно удалить аватар %s</string>
-    <string name="message_remove_banner_success">Баннер успешно удалён</string>
-    <string name="message_remove_banner_failed">Невозможно удалить баннер %s</string>
-    <string name="message_change_avatar_success">Аватар успешно изменён</string>
-    <string name="message_change_avatar_failed">Невозможно изменить аватар %s</string>
-    <string name="message_change_banner_success">Баннер успешно изменён</string>
-    <string name="message_change_banner_failed">Невозможно изменить баннер %s</string>
-    <string name="message_save_profile_success">Профиль успешно сохранён</string>
-    <string name="message_save_profile_failed">Невозможно сохранить профиль %s</string>
     <string name="post_poll_activity_label">Пост с опросом</string>
     <string name="action_open_external_browser">Открыть в браузере</string>
     <string name="voting_length">Продолжительность голосования: %1$d дней</string>
     <string name="two_options_required">Хороший опрос требует двух или более вариантов!</string>
-    <string name="bottom_sheet_post_poll">Опрос</string>
     <string name="no_activity_found_for_external_browser">Нет приложения, способного обработать \"Открыть в внешнем приложении\"</string>
     <string name="settings_require_authentication_to_show_accounts">Для отображения аккаунтов необходима аутентификация</string>
     <string name="settings_custom_font_family_title">Пользовательское семейство шрифтов</string>
@@ -1109,7 +1006,6 @@
     <string name="settings_show_fewer_toolbar_options_threshold_title">Показывать меньше параметров панели инструментов, начиная с</string>
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Уровень %1$d</string>
     <string name="settings_show_author_avatar_title">Показывать аватар автора</string>
-    <string name="settings_reddit_user_agreement_title">Пользовательское соглашение Lemmy</string>
     <string name="settings_always_show_child_comment_count_title">Всегда показывать количество дочерних комментариев</string>
     <string name="settings_hide_upvote_ratio_title">Скрыть соотношение голосов</string>
     <string name="settings_miscellaneous_dangerous_group_title">Опасно</string>
@@ -1122,10 +1018,6 @@
     <string name="unable_to_copy_font_file">Невозможно скопировать ваш шрифт</string>
     <string name="reddit_gallery_item_caption_hint">Подпись (не более 180 символов)</string>
     <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="user_agreement_dialog_title">Пользовательское соглашение</string>
-    <string name="user_agreement_message">Перед входом вам необходимо принять Пользовательское соглашение Reddit (%1$s) и Политику конфиденциальности Infinity для Reddit (%2$s).</string>
-    <string name="agree">Принимаю</string>
-    <string name="do_not_agree">Не принимаю</string>
     <string name="option_1_hint">Вариант 1 (обязательно)</string>
     <string name="option_2_hint">Вариант 2 (обязательно)</string>
     <string name="option_3_hint">Вариант 3</string>
@@ -1135,10 +1027,8 @@
     <string name="not_a_valid_number">Неправильное число</string>
     <string name="extra_small">Очень маленький</string>
     <string name="invalid_link">Неправильная ссылка</string>
-    <string name="history_activity_label">История</string>
     <string name="action_block_user">Заблокировать пользователя</string>
     <string name="action_more_options">Больше настроек</string>
-    <string name="history">История</string>
     <string name="invalid_response">Неправильный ответ от сервера</string>
     <string name="invalid_username_or_password">Неправильный логин или пароль</string>
     <string name="settings_backup_settings_summary">Пароль от резервной копии - \"123321\".</string>
@@ -1153,7 +1043,6 @@
     <string name="no_more_posts">Больше постов нет</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="go_to_settings">Настройки</string>
-    <string name="instance_url">URL сервера</string>
     <string name="user_username">Имя пользователя или почта</string>
     <string name="user_password">Пароль</string>
     <string name="user_2fa_token">2FA токен (если есть)</string>
@@ -1169,19 +1058,17 @@
     <string name="upload_image">Загрузить излбражение</string>
     <string name="mentions">Упоминания</string>
     <string name="replies">Ответы</string>
-    <string name="not_implemented">Функция ещё не реализована :(</string>
     <string name="username_cannot_be_empty">Поле логина не может быть пустым.</string>
     <string name="password_cannot_be_empty">Поле пароля не может быть пустым.</string>
     <string name="separate_down_and_up_votes">Разделить голоса + и -</string>
     <string name="url_cannot_be_null_or_empty">Ссылка не может быть пустой</string>
-    <string name="action_create_github_issue">Создать задачу на Codeberg</string>
+    <string name="action_create_github_issue">Создать задачу на GitHub</string>
     <string name="block_community">Заблокировать сообщество
 \n</string>
     <string name="error_unsupported_video">Медиафайл содержит видеодорожку, но она не поддерживается на этом устройстве</string>
     <string name="load_more_posts_failed">Не удалось загрузить больше постов.
 \nНажмите для повтора.</string>
     <string name="denied_notification_permission">Разрешение на уведомления не выдано</string>
-    <string name="instance_url_hint">Ссылка на выбранный вами сервер Lemmy с или без https://</string>
     <string name="instance_cannot_be_empty">Поле сервера не может быть пустым.</string>
     <string name="moderators">Модераторы</string>
     <string name="block_community_success">Сообщество заблокировано!</string>
@@ -1193,8 +1080,6 @@
     <string name="theme_name_nightfox">Ночной лис</string>
     <string name="exo_controls_volume_off_description">Выкл. звук</string>
     <string name="admins">Администраторы</string>
-    <string name="blocked_communities">Заблокированные сообщества</string>
-    <string name="blocked_users">Заблокированные пользователи</string>
     <string name="user_number_detail">%1$,d пользователей</string>
     <string name="community_number_detail">%1$,d сообществ</string>
     <string name="blocks">Блокировки</string>
@@ -1208,7 +1093,6 @@
     <string name="exo_controls_volume_up_description">Ув. громкость</string>
     <string name="settings_category_community_and_user_pages_title">Страницы пользователей и сообществ</string>
     <string name="settings_show_statistics">Показывать статистику</string>
-    <string name="settings_show_post_and_comment_score">Показывать оценки записей и комментариев</string>
     <string name="settings_hide_user_instance">Скрыть сервер пользователя</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Делиться ссылками на своём сервере вместо изначального.</string>
     <string name="share_links_on_your_local_instance">Делиться ссылками на своём сервере</string>
@@ -1220,78 +1104,35 @@
     <string name="active_users_number_detail">%1$,d активных пользователей</string>
     <string name="post_count_detail">%1$,d записей</string>
     <string name="comment_count_detail">%1$,d комментариев</string>
-    <string name="icon_original_label">Классическая иконка</string>
     <string name="settings_credits_new_icon">Новая иконка (Космический Lemmy)</string>
     <string name="settings_credits_new_icon_summary">от David Gerla</string>
     <string name="duplicate_comment_filter_dialog_message">Перезаписать его\?</string>
     <string name="comment_filter_usage_embedded_more_count">и ещё %1$d</string>
     <string name="comment_filter_preference_activity_label">Фильтр комментариев</string>
     <string name="action_add_to_home_screen">Добавить на главный экран</string>
-    <string name="subscription_activity_label">Подписка</string>
     <string name="confirm">Подтвердить</string>
     <string name="post_filter_usage_embedded_subreddit_all">Всем сообществам</string>
-    <string name="weekly">Еженедельно</string>
-    <string name="important_info_title">Пожалуйста, войдите в учётную запись заново</string>
-    <string name="restore_subscription_purchase_details">Подписка уже оплачена\?</string>
-    <string name="subscription_plan_description_monthly_399">Серебряный</string>
     <string name="confirm_delete_all_recent_searches">Вы точно хотите удалить все недавние поисковые запросы\?</string>
     <string name="post_filter_usage_embedded_user_all">Всем пользователям</string>
-    <string name="subscription_plan_description_monthly_499">Золотой - Отличный выбор!</string>
     <string name="settings_comment_filter_title">Фильтр комментариев</string>
     <string name="comment_filter_requires_a_name">Как назвать этот фильтр\?</string>
-    <string name="monthly">Ежемесячно</string>
-    <string name="subscription_plan_description_monthly_699">Платиновый</string>
     <string name="post_layout_card_3">Разметка карты 3</string>
     <string name="duplicate_comment_filter_dialog_title">«%1$s» уже существует</string>
-    <string name="billing_error_billing_unavailable">Служба оплаты недоступна на этом устройстве.</string>
     <string name="settings_credits_original_app_description">"Infinity - разработка u/Hostilenemy "</string>
     <string name="customize_comment_filter_activity_label">Настроить фильтр комментариев</string>
-    <string name="restore_subscription_purchase">Восстановить покупку подписки</string>
-    <string name="thank_you_for_subscription">Спасибо за подписку</string>
-    <string name="subscription_plan_description_monthly_899">Алмазный</string>
     <string name="post_filter_usage_embedded_multireddit_all">Всем мультисообществам</string>
     <string name="click_to_apply_post_filter">Коснитесь здесь, чтобы применить к каким-нибудь лентам</string>
     <string name="post_filter_usage_embedded_more_count">и ещё %1$d</string>
-    <string name="yearly">Ежегодно</string>
-    <string name="billing_error_developer_error">Разработчик допустил некоторые ошибки. Это не ваша вина.</string>
-    <string name="billing_error_error">Критическая ошибка при работе с API.</string>
-    <string name="billing_error_user_canceled">Оплата отменена пользователем.</string>
-    <string name="subscription_plan_description_monthly">Бронзовый</string>
     <string name="comment_filter_applied_to_all_subreddits">Применяется ко всем сообществам</string>
-    <string name="billing_error_item_unavailable">Запрошенный товар недоступен для покупки.</string>
     <string name="comment_filter_name_hint">Название фильтра комментариев</string>
-    <string name="connecting_to_billing_system">Подключение к системе платежей. Пожалуйста, подождите.</string>
-    <string name="billing_error_feature_not_supported">Необходимый функционал не поддерживается Play Store на данном устройстве.</string>
-    <string name="acknowledging_subscription">Проверка наличия подписки. Пожалуйста, подождите.</string>
-    <string name="connect_to_billing_system_failed">Не удалось подключиться к системе платежей</string>
-    <string name="subscription_plan_description_monthly_999">Infinity</string>
     <string name="excludes_strings_hint">Исключить ключевые слова (слово1,слово2)</string>
-    <string name="billing_error_item_already_owned">Покупка не удалась, т.к. вы уже владеете этим товаром.</string>
-    <string name="billing_error_service_unavailable">В данный момент служба недоступна.</string>
-    <string name="continue_to_app">Продолжить в приложении</string>
     <string name="apply_to">Применять ко</string>
-    <string name="acknowledge_purchase_failed">Не удалось проверить покупку</string>
-    <string name="welcome_to_infinity">Добро пожаловать в Infinity для Reddit — новое измерение просмотра Reddit!</string>
-    <string name="acknowledgement_purchase_failed_description">Упс.. при проверке вашей покупки возникла ошибка. Если эта проблема не решится за три дня, вы получите возврат автоматически.
-\nНе переживайте, вы по-прежнему можете использовать Infinity для Reddit.</string>
-    <string name="billing_error_network_error">При произведении операции произошла ошибка сети.</string>
-    <string name="token_expired_message">"Срок действия вашего токена истёк. Поскольку Eternity не хранит ваш пароль, вам придётся снова войти вручную! "</string>
+    <string name="token_expired_message">"Срок действия вашего токена истёк. Поскольку Continuity не хранит ваш пароль, вам придётся снова войти вручную! "</string>
     <string name="token_expired">Срок действия токена истёк</string>
     <string name="sort_scaled">Раздутое</string>
     <string name="sort_new_comments">Новые комментарии</string>
     <string name="sort_most_comments">Больше всего комментариев</string>
-    <string name="load_subscription_options">Загрузить варианты подписки</string>
-    <string name="subscription_prompt">Прежде чем вы погрузитесь в бесчисленные возможности, которые предлагает это приложение, я хочу открыто и честно рассказать о значительных изменениях, которые я внедрил, чтобы обеспечить вам наилучшее обслуживание.
-\n
-\nС этого момента вам понадобится ежемесячная подписка для доступа к API Reddit используя Infinity for Reddit, это связано с тем, что Reddit начал взимать плату за доступ к API с 1 июля 2023 года.
-\n
-\nВсе уровни работают одинаково. Если вы хотите поддерживать Infinity, вы можете подписаться на уровень выше. Большинство денег с нижнего уровня уходит в Reddit.</string>
     <string name="original_app">Оригинальное приложение Reddit</string>
-    <string name="the_url_of_you_prefered_lemmy_instance_with_or_without_the_https_prefix">Адрес предпочитаемого вами сервера Lemmy с или без префикса https://</string>
-    <string name="important_info">Infinity для Reddit с подпиской использует новый ключ API от Reddit, и вам придется повторно войти в систему, чтобы продолжить использование приложения.
-\n
-\nПросто откройте панель навигации, нажмите по заголовку своей учетной записи и выберите «Добавить учетную запись», чтобы снова войти в Reddit, используя ту же учетную запись. В противном случае Infinity может вообще не загружать посты. Приносим извинения за неудобства.</string>
-    <string name="billing_error_service_disconnected">Приложение не подключено к службе Play Store через библиотеку оплаты Google Play.</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Применяется к: фону прочитанных сообщений в виде заполненной карточки</string>
     <string name="theme_item_filled_card_view_background_color">Цвет фона заполненной цветом карты</string>
     <string name="theme_item_filled_card_view_background_color_detail">Применяется к: фону публикации в виде заполненной карточки, некоторым полям редактирования текста</string>

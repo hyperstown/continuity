@@ -179,7 +179,7 @@ public class DownloadMediaService extends Service {
                     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                         File directory = getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES);
                         if (directory != null) {
-                            String directoryPath = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? directory.getAbsolutePath() + "/Eternity/" + subredditName + "/" : directory.getAbsolutePath() + "/Eternity/";
+                            String directoryPath = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? directory.getAbsolutePath() + "/Continuity/" + subredditName + "/" : directory.getAbsolutePath() + "/Continuity/";
                             File infinityDir = new File(directoryPath);
                             if (!infinityDir.exists() && !infinityDir.mkdirs()) {
                                 downloadFinished(mediaType, randomNotificationIdOffset, mimeType,
@@ -194,7 +194,7 @@ public class DownloadMediaService extends Service {
                         }
                     } else {
                         String dir = resolved.isVideo() ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_PICTURES;
-                        destinationFileUriString = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? dir + "/Eternity/" + subredditName + "/" : dir + "/Eternity/";
+                        destinationFileUriString = separateDownloadFolder && subredditName != null && !subredditName.equals("") ? dir + "/Continuity/" + subredditName + "/" : dir + "/Continuity/";
                     }
                     isDefaultDestination = true;
                 } else {

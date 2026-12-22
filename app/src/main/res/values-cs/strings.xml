@@ -48,8 +48,6 @@
     <string name="action_delete_post">Odstranit příspěvek</string>
     <string name="action_mark_nsfw">Označit jako NSFW</string>
     <string name="action_unmark_nsfw">Zrušit označení jako NSFW</string>
-    <string name="action_mark_spoiler">Označit jako spoiler</string>
-    <string name="action_unmark_spoiler">Zrušit označení jako spoiler</string>
     <string name="action_change_post_layout">Změnit rozložení příspěvků</string>
     <string name="action_save">Uložit</string>
     <string name="action_edit_multi_reddit">Upravit multireddit</string>
@@ -57,13 +55,8 @@
     <string name="action_share">Sdílet</string>
     <string name="action_preview">Náhled</string>
     <string name="action_report">Nahlásit</string>
-    <string name="action_see_removed">Zobrazit odebrané</string>
     <string name="action_set_wallpaper">Nastavit jako pozadí</string>
     <string name="action_send_private_message">Poslat soukromou zprávu</string>
-    <string name="parse_json_response_error">Při parsování JSON odpovědi se vyskytla chyba</string>
-    <string name="retrieve_token_error">Chyba při získávání tokenu</string>
-    <string name="something_went_wrong">Něco se pokazilo. Zkuste to znovu později.</string>
-    <string name="access_denied">Přístup zamítnut</string>
     <string name="parse_user_info_error">Při parsování informací o uživateli se vyskytla chyba</string>
     <string name="no_system_webview_error">Chyba při otevírání systémového WebView</string>
     <string name="error_loading_image_tap_to_retry">Chyba při načítání obrázku. Ťukněte pro opakování.</string>
@@ -93,9 +86,6 @@
 \nŤukněte pro opakování.</string>
     <string name="no_messages">Prázdné</string>
     <string name="nsfw">NSFW</string>
-    <string name="cakeday_info">Dortový den:
-\n%1$s</string>
-    <string name="since">Od:</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Odběry</string>
     <string name="multi_reddit">Multikomunita</string>
@@ -107,11 +97,9 @@
     <string name="gilded">Pozlacené</string>
     <string name="settings">Nastavení</string>
     <string name="subscribers_number_detail">%1$,d odběratelů</string>
-    <string name="online_subscribers_number_detail">Online: %1$,d</string>
     <string name="cannot_fetch_community_info">Nepodařilo se získat informace o subredditu</string>
     <string name="cannot_fetch_user_info">Nepodařilo se získat informace o uživateli</string>
     <string name="cannot_fetch_sidebar">Nepodařilo se získat postranní menu</string>
-    <string name="cannot_fetch_multireddit">Nepodařilo se získat informace o multiredditu</string>
     <string name="subscribe">Odebírat</string>
     <string name="unsubscribe">Zrušit odběr</string>
     <string name="subscribed">Odebíráno</string>
@@ -125,8 +113,6 @@
     <string name="unfollowed">Sledování zrušeno</string>
     <string name="unfollow_failed">Rušení sledování selhalo</string>
     <string name="content_description_banner_imageview">Bannerový obrázek subredditu</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Hledat cokoli</string>
     <string name="no_posts_no_lazy_mode">Nejsou dostupné žádné příspěvky</string>
     <string name="lazy_mode_start">Líný režim bude spuštěn za %1$.1fs</string>
     <string name="lazy_mode_stop">Líný režim zastaven</string>
@@ -136,14 +122,10 @@
     <string name="send_comment_success">Komentář odeslán</string>
     <string name="send_comment_failed">Nepodařilo se odeslat komentář</string>
     <string name="send_message_username_hint">Uživatel</string>
-    <string name="send_message_subject_hint">Předmět (max 100 znaků)</string>
     <string name="send_message_content_hint">Zpríva</string>
     <string name="reply_message_failed">Na tuto zprávu nelze odpovědět</string>
-    <string name="error_getting_message">Chyba při získávání zprávy</string>
     <string name="message_username_required">Hej, komu chcete poslat tuhle zprávu\?</string>
-    <string name="message_subject_required">Vaše zpráva by měla obsahovat předmět</string>
     <string name="message_content_required">Musíte příjemci něco říct</string>
-    <string name="sending_message">Odesílání</string>
     <string name="send_message_success">Zpráva odeslána</string>
     <string name="send_message_failed">Nepodařilo se odeslat zprávu</string>
     <string name="select_a_community">Nejprve prosím vyberte subreddit</string>
@@ -177,9 +159,6 @@
     <string name="error_getting_video">Chyba při získávání videa</string>
     <string name="no_camera_available">Není dostupná aplikace na focení</string>
     <string name="error_creating_temp_file">Chyba při vytváření dočasného souboru</string>
-    <string name="video_is_processing">Probíhá zpracování videa. Čekejte prosím.</string>
-    <string name="image_is_processing">Probíhá zpracování obrázku. Čekejte prosím.</string>
-    <string name="gif_is_processing">Probíhá zpracování GIFu. Čekejte prosím.</string>
     <string name="spoiler">Spoiler</string>
     <string name="no_rule">Žádná pravidla</string>
     <string name="error_loading_rules">Chyba při načítání pravidel.
@@ -190,17 +169,11 @@
     <string name="sort_best">Aktivní</string>
     <string name="sort_hot">Žhavé</string>
     <string name="sort_new">Nové</string>
-    <string name="sort_random">Náhodné</string>
-    <string name="sort_rising">Na vzestupu</string>
     <string name="sort_top">Nejčtenější</string>
     <string name="sort_controversial">Sporné</string>
     <string name="sort_relevance">Relevantnost</string>
-    <string name="sort_comments">Komentáře</string>
     <string name="sort_activity">Aktivita</string>
-    <string name="sort_confidence">Přesvědčení</string>
     <string name="sort_old">Staré</string>
-    <string name="sort_qa">QA</string>
-    <string name="sort_live">Živě</string>
     <string name="sort_time_hour">Hodina</string>
     <string name="sort_time_day">Den</string>
     <string name="sort_time_week">Týden</string>
@@ -237,19 +210,13 @@
     <string name="post_hide_success">Příspěvek skryt</string>
     <string name="post_hide_failed">Nepodařilo se skrýt příspěvek</string>
     <string name="post_unhide_success">Skrytí příspěvku zrušeno</string>
-    <string name="thing_favorite_failed">Nepodařilo se přidat do oblíbených</string>
-    <string name="thing_unfavorite_failed">Nepodařilo se odebrat z oblíbených</string>
     <string name="post_unhide_failed">Nepodařilo se zrušit skrytí příspěvku</string>
     <string name="delete_this_post">Odstranit tento příspěvek</string>
     <string name="delete_this_comment">Odstranit tento komentář</string>
     <string name="are_you_sure">Opravdu\?</string>
     <string name="edit">Upravit</string>
     <string name="delete">Odstranit</string>
-    <string name="see_removed_comment">Zobrazit odstraněný komentář</string>
-    <string name="fetching_removed_comment">Získávání odstraněného komentáře</string>
     <string name="show_removed_comment_failed">Nepodařilo se nalézt odstraněný komentář</string>
-    <string name="fetching_removed_post">Získávání odstraněného příspěvku</string>
-    <string name="show_removed_post_failed">Nepodařilo se nalézt odstraněný příspěvek</string>
     <string name="cancel">Zrušit</string>
     <string name="ok">OK</string>
     <string name="edit_success">Úspěšně upraveno</string>
@@ -259,15 +226,8 @@
     <string name="mark_nsfw_failed">Označení jako NSFW selhalo</string>
     <string name="unmark_nsfw_success">Úspěšně zrušeno označení NSFW</string>
     <string name="unmark_nsfw_failed">Zrušení označení NSFW selhalo</string>
-    <string name="mark_spoiler_success">Úspěšně označeno jako spoiler</string>
-    <string name="mark_spoiler_failed">Označení jako spoiler selhalo</string>
-    <string name="unmark_spoiler_success">Zrušení označení jako spoiler selhalo</string>
-    <string name="unmark_spoiler_failed">Odznačení spoileru selhalo</string>
     <string name="only_allow_64_chars">Povoleno pouze méně než 64 znaků</string>
     <string name="view_all_comments">Klikněte sem pro prohlížení všech komentářů</string>
-    <string name="notification_summary_account">Účet</string>
-    <string name="notification_summary_message">Nová zpráva</string>
-    <string name="notification_summary_community">Subreddit</string>
     <string name="notification_new_messages">%1$d nových zpráv</string>
     <string name="label_account">Účet</string>
     <string name="label_post">Příspěvek</string>
@@ -357,17 +317,8 @@
     <string name="settings_credits_material_icons_title">Material Icons</string>
     <string name="settings_open_source_title">Open Source</string>
     <string name="settings_open_source_summary">Pokud máte rádi tuto aplikaci, dejte jí hvězdičku na GitHubu</string>
-    <string name="settings_rate_title">Ohodnotit na Google Play</string>
-    <string name="settings_rate_summary">Dejte mi 5-hvězdičkové hodnocení a budu opravdu šťastný</string>
-    <string name="settings_email_title">E-mail</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Reddit účet</string>
-    <string name="settings_reddit_account_summary">u/Hostilenemy</string>
-    <string name="settings_community_title">Komunita</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">Sdílet</string>
     <string name="settings_share_summary">Pokud máte rádi tuto aplikaci, sdílejte ji s ostatními lidmi</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">Verze %s</string>
     <string name="settings_category_customization_title">Přizpůsobení</string>
     <string name="settings_customize_light_theme_title">Světlý motiv</string>
@@ -405,7 +356,6 @@
     <string name="no_video_path_received">Neobdržena žádná cesta videa</string>
     <string name="cannot_handle_intent">Nelze zpracovat požadavek na sdílení</string>
     <string name="share">Sdílet</string>
-    <string name="no_email_client">Nenalezen žádný e-mailový klient</string>
     <string name="no_app">Není dostupná žádná aplikace</string>
     <string name="comment_saved_success">Komentář uložen</string>
     <string name="comment_saved_failed">Nepodařilo se uložit komentář</string>
@@ -429,8 +379,8 @@
     <string name="error_getting_multi_reddit_data">Chyba při získávání dat o multiredditu</string>
     <string name="error_loading_multi_reddit_list">Nelze synchronizovat multireddity</string>
     <string name="error_loading_subscriptions">Nelze synchronizovat odběry</string>
-    <string name="share_this_app">Mrkni na Eternity, úžasný klient pro síť Lemmy!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Mrkni na Continuity, úžasný klient pro síť Lemmy!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Chyba při získávání názvu subredditu</string>
     <string name="share_post_link">Sdílet odkaz příspěvku</string>
     <string name="share_image_link">Sdílet odkaz obrázku</string>
@@ -457,11 +407,7 @@
     <string name="multi_reddit_description_hint">Popis</string>
     <string name="private_multi_reddit">Soukromý</string>
     <string name="no_multi_reddit_name">Kde je název\?</string>
-    <string name="create_multi_reddit_failed">Nelze vytvořit tento multireddit</string>
-    <string name="duplicate_multi_reddit">Tento multireddit již existuje</string>
-    <string name="edit_multi_reddit_failed">Nelze upravit tento multireddit</string>
     <string name="delete_multi_reddit_success">Odstranění úspěšné</string>
-    <string name="delete_multi_reddit_failed">Odstranění selhalo</string>
     <string name="delete_multi_reddit_dialog_message">Jste si jisti\?</string>
     <string name="enable_nsfw">Povolit NSFW</string>
     <string name="disable_nsfw">Zakázat NSFW</string>
@@ -659,8 +605,6 @@
     <string name="delete_all_themes_success">Všechny motivy úspěšně odstraněny</string>
     <string name="delete_all_front_page_scrolled_positions_success">Všechny pozice posouvání na hlavní straně úspěšně odstraněny</string>
     <string name="reset_all_settings_success">Všechna nastavení úspěšně obnovena</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">!eternityapp@lemdro.id</string>
     <string name="primary_text_preview">Primární text</string>
     <string name="secondary_text_preview">Sekundární text</string>
     <string name="post_title_preview">Toto je příspěvek</string>
@@ -681,7 +625,6 @@
     <string name="report_reason_general_abusive_content">Obsahuje zneužívající obsah</string>
     <string name="subscribed_feed">Odebíráno</string>
     <string name="local">Populární</string>
-    <string name="notifications">Oznámení</string>
     <string name="messages">Zprávy</string>
     <string name="message">Zpráva</string>
     <string name="fetch_redgifs_video_failed">Získávání Redgifs videa selhalo</string>
@@ -748,7 +691,6 @@
     <string name="settings_data_saving_mode">Režim úspory dat</string>
     <string name="settings_data_saving_mode_info_summary">V režimu úspory dat: Náhledové obrázky mají nižší rozlišení. Videa Lemmy mají nižší rozlišení. Automatické přehrávání videí je zakázáno.</string>
     <string name="settings_translation_title">Překlad</string>
-    <string name="settings_translation_summary">Přeložit tuto aplikaci na POEditoru. Děkujeme všem přispěvatelům.</string>
     <string name="settings_credits_national_flags">Národní vlajky</string>
     <string name="settings_credits_national_flags_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
     <string name="copy_failed">Kopírování selhalo</string>
@@ -786,9 +728,6 @@
     <string name="fetch_random_thing_failed">Zkuste to znovu později</string>
     <string name="downloading">Stahování</string>
     <string name="settings_miscellaneous_title">Různé</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Respektovat doporučené řazení komentářů subredditu</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Typ řazení komentářů nebude uložen</string>
-    <string name="settings_community_filter_category">Skrýt subreddity</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animace chycení UFO</string>
     <string name="select_video_quality">Vybrat kvalitu videa</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptická zpětná vazba</string>
@@ -809,13 +748,11 @@
     <string name="multireddit_selection_activity_label">Vybrat multireddit</string>
     <string name="action_save_to_database">Uložit do databáze</string>
     <string name="action_read_all_messages">Přečíst všechny zprávy</string>
-    <string name="action_add_to_multireddit">Přidat do multikomunity</string>
     <string name="search_only_communities_hint">Hledat subreddity</string>
     <string name="search_only_users_hint">Hledat uživatele</string>
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Galerie</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Zakázat pohlcující rozhraní v režimu na šířku</string>
-    <string name="settings_privacy_policy_title">Ochrana údajů</string>
     <string name="settings_delete_read_posts_in_database_title">Odstranit všechny přečtené příspěvky z databáze</string>
     <string name="settings_post_filter_title">Filtr příspěvků</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Zakázat pouze náhled ve video a GIF příspěvcích</string>
@@ -867,21 +804,16 @@
     <string name="community">Subreddit</string>
     <string name="user">Uživatel</string>
     <string name="edit_post_filter_name_of_usage_info">Ponechte prázdné pro použití tohoto filtru příspěvků na všechny subreddity / uživatele / multireddity</string>
-    <string name="read_all_messages_time_limit">Toto děláte příliš často. Zkuste to znovu později. Toto je limit přístupů k API Redditu.</string>
     <string name="read_all_messages_success">Všechny zprávy úspěšně přečteny</string>
-    <string name="read_all_messages_failed">Nepodařilo se přečíst všechny zprávy</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s byl přidán do multiredditu %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nepodařilo se přidat %1$s do multiredditu %2$s</string>
     <string name="choose_a_user">Vybrat uživatele</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klikněte pro zobrazení médií v rozložení galerie</string>
     <string name="settings_hide_post_type">Skrýt typ příspěvků</string>
-    <string name="settings_hide_community_and_user_prefix">Skrýt předponu subredditů a uživatelů</string>
     <string name="settings_hide_the_number_of_votes">Skrýt počet hlasů</string>
     <string name="settings_hide_the_number_of_comments">Skrýt počet komentářů</string>
     <string name="post_layout_gallery">Rozložení galerie</string>
     <string name="post_layout_card_2">Rozložení karet 2</string>
-    <string name="have_trouble_login_title">Problémy s přihlášením</string>
-    <string name="have_trouble_login_message">Chcete zkusit jiný způsob přihlášení\?</string>
     <string name="vote">Hlasovat</string>
     <string name="action_share_link">Sdílet odkaz</string>
     <string name="action_copy_link">Zkopírovat odkaz</string>
@@ -908,7 +840,6 @@
     <string name="theme_item_current_user_color">Aktuální uživatel</string>
     <string name="theme_item_current_user_color_detail">Použito na: aktuálního uživatele v komentářích</string>
     <string name="exclude_domains_hint">Vyloučit domény</string>
-    <string name="anonymous_front_page_no_subscriptions">Začněte připojením se do subredditu!</string>
     <string name="backup_settings_success">Nastavení byla úspěšně exportována do cílového adresáře.</string>
     <string name="create_zip_in_destination_directory_failed">Nelze vytvořit záložní zip v cílovém adresáři</string>
     <string name="backup_some_settings_failed">Některá nastavení nebyla zálohována, ale ostatní byla exportována do cílového adresáře</string>
@@ -958,11 +889,7 @@
 \nStále chcete tuto možnost povolit\?</string>
     <string name="reply">Odpovědět</string>
     <string name="post_gallery_activity_label">Příspěvek galerie</string>
-    <string name="trending_activity_label">Trendy</string>
-    <string name="action_share_post_link">Sdílet odkaz příspěvku</string>
-    <string name="trending">Trendy</string>
     <string name="receive_post_reply_notifications">Získávat oznámení o odpovědích na příspěvek</string>
-    <string name="bottom_sheet_post_gallery">Galerie</string>
     <string name="posting_gallery">Galerie příspěvků</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Výchozí rozložení příspěvků</string>
@@ -973,9 +900,9 @@
 \n\"Material You Amoled\".
 \nPokud ano, přejmenujte je, než povolíte Material You.</string>
     <string name="settings_enable_material_you_title">Povolit Material You</string>
-    <string name="settings_enable_material_you_summary">Personalizovat Infinity podle pozadí</string>
+    <string name="settings_enable_material_you_summary">Personalizovat Continuity podle pozadí</string>
     <string name="settings_apply_material_you_title">Použít Material You</string>
-    <string name="settings_apply_material_you_summary">Pokud Infinity nezměnil motiv</string>
+    <string name="settings_apply_material_you_summary">Pokud Continuity nezměnil motiv</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Zobrazit oblíbené multireddity</string>
     <string name="settings_more_tabs_show_multireddits_title">Zobrazit multireddity</string>
     <string name="settings_collapse_reddit_section_title">Sbalit sekci Redditu</string>
@@ -991,12 +918,6 @@
     <string name="upload_image_failed">Nepodařilo se nahrát obrázek</string>
     <string name="search_comments">Hledat komentáře</string>
     <string name="please_wait_image_is_uploading">Obrázek se stále nahrává. Čekejte prosím.</string>
-    <string name="error_fetch_trending_search">Získávání trendů selhalo.
-\nŤukněte pro opakování.</string>
-    <string name="error_parse_trending_search">Parsování trendů selhalo.
-\nŤukněte pro opakování.</string>
-    <string name="no_trending_search">Nenalezena žádná trendy vyhledávání.
-\nŤukněte pro opakování.</string>
     <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Podrobnosti o příspěvku</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Oddělit příspěvek a komentáře v režimu na výšku</string>
@@ -1008,8 +929,6 @@
     <string name="discard_dialog_button">Zrušit</string>
     <string name="error_loading_wiki">Chyba při načítání wiki</string>
     <string name="no_wiki">Tento subreddit nemá žádnou wiki stránku</string>
-    <string name="material_you_notification_title">Aplikování Material You</string>
-    <string name="action_go_to_wiki">Jít na wiki</string>
     <string name="action_playback_speed">Rychlost přehrávání</string>
     <string name="about">O aplikaci</string>
     <string name="settings_link_handler_title">Chování odkazů</string>
@@ -1059,43 +978,21 @@
     <string name="app_lock_timeout_6_hours">6 hodin</string>
     <string name="app_lock_timeout_12_hours">12 hodin</string>
     <string name="app_lock_timeout_24_hours">24 hodin</string>
-    <string name="edit_profile_activity_label">Upravit profil</string>
     <string name="action_contact_mods">Kontaktovat moderátory</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Uložit NSFW média do jiné lokace</string>
     <string name="settings_nsfw_download_location_title">Lokace NSFW stahování</string>
     <string name="fetch_streamable_video_failed">Nepodařilo se získat Streamable video</string>
     <!-- EditProfileService Notification -->
-    <string name="submit_change_avatar">Potvrdit změnu avataru</string>
-    <string name="submit_change_banner">Potvrdit změnu banneru</string>
-    <string name="submit_save_profile">Potvrdit uložení profilu</string>
     <!-- EditProfileActivity -->
-    <string name="action_edit_profile">Upravit profil</string>
-    <string name="remove_avatar">Odebrat avatar</string>
-    <string name="remove_banner">Odebrat banner</string>
     <string name="display_name_text">Zobrazované jméno</string>
-    <string name="display_name_hint">Zobrazit na tvé profilové stránce</string>
-    <string name="display_name_description">Toto bude zobrazeno lidem, kteří si budou prohlížet vaši profilovou stránku - vaše uživatelské jméno nebude změněno.</string>
-    <string name="about_you_text">O vás</string>
-    <string name="about_you_hint">Krátký popis vás</string>
-    <string name="message_remove_avatar_success">Avatar úspěšně odebrán</string>
-    <string name="message_remove_avatar_failed">Nepodařilo se odebrat avatar %s</string>
-    <string name="message_remove_banner_success">Banner úspěšně odebrán</string>
-    <string name="message_remove_banner_failed">Nepodařilo se odebrat banner %s</string>
-    <string name="message_change_avatar_success">Avatar úspěšně změněn</string>
-    <string name="message_change_avatar_failed">Nepodařilo se změnit avatar %s</string>
-    <string name="message_change_banner_success">Avatar úspěšně změněn</string>
-    <string name="message_change_banner_failed">Nepodařilo se změnit banner %s</string>
-    <string name="message_save_profile_success">Profil úspěšně uložen</string>
-    <string name="message_save_profile_failed">Nepodařilo se uložit profil %s</string>
     <string name="action_block_user">Zablokovat uživatele</string>
-    <string name="action_create_github_issue">Vytvořit problém na Codebergu</string>
+    <string name="action_create_github_issue">Vytvořit problém na GitHubu</string>
     <string name="settings_backup_settings_summary">Heslo k souboru se zálohami je „123321“.</string>
     <string name="comment_count_detail">%1$,d komentářů</string>
     <string name="voting_length">Délka hlasování: %1$d dní</string>
     <string name="settings_custom_content_font_family_title">Vlastní rodina písem obsahu</string>
     <string name="two_options_required">Správná anketa potřebuje alespoň dvě možnosti!</string>
     <string name="no_activity_found_for_external_browser">Nenašli jsme aplikaci, která by dokázala otevřít daný odkaz</string>
-    <string name="settings_reddit_user_agreement_title">Smlouva s uživatelem Lemmy</string>
     <string name="settings_require_authentication_to_show_accounts">Vyžadovat ověření pro zobrazení účtů</string>
     <string name="settings_post_feed_max_resolution_warning_title">Pro zobrazení náhledů ve vyšším rozlišení zvyšte hodnotu. Aplikace se ale může neočekávaně ukončit.</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Jednodušší ke sledování na celé obrazovce</string>
@@ -1105,7 +1002,6 @@
     <string name="extra_small">Extra malé</string>
     <string name="select_a_ttf_font">Vyberte soubor s písmem ttf</string>
     <string name="unable_to_load_font">Nepodařilo se načíst vlastní písmo</string>
-    <string name="user_agreement_message">Před přihlášením musíte souhlasit s uživatelskou smlouvou Lemmy (%1$s) a zásadami ochrany osobních údajů Infinity pro Lemmy (%2$s).</string>
     <string name="load_more_posts_failed">Nepodařilo se načíst další příspěvky.
 \nKlepnutím to zkusíte znovu.</string>
     <string name="denied_notification_permission">Oprávnění k oznámením nebylo uděleno</string>
@@ -1119,12 +1015,9 @@
     <string name="unblock_user_success">Odblokován</string>
     <string name="unblock_user_failed">Nepodařilo se odblokovat uživatele</string>
     <string name="report_post">Nahlásit příspěvek</string>
-    <string name="bottom_sheet_post_poll">Anketa</string>
     <string name="post_poll_activity_label">Příspěvek s anketou</string>
-    <string name="history_activity_label">Historie</string>
     <string name="action_open_external_browser">Otevřít v prohlížeči</string>
     <string name="action_more_options">Další možnosti</string>
-    <string name="history">Historie</string>
     <string name="block_user">Zablokovat uživatele</string>
     <string name="settings_show_display_name_instead_of_user_name">Skrýt zobrazovaná jména komunity a uživatelů</string>
     <string name="settings_hide_community_and_user_instance">Skrýt instanci komunity a uživatelů</string>
@@ -1151,9 +1044,6 @@
     <string name="unable_to_copy_font_file">Nepodařilo se zkopírovat vaše písmo</string>
     <string name="reddit_gallery_item_caption_hint">Popisek (max. 180 znaků)</string>
     <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="user_agreement_dialog_title">Uživatelská smlouva</string>
-    <string name="agree">Souhlasím</string>
-    <string name="do_not_agree">Nesouhlasím</string>
     <string name="option_1_hint">Možnost 1 (vyžadována)</string>
     <string name="option_2_hint">Možnost 2 (vyžadována)</string>
     <string name="option_3_hint">Možnost 3</string>
@@ -1172,8 +1062,6 @@
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="go_to_settings">Nastavení</string>
     <string name="i_understand">Chápu</string>
-    <string name="instance_url">URL instance</string>
-    <string name="instance_url_hint">Adresa URL vaší preferované instance Lemmy s nebo bez předpony https://</string>
     <string name="user_username">Uživatelské jméno nebo e-mail</string>
     <string name="user_password">Heslo</string>
     <string name="user_2fa_token">Token 2FA (pokud je potřeba)</string>
@@ -1193,13 +1081,10 @@
     <string name="use_circular_fab">Použít kulaté akční tlačítko</string>
     <string name="block_community">Zablokovat komunitu
 \n</string>
-    <string name="not_implemented">Funkce zatím nebyla implementována :(</string>
     <string name="instance_cannot_be_empty">Pole instance nesmí být prázdné.</string>
     <string name="username_cannot_be_empty">Pole uživatelského jména nesmí být prázdné.</string>
     <string name="password_cannot_be_empty">Pole hesla nesmí být prázdné.</string>
     <string name="separate_down_and_up_votes">Oddělit hlasy pro a proti</string>
-    <string name="blocked_communities">Zablokované komunity</string>
-    <string name="blocked_users">Zablokovaní uživatelé</string>
     <string name="blocks">Blokování</string>
     <string name="send_report">Odeslat hlášení</string>
     <string name="settings_category_community_and_user_pages_title">Stránky komunity a uživatelů</string>
@@ -1213,80 +1098,36 @@
     <string name="community_number_detail">%1$,d komunit</string>
     <string name="theme_name_dayfox">Dayfox</string>
     <string name="settings_show_statistics">Zobrazit statistiky</string>
-    <string name="settings_show_post_and_comment_score">Zobrazit skóre příspěvků a komentářů</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Sdílet odkazy na vaší místní instanci místo původní instanci vytvoření.</string>
-    <string name="icon_original_label">Původní ikona</string>
     <string name="settings_credits_new_icon">Nová ikona aplikace (kosmické Lemmy)</string>
     <string name="settings_credits_new_icon_summary">Vytvořil David Gerla</string>
-    <string name="billing_error_item_unavailable">Požadovaný produkt není k dispozici ke koupi.</string>
-    <string name="restore_subscription_purchase">Obnovení nákupu předplatného</string>
-    <string name="restore_subscription_purchase_details">Už jste zaplatili předplatné\?</string>
-    <string name="monthly">Měsíčně</string>
     <string name="post_filter_usage_embedded_user_all">Všichni uživatelé</string>
     <string name="action_add_to_home_screen">Přidat na domovskou obrazovku</string>
-    <string name="load_subscription_options">Načíst možnosti předplatného</string>
-    <string name="subscription_prompt">Než se ponoříte do nesčetných možností, které tato aplikace nabízí, chci vám předem transparentně sdělit významnou změnu, kterou jsem zavedl, abych pro vás zajistil co nejlepší služby.
-\n
-\nOd nynějška budete potřebovat měsíční předplatné pro přístup k rozhraní API Redditu v aplikaci Infinity for Reddit, a to proto, že Reddit začal od 1. července 2023 přístup k rozhraní API zpoplatňovat.
-\n
-\nVšechny úrovně fungují stejně. Pokud chcete podporovat službu Infinity, můžete si předplatit vyšší úroveň. Většina peněz z nejnižší úrovně jde společnosti Reddit.</string>
-    <string name="subscription_activity_label">Odběr</string>
     <string name="comment_filter_name_hint">Název filtru komentářů</string>
-    <string name="connecting_to_billing_system">Připojování k fakturačnímu systému. Vyčkejte prosím.</string>
     <string name="settings_comment_filter_title">Filtr komentářů</string>
     <string name="confirm_delete_all_recent_searches">Opravdu chcete odstranit všechny poslední vyhledávací dotazy\?</string>
     <string name="post_filter_usage_embedded_multireddit_all">Všechny multikomunity</string>
     <string name="comment_filter_requires_a_name">Jak se jmenuje tento filtr komentářů\?</string>
-    <string name="billing_error_feature_not_supported">Požadovaná funkce není v aktuálním zařízení podporována Obchodem Play.</string>
     <string name="original_app">Původní aplikace pro Reddit</string>
-    <string name="billing_error_billing_unavailable">Fakturační služba není v zařízení dostupná.</string>
-    <string name="subscription_plan_description_monthly_499">Zlatý - skvělá volba!</string>
-    <string name="subscription_plan_description_monthly_399">Stříbrný</string>
-    <string name="thank_you_for_subscription">Děkujeme za vaše předplatné</string>
-    <string name="important_info">Aplikace Infinity for Reddit s předplatným používá nový klíč API od Redditu a pro další používání aplikace se musíte znovu přihlásit.
-\n
-\nStačí otevřít navigační panel, klepnout na záhlaví účtu a zvolit možnost „Přidat účet“ a znovu se přihlásit k Redditu pomocí stejného účtu. Jinak se může stát, že se příspěvky v aplikaci Infinity vůbec nenačtou. Omlouváme se za nepříjemnosti.</string>
     <string name="theme_item_read_post_filled_card_view_background_color">Barva pozadí přečteného příspěvku u plného zobrazení karet</string>
     <string name="post_layout_card_3">Rozložení karet 3</string>
-    <string name="billing_error_error">Fatální chyba během akce API.</string>
-    <string name="billing_error_service_disconnected">Aplikace není připojena ke službě Obchod Play prostřednictvím fakturační knihovny Google Play.</string>
-    <string name="acknowledging_subscription">Potvrzování vašeho odběru. Počkejte prosím.</string>
-    <string name="billing_error_user_canceled">Transakce byla uživatelem zrušena.</string>
-    <string name="subscription_plan_description_monthly_899">Diamantová</string>
     <string name="comment_filter_preference_activity_label">Filtr komentářů</string>
-    <string name="connect_to_billing_system_failed">Nepodařilo se připojit k fakturačnímu systému</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Použito na: pozadí přečteného příspěvku v plném zobrazení karet</string>
-    <string name="billing_error_developer_error">Vývojář se dopustil několika chyb. Není to vaše chyba.</string>
     <string name="comment_filter_applied_to_all_subreddits">Použito na všechny komunity</string>
-    <string name="subscription_plan_description_monthly_999">Infinity</string>
     <string name="excludes_strings_hint">Vyjmout klíčová slova (slovo1,slovo2)</string>
-    <string name="billing_error_item_already_owned">Nákup se nezdařil, protože položku již vlastníte.</string>
     <string name="confirm">Potvrdit</string>
-    <string name="subscription_plan_description_monthly">Bronzový</string>
     <string name="post_filter_usage_embedded_more_count">a %1$d dalších</string>
     <string name="theme_item_filled_card_view_background_color">Barva pozadí plného zobrazení karet</string>
-    <string name="important_info_title">Znovu se přihlaste ke svému účtu</string>
     <string name="customize_comment_filter_activity_label">Přizpůsobit filtr komentářů</string>
-    <string name="billing_error_service_unavailable">Služba je v současné době nedostupná.</string>
-    <string name="weekly">Týdně</string>
-    <string name="continue_to_app">Pokračovat do aplikace</string>
     <string name="apply_to">Použít na</string>
     <string name="duplicate_comment_filter_dialog_title">Filtr „%1$s“ již existuje</string>
-    <string name="acknowledge_purchase_failed">Nelze potvrdit nákup</string>
     <string name="click_to_apply_post_filter">Klikněte sem pro použití na některých příspěvcích</string>
-    <string name="yearly">Ročně</string>
-    <string name="welcome_to_infinity">Vítejte v Infinity pro Reddit, vaší bráně do zbrusu nového vesmíru prohlížení Redditu!</string>
     <string name="post_filter_usage_embedded_subreddit_all">Všechny komunity</string>
-    <string name="acknowledgement_purchase_failed_description">Jejda, při potvrzování nákupu došlo k chybě. Pokud tento problém přetrvává po dobu tří dnů, budou vám automaticky vráceny peníze.
-\nNebojte se, Infinity for Reddit si můžete užívat i nadále.</string>
     <string name="theme_item_filled_card_view_background_color_detail">Použito na: pozadí příspěvku v plném zobrazení karet, některé pole úpravy textu</string>
     <string name="duplicate_comment_filter_dialog_message">Přepsat ho\?</string>
     <string name="settings_credits_original_app_description">"Infinity vytvořil u/Hostilenemy "</string>
-    <string name="subscription_plan_description_monthly_699">Platinová</string>
     <string name="comment_filter_usage_embedded_more_count">a %1$d dalších</string>
-    <string name="billing_error_network_error">Během operace došlo k chybě sítě.</string>
-    <string name="the_url_of_you_prefered_lemmy_instance_with_or_without_the_https_prefix">Adresa URL vaší preferované instance Lemmy s nebo bez předpony https://</string>
-    <string name="token_expired_message">"Váš token vypršel. Jelikož Eternity neukládá vaše hesla, budete se muset znovu ručně přihlásit! "</string>
+    <string name="token_expired_message">"Váš token vypršel. Jelikož Continuity neukládá vaše hesla, budete se muset znovu ručně přihlásit! "</string>
     <string name="token_expired">Token vypršel</string>
     <string name="sort_scaled">Škálované</string>
     <string name="sort_new_comments">Nové komentáře</string>

@@ -48,8 +48,6 @@
     <string name="action_delete_post">Usuń post</string>
     <string name="action_mark_nsfw">Oznacz jako NSFW</string>
     <string name="action_unmark_nsfw">Odznacz jako NSFW</string>
-    <string name="action_mark_spoiler">Oznacz jako spoiler</string>
-    <string name="action_unmark_spoiler">Odznacz jako spoiler</string>
     <string name="action_change_post_layout">Zmień układ postów</string>
     <string name="action_save">Zapisz</string>
     <string name="action_edit_multi_reddit">Edytuj multireddit</string>
@@ -57,13 +55,8 @@
     <string name="action_share">Udostępnij</string>
     <string name="action_preview">Podgląd</string>
     <string name="action_report">Zgłoś</string>
-    <string name="action_see_removed">Zobacz usunięte</string>
     <string name="action_set_wallpaper">Ustaw jako tapetę</string>
     <string name="action_send_private_message">Wyślij wiadomość prywatną</string>
-    <string name="parse_json_response_error">Wystąpił błąd podczas analizy odpowiedzi JSON</string>
-    <string name="retrieve_token_error">Wystąpił błąd podczas pobierania tokenu</string>
-    <string name="something_went_wrong">Coś poszło nie tak. Spróbuj ponownie później.</string>
-    <string name="access_denied">Dostęp zabroniony</string>
     <string name="parse_user_info_error">Wystąpił błąd podczas analizy informacji o użytkowniku</string>
     <string name="no_system_webview_error">Wystąpił błąd podczas otwierania WebView systemu</string>
     <string name="error_loading_image_tap_to_retry">Wystąpił błąd podczas ładowania obrazu. Naciśnij, aby spróbować ponownie.</string>
@@ -93,9 +86,6 @@
 \nNaciśnij, aby spróbować ponownie.</string>
     <string name="no_messages">Pusto</string>
     <string name="nsfw">NSFW</string>
-    <string name="cakeday_info">Cake day:
-\n%1$s</string>
-    <string name="since">Od:</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Subskrybcje</string>
     <string name="multi_reddit">Multireddit</string>
@@ -107,11 +97,9 @@
     <string name="gilded">Nagrodzone</string>
     <string name="settings">Ustawienia</string>
     <string name="subscribers_number_detail">%1$,d subskrybujących</string>
-    <string name="online_subscribers_number_detail">Online: %1$,d</string>
     <string name="cannot_fetch_community_info">Nie można pobrać informacji o subreddicie</string>
     <string name="cannot_fetch_user_info">Nie można pobrać informacji o użytkowniku</string>
     <string name="cannot_fetch_sidebar">Nie można pobrać panelu bocznego</string>
-    <string name="cannot_fetch_multireddit">Nie można pobrać informacji o multireddicie</string>
     <string name="subscribe">Subskrybuj</string>
     <string name="unsubscribe">Odsubskrybuj</string>
     <string name="subscribed">Zasubskrybowano</string>
@@ -125,8 +113,6 @@
     <string name="unfollowed">Przestano obserwować</string>
     <string name="unfollow_failed">Nie udało się przestać obserwować</string>
     <string name="content_description_banner_imageview">Banner subreddita</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Wyszukaj cokolwiek</string>
     <string name="no_posts_no_lazy_mode">Nie znaleziono postów</string>
     <string name="lazy_mode_start">Tryb lenia zaczyna się za %1$.1fs</string>
     <string name="lazy_mode_stop">Zatrzymano tryb lenia</string>
@@ -136,14 +122,10 @@
     <string name="send_comment_success">Wysłano komentarz</string>
     <string name="send_comment_failed">Nie można wysłać tego komentarza</string>
     <string name="send_message_username_hint">Użytkownik</string>
-    <string name="send_message_subject_hint">Temat (do 100 znaków)</string>
     <string name="send_message_content_hint">Wiadomość</string>
     <string name="reply_message_failed">Nie można odpowiedzieć na tą wiadomość</string>
-    <string name="error_getting_message">Wystąpił błąd podczas pobierania tej wiadomości</string>
     <string name="message_username_required">Halo! Do kogo chcesz wysłać tą wiadomość\?</string>
-    <string name="message_subject_required">Twoja wiadomość powinna mieć temat</string>
     <string name="message_content_required">Musisz coś powiedzieć odbiorcy</string>
-    <string name="sending_message">Wysyłam</string>
     <string name="send_message_success">Wiadomość wysłana</string>
     <string name="send_message_failed">Nie można wysłać tej wiadomości</string>
     <string name="select_a_community">Wybierz najpierw subreddit</string>
@@ -176,9 +158,6 @@
     <string name="error_getting_video">Wystąpił błąd podczas pobierania filmu</string>
     <string name="no_camera_available">Brak aplikacji aparatu</string>
     <string name="error_creating_temp_file">Wystąpił błąd podczas tworzenia pliku tymczasowego</string>
-    <string name="video_is_processing">Film jest przetwarzany. Proszę czekać.</string>
-    <string name="image_is_processing">Obraz jest przetwarzany. Proszę czekać.</string>
-    <string name="gif_is_processing">Gif jest przetwarzany. Proszę czekać.</string>
     <string name="spoiler">Spoiler</string>
     <string name="no_rule">Brak zasad</string>
     <string name="error_loading_rules">Wystąpił błąd podczas ładowania zasad.
@@ -189,17 +168,11 @@
     <string name="sort_best">Najlepsze</string>
     <string name="sort_hot">Gorące</string>
     <string name="sort_new">Nowe</string>
-    <string name="sort_random">Losowe</string>
-    <string name="sort_rising">Zyskujące popularność</string>
     <string name="sort_top">Najpopularniejsze</string>
     <string name="sort_controversial">Kontrowersyjne</string>
     <string name="sort_relevance">Najbardziej istotne</string>
-    <string name="sort_comments">Komentarze</string>
     <string name="sort_activity">Aktywność</string>
-    <string name="sort_confidence">Zaufane</string>
     <string name="sort_old">Stare</string>
-    <string name="sort_qa">QA</string>
-    <string name="sort_live">Na żywo</string>
     <string name="sort_time_hour">Godzina</string>
     <string name="sort_time_day">Dzień</string>
     <string name="sort_time_week">Tydzień</string>
@@ -235,19 +208,13 @@
     <string name="post_hide_success">Ukryto posta</string>
     <string name="post_hide_failed">Nie można ukryć posta</string>
     <string name="post_unhide_success">Odkryto posta</string>
-    <string name="thing_favorite_failed">Nie można dodać do ulubionych</string>
-    <string name="thing_unfavorite_failed">Nie można usunąć z ulubionych</string>
     <string name="post_unhide_failed">Nie można odkryć posta</string>
     <string name="delete_this_post">Usuń tego posta</string>
     <string name="delete_this_comment">Usuń ten komentarz</string>
     <string name="are_you_sure">Jesteś pewien\?</string>
     <string name="edit">Edytuj</string>
     <string name="delete">Usuń</string>
-    <string name="see_removed_comment">Zobacz usunięty komentarz</string>
-    <string name="fetching_removed_comment">Pobieranie usuniętego komentarza</string>
     <string name="show_removed_comment_failed">Nie można znaleźć usuniętego komentarza</string>
-    <string name="fetching_removed_post">Pobieranie usuniętego posta</string>
-    <string name="show_removed_post_failed">Nie można znaleźć usuniętego posta</string>
     <string name="cancel">Anuluj</string>
     <string name="ok">OK</string>
     <string name="edit_success">Zedytowano pomyślnie</string>
@@ -257,15 +224,8 @@
     <string name="mark_nsfw_failed">Nie udało się oznaczyć jako NSFW</string>
     <string name="unmark_nsfw_success">Odznaczono NSFW pomyślnie</string>
     <string name="unmark_nsfw_failed">Nie udało się odznaczyć NSFW</string>
-    <string name="mark_spoiler_success">Oznaczono jako spoiler pomyślnie</string>
-    <string name="mark_spoiler_failed">Nie udało się oznaczyć jako spoiler</string>
-    <string name="unmark_spoiler_success">Odznaczono jako spoiler pomyślnie</string>
-    <string name="unmark_spoiler_failed">Nie udało się odznaczyć spoilera</string>
     <string name="only_allow_64_chars">Dozwolone jest tylko mniej niż 64 znaków</string>
     <string name="view_all_comments">Naciśnij tutaj aby przeglądać wszystkie komentarze</string>
-    <string name="notification_summary_account">Konto</string>
-    <string name="notification_summary_message">Nowa wiadomość</string>
-    <string name="notification_summary_community">Subreddit</string>
     <string name="notification_new_messages">%1$d nowych wiadomości</string>
     <string name="label_account">Konto</string>
     <string name="label_post">Post</string>
@@ -360,17 +320,8 @@
     <string name="settings_credits_material_icons_title">Material Icons</string>
     <string name="settings_open_source_title">otwartoźródłowy</string>
     <string name="settings_open_source_summary">Oznacz gwiazdką na Githubie jeśli lubisz tą aplikację</string>
-    <string name="settings_rate_title">Oceń na Google Play</string>
-    <string name="settings_rate_summary">Daj mi 5 gwiazdek i będę naprawdę szczęśliwy</string>
-    <string name="settings_email_title">Email</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Konto Reddit</string>
-    <string name="settings_reddit_account_summary">u/Hostilenemy</string>
-    <string name="settings_community_title">Community</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">Udostępnij</string>
     <string name="settings_share_summary">Udostępnij tą aplikację, jeśli ci się ona podoba</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">Wersja %s</string>
     <string name="settings_category_customization_title">Personalizacja</string>
     <string name="settings_customize_light_theme_title">Jasny motyw</string>
@@ -407,7 +358,6 @@
     <string name="no_video_path_received">Nie otrzymano ścieżki wideo</string>
     <string name="cannot_handle_intent">Nie udało się obsłużyć żądania udostępnienia</string>
     <string name="share">Udostępnij</string>
-    <string name="no_email_client">Nie znaleziono klienta Email</string>
     <string name="no_app">Brak dostępnej aplikacji</string>
     <string name="comment_saved_success">Komentarz zapisany</string>
     <string name="comment_saved_failed">Nie można zapisać komentarza</string>
@@ -431,8 +381,8 @@
     <string name="error_getting_multi_reddit_data">Błąd podczas pobierania danych multiredditu</string>
     <string name="error_loading_multi_reddit_list">Nie można zsynchronizować multiredditów</string>
     <string name="error_loading_subscriptions">Nie można zsynchronizować subskrypcji</string>
-    <string name="share_this_app">Sprawdź Eternity, niesamowitego klienta dla Lemmy!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Sprawdź Continuity, niesamowitego klienta dla Lemmy!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Błąd podczas uzyskiwania nazwy subreddita</string>
     <string name="share_post_link">Udostępnij link do posta</string>
     <string name="share_image_link">Udostępnij link do obrazu</string>
@@ -459,11 +409,7 @@
     <string name="multi_reddit_description_hint">Opis</string>
     <string name="private_multi_reddit">Prywatny</string>
     <string name="no_multi_reddit_name">Gdzie jest nazwa\?</string>
-    <string name="create_multi_reddit_failed">Nie można stworzyć tego multireddita</string>
-    <string name="duplicate_multi_reddit">Ten multireddit już istnieje</string>
-    <string name="edit_multi_reddit_failed">Nie można edytować tego multireddita</string>
     <string name="delete_multi_reddit_success">Usunięto pomyślnie</string>
-    <string name="delete_multi_reddit_failed">Nie udało się usunąć</string>
     <string name="delete_multi_reddit_dialog_message">Jesteś pewny\?</string>
     <string name="enable_nsfw">Włącz NSFW</string>
     <string name="disable_nsfw">Wyłącz NSFW</string>
@@ -661,8 +607,6 @@
     <string name="delete_all_themes_success">Pomyślnie usunięto wszystkie motywy</string>
     <string name="delete_all_front_page_scrolled_positions_success">Pomyślnie usunięto wszystkie przewinięte pozycje na stronie głównej</string>
     <string name="reset_all_settings_success">Pomyślnie zresetowano wszystkie ustawienia</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">r/Infinity_For_Reddit</string>
     <string name="primary_text_preview">Tekst główny</string>
     <string name="secondary_text_preview">Tekst dodatkowy</string>
     <string name="post_title_preview">To jest post</string>
@@ -684,7 +628,6 @@
     <string name="report_reason_general_abusive_content">Zawiera obraźliwe treści</string>
     <string name="subscribed_feed">Strona główna</string>
     <string name="local">Popularne</string>
-    <string name="notifications">Powiadomienia</string>
     <string name="messages">Wiadomości</string>
     <string name="message">Wiadomość</string>
     <string name="fetch_redgifs_video_failed">Nie udało się pobrać filmu z Redgifs</string>
@@ -754,7 +697,6 @@
     <string name="settings_data_saving_mode">Tryb oszczędzania danych</string>
     <string name="settings_data_saving_mode_info_summary">W trybie oszczędzania danych: Podglądu obrazów mają niższą rozdzielczość. Filmy są w niższej rozdzielczości. Autoodtwarzanie filmów jest wyłączone.</string>
     <string name="settings_translation_title">Tłumaczenie</string>
-    <string name="settings_translation_summary">Przetłumacz tę aplikację na POEditor. Dziękuję wszystkim współpracownikom.</string>
     <string name="settings_credits_national_flags">Flagi narodowe</string>
     <string name="settings_credits_national_flags_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="copy_failed">Kopiowanie nie powiodło się</string>
@@ -793,9 +735,6 @@
     <string name="fetch_random_thing_failed">Spróbuj ponownie później</string>
     <string name="downloading">Pobieranie</string>
     <string name="settings_miscellaneous_title">Róźne</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Szanuj Zalecany typ sortowania komentarzy subreddita</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Typ sortowania komentarzy nie zostanie zapisany</string>
-    <string name="settings_community_filter_category">Ukryj Subreddity</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Capturing Animation</string>
     <string name="select_video_quality">Wybierz jakość filmu</string>
     <string name="settings_swipe_action_haptic_feedback_title">Reakcja na dotyk</string>
@@ -816,13 +755,11 @@
     <string name="multireddit_selection_activity_label">Wybierz Multireddit</string>
     <string name="action_save_to_database">Zapisz do bazy danych</string>
     <string name="action_read_all_messages">Przeczytaj wszystkie wiadomości</string>
-    <string name="action_add_to_multireddit">Dodaj do Multireddita</string>
     <string name="search_only_communities_hint">Przeszukaj subreddity</string>
     <string name="search_only_users_hint">Przeszukaj użytkowników</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galeria</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Wyłącz Immersywny Interfejs Horyzontalnie</string>
-    <string name="settings_privacy_policy_title">Polityka prywatności</string>
     <string name="settings_delete_read_posts_in_database_title">Usuń wszystkie przeczytane wiadomości z bazy danych</string>
     <string name="settings_post_filter_title">Filtr postów</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Wyłącz podgląd tylko dla postów z filmami i gifami</string>
@@ -865,20 +802,15 @@
     <string name="community">Subreddit</string>
     <string name="user">Użytkownik</string>
     <string name="edit_post_filter_name_of_usage_info">Zostaw puste aby zastosować ten filtr postów dla każdego subbredita / użytkownika / multireddita</string>
-    <string name="read_all_messages_time_limit">Zbyt często to robisz. Spróbuj później. To limit przesyłu API Reddita.</string>
     <string name="read_all_messages_success">Odczytano wszystkie wiadomości pomyślnie</string>
-    <string name="read_all_messages_failed">Nie można odczytać wiadomości</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s został dodany multireddita %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nie można dodać %1$s do multireddita %2$s</string>
     <string name="choose_a_user">Wybierz użytkownika</string>
     <string name="settings_hide_post_type">Ukryj typ posta</string>
-    <string name="settings_hide_community_and_user_prefix">Ukryj prefix subbredita i użytkownika</string>
     <string name="settings_hide_the_number_of_votes">Ukryj liczbę głosów</string>
     <string name="settings_hide_the_number_of_comments">Ukryj liczbę komentarzy</string>
     <string name="post_layout_gallery">Layout galerii</string>
     <string name="post_layout_card_2">Layout karty 2</string>
-    <string name="have_trouble_login_title">Problem z logowaniem</string>
-    <string name="have_trouble_login_message">Chcesz spróbować innej opcji logowania\?</string>
     <string name="vote">Zagłosuj</string>
     <string name="action_share_link">Zapisz link</string>
     <string name="action_copy_link">Skopiuj link</string>
@@ -894,7 +826,6 @@
     <string name="device_default">Ustawienie urządzenia</string>
     <string name="theme_item_current_user_color">Aktualny Użytkownik</string>
     <string name="exclude_domains_hint">Wyklucz domeny</string>
-    <string name="anonymous_front_page_no_subscriptions">Zacznij dołączając do subreddita!</string>
     <!-- Fuzzy -->
     <string name="backup_settings_success">Pomyślnie wyeksportowano ustawienia. Hasło do wygenerowanego Archiwum to 123321. Proszę nie modyfikować Archiwum.</string>
     <string name="create_zip_in_destination_directory_failed">Nie można stworzyć backupu w podanej ścieżce</string>
@@ -939,17 +870,13 @@
 \n
 \nNadal chcesz ją włączyć\?</string>
     <string name="reply">Odpowiedz</string>
-    <string name="trending_activity_label">Trendujące</string>
-    <string name="action_share_post_link">Udostępnij link do postu</string>
-    <string name="trending">Trendujące</string>
     <string name="receive_post_reply_notifications">Otrzymuj powiadomienia o odpowiedziach na post</string>
-    <string name="bottom_sheet_post_gallery">Galeria</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_title">Włącz Material You</string>
-    <string name="settings_enable_material_you_summary">Spersonalizuj Infinity na podstawie Twojej tapety</string>
+    <string name="settings_enable_material_you_summary">Spersonalizuj Continuity na podstawie Twojej tapety</string>
     <string name="settings_apply_material_you_title">Zastosuj Material You</string>
-    <string name="settings_apply_material_you_summary">W przypadku gdy Infinity nie zmieniło motywu</string>
+    <string name="settings_apply_material_you_summary">W przypadku gdy Continuity nie zmieniło motywu</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Pokaż ulubione subreddity</string>
     <string name="settings_more_tabs_show_multireddits_title">Pokaż multireddity</string>
     <string name="settings_video_player_automatic_landscape_orientation">Obróć do trybu poziomego w odtwarzaczu wideo</string>
@@ -969,7 +896,6 @@
     <string name="discard_dialog_button">Anuluj</string>
     <string name="error_loading_wiki">Błąd ładowania wiki</string>
     <string name="no_wiki">Ten subreddit nie ma strony wiki</string>
-    <string name="action_go_to_wiki">Przejdź do Wiki</string>
     <string name="action_playback_speed">Prędkość odtwarzania</string>
     <string name="about">O nas</string>
     <string name="settings_open_navigation_drawer">Otwórz pasek nawigacji</string>
@@ -1002,15 +928,10 @@
     <string name="app_lock_timeout_24_hours">24 godziny</string>
     <string name="action_contact_mods">Kontakt z modami</string>
     <!-- EditProfileActivity -->
-    <string name="action_edit_profile">Edytuj profil</string>
-    <string name="remove_avatar">Usuń awatar</string>
-    <string name="remove_banner">Usuń baner</string>
-    <string name="about_you_text">O Tobie</string>
     <string name="post_poll_activity_label">Ankieta</string>
     <string name="action_open_external_browser">Otwórz w przeglądarce</string>
     <string name="voting_length">Czas głosowania: %1$d dni</string>
     <string name="two_options_required">Dobra ankieta wymaga dwóch lub więcej opcji!</string>
-    <string name="bottom_sheet_post_poll">Ankieta</string>
     <string name="no_activity_found_for_external_browser">Nie masz aplikacji, która obsłuży akcję uruchomienia w zewnętrznej przeglądarce</string>
     <!-- Fuzzy -->
     <string name="settings_require_authentication_to_show_accounts">Wymagaj autoryzacji, aby pokazać konta</string>
@@ -1028,8 +949,6 @@
     <string name="unable_to_copy_font_file">Nie udało się skopiować Twojej czcionki</string>
     <string name="reddit_gallery_item_caption_hint">Podpis (maks. 180 znaków)</string>
     <string name="reddit_gallery_item_url_hint">Url</string>
-    <string name="agree">Zgadzam się</string>
-    <string name="do_not_agree">Nie zgadzam się</string>
     <string name="option_1_hint">Opcja 1 (Wymagane)</string>
     <string name="option_2_hint">Opcja 2 (Wymagane)</string>
     <string name="option_3_hint">Opcja 3</string>
@@ -1041,14 +960,9 @@
     <string name="block_community_success">Społeczność została zablokowana!</string>
     <string name="unblock_community">Odblokuj społeczność</string>
     <string name="instance_info">Informacje o instancji</string>
-    <string name="blocked_communities">Zablokowane społeczości</string>
-    <string name="blocked_users">Zablokowani użytkownicy</string>
     <string name="action_block_user">Zablokuj użytkownika</string>
     <string name="settings_link_handler_value_custom_tab">Niestandardowa zakładka</string>
-    <string name="history_activity_label">Historia</string>
-    <string name="edit_profile_activity_label">Edytuj profil</string>
     <string name="action_more_options">Więcej opcji</string>
-    <string name="history">Historia</string>
     <string name="settings_nsfw_download_location_title">Lokalizacja pobierania NSFW</string>
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Poziom %1$d</string>
     <string name="block_user">Zablokuj użytkownika</string>
@@ -1057,7 +971,6 @@
     <string name="post_filter_usage_community">Społeczność: %1$s</string>
     <string name="extra_small">Bardzo małe</string>
     <string name="display_name_text">Wyświetlana nazwa</string>
-    <string name="user_agreement_dialog_title">Zgoda użytkownika</string>
     <string name="invalid_link">Nieprawidłowy link</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="go_to_settings">Ustawienia</string>
@@ -1065,7 +978,6 @@
     <string name="user_password">Hasło</string>
     <string name="user_login">Login</string>
     <string name="i_understand">Rozumiem</string>
-    <string name="instance_url">Link do instancji</string>
     <string name="sort_time_6hours">6 godzin</string>
     <string name="sort_time_12hours">12 godzin</string>
     <string name="mentions">Wzmianka</string>
@@ -1076,7 +988,7 @@
     <string name="block_community">Zablokuj społeczność
 \n</string>
     <string name="unblock_community_success">Społeczność została odblokowana!</string>
-    <string name="action_create_github_issue">Stwórz zgłoszenie na Codeberg</string>
+    <string name="action_create_github_issue">Stwórz zgłoszenie na GitHub</string>
     <string name="invalid_username_or_password">Niepoprawna nazwa użytkownika lub hasło</string>
     <string name="settings_collapse_account_section_title">Zwiń sekcję konta</string>
     <string name="community_number_detail">%1$,d społeczności</string>

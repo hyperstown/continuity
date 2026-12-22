@@ -48,8 +48,6 @@
     <string name="action_delete_post">Видалити допис</string>
     <string name="action_mark_nsfw">Позначити як НБДР</string>
     <string name="action_unmark_nsfw">Забрати НБДР</string>
-    <string name="action_mark_spoiler">Позначити як спойлер</string>
-    <string name="action_unmark_spoiler">Забрати спойлер</string>
     <string name="action_change_post_layout">Змінити вигляд дописів</string>
     <string name="action_save">Зберегти</string>
     <string name="action_edit_multi_reddit">Змінити мультиспільноту</string>
@@ -57,13 +55,8 @@
     <string name="action_share">Поширити</string>
     <string name="action_preview">Перегляд</string>
     <string name="action_report">Повідомити</string>
-    <string name="action_see_removed">Переглянути вилучені</string>
     <string name="action_set_wallpaper">Зробити шпалерами</string>
     <string name="action_send_private_message">Надіслати приватне повідомлення</string>
-    <string name="parse_json_response_error">Сталася помилка під час аналізу відповіді JSON</string>
-    <string name="retrieve_token_error">Помилка отримання токена</string>
-    <string name="something_went_wrong">Щось пішло не так. Спробуйте пізніше.</string>
-    <string name="access_denied">У доступі відмовлено</string>
     <string name="parse_user_info_error">Сталася помилка під час аналізу інформації користувача</string>
     <string name="no_system_webview_error">Помилка відкривання системного вебперегляду</string>
     <string name="error_loading_image_tap_to_retry">Помилка завантаження зображення. Натисніть, щоб повторити.</string>
@@ -93,9 +86,6 @@
 \nНатисніть, щоб повторити.</string>
     <string name="no_messages">Порожньо</string>
     <string name="nsfw">НБДР</string>
-    <string name="cakeday_info">День торта:
-\n%1$s</string>
-    <string name="since">Від:</string>
     <string name="profile">Профіль</string>
     <string name="subscriptions">Підписки</string>
     <string name="multi_reddit">Мультиспільнота</string>
@@ -107,11 +97,9 @@
     <string name="gilded">Позолочене</string>
     <string name="settings">Налаштування</string>
     <string name="subscribers_number_detail">%1$,d підписників</string>
-    <string name="online_subscribers_number_detail">У мережі: %1$,d</string>
     <string name="cannot_fetch_community_info">Не вдалося отримати інформацію про спільноту</string>
     <string name="cannot_fetch_user_info">Не вдалося отримати інформацію про користувача</string>
     <string name="cannot_fetch_sidebar">Не вдалося отримати бічну панель</string>
-    <string name="cannot_fetch_multireddit">Не вдалося отримати інформацію про мультиспільноту</string>
     <string name="subscribe">Підписатися</string>
     <string name="unsubscribe">Відписатися</string>
     <string name="subscribed">Підписано</string>
@@ -125,8 +113,6 @@
     <string name="unfollowed">Не відстежується</string>
     <string name="unfollow_failed">Не вдалося не відстежувати</string>
     <string name="content_description_banner_imageview">Зображення банера спільноти</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Шукати все</string>
     <string name="no_posts_no_lazy_mode">Нема доступних дописів</string>
     <string name="lazy_mode_start">Лінивий режим розпочато %1$.1fс</string>
     <string name="lazy_mode_stop">Лінивий режим зупинено</string>
@@ -136,14 +122,10 @@
     <string name="send_comment_success">Коментар надіслано</string>
     <string name="send_comment_failed">Не вдалося надіслати коментар</string>
     <string name="send_message_username_hint">Користувач</string>
-    <string name="send_message_subject_hint">Тема (не більше 100 знаків)</string>
     <string name="send_message_content_hint">Повідомлення</string>
     <string name="reply_message_failed">Не вдалося відповісти на це повідомлення</string>
-    <string name="error_getting_message">Помилка отримання цього повідомлення</string>
     <string name="message_username_required">Кому ж Ви хочете надіслати це повідомлення\?</string>
-    <string name="message_subject_required">Ваше повідомлення повинно мати тему</string>
     <string name="message_content_required">Отримувачу треба щось написати</string>
-    <string name="sending_message">Надсилання</string>
     <string name="send_message_success">Повідомлення надіслано</string>
     <string name="send_message_failed">Не вдалося надіслати це повідомлення</string>
     <string name="select_a_community">Спочатку оберіть спільноту</string>
@@ -176,9 +158,6 @@
     <string name="error_getting_video">Помилка отримання відеозапису</string>
     <string name="no_camera_available">Не доступна програма камери</string>
     <string name="error_creating_temp_file">Помилка створення тимчасового файлу</string>
-    <string name="video_is_processing">Відеозапис обробляється. Будь ласка, зачекайте.</string>
-    <string name="image_is_processing">Зображення обробляється. Будь ласка, зачекайте.</string>
-    <string name="gif_is_processing">GIF обробляється. Будь ласка, зачекайте.</string>
     <string name="spoiler">Спойлер</string>
     <string name="no_rule">Без правил</string>
     <string name="error_loading_rules">Помилка завантаження правил.
@@ -189,17 +168,11 @@
     <string name="sort_best">Краще</string>
     <string name="sort_hot">Свіже</string>
     <string name="sort_new">Нове</string>
-    <string name="sort_random">Випадкове</string>
-    <string name="sort_rising">Росте</string>
     <string name="sort_top">Найвище</string>
     <string name="sort_controversial">Суперечливе</string>
     <string name="sort_relevance">Актуальне</string>
-    <string name="sort_comments">Коментарі</string>
     <string name="sort_activity">Активність</string>
-    <string name="sort_confidence">Конфіденційне</string>
     <string name="sort_old">Старе</string>
-    <string name="sort_qa">ПіВ</string>
-    <string name="sort_live">Наживо</string>
     <string name="sort_time_hour">За годиною</string>
     <string name="sort_time_day">За днем</string>
     <string name="sort_time_week">За тижнем</string>
@@ -235,19 +208,13 @@
     <string name="post_hide_success">Допис приховано</string>
     <string name="post_hide_failed">Не вдалося сховати допис</string>
     <string name="post_unhide_success">Допис не приховано</string>
-    <string name="thing_favorite_failed">Не вдалося додати до вибраного</string>
-    <string name="thing_unfavorite_failed">Не вдалося видалити з вибраного</string>
     <string name="post_unhide_failed">Не вдалося показати допис</string>
     <string name="delete_this_post">Видалити цей допис</string>
     <string name="delete_this_comment">Видалити цей коментар</string>
     <string name="are_you_sure">Ви впевнені\?</string>
     <string name="edit">Змінити</string>
     <string name="delete">Видалити</string>
-    <string name="see_removed_comment">Показати вилучений коментар</string>
-    <string name="fetching_removed_comment">Отримання вилученого коментаря</string>
     <string name="show_removed_comment_failed">Не вдалося знайти вилучений коментар</string>
-    <string name="fetching_removed_post">Отримання вилученого допису</string>
-    <string name="show_removed_post_failed">Не вдалося знайти вилучений допис</string>
     <string name="cancel">Скасувати</string>
     <string name="ok">Гаразд</string>
     <string name="edit_success">Успішно змінено</string>
@@ -257,15 +224,8 @@
     <string name="mark_nsfw_failed">Не вдалося позначити як НБДР</string>
     <string name="unmark_nsfw_success">Успішно забрано позначку НБДР</string>
     <string name="unmark_nsfw_failed">Не вдалося забрати позначку НБДР</string>
-    <string name="mark_spoiler_success">Успішно позначено як спойлер</string>
-    <string name="mark_spoiler_failed">Не вдалося позначити як спойлер</string>
-    <string name="unmark_spoiler_success">Успішно забрано позначку спойлера</string>
-    <string name="unmark_spoiler_failed">Не вдалося забрати позначку спойлера</string>
     <string name="only_allow_64_chars">Дозволено лише не більше 64 знаків</string>
     <string name="view_all_comments">Клацніть тут, щоб переглянути всі коментарі</string>
-    <string name="notification_summary_account">Обліковий запис</string>
-    <string name="notification_summary_message">Нове повідомлення</string>
-    <string name="notification_summary_community">Спільнота</string>
     <string name="notification_new_messages">%1$d нових повідомлень</string>
     <string name="label_account">Обліковий запис</string>
     <string name="label_post">Допис</string>
@@ -354,18 +314,9 @@
     <string name="settings_credits_best_rocket_icon_summary">Автор значка Freepik із www.flaticon.com</string>
     <string name="settings_credits_material_icons_title">Значки Material</string>
     <string name="settings_open_source_title">Відкритий код</string>
-    <string name="settings_open_source_summary">Натисніть зірочку на Codeberg, якщо Вам подобається цей застосунок</string>
-    <string name="settings_rate_title">Оцініть на Google Play</string>
-    <string name="settings_rate_summary">Дай мені 5 зірочок і я буду щаслива</string>
-    <string name="settings_email_title">Mastodon</string>
-    <string name="settings_email_summary">\@bazsalanszky@fosstodon.org</string>
-    <string name="settings_reddit_account_title">Обліковий запис Lemmy</string>
-    <string name="settings_reddit_account_summary">\@bazsalanszky@lemmy.toldi.eu</string>
-    <string name="settings_community_title">Спільнота</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
+    <string name="settings_open_source_summary">Натисніть зірочку на GitHub, якщо Вам подобається цей застосунок</string>
     <string name="settings_share_title">Поширте</string>
     <string name="settings_share_summary">Поділіться цим застосунком з іншими людьми, якщо він Вам подобається</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">Версія %s</string>
     <string name="settings_category_customization_title">Пристосування</string>
     <string name="settings_customize_light_theme_title">Світла тема</string>
@@ -402,7 +353,6 @@
     <string name="no_video_path_received">Не отримано шлях відеозапису</string>
     <string name="cannot_handle_intent">Не вдалося обробити запит обміну</string>
     <string name="share">Поширити</string>
-    <string name="no_email_client">Не знайдено клієнта ел. пошти</string>
     <string name="no_app">Нема доступних програм</string>
     <string name="comment_saved_success">Коментар збережено</string>
     <string name="comment_saved_failed">Неможливо зберегти коментар</string>
@@ -426,8 +376,8 @@
     <string name="error_getting_multi_reddit_data">Помилка отримання даних мультиспільноти</string>
     <string name="error_loading_multi_reddit_list">Неможливо синхронізувати мультиспільноти</string>
     <string name="error_loading_subscriptions">Неможливо синхронізувати підписки</string>
-    <string name="share_this_app">Спробуйте Eternity — чудовий клієнт для Lemmy!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Спробуйте Continuity — чудовий клієнт для Lemmy!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Помилка отримання назви спільноти</string>
     <string name="share_post_link">Поділитися посиланням на допис</string>
     <string name="share_image_link">Поділитися посиланням на зображення</string>
@@ -454,11 +404,7 @@
     <string name="multi_reddit_description_hint">Опис</string>
     <string name="private_multi_reddit">Приватний</string>
     <string name="no_multi_reddit_name">Де назва\?</string>
-    <string name="create_multi_reddit_failed">Неможливо створити мультиспільноту</string>
-    <string name="duplicate_multi_reddit">Така мультиспільнота вже існує</string>
-    <string name="edit_multi_reddit_failed">Неможливо змінити цю мультиспільноту</string>
     <string name="delete_multi_reddit_success">Вдало видалено</string>
-    <string name="delete_multi_reddit_failed">Не вдалося видалити</string>
     <string name="delete_multi_reddit_dialog_message">Ви впевнені\?</string>
     <string name="enable_nsfw">Дозволити НБДР</string>
     <string name="disable_nsfw">Заборонити НБДР</string>
@@ -656,8 +602,6 @@
     <string name="delete_all_themes_success">Усі теми вдало видалено</string>
     <string name="delete_all_front_page_scrolled_positions_success">Усі позиції гортання на першій сторінці вдало видалено</string>
     <string name="reset_all_settings_success">Усі налаштування вдало скинуто</string>
-    <string name="username_preview">\@bazsalanszky@lemmy.toldi.eu</string>
-    <string name="community_preview">!eternityapp@lemdro.id</string>
     <string name="primary_text_preview">Основний текст</string>
     <string name="secondary_text_preview">Додатковий текст</string>
     <string name="post_title_preview">Це допис</string>
@@ -678,7 +622,6 @@
     <string name="report_reason_general_abusive_content">Містить образливий вміст</string>
     <string name="subscribed_feed">Домівка</string>
     <string name="local">Локальне</string>
-    <string name="notifications">Сповіщення</string>
     <string name="messages">Повідомлення</string>
     <string name="message">Повідомлення</string>
     <string name="fetch_redgifs_video_failed">Не вдалося отримати відеозапис Redgifs</string>
@@ -745,7 +688,6 @@
     <string name="settings_data_saving_mode">Режим заощадження трафіку</string>
     <string name="settings_data_saving_mode_info_summary">У режимі заощадження трафіку: Попередній перегляд зображень має низьку роздільність. Відеозаписи Lemmy мають низьку роздільність. Вимкнено самовідтворення відеозаписів.</string>
     <string name="settings_translation_title">Переклад</string>
-    <string name="settings_translation_summary">Цей застосунок перекладається через POEditor. Дякую всім співрозробникам.</string>
     <string name="settings_credits_national_flags">Міжнародні прапори</string>
     <string name="settings_credits_national_flags_summary">Автор значка Freepik із www.flaticon.com</string>
     <string name="copy_failed">Не вдалося скопіювати</string>
@@ -783,9 +725,6 @@
     <string name="fetch_random_thing_failed">Спробуйте пізніше</string>
     <string name="downloading">Завантаження</string>
     <string name="settings_miscellaneous_title">Різне</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Дотримуватися рекомендованого спільнотою сортування коментарів</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Тип сортування коментарів не збережеться</string>
-    <string name="settings_community_filter_category">Ховати спільноти</string>
     <string name="settings_credits_ufo_capturing_animation_title">Анімація захоплення НЛО</string>
     <string name="select_video_quality">Вибрати якість відео</string>
     <string name="settings_swipe_action_haptic_feedback_title">Тактильний відгук</string>
@@ -806,13 +745,11 @@
     <string name="multireddit_selection_activity_label">Вибрати мультиспільноту</string>
     <string name="action_save_to_database">Зберегти до бази даних</string>
     <string name="action_read_all_messages">Прочитати всі повідомлення</string>
-    <string name="action_add_to_multireddit">Додати в мультиспільноту</string>
     <string name="search_only_communities_hint">Пошук спільнот</string>
     <string name="search_only_users_hint">Пошук користувачів</string>
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Галерея</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Вимкнути заглиблений інтерфейс в альбомному режимі</string>
-    <string name="settings_privacy_policy_title">Політика приватності</string>
     <string name="settings_delete_read_posts_in_database_title">Видалити всі прочитані дописи з бази даних</string>
     <string name="settings_post_filter_title">Фільтр дописів</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Вимкнути передперегляд лише для відео і дописів GIF</string>
@@ -864,21 +801,16 @@
     <string name="community">Спільнота</string>
     <string name="user">Користувач</string>
     <string name="edit_post_filter_name_of_usage_info">Залиште порожнім, щоб застосувати цей фільтр дописів для всіх спільнот / користувачів / мультиспільнот</string>
-    <string name="read_all_messages_time_limit">Ви робите це занадто часто. Спробуйте ще раз пізніше. Це обмеження швидкості API Reddit.</string>
     <string name="read_all_messages_success">Усі повідомлення успішно прочитано</string>
-    <string name="read_all_messages_failed">Неможливо прочитати всі повідомлення</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s додано до мультиспільноти %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Неможливо додати %1$s до мультиспільноти %2$s</string>
     <string name="choose_a_user">Оберіть користувача</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Клацнути, щоб показати медіа у вигляді галереї</string>
     <string name="settings_hide_post_type">Ховати тип дописів</string>
-    <string name="settings_hide_community_and_user_prefix">Ховати префікс спільнот і користувачів</string>
     <string name="settings_hide_the_number_of_votes">Ховати кількість голосів</string>
     <string name="settings_hide_the_number_of_comments">Ховати кількість коментарів</string>
     <string name="post_layout_gallery">Вигляд галереї</string>
     <string name="post_layout_card_2">Картковий вигляд 2</string>
-    <string name="have_trouble_login_title">Є проблеми з входом</string>
-    <string name="have_trouble_login_message">Бажаєте спробувати інший спосіб входу\?</string>
     <string name="vote">Голос</string>
     <string name="action_share_link">Поділитися посиланням</string>
     <string name="action_copy_link">Копіювати посилання</string>
@@ -905,7 +837,6 @@
     <string name="theme_item_current_user_color">Поточний користувач</string>
     <string name="theme_item_current_user_color_detail">Задіяно до: Поточний користувач у коментарях</string>
     <string name="exclude_domains_hint">Виключати домени</string>
-    <string name="anonymous_front_page_no_subscriptions">Розпочніть, долучившись до спільноти!</string>
     <string name="backup_settings_success">Налаштування вдало експортовано в призначений каталог.</string>
     <string name="create_zip_in_destination_directory_failed">Не вдалося створити резервну zip-копію в призначеному каталозі</string>
     <string name="backup_some_settings_failed">Не вдалося зарезервувати деякі налаштування, але інші вдало експортовано в призначений каталог</string>
@@ -954,11 +885,7 @@
 \nУсе ще бажаєте ввімкнути це\?</string>
     <string name="reply">Відповісти</string>
     <string name="post_gallery_activity_label">Допис галереї</string>
-    <string name="trending_activity_label">Тенденції</string>
-    <string name="action_share_post_link">Поділитися посиланням на допис</string>
-    <string name="trending">Тенденції</string>
     <string name="receive_post_reply_notifications">Отримувати сповіщення про відповіді на дописи</string>
-    <string name="bottom_sheet_post_gallery">Галерея</string>
     <string name="posting_gallery">Публікування галереї</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Типовий вигляд посилань дописів</string>
@@ -969,9 +896,9 @@
 \n«Material You Amoled».
 \nВ іншому випадку переназвіть їх перед увімкненням Material You.</string>
     <string name="settings_enable_material_you_title">Дозволити Material You</string>
-    <string name="settings_enable_material_you_summary">Персоналізувати Infinity на основі Ваших шпалер</string>
+    <string name="settings_enable_material_you_summary">Персоналізувати Continuity на основі Ваших шпалер</string>
     <string name="settings_apply_material_you_title">Застосувати Material You</string>
-    <string name="settings_apply_material_you_summary">На випадок, якщо Infinity не змінює тему</string>
+    <string name="settings_apply_material_you_summary">На випадок, якщо Continuity не змінює тему</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Показувати вибрані мультиспільноти</string>
     <string name="settings_more_tabs_show_multireddits_title">Показувати мультиспільноти</string>
     <string name="settings_collapse_reddit_section_title">Згорнути розділ «Lemmy»</string>
@@ -987,12 +914,6 @@
     <string name="upload_image_failed">Неможливо надіслати зображення</string>
     <string name="search_comments">Пошук коментарів</string>
     <string name="please_wait_image_is_uploading">Зображення все ще завантажується. Будь ласка, зачекайте.</string>
-    <string name="error_fetch_trending_search">Не вдалося отримати тенденції пошуку.
-\nНатисніть, щоб повторити.</string>
-    <string name="error_parse_trending_search">Не вдалося розібрати тенденції пошуку.
-\nНатисніть, щоб повторити.</string>
-    <string name="no_trending_search">Не знайдено тенденцій пошуку.
-\nНатисніть, щоб повторити.</string>
     <string name="wiki_activity_label">Вікі</string>
     <string name="settings_post_details_title">Відомості дописів</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Відокремлювати дописи і коментарі в портретному режимі</string>
@@ -1004,8 +925,6 @@
     <string name="discard_dialog_button">Скасувати зміни</string>
     <string name="error_loading_wiki">Помилка завантаження вікі</string>
     <string name="no_wiki">Ця спільнота не має вікі-сторінки</string>
-    <string name="material_you_notification_title">Застосування Material You</string>
-    <string name="action_go_to_wiki">Перейти до Вікі</string>
     <string name="action_playback_speed">Швидкість відтворення</string>
     <string name="about">Про</string>
     <string name="settings_link_handler_title">Обробник посилань</string>
@@ -1055,39 +974,17 @@
     <string name="app_lock_timeout_6_hours">6 годин</string>
     <string name="app_lock_timeout_12_hours">12 годин</string>
     <string name="app_lock_timeout_24_hours">24 години</string>
-    <string name="edit_profile_activity_label">Змінити профіль</string>
     <string name="action_contact_mods">Написати модераторам</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Зберігати НБДР-медіа в інше місце</string>
     <string name="settings_nsfw_download_location_title">Місце завантаження НБДР</string>
     <string name="fetch_streamable_video_failed">Не вдалося отримати потоковий відеозапис</string>
     <!-- EditProfileService Notification -->
-    <string name="submit_change_avatar">Надіслати змінену аватарку</string>
-    <string name="submit_change_banner">Надіслати змінений банер</string>
-    <string name="submit_save_profile">Зберегти профіль</string>
     <!-- EditProfileActivity -->
-    <string name="action_edit_profile">Змінити профіль</string>
-    <string name="remove_avatar">Вилучити аватарку</string>
-    <string name="remove_banner">Вилучити банер</string>
     <string name="display_name_text">Відображуване ім\'я</string>
-    <string name="display_name_hint">Показувати на Вашій сторінці профілю</string>
-    <string name="display_name_description">Це буде відображатися переглядачам Вашої сторінки профілю і не змінює Вашого імені користувача.</string>
-    <string name="about_you_text">Про себе</string>
-    <string name="about_you_hint">Трохи опишіть себе</string>
-    <string name="message_remove_avatar_success">Аватарку вилучено успішно</string>
-    <string name="message_remove_avatar_failed">Не вдалося вилучити аватарку %s</string>
-    <string name="message_remove_banner_success">Банер вилучено успішно</string>
-    <string name="message_remove_banner_failed">Не вдалося вилучити банер %s</string>
-    <string name="message_change_avatar_success">Аватарку змінено успішно</string>
-    <string name="message_change_avatar_failed">Не вдалося змінити аватарку %s</string>
-    <string name="message_change_banner_success">Банер змінено успішно</string>
-    <string name="message_change_banner_failed">Не вдалося змінити банер %s</string>
-    <string name="message_save_profile_success">Профіль змінено успішно</string>
-    <string name="message_save_profile_failed">Не вдалося змінити профіль %s</string>
     <string name="post_poll_activity_label">Опитування</string>
     <string name="action_open_external_browser">Відкрити в оглядачі</string>
     <string name="voting_length">Тривалість голосування: %1$d днів</string>
     <string name="two_options_required">Хороше опитування потребує два або більше варіантів!</string>
-    <string name="bottom_sheet_post_poll">Опитування</string>
     <string name="no_activity_found_for_external_browser">Нема програми, яка може обробити дію відкривання в зовнішньому оглядачі</string>
     <string name="settings_require_authentication_to_show_accounts">Вимагати автентифікацію, щоб показати облікові записи</string>
     <string name="settings_custom_font_family_title">Власне сімейство шрифтів</string>
@@ -1098,7 +995,6 @@
     <string name="settings_show_fewer_toolbar_options_threshold_title">Показувати менше параметрів панелі засобів, починаючи з</string>
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Рівень %1$d</string>
     <string name="settings_show_author_avatar_title">Показувати аватарку автора</string>
-    <string name="settings_reddit_user_agreement_title">Угода користувача Lemmy</string>
     <string name="settings_always_show_child_comment_count_title">Завжди показувати кількість дочірніх коментарів</string>
     <string name="settings_hide_upvote_ratio_title">Ховати голоси вгору</string>
     <string name="settings_miscellaneous_dangerous_group_title">Небезпечно</string>
@@ -1111,10 +1007,6 @@
     <string name="unable_to_copy_font_file">Не вдалося скопіювати власний шрифт</string>
     <string name="reddit_gallery_item_caption_hint">Заголовок (не більше 180 знаків)</string>
     <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="user_agreement_dialog_title">Угода користувача</string>
-    <string name="user_agreement_message">Перед входом Вам потрібно погодитися з Умовами користувача Reddit (%1$s) та Політикою приватності Infinity for Reddit (%2$s).</string>
-    <string name="agree">Погоджуюся</string>
-    <string name="do_not_agree">Не погоджуюся</string>
     <string name="option_1_hint">Варіант 1 (обовʼязково)</string>
     <string name="option_2_hint">Варіант 2 (обовʼязково)</string>
     <string name="option_3_hint">Варіант 3</string>
@@ -1124,7 +1016,6 @@
     <string name="not_a_valid_number">Неправильне число</string>
     <string name="comment_count_detail">%1$,d коментарів</string>
     <string name="user_2fa_token">Токен 2FA (якщо є)</string>
-    <string name="history_activity_label">Історія</string>
     <string name="action_block_user">Заблокувати користувача</string>
     <string name="sort_time_6hours">6 годин</string>
     <string name="send_report">Надіслати скаргу</string>
@@ -1144,9 +1035,8 @@
     <string name="unblock_community_success">Спільноту розблоковано!</string>
     <string name="unblock_user_success">Розблоковано</string>
     <string name="action_unblock_user">Розблокувати користувача</string>
-    <string name="action_create_github_issue">Створити задачу на Codeberg</string>
+    <string name="action_create_github_issue">Створити задачу на GitHub</string>
     <string name="action_more_options">Більше налаштувань</string>
-    <string name="history">Історія</string>
     <string name="user_username">Ім\'я користувача або email</string>
     <string name="upload_image">Завантажити зображення</string>
     <string name="settings_hide_community_and_user_instance">Ховати спільноту і сервер користувача</string>
@@ -1172,16 +1062,13 @@
     <string name="sort_time_9months">9 місяців</string>
     <string name="report_post">Поскаржитися на допис</string>
     <string name="unblock_user_failed">Не вдалося розблокувати користувача</string>
-    <string name="blocked_users">Заблоковані користувачі</string>
     <string name="replies">Відповіді</string>
     <string name="no_more_posts">Більше немає дописів</string>
-    <string name="not_implemented">Функцію ще не реалізовано :(</string>
     <string name="use_circular_fab">Кругла плаваюча кнопка дії</string>
     <string name="user_login">Вхід</string>
     <string name="load_more_posts_failed">Не вдалося завантажити більше дописів.
 \nНатисніть, щоб повторити.</string>
     <string name="blocks">Заблоковане</string>
-    <string name="blocked_communities">Заблоковані спільноти</string>
     <string name="username_cannot_be_empty">Ім\'я користувача не може бути порожнім.</string>
     <string name="instance_cannot_be_empty">Сервер не може бути порожнім.</string>
     <string name="block_community">Заблокувати спільноту
@@ -1195,11 +1082,8 @@
     <string name="separate_down_and_up_votes">Розділяти голоси вгору і вниз</string>
     <string name="settings_show_statistics">Показувати статистику</string>
     <string name="settings_category_community_and_user_pages_title">Сторінки спільнот і користувачів</string>
-    <string name="settings_show_post_and_comment_score">Показувати оцінки дописів і коментарів</string>
     <string name="instance_info">Про сервер</string>
-    <string name="instance_url">URL сервера</string>
     <string name="anonymous_account_instance">Сервер анонімного облікового запису</string>
-    <string name="instance_url_hint">URL вибраного Вами сервера Lemmy (з https:// або без нього)</string>
     <string name="moderators">Модератори</string>
     <string name="handle_link">Обробка посилань</string>
     <string name="community_number_detail">%1$,d спільнот</string>
@@ -1211,32 +1095,14 @@
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="share_links_on_your_local_instance">Ділитися посиланнями на своєму локальному сервері</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Ділитися посиланнями на своєму локальному сервері, а не на оригінальному сервері створення.</string>
-    <string name="icon_original_label">Оригінальний значок</string>
     <string name="settings_credits_new_icon_summary">Автор: David Gerla</string>
     <string name="settings_credits_new_icon">Новий значок (Cosmic Lemmy)</string>
     <string name="customize_comment_filter_activity_label">Налаштувати фільтр коментарів</string>
-    <string name="continue_to_app">Продовжити у додатку</string>
     <string name="confirm_delete_all_recent_searches">Ви впевнені, що хочете видалити всі нещодавні пошукові запити\?</string>
-    <string name="monthly">Щомісяця</string>
-    <string name="weekly">Щотижня</string>
-    <string name="connect_to_billing_system_failed">Не вдалося підключитися до платіжної системи</string>
-    <string name="load_subscription_options">Завантажити варіанти підписки</string>
     <string name="confirm">Підтвердити</string>
     <string name="apply_to">Застосувати до</string>
     <string name="excludes_strings_hint">Виключати ключові слова (слово1,слово2)</string>
     <string name="duplicate_comment_filter_dialog_message">Перезаписати його\?</string>
-    <string name="billing_error_billing_unavailable">Платіжна служба недоступна на пристрої.</string>
-    <string name="restore_subscription_purchase_details">Уже оплатили підписку\?</string>
-    <string name="subscription_activity_label">Підписка</string>
-    <string name="billing_error_developer_error">Розробник припустився деяких помилок. Ви не винні.</string>
-    <string name="billing_error_error">Критична помилка під час дії API.</string>
-    <string name="billing_error_item_already_owned">Покупка не вдалося, оскільки товар уже є власністю.</string>
-    <string name="billing_error_item_unavailable">Товар недоступний для покупки.</string>
-    <string name="billing_error_service_disconnected">Застосунок не підключений до служби Play Store через бібліотеку платежів Google Play.</string>
-    <string name="billing_error_service_unavailable">Послуга наразі недоступна.</string>
-    <string name="acknowledge_purchase_failed">Не вдається підтвердити покупку</string>
-    <string name="connecting_to_billing_system">Підключення до платіжної системи. Будь ласка, зачекайте.</string>
-    <string name="thank_you_for_subscription">Дякуємо за підписку</string>
     <string name="theme_item_read_post_filled_card_view_background_color">Колір тла прочитаних дописів вигляду заповненої картки</string>
     <string name="post_filter_usage_embedded_subreddit_all">Усі спільноти</string>
     <string name="post_filter_usage_embedded_multireddit_all">Усі мультиспільноти</string>
@@ -1246,43 +1112,18 @@
     <string name="comment_filter_requires_a_name">Яка назва для цього фільтру коментарів\?</string>
     <string name="duplicate_comment_filter_dialog_title">«%1$s» вже існує</string>
     <string name="comment_filter_usage_embedded_more_count">і ще %1$d</string>
-    <string name="restore_subscription_purchase">Відновити придбання підписки</string>
-    <string name="important_info_title">Увійдіть повторно у свій обліковий запис</string>
     <string name="comment_filter_preference_activity_label">Фільтр коментарів</string>
     <string name="action_add_to_home_screen">Додати на головний екран</string>
     <string name="settings_comment_filter_title">Фільтр коментарів</string>
     <string name="post_layout_card_3">Картковий вигляд 3</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Задіяно до: Тло прочитаних дописів вигляду заповненої картки</string>
     <string name="post_filter_usage_embedded_user_all">Усі користувачі</string>
-    <string name="yearly">Щороку</string>
-    <string name="billing_error_feature_not_supported">Play Store на цьому пристрої не підтримує потрібної функції.</string>
-    <string name="billing_error_network_error">Під час операції сталася помилка мережі.</string>
     <string name="theme_item_filled_card_view_background_color">Колір тла вигляду заповненої картки</string>
     <string name="theme_item_filled_card_view_background_color_detail">Задіяно до: Тло дописів вигляду заповненої картки, деякі поля вводу тексту</string>
-    <string name="billing_error_user_canceled">Користувач скасував транзакцію.</string>
-    <string name="acknowledging_subscription">Підтвердження Вашої підписки. Будь ласка, зачекайте.</string>
     <string name="comment_filter_applied_to_all_subreddits">Задіяно до всіх спільнот</string>
-    <string name="acknowledgement_purchase_failed_description">На жаль, під час підтвердження покупки сталася помилка. Якщо ця проблема не зникне протягом трьох днів, Ви автоматично отримаєте відшкодування.
-\nНе хвилюйтеся, Ви все ще можете користуватися Infinity for Reddit.</string>
-    <string name="welcome_to_infinity">Ласкаво просимо до Infinity for Reddit — Вашого доступу до абсолютно нового виміру перегляду Reddit!</string>
-    <string name="important_info">Infinity for Reddit з підпискою використовує новий ключ API від Reddit. Вам потрібно повторно ввійти, щоб продовжити користуватися застосунком.
-\n
-\nЩоб знову увійти в Reddit, використовуючи той самий обліковий запис, просто відкрийте шторку переходів, торкніться заголовка свого облікового запису та виберіть «Додати обліковий запис». Інакше Infinity може взагалі не завантажувати дописи. Вибачте за незручності.</string>
-    <string name="subscription_prompt">Перш ніж Ви поринете в незліченні можливості, які пропонує цей застосунок, я хочу зробити відверту і прозору заяву щодо суттєвих змін, які я впровадив, щоб забезпечити Вам найкраще обслуговування.
-\n
-\nВідтепер для доступу до Reddit API в Infinity for Reddit Вам знадобиться місячна підписка — і це тому, що з 1 липня 2023 року Reddit почав стягувати плату за доступ до API.
-\n
-\nУсі рівні працюють однаково. Якщо хочете підтримати Infinity, можете підписатися на вищий рівень. Більшість грошей з найнижчого рівня йде на Reddit.</string>
     <string name="settings_credits_original_app_description">"Infinity створив редитор u/Hostilenemy "</string>
     <string name="original_app">Оригінальний застосунок для Reddit</string>
-    <string name="the_url_of_you_prefered_lemmy_instance_with_or_without_the_https_prefix">URL вибраного Вами сервера Lemmy (з https:// або без нього)</string>
-    <string name="subscription_plan_description_monthly_499">Золота — ідеальний вибір!</string>
-    <string name="subscription_plan_description_monthly_399">Срібна</string>
-    <string name="subscription_plan_description_monthly_899">Діамантова</string>
-    <string name="subscription_plan_description_monthly_999">Infinity</string>
-    <string name="subscription_plan_description_monthly">Бронзова</string>
-    <string name="subscription_plan_description_monthly_699">Платинова</string>
-    <string name="token_expired_message">"Термін дії токена закінчився. Оскільки Eternity не зберігає Ваш пароль, Вам потрібно повторно ввійти вручну! "</string>
+    <string name="token_expired_message">"Термін дії токена закінчився. Оскільки Continuity не зберігає Ваш пароль, Вам потрібно повторно ввійти вручну! "</string>
     <string name="token_expired">Токен недійсний</string>
     <string name="sort_new_comments">Нові коментарі</string>
     <string name="sort_most_comments">Найбільше коментарів</string>

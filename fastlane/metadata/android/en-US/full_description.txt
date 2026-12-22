@@ -1,11 +1,9 @@
-<h1>Eternity</h1>
-<p>A client for Lemmy, specifically designed for Android and written in Java. This project is a fork of the Infinity for
-    Reddit project, and it is currently in the early stages of development. As such, expect many unfinished features and
-    potential bugs!</p>
+<h1>Continuity</h1>
+<p>A native Android client for Lemmy, based on Eternity, which was made from Infinity for Reddit. It is in alpha:
+    expect rough edges, and please report what you find at
+    <a href="https://github.com/hyperstown/continuity/issues">github.com/hyperstown/continuity</a>.</p>
 
 <h2>Features</h2>
-<p>Eternity is currently in the early stages of development. Expect many
-    unfinished features and bugs!</p>
 <h3>Browsing Lemmy</h3>
 <ul>
     <li>Explore various feeds (Subscribed/Local/All) and communities</li>

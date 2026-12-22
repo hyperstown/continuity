@@ -36,6 +36,16 @@ public class CreditsPreferenceFragment extends CustomFontPreferenceFragmentCompa
         Preference lockScreenPreference = findPreference(SharedPreferencesUtils.LOCK_SCREEN_ANIMATION);
         Preference originalAppPreference = findPreference(SharedPreferencesUtils.ORIGINAL_APP);
 
+        Preference eternityPreference = findPreference(SharedPreferencesUtils.ETERNITY_APP);
+        if (eternityPreference != null) {
+            eternityPreference.setOnPreferenceClickListener(preference -> {
+                Intent intent = new Intent(activity, LinkResolverActivity.class);
+                intent.setData(Uri.parse("https://codeberg.org/Bazsalanszky/Eternity"));
+                startActivity(intent);
+                return true;
+            });
+        }
+
         if (originalAppPreference != null) {
             originalAppPreference.setOnPreferenceClickListener(preference -> {
                 Intent intent = new Intent(activity, LinkResolverActivity.class);

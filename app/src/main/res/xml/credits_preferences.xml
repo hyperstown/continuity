@@ -4,6 +4,11 @@
 
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
+        android:key="eternity_app"
+        app:title="@string/settings_credits_eternity_title"
+        android:summary="@string/settings_credits_eternity_summary" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         android:key="original_app"
         app:title="@string/original_app"
         android:summary="@string/settings_credits_original_app_description" />

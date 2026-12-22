@@ -55,8 +55,6 @@
     <string name="action_delete_post">"글 삭제"</string>
     <string name="action_mark_nsfw">"NSFW 표기"</string>
     <string name="action_unmark_nsfw">"NSFW 표기 해제"</string>
-    <string name="action_mark_spoiler">"스포일러 표기"</string>
-    <string name="action_unmark_spoiler">"스포일러 표기 해제"</string>
     <string name="action_change_post_layout">"글 레이아웃 변경"</string>
     <string name="action_save">"저장"</string>
     <string name="action_edit_multi_reddit">"멀티레딧 편집"</string>
@@ -64,13 +62,8 @@
     <string name="action_share">"공유"</string>
     <string name="action_preview">"미리 보기"</string>
     <string name="action_report">"신고"</string>
-    <string name="action_see_removed">"삭제된 항목 보기"</string>
     <string name="action_set_wallpaper">"배경화면으로 설정"</string>
     <string name="action_send_private_message">"개인 메시지 보내기"</string>
-    <string name="parse_json_response_error">"JSON 답변을 파싱하는데 오류가 발생했습니다"</string>
-    <string name="retrieve_token_error">"토큰을 가져오는데 실패했습니다"</string>
-    <string name="something_went_wrong">"문제가 생겼습니다. 나중에 다시 시도하세요."</string>
-    <string name="access_denied">"접근 금지됨"</string>
     <string name="parse_user_info_error">"사용자 정보를 파싱하는데 오류가 발생했습니다"</string>
     <string name="no_system_webview_error">"시스템의 웹뷰를 여는데 오류가 발생했습니다"</string>
     <string name="error_loading_image_tap_to_retry">"사진을 로드하는데 오류가 발생했습니다. 재시도하려면 탭하세요."</string>
@@ -98,9 +91,6 @@
 재시도하려면 탭하세요."</string>
     <string name="no_messages">"비어 있음"</string>
     <string name="nsfw">"NSFW"</string>
-    <string name="cakeday_info">"케이크날:
-%1$s"</string>
-    <string name="since">"가입:"</string>
     <string name="profile">"프로필"</string>
     <string name="subscriptions">"구독"</string>
     <string name="multi_reddit">"멀티레딧"</string>
@@ -116,10 +106,8 @@
     <string name="subscribers_number_detail">"구독자 수: %1$d"</string>
 
     <!-- Fuzzy -->
-    <string name="online_subscribers_number_detail">"온라인: %1$d"</string>
     <string name="cannot_fetch_user_info">"사용자 정보 불러올 수 없음"</string>
     <string name="cannot_fetch_sidebar">"사이드바 불러올 수 없음"</string>
-    <string name="cannot_fetch_multireddit">"멀티레딧 불러올 수 없음"</string>
     <string name="subscribe">"구독하기"</string>
     <string name="unsubscribe">"구독 해제하기"</string>
     <string name="subscribed">"구독됨"</string>
@@ -133,8 +121,6 @@
     <string name="unfollowed">"언팔로우됨"</string>
     <string name="unfollow_failed">"언팔로우 실패"</string>
     <string name="content_description_banner_imageview">"서브레딧 배너 사진"</string>
-    <string name="app_label">"인피니티"</string>
-    <string name="search_hint">"아무거나 검색"</string>
     <string name="no_posts_no_lazy_mode">"글 없음"</string>
     <string name="lazy_mode_start">"게으른 모드는 %1$.1fs 이후 시작됩니다"</string>
     <string name="lazy_mode_stop">"게으른 모드 중지됨"</string>
@@ -144,14 +130,10 @@
     <string name="send_comment_success">"댓글 전송됨"</string>
     <string name="send_comment_failed">"이 댓글을 전송할 수 없습니다"</string>
     <string name="send_message_username_hint">"사용자"</string>
-    <string name="send_message_subject_hint">"제목 (최대 100자)"</string>
     <string name="send_message_content_hint">"메시지"</string>
     <string name="reply_message_failed">"이 메시지에 답변할 수 없습니다"</string>
-    <string name="error_getting_message">"이 메시지를 불러오는데 오류가 발생했습니다"</string>
     <string name="message_username_required">"누구에게 이 메시지를 전송할까요?"</string>
-    <string name="message_subject_required">"메시지는 제목을 필요로 합니다"</string>
     <string name="message_content_required">"메시지는 내용을 필요로 합니다"</string>
-    <string name="sending_message">"전송 중"</string>
     <string name="send_message_success">"메시지 전송됨"</string>
     <string name="send_message_failed">"이 메시지를 전송할 수 없습니다"</string>
 
@@ -183,9 +165,6 @@
     <string name="error_getting_video">"둥영상을 불러오는데 오류가 발생했습니다"</string>
     <string name="no_camera_available">"사용 가능한 카메라 어플이 없습니다"</string>
     <string name="error_creating_temp_file">"임시 파일을 생성하는데 오류가 발생했습니다"</string>
-    <string name="video_is_processing">"둥영상을 처리중입니다. 잠시만 기다려주세요."</string>
-    <string name="image_is_processing">"사진을 처리중입니다. 잠시만 기다려주세요."</string>
-    <string name="gif_is_processing">"Gif를 처리중입니다. 잠시만 기다려주세요."</string>
     <string name="spoiler">"스포일러"</string>
 
     <!-- Fuzzy -->
@@ -197,17 +176,11 @@
     <string name="sort_best">"최고"</string>
     <string name="sort_hot">"인기"</string>
     <string name="sort_new">"신규"</string>
-    <string name="sort_random">"랜덤"</string>
-    <string name="sort_rising">"상승세"</string>
     <string name="sort_top">"톱"</string>
     <string name="sort_controversial">"논쟁성"</string>
     <string name="sort_relevance">"관련성"</string>
-    <string name="sort_comments">"댓글들"</string>
     <string name="sort_activity">"활성"</string>
-    <string name="sort_confidence">"확신성"</string>
     <string name="sort_old">"예전"</string>
-    <string name="sort_qa">"QA"</string>
-    <string name="sort_live">"실시간"</string>
     <string name="sort_time_hour">"시간"</string>
     <string name="sort_time_day">"일"</string>
     <string name="sort_time_week">"주"</string>
@@ -245,19 +218,13 @@
     <string name="post_hide_success">"글 숨겨짐"</string>
     <string name="post_hide_failed">"글을 숨길 수 없습니다"</string>
     <string name="post_unhide_success">"글 숨김 해제됨"</string>
-    <string name="thing_favorite_failed">"즐겨찾기 설정 실패"</string>
-    <string name="thing_unfavorite_failed">"즐겨찾기 해제 실패"</string>
     <string name="post_unhide_failed">"글을 숨김 해제할 수 없습니다"</string>
     <string name="delete_this_post">"이 글 삭제"</string>
     <string name="delete_this_comment">"이 댓글 삭제"</string>
     <string name="are_you_sure">"정말로 실행할까요?"</string>
     <string name="edit">"편집"</string>
     <string name="delete">"삭제"</string>
-    <string name="see_removed_comment">"삭제된 댓글 보기"</string>
-    <string name="fetching_removed_comment">"삭제된 댓글 가져오는 중"</string>
     <string name="show_removed_comment_failed">"삭제된 댓글을 찾을 수 없습니다"</string>
-    <string name="fetching_removed_post">"삭제된 글 가져오는 중"</string>
-    <string name="show_removed_post_failed">"삭제된 글을 찾을 수 없습니다"</string>
     <string name="cancel">"취소"</string>
     <string name="ok">"확인"</string>
     <string name="edit_success">"성공적으로 편집"</string>
@@ -267,14 +234,8 @@
     <string name="mark_nsfw_failed">"NSFW 표기 실패"</string>
     <string name="unmark_nsfw_success">"성공적으로 NSFW 표기 해제"</string>
     <string name="unmark_nsfw_failed">"NSFW 표기 해제 실패"</string>
-    <string name="mark_spoiler_success">"성공적으로 스포일러 표기"</string>
-    <string name="mark_spoiler_failed">"스포일러 표기 실패"</string>
-    <string name="unmark_spoiler_success">"성공적으로 스포일러 표기 해제"</string>
-    <string name="unmark_spoiler_failed">"스포일러 표기 해제 실패"</string>
     <string name="only_allow_64_chars">"64자 이하로만 허용"</string>
     <string name="view_all_comments">"여기를 눌러 모든 댓글을 확인하세요"</string>
-    <string name="notification_summary_account">"계정"</string>
-    <string name="notification_summary_message">"새로운 메시지"</string>
 
     <!-- Fuzzy -->
     <string name="notification_new_messages">"%1$d 개의 새 메세지"</string>
@@ -339,12 +300,6 @@
     <string name="settings_credits_best_rocket_icon_title">"로켓 아이콘"</string>
     <string name="settings_open_source_title">"오픈 소스"</string>
     <string name="settings_open_source_summary">"어플을 좋아한다면 깃허브에서 별표하세요"</string>
-    <string name="settings_rate_title">"구글 플레이에서 리뷰"</string>
-    <string name="settings_rate_summary">"별표 5점을 주신다면 감사하겠습니다"</string>
-    <string name="settings_email_title">"이메일"</string>
-    <string name="settings_email_summary">"docilealligator.app@gmail.com"</string>
-    <string name="settings_reddit_account_title">"레딧 계정"</string>
-    <string name="settings_reddit_account_summary">"u/Hostilenemy"</string>
     <string name="settings_share_title">"공유"</string>
     <string name="settings_version_summary">"버전 %s"</string>
     <string name="settings_customize_light_theme_title">"라이트 테마"</string>
@@ -355,7 +310,6 @@
     <string name="settings_delete_all_users_data_in_database_title">"데이터베이스의 모든 사용자 삭제"</string>
     <string name="settings_reset_all_settings_title">"모든 설정 초기화"</string>
     <string name="share">"공유"</string>
-    <string name="no_email_client">"이메일 클라이언트 찾을 수 없음"</string>
     <string name="no_app">"사용 가능한 어플 없음"</string>
     <string name="comment_saved_success">"댓글 저장됨"</string>
     <string name="comment_saved_failed">"댓글 저장 실패"</string>
@@ -410,13 +364,9 @@
     <string name="multi_reddit_name_hint">"이름 (최대 50자)"</string>
     <string name="multi_reddit_description_hint">"설명"</string>
     <string name="no_multi_reddit_name">"이름이 무엇인가요?"</string>
-    <string name="create_multi_reddit_failed">"이 멀티레딧을 생성할 수 없음"</string>
-    <string name="duplicate_multi_reddit">"이 멀티레딧은 이미 존재합니다"</string>
-    <string name="edit_multi_reddit_failed">"이 멀티레딧을 편집할 수 없음"</string>
 
     <!-- Fuzzy -->
     <string name="delete_multi_reddit_success">"성공적으로 삭제"</string>
-    <string name="delete_multi_reddit_failed">"삭제 실패"</string>
     <string name="delete_multi_reddit_dialog_message">"정말로 삭제할까요?"</string>
     <string name="enable_nsfw">"NSFW 활성화"</string>
     <string name="disable_nsfw">"NSFW 비활성화"</string>

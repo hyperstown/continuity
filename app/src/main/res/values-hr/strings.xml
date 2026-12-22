@@ -50,8 +50,6 @@
     <string name="action_delete_post">Obriši objavu</string>
     <string name="action_mark_nsfw">Označi kao NSFW</string>
     <string name="action_unmark_nsfw">Odznači kao NSFW</string>
-    <string name="action_mark_spoiler">Označi kao Spojler</string>
-    <string name="action_unmark_spoiler">Odznači kao Spojler</string>
     <string name="action_change_post_layout">Promijeni raspored objave</string>
     <string name="action_save">Spremi</string>
     <string name="action_edit_multi_reddit">Uredi multireddit</string>
@@ -59,13 +57,8 @@
     <string name="action_share">Podijeli</string>
     <string name="action_preview">Pregledaj</string>
     <string name="action_report">Prijavi</string>
-    <string name="action_see_removed">Vidi uklonjeno</string>
     <string name="action_set_wallpaper">Postavi kao pozadinu zaslona</string>
     <string name="action_send_private_message">Pošalji privatnu poruku</string>
-    <string name="parse_json_response_error">Došlo je do pogreške prilikom raščlanjivanja JSON odgovora</string>
-    <string name="retrieve_token_error">Pogreška pri dohvaćanju tokena</string>
-    <string name="something_went_wrong">Nešto je pošlo po zlu. Pokušajte ponovno kasnije.</string>
-    <string name="access_denied">Pristup odbijen</string>
     <string name="parse_user_info_error">Došlo je do pogreške prilikom rasčlanjivanja korisničkih podataka</string>
     <string name="no_system_webview_error">Pogreška pri otvaranju Sistemskog WebViewa</string>
     <string name="error_loading_image_tap_to_retry">Pogreška pri učitavanju slike. Dodirnite za ponovni pokušaj.</string>
@@ -95,9 +88,6 @@
 \nDodirnite za ponovni pokušaj.</string>
     <string name="no_messages">Prazno</string>
     <string name="nsfw">NSFW</string>
-    <string name="cakeday_info">Cake dan:
-\n%1$s</string>
-    <string name="since">Od:</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Pretplate</string>
     <string name="multi_reddit">Multireddit</string>
@@ -110,11 +100,9 @@
     <string name="gilded">Pozlaćeno</string>
     <string name="settings">Postavke</string>
     <string name="subscribers_number_detail">Pretplatnika: %1$,d</string>
-    <string name="online_subscribers_number_detail">Na mreži: %1$,d</string>
     <string name="cannot_fetch_community_info">Nije moguće dohvatiti informacije o podredditu</string>
     <string name="cannot_fetch_user_info">Nije moguće dohvatiti informacije o korisniku</string>
     <string name="cannot_fetch_sidebar">Nije moguće dohvatiti sidebar</string>
-    <string name="cannot_fetch_multireddit">Nije moguće dohvatiti informacije o multiredditu</string>
     <string name="subscribe">Pretplati se</string>
     <string name="unsubscribe">Otkaži pretplatu</string>
     <string name="subscribed">Pretplaćen/a</string>
@@ -128,8 +116,6 @@
     <string name="unfollowed">Odpraćeno</string>
     <string name="unfollow_failed">Odpraćenje nije uspjelo</string>
     <string name="content_description_banner_imageview">Slika podreddita</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Pretražite nešto</string>
     <string name="no_posts_no_lazy_mode">Nema dostupnih objava</string>
     <string name="lazy_mode_start">Mod za lijenčine počinje za %1$.1fs</string>
     <string name="lazy_mode_stop">Mod za lijenčine zaustavljen</string>
@@ -139,14 +125,10 @@
     <string name="send_comment_success">Komentar poslan</string>
     <string name="send_comment_failed">Komentar nije poslan</string>
     <string name="send_message_username_hint">Korisnik</string>
-    <string name="send_message_subject_hint">Naslov (max. 100 znakova)</string>
     <string name="send_message_content_hint">Poruka</string>
     <string name="reply_message_failed">Odgovor na poruku nije uspio</string>
-    <string name="error_getting_message">Pogreška pri dobivanju poruke</string>
     <string name="message_username_required">Hej, kome želite poslati ovu poruku\?</string>
-    <string name="message_subject_required">Vaša poruka bi trebala imati naslov</string>
     <string name="message_content_required">Morate nešto reći primatelju</string>
-    <string name="sending_message">Slanje</string>
     <string name="send_message_success">Poruka poslana</string>
     <string name="send_message_failed">Slanje nije uspjelo</string>
     <string name="select_a_community">Molim prvo odaberite podreddit</string>
@@ -180,9 +162,6 @@
     <string name="error_getting_video">Pogreška pri dohvaćanju videozapisa</string>
     <string name="no_camera_available">Nema dostupne aplikacije kamere</string>
     <string name="error_creating_temp_file">Pogreška pri stvaranju temp datoteke</string>
-    <string name="video_is_processing">Obrada fotografije. Molim pričekajte.</string>
-    <string name="image_is_processing">Obrada slike. Molim pričekajte.</string>
-    <string name="gif_is_processing">Obrada gif-a. Molim pričekajte.</string>
     <string name="spoiler">Spojler</string>
     <string name="no_rule">Nema pravila</string>
     <string name="error_loading_rules">Pogreška pri učitavanju pravila.
@@ -193,17 +172,11 @@
     <string name="sort_best">Najbolje</string>
     <string name="sort_hot">Goruće</string>
     <string name="sort_new">Novo</string>
-    <string name="sort_random">Nasumično</string>
-    <string name="sort_rising">Rastuće</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Kontroverzno</string>
     <string name="sort_relevance">Značaj</string>
-    <string name="sort_comments">Komentari</string>
     <string name="sort_activity">Aktivnost</string>
-    <string name="sort_confidence">Smjelost</string>
     <string name="sort_old">Staro</string>
-    <string name="sort_qa">Q&amp;A</string>
-    <string name="sort_live">Uživo</string>
     <string name="sort_time_hour">Sat</string>
     <string name="sort_time_day">Dan</string>
     <string name="sort_time_week">Tjedan</string>
@@ -241,19 +214,13 @@
     <string name="post_hide_success">Objava skrivena</string>
     <string name="post_hide_failed">Nije moguće sakriti objavu</string>
     <string name="post_unhide_success">Objava ponovno prikazana</string>
-    <string name="thing_favorite_failed">Dodavanje u Omiljeno nije uspjelo</string>
-    <string name="thing_unfavorite_failed">Uklanjanje iz Omiljenog nije uspjelo</string>
     <string name="post_unhide_failed">Nije moguće ponovno prikazati objavu</string>
     <string name="delete_this_post">Obriši objavu</string>
     <string name="delete_this_comment">Obriši komentar</string>
     <string name="are_you_sure">Jeste li sigurni\?</string>
     <string name="edit">Uredi</string>
     <string name="delete">Obriši</string>
-    <string name="see_removed_comment">Vidi uklonjeni komentar</string>
-    <string name="fetching_removed_comment">Dohvaćanje uklonjenog komentara</string>
     <string name="show_removed_comment_failed">Nismo uspjeli pronaći uklonjeni komentar</string>
-    <string name="fetching_removed_post">Dohvaćanje uklonjene objave</string>
-    <string name="show_removed_post_failed">Nismo uspjeli pronaći uklonjenu objavu</string>
     <string name="cancel">Otkaži</string>
     <string name="ok">U redu</string>
     <!-- Fuzzy -->
@@ -267,17 +234,10 @@
     <string name="unmark_nsfw_success">Uspješno odznačeno kao NSFW</string>
     <string name="unmark_nsfw_failed">Odznačavanje kao NSFW nije uspjelo</string>
     <!-- Fuzzy -->
-    <string name="mark_spoiler_success">Uspješno označeno kao Spojler</string>
-    <string name="mark_spoiler_failed">Označavanje kao Spojler nije uspjelo</string>
     <!-- Fuzzy -->
-    <string name="unmark_spoiler_success">Uspješno odznačeno kao Spojler</string>
-    <string name="unmark_spoiler_failed">Odznačavanje kao Spojler nije uspjelo</string>
     <!-- Fuzzy -->
     <string name="only_allow_64_chars">Dopusti manje od 64 znaka</string>
     <string name="view_all_comments">Dodirnite ovdje da biste vidjeli sve komentare</string>
-    <string name="notification_summary_account">Račun</string>
-    <string name="notification_summary_message">Nova poruka</string>
-    <string name="notification_summary_community">Podreddit</string>
     <string name="notification_new_messages">%1$d Nove/ih poruke/a</string>
     <string name="label_account">Račun</string>
     <string name="label_post">Objava</string>
@@ -371,17 +331,8 @@
     <string name="settings_credits_material_icons_title">Material ikone</string>
     <string name="settings_open_source_title">Otvoreni kod</string>
     <string name="settings_open_source_summary">Ostavite zvijezdicu na Githubu ako Vam se sviđa ova aplikacija</string>
-    <string name="settings_rate_title">Ocijenite na Google Playu</string>
-    <string name="settings_rate_summary">Bit ću presretan ako mi date ocjenu 5 zvijezdica</string>
-    <string name="settings_email_title">E-pošta</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Reddit račun</string>
-    <string name="settings_reddit_account_summary">u/Hostilenemy</string>
-    <string name="settings_community_title">Podreddit</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">Dijeljenje</string>
     <string name="settings_share_summary">Ako Vam se aplikacija sviđa, podijelite ju s drugima</string>
-    <string name="settings_version_title">Infinity For Reddit</string>
     <string name="settings_version_summary">Verzija %s</string>
     <string name="settings_category_customization_title">Prilagođavanje</string>
     <string name="settings_customize_light_theme_title">Svijetla tema</string>
@@ -419,7 +370,6 @@
     <string name="no_video_path_received">Nema staze videozapisa</string>
     <string name="cannot_handle_intent">Zahtjev za dijeljenjem nije mogao biti obrađen</string>
     <string name="share">Dijeli</string>
-    <string name="no_email_client">Nije pronađen klijent e-pošte</string>
     <string name="no_app">Nema dostupne aplikacije</string>
     <string name="comment_saved_success">Komentar je spremljen</string>
     <string name="comment_saved_failed">Nije moguće spremiti komentar</string>
@@ -443,8 +393,6 @@
     <string name="error_getting_multi_reddit_data">Pogreška pri dohvaćanju podataka multireddita</string>
     <string name="error_loading_multi_reddit_list">Nije moguće sinkronizirati multireddite</string>
     <string name="error_loading_subscriptions">Nije moguće sinkronizirati pretplate</string>
-    <string name="share_this_app">Bacite pogled na Infinity for Reddit, zakon Reddit klijent!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
     <string name="error_getting_community_name">Pogreška pri dohvaćanju imena podreddita</string>
     <string name="share_post_link">Podijeli poveznicu objave</string>
     <string name="share_image_link">Podijeli poveznicu slike</string>
@@ -471,11 +419,7 @@
     <string name="multi_reddit_description_hint">Opis</string>
     <string name="private_multi_reddit">Privatno</string>
     <string name="no_multi_reddit_name">Gdje je ime\?</string>
-    <string name="create_multi_reddit_failed">Nije moguće stvoriti ovaj multireddit</string>
-    <string name="duplicate_multi_reddit">Ovaj multireddit već postoji</string>
-    <string name="edit_multi_reddit_failed">Nije moguće urediti ovaj multireddit</string>
     <string name="delete_multi_reddit_success">Brisanje uspješno</string>
-    <string name="delete_multi_reddit_failed">Brisanje nije uspjelo</string>
     <string name="delete_multi_reddit_dialog_message">Jeste li sigurni\?</string>
     <string name="enable_nsfw">Omogući NSFW</string>
     <string name="disable_nsfw">Onemogući NSFW</string>
@@ -681,8 +625,6 @@
     <string name="delete_all_front_page_scrolled_positions_success">Brisanje svih pozicija na početnoj strani uspješno</string>
     <!-- Fuzzy -->
     <string name="reset_all_settings_success">Resertiranje svih postavki uspješno</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">r/Infinity_For_Reddit</string>
     <string name="primary_text_preview">Primarni tekst</string>
     <string name="secondary_text_preview">Sekundarni tekst</string>
     <string name="post_title_preview">Ovo je objava</string>
@@ -703,7 +645,6 @@
     <string name="report_reason_general_abusive_content">Sadrži uvredljiv sadržaj</string>
     <string name="subscribed_feed">Naslovnica</string>
     <string name="local">Popularno</string>
-    <string name="notifications">Obavijesti</string>
     <string name="messages">Poruke</string>
     <string name="message">Poruka</string>
     <string name="fetch_redgifs_video_failed">Dohvaćanje Redgifs videozapisa nije uspjelo</string>
@@ -774,7 +715,6 @@
     <!-- Fuzzy -->
     <string name="settings_data_saving_mode_info_summary">U načinu uštede podataka: Slike predpregleda su niže rezolucije. Reddit videi su niže rezolucije.</string>
     <string name="settings_translation_title">Prijevod</string>
-    <string name="settings_translation_summary">Prevedi ovu aplikaciju na POEditor-u. Hvala svim prinosnicima.</string>
     <string name="settings_credits_national_flags">Zastave država</string>
     <string name="settings_credits_national_flags_summary">Ikonu napravio Freepik na www.flaticon.com</string>
     <string name="copy_failed">Koprianje nije uspjelo</string>
@@ -815,9 +755,6 @@
     <string name="fetch_random_thing_failed">Pokušajte ponovno kasnije</string>
     <string name="downloading">Preuzimanje</string>
     <string name="settings_miscellaneous_title">Razno</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Poštuj tip sortiranja komentara preporučen na podredditu</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Tip sortiranja komentara neće biti spremljen</string>
-    <string name="settings_community_filter_category">Sakrij podreddite</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Capturing Animation</string>
     <string name="select_video_quality">Odaberi kvalitetu videa</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptična povratna informacija</string>
@@ -839,13 +776,11 @@
     <string name="multireddit_selection_activity_label">Izaberi multireddit</string>
     <string name="action_save_to_database">Spremi u bazu podataka</string>
     <string name="action_read_all_messages">Procitaj sve poruke</string>
-    <string name="action_add_to_multireddit">Dodaj u multireddit</string>
     <string name="search_only_communities_hint">Pretrazi subreddite</string>
     <string name="search_only_users_hint">Trazi korisnike</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galerija</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Onemogućite imerzivno sučelje u pejzažnom načinu</string>
-    <string name="settings_privacy_policy_title">Politika privatnosti</string>
     <string name="settings_delete_read_posts_in_database_title">Obriši sve isčitane objave u bazi podataka</string>
     <string name="settings_post_filter_title">Filter objava</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Iskljuci pregled u videima i GIF objavama</string>
@@ -896,7 +831,6 @@
     <string name="settings_hide_the_number_of_comments">Sakrij broj komentara</string>
     <string name="post_layout_gallery">Izgled galerije</string>
     <string name="post_layout_card_2">Izgled karte 2</string>
-    <string name="have_trouble_login_message">Želite li se prijaviti na drugi način\?</string>
     <string name="vote">Glasaj</string>
     <string name="action_share_link">Podjeli link</string>
     <string name="action_copy_link">Kopiraj link</string>

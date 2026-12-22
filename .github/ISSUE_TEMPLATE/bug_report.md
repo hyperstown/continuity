@@ -1,14 +1,10 @@
 ---
-
 name: "Bug Report"
 about: "Report a Bug!"
-title: " [Bug] "
-ref: "master"
-labels:
+title: "[Bug] "
+labels: ["bug"]
+---
 
-- Kind/Bug
-
---- 
 ### Description of the Issue:
 
 <!-- Provide a clear and concise description of what the issue is about. -->
@@ -34,16 +30,10 @@ labels:
 - **Version:** <!-- e.g. 1.0.0 -->
 - **Device:** <!-- e.g. Samsung Galaxy S10 -->
 - **Android Version:** <!-- e.g. Android 11 -->
-- **Installation Source:** <!-- e.g. Google Play Store, APK -->
+- **Lemmy instance:** <!-- e.g. lemmy.world -->
+- **Post or community:** <!-- a link, if the problem is with one -->
 
-### Log Files:
+### Crash report:
 
-<!-- If applicable, include log files or error messages related to this issue. -->
-
-### Additional Context:
-
-<!-- Add any other context about the problem here, such as relevant system configuration or screenshots. -->
-
-### Potential Solutions or Workarounds:
-
-<!-- If you know of any potential solutions or workarounds for this issue, please describe them here. -->
+<!-- For a crash, open Settings > Advanced > Crash Reports and choose Report on GitHub, or attach
+the file from Save to File. It holds the stack trace, app version, device model and Android version. -->

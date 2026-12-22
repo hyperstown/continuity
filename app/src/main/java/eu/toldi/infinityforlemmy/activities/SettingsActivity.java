@@ -116,6 +116,8 @@ public class SettingsActivity extends BaseActivity implements
         }
 
         getSupportFragmentManager().addOnBackStackChangedListener(() -> {
+            // A list that was scrolled down leaves the toolbar hidden, and with it the actions of the next screen.
+            binding.appbarLayoutSettingsActivity.setExpanded(true);
             Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.frame_layout_settings_activity);
             if (fragment instanceof AboutPreferenceFragment) {
                 setTitle(R.string.settings_about_master_title);

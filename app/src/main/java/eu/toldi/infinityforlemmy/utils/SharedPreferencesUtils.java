@@ -22,10 +22,7 @@ public class SharedPreferencesUtils {
     public static final String BEST_ROCKET_ICON_KEY = "best_rocket_icon";
     public static final String MATERIAL_ICONS_KEY = "material_icons";
     public static final String OPEN_SOURCE_KEY = "open_source";
-    public static final String RATE_KEY = "rate";
-    public static final String EMAIL_KEY = "email";
-    public static final String REDDIT_ACCOUNT_KEY = "reddit_account";
-    public static final String SUBREDDIT_KEY = "subreddit";
+    public static final String REPORT_ISSUE_KEY = "report_issue";
     public static final String SHARE_KEY = "share";
     public static final String PRIVACY_POLICY_KEY = "privacy_policy";
     public static final String VERSION_KEY = "version";
@@ -233,6 +230,7 @@ public class SharedPreferencesUtils {
     public static final String LOCK_SCREEN_ANIMATION = "lock_screen_animation";
 
     public static final String ORIGINAL_APP = "original_app";
+    public static final String ETERNITY_APP = "eternity_app";
     public static final String ENABLE_FOLD_SUPPORT = "enable_fold_support";
     public static final String LOOP_VIDEO = "loop_video";
     public static final String DEFAULT_PLAYBACK_SPEED = "default_playback_speed";

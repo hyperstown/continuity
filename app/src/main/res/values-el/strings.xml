@@ -45,8 +45,6 @@
     <string name="action_delete_post">Διαγραφή Ανάρτησης</string>
     <string name="action_mark_nsfw">"Επισήμανση NSFW"</string>
     <string name="action_unmark_nsfw">"Αφαίρεση επισήμανσης NSFW"</string>
-    <string name="action_mark_spoiler">Επισήμανση Σπόιλερ</string>
-    <string name="action_unmark_spoiler">Αφαίρεση επισήμανσης Σπόιλερ</string>
     <string name="action_change_post_layout">Αλλαγή Διάταξης Ανάρτησης</string>
     <string name="action_save">"Αποθήκευση"</string>
     <string name="action_edit_multi_reddit">Επεξεργασία Πολυκοινότητας</string>
@@ -54,13 +52,8 @@
     <string name="action_share">"Κοινή χρήση"</string>
     <string name="action_preview">"Προεπισκόπηση"</string>
     <string name="action_report">"Αναφορά"</string>
-    <string name="action_see_removed">Προβολή Διαγραμμένου</string>
     <string name="action_set_wallpaper">Ορισμός ως Ταπετσαρία</string>
     <string name="action_send_private_message">Αποστολή Προσωπικού Μηνύματος</string>
-    <string name="parse_json_response_error">"Σφάλμα κατά την ανάλυση της απόκρισης JSON"</string>
-    <string name="retrieve_token_error">Σφάλμα κατά την ανάκτηση διακριτικού</string>
-    <string name="something_went_wrong">Κάτι πήγε στραβά. Δοκίμασε αργότερα.</string>
-    <string name="access_denied">"Η πρόσβαση δεν επιτρέπεται"</string>
     <string name="parse_user_info_error">"Σφάλμα κατά την ανάλυση πληροφοριών χρήστη"</string>
     <string name="no_system_webview_error">"Σφάλμα κατα το άνοιγμα System's WebView"</string>
     <string name="error_loading_image_tap_to_retry">Σφάλμα φόρτωσης της εικόνας. Πάτα για επανάληψη.</string>
@@ -87,9 +80,6 @@
 \nΠάτα για επανάληψη.</string>
     <string name="no_messages">"Κενό"</string>
     <string name="nsfw">"NSFW"</string>
-    <string name="cakeday_info">Επέτειος:
-\n%1$s</string>
-    <string name="since">"Από:"</string>
     <string name="profile">"Προφίλ"</string>
     <string name="subscriptions">"Εγγραφές"</string>
     <string name="multi_reddit">Πολυκοινότητα</string>
@@ -101,10 +91,8 @@
     <string name="gilded">Επιχρυσωμένες</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="subscribers_number_detail">%1$,d Εγγεγραμμένοι</string>
-    <string name="online_subscribers_number_detail">"Ενεργοί: %1$,d"</string>
     <string name="cannot_fetch_user_info">"Δεν είναι δυνατή η ανάκτηση πληροφοριών χρήστη"</string>
     <string name="cannot_fetch_sidebar">"Δεν είναι δυνατή η ανάκτηση της πλευρικής μπάρας"</string>
-    <string name="cannot_fetch_multireddit">Δεν είναι δυνατή η ανάκτηση των πληροφοριών της πολυκοινότητας</string>
     <string name="subscribe">"Εγγραφή"</string>
     <string name="unsubscribe">"Απεγγραφή"</string>
     <string name="subscribed">"Εγγεγραμμένος"</string>
@@ -118,8 +106,6 @@
     <string name="unfollowed">Έγινε άρση ακολούθησης</string>
     <string name="unfollow_failed">Η Άρση Ακολούθησης Απέτυχε</string>
     <string name="content_description_banner_imageview">Εικόνα Μπάνερ Κοινότητας</string>
-    <string name="app_label">"Infinity"</string>
-    <string name="search_hint">Αναζήτησε οτιδήποτε</string>
     <string name="no_posts_no_lazy_mode">Καμία ανάρτηση διαθέσιμη</string>
     <string name="lazy_mode_start">Το Lazy Mode ξεκινάει σε %1$.1fδ</string>
     <string name="lazy_mode_stop">"Το Lazy Mode σταμάτησε"</string>
@@ -129,14 +115,10 @@
     <string name="send_comment_success">Το σχόλιο εστάλη</string>
     <string name="send_comment_failed">"Αποτυχία αποστολής σχολίου"</string>
     <string name="send_message_username_hint">"Χρήστης"</string>
-    <string name="send_message_subject_hint">"Θέμα ( Μέχρι 100 χαρακτήρες)"</string>
     <string name="send_message_content_hint">"Μήνυμα"</string>
     <string name="reply_message_failed">Αποτυχία απάντησης στο μήνυμα</string>
-    <string name="error_getting_message">"Αποτυχία λήψης μηνύματος"</string>
     <string name="message_username_required">Γεια, σε ποιον θες να στείλεις αυτό το μήνυμα;</string>
-    <string name="message_subject_required">Το μήνυμα σου πρέπει να έχει θέμα</string>
     <string name="message_content_required">"Πρέπει να πείς στο παραλήπτη κάτι"</string>
-    <string name="sending_message">Αποστέλλεται</string>
     <string name="send_message_success">Το μήνυμα εστάλη</string>
     <string name="send_message_failed">"Αποτυχία αποστολής μηνύματος"</string>
     <string name="title_required">"Η ανάρτηση χρειάζεται έναν καλό τίτλο"</string>
@@ -166,9 +148,6 @@
     <string name="error_getting_video">"Αποτυχία λήψης βίντεο"</string>
     <string name="no_camera_available">"Δεν βρέθηκε εφαρμογή κάμερας"</string>
     <string name="error_creating_temp_file">"Αποτυχία δημιουργίας προσωρινού αρχείου"</string>
-    <string name="video_is_processing">Επεξεργασία βίντεο. Παρακαλώ περίμενε.</string>
-    <string name="image_is_processing">Επεξεργασία εικόνας. Παρακαλώ περίμενε.</string>
-    <string name="gif_is_processing">Επεξεργασία gif. Παρακαλώ περίμενε.</string>
     <string name="spoiler">Σπόιλερ</string>
     <string name="no_rule">"Χωρίς κανόνες"</string>
     <string name="error_loading_rules">Σφάλμα φόρτωσης κανόνων.
@@ -178,17 +157,11 @@
     <string name="sort_best">Ενεργό</string>
     <string name="sort_hot">Σε τάση</string>
     <string name="sort_new">Νέα</string>
-    <string name="sort_random">"Τυχαία"</string>
-    <string name="sort_rising">"Ανερχόμενα"</string>
     <string name="sort_top">"Κορυφαία"</string>
     <string name="sort_controversial">"Αμφιλεγόμενα"</string>
     <string name="sort_relevance">"Σχετικότητα"</string>
-    <string name="sort_comments">"Σχόλια"</string>
     <string name="sort_activity">"Δραστηριότητα"</string>
-    <string name="sort_confidence">"Αυτοπεποίθηση"</string>
     <string name="sort_old">"Παλαιότητα"</string>
-    <string name="sort_qa">"QA"</string>
-    <string name="sort_live">Ζωντανά</string>
     <string name="sort_time_hour">"Ώρα"</string>
     <string name="sort_time_day">Ημέρα</string>
     <string name="sort_time_week">"Εβδομάδα"</string>
@@ -224,19 +197,13 @@
     <string name="post_hide_success">"Η ανάρτηση κρύφτηκε"</string>
     <string name="post_hide_failed">"Αδυναμία απόκρυψης ανάρτησης"</string>
     <string name="post_unhide_success">"Η ανάρτηση δεν είναι κρυμμένη"</string>
-    <string name="thing_favorite_failed">"Αποτυχία σήμανσης ως αγαπημένο"</string>
-    <string name="thing_unfavorite_failed">"Αποτυχία σήμανσης ως μη αγαπημένο"</string>
     <string name="post_unhide_failed">"Αδυναμία επανεμφάνισης ανάρτησης"</string>
     <string name="delete_this_post">Διαγραφή αυτής της Ανάρτησης</string>
     <string name="delete_this_comment">Διαγραφή Αυτού του Σχολίου</string>
     <string name="are_you_sure">Σίγουρα;</string>
     <string name="edit">"Επεξεργασία"</string>
     <string name="delete">"Διαγραφή"</string>
-    <string name="see_removed_comment">Δες το Διαγραμμένο Σχόλιο</string>
-    <string name="fetching_removed_comment">Ανάκτηση διαγραμμένου σχολίου</string>
     <string name="show_removed_comment_failed">"Δεν μπόρεσε να βρεθεί το διαγραμμένο σχόλιο"</string>
-    <string name="fetching_removed_post">"Λήψη διαγραμμένης ανάρτησης"</string>
-    <string name="show_removed_post_failed">"Δεν μπόρεσε να βρεθεί η διαγραμμένη ανάρτηση"</string>
     <string name="cancel">"Άκυρο"</string>
     <string name="ok">"ΟΚ"</string>
     <string name="edit_success">"Επιτυχής επεξεργασία"</string>
@@ -246,14 +213,8 @@
     <string name="mark_nsfw_failed">"Η επισήμανση ως NSFW απέτυχε"</string>
     <string name="unmark_nsfw_success">"Αφαίρεση επισήμανσης NSFW επιτυχώς"</string>
     <string name="unmark_nsfw_failed">"Η αφαίρεση επισήμανσης NSFW απέτυχε"</string>
-    <string name="mark_spoiler_success">Επισήμανση σπόιλερ επιτυχής</string>
-    <string name="mark_spoiler_failed">Η επισήμανση ως σπόιλερ απέτυχε</string>
-    <string name="unmark_spoiler_success">Αφαίρεση επισήμανσης σπόιλερ επιτυχώς</string>
-    <string name="unmark_spoiler_failed">Η αφαίρεση επισήμανσης σπόιλερ απέτυχε</string>
     <string name="only_allow_64_chars">"Να επιτρέπονται μόνο λιγότεροι από 64 χαρακτήρες"</string>
     <string name="view_all_comments">Κάνε κλικ εδώ για να περιηγηθείς σε όλα τα σχόλια</string>
-    <string name="notification_summary_account">"Λογαριασμός"</string>
-    <string name="notification_summary_message">"Νέο Μήνυμα"</string>
     <string name="notification_new_messages">"%1$d Νέα Μηνύματα"</string>
     <string name="label_account">"Λογαριασμός"</string>
     <string name="label_post">"Ανάρτηση"</string>
@@ -342,16 +303,9 @@
     <string name="settings_credits_best_rocket_icon_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
     <string name="settings_credits_material_icons_title">"Εικονίδια Material"</string>
     <string name="settings_open_source_title">"Ανοιχτού Κώδικα"</string>
-    <string name="settings_open_source_summary">Βάλε το στα αγαπημένα στο Codeberg αν σ\' αρέσει η εφαρμογή</string>
-    <string name="settings_rate_title">Βαθμολόγησε στο Google Play</string>
-    <string name="settings_rate_summary">Βάλε μου 5 αστέρια και θα χαρώ πολύ</string>
-    <string name="settings_email_title">Mastodon</string>
-    <string name="settings_email_summary">\@bazsalanszky@fosstodon.org</string>
-    <string name="settings_reddit_account_title">Λογαριασμός Lemmy</string>
-    <string name="settings_reddit_account_summary">\@bazsalanszky@lemmy.toldi.eu</string>
+    <string name="settings_open_source_summary">Βάλε το στα αγαπημένα στο GitHub αν σ\' αρέσει η εφαρμογή</string>
     <string name="settings_share_title">"Κοινοποίηση"</string>
     <string name="settings_share_summary">Κοινοποίησε την εφαρμογή για να τη χαρούν κι άλλα άτομα</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">"Έκδοση %s"</string>
     <string name="settings_category_customization_title">"Παραμετροποίηση"</string>
     <string name="settings_customize_light_theme_title">"Φωτεινό Θέμα"</string>
@@ -386,7 +340,6 @@
     <string name="no_video_path_received">"Δε βρέθηκε διαδρομή βίντεο"</string>
     <string name="cannot_handle_intent">"Αδυναμία διαχείρισης αιτήματος κοινοποίησης"</string>
     <string name="share">"Κοινοποίηση"</string>
-    <string name="no_email_client">"Δε βρέθηκε πάροχος Email"</string>
     <string name="no_app">"Δεν υπάρχει διαθέσιμη εφαρμογή"</string>
     <string name="comment_saved_success">"Το σχόλιο αποθηκεύτηκε"</string>
     <string name="comment_saved_failed">"Αδυναμία αποθήκευσης σχολίου"</string>
@@ -410,8 +363,8 @@
     <string name="error_getting_multi_reddit_data">Αδυναμία απόκτησης δεδομένων πολυκοινότητας</string>
     <string name="error_loading_multi_reddit_list">Αδυναμία συγχρονισμού πολυκοινοτήτων</string>
     <string name="error_loading_subscriptions">Αδυναμία συγχρονισμού εγγράφων</string>
-    <string name="share_this_app">Ρίξε μια ματιά στο Eternity, ένας φοβερός πελάτης για το Lemmy!
-\nhttps://play.google.com/store/apps/details?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Ρίξε μια ματιά στο Continuity, ένας φοβερός πελάτης για το Lemmy!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="share_post_link">"Κοινοποίηση Συνδέσμου Ανάρτησης"</string>
     <string name="share_image_link">"Κοινοποίηση Συνδέσμου Εικόνας"</string>
     <string name="share_gif_link">"Κοινοποίηση Συνδέσμου Gif"</string>
@@ -437,11 +390,7 @@
     <string name="multi_reddit_description_hint">"Περιγραφή"</string>
     <string name="private_multi_reddit">"Ιδιωτικό"</string>
     <string name="no_multi_reddit_name">Πού είναι το όνομα;</string>
-    <string name="create_multi_reddit_failed">Δεν είναι δυνατή η δημιουργία αυτής της πολυκοινότητας</string>
-    <string name="duplicate_multi_reddit">Αυτό η πολυκοινότητα υπάρχει ήδη</string>
-    <string name="edit_multi_reddit_failed">Δεν είναι δυνατή η επεξεργασία αυτής της πολυκοινότητας</string>
     <string name="delete_multi_reddit_success">"Διαγράφηκε επιτυχώς"</string>
-    <string name="delete_multi_reddit_failed">"Η διαγραφή απέτυχε"</string>
     <string name="delete_multi_reddit_dialog_message">Σίγουρα;</string>
     <string name="enable_nsfw">"Ενεργοποίηση NSFW"</string>
     <string name="disable_nsfw">"Απενεργοποίηση NSFW"</string>
@@ -636,7 +585,6 @@
     <string name="delete_all_themes_success">"Διαγραφή όλων των θεμάτων επιτυχώς"</string>
     <string name="delete_all_front_page_scrolled_positions_success">Διαγραφή όλων των θέσεων κύλισης στην αρχική σελίδα με επιτυχία</string>
     <string name="reset_all_settings_success">"Έγινε επαναφορά ρυθμίσεων επιτυχώς"</string>
-    <string name="username_preview">\@bazsalanszky@lemmy.toldi.eu</string>
     <string name="primary_text_preview">"Κυρίως Κείμενο"</string>
     <string name="secondary_text_preview">"Δευτερεύον Κείμενο"</string>
     <string name="post_title_preview">"Αυτό είναι μια ανάρτηση"</string>
@@ -655,7 +603,6 @@
     <string name="report_reason_general_copyright_issue">"Περιέχει πρόβλημα Πνευματικών Δικαιωμάτων"</string>
     <string name="report_reason_general_child_pornography">"Περιέχει Παιδική Πορνογραφία"</string>
     <string name="report_reason_general_abusive_content">"Περιέχει Υβριστικό Περιεχόμενο"</string>
-    <string name="notifications">"Ειδοποιήσεις"</string>
     <string name="messages">"Μηνύματα"</string>
     <string name="message">"Μήνυμα"</string>
     <string name="fetch_redgifs_video_failed">"Η ανάκτηση του βίντεο Redgifs απέτυχε"</string>
@@ -722,7 +669,6 @@
 \nΤα βίντεο στο Lemmy θα είναι σε χαμηλότερη ανάλυση.
 \nΗ αυτόματη αναπαραγωγή βίντεο είναι ανενεργή.</string>
     <string name="settings_translation_title">"Μετάφραση"</string>
-    <string name="settings_translation_summary">"Μεταφράστε την εφαρμογή στο POEditor. Ευχαριστώ όλους τους συνεισφέροντες"</string>
     <string name="settings_credits_national_flags">"Εθνικές Σημαίες"</string>
     <string name="settings_credits_national_flags_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
     <string name="copy_failed">"Η αντιγραφή απέτυχε"</string>
@@ -775,12 +721,10 @@
     <string name="multireddit_selection_activity_label">Επέλεξε μια Πολυκοινότητα</string>
     <string name="action_save_to_database">"Αποθήκευση στη Βάση Δεδομένων"</string>
     <string name="action_read_all_messages">"Ανάγνωση Όλων των Μηνυμάτων"</string>
-    <string name="action_add_to_multireddit">Προσθήκη στη Πολυκοινότητα</string>
     <string name="search_only_users_hint">Αναζήτησε χρήστες</string>
     <string name="post_type_gif">"Gif"</string>
     <string name="post_type_gallery">"Συλλογή"</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Απενεργοποίηση Καθηλωτικής Διεπαφής στον Οριζόντιο Προσανατολισμό</string>
-    <string name="settings_privacy_policy_title">"Πολιτική Απορρήτου"</string>
     <string name="settings_delete_read_posts_in_database_title">"Διαγραφή Όλων των Αναγνωσμένων Αναρτήσεων στη Βάση Δεδομένων"</string>
     <string name="settings_post_filter_title">"Φίλτρο Αναρτήσης"</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">"Απόκρυψη Προεπισκόπησης μόνο στα Βίντεο και στις Αναρτήσεις Gif"</string>
@@ -826,9 +770,7 @@
     <string name="post_filter_usage_search">"Αναζήτηση"</string>
     <string name="user">"Χρήστης"</string>
     <string name="edit_post_filter_name_of_usage_info">Αφησε κενό για να γίνει εφαρμογή του φίλτρου ανάρτησης σε όλα τα κοινότητες /χρήστες / πολυκοινότητες</string>
-    <string name="read_all_messages_time_limit">"Το κάνατε πολλές φορές αυτό. Δοκιμάστε ξανά αργότερα. Πρόκειται για όριο συχνότητας του Reddit API."</string>
     <string name="read_all_messages_success">"Όλα τα μηνύματα αναγνώστηκαν επιτυχώς"</string>
-    <string name="read_all_messages_failed">"Αδυναμία ανάγνωσης όλων των μηνυμάτων"</string>
     <string name="choose_a_user">Επέλεξε έναν χρήστη</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Κάνε κλικ για Εμφάνιση Πολυμέσων στη Διάταξη Συλλογής</string>
     <string name="settings_hide_post_type">"Απόκρυψη Τύπου Ανάρτησης"</string>
@@ -836,8 +778,6 @@
     <string name="settings_hide_the_number_of_comments">"Απόκρυψη Αριθμού Σχολίων"</string>
     <string name="post_layout_gallery">"Διάταξη Συλλογής"</string>
     <string name="post_layout_card_2">"Διάταξη Καρτών 2"</string>
-    <string name="have_trouble_login_title">Υπάρχει Πρόβλημα Σύνδεσης</string>
-    <string name="have_trouble_login_message">Θες να δοκιμάσεις κι άλλο τρόπο σύνδεσης;</string>
     <string name="vote">"Ψήφος"</string>
     <string name="action_share_link">"Κοινοποίηση Συνδέσμου"</string>
     <string name="action_copy_link">"Αντιγραφή Συνδέσμου"</string>
@@ -859,7 +799,6 @@
     <string name="theme_item_current_user_color">"Τρέχων χρήστης"</string>
     <string name="theme_item_current_user_color_detail">"Εφαρμόστηκε σε: Τρέχων χρήστης στα σχόλια"</string>
     <string name="exclude_domains_hint">"Εξαίρεση τομέων"</string>
-    <string name="anonymous_front_page_no_subscriptions">Ξεκίνα με το να γίνεις μέλος σε μία κοινότητα!</string>
     <!-- Fuzzy -->
     <string name="backup_settings_success">"Οι ρυθμίσεις εξήχθησαν επιτυχώς στη διαδρομή προορισμού."</string>
     <string name="create_zip_in_destination_directory_failed">"Δεν ήταν δυνατή η δημιουργία backup zip στη διεύθυνση προορισμού"</string>
@@ -908,11 +847,7 @@
 \nΘες σίγουρα να το ενεργοποιήσεις;</string>
     <string name="reply">"Απάντηση"</string>
     <string name="post_gallery_activity_label">Ανάρτηση Συλλογής</string>
-    <string name="trending_activity_label">"Σε τάση"</string>
-    <string name="action_share_post_link">"Κοινοποίηση Συνδέσμου Ανάρτησης"</string>
-    <string name="trending">"Σε τάση"</string>
     <string name="receive_post_reply_notifications">Λήψη ειδοποιήσεων για απαντήσεις στην αναρτήση</string>
-    <string name="bottom_sheet_post_gallery">Συλλογή</string>
     <string name="posting_gallery">Δημοσιεύεται Συλλογή</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">"Προεπιλεγμένη Διάταξη Συνδέσμου Ανάρτησης"</string>
@@ -923,9 +858,9 @@
 \n\"Material You Amoled\".
 \nΕιδάλλως, άλλαξε τους όνομα πριν την ενεργοποίηση του Material You.</string>
     <string name="settings_enable_material_you_title">"Ενεργοποίηση Material You"</string>
-    <string name="settings_enable_material_you_summary">"Κάντε το Infinty πιο προσωπικό βάσει της Ταπετσαρίας Σας"</string>
+    <string name="settings_enable_material_you_summary">"Κάντε το Continuity πιο προσωπικό βάσει της Ταπετσαρίας Σας"</string>
     <string name="settings_apply_material_you_title">"Εφαρμογή Material You"</string>
-    <string name="settings_apply_material_you_summary">"Σε περίπτωση που το Infinity δεν άλλαξε το θέμα"</string>
+    <string name="settings_apply_material_you_summary">"Σε περίπτωση που το Continuity δεν άλλαξε το θέμα"</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Εμφάνιση Αγαπημένων Πολυκοινοτήτων</string>
     <string name="settings_more_tabs_show_multireddits_title">Εμφάνιση Πολυκοινοτήτων</string>
     <string name="settings_collapse_reddit_section_title">Σύμπτυξη Τμήματος Lemmy</string>
@@ -941,12 +876,6 @@
     <string name="upload_image_failed">Αδυναμία μεταμόρφωσης εικόνας</string>
     <string name="search_comments">"Αναζήτηση Σχολίων"</string>
     <string name="please_wait_image_is_uploading">Μια εικόνα μεταμορφώνεται ακόμα. Παρακαλώ περίμενε.</string>
-    <string name="error_fetch_trending_search">Η ανάκτηση αναζητήσεων σε τάση απέτυχε.
-\nΆγγιξε για επανάληψη.</string>
-    <string name="error_parse_trending_search">Η γέννηση αναζητήσεων σε τάση απέτυχε.
-\nΆγγιξε για επανάληψη.</string>
-    <string name="no_trending_search">Δε βρέθηκαν αναζητήσεις σε τάση.
-\nΆγγιξε για επανάληψη.</string>
     <string name="wiki_activity_label">"Βίκι"</string>
     <string name="settings_post_details_title">"Πληροφορίες Ανάρτησης"</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">"Διαχωρισμός Αναρτήσεων Και Σχολίων σε Οριζόντιο Προσανατολισμό"</string>
@@ -958,8 +887,6 @@
     <string name="discard_dialog_button">"Απόρριψη"</string>
     <string name="error_loading_wiki">Αδυναμία φόρτωσης βίκι</string>
     <string name="no_wiki">Αυτό η κοινότητα δεν έχει σελίδα βίκι</string>
-    <string name="material_you_notification_title">"Εφαρμόζεται το Material You"</string>
-    <string name="action_go_to_wiki">Πήγαινε στη Βίκι</string>
     <string name="action_playback_speed">"Ταχύτητα Αναπαραγωγής"</string>
     <string name="about">"Σχετικά"</string>
     <string name="settings_link_handler_title">"Διαχειριστής Συνδέσμου"</string>
@@ -1008,39 +935,17 @@
     <string name="app_lock_timeout_6_hours">"6 ώρες"</string>
     <string name="app_lock_timeout_12_hours">"12 ώρες"</string>
     <string name="app_lock_timeout_24_hours">"24 ώρες"</string>
-    <string name="edit_profile_activity_label">"Επεξεργασία Προφίλ"</string>
     <string name="action_contact_mods">"Επικοινωνία με Συντονιστές"</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">"Αποθήκευση NSFW Πολυμέσων σε Άλλη Τοποθεσία"</string>
     <string name="settings_nsfw_download_location_title">"Τοποθεσία Λήψης NSFW"</string>
     <string name="fetch_streamable_video_failed">"Η ανάκτηση του βίντεο Gfycat απέτυχε"</string>
     <!-- EditProfileService Notification -->
-    <string name="submit_change_avatar">"Υποβολή Αλλαγής Άβαταρ"</string>
-    <string name="submit_change_banner">"Υποβολή Αλλαγής Μπάνερ"</string>
-    <string name="submit_save_profile">"Υποβολή Αποθήκευσης Προφίλ"</string>
     <!-- EditProfileActivity -->
-    <string name="action_edit_profile">"Επεξεργασία Προφίλ"</string>
-    <string name="remove_avatar">"Αφαίρεση Άβαταρ"</string>
-    <string name="remove_banner">"Αφαίρεση Μπάνερ"</string>
     <string name="display_name_text">"Όνομα Εμφάνισης"</string>
-    <string name="display_name_hint">Εμφάνιση στη σελίδα προφίλ σου</string>
-    <string name="display_name_description">Αυτό θα φαίνεται προβάλλεται στα άτομα που βλέπουν τη σελίδα του προφίλ σου και δεν αλλάζει το όνομα χρήστη σου.</string>
-    <string name="about_you_text">Σχετικά με Σένα</string>
-    <string name="about_you_hint">"Μια περιγραφή για σένα"</string>
-    <string name="message_remove_avatar_success">"Το άβαταρ αφαιρέθηκε επιτυχώς"</string>
-    <string name="message_remove_avatar_failed">"Αποτυχία αφαίρεσης άβαταρ %s"</string>
-    <string name="message_remove_banner_success">"Το άβαταρ αφαιρέθηκε επιτυχώς"</string>
-    <string name="message_remove_banner_failed">"Αποτυχία αφαίρεσης μπάνερ %s"</string>
-    <string name="message_change_avatar_success">"Το άβαταρ άλλαξε επιτυχώς"</string>
-    <string name="message_change_avatar_failed">"Αποτυχία αλλαγής άβαταρ %s"</string>
-    <string name="message_change_banner_success">"Το μπάνερ άλλαξε επιτυχώς"</string>
-    <string name="message_change_banner_failed">Αποτυχία αλλαγής μπάνερ %s</string>
-    <string name="message_save_profile_success">"Το προφίλ αποθηκεύτηκε επιτυχώς"</string>
-    <string name="message_save_profile_failed">"Αποτυχία αποθήκευσης προφίλ %s"</string>
     <string name="post_poll_activity_label">"Ανάρτηση Δημοσκόπησης"</string>
     <string name="action_open_external_browser">"Άνοιγμα σε περιηγητή"</string>
     <string name="voting_length">"Διάρκεια Δημοσκόπησης: %1$d μέρες"</string>
     <string name="two_options_required">"Μια καλή δημοσκόπηση χρειάζεται τουλάχιστον 2 επιλογές!"</string>
-    <string name="bottom_sheet_post_poll">"Δημοσκόπηση"</string>
     <string name="no_activity_found_for_external_browser">"Δεν υπάρχει εφαρμογή που μπορεί να χειριστεί την ενέργεια άνοιγμα σε εξωτερική εφαρμογή"</string>
     <string name="settings_require_authentication_to_show_accounts">Απαίτηση Ταυτοποίησης για Εμφάνιση Λογαριασμών</string>
     <string name="settings_custom_font_family_title">"Προσαρμοσμένη Γραμματοσειρά"</string>
@@ -1051,7 +956,6 @@
     <string name="settings_show_fewer_toolbar_options_threshold_title">"Εμφάνιση Λιγότερων Επιλογών Γραμμής Εργαλείων Ξεκινώντας από"</string>
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Επίπεδο %1$d</string>
     <string name="settings_show_author_avatar_title">"Εμφάνιση Άβαταρ Συντάκτη"</string>
-    <string name="settings_reddit_user_agreement_title">Συμφωνητικό Χρήσης Lemmy</string>
     <string name="settings_always_show_child_comment_count_title">"Εμφάνιση Αριθμού Θυγατρικών Σχολίων Πάντα"</string>
     <string name="settings_hide_upvote_ratio_title">"Απόκρυψη Αναλογίας Ψήφων"</string>
     <string name="settings_miscellaneous_dangerous_group_title">"Επικίνδυνο"</string>
@@ -1064,10 +968,6 @@
     <string name="unable_to_copy_font_file">Αδυναμία αντιγραφής της γραμματοσειράς σου</string>
     <string name="reddit_gallery_item_caption_hint">"Περιγραφή (έως 180 χαρακτήρες)"</string>
     <string name="reddit_gallery_item_url_hint">"Url"</string>
-    <string name="user_agreement_dialog_title">"Συμφωνητικό Χρήστη"</string>
-    <string name="user_agreement_message">"Πρέπει να συμφωνήσετε με το Συμφωνητικό Χρήστη (%1$s) και την Πολιτική Απορρήτου του Infinity για το Reddit (%2$s) πριν συνδεθείτε."</string>
-    <string name="agree">"Συμφωνώ"</string>
-    <string name="do_not_agree">"Δεν Συμφωνώ"</string>
     <string name="option_1_hint">"Επιλογή 1 (Απαιτείται)"</string>
     <string name="option_2_hint">"Επιλογή 2 (Απαιτείται)"</string>
     <string name="option_3_hint">"Επιλογή 3"</string>
@@ -1075,8 +975,6 @@
     <string name="option_5_hint">"Επιλογή 5"</string>
     <string name="option_6_hint">"Επιλογή 6"</string>
     <string name="not_a_valid_number">"Μη έγκυρος αριθμός"</string>
-    <string name="history_activity_label">"Ιστορικό"</string>
-    <string name="history">"Ιστορικό"</string>
     <string name="settings_easier_to_watch_in_full_screen_title">"Ευκολότερο στη θέαση στην Πλήρη Οθόνη"</string>
     <string name="extra_small">"Πολύ Μικρό"</string>
     <string name="handle_link">Χειρισμός Συνδέσμου</string>
@@ -1086,7 +984,7 @@
     <string name="exo_controls_volume_up_description">"Αύξηση Έντασης"</string>
     <string name="exo_controls_volume_off_description">"Χωρίς Ένταση"</string>
     <string name="action_block_user">"Αποκλεισμός Χρήστη"</string>
-    <string name="action_create_github_issue">Δημιουργία Codeberg Issue</string>
+    <string name="action_create_github_issue">Δημιουργία GitHub Issue</string>
     <string name="action_more_options">Περισσότερες Επιλογές</string>
     <string name="settings_backup_settings_summary">"Ο κωδικός αρχείου αντιγράφου ασφαλείας είναι \"123321\"."</string>
     <string name="settings_hide_fab_in_post_feed">"Απόκρυψη FAB στην ροή Αναρτήσεων"</string>
@@ -1101,44 +999,9 @@
     <string name="image_index_in_gallery">"%1$d/%2$d"</string>
     <string name="denied_notification_permission">"Δεν χορηγήθηκε άδεια για ειδοποιήσεις"</string>
     <string name="go_to_settings">"Ρυθμίσεις"</string>
-    <string name="subscription_activity_label">"Συνδρομή"</string>
     <string name="edited">"Επεξεργάστηκε"</string>
     <string name="edited_time">"Επεξεργάστηκε στις %s"</string>
-    <string name="welcome_to_infinity">"Καλώς ήρθατε στο Infinity για το Reddit, η πύλη σας για μια νέα διάσταση περιήγησης στο Reddit!"</string>
     <!-- Fuzzy -->
-    <string name="subscription_prompt">"Πριν μπείτε στον κόσμο των αμέτρητων πιθανοτήτων που προσφέρει η εφαρμογή, θέλω να είμαι ξεκάθαρος για μια σημαντική ααλλαγή που έχω ενσωματώσει για σιγουρευτώ ότι θα έχετε την καλύτερη δυνατή υπηρεσία.
-
-Από 'δώ και πέρα, θα χρειάζεστε μηνιαία συνδρομή για τη χρήση του Reddit API εντός του Infinity για το Reddit και αυτό επειδή το Reddit άρχισε να χρεώνει τη πρόσβαση του API από τις 1 Ιουλίου 2023."</string>
-    <string name="monthly">"Μηνιαία"</string>
-    <string name="yearly">"Ετήσια"</string>
-    <string name="weekly">"Εβδομαδιαία"</string>
-    <string name="billing_error_billing_unavailable">"Η υπηρεσία χρέωσης δεν υποστηρίζεται στη συσκευή"</string>
-    <string name="billing_error_developer_error">Ο δημιουργός έκανε κάποια λάθη. Δεν είναι δικό σου λάθος.</string>
-    <string name="billing_error_error">"Μοιραίο σφάλμα κατά την ενέργεια API."</string>
-    <string name="billing_error_feature_not_supported">"Η αιτούμενη δυνατότητα δεν υποστηρίζεται από το Play Store στην τρέχουσα συσκευή."</string>
-    <string name="billing_error_item_already_owned">"Η αγορά απέτυχε επειδή το αντικείμενο έχει ήδη αγοραστεί."</string>
-    <string name="billing_error_item_unavailable">"Το αιτούμενο προϊόν δεν είναι διαθέσιμο για αγορά."</string>
-    <string name="billing_error_network_error">"Προέκυψε σφάλμα δικτύου κατά την διαδικασία."</string>
-    <string name="billing_error_service_disconnected">"Η εφαρμογή δεν είναι συνδεδεμένη στην υπηρεσία Play Store μέσω της Βιβλιοθήκης Google Play Billing."</string>
-    <string name="billing_error_service_unavailable">"Η υπηρεσία δεν είναι διάθεση για την ώρα."</string>
-    <string name="billing_error_user_canceled">"Η συναλλαγή ακυρώθηκε από τον χρήστη"</string>
-    <string name="subscription_plan_description_monthly">"Χάλκινο"</string>
-    <string name="subscription_plan_description_monthly_399">"Ασημένιο"</string>
-    <string name="subscription_plan_description_monthly_499">"Χρυσό - Τέλεια Επιλογή!"</string>
-    <string name="subscription_plan_description_monthly_699">"Πλατινένιο"</string>
-    <string name="subscription_plan_description_monthly_899">"Διαμάντι"</string>
-    <string name="subscription_plan_description_monthly_999">"Άπειρο"</string>
-    <string name="acknowledge_purchase_failed">"Δεν είναι δυνατή η αναγνώριση χρέωσης"</string>
-    <string name="connect_to_billing_system_failed">"Αποτυχία σύνδεσης στο σύστημα χρέωσης"</string>
-    <string name="connecting_to_billing_system">"Σύνδεση στο σύστημα χρέωσης. Παρακαλώ περιμένετε."</string>
-    <string name="thank_you_for_subscription">"Ευχαριστούμε για τη συνδρομή σας"</string>
-    <string name="load_subscription_options">"Φόρτωση επιλογών συνδρομής"</string>
-    <string name="acknowledging_subscription">"Αναγνώριση της συνδρομής σας. Παρακαλώ περιμένετε."</string>
-    <string name="acknowledgement_purchase_failed_description">"Ουψ, υπήρξε ένα σφάλμα κατά την αναγνώριση της αγοράς σας. Αν το πρόβλημα παραμένει για 3 μέρες, θα λάβετε αυτόματα επιστροφή χρημάτων.
-Μην ανησυχείτε, μπορείτε και πάλι να απολαμβάνετε το Infinity για το Reddit. "</string>
-    <string name="continue_to_app">"Συνέχεια στην εφαρμογή"</string>
-    <string name="restore_subscription_purchase_details">"Πληρώσατε ήδη για τη συνδρομή;"</string>
-    <string name="restore_subscription_purchase">"Επαναφορά αγοράς συνδρομής"</string>
     <string name="community_selection_activity_label">Επέλεξε μια Κοινότητα</string>
     <string name="search_community_activity_label">Κοινότητες</string>
     <string name="community_multiselection_activity_label">Επέλεξε Κοινότητες</string>
@@ -1166,7 +1029,6 @@
     <string name="unblock_community_success">Έγινε άρση αποκλεισμού κοινότητας!</string>
     <string name="unblock_community_failed">Αποτυχία άρσης αποκλεισμού κοινότητας</string>
     <string name="instance_info">Πληροφορίες Οντότητας</string>
-    <string name="blocked_users">Αποκλεισμένοι χρήστες</string>
     <string name="blocks">Αποκλεισμοί</string>
     <string name="unblock_user_failed">Αποτυχία άρσης αποκλεισμού χρήστη</string>
     <string name="settings_show_display_name_instead_of_user_name">Εμφάνιση ονόματος κοινότητας και χρηστών</string>
@@ -1175,17 +1037,11 @@
     <string name="moderators">Συντονιστές</string>
     <string name="comment_filter_applied_to_all_subreddits">Εφαρμόστηκε σε όλες τις κοινότητες</string>
     <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Να μην γίνει θόλωση NSFW Εικόνων σε NSFW Κοινότητες</string>
-    <string name="settings_community_title">Κοινότητα</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_delete_all_communities_data_in_database_title">Διαγραφή Όλων των Κοινοτήτων στην Βάση Δεδομένων</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Εμφάνιση Αγαπημένων Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_tab_community_name">Όνομα Κοινότητας (Χωρίς την ετικέτα @οντότητα)</string>
     <string name="settings_separate_folder_for_each_community">Ξεχωριστός Φάκελος για Κάθε Κοινότητα</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Σεβασμός Προτεινόμενου Τύπου Ταξινόμησης Σχολίων Κοινότητας</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Ο τύπος ταξινόμησης κοινότητας δεν θα αποθηκευτεί</string>
-    <string name="settings_community_filter_category">Απόκρυψη Κοινοτήτων</string>
     <string name="settings_hide_community_description_title">Απόκρυψη Περιγραφής Κοινότητας</string>
-    <string name="settings_hide_community_and_user_prefix">Απόκρυψη Κοινότητας και Προθέματος Χρήστη</string>
     <string name="settings_collapse_subscribed_communities_section_title">Σύμπτυξη Τμήματος Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_hide_favorite_communities_sections_title">Απόκρυψη Τμήματος Αγαπημένων Κοινοτήτων</string>
     <string name="settings_hide_subscribed_communities_sections_title">Απόκρυψη Τμήματος Εγγεγραμμένων Κοινοτήτων</string>
@@ -1196,7 +1052,6 @@
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="theme_name_carbonfox">Carbonfox</string>
     <string name="delete_all_communities_success">Επιτυχής διαγραφή όλων των κοινοτήτων</string>
-    <string name="community_preview">!eternityapp@lemdro.id</string>
     <string name="this_is_a_nsfw_community">Αυτή είναι μια NSFW κοινότητα.</string>
     <string name="random_community">Τυχαία Κοινότητα</string>
     <string name="random_nsfw_community">Τυχαία NSFW Κοινότητα</string>
@@ -1216,7 +1071,6 @@
     <string name="add_community_or_user_to_multireddit_success">Η %1$s προστέθηκε στην πολυκοινότητα %2$s</string>
     <string name="anonymous_multireddit_no_community">Αυτή η πολυκοινότητα δεν έχει κοινότητες!</string>
     <string name="exclude_community">Εξαίρεση αυτής της κοινότητας</string>
-    <string name="instance_url">URL Οντότητας</string>
     <string name="user_password">Κωδικός πρόσβασης</string>
     <string name="user_2fa_token">Αναγνωριστικό 2FA (αν χρειαστεί)</string>
     <string name="user_login">Σύνδεση</string>
@@ -1233,7 +1087,6 @@
     <string name="replies">Απαντήσεις</string>
     <string name="block_community">Αποκλεισμός Κοινότητας
 \n</string>
-    <string name="not_implemented">Η δυνατότητα δεν έχει ακόμη υλοποιηθεί :(</string>
     <string name="username_cannot_be_empty">Το πεδίο ονόματος χρήστη δε μπορεί να είναι κενό.</string>
     <string name="password_cannot_be_empty">Το πεδίο κωδικού πρόσβασης δε μπορεί να είναι κενό.</string>
     <string name="report_post">Αναφορά Ανάρτησης</string>
@@ -1242,14 +1095,12 @@
     <string name="admins">Διαχειριστές</string>
     <string name="settings_hide_user_instance">Απόκρυψη οντότητας χρήστη</string>
     <string name="share_links_on_your_local_instance">Κοινοποίησε συνδέσμους στη τοπική σου οντότητα</string>
-    <string name="icon_original_label">Αρχικό Εικονίδιο</string>
     <string name="settings_credits_new_icon">Νέο εικονίδιο εφαρμογής (Κοσμικό Lemmy)</string>
     <string name="settings_credits_new_icon_summary">Από τον David Gerla</string>
     <string name="cannot_fetch_community_info">Αδυναμία ανάκτησης πληροφοριών κοινότητας</string>
     <string name="post_count_detail">%1$,d Αναρτήσεις</string>
     <string name="customize_comment_filter_activity_label">Επεξεργασία Φίλτρου Σχολίου</string>
     <string name="confirm_delete_all_recent_searches">Θες σίγουρα να διαγράψεις όλα τα ερωτήματα αναζήτησης;</string>
-    <string name="notification_summary_community">Κοινότητα</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Εμφάνιση Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_community_default_sort_type_title">Προεπιλεγμένος Τύπος Ταξινόμησης Κοινότητας</string>
     <string name="post_layout_card_3">Διάταξη Καρτών 3</string>
@@ -1267,24 +1118,19 @@
     <string name="post_filter_usage_embedded_user_all">Όλοι οι χρήστες</string>
     <string name="instance_cannot_be_empty">Το πεδίο οντότητας δε μπορεί να είναι κενό.</string>
     <string name="block_community_success">Η κοινότητα αποκλείστηκε!</string>
-    <string name="blocked_communities">Αποκλεισμένες Κοινότητες</string>
     <string name="comment_filter_usage_embedded_more_count">και %1$d άλλα</string>
-    <string name="important_info_title">Παρακαλώ ξανασυνδέσου με τον λογαριασμό σου</string>
     <string name="use_circular_fab">Χρήση Κυκλικού FAB</string>
-    <string name="instance_url_hint">Το URL της προτιμώμενης οντότητας Lemmy με ή χωρίς το πρόθεμα https://</string>
     <string name="action_unblock_user">Άρση αποκλεισμού Χρήστη</string>
     <string name="unblock_user_success">Έγινε άρση αποκλεισμού</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Κοινοποίησε συνδέσμους στη τοπική σου οντότητα αντί για την αρχική οντότητα δημιουργίας.</string>
     <string name="sort_most_comments">Περισσότερα Σχόλια</string>
     <string name="url_cannot_be_null_or_empty">Το URL δε μπορεί να είναι null ή κενό</string>
     <string name="separate_down_and_up_votes">Διαχωρισμός Θετικής και Αρνητικής ψήφου</string>
-    <string name="the_url_of_you_prefered_lemmy_instance_with_or_without_the_https_prefix">Το URL της προτιμώμενης σου οντότητας Lemmy με ή χωρίς το πρόθεμα https://</string>
     <string name="sort_scaled">Κλιμακωμένο</string>
     <string name="token_expired">Ληγμένο Διακριτικό</string>
-    <string name="token_expired_message">"Το διακριτικό σου έληξε. Εφόσον το Eternity δεν διατηρεί τον κωδικό πρόσβασης σου, πρέπει να ξανασυνδεθείς! "</string>
+    <string name="token_expired_message">"Το διακριτικό σου έληξε. Εφόσον το Continuity δεν διατηρεί τον κωδικό πρόσβασης σου, πρέπει να ξανασυνδεθείς! "</string>
     <string name="settings_hide_community_and_user_instance">Απόκρυψη κοινότητας και οντότητας χρήστη</string>
     <string name="settings_category_community_and_user_pages_title">Σελίδες Κοινοτήτων και Χρηστών</string>
-    <string name="settings_show_post_and_comment_score">Εμφάνιση βαθμών ανάρτησης και σχολίων</string>
     <string name="user_username">Όνομα χρήστη ή email</string>
     <string name="view_instance">Προβολή Οντότητας</string>
     <string name="action_block_instance">Αποκλεισμός Οντότητας</string>

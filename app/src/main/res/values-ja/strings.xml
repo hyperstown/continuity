@@ -50,8 +50,6 @@
     <string name="action_delete_post">投稿を削除</string>
     <string name="action_mark_nsfw">NSFWとマーク</string>
     <string name="action_unmark_nsfw">NSFWマークを解除</string>
-    <string name="action_mark_spoiler">ネタバレとマーク</string>
-    <string name="action_unmark_spoiler">ネタバレマークを解除</string>
     <string name="action_change_post_layout">表示レイアウトを変更</string>
     <string name="action_save">保存</string>
     <string name="action_edit_multi_reddit">カスタムフィードを編集</string>
@@ -59,13 +57,8 @@
     <string name="action_share">共有</string>
     <string name="action_preview">プレビュー</string>
     <string name="action_report">通報</string>
-    <string name="action_see_removed">削除済みを見る</string>
     <string name="action_set_wallpaper">壁紙に設定</string>
     <string name="action_send_private_message">個人メッセージを送信</string>
-    <string name="parse_json_response_error">JSONの解析中にエラーが発生しました</string>
-    <string name="retrieve_token_error">トークンの取得中にエラーが発生しました</string>
-    <string name="something_went_wrong">エラーが発生しました。後ほど再度お試しください。</string>
-    <string name="access_denied">アクセスが拒否されました</string>
     <string name="parse_user_info_error">ユーザー情報を解析中にエラーが発生しました</string>
     <string name="no_system_webview_error">システムのWebViewを起動中にエラーが発生しました</string>
     <string name="error_loading_image_tap_to_retry">画像をロード中にエラーが発生しました。タップでリトライします。</string>
@@ -95,10 +88,7 @@
 \nタップでリトライします。</string>
     <string name="no_messages">なし</string>
     <string name="nsfw">NSFW</string>
-    <string name="cakeday_info">ケーキの日:
-\n%1$s</string>
     <!-- Fuzzy -->
-    <string name="since">作成日:</string>
     <string name="profile">プロフィール</string>
     <string name="subscriptions">登録済み</string>
     <string name="multi_reddit">カスタムフィード</string>
@@ -115,11 +105,9 @@
     <string name="gilded">アワードを贈った投稿</string>
     <string name="settings">設定</string>
     <string name="subscribers_number_detail">登録者数: %1$,d</string>
-    <string name="online_subscribers_number_detail">%1$,d 名がオンライン</string>
     <string name="cannot_fetch_community_info">Subredditの情報が取得できませんでした</string>
     <string name="cannot_fetch_user_info">ユーザー情報が取得できませんでした</string>
     <string name="cannot_fetch_sidebar">サイドバー情報が取得できませんでした</string>
-    <string name="cannot_fetch_multireddit">カスタムフィードの情報が取得できませんでした</string>
     <string name="subscribe">登録する</string>
     <string name="unsubscribe">登録を解除する</string>
     <string name="subscribed">登録済み</string>
@@ -133,8 +121,6 @@
     <string name="unfollowed">フォローを解除しました</string>
     <string name="unfollow_failed">フォローの解除に失敗しました</string>
     <string name="content_description_banner_imageview">Subredditのバナー画像</string>
-    <string name="app_label">ホーム - Infinity</string>
-    <string name="search_hint">何でも検索してみてください</string>
     <string name="no_posts_no_lazy_mode">投稿がありません</string>
     <string name="lazy_mode_start">%1$.1f秒後に自動スクロールが始まります</string>
     <string name="lazy_mode_stop">自動スクロールを停止しました</string>
@@ -144,14 +130,10 @@
     <string name="send_comment_success">送信しました</string>
     <string name="send_comment_failed">コメントが送信できませんでした</string>
     <string name="send_message_username_hint">ユーザー</string>
-    <string name="send_message_subject_hint">タイトル (最大100文字)</string>
     <string name="send_message_content_hint">メッセージ</string>
     <string name="reply_message_failed">返信できませんでした</string>
-    <string name="error_getting_message">メッセージの取得に失敗しました</string>
     <string name="message_username_required">宛先が必要です</string>
-    <string name="message_subject_required">タイトルが必要です</string>
     <string name="message_content_required">メッセージ内容が必要です</string>
-    <string name="sending_message">送信中</string>
     <string name="send_message_success">送信しました</string>
     <string name="send_message_failed">送信できませんでした</string>
     <string name="select_a_community">Subredditを選択してください</string>
@@ -185,9 +167,6 @@
     <string name="error_getting_video">動画を取得中にエラーが発生しました</string>
     <string name="no_camera_available">カメラアプリがありません</string>
     <string name="error_creating_temp_file">一時ファイル作成中にエラーが発生しました</string>
-    <string name="video_is_processing">動画の処理中です。少々お待ちください。</string>
-    <string name="image_is_processing">画像の処理中です。少々お待ちください。</string>
-    <string name="gif_is_processing">GIFの処理中です。少々お待ちください。</string>
     <string name="spoiler">ネタバレ</string>
     <string name="no_rule">ルールなし</string>
     <string name="error_loading_rules">ルールをロード中にエラーが発生しました。
@@ -198,22 +177,16 @@
     <string name="sort_best">ベスト</string>
     <string name="sort_hot">ホット</string>
     <string name="sort_new">新しい</string>
-    <string name="sort_random">ランダム</string>
-    <string name="sort_rising">上昇中</string>
     <string name="sort_top">トップ</string>
     <!-- There's no proper word for "controversial" in Japanese, so I've made it the phonetic translation. -->
     <!-- Fuzzy -->
     <string name="sort_controversial">論争中</string>
     <string name="sort_relevance">関連度</string>
-    <string name="sort_comments">コメント</string>
     <string name="sort_activity">アクティビィティ</string>
     <!-- Fuzzy -->
-    <string name="sort_confidence">信頼度</string>
     <string name="sort_old">古い</string>
     <!-- Fuzzy -->
-    <string name="sort_qa">QA</string>
     <!-- Fuzzy -->
-    <string name="sort_live">ライブ</string>
     <string name="sort_time_hour">1時間</string>
     <string name="sort_time_day">1日</string>
     <string name="sort_time_week">1週間</string>
@@ -251,19 +224,13 @@
     <string name="post_hide_success">投稿を非表示にしました</string>
     <string name="post_hide_failed">投稿を非表示にできませんでした</string>
     <string name="post_unhide_success">投稿を再表示</string>
-    <string name="thing_favorite_failed">投稿をお気に入りにできませんでした</string>
-    <string name="thing_unfavorite_failed">投稿のお気に入りを解除できませんでした</string>
     <string name="post_unhide_failed">投稿を再表示できませんでした</string>
     <string name="delete_this_post">投稿を削除</string>
     <string name="delete_this_comment">コメントを削除</string>
     <string name="are_you_sure">よろしいですか？</string>
     <string name="edit">編集</string>
     <string name="delete">削除</string>
-    <string name="see_removed_comment">削除済みのコメントを表示</string>
-    <string name="fetching_removed_comment">削除済みのコメントを取得中です</string>
     <string name="show_removed_comment_failed">削除済みのコメントを取得できませんでした</string>
-    <string name="fetching_removed_post">削除済みの投稿を取得中です</string>
-    <string name="show_removed_post_failed">削除済みの投稿を取得できませんでした</string>
     <string name="cancel">キャンセル</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -277,17 +244,10 @@
     <string name="unmark_nsfw_success">NSFWマークを解除しました</string>
     <string name="unmark_nsfw_failed">NSFWマークを解除できませんでした</string>
     <!-- Fuzzy -->
-    <string name="mark_spoiler_success">ネタバレとマークしました</string>
-    <string name="mark_spoiler_failed">ネタバレマークができませんでした</string>
     <!-- Fuzzy -->
-    <string name="unmark_spoiler_success">ネタバレマークを解除しました</string>
-    <string name="unmark_spoiler_failed">ネタバレマークを解除できませんでした</string>
     <!-- Fuzzy -->
     <string name="only_allow_64_chars">63文字まで入力可能です</string>
     <string name="view_all_comments">タップして全てのコメントを表示</string>
-    <string name="notification_summary_account">アカウント</string>
-    <string name="notification_summary_message">新しいメッセージ</string>
-    <string name="notification_summary_community">Subreddit</string>
     <string name="notification_new_messages">%1$d個の新しいメッセージ</string>
     <string name="label_account">アカウント</string>
     <string name="label_post">投稿</string>
@@ -385,17 +345,8 @@
     <string name="settings_credits_material_icons_title">マテリアルアイコン</string>
     <string name="settings_open_source_title">オープンソース</string>
     <string name="settings_open_source_summary">このアプリが気に入ったようでしたらGitHubで星をつけてください</string>
-    <string name="settings_rate_title">Google Playで評価とレビュー</string>
-    <string name="settings_rate_summary">五つ星のご評価をいただけるととても嬉しいです</string>
-    <string name="settings_email_title">Email</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Redditアカウント</string>
-    <string name="settings_reddit_account_summary">u/Hostilenemy</string>
-    <string name="settings_community_title">Community</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">共有</string>
     <string name="settings_share_summary">このアプリが気に入ったようでしたら、ぜひ他の方々にもご紹介ください</string>
-    <string name="settings_version_title">Infinity For Reddit</string>
     <string name="settings_version_summary">Version %s</string>
     <string name="settings_category_customization_title">カスタマイズ</string>
     <string name="settings_customize_light_theme_title">ライトテーマ</string>
@@ -434,7 +385,6 @@
     <!-- Fuzzy -->
     <string name="cannot_handle_intent">共有できませんでした</string>
     <string name="share">共有</string>
-    <string name="no_email_client">Emailアプリが見つかりませんでした</string>
     <string name="no_app">対応するアプリがありませんでした</string>
     <string name="comment_saved_success">コメントを保存しました</string>
     <string name="comment_saved_failed">コメントを保存できませんでした</string>
@@ -458,8 +408,6 @@
     <string name="error_getting_multi_reddit_data">カスタムフィードのデータを取得中にエラーが発生しました</string>
     <string name="error_loading_multi_reddit_list">カスタムフィードの同期ができませんでした</string>
     <string name="error_loading_subscriptions">登録済み情報を同期できませんでした</string>
-    <string name="share_this_app">便利なRedditアプリを見つけました。Infinity for Redditを試してみて！
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
     <string name="error_getting_community_name">Subreddit名を取得中にエラーが発生しました</string>
     <string name="share_post_link">投稿リンクを共有</string>
     <string name="share_image_link">画像リンクを共有</string>
@@ -486,11 +434,7 @@
     <string name="multi_reddit_description_hint">詳細</string>
     <string name="private_multi_reddit">プライベート</string>
     <string name="no_multi_reddit_name">名前が必要です。</string>
-    <string name="create_multi_reddit_failed">このカスタムフィードを作成できませんでした</string>
-    <string name="duplicate_multi_reddit">このカスタムフィードは既に存在しています</string>
-    <string name="edit_multi_reddit_failed">このカスタムフィードを編集できませんでした</string>
     <string name="delete_multi_reddit_success">削除が完了しました</string>
-    <string name="delete_multi_reddit_failed">削除できませんでした</string>
     <string name="delete_multi_reddit_dialog_message">よろしいですか？</string>
     <string name="enable_nsfw">NSFWを有効化</string>
     <string name="disable_nsfw">NSFWを無効化</string>
@@ -701,8 +645,6 @@
     <string name="delete_all_front_page_scrolled_positions_success">全てのフロントページのスクロール位置情報を削除しました</string>
     <!-- Fuzzy -->
     <string name="reset_all_settings_success">全ての設定をリセットしました</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">r/Infinity_For_Reddit</string>
     <string name="primary_text_preview">プライマリーテキスト</string>
     <string name="secondary_text_preview">セカンダリーテキスト</string>
     <string name="post_title_preview">これが投稿タイトルです</string>
@@ -722,7 +664,6 @@
     <string name="report_reason_general_abusive_content">虐待的内容が含まれている</string>
     <string name="subscribed_feed">ホーム</string>
     <string name="local">人気</string>
-    <string name="notifications">通知</string>
     <string name="messages">メッセージ</string>
     <string name="message">メッセージ</string>
     <string name="fetch_redgifs_video_failed">Redgifs動画を取得できませんでした</string>
@@ -796,7 +737,6 @@
     <!-- Fuzzy -->
     <string name="settings_data_saving_mode_info_summary">データ節約モードではプレビュー画像の解像度が下がります。</string>
     <string name="settings_translation_title">翻訳</string>
-    <string name="settings_translation_summary">このアプリの翻訳はPOEditorで行うことができます。ご協力いただきありがとうございます。</string>
     <string name="settings_credits_national_flags">国旗アイコン</string>
     <string name="settings_credits_national_flags_summary">Freepikにより作成されたアイコンを使用しています - www.flaticon.com</string>
     <string name="copy_failed">コピーできませんでした</string>
@@ -837,9 +777,6 @@
     <string name="fetch_random_thing_failed">後ほど再度お試しください</string>
     <string name="downloading">ダウンロード中</string>
     <string name="settings_miscellaneous_title">その他の設定</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Subredditで推奨されているコメントの並び順を使用</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">コメントの並び順は保存されません</string>
-    <string name="settings_community_filter_category">Subredditを非表示</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO捕獲アニメーション</string>
     <string name="select_video_quality">動画の品質を選択</string>
     <string name="settings_swipe_action_haptic_feedback_title">触覚フィードバック</string>
@@ -860,12 +797,10 @@
     <string name="multireddit_selection_activity_label">Multiredditを選択</string>
     <string name="action_save_to_database">データベースに保存</string>
     <string name="action_read_all_messages">全てのメッセージを既読にする</string>
-    <string name="action_add_to_multireddit">Multiredditに追加</string>
     <string name="search_only_communities_hint">Subredditを検索</string>
     <string name="search_only_users_hint">ユーザーを検索</string>
     <string name="post_type_gif">GIF</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">横画面では没入型インターフェースを無効にする</string>
-    <string name="settings_privacy_policy_title">プライバシーポリシー</string>
     <string name="settings_delete_read_posts_in_database_title">データベース中の全ての既読の投稿を削除</string>
     <string name="settings_post_filter_title">投稿フィルター</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">ビデオとGIF投稿でのみプレビューを無効にする</string>
@@ -895,16 +830,13 @@
     <string name="post_filter_usage_user_all">ユーザー</string>
     <string name="user">ユーザー</string>
     <string name="edit_post_filter_name_of_usage_info">この投稿フィルターを全てのSubreddit / ユーザー / Multiredditに適用するには空のままにしてください</string>
-    <string name="read_all_messages_time_limit">頻繁にこの操作を行っています。後ほどまたお試しください。これはRedditのAPIの制限です。</string>
     <string name="read_all_messages_success">全てのメッセージを正常に既読にしました</string>
-    <string name="read_all_messages_failed">全てのメッセージを既読にできません</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s は Multireddit「%2$s」に追加されました</string>
     <string name="add_community_or_user_to_multireddit_failed">%1$s を Multireddit「%2$s」に追加できません</string>
     <string name="choose_a_user">ユーザーを選択</string>
     <string name="settings_hide_post_type">投稿の種類を非表示にする</string>
     <string name="settings_hide_the_number_of_comments">コメント数を非表示にする</string>
     <string name="post_layout_card_2">カードレイアウト2</string>
-    <string name="have_trouble_login_message">別のログイン方法を試しますか？</string>
     <string name="vote">投票</string>
     <string name="action_share_link">リンクを共有</string>
     <string name="action_copy_link">リンクをコピー</string>
@@ -923,7 +855,6 @@
     <string name="settings_default_search_result_tab">検索時デフォルトで表示するタブ</string>
     <string name="device_default">デバイスの設定に従う</string>
     <string name="exclude_domains_hint">除外するドメイン</string>
-    <string name="anonymous_front_page_no_subscriptions">Subredditに参加して始めましょう！</string>
     <string name="backup_settings_success">設定を目的のディレクトリに正常にエクスポートしました。生成されたzipファイルのパスワードは123321です。zipファイルは変更しないでください。</string>
     <string name="create_zip_in_destination_directory_failed">目的のディレクトリにバックアップzipファイルを作成することができませんでした</string>
     <string name="backup_some_settings_failed">一部の設定をバックアップできませんでしたが、他の設定は目的ディレクトリに正常にエクスポートされました</string>
@@ -956,7 +887,6 @@
 \n
 \nそれでも有効にしますか？</string>
     <string name="reply">返信</string>
-    <string name="trending_activity_label">トレンド</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">デフォルトのリンク付き投稿のレイアウト</string>
     <string name="settings_category_material_you_title">Material You</string>
@@ -966,7 +896,7 @@
 \nという名前のテーマが既にないか確認してください。
 \nあればMaterial Youを有効化するまえにそれらをリネームしてください。</string>
     <string name="settings_enable_material_you_title">Material Youを有効化</string>
-    <string name="settings_enable_material_you_summary">壁紙に基いてInfinityをパーソナライズ</string>
+    <string name="settings_enable_material_you_summary">壁紙に基いてContinuityをパーソナライズ</string>
     <string name="settings_apply_material_you_title">Material Youを適用</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">「お気に入りのMultireddit」を表示する</string>
     <string name="settings_more_tabs_show_multireddits_title">Multiredditを表示</string>
@@ -1016,14 +946,11 @@
     <string name="app_lock_timeout_12_hours">12時間</string>
     <string name="app_lock_timeout_24_hours">24時間</string>
     <string name="post_gallery_activity_label">ギャラリー</string>
-    <string name="edit_profile_activity_label">プロフィールを編集</string>
     <string name="post_poll_activity_label">投票</string>
-    <string name="history_activity_label">履歴</string>
     <string name="comment_filter_preference_activity_label">コメントをフィルター</string>
     <string name="customize_comment_filter_activity_label">コメントフィルターをカスタマイズ</string>
     <string name="action_open_external_browser">ブラウザーで開く</string>
     <string name="action_delete_logs">ログを削除</string>
-    <string name="trending">今のトレンド</string>
     <string name="post_count_detail">%1$,d 件の投稿</string>
     <string name="comment_count_detail">%1$,d 件のコメント</string>
     <string name="active_users_number_detail">%1$,d 名のアクティブユーザー</string>

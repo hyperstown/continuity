@@ -48,8 +48,6 @@
     <string name="action_delete_post">Bericht verwijderen</string>
     <string name="action_mark_nsfw">Markeren als NSFW</string>
     <string name="action_unmark_nsfw">Demarkeren als NSFW</string>
-    <string name="action_mark_spoiler">Markeren als leeswaarshuwing</string>
-    <string name="action_unmark_spoiler">Demarkeren als leeswaarschuwing</string>
     <string name="action_change_post_layout">Andere berichtindeling kiezen</string>
     <string name="action_save">Opslaan</string>
     <string name="action_edit_multi_reddit">MultiReddit bewerken</string>
@@ -57,13 +55,8 @@
     <string name="action_share">Delen</string>
     <string name="action_preview">Voorvertoning</string>
     <string name="action_report">Melden</string>
-    <string name="action_see_removed">Zie verwijderd</string>
     <string name="action_set_wallpaper">Instellen als startschermachtergrond</string>
     <string name="action_send_private_message">Privebericht versturen</string>
-    <string name="parse_json_response_error">Er is een fout opgetreden bij het verwerken van het json-antwoord</string>
-    <string name="retrieve_token_error">De toegangssleutel kan niet worden opgehaald</string>
-    <string name="something_went_wrong">Er is iets misgegaan - probeer het later opnieuw.</string>
-    <string name="access_denied">Toegang geweigerd</string>
     <string name="parse_user_info_error">De gebruikersinformatie kan niet worden verwerkt</string>
     <string name="no_system_webview_error">WebView kan niet worden geopend</string>
     <string name="error_loading_image_tap_to_retry">De afbeelding kan niet worden geladen. Druk om opnieuw te proberen.</string>
@@ -90,9 +83,6 @@
 \nDruk om opnieuw te proberen.</string>
     <string name="no_messages">Leeg</string>
     <string name="nsfw">NSFW</string>
-    <string name="cakeday_info">Taartdag:
-\n%1$s</string>
-    <string name="since">Sinds:</string>
     <string name="profile">Profiel</string>
     <string name="subscriptions">Abonnementen</string>
     <string name="multi_reddit">Multireddit</string>
@@ -104,11 +94,9 @@
     <string name="gilded">Verguld</string>
     <string name="settings">Instellingen</string>
     <string name="subscribers_number_detail">Aantal abonnees: %1$d</string>
-    <string name="online_subscribers_number_detail">Aantal online: %1$,d</string>
     <string name="cannot_fetch_community_info">De gemeenschap-informatie kan niet worden opgehaald</string>
     <string name="cannot_fetch_user_info">De gebruikersinformatie kan niet worden opgehaald</string>
     <string name="cannot_fetch_sidebar">De zijbalk kan niet worden geopend</string>
-    <string name="cannot_fetch_multireddit">De multireddit-informatie kan niet worden opgehaald</string>
     <string name="subscribe">Abonneren</string>
     <string name="unsubscribe">Deabonneren</string>
     <string name="subscribed">Geabonneerd</string>
@@ -122,8 +110,6 @@
     <string name="unfollowed">Ontvolgd</string>
     <string name="unfollow_failed">Het ontvolgen is mislukt</string>
     <string name="content_description_banner_imageview">Omslagfoto van gemeenschap</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Zoek iets</string>
     <string name="no_posts_no_lazy_mode">Geen berichten beschikbaar</string>
     <string name="lazy_mode_start">De luie modus start over %1$.1fs</string>
     <string name="lazy_mode_stop">De luie modus is gestopt</string>
@@ -133,14 +119,10 @@
     <string name="send_comment_success">Je reactie is geplaatst</string>
     <string name="send_comment_failed">Je reactie kan niet worden geplaatst</string>
     <string name="send_message_username_hint">Gebruiker</string>
-    <string name="send_message_subject_hint">Onderwerp (max. 100 tekens)</string>
     <string name="send_message_content_hint">Bericht</string>
     <string name="reply_message_failed">Dit bericht kan niet worden beantwoord</string>
-    <string name="error_getting_message">Dit bericht kan niet worden opgehaald</string>
     <string name="message_username_required">Hé, naar wie wil je dit bericht sturen\?</string>
-    <string name="message_subject_required">Je bericht moet een onderwerp bevatten</string>
     <string name="message_content_required">Vertel iets aan de ontvanger</string>
-    <string name="sending_message">Bezig met versturen…</string>
     <string name="send_message_success">Het bericht is verstuurd</string>
     <string name="send_message_failed">Dit bericht kan niet worden verstuurd</string>
     <string name="select_a_community">Kies eerst een gemeenschap</string>
@@ -174,9 +156,6 @@
     <string name="error_getting_video">De video kan niet worden opgehaald</string>
     <string name="no_camera_available">Er is geen camera-app beschikbaar</string>
     <string name="error_creating_temp_file">Het tijdelijke bestand kan niet worden aangemaakt</string>
-    <string name="video_is_processing">Bezig met verwerken van video…</string>
-    <string name="image_is_processing">Bezig met verwerken van afbeelding…</string>
-    <string name="gif_is_processing">Bezig met verwerken van gif-bestand…</string>
     <string name="spoiler">Leeswaarschuwing</string>
     <string name="no_rule">Geen regel</string>
     <string name="error_loading_rules">De regels kunnen niet worden geladen.
@@ -187,17 +166,11 @@
     <string name="sort_best">Beste</string>
     <string name="sort_hot">Actueel</string>
     <string name="sort_new">Nieuw</string>
-    <string name="sort_random">Willekeurig</string>
-    <string name="sort_rising">In opkomst</string>
     <string name="sort_top">Populair</string>
     <string name="sort_controversial">Controversieel</string>
     <string name="sort_relevance">Relevantie</string>
-    <string name="sort_comments">Reacties</string>
     <string name="sort_activity">Activiteit</string>
-    <string name="sort_confidence">Vertrouwen</string>
     <string name="sort_old">Oud</string>
-    <string name="sort_qa">Vragenuurtje</string>
-    <string name="sort_live">Live</string>
     <string name="sort_time_hour">Uur</string>
     <string name="sort_time_day">Dag</string>
     <string name="sort_time_week">Week</string>
@@ -234,19 +207,13 @@
     <string name="post_hide_success">Het bericht is verborgen</string>
     <string name="post_hide_failed">Het bericht kan niet worden verborgen</string>
     <string name="post_unhide_success">Het bericht is zichtbaar</string>
-    <string name="thing_favorite_failed">Toevoegen aan favorieten mislukt</string>
-    <string name="thing_unfavorite_failed">Verwijderen uit favorieten mislukt</string>
     <string name="post_unhide_failed">Het bericht kan niet zichtbaar worden gemaakt</string>
     <string name="delete_this_post">Bericht verwijderen</string>
     <string name="delete_this_comment">Reactie verwijderen</string>
     <string name="are_you_sure">Weet je het zeker\?</string>
     <string name="edit">Bewerken</string>
     <string name="delete">Verwijderen</string>
-    <string name="see_removed_comment">Verwijderde reactie bekijken</string>
-    <string name="fetching_removed_comment">Bezig met ophalen van verwijderde reactie…</string>
     <string name="show_removed_comment_failed">De verwijderde reactie ontbreekt</string>
-    <string name="fetching_removed_post">Bezig met ophalen van verwijderd bericht…</string>
-    <string name="show_removed_post_failed">Het verwijderde bericht ontbreekt</string>
     <string name="cancel">Annuleren</string>
     <string name="ok">Oké</string>
     <string name="edit_success">Het bericht is bewerkt</string>
@@ -256,15 +223,8 @@
     <string name="mark_nsfw_failed">Het markeren als NSFW is mislukt</string>
     <string name="unmark_nsfw_success">Het bericht is gedemarkeerd als NSFW</string>
     <string name="unmark_nsfw_failed">Het demarkeren als NSFW is mislukt</string>
-    <string name="mark_spoiler_success">Het bericht is voorzien van een leeswaarschuwing</string>
-    <string name="mark_spoiler_failed">Het voorzien van een leeswaarschuwing is mislukt</string>
-    <string name="unmark_spoiler_success">Het bericht is niet meer voorzien van een leeswaarschuwing</string>
-    <string name="unmark_spoiler_failed">Het verwijderen van de leeswaarschuwing is mislukt</string>
     <string name="only_allow_64_chars">Niet meer dan 64 tekens toestaan</string>
     <string name="view_all_comments">Druk hier om alle reacties te tonen</string>
-    <string name="notification_summary_account">Account</string>
-    <string name="notification_summary_message">Nieuw bericht</string>
-    <string name="notification_summary_community">Gemeenschap</string>
     <string name="notification_new_messages">%1$d nieuwe berichten</string>
     <string name="label_account">Account</string>
     <string name="label_post">Bericht</string>
@@ -357,17 +317,8 @@
     <string name="settings_credits_material_icons_title">Material-pictogrammen</string>
     <string name="settings_open_source_title">Open source</string>
     <string name="settings_open_source_summary">Druk op de GitHub-ster als je deze app graag gebruikt</string>
-    <string name="settings_rate_title">Beoordelen op Google Play</string>
-    <string name="settings_rate_summary">Ik ben heel blij met 5-sterrenbeoordelingen 😉</string>
-    <string name="settings_email_title">E-mailadres</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Reddit-account</string>
-    <string name="settings_reddit_account_summary">u/Hostilenemy</string>
-    <string name="settings_community_title">Community</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">Delen</string>
     <string name="settings_share_summary">Deel deze app met anderen als je hem graag gebruikt</string>
-    <string name="settings_version_title">Infinity For Reddit</string>
     <string name="settings_version_summary">Versie %s</string>
     <string name="settings_category_customization_title">Vormgeving</string>
     <string name="settings_customize_light_theme_title">Licht thema</string>
@@ -405,7 +356,6 @@
     <string name="no_video_path_received">Geen videolocatie ontvangen</string>
     <string name="cannot_handle_intent">Het deelverzoek kan niet worden verwerkt</string>
     <string name="share">Delen</string>
-    <string name="no_email_client">Geen e-mailapp aangetroffen</string>
     <string name="no_app">Geen app beschikbaar</string>
     <string name="comment_saved_success">De reactie is opgeslagen</string>
     <string name="comment_saved_failed">De reactie kan niet worden opgeslagen</string>
@@ -434,8 +384,6 @@ not: "5 uren" -->
     <string name="error_getting_multi_reddit_data">De multiredditgegevens kunnen niet worden opgehaald</string>
     <string name="error_loading_multi_reddit_list">De multireddits kunnen niet worden gesynchroniseerd</string>
     <string name="error_loading_subscriptions">De abonnementen kunnen niet worden gesynchroniseerd</string>
-    <string name="share_this_app">Probeer Infinity voor Reddit, een geweldige Reddit-app!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
     <string name="error_getting_community_name">De gemeenschapsnaam kan niet worden opgehaald</string>
     <string name="share_post_link">Berichtlink delen</string>
     <string name="share_image_link">Afbeeldingslink delen</string>
@@ -462,11 +410,7 @@ not: "5 uren" -->
     <string name="multi_reddit_description_hint">Beschrijving</string>
     <string name="private_multi_reddit">Privé</string>
     <string name="no_multi_reddit_name">Waar is de naam\?</string>
-    <string name="create_multi_reddit_failed">Deze multireddit kan niet worden aangemaakt</string>
-    <string name="duplicate_multi_reddit">Deze multireddit bestaat al</string>
-    <string name="edit_multi_reddit_failed">Deze multireddit kan niet worden aangepast</string>
     <string name="delete_multi_reddit_success">Het verwijderen is voltooid</string>
-    <string name="delete_multi_reddit_failed">Het verwijderen is mislukt</string>
     <string name="delete_multi_reddit_dialog_message">Weet je het zeker\?</string>
     <string name="enable_nsfw">NSFW inschakelen</string>
     <string name="disable_nsfw">NSFW uitschakelen</string>
@@ -664,8 +608,6 @@ not: "5 uren" -->
     <string name="delete_all_themes_success">Verwijder alle themas gelukt</string>
     <string name="delete_all_front_page_scrolled_positions_success">Verwijder alle gescrolde posities op de voorpagina gelukt</string>
     <string name="reset_all_settings_success">Reset alle instellingen gelukt</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">r/Infinity_For_Reddit</string>
     <string name="primary_text_preview">Primaire Tekst</string>
     <string name="secondary_text_preview">Secundaire Tekst</string>
     <string name="post_title_preview">Dit is een post</string>
@@ -686,7 +628,6 @@ not: "5 uren" -->
     <string name="report_reason_general_abusive_content">Het bevat beledigende inhoud</string>
     <string name="subscribed_feed">Thuis</string>
     <string name="local">Populair</string>
-    <string name="notifications">Notificaties</string>
     <string name="messages">Berichten</string>
     <string name="message">Bericht</string>
     <string name="fetch_redgifs_video_failed">Ophalen van Redgifs video is mislukt</string>
@@ -759,7 +700,6 @@ not: "5 uren" -->
 \nReddit-video\'s hebben een lagere resolutie.
 \nAutomatisch afspelen van video is uitgeschakeld.</string>
     <string name="settings_translation_title">Vetaling</string>
-    <string name="settings_translation_summary">Vertaal deze app op POEditor. Met dank aan alle bijdragers.</string>
     <string name="settings_credits_national_flags">Nationale Vlaggen</string>
     <string name="settings_credits_national_flags_summary">Icoon gemaakt door Freepik van www.flaticon.com</string>
     <string name="copy_failed">Kopiëren mislukt</string>
@@ -800,9 +740,6 @@ not: "5 uren" -->
     <string name="fetch_random_thing_failed">Probeer later opnieuw</string>
     <string name="downloading">Downloaden</string>
     <string name="settings_miscellaneous_title">Diversen</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Respecteer door Gemeenschap Aanbevolen Sorteertype voor Reacties</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Het sorteertype voor reacties wordt niet opgeslagen</string>
-    <string name="settings_community_filter_category">Verberg Gemeenschappen</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO ontvoering animatie</string>
     <string name="select_video_quality">Selecteer Videokwaliteit</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptische Feedback</string>
@@ -823,13 +760,11 @@ not: "5 uren" -->
     <string name="multireddit_selection_activity_label">Selecteer een Multireddit</string>
     <string name="action_save_to_database">Opslaan naar Database</string>
     <string name="action_read_all_messages">Lees Alle Berichten</string>
-    <string name="action_add_to_multireddit">Toevoegen aan multireddit</string>
     <string name="search_only_communities_hint">Zoek gemeenschappen</string>
     <string name="search_only_users_hint">Zoek gebruikers</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Gallerij</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Schakel meeslepende interface uit in landschapmodus</string>
-    <string name="settings_privacy_policy_title">Privacy Beleid</string>
     <string name="settings_delete_read_posts_in_database_title">Verwijder Alle Gelezen Posts In De Database</string>
     <string name="settings_post_filter_title">Post Filter</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Zet Alleen De Preview Uit in Video en Gif Posts</string>
@@ -870,9 +805,7 @@ not: "5 uren" -->
     <string name="community">Gemeenschap</string>
     <string name="user">Gebruiker</string>
     <string name="edit_post_filter_name_of_usage_info">Houd leeg om deze post filter toe te passen op alle gemeenschappen / gebruikers / multigemeenschappen</string>
-    <string name="read_all_messages_time_limit">Je doet dit te vaak. Probeer het later nog eens. Dit is de snelheidslimiet van Reddit API.</string>
     <string name="read_all_messages_success">Alle berichten succesvol gelezen</string>
-    <string name="read_all_messages_failed">Niet in staat all berichten te lezen</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s is toegevoegd aan multireddit %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Niet in staat %1$s toe te voegen aan multireddit %2$s</string>
     <string name="choose_a_user">Kies een gebruiker</string>
@@ -882,7 +815,6 @@ not: "5 uren" -->
     <string name="settings_hide_the_number_of_comments">Verberg het aantal reacties</string>
     <string name="post_layout_gallery">Gallerij Lay-Out</string>
     <string name="post_layout_card_2">Kaart Lay-Out 2</string>
-    <string name="have_trouble_login_message">Wil je op een andere manier inloggen\?</string>
     <string name="vote">Stem</string>
     <string name="action_share_link">Link Delen</string>
     <string name="action_copy_link">Link Kopiëren</string>
@@ -901,7 +833,6 @@ not: "5 uren" -->
     <string name="theme_item_current_user_color">Huidige Gebruiker</string>
     <string name="theme_item_current_user_color_detail">Toegepast op: Huidige gebruiker in reacties</string>
     <string name="exclude_domains_hint">Domeinen Uitsluiten</string>
-    <string name="anonymous_front_page_no_subscriptions">Begin door deel te nemen aan een gemeenschap!</string>
     <string name="restore_settings_success">Instellingen succesvol hersteld. Herstart de app om de wijzigingen te zien.</string>
     <string name="restore_settings_partially_failed">Sommige instellingen zijn mogelijk niet succesvol hersteld. Herstart de app om de wijzigingen te zien.</string>
     <string name="restore_settings_failed_file_corrupted">Kan de instellingen niet herstellen. Het bestand is misschien corrupt.</string>
@@ -943,11 +874,7 @@ not: "5 uren" -->
 \nWil je het nog steeds activeren\?</string>
     <string name="reply">Antwoord</string>
     <string name="post_gallery_activity_label">Gallerijpost</string>
-    <string name="trending_activity_label">Trending</string>
-    <string name="action_share_post_link">Deel Post Link</string>
-    <string name="trending">Trending</string>
     <string name="receive_post_reply_notifications">Ontvang Post Reactie Notificaties</string>
-    <string name="bottom_sheet_post_gallery">Gallerij</string>
     <string name="posting_gallery">Post gallerij</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Standaard link post layout</string>
@@ -958,7 +885,7 @@ not: "5 uren" -->
 \n\"Material You Amoled\".
 \nZo wel, hernoem ze voordat je Material You aanzet.</string>
     <string name="settings_enable_material_you_title">Schakel Material You in</string>
-    <string name="settings_enable_material_you_summary">Personaliseer Infinity op basis van je wallpaper</string>
+    <string name="settings_enable_material_you_summary">Personaliseer Continuity op basis van je wallpaper</string>
     <string name="settings_apply_material_you_title">Material You Toepassen</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Laat Favoriete Multireddits zien</string>
     <string name="settings_more_tabs_show_multireddits_title">Laat Multireddits zien</string>
@@ -971,7 +898,6 @@ not: "5 uren" -->
     <string name="upload_image_failed">Niet in staat de afbeelding te uploaden</string>
     <string name="search_comments">Zoek reacties</string>
     <string name="please_wait_image_is_uploading">Een afbeelding is nog aan het uploaden. Even geduld aub.</string>
-    <string name="no_trending_search">Geen trending zoekopdrachten gevonden. Tik om het opnieuw te proberen.</string>
     <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Post Details</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Scheid post en reacties in portretmodus</string>
@@ -982,34 +908,27 @@ not: "5 uren" -->
     <string name="discard_dialog_button">Weggooien</string>
     <string name="error_loading_wiki">Fout bij laden wiki</string>
     <string name="no_wiki">Deze gemeenschap heeft geen wiki pagina</string>
-    <string name="material_you_notification_title">Material You toepassen</string>
     <string name="about">Over</string>
     <string name="go_to_top">Ga naar boven</string>
-    <string name="history">Historie</string>
     <string name="action_block_user">Blokkeer gebruiker</string>
     <string name="post_poll_activity_label">Peiling plaatsen</string>
-    <string name="history_activity_label">Historie</string>
     <string name="action_open_external_browser">Open in browser</string>
-    <string name="action_create_github_issue">Creëer Codeberg issue</string>
-    <string name="action_go_to_wiki">Ga naar Wiki</string>
+    <string name="action_create_github_issue">Creëer GitHub issue</string>
     <string name="action_playback_speed">Afspeelsnelheid</string>
     <string name="action_contact_mods">Contacteer moderators</string>
     <string name="action_more_options">Meer Opties</string>
     <string name="invalid_response">Ongeldig antwoord van server ontvangen</string>
     <string name="voting_length">Tijd om te stemmen: %1$d days</string>
     <string name="two_options_required">Een goede peiling heeft twee of meer opties!</string>
-    <string name="bottom_sheet_post_poll">Peiling</string>
     <string name="settings_link_handler_title">Link Handler</string>
-    <string name="settings_apply_material_you_summary">Indien Infinity het thema niet kon aanpassen</string>
+    <string name="settings_apply_material_you_summary">Indien Continuity het thema niet kon aanpassen</string>
     <string name="settings_nsfw_download_location_title">NSFW Download Locatie</string>
     <string name="settings_require_authentication_to_show_accounts">Vereis authenticatie om accounts te tonen</string>
-    <string name="settings_hide_community_and_user_prefix">Verberg Community en Gebruiker voorvoegsel</string>
     <string name="exclude_communities_hint">Sluit gemeenschap uit (bijv. memes, AskLemmy)</string>
     <string name="exclude_users_hint">Sluit gebruikers uit (bijv. Hostilenemy,random)</string>
     <string name="contain_domain">Bevat dit domein</string>
     <string name="reddit_gallery_item_url_hint">Url</string>
     <string name="invalid_username_or_password">Ongeldige gebruikersnaam of wachtwoord</string>
-    <string name="edit_profile_activity_label">Profiel aanpassen</string>
     <string name="upload_image">Upload een afbeelding</string>
     <string name="select_a_ttf_font">Selecteer een ttf lettertype bestand</string>
     <string name="title_contains_regex_hint">Titel: bevat regex</string>

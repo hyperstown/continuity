@@ -20,6 +20,7 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.settings.Translation;
+import eu.toldi.infinityforlemmy.utils.ProjectLinks;
 
 public class TranslationFragmentRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private BaseActivity activity;
@@ -83,7 +84,7 @@ public class TranslationFragmentRecyclerViewAdapter extends RecyclerView.Adapter
 
             itemView.setOnClickListener(view -> {
                 Intent intent = new Intent(activity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://poeditor.com/join/project?hash=b2IRyfaJv6"));
+                intent.setData(Uri.parse(ProjectLinks.REPOSITORY));
                 activity.startActivity(intent);
             });
         }

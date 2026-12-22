@@ -48,8 +48,6 @@
     <string name="action_delete_post">Eliminar publicação</string>
     <string name="action_mark_nsfw">Marcar como 18+</string>
     <string name="action_unmark_nsfw">Desmarcar 18+</string>
-    <string name="action_mark_spoiler">Marcar como Spoiler</string>
-    <string name="action_unmark_spoiler">Desmarcar como Spoiler</string>
     <string name="action_change_post_layout">Alterar Visualização de Publicações</string>
     <string name="action_save">Guardar</string>
     <string name="action_edit_multi_reddit">Editar Multi-comunidade</string>
@@ -57,13 +55,8 @@
     <string name="action_share">Partilhar</string>
     <string name="action_preview">Pré-visualizar</string>
     <string name="action_report">Denunciar</string>
-    <string name="action_see_removed">Ver Removido</string>
     <string name="action_set_wallpaper">Definir como Imagem de Fundo</string>
     <string name="action_send_private_message">Enviar Mensagem Privada</string>
-    <string name="parse_json_response_error">Ocorreu um erro ao analisar a resposta do JSON</string>
-    <string name="retrieve_token_error">Erro ao Recuperar token</string>
-    <string name="something_went_wrong">Algo correu mal. Tente novamente mais tarde.</string>
-    <string name="access_denied">Acesso negado</string>
     <string name="parse_user_info_error">Ocorreu um erro ao analisar as informações do utilizador</string>
     <string name="no_system_webview_error">Ocorreu um erro ao abrir \'WebView\' do Sistema</string>
     <string name="error_loading_image_tap_to_retry">Ocorreu um erro ao carregar a imagem. Toque para tentar novamente.</string>
@@ -93,9 +86,6 @@
 \nToque para tentar novamente.</string>
     <string name="no_messages">Vazio</string>
     <string name="nsfw">18+</string>
-    <string name="cakeday_info">Dia de bolo:
-\n%1$s</string>
-    <string name="since">Desde:</string>
     <string name="profile">Perfil</string>
     <string name="subscriptions">Subscrições</string>
     <string name="multi_reddit">Multi-comunidade</string>
@@ -107,11 +97,9 @@
     <string name="gilded">Dourado</string>
     <string name="settings">Definições</string>
     <string name="subscribers_number_detail">%1$,d Membros</string>
-    <string name="online_subscribers_number_detail">Online: %1$,d</string>
     <string name="cannot_fetch_community_info">Não é possível obter informações da comunidade</string>
     <string name="cannot_fetch_user_info">Não é possível obter informações do utilizador</string>
     <string name="cannot_fetch_sidebar">Não é possível obter informações da barra lateral</string>
-    <string name="cannot_fetch_multireddit">Não é possível obter informações da multi-comunidade</string>
     <string name="subscribe">Subscrever</string>
     <string name="unsubscribe">Cancelar subscrição</string>
     <string name="subscribed">Subscrito</string>
@@ -125,8 +113,6 @@
     <string name="unfollowed">Deixado de Seguir</string>
     <string name="unfollow_failed">Falhou ao Deixar de Seguir</string>
     <string name="content_description_banner_imageview">Imagem Estandarte da Comunidade</string>
-    <string name="app_label">Infinity</string>
-    <string name="search_hint">Pesquisar por qualquer coisa</string>
     <string name="no_posts_no_lazy_mode">Sem publicações disponíveis</string>
     <string name="lazy_mode_start">Modo Preguiça inicia em %1$.1fs</string>
     <string name="lazy_mode_stop">O Modo Perguiça parou</string>
@@ -136,14 +122,10 @@
     <string name="send_comment_success">Comentário enviado</string>
     <string name="send_comment_failed">Não foi possível enviar este comentário</string>
     <string name="send_message_username_hint">Utilizador</string>
-    <string name="send_message_subject_hint">Assunto (100 caracteres no máximo)</string>
     <string name="send_message_content_hint">Mensagem</string>
     <string name="reply_message_failed">Não foi possível responder a esta mensagem</string>
-    <string name="error_getting_message">Erro ao receber esta mensagem</string>
     <string name="message_username_required">A quem deseja enviar esta mensagem\?</string>
-    <string name="message_subject_required">A sua mensagem deve ter um assunto</string>
     <string name="message_content_required">Tem de dizer algo ao destinatário</string>
-    <string name="sending_message">A enviar</string>
     <string name="send_message_success">Mensagem enviada</string>
     <string name="send_message_failed">Não foi possível enviar esta mensagem</string>
     <string name="select_a_community">Por favor escolha uma comunidade primeiro</string>
@@ -177,9 +159,6 @@
     <string name="error_getting_video">Erro ao enviar o vídeo</string>
     <string name="no_camera_available">Nenhuma aplicação de câmara disponível</string>
     <string name="error_creating_temp_file">Erro ao criar ficheiro temporário</string>
-    <string name="video_is_processing">Vídeo a ser processado. Por favor aguarde.</string>
-    <string name="image_is_processing">Imagem a ser processada. Por favor aguarde.</string>
-    <string name="gif_is_processing">Gif a ser processado. Por favor aguarde.</string>
     <string name="spoiler">Spoiler</string>
     <string name="no_rule">Sem regra</string>
     <string name="error_loading_rules">Erro ao carregar regras.
@@ -190,18 +169,12 @@
     <string name="sort_best">Melhor</string>
     <string name="sort_hot">Em Destaque</string>
     <string name="sort_new">Novos</string>
-    <string name="sort_random">Aleatório</string>
-    <string name="sort_rising">Em Ascensão</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Polémicos</string>
     <string name="sort_relevance">Relevância</string>
-    <string name="sort_comments">Comentários</string>
     <string name="sort_activity">Atividade</string>
-    <string name="sort_confidence">Confiança</string>
     <string name="sort_old">Mais antigo</string>
     <!-- Fuzzy -->
-    <string name="sort_qa">PR</string>
-    <string name="sort_live">Em direto</string>
     <string name="sort_time_hour">Hora</string>
     <string name="sort_time_day">Dia</string>
     <string name="sort_time_week">Semana</string>
@@ -239,19 +212,13 @@
     <string name="post_hide_success">Publicação escondida</string>
     <string name="post_hide_failed">Não foi possível esconder publicação</string>
     <string name="post_unhide_success">Publicação revelada</string>
-    <string name="thing_favorite_failed">Falha ao adicionar aos favoritos</string>
-    <string name="thing_unfavorite_failed">Falha ao remover dos favoritos</string>
     <string name="post_unhide_failed">Não foi possível revelar publicação</string>
     <string name="delete_this_post">Eliminar esta Publicação</string>
     <string name="delete_this_comment">Eliminar este Comentário</string>
     <string name="are_you_sure">Tem a certeza\?</string>
     <string name="edit">Editar</string>
     <string name="delete">Eliminar</string>
-    <string name="see_removed_comment">Ver Comentário Removido</string>
-    <string name="fetching_removed_comment">A obter comentário removido</string>
     <string name="show_removed_comment_failed">Comentário removido não encontrado</string>
-    <string name="fetching_removed_post">A obter publicação removido</string>
-    <string name="show_removed_post_failed">Publicação removida não encontrada</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -262,15 +229,8 @@
     <string name="mark_nsfw_failed">Falhou ao marcar como 18+</string>
     <string name="unmark_nsfw_success">Desmarcado como 18+ com sucesso</string>
     <string name="unmark_nsfw_failed">Falhou ao desmarcar como 18+</string>
-    <string name="mark_spoiler_success">Marcado como spoiler com sucesso</string>
-    <string name="mark_spoiler_failed">Marcação como spoiler falhou</string>
-    <string name="unmark_spoiler_success">Desmarcado como Spoiler com sucesso</string>
-    <string name="unmark_spoiler_failed">Desmarcação de spoiler falhou</string>
     <string name="only_allow_64_chars">Permitir apenas menos de 64 caracteres</string>
     <string name="view_all_comments">Clique aqui para explorar todos os comentários</string>
-    <string name="notification_summary_account">Conta</string>
-    <string name="notification_summary_message">Nova Mensagem</string>
-    <string name="notification_summary_community">Comunidade</string>
     <string name="notification_new_messages">%1$d Mensagens Novas</string>
     <string name="label_account">Conta</string>
     <string name="label_post">Publicação</string>
@@ -360,17 +320,8 @@
     <string name="settings_credits_material_icons_title">Ícones Material</string>
     <string name="settings_open_source_title">Código-fonte</string>
     <string name="settings_open_source_summary">Avalie no Github caso goste desta aplicação</string>
-    <string name="settings_rate_title">Avaliar no Google Play</string>
-    <string name="settings_rate_summary">Dê-me 5 estrelas que ficarei muito contente</string>
-    <string name="settings_email_title">Email</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Conta do Lemmy</string>
-    <string name="settings_reddit_account_summary">\@bazsalanszky@lemmy.toldi.eu</string>
-    <string name="settings_community_title">Comunidade</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">Partilhar</string>
     <string name="settings_share_summary">Se aprecia esta aplicação, partilhe-a com outros</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">Versão %s</string>
     <string name="settings_category_customization_title">Personalização</string>
     <string name="settings_customize_light_theme_title">Tema Claro</string>
@@ -408,7 +359,6 @@
     <string name="no_video_path_received">Caminho do vídeo não recebido</string>
     <string name="cannot_handle_intent">Não foi possível lidar com o pedido de partilha</string>
     <string name="share">Partilhar</string>
-    <string name="no_email_client">Não foi encontrado nenhum cliente de email</string>
     <string name="no_app">Nenhuma aplicação disponível</string>
     <string name="comment_saved_success">Comentário guardado</string>
     <string name="comment_saved_failed">Não foi possível guardar o comentário</string>
@@ -432,8 +382,8 @@
     <string name="error_getting_multi_reddit_data">Erro ao obter dados da multi-comunidade</string>
     <string name="error_loading_multi_reddit_list">Não foi possível sincronizar multi-comunidades</string>
     <string name="error_loading_subscriptions">Não foi possível sincronizar as subscrições</string>
-    <string name="share_this_app">Veja o Eternity, um cliente fantástico do Lemmy!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Veja o Continuity, um cliente fantástico do Lemmy!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Erro ao obter o nome da comunidade</string>
     <string name="share_post_link">Partilhar Endereço da Publicação</string>
     <string name="share_image_link">Partilhar Endereço da Imagem</string>
@@ -460,11 +410,7 @@
     <string name="multi_reddit_description_hint">Descrição</string>
     <string name="private_multi_reddit">Privado</string>
     <string name="no_multi_reddit_name">Onde está o nome\?</string>
-    <string name="create_multi_reddit_failed">Não é possível criar esta multi-comunidade</string>
-    <string name="duplicate_multi_reddit">Esta multi-comunidade já existe</string>
-    <string name="edit_multi_reddit_failed">Não é possível editar esta multi-comunidade</string>
     <string name="delete_multi_reddit_success">Eliminado com sucesso</string>
-    <string name="delete_multi_reddit_failed">Falha ao eliminar</string>
     <string name="delete_multi_reddit_dialog_message">Tem a certeza\?</string>
     <string name="enable_nsfw">Ativar 18+</string>
     <string name="disable_nsfw">Desativar 18+</string>
@@ -651,8 +597,6 @@
     <string name="delete_all_themes_success">Todos os temas eliminados com sucesso</string>
     <string name="delete_all_front_page_scrolled_positions_success">Eliminação das posições de deslizamento com sucesso</string>
     <string name="reset_all_settings_success">Todas as definições repostas com sucesso</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">!eternityapp@lemdro.id</string>
     <string name="primary_text_preview">Texto Principal</string>
     <string name="secondary_text_preview">Texto Secundário</string>
     <string name="post_title_preview">Isto é uma publicação</string>
@@ -673,7 +617,6 @@
     <string name="report_reason_general_abusive_content">Contém Conteúdo Abusivo</string>
     <string name="subscribed_feed">Subscrito</string>
     <string name="local">Local</string>
-    <string name="notifications">Notificações</string>
     <string name="messages">Mensagens</string>
     <string name="message">Mensagem</string>
     <string name="fetch_redgifs_video_failed">Falha ao obter vídeo do Redgifs</string>
@@ -740,7 +683,6 @@
     <string name="settings_data_saving_mode">Modo de Poupança de Dados</string>
     <string name="settings_data_saving_mode_info_summary">No modo de poupança de dados: Pré-visualização de imagens em baixa resolução. Vídeos do Lemmy em baixa resolução. Reprodução automática de vídeos desativada.</string>
     <string name="settings_translation_title">Tradução</string>
-    <string name="settings_translation_summary">Traduzir esta aplicação no POEditor. Obrigado a todos os colaboradores.</string>
     <string name="settings_credits_national_flags">Bandeiras Nacionais</string>
     <string name="settings_credits_national_flags_summary">Ícone criado por Freepik da www.flaticon.com</string>
     <string name="copy_failed">A cópia falhou</string>
@@ -778,9 +720,6 @@
     <string name="fetch_random_thing_failed">Tente novamente mais tarde</string>
     <string name="downloading">A transferir</string>
     <string name="settings_miscellaneous_title">Diversos</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Respeitar Tipo de Ordenação de Comentários Recomendada pela Comunidade</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Tipo de ordenação de comentários não será guardada</string>
-    <string name="settings_community_filter_category">Esconder Comunidades</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animação UFO Capturing</string>
     <string name="select_video_quality">Escolher Qualidade de Vídeo</string>
     <string name="settings_swipe_action_haptic_feedback_title">Feedback táctil</string>
@@ -799,13 +738,11 @@
     <string name="multireddit_selection_activity_label">Escolher uma Multi-comunidade</string>
     <string name="action_save_to_database">Guardar na Base de Dados</string>
     <string name="action_read_all_messages">Ler Todas as Mensagens</string>
-    <string name="action_add_to_multireddit">Adicionar à Multi-comunidade</string>
     <string name="search_only_communities_hint">Pesquisar comunidades</string>
     <string name="search_only_users_hint">Pesquisar utilizadores</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galeria</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Desativar Interface Imersiva no Modo Paisagem</string>
-    <string name="settings_privacy_policy_title">Política de Privacidade</string>
     <string name="settings_delete_read_posts_in_database_title">Eliminar Todas as publicações lidas da BD</string>
     <string name="settings_post_filter_title">Filtros de Publicações</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Desativar Pré-visualização apenas a Publicações Vídeo e GIF</string>
@@ -857,21 +794,16 @@
     <string name="community">Comunidade</string>
     <string name="user">Utilizador</string>
     <string name="edit_post_filter_name_of_usage_info">Deixar em branco para aplicar este filtro de publicação a todos os utilizadores / comunidades / multilemmy</string>
-    <string name="read_all_messages_time_limit">Está a repetir esta ação com demasiada frequência. Tente novamente mais tarde. Este é o valor limite da API do Lemmy.</string>
     <string name="read_all_messages_success">Todas as mensagens lidas com sucesso</string>
-    <string name="read_all_messages_failed">Não é possível ler todas as mensagens</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s foi adicionado à multi-comunidade %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Não é possível adicionar %1$s à multi-comunidade %2$s</string>
     <string name="choose_a_user">Escolher um utilizador</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Clicar para Mostrar Media na Visualização Galeria</string>
     <string name="settings_hide_post_type">Esconder Tipo de Publicação</string>
-    <string name="settings_hide_community_and_user_prefix">Esconder Prefixos de Comunidades e Utilizador</string>
     <string name="settings_hide_the_number_of_votes">Esconder Número de Votos</string>
     <string name="settings_hide_the_number_of_comments">Esconder Número de Comentários</string>
     <string name="post_layout_gallery">Galeria</string>
     <string name="post_layout_card_2">Cartão 2</string>
-    <string name="have_trouble_login_title">Dificuldades ao Iniciar Sessão</string>
-    <string name="have_trouble_login_message">Quer tentar iniciar sessão de outra forma\?</string>
     <string name="vote">Votar</string>
     <string name="action_share_link">Partilhar Ligação</string>
     <string name="action_copy_link">Copiar Ligação</string>
@@ -899,7 +831,6 @@
     <string name="theme_item_current_user_color">Utilizador Atual</string>
     <string name="theme_item_current_user_color_detail">Aplicado a: Utilizador atual nos comentários</string>
     <string name="exclude_domains_hint">Excluir Domínios</string>
-    <string name="anonymous_front_page_no_subscriptions">Comece por se juntar a uma comunidade!</string>
     <string name="backup_settings_success">As definições foram exportadas para o diretório de destino com sucesso. A palavra-passe do ficheiro zip gerado é 123321. Por favor não modifique o ficheiro zip.</string>
     <string name="create_zip_in_destination_directory_failed">Não foi possível criar a cópia de segurança zip no diretório de destino</string>
     <string name="backup_some_settings_failed">Não foi possível copiar algumas definições mas outras foram exportadas com sucesso para o diretório de destino</string>
@@ -950,11 +881,7 @@
 \nAinda deseja ativar esta opção\?</string>
     <string name="reply">Responder</string>
     <string name="post_gallery_activity_label">Publicação de Galeria</string>
-    <string name="trending_activity_label">Tendências</string>
-    <string name="action_share_post_link">Partilhar Endereço da Publicação</string>
-    <string name="trending">Tendências</string>
     <string name="receive_post_reply_notifications">Receber notificações de respostas de publicações</string>
-    <string name="bottom_sheet_post_gallery">Galeria</string>
     <string name="posting_gallery">A Publicar Galeria</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Disposição predefinida de Publicações de Ligação</string>
@@ -965,9 +892,9 @@
 \n\"Material You Amoled\".
 \nCaso contrário, altere o nome antes de ativar Material You.</string>
     <string name="settings_enable_material_you_title">Ativar Material You</string>
-    <string name="settings_enable_material_you_summary">Personalizar Infinity baseado na imagem de fundo</string>
+    <string name="settings_enable_material_you_summary">Personalizar Continuity baseado na imagem de fundo</string>
     <string name="settings_apply_material_you_title">Aplicar Material You</string>
-    <string name="settings_apply_material_you_summary">Em caso do Infinity não alterar o tema</string>
+    <string name="settings_apply_material_you_summary">Em caso do Continuity não alterar o tema</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Mostrar Multi-comunidade Favorita</string>
     <string name="settings_more_tabs_show_multireddits_title">Mostrar Multi-comunidade</string>
     <string name="settings_collapse_reddit_section_title">Recolher Secção do Lemmy</string>
@@ -983,19 +910,11 @@
     <string name="upload_image_failed">Incapaz de enviar a imagem</string>
     <string name="search_comments">Pesquisar Comentários</string>
     <string name="please_wait_image_is_uploading">Uma imagem ainda a ser enviada. Por favor aguarde.</string>
-    <string name="error_fetch_trending_search">A obtenção de tendências falharam.
-\nToque para tentar novamente.</string>
-    <string name="error_parse_trending_search">Falhou ao analisar a pesquisa de tendências.
-\nToque para tentar novamente.</string>
-    <string name="no_trending_search">Sem tendências encontradas.
-\nToque para tentar novamente.</string>
     <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Detalhes do Post</string>
     <string name="settings_secure_mode_title">Modo Seguro</string>
     <string name="error_loading_wiki">Erro a carregar a Wiki</string>
     <string name="no_wiki">Esta comunidade não tem wiki</string>
-    <string name="material_you_notification_title">Aplicando Material You</string>
-    <string name="action_go_to_wiki">Ir para a Wiki</string>
     <string name="about">Sobre</string>
     <string name="settings_link_handler_value_external_browser">Browser Externo</string>
     <string name="settings_link_handler_value_internal_browser">Browser interno</string>
@@ -1025,8 +944,6 @@
     <string name="settings_open_navigation_drawer">Abrir Gaveta de Navegação</string>
     <string name="settings_nsfw_download_location_title">Localização para Transferências de 18+</string>
     <string name="invalid_username_or_password">Nome de utilizador ou palavra-passe inválidos</string>
-    <string name="edit_profile_activity_label">Editar perfil</string>
-    <string name="history_activity_label">História</string>
     <string name="action_block_user">Bloquear o utilizador</string>
     <string name="action_playback_speed">Velocidade de reprodução</string>
     <string name="action_open_external_browser">Abrir no navegador</string>
@@ -1043,12 +960,10 @@
     <string name="settings_swap_tap_and_long_title">Trocar o toque e a pressão longa nos comentários</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separar publicação e comentários no modo de retrato</string>
     <string name="settings_separate_post_and_comments_summary">A reprodução automática de vídeo será desativada nos detalhes da publicação</string>
-    <string name="history">Histórico</string>
     <string name="no_activity_found_for_external_browser">Não existe nenhuma aplicação que possa tratar a ação de abrir numa aplicação externa</string>
     <string name="settings_loop_video_summary">Reinicie a aplicação para aplicar esta definição para reproduzir vídeos automaticamente</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separar publicação e comentários no modo paisagem</string>
     <string name="two_options_required">Uma boa pesquisa precisa de duas ou mais opções!</string>
-    <string name="bottom_sheet_post_poll">Votação</string>
     <string name="settings_credits_lock_screen_animation_title">Animação do ecrã de bloqueio</string>
     <string name="settings_app_lock_title">Bloqueio da Aplicação</string>
     <string name="settings_link_handler_value_custom_tab">Separador personalizado</string>
@@ -1066,24 +981,20 @@
     <string name="settings_miscellaneous_dangerous_group_title">Perigoso</string>
     <string name="block_user_success">Bloqueado</string>
     <string name="edited_time">Editado em %s</string>
-    <string name="remove_avatar">Remover Avatar</string>
-    <string name="about_you_text">Sobre Ti</string>
     <string name="option_4_hint">Opção 4</string>
     <string name="option_5_hint">Opção 5</string>
     <string name="option_6_hint">Opção 6</string>
     <string name="i_understand">Entendi</string>
-    <string name="instance_url">URL da Instância</string>
     <string name="sort_time_6hours">6 Horas</string>
     <string name="sort_time_12hours">12 Horas</string>
     <string name="sort_time_3months">3 Meses</string>
     <string name="sort_time_6months">6 Meses</string>
     <string name="sort_time_9months">9 Meses</string>
-    <string name="action_create_github_issue">Reportar problema no Codeberg</string>
+    <string name="action_create_github_issue">Reportar problema no GitHub</string>
     <string name="block_user">Bloquear Utilizador</string>
     <string name="settings_secure_mode_summary">Não é permitida a captura de ecrã e a gravação de vídeo. Não há pré-visualização no ecrã de aplicações recentes.</string>
     <string name="edited">Editado</string>
     <string name="settings_app_lock_timeout_title">Tempo limite de bloqueio da aplicação</string>
-    <string name="action_edit_profile">Editar Perfil</string>
     <string name="settings_fixed_height_preview_in_card_title">Altura fixa em cartão</string>
     <string name="reddit_gallery_item_url_hint">Url</string>
     <string name="option_3_hint">Opção 3</string>
@@ -1094,15 +1005,12 @@
     <string name="unblock_community_success">Comunidade Desbloqueada!</string>
     <string name="unblock_community_failed">Falha ao desbloquear comunidade</string>
     <string name="instance_info">Informação da Instância</string>
-    <string name="blocked_communities">Comunidades Bloqueadas</string>
-    <string name="blocked_users">Utilizadores Bloqueados</string>
     <string name="blocks">Bloqueios</string>
     <string name="unblock_user_success">Desbloqueado</string>
     <string name="unblock_user_failed">Falha ao desbloquear utilizador</string>
     <string name="settings_custom_font_family_title">Família Tipográfica Personalizada</string>
     <string name="settings_custom_title_font_family_title">Família Tipográfica do Título Personalizada</string>
     <string name="settings_custom_content_font_family_title">Família Tipográfica do Conteúdo Personalizada</string>
-    <string name="settings_reddit_user_agreement_title">Acordo de Utilizador Lemmy</string>
     <string name="settings_post_feed_max_resolution_warning_title">Aumente o valor para mostrar pré-visualizações com uma resolução mais elevada, mas a aplicação pode falhar inesperadamente.</string>
     <string name="settings_post_feed_max_resolution_title">Pré-visualização do Feed de Publicações Resolução Máxima (Largura * Altura)</string>
     <string name="settings_reddit_video_default_resolution">Resolução Predefinida do Vídeo Lemmy</string>
@@ -1132,25 +1040,7 @@
     <string name="unable_to_load_font">Não é possível carregar o tipo de letra personalizado</string>
     <string name="unable_to_copy_font_file">Não é possível copiar o seu tipo de letra</string>
     <string name="lock_screen_text">Calma ai!!!</string>
-    <string name="submit_change_banner">Submeter Alteração da Faixa</string>
-    <string name="submit_save_profile">Submeter Guardar Perfil</string>
-    <string name="remove_banner">Remover Faixa</string>
     <string name="display_name_text">Mostrar Nome</string>
-    <string name="display_name_hint">Mostrar na página do perfil</string>
-    <string name="about_you_hint">Uma breve descrição de si próprio</string>
-    <string name="message_remove_avatar_success">Removido o avatar com sucesso</string>
-    <string name="message_remove_avatar_failed">Falha na remoção do avatar %s</string>
-    <string name="message_remove_banner_success">Removido a faixa com sucesso</string>
-    <string name="message_change_avatar_success">Alteração do avatar com sucesso</string>
-    <string name="message_change_banner_success">Alteração da faixa com sucesso</string>
-    <string name="message_remove_banner_failed">Falha na remoção da faixa %s</string>
-    <string name="message_change_avatar_failed">Falha na remoção do avatar %s</string>
-    <string name="message_change_banner_failed">Falha na remoção da faixa %s</string>
-    <string name="message_save_profile_success">Guardado o perfil com sucesso</string>
-    <string name="message_save_profile_failed">Falha ao gravar o perfil %s</string>
-    <string name="user_agreement_dialog_title">Acordo de utilizador</string>
-    <string name="agree">Concordo</string>
-    <string name="do_not_agree">Não Concordo</string>
     <string name="option_1_hint">Opção 1 (Obrigatório)</string>
     <string name="option_2_hint">Opção 2 (Obrigatório)</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
@@ -1163,7 +1053,6 @@
 \nToque para tentar novamente.</string>
     <string name="no_more_posts">Sem mais publicações</string>
     <string name="denied_notification_permission">A autorização de notificação não foi concedida</string>
-    <string name="instance_url_hint">O URL da sua instância Lemmy preferida, com ou sem o prefixo https://</string>
     <string name="user_username">Nome de utilizador</string>
     <string name="user_password">Palavra-passe</string>
     <string name="user_2fa_token">Token 2FA (se necessário)</string>
@@ -1178,7 +1067,6 @@
     <string name="use_circular_fab">Utilizar FAB circular</string>
     <string name="block_community">Bloquear Comunidade
 \n</string>
-    <string name="not_implemented">Funcionalidade ainda não implementada :(</string>
     <string name="instance_cannot_be_empty">O campo de instância não pode ficar vazio.</string>
     <string name="username_cannot_be_empty">O campo de utilizador não pode ficar vazio.</string>
     <string name="password_cannot_be_empty">O campo de palavra-passe não pode ficar vazio.</string>
@@ -1191,15 +1079,12 @@
     <string name="theme_item_no_preview_post_type_icon_tint_detail">Aplicado a: Ícone que indica o tipo de publicação quando não há pré-visualização disponível</string>
     <string name="theme_item_no_preview_post_type_background_color_detail">Aplicado a: Marcador de posição que indica o tipo de publicação quando não há pré-visualização disponível</string>
     <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Erro ao obter o vídeo v.redd.it: Não é possível obter o URL do vídeo</string>
-    <string name="submit_change_avatar">Submeter Alteração Avatar</string>
-    <string name="display_name_description">Isto será apresentado aos visualizadores da sua página de perfil e não altera o seu nome de utilizador.</string>
     <string name="reddit_gallery_item_caption_hint">Legenda (máx. 180 caracteres)</string>
     <string name="action_unblock_user">Desbloquear Utilizador</string>
     <string name="settings_show_statistics">Mostrar Estatísticas</string>
     <string name="active_users_number_detail">%1$,d Utilizadores Ativos</string>
     <string name="comment_count_detail">%1$,d Comentários</string>
     <string name="settings_category_community_and_user_pages_title">Paginas da comunidade e do utilizador</string>
-    <string name="settings_show_post_and_comment_score">Mostrar pontuações de publicações e comentários</string>
     <string name="moderators">Moderadores</string>
     <string name="report_post">Denunciar publicação</string>
     <string name="separate_down_and_up_votes">Votos Positivos e Negativos separados</string>
@@ -1222,8 +1107,6 @@
     <string name="confirm">Confirmar</string>
     <string name="comment_filter_applied_to_all_subreddits">Aplicado em todas as comunidades</string>
     <string name="customize_comment_filter_activity_label">Customizar Filtro de Comentário</string>
-    <string name="monthly">Mensal</string>
-    <string name="billing_error_billing_unavailable">Serviço de cobrança indisponível no dispositivo.</string>
     <string name="confirm_delete_all_recent_searches">Você tem certeza que quer excluir todas as pesquisas recentes?</string>
     <string name="settings_comment_filter_title">Filtro de Comentários</string>
     <string name="apply_to">Aplicar à</string>
@@ -1236,6 +1119,4 @@
     <string name="duplicate_comment_filter_dialog_title">\'%1$s\' Já Existe</string>
     <string name="comment_filter_usage_embedded_more_count">e %1$d mais</string>
     <string name="error_unsupported_audio">Mídia possui trilhas de áudio, mas nenhuma é tocável neste dispositivo</string>
-    <string name="yearly">Anual</string>
-    <string name="weekly">Semanal</string>
 </resources>

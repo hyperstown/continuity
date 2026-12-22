@@ -1,12 +1,16 @@
 package eu.toldi.infinityforlemmy.settings;
 
 import android.annotation.SuppressLint;
+import android.content.ActivityNotFoundException;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -15,38 +19,57 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.view.menu.MenuItemImpl;
+import androidx.core.content.FileProvider;
+import androidx.core.graphics.Insets;
 import androidx.core.view.MenuItemCompat;
+import androidx.core.view.OnApplyWindowInsetsListener;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.crazylegend.crashyreporter.CrashyReporter;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
+import org.apache.commons.io.FileUtils;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 
-import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
 import eu.toldi.infinityforlemmy.adapters.CrashReportsRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.utils.CrashReport;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
 
 public class CrashReportsFragment extends Fragment {
+    private static final String REPORTS_FILE_NAME = "continuity-crash-reports.txt";
 
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
+    @Inject
+    Executor mExecutor;
     private SettingsActivity activity;
+    private RecyclerView recyclerView;
+    // Newest first.
+    private List<CrashReport> crashReports = Collections.emptyList();
+    private final ActivityResultLauncher<String> saveReports =
+            registerForActivityResult(new ActivityResultContracts.CreateDocument("text/plain"), this::saveReportsTo);
 
     public CrashReportsFragment() {
         // Required empty public constructor
@@ -56,7 +79,7 @@ public class CrashReportsFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        RecyclerView recyclerView = (RecyclerView) inflater.inflate(R.layout.fragment_crash_reports, container, false);
+        recyclerView = (RecyclerView) inflater.inflate(R.layout.fragment_crash_reports, container, false);
 
         if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
             ViewCompat.setOnApplyWindowInsetsListener(recyclerView, new OnApplyWindowInsetsListener() {
@@ -74,11 +97,42 @@ public class CrashReportsFragment extends Fragment {
 
         setHasOptionsMenu(true);
 
-        recyclerView.setAdapter(new CrashReportsRecyclerViewAdapter(activity, CrashyReporter.INSTANCE.getLogsAsStrings()));
+        showReports();
 
         recyclerView.setBackgroundColor(activity.customThemeWrapper.getBackgroundColor());
 
         return recyclerView;
+    }
+
+    private void showReports() {
+        crashReports = readReports();
+        List<String> items = new ArrayList<>();
+        for (CrashReport report : crashReports) {
+            items.add(report.toString());
+        }
+        if (items.isEmpty()) {
+            items.add(getString(R.string.no_crash_reports));
+        }
+        recyclerView.setAdapter(new CrashReportsRecyclerViewAdapter(activity, items));
+    }
+
+    private static List<CrashReport> readReports() {
+        List<File> logs = CrashyReporter.INSTANCE.getLogFiles();
+        if (logs == null) {
+            return Collections.emptyList();
+        }
+        logs = new ArrayList<>(logs);
+        Collections.sort(logs, (a, b) -> Long.compare(b.lastModified(), a.lastModified()));
+        List<CrashReport> reports = new ArrayList<>();
+        for (File log : logs) {
+            try {
+                reports.add(CrashReport.parse(log.getName(), FileUtils.readFileToString(log, StandardCharsets.UTF_8),
+                        Build.MANUFACTURER + " " + Build.MODEL));
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return reports;
     }
 
     @Override
@@ -89,42 +143,91 @@ public class CrashReportsFragment extends Fragment {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_delete_logs_crash_reports_fragment) {
+        int itemId = item.getItemId();
+        if (itemId == R.id.action_delete_logs_crash_reports_fragment) {
             CrashyReporter.INSTANCE.purgeLogs();
+            showReports();
             Toast.makeText(activity, R.string.crash_reports_deleted, Toast.LENGTH_SHORT).show();
             return true;
-        } else if (item.getItemId() == R.id.action_export_logs_crash_reports_fragment) {
-            return createGithubIssueWithLogs();
-        }
-        return false;
-    }
-
-    /**
-     * Fetch the logs from CrashyReporter and open browser to create GitHub issue page.
-     * Issue will have logs, device model, app version, and Android version prefilled.
-     * @return if successful
-     */
-    private boolean createGithubIssueWithLogs() {
-        Intent intent = new Intent(getContext(), LinkResolverActivity.class);
-        String logs, model, appVersion, androidVersion;
-        try {
-            List<String> logLines = CrashyReporter.INSTANCE.getLogsAsStrings();
-            if (logLines == null) {
-                return false;
-            }
-            logs = String.join("\n", logLines);
-            // limit size to 6800 characters to avoid `414 URI Too Long`
-            logs = URLEncoder.encode("```\n" + (logs.length() > 0 ? logs.substring(0, Math.min(6800, logs.length())) : "No logs found.") + "\n```", "UTF-8");
-            model = URLEncoder.encode(Build.MANUFACTURER + " " + Build.MODEL, "UTF-8");
-            appVersion = URLEncoder.encode(BuildConfig.VERSION_NAME, "UTF-8");
-            androidVersion = URLEncoder.encode(Build.VERSION.RELEASE, "UTF-8");
-        } catch (UnsupportedEncodingException e) {
+        } else if (itemId != R.id.action_save_crash_reports_fragment && itemId != R.id.action_share_crash_reports_fragment
+                && itemId != R.id.action_report_crash_reports_fragment) {
             return false;
         }
-        Uri githubIssueUri = Uri.parse(String.format("https://codeberg.org/Bazsalanszky/Infinity-For-Lemmy/issues/new?template=.gitea/issue_template/bug_report.md&body=%s", logs));
-        intent.setData(githubIssueUri);
-        startActivity(intent);
+        if (crashReports.isEmpty()) {
+            Toast.makeText(activity, R.string.no_crash_reports, Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        try {
+            if (itemId == R.id.action_save_crash_reports_fragment) {
+                saveReports.launch(REPORTS_FILE_NAME);
+            } else if (itemId == R.id.action_share_crash_reports_fragment) {
+                shareReports();
+            } else {
+                // The newest crash, filled in for the user to complete and send in the browser.
+                Intent intent = new Intent(activity, LinkResolverActivity.class);
+                intent.setData(Uri.parse(crashReports.get(0).issueUrl()));
+                startActivity(intent);
+            }
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(activity, R.string.no_app, Toast.LENGTH_SHORT).show();
+        }
         return true;
+    }
+
+    private String reportsAsText() {
+        StringBuilder text = new StringBuilder();
+        for (CrashReport report : crashReports) {
+            text.append(report).append('\n');
+        }
+        return text.toString();
+    }
+
+    private void saveReportsTo(@Nullable Uri destination) {
+        if (destination == null) {
+            return;
+        }
+        // The app may have been restarted while the file picker was open.
+        if (crashReports.isEmpty()) {
+            crashReports = readReports();
+        }
+        String text = reportsAsText();
+        ContentResolver contentResolver = requireContext().getApplicationContext().getContentResolver();
+        Handler handler = new Handler(Looper.getMainLooper());
+        mExecutor.execute(() -> {
+            boolean saved;
+            try (OutputStream output = contentResolver.openOutputStream(destination)) {
+                if (output == null) {
+                    throw new IOException("Could not open the file.");
+                }
+                output.write(text.getBytes(StandardCharsets.UTF_8));
+                saved = true;
+            } catch (IOException | SecurityException e) {
+                e.printStackTrace();
+                saved = false;
+            }
+            int message = saved ? R.string.crash_reports_saved : R.string.crash_reports_save_failed;
+            handler.post(() -> {
+                if (isAdded()) {
+                    Toast.makeText(activity, message, Toast.LENGTH_SHORT).show();
+                }
+            });
+        });
+    }
+
+    private void shareReports() {
+        File file = new File(activity.getCacheDir(), REPORTS_FILE_NAME);
+        try {
+            FileUtils.writeStringToFile(file, reportsAsText(), StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            Toast.makeText(activity, R.string.crash_reports_save_failed, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_SUBJECT, REPORTS_FILE_NAME);
+        intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(activity, activity.getPackageName() + ".provider", file));
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        startActivity(Intent.createChooser(intent, getString(R.string.share)));
     }
 
     @SuppressLint("RestrictedApi")

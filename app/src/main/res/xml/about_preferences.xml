@@ -22,19 +22,9 @@
         app:summary="@string/settings_open_source_summary" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        android:key="email"
-        app:title="@string/settings_email_title"
-        app:summary="@string/settings_email_summary" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        android:key="reddit_account"
-        app:title="@string/settings_reddit_account_title"
-        app:summary="@string/settings_reddit_account_summary" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        android:key="subreddit"
-        app:title="@string/settings_community_title"
-        app:summary="@string/settings_community_summary" />
+        android:key="report_issue"
+        app:title="@string/settings_report_issue_title"
+        app:summary="@string/settings_report_issue_summary" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         android:key="share"

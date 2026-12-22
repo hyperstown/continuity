@@ -53,8 +53,6 @@
     <string name="action_delete_post">Șterge Postarea</string>
     <string name="action_mark_nsfw">Marchează NSFW</string>
     <string name="action_unmark_nsfw">Anulare marcaj NSFW</string>
-    <string name="action_mark_spoiler">Marchează Spoiler</string>
-    <string name="action_unmark_spoiler">Anulare marcaj Spoiler</string>
     <string name="action_change_post_layout">Modifică Aspectul Postării</string>
     <string name="action_save">Salvează</string>
     <string name="action_edit_multi_reddit">Modifică Multireddit</string>
@@ -62,13 +60,8 @@
     <string name="action_share">Distribuie</string>
     <string name="action_preview">Previzualizează</string>
     <string name="action_report">Raportează</string>
-    <string name="action_see_removed">Vezi Eliminarea</string>
     <string name="action_set_wallpaper">Setează ca Fundal</string>
     <string name="action_send_private_message">Trimite Mesaj Privat</string>
-    <string name="parse_json_response_error">A apărut o eroare la afișarea răspunsului JSON</string>
-    <string name="retrieve_token_error">Eroare la recuperarea token-ului</string>
-    <string name="something_went_wrong">Ceva nu merge. Încearcă mai târziu.</string>
-    <string name="access_denied">Acces respins</string>
     <string name="parse_user_info_error">Eroare la afișarea informației utilizatorului</string>
     <string name="no_system_webview_error">Eroare la deschiderea WebView-ului sistemului</string>
     <string name="error_loading_image_tap_to_retry">Eroare la încărcarea imaginii. Atinge pentru a reîncerca.</string>
@@ -100,9 +93,6 @@
     <string name="nsfw">NSFW</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="cakeday_info">Aniversare:
-\n%1$s</string>
-    <string name="since">Din:</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Abonamente</string>
     <string name="multi_reddit">Multicomunitate</string>
@@ -116,11 +106,9 @@
     <!-- Fuzzy -->
     <string name="subscribers_number_detail">%1$,d Abonați</string>
     <!-- Fuzzy -->
-    <string name="online_subscribers_number_detail">Online: %1$,d</string>
     <string name="cannot_fetch_community_info">Nu s-au găsit informații despre subreddit</string>
     <string name="cannot_fetch_user_info">Nu s-au găsit informații despre utilizator</string>
     <string name="cannot_fetch_sidebar">Nu s-a putut prelua bara laterală</string>
-    <string name="cannot_fetch_multireddit">Nu s-a găsit informații despre multireddit</string>
     <string name="subscribe">Abonare</string>
     <string name="unsubscribe">Dezabonare</string>
     <string name="subscribed">Abonat</string>
@@ -134,8 +122,6 @@
     <string name="unfollowed">Nu îl mai urmărești</string>
     <string name="unfollow_failed">Eșuare scoaterea din urmăriri</string>
     <string name="content_description_banner_imageview">Imagine Banner a Subreddit-ului</string>
-    <string name="app_label">Infinit</string>
-    <string name="search_hint">Caută orice</string>
     <string name="no_posts_no_lazy_mode">Nicio postare disponibilă</string>
     <string name="lazy_mode_start">Mod Leneș începe în %1$.1fs</string>
     <string name="lazy_mode_stop">Mod Leneș oprit</string>
@@ -145,14 +131,10 @@
     <string name="send_comment_success">Comentariu trimis</string>
     <string name="send_comment_failed">Nu s-a putut trimite comentariul</string>
     <string name="send_message_username_hint">Utilizator</string>
-    <string name="send_message_subject_hint">Subiect (maxim 100 de caractere)</string>
     <string name="send_message_content_hint">Mesaj</string>
     <string name="reply_message_failed">Nu s-a putut răspunde la acest mesaj</string>
-    <string name="error_getting_message">Eroare la încărcarea acestui mesaj</string>
     <string name="message_username_required">Hei, cui vrei să trimiți acest mesaj\?</string>
-    <string name="message_subject_required">Mesajul tău trebuie să aibă un subiect</string>
     <string name="message_content_required">Trebuie să spui destinatarului ceva</string>
-    <string name="sending_message">Se trimite</string>
     <string name="send_message_success">Mesaj trimis</string>
     <string name="send_message_failed">Nu s-a putut trimite acest mesaj</string>
     <string name="select_a_community">Alege un subreddit mai întâi</string>
@@ -185,9 +167,6 @@
     <string name="error_getting_video">Eroare la încărcarea videoclipului</string>
     <string name="no_camera_available">Nu este disponibilă nicio aplicație de cameră foto</string>
     <string name="error_creating_temp_file">Eroare la crearea unui fișier temporar</string>
-    <string name="video_is_processing">Videoclipul este în curs de procesare. Te rugăm să aștepți.</string>
-    <string name="image_is_processing">Imaginea este în curs de procesare. Te rugăm să aștepți.</string>
-    <string name="gif_is_processing">Gif-ul este în curs de procesare. Te rugăm să aștepți.</string>
     <string name="spoiler">Spoiler</string>
     <!-- Fuzzy -->
     <string name="no_rule">Nu sunt reguli</string>
@@ -199,17 +178,11 @@
     <string name="sort_best">Cel mai bun</string>
     <string name="sort_hot">Popular</string>
     <string name="sort_new">Nou</string>
-    <string name="sort_random">Aleatoriu</string>
-    <string name="sort_rising">În creștere</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Controversat</string>
     <string name="sort_relevance">Relevanță</string>
-    <string name="sort_comments">Comentarii</string>
     <string name="sort_activity">Activitate</string>
-    <string name="sort_confidence">Încredere</string>
     <string name="sort_old">Vechi</string>
-    <string name="sort_qa">QA</string>
-    <string name="sort_live">În Direct</string>
     <string name="sort_time_hour">Ora</string>
     <string name="sort_time_day">Ziua</string>
     <string name="sort_time_week">Săptămâna</string>
@@ -245,19 +218,13 @@
     <string name="post_hide_success">Postare ascunsă</string>
     <string name="post_hide_failed">Nu s-a putut ascunde postarea</string>
     <string name="post_unhide_success">Postare reafișată</string>
-    <string name="thing_favorite_failed">Nu s-a putut salva la favorite</string>
-    <string name="thing_unfavorite_failed">Nu s-a putut scoate din favorite</string>
     <string name="post_unhide_failed">Nu s-a putut reafișa postarea</string>
     <string name="delete_this_post">Șterge Această Postare</string>
     <string name="delete_this_comment">Șterge Acest Comentariu</string>
     <string name="are_you_sure">Ești sigur(ă)\?</string>
     <string name="edit">Editează</string>
     <string name="delete">Șterge</string>
-    <string name="see_removed_comment">Vezi Comentariul Șters</string>
-    <string name="fetching_removed_comment">Se caută comentariul șters</string>
     <string name="show_removed_comment_failed">Nu s-a găsit comentariul șters</string>
-    <string name="fetching_removed_post">Se caută postarea ștearsă</string>
-    <string name="show_removed_post_failed">Nu s-a găsit postarea ștearsă</string>
     <string name="cancel">Anulează</string>
     <string name="ok">OK</string>
     <string name="edit_success">Editare reușită</string>
@@ -267,15 +234,8 @@
     <string name="mark_nsfw_failed">Marcare NSFW eșuată</string>
     <string name="unmark_nsfw_success">Anulare marcaj NSFW reușită</string>
     <string name="unmark_nsfw_failed">Anulare marcaj NSFW eșuată</string>
-    <string name="mark_spoiler_success">Marcare ca spoiler reușită</string>
-    <string name="mark_spoiler_failed">Marcare ca spoiler eșuată</string>
-    <string name="unmark_spoiler_success">Anulare marcaj spoiler reușită</string>
-    <string name="unmark_spoiler_failed">Anulare marcaj spoiler eșuată</string>
     <string name="only_allow_64_chars">Permis doar sub 64 de caractere</string>
     <string name="view_all_comments">Apasă aici pentru a citi toate comentariile</string>
-    <string name="notification_summary_account">Cont</string>
-    <string name="notification_summary_message">Mesaj Nou</string>
-    <string name="notification_summary_community">Subreddit</string>
     <!-- Fuzzy -->
     <string name="notification_new_messages">%1$d Mesaje Noi</string>
     <string name="label_account">Cont</string>
@@ -368,17 +328,8 @@
     <string name="settings_credits_material_icons_title">Pictograme cu Materiale</string>
     <string name="settings_open_source_title">Sursă Deschisă</string>
     <string name="settings_open_source_summary">Pune o stea pe Github dacă îți place această aplicație</string>
-    <string name="settings_rate_title">Evaluează pe Google Play</string>
-    <string name="settings_rate_summary">Dă-mi un rating de 5 stele și voi fi foarte fericit</string>
-    <string name="settings_email_title">E-mail</string>
-    <string name="settings_email_summary">docilealligator.app@gmail.com</string>
-    <string name="settings_reddit_account_title">Cont Reddit</string>
-    <string name="settings_reddit_account_summary">u/Hostilenemy</string>
-    <string name="settings_community_title">Community</string>
-    <string name="settings_community_summary">!eternityapp@lemdro.id</string>
     <string name="settings_share_title">Distribuie</string>
     <string name="settings_share_summary">Distribuie această aplicație altor persoane dacă îți place</string>
-    <string name="settings_version_title">Eternity</string>
     <string name="settings_version_summary">Versiunea %s</string>
     <string name="settings_category_customization_title">Personalizare</string>
     <string name="settings_customize_light_theme_title">Temă Luminoasă</string>
@@ -415,7 +366,6 @@
     <string name="no_video_path_received">Nu s-a primit nicio cale spre videoclip</string>
     <string name="cannot_handle_intent">Nu s-a putut gestiona cererea de distribuire</string>
     <string name="share">Distribuire</string>
-    <string name="no_email_client">Nu a fost găsit niciun client de e-mail</string>
     <string name="no_app">Nicio aplicație disponibilă</string>
     <string name="comment_saved_success">Comentariu salvat</string>
     <string name="comment_saved_failed">Nu s-a putut salva comentariul</string>
@@ -444,8 +394,8 @@
     <string name="error_getting_multi_reddit_data">Eroare la obținerea datelor multireddit</string>
     <string name="error_loading_multi_reddit_list">Nu s-a putut sincroniza multireddit-urile</string>
     <string name="error_loading_subscriptions">Nu s-a putut sincroniza abonamentele</string>
-    <string name="share_this_app">Aruncați o privire la Eternity, un client Lemmy grozav!
-\nhttps://play.google.com/store/apps/details\?id=eu.toldi.infinityforlemmy</string>
+    <string name="share_this_app">Aruncați o privire la Continuity, un client Lemmy grozav!
+\nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Eroare la obținerea numelui subreddit-ului</string>
     <string name="share_post_link">Distribuie Link-ul Postării</string>
     <string name="share_image_link">Distribuie Link-ul Imaginii</string>
@@ -472,12 +422,8 @@
     <string name="multi_reddit_description_hint">Descriere</string>
     <string name="private_multi_reddit">Privat</string>
     <string name="no_multi_reddit_name">Unde e numele\?</string>
-    <string name="create_multi_reddit_failed">Nu s-a putut crea acest multireddit</string>
-    <string name="duplicate_multi_reddit">Acest multireddit există deja</string>
-    <string name="edit_multi_reddit_failed">Nu s-a putut edita acest multireddit</string>
     <!-- Fuzzy -->
     <string name="delete_multi_reddit_success">Șters cu succes</string>
-    <string name="delete_multi_reddit_failed">Ștergerea a eșuat</string>
     <string name="delete_multi_reddit_dialog_message">Ești sigur(ă)\?</string>
     <string name="enable_nsfw">Activează NSFW</string>
     <string name="disable_nsfw">Dezactivează NSFW</string>
@@ -676,8 +622,6 @@
     <string name="delete_all_themes_success">Toate temele au fost șterse cu succes</string>
     <string name="delete_all_front_page_scrolled_positions_success">Toate pozițiile de derulare în pagina principală au fost șterse cu succes</string>
     <string name="reset_all_settings_success">Au fost resetate cu succes toate setările</string>
-    <string name="username_preview">u/Hostilenemy</string>
-    <string name="community_preview">!eternityapp@lemdro.id</string>
     <string name="primary_text_preview">Text Primar</string>
     <string name="secondary_text_preview">Text Secundar</string>
     <string name="post_title_preview">Aceasta este o postare</string>
@@ -699,7 +643,6 @@
     <string name="report_reason_general_abusive_content">Conține Conținut Abuziv</string>
     <string name="subscribed_feed">Acasă</string>
     <string name="local">Local</string>
-    <string name="notifications">Notificări</string>
     <string name="messages">Mesaje</string>
     <string name="message">Mesaj</string>
     <string name="fetch_redgifs_video_failed">Obținerea videoclipului Redgifs a eșuat</string>
@@ -766,7 +709,6 @@
     <string name="settings_data_saving_mode">Regim de Economisire a Datelor</string>
     <string name="settings_data_saving_mode_info_summary">În regimul de economisire a datelor: Imaginile de previzualizare au o rezoluție mai mică. Videoclipurile Lemmy au o rezoluție mai mică. Redarea automată a videoclipurilor este dezactivată.</string>
     <string name="settings_translation_title">Traducere</string>
-    <string name="settings_translation_summary">Tradu această aplicație pe POEditor. Mulțumiri tuturor contribuitorilor.</string>
     <string name="settings_credits_national_flags">Steaguri Naționale</string>
     <string name="settings_credits_national_flags_summary">Pictogramă realizată de Freepik din www.flaticon.com</string>
     <string name="copy_failed">Copiere eșuată</string>
@@ -805,9 +747,6 @@
     <string name="fetch_random_thing_failed">Încearcă din nou mai târziu</string>
     <string name="downloading">Se descarcă</string>
     <string name="settings_miscellaneous_title">Diverse</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_title">Respectă Tipul Recomandat de Subreddit pentru Sortarea Comentariilor</string>
-    <string name="settings_respect_community_recommended_comment_sort_type_summary">Tipul de sortare a comentariilor nu va fi salvat</string>
-    <string name="settings_community_filter_category">Ascunde Subreddit-urile</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animație de Capturare a OZN-urilor</string>
     <string name="select_video_quality">Selectează Calitatea Video</string>
     <string name="settings_swipe_action_haptic_feedback_title">Răspuns Tactil</string>
@@ -828,13 +767,11 @@
     <string name="multireddit_selection_activity_label">Selectează un Multireddit</string>
     <string name="action_save_to_database">Salvează în Baza de Date</string>
     <string name="action_read_all_messages">Citește Toate Mesajele</string>
-    <string name="action_add_to_multireddit">Adaugă la Multicomunitate</string>
     <string name="search_only_communities_hint">Caută subreddit-uri</string>
     <string name="search_only_users_hint">Caută utilizatori</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galerie</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Dezactivează Interfața Imersivă în Orientarea Peisaj</string>
-    <string name="settings_privacy_policy_title">Politica de Confidențialitate</string>
     <string name="settings_delete_read_posts_in_database_title">Șterge Toate Postările Citite din Baza de Date</string>
     <string name="settings_post_filter_title">Filtru de Postări</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Dezactivează Previzualizarea doar pentru Postările Video și Gif</string>
@@ -886,21 +823,16 @@
     <string name="community">Subreddit</string>
     <string name="user">Utilizator</string>
     <string name="edit_post_filter_name_of_usage_info">Lasă-l gol pentru a aplica acest filtru de postări la toate subreddit-urile / utilizatorii / multireddit-uri</string>
-    <string name="read_all_messages_time_limit">Prea des faci acest lucru. Încercă din nou mai târziu. Aceasta este limita de viteză al API-ului Reddit.</string>
     <string name="read_all_messages_success">Toate mesajele au fost citite cu succes</string>
-    <string name="read_all_messages_failed">Nu s-a putut citi toate mesajele</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s a fost adăugat la multireddit-ul %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nu s-a putut adăuga %1$s la multireddit-ul %2$s</string>
     <string name="choose_a_user">Alege un utilizator</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Apăsă pentru a Afișa Fișierele Media din Galerie</string>
     <string name="settings_hide_post_type">Ascunde Tipul de Postare</string>
-    <string name="settings_hide_community_and_user_prefix">Ascundeți prefixul comunităților și al utilizatorilor</string>
     <string name="settings_hide_the_number_of_votes">Ascunde Numărul de Voturi</string>
     <string name="settings_hide_the_number_of_comments">Ascunde Numărul de Comentarii</string>
     <string name="post_layout_gallery">Aspectul Galeriei</string>
     <string name="post_layout_card_2">Aspect Card 2</string>
-    <string name="have_trouble_login_title">Există Probleme de Autentificare</string>
-    <string name="have_trouble_login_message">Dorești să încerci o altă modalitate de autentificare\?</string>
     <string name="vote">Votează</string>
     <string name="action_share_link">Distribuie Link-ul</string>
     <string name="action_copy_link">Copie Link-ul</string>
@@ -927,7 +859,6 @@
     <string name="theme_item_current_user_color">Utilizator Curent</string>
     <string name="theme_item_current_user_color_detail">Aplicat pe: Utilizatorul curent în comentarii</string>
     <string name="exclude_domains_hint">Exclude domeniile</string>
-    <string name="anonymous_front_page_no_subscriptions">Începe prin a te alătura unui subreddit!</string>
     <string name="backup_settings_success">Au fost exportate cu succes setările în directorul de destinație.</string>
     <string name="create_zip_in_destination_directory_failed">Nu s-a putut crea fișierul zip de rezervă în directorul de destinație</string>
     <string name="backup_some_settings_failed">Nu s-a putut include în copia de rezervă unele setări, dar celelalte au fost exportate cu succes în directorul de destinație</string>
@@ -979,11 +910,7 @@
 \nÎncă dorești să-l activezi\?</string>
     <string name="reply">Răspunde</string>
     <string name="post_gallery_activity_label">Postare Galerie</string>
-    <string name="trending_activity_label">În Tendințe</string>
-    <string name="action_share_post_link">Distribuie Link-ul Postării</string>
-    <string name="trending">În Tendințe</string>
     <string name="receive_post_reply_notifications">Primește notificări de răspuns la postări</string>
-    <string name="bottom_sheet_post_gallery">Galerie</string>
     <string name="posting_gallery">Galeria de Postări</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Aspect Implicit al Postărilor de Tip Link</string>
@@ -994,9 +921,9 @@
 \n\"Material You Amoled\".
 \nÎn caz contrar, redenumește-le înainte de a activa Material You.</string>
     <string name="settings_enable_material_you_title">Activează Material You</string>
-    <string name="settings_enable_material_you_summary">Personalizează Infinit pe baza Fundalului Tău</string>
+    <string name="settings_enable_material_you_summary">Personalizează Continuity pe baza Fundalului Tău</string>
     <string name="settings_apply_material_you_title">Aplică Materialul You</string>
-    <string name="settings_apply_material_you_summary">În cazul în care Infinit nu a schimbat tema</string>
+    <string name="settings_apply_material_you_summary">În cazul în care Continuity nu a schimbat tema</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">Afișează Multireddit-urile Favorite</string>
     <string name="settings_more_tabs_show_multireddits_title">Afișează Multireddit-urile</string>
     <string name="settings_collapse_reddit_section_title">Restrânge Secția Reddit</string>
@@ -1012,12 +939,6 @@
     <string name="upload_image_failed">Nu s-a putut încărca imaginea</string>
     <string name="search_comments">Caută Comentariile</string>
     <string name="please_wait_image_is_uploading">O imagine este încă în curs de încărcare. Te rugăm să aștepți.</string>
-    <string name="error_fetch_trending_search">Obținerea căutărilor în tendințe a eșuat.
-\nApasă pentru a reîncerca.</string>
-    <string name="error_parse_trending_search">Afișarea căutărilor în tendințe a eșuat.
-\nApasă pentru a reîncerca.</string>
-    <string name="no_trending_search">Nu s-au găsit căutări în tendințe.
-\nApasă pentru a reîncerca.</string>
     <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Detalii Postare</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separă Postarea de Comentarii în Orientarea Portret</string>
@@ -1029,8 +950,6 @@
     <string name="discard_dialog_button">Renunţă</string>
     <string name="error_loading_wiki">Eroare la încărcarea wiki-ului</string>
     <string name="no_wiki">Acest subreddit nu are pagină wiki</string>
-    <string name="material_you_notification_title">Se aplică Material You</string>
-    <string name="action_go_to_wiki">Mergi la Wiki</string>
     <string name="action_playback_speed">Viteză de Redare</string>
     <string name="about">Despre</string>
     <string name="settings_link_handler_title">Mânuitor de Link-uri</string>
@@ -1082,40 +1001,18 @@
     <string name="app_lock_timeout_6_hours">6 ore</string>
     <string name="app_lock_timeout_12_hours">12 ore</string>
     <string name="app_lock_timeout_24_hours">24 ore</string>
-    <string name="edit_profile_activity_label">Editare Profil</string>
     <string name="action_contact_mods">Contactează Moderatorii</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Salvează fișierele NSFW într-o Locație Diferită</string>
     <string name="settings_nsfw_download_location_title">Locația Descărcărilor NSFW</string>
     <string name="fetch_streamable_video_failed">Obținerea videoclipului Streamable a eșuat</string>
     <!-- EditProfileService Notification -->
-    <string name="submit_change_avatar">Încarcă Modificările Avatar</string>
-    <string name="submit_change_banner">Încarcă Modificările Banner</string>
-    <string name="submit_save_profile">Încarcă Modificările Profil</string>
     <!-- EditProfileActivity -->
-    <string name="action_edit_profile">Modifică Profil</string>
-    <string name="remove_avatar">Elimină Avatarul</string>
-    <string name="remove_banner">Elimină Bannerul</string>
     <string name="display_name_text">Numele Afișat</string>
-    <string name="display_name_hint">Afișează pe pagina ta de profil</string>
-    <string name="display_name_description">Asta va fi afișat vizitatorilor paginii tale de profil și nu afectează numele tău de utilizator.</string>
-    <string name="about_you_text">Despre Tine</string>
-    <string name="about_you_hint">O mică descriere despre tine</string>
-    <string name="message_remove_avatar_success">Avatarul a fost șters cu succes</string>
-    <string name="message_remove_avatar_failed">Ștergerea avatarului a eșuat %s</string>
-    <string name="message_remove_banner_success">Bannerul a fost șters cu succes</string>
-    <string name="message_remove_banner_failed">Ștergerea bannerului a eșuat %s</string>
-    <string name="message_change_avatar_success">Avatarul a fost modificat cu succes</string>
-    <string name="message_change_avatar_failed">Modificarea avatarului a eșuat %s</string>
-    <string name="message_change_banner_success">Bannerul a fost modificat cu succes</string>
-    <string name="message_change_banner_failed">Modificarea bannerului a eșuat %s</string>
-    <string name="message_save_profile_success">Profilul a fost salvat cu succes</string>
-    <string name="message_save_profile_failed">Salvarea profilului a eșuat %s</string>
     <string name="post_poll_activity_label">Postare Sondaj</string>
     <string name="action_open_external_browser">Deschide în browser</string>
     <!-- Fuzzy -->
     <string name="voting_length">Durata de vot: %1$d zile</string>
     <string name="two_options_required">Unui sondaj bun îi trebuie două sau mai multe opțiuni!</string>
-    <string name="bottom_sheet_post_poll">Sondaj</string>
     <!-- Fuzzy -->
     <string name="no_activity_found_for_external_browser">Nu există browser extern pentru această acțiune</string>
     <string name="settings_require_authentication_to_show_accounts">Necesită Autentificare pentru a Afișa Conturile</string>
@@ -1128,7 +1025,6 @@
     <!-- Fuzzy -->
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Nivel %1$d</string>
     <string name="settings_show_author_avatar_title">Arată Avatarul Autorului</string>
-    <string name="settings_reddit_user_agreement_title">Acordul Utilizatorului Lemmy</string>
     <string name="settings_always_show_child_comment_count_title">Mereu Arată Numărul de Comentarii Răspuns</string>
     <string name="settings_hide_upvote_ratio_title">Ascunde Rația de Susvot</string>
     <string name="settings_miscellaneous_dangerous_group_title">Periculos</string>
@@ -1141,10 +1037,6 @@
     <string name="unable_to_copy_font_file">Nu s-a putut copia fontul tău</string>
     <string name="reddit_gallery_item_caption_hint">Notiță (maxim 180 caractere)</string>
     <string name="reddit_gallery_item_url_hint">Adresă</string>
-    <string name="user_agreement_dialog_title">Acordul Utilizatorului</string>
-    <string name="user_agreement_message">Trebuie să fii de acord cu Acordul Utilizatorului Reddit (%1$s) și Politica Reddit de Confidențialitate (%2$s) înainte să te autentifici.</string>
-    <string name="agree">Sunt de acord</string>
-    <string name="do_not_agree">Nu sunt de acord</string>
     <string name="option_1_hint">Opțiunea 1 (Obligatoriu)</string>
     <string name="option_2_hint">Opțiunea 2 (Obligatoriu)</string>
     <string name="option_3_hint">Opțiunea 3</string>
@@ -1167,7 +1059,6 @@
     <string name="denied_notification_permission">Permisiunea pentru notificări nu este acordată</string>
     <string name="community_number_detail">%1$,d Comunități</string>
     <string name="block_user">Blocați Utilizator</string>
-    <string name="not_implemented">Funcționalitatea nu a fost încă implementată :(</string>
     <string name="mentions">Mențiuni</string>
     <string name="url_cannot_be_null_or_empty">URL nu poate fi nul sau liber</string>
     <string name="block_user_failed">Eroare la blocarea utilizatorului</string>
@@ -1175,9 +1066,7 @@
 \n</string>
     <string name="report_post">Raportați postare</string>
     <string name="action_more_options">Mai multe opțiuni</string>
-    <string name="blocked_communities">Comunități blocate</string>
     <string name="unblock_community_failed">Eșec la deblocarea comunității</string>
-    <string name="instance_url_hint">URL pentru instanța preferată de Lemmy cu sau fără prefixul https://</string>
     <string name="sort_time_12hours">12 Ore</string>
     <string name="settings_hide_community_and_user_instance">Ascundeți comunitate și instanță utilizator</string>
     <string name="load_more_posts_failed">Eșec la încărcarea a mai multor postări.
@@ -1192,17 +1081,15 @@
     <string name="extra_small">Extra Mic</string>
     <string name="admins">Admini</string>
     <string name="unblock_user_failed">Eșec la deblocarea utilizatorului</string>
-    <string name="action_create_github_issue">Creați problemă Codeberg</string>
+    <string name="action_create_github_issue">Creați problemă GitHub</string>
     <string name="password_cannot_be_empty">Câmpul parolei nu poate fi lăsat liber.</string>
     <string name="settings_show_statistics">Afișați statistici</string>
     <string name="user_login">Logare</string>
     <string name="user_number_detail">%1$,d Utilizatori</string>
-    <string name="settings_show_post_and_comment_score">Afișați scorurile postărilor și comentariilor</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Mai ușor de văzut în ecran complet</string>
     <string name="theme_name_dayfox">Dayfox</string>
     <string name="send_report">Trimiteți raport</string>
-    <string name="history_activity_label">Istoric</string>
     <string name="sort_time_9months">9 Luni</string>
     <string name="no_more_posts">Nu mai sunt postări</string>
     <string name="sort_time_6months">6 Luni</string>
@@ -1210,7 +1097,6 @@
     <string name="invalid_link">Link invalid</string>
     <string name="block_community_success">Comunitate blocată!</string>
     <string name="separate_down_and_up_votes">Voturi separate pentru Jos și Sus</string>
-    <string name="history">Istoric</string>
     <string name="share_links_on_your_local_instance">Partajați link-uri pe instanța dvs. locală</string>
     <string name="error_unsupported_video">Media include piste video, dar niciuna nu pot fi redată de acest dispozitiv</string>
     <string name="settings_show_display_name_instead_of_user_name">Afișați comunitate și numele afișat de utilizator</string>
@@ -1221,9 +1107,7 @@
     <string name="action_unblock_user">Deblocați utilizator</string>
     <string name="replies">Răspunsuri</string>
     <string name="blocks">Blocuri</string>
-    <string name="blocked_users">Utilizatori blocați</string>
     <string name="error_unsupported_audio">Media include piste audio, dar niciuna nu poate fi redată de acest dispozitiv</string>
-    <string name="instance_url">URL instanță</string>
     <string name="settings_hide_user_instance">Ascundeți instanță utilizator</string>
     <string name="edited">Editat</string>
     <string name="settings_backup_settings_summary">Parola de backup pentru fișier este \"123321\".</string>
@@ -1244,34 +1128,19 @@
     <string name="apply_to">Aplicați la</string>
     <string name="post_filter_usage_embedded_user_all">Toți utilizatorii</string>
     <string name="post_filter_usage_embedded_multireddit_all">Toate Multicomunitățile</string>
-    <string name="welcome_to_infinity">Bine ați venit la Infinity pentru Reddit, poarta dumneavoastră la o nouă dimensiune a navigării pe Reddit!</string>
     <string name="comment_filter_preference_activity_label">Filtru Comentarii</string>
     <string name="post_layout_card_3">Aspect Card 3</string>
     <string name="confirm">Confirmați</string>
     <string name="confirm_delete_all_recent_searches">Sunteți sigur că doriți să ștergeți toate căutările recente\?</string>
-    <string name="icon_original_label">Iconița originală</string>
     <string name="theme_item_read_post_filled_card_view_background_color">Culoare de fundal pentru cardul umplut unei postări citite</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Aplicat la: Fundalul unei postări citite într-un card umplut</string>
     <string name="settings_credits_new_icon_summary">Creată de David Gerla</string>
     <string name="settings_comment_filter_title">Filtru Comentarii</string>
     <string name="theme_item_filled_card_view_background_color_detail">Aplicat la: Fundalul unei postări într-un card umplut, unele câmpuri de editare text</string>
     <string name="post_filter_usage_embedded_subreddit_all">Toate Comunitățile</string>
-    <string name="subscription_prompt">Înainte să vă aruncați în posibilitățile nelimitate oferite de această aplicație, doresc să fiu anticipat și transparent despre o schimbare semnificativă pe care am implementat-o pentru a mă asigura că aveți cel mai bun serviciu.
-\n
-\nDe acum înainte, veți avea nevoie de un abonament lunar pentru a accesa API-ul Reddit din Infinity pentru Reddit și este din pricină că Reddit a început să ceară plăți pentru accesul la API din 1 Iulie, 2023.
-\n
-\nToate nivelele funcționează la fel. Dacă vreți să ajutați Infinity, puteți să vă abonați la un nivel mai înalt. Majoritatea banilor din nivelele joase se duc la Reddit.</string>
-    <string name="acknowledgement_purchase_failed_description">Ups, a avut loc o eroare la recunoașterea plății dumneavoastră. Dacă problema persistă pentru trei zile, veți primi un retur gratuit.
-\nNu vă faceți griji, vă puteți bucura în continuare de Infinity pentru Reddit.</string>
     <string name="settings_credits_new_icon">Noua iconiță a aplicației (Cosmic Lemmy)</string>
-    <string name="subscription_activity_label">Abonament</string>
-    <string name="important_info">Infinity pentru Reddit cu un abonament folosește o cheie API nouă de la Reddit și trebuie să vă logați din nou pentru a putea să continuați utilizarea aplicației.
-\n
-\nDoar deschideți sertarul de navigare și apăsați pe antetul contului dumneavoastră și selectați \"Adăugați un cont\" pentru a vă loga la Reddit folosind același cont din nou. Altfel, Infinity s-ar putea să nu mai încarce postări din nou. Scuze pentru inconveniență.</string>
     <string name="action_add_to_home_screen">Adăugați la ecranul Acasă</string>
     <string name="theme_item_filled_card_view_background_color">Culoare de fundal pentru cardul umplut vizibil</string>
-    <string name="billing_error_service_disconnected">Aplicația nu este conectată la serviciul Magazin Play prin librăria Facturări Google Play.</string>
-    <string name="acknowledging_subscription">Recunoașterea abonamentului dumneavoastră. Vă rugăm așteptați.</string>
     <string name="click_to_apply_post_filter">Clic aici pentru a aplica la unele câmpuri ale postărilor</string>
     <string name="post_filter_usage_embedded_more_count">și %1$d mai mult</string>
     <string name="excludes_strings_hint">Excludeți cuvinte cheie (cuvânt1, cuvânt2)</string>
@@ -1280,36 +1149,8 @@
     <string name="duplicate_comment_filter_dialog_title">\'%1$s\' Există deja</string>
     <string name="duplicate_comment_filter_dialog_message">Scrieți peste\?</string>
     <string name="comment_filter_usage_embedded_more_count">și %1$d mai mult</string>
-    <string name="monthly">Lunar</string>
-    <string name="yearly">Anual</string>
-    <string name="weekly">Săptămânal</string>
-    <string name="billing_error_billing_unavailable">Serviciul de plăți este indisponibil pe dispozitiv.</string>
-    <string name="billing_error_developer_error">Dezvoltatorul a făcut unele erori. Nu este problema dumneavoastră.</string>
-    <string name="billing_error_error">Eroare fatală în timpul acțiunii API.</string>
-    <string name="billing_error_feature_not_supported">Cererea nu este suportată de Magazin Play pe dispozitivul curent.</string>
-    <string name="billing_error_item_already_owned">Tranzacția a eșuat deoarece acest obiect este deja deținut.</string>
-    <string name="billing_error_item_unavailable">Produsul cerut nu este valabil pentru cumpărare.</string>
-    <string name="billing_error_network_error">O problemă de conexiune s-a întâmplat în timpul operațiunii.</string>
-    <string name="billing_error_service_unavailable">Serviciul este indisponibil momentan.</string>
-    <string name="billing_error_user_canceled">Tranzacția a fost anulată de utilizator.</string>
-    <string name="subscription_plan_description_monthly">Bronz</string>
-    <string name="subscription_plan_description_monthly_399">Argint</string>
-    <string name="subscription_plan_description_monthly_499">Aur - Alegerea Perfectă!</string>
-    <string name="subscription_plan_description_monthly_699">Platină</string>
-    <string name="subscription_plan_description_monthly_899">Diamant</string>
-    <string name="subscription_plan_description_monthly_999">Infinit</string>
-    <string name="acknowledge_purchase_failed">Achiziția nu a putut fi recunoscută</string>
-    <string name="connect_to_billing_system_failed">Eșuare în conectarea la sistemul de facturare</string>
-    <string name="connecting_to_billing_system">Conectare la sistemul de facturare. Vă rugăm așteptați.</string>
-    <string name="thank_you_for_subscription">Mulțumim pentru abonare</string>
-    <string name="load_subscription_options">Încărcați opțiunile de abonare</string>
-    <string name="continue_to_app">Continuați la aplicație</string>
-    <string name="restore_subscription_purchase_details">Ați plătit deja pentru un abonament\?</string>
-    <string name="restore_subscription_purchase">Restaurați cumpărarea abonamentului</string>
-    <string name="important_info_title">Vă rugăm să vă logați din nou în cont</string>
     <string name="comment_filter_applied_to_all_subreddits">Aplicat la toate comunitățile</string>
     <string name="customize_comment_filter_activity_label">Personalizați Filtrul de Comentarii</string>
     <string name="original_app">Iconița originală a aplicației Reddit</string>
     <string name="settings_credits_original_app_description">"Infinity a fost creat de u/Hostilenemy "</string>
-    <string name="the_url_of_you_prefered_lemmy_instance_with_or_without_the_https_prefix">URL-ul instanței preferate de Lemmy cu sau fără prefixul https://</string>
 </resources>

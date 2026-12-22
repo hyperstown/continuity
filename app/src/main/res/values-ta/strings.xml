@@ -52,8 +52,6 @@
     <string name="action_delete_post">"இடுகையை அழி"</string>
     <string name="action_mark_nsfw">"NSFW என குறி"</string>
     <string name="action_unmark_nsfw">"NSFW என குறிக்காதே"</string>
-    <string name="action_mark_spoiler">"கெடுப்பியென குறி"</string>
-    <string name="action_unmark_spoiler">"கெடுப்பியென குறிக்காதே"</string>
     <string name="action_change_post_layout">"இடுகை தளவமைப்பை மாற்று"</string>
     <string name="action_save">"சேமி"</string>
     <string name="action_edit_multi_reddit">"பல்ரெட்டிட்டைத் திருத்து"</string>
@@ -61,13 +59,8 @@
     <string name="action_share">"பகிர்"</string>
     <string name="action_preview">"முன்னோட்டம்"</string>
     <string name="action_report">"புகாரளி"</string>
-    <string name="action_see_removed">"நீக்கியவற்றைப் பார்"</string>
     <string name="action_set_wallpaper">"சுவரொட்டியாக அமை"</string>
     <string name="action_send_private_message">"தனித் தகவல் அனுப்பு"</string>
-    <string name="parse_json_response_error">"JSON பதிலைக் கூறாக்கும்போது பிழை ஏற்பட்டது"</string>
-    <string name="retrieve_token_error">"கிள்ளாக்கைப் பெறுவதில் பிழை"</string>
-    <string name="something_went_wrong">"ஏதோ தவறானது. பின்னர் மீண்டும் முயல்க."</string>
-    <string name="access_denied">"அணுகல் மறுப்பு"</string>
     <string name="parse_user_info_error">"பயனர் தகவலைக் கூறாக்கும்போது பிழை ஏற்பட்டது"</string>
     <string name="no_system_webview_error">"இயங்குதளத்தின் வலைப்பார்வையைத் திறப்பதில் பிழை"</string>
     <string name="error_loading_image_tap_to_retry">"படத்தை ஏற்றுவதில் பிழை. மறுமுயல தட்டுக."</string>
@@ -95,7 +88,6 @@
 மறுமுயல தட்டுக."</string>
     <string name="no_messages">"காலி"</string>
     <string name="nsfw">"NSFW"</string>
-    <string name="cakeday_info">"https://crowdin.com/"</string>
     <string name="profile">"சுயவிவரம்"</string>
     <string name="subscriptions">"குழுசேர்வுகள்"</string>
     <string name="multi_reddit">"பல்ரெட்டிட்"</string>
@@ -110,10 +102,8 @@
     <string name="subscribers_number_detail">"சந்தாதாரர்கள்: %1$d"</string>
 
     <!-- Fuzzy -->
-    <string name="online_subscribers_number_detail">"இணைப்பில்: %1$d"</string>
     <string name="cannot_fetch_user_info">"பயனர் தகவலைப் பெற முடியவில்லை"</string>
     <string name="cannot_fetch_sidebar">"ஓரப்பட்டையைப் கொணர முடியவில்லை"</string>
-    <string name="cannot_fetch_multireddit">"பல்ரெட்டிட் தகவலைப் பெற முடியவில்லை"</string>
     <string name="subscribe">"குழுசேர்"</string>
     <string name="unsubscribe">"குழுவிலகு"</string>
     <string name="subscribed">"குழுசேர்ந்தீர்"</string>
@@ -127,7 +117,6 @@
     <string name="unfollowed">"பின்தொடர்நீக்கம்"</string>
     <string name="unfollow_failed">"பின்தொடர்நீக்கம் தோல்வி"</string>
     <string name="content_description_banner_imageview">"துணைரெட்டிட் பதாகைப் படம்"</string>
-    <string name="search_hint">"எதையும் தேடு"</string>
     <string name="no_posts_no_lazy_mode">"இடுகைகள் ஏதுமில்லை"</string>
     <string name="lazy_mode_stop">"சோம்பல் பயன்முறை நின்றது"</string>
     <string name="write_comment_hint">"எண்ணங்களை இங்கே பதிவு செய்க"</string>
@@ -136,14 +125,10 @@
     <string name="send_comment_success">"கருத்து அனுப்பப்பட்டது"</string>
     <string name="send_comment_failed">"இக்கருத்தை அனுப்ப முடியவில்லை"</string>
     <string name="send_message_username_hint">"பயனர்"</string>
-    <string name="send_message_subject_hint">"பொருள் (அதிகபட்சம் 100 வரியுருக்கள்)"</string>
     <string name="send_message_content_hint">"தகவல்"</string>
     <string name="reply_message_failed">"இத்தகவலுக்கு பதிலளிக்க முடியவில்லை"</string>
-    <string name="error_getting_message">"இத்தகவலைப் பெறுவதில் தோல்வி"</string>
     <string name="message_username_required">"யாருக்கு இத்தகவலை நீங்கள் அனுப்ப வேண்டும்?"</string>
-    <string name="message_subject_required">"உம் தகவலுக்கு பொருள் வேண்டும்"</string>
     <string name="message_content_required">"பெருநருக்கு நீங்கள் ஏதாவது சொல்ல வேண்டும்"</string>
-    <string name="sending_message">"அனுப்புகிறது"</string>
     <string name="send_message_success">"தகவல் அனுப்பப்பட்டது"</string>
     <string name="send_message_failed">"இத்தகவலை அனுப்ப முடியவில்லை"</string>
 
@@ -175,8 +160,6 @@
     <string name="error_getting_video">"காணொளியைப் பெறுவதில் பிழை"</string>
     <string name="no_camera_available">"படக்கருவி செயலி ஏதுமில்லை"</string>
     <string name="error_creating_temp_file">"தற்காலிக கோப்பை உருவாக்குவதில் பிழை"</string>
-    <string name="video_is_processing">"காணொளி செயல்படுகிறது. காத்திருக்கவும்."</string>
-    <string name="image_is_processing">"படம் செயல்படுகிறது. காத்திருக்கவும்."</string>
     <string name="spoiler">"கெடுப்பி"</string>
 
     <!-- Fuzzy -->
@@ -188,17 +171,11 @@
     <string name="sort_best">"சிறந்த"</string>
     <string name="sort_hot">"சூடான"</string>
     <string name="sort_new">"புதிய"</string>
-    <string name="sort_random">"சீரற்ற"</string>
-    <string name="sort_rising">"உதிக்கின்ற"</string>
     <string name="sort_top">"முன்னணி"</string>
     <string name="sort_controversial">"சர்ச்சைக்குரிய"</string>
     <string name="sort_relevance">"ஏற்புடைய"</string>
-    <string name="sort_comments">"கருத்துகள்"</string>
     <string name="sort_activity">"செயல்பாடு"</string>
-    <string name="sort_confidence">"தன்னம்பிக்கை"</string>
     <string name="sort_old">"பழைய"</string>
-    <string name="sort_qa">"வினாவிடை"</string>
-    <string name="sort_live">"நேரலை"</string>
     <string name="sort_time_hour">"மணிநேரம்"</string>
     <string name="sort_time_day">"நாள்"</string>
     <string name="sort_time_week">"வாரம்"</string>
@@ -235,19 +212,13 @@
     <string name="post_hide_success">"இடுகை மறைக்கப்பட்டது"</string>
     <string name="post_hide_failed">"இடுகையை மறைக்க இயலாது"</string>
     <string name="post_unhide_success">"இடுகை அமறைக்கப்பட்டது"</string>
-    <string name="thing_favorite_failed">"இதை விருப்பமாக்குவதில் தோல்வி"</string>
-    <string name="thing_unfavorite_failed">"இதை விருப்பம்நீக்குவதில் தோல்வி"</string>
     <string name="post_unhide_failed">"இடுகையை மறைவுநீக்க இயலவில்லை"</string>
     <string name="delete_this_post">"இந்த இடுகையை அழி"</string>
     <string name="delete_this_comment">"இக்கருத்தை அழி"</string>
     <string name="are_you_sure">"நீங்கள் உறுதியா?"</string>
     <string name="edit">"திருத்து"</string>
     <string name="delete">"அழி"</string>
-    <string name="see_removed_comment">"நீக்கப்பட்ட கருத்தைப் பார்"</string>
-    <string name="fetching_removed_comment">"நீக்கப்பட்ட கருத்தைப் பெறுகிறது"</string>
     <string name="show_removed_comment_failed">"நீக்கப்பட்ட கருத்தைக் கண்டறிய முடியவில்லை"</string>
-    <string name="fetching_removed_post">"நீக்கப்பட்ட இடுகையைப் பெறுகிறது"</string>
-    <string name="show_removed_post_failed">"நீக்கப்பட்ட இடுகையைப் பெற முடியவில்லை"</string>
     <string name="cancel">"ரத்துசெய்"</string>
     <string name="ok">"சரி"</string>
     <string name="edit_success">"திருத்தம் வெற்றி"</string>
@@ -258,8 +229,6 @@
     <string name="unmark_nsfw_success">"NSFW குறிநீக்கல் வெற்றி"</string>
     <string name="unmark_nsfw_failed">"NSFW குறிநீக்கல் தோல்வி"</string>
     <string name="view_all_comments">"எல்லா கருத்துகளையும் உலாவ இங்குச் சொடுக்கு"</string>
-    <string name="notification_summary_account">"கணக்கு"</string>
-    <string name="notification_summary_message">"புதிய தகவல்"</string>
 
     <!-- Fuzzy -->
     <string name="notification_new_messages">"%1$d புதிய தகவல்கள்"</string>
@@ -323,11 +292,6 @@
     <string name="settings_credits_material_icons_title">"மெட்டீரியல் படவுருக்கள்"</string>
     <string name="settings_open_source_title">"திறந்த மூலம்"</string>
     <string name="settings_open_source_summary">"உமக்குப் பிடித்திருந்தால் கிட்ஹபில் இச்செயலியை நட்சத்திரமிடு"</string>
-    <string name="settings_rate_title">"கூகுள் பிளேயில் மதிப்பிடு"</string>
-    <string name="settings_rate_summary">"எனக்கு 5-நட்சத்திர மதிப்பீடு கொடுங்கள் நான் உண்மையில் மகிழ்ச்சியாக இருப்பேன்"</string>
-    <string name="settings_email_title">"மின்னஞ்சல்"</string>
-    <string name="settings_reddit_account_title">"ரெட்டிட் கணக்கு"</string>
-    <string name="settings_reddit_account_summary">"u/Hostilenemy"</string>
     <string name="settings_share_title">"பகிர்"</string>
     <string name="settings_share_summary">"இன்புறுகிறீர்களெனில் மற்ற மக்களுக்கும் இச்செயலியை அனுப்புக"</string>
     <string name="settings_version_summary">"பதிப்பு %s"</string>
@@ -353,7 +317,6 @@
     <string name="yes">"ஆம்"</string>
     <string name="no">"இல்லை"</string>
     <string name="share">"பகிர்"</string>
-    <string name="no_email_client">"மின்னஞ்சல் நுகர்வி ஏதுமில்லை"</string>
     <string name="no_app">"செயலி ஏதுமில்லை"</string>
     <string name="comment_saved_success">"கருத்து சேமிக்கப்பட்டது"</string>
     <string name="comment_saved_failed">"கருத்தைச் சேமிக்க இயலவில்லை"</string>
@@ -405,13 +368,9 @@
     <string name="multi_reddit_description_hint">"விவரிப்பு"</string>
     <string name="private_multi_reddit">"தனிப்பட்ட"</string>
     <string name="no_multi_reddit_name">"பெயர் எங்கே?"</string>
-    <string name="create_multi_reddit_failed">"இப்பல்ரெட்டிட்டை உருவாக்க இயலா"</string>
-    <string name="duplicate_multi_reddit">"இப்பல்ரெட்டிட் ஏற்கனவே உள்ளது"</string>
-    <string name="edit_multi_reddit_failed">"இப்பல்ரெட்டிட்டைத் திருத்த இயலா"</string>
 
     <!-- Fuzzy -->
     <string name="delete_multi_reddit_success">"அழித்தல் வெற்றி"</string>
-    <string name="delete_multi_reddit_failed">"அழித்தல் தோல்வி"</string>
     <string name="delete_multi_reddit_dialog_message">"நீங்கள் உறுதியா?"</string>
     <string name="enable_nsfw">"NSFWஐ இயக்கு"</string>
     <string name="disable_nsfw">"NSFWஐ முடக்கு"</string>
@@ -505,7 +464,6 @@
     <string name="report_reason_general_copyright_issue">"பதிப்புரிமைச் சிக்கல் கொண்டுள்ளது"</string>
     <string name="report_reason_general_child_pornography">"சிறார் ஆபாசவியல் கொண்டுள்ளது"</string>
     <string name="report_reason_general_abusive_content">"வன்கொடுமை உள்ளடக்கம் கொண்டுள்ளது"</string>
-    <string name="notifications">"அறிவிப்புகள்"</string>
     <string name="messages">"தகவல்கள்"</string>
     <string name="message">"தகவல்"</string>
     <string name="error_fetching_imgur_media">"படங்களை ஏற்ற முடியவில்லை"</string>
@@ -583,10 +541,8 @@
     <string name="multireddit_selection_activity_label">"பல்ரெட்டிட்டைத் தேர்ந்தெடு"</string>
     <string name="action_save_to_database">"தரவுத்தளத்தில் சேமி"</string>
     <string name="action_read_all_messages">"எல்லா தகவல்களையும் வாசி"</string>
-    <string name="action_add_to_multireddit">"பல்ரெட்டிட்டுக்குச் சேர்"</string>
     <string name="search_only_users_hint">"பயனர்களைத் தேடு"</string>
     <string name="post_type_gallery">"காட்சியகம்"</string>
-    <string name="settings_privacy_policy_title">"தனியுரிமைக் கொள்கை"</string>
     <string name="settings_delete_read_posts_in_database_title">"தரவுத்தளத்தில் எல்லா வாசித்த இடுகைகளையும் அழி"</string>
     <string name="settings_post_filter_title">"இடுகை வடிகட்டி"</string>
     <string name="settings_enable_search_history_title">"தேடல் வரலாற்றை இயக்கு"</string>
@@ -609,7 +565,6 @@
     <string name="post_filter_usage_search">"தேடு"</string>
     <string name="user">"பயனர்"</string>
     <string name="read_all_messages_success">"எல்லா தகவல்களையும் வெற்றிகரமாக வாசித்தாச்சு"</string>
-    <string name="read_all_messages_failed">"எல்லா தகவல்களையும் வாசிக்க இயலவில்லை"</string>
     <string name="choose_a_user">"பயனரைத் தெரிவுசெய்"</string>
     <string name="settings_hide_post_type">"இடுகை வகையை மறை"</string>
     <string name="settings_hide_the_number_of_votes">"வாக்கெண்ணிக்கையை மறை"</string>
@@ -626,7 +581,6 @@
     <string name="device_default">"சாதன இயல்புநிலை"</string>
     <string name="set_by_battery_saver">"மின்கல சேமிப்பானால் அமைப்பட்டது"</string>
     <string name="theme_item_current_user_color">"தற்போதய பயனர்"</string>
-    <string name="anonymous_front_page_no_subscriptions">"துனைரெட்டிட்டில் சேருவதன் மூலம் துவங்கு!"</string>
     <string name="restore_settings_failed_cannot_get_file">"கோப்பை அணுக முடியவில்லை"</string>
     <string name="do_not_show_this_again">"இதை மீண்டும் காட்டாதே"</string>
     <string name="continue_suicide_prevention_activity">"தொடரவும்"</string>
@@ -651,10 +605,6 @@
     <!-- Fuzzy -->
     <string name="crash_reports_deleted">"சிதைவறிக்கைகள் அழிக்கப்பட்டன"</string>
     <string name="reply">"பதிலளி"</string>
-    <string name="trending_activity_label">"பிரபலமாகும்"</string>
-    <string name="action_share_post_link">"இடுகை தொடுப்பைப் பகிர்"</string>
-    <string name="trending">"பிரபலமாகும்"</string>
-    <string name="bottom_sheet_post_gallery">"காட்சியகம்"</string>
     <string name="label_reddit">"ரெட்டிட்"</string>
     <string name="settings_more_tabs_show_multireddits_title">"பல்ரெட்டிட்டைக் காட்டு"</string>
     <string name="link_post_layout_auto">"தானாக"</string>
@@ -672,7 +622,6 @@
     <string name="discard_dialog_button">"கைவிடு"</string>
     <string name="error_loading_wiki">"விக்கியை ஏற்றுவதில் பிழை"</string>
     <string name="no_wiki">"இத்துனைரெட்டிட்டுக்கு விக்கி பக்கம் இல்லை"</string>
-    <string name="action_go_to_wiki">"விக்கிக்குச் செல்"</string>
     <string name="about">"பற்றி"</string>
     <string name="settings_open_navigation_drawer">"வழிசெலுத்தல் அலமாரியைத் திற"</string>
     <string name="settings_app_lock_title">"செயலி பூட்டு"</string>

@@ -1,13 +1,8 @@
 ---
-
 name: "Feature request"
 about: "Request a feature!"
 title: "[Feature] "
-ref: "master"
-labels:
-
-- Kind/Feature
-
+labels: ["enhancement"]
 ---
 
 ### Description
