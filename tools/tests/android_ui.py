@@ -63,6 +63,55 @@ class Emulator:
             time.sleep(0.5)
         raise AssertionError(f"Missing UI element {name}. Visible elements: {[label for label in labels if label]}")
 
+    def nodes(self):
+        """The views on the screen. It has to come to rest first, which one with a playing video never does."""
+        path = "/sdcard/continuity-ui.xml"
+        deadline = time.monotonic() + 40
+        while time.monotonic() < deadline:
+            # A dump that fails leaves the previous one in place, so read the file only after a good one.
+            if "dumped to:" in self.adb("shell", "uiautomator", "dump", path).lower():
+                try:
+                    found = list(ElementTree.fromstring(self.adb("exec-out", "cat", path)).iter("node"))
+                    if not self.dismiss_not_responding(found):
+                        return found
+                except ElementTree.ParseError:
+                    pass  # A dump taken while System UI is not responding can come back empty.
+            time.sleep(0.5)
+        raise AssertionError("The screen does not come to rest. Something on it keeps moving or loading.")
+
+    def texts(self):
+        return [node.get("text") for node in self.nodes() if node.get("text")]
+
+    def await_text(self, part, gone=False, timeout=20):
+        """Waits until a text that contains part is on the screen, or no longer is."""
+        deadline = time.monotonic() + timeout
+        while True:
+            found = self.texts()
+            if any(part in text for text in found) != gone:
+                return
+            if time.monotonic() > deadline:
+                raise AssertionError(f"{part!r} is {'still' if gone else 'not'} on the screen: {found}")
+            time.sleep(0.5)
+
+    def scroll_to(self, label):
+        width, height = map(int, re.findall(r"(\d+)x(\d+)", self.adb("shell", "wm", "size"))[-1])
+        for _ in range(8):
+            found = self.texts()
+            if label in found:
+                return
+            self.adb("shell", "input", "swipe", str(width // 2), str(height * 3 // 4), str(width // 2), str(height // 3), "400")
+            time.sleep(1)
+        raise AssertionError(f"{label} is not on the screen: {found}")
+
+    def open_setting(self, *path):
+        """Restarts the app in its settings and follows the given entries."""
+        self.adb("shell", "am", "force-stop", APP)
+        self.start("SettingsActivity")
+        for label in path:
+            self.scroll_to(label)
+            self.element(label, tap=True)
+            time.sleep(1)
+
     def dismiss_not_responding(self, nodes):
         """Taps Wait on a system "isn't responding" dialog, which slow software rendering raises, and names the app."""
         title = next((n.get("text") for n in nodes if re.search(r"isn.t responding", n.get("text", ""))), None)
@@ -86,6 +135,30 @@ class Emulator:
         self.enter("user_password_input", "fixture")
         self.element("user_login_button", tap=True)
         self.await_activity("LoginActivity", active=False)
+
+    def set_preferences(self, **values):
+        """Writes switches (bool) and choices (str) into the app's default preferences while the app is stopped."""
+        self.adb("shell", "am", "force-stop", APP)
+        path = f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml"
+        if subprocess.run(self.command + ["shell", f"test -e {path}"]).returncode == 0:
+            text = subprocess.run(self.command + ["shell", f"cat {path}"], capture_output=True, text=True).stdout
+        else:
+            # A fresh app may not have written its default preferences yet.
+            text = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n</map>\n"
+        if "<map />" in text:
+            text = text.replace("<map />", "<map>\n</map>")
+        if "</map>" not in text:
+            # Never replace preferences that could not be read: that would also drop the instance and the settings.
+            raise AssertionError(f"Could not read {path}: {text[:200]!r}")
+        for key, value in values.items():
+            text = re.sub(rf'\s*<(boolean|string) name="{key}"(?: value="\w+" />|>[^<]*</string>)', "", text)
+            entry = (f'<boolean name="{key}" value="{str(value).lower()}" />' if isinstance(value, bool)
+                     else f'<string name="{key}">{value}</string>')
+            text = text.replace("</map>", f"    {entry}\n</map>")
+        subprocess.run(self.command + ["shell", f"mkdir -p {path.rsplit('/', 1)[0]} && cat > {path}"], input=text, text=True, check=True)
+        owner = self.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{APP}").strip()
+        self.adb("shell", "chown", "-R", owner, path.rsplit("/", 1)[0])
+        self.adb("shell", "restorecon", "-R", path.rsplit("/", 1)[0])
 
     def await_activity(self, name, active=True, timeout=30):
         deadline = time.monotonic() + timeout
@@ -122,6 +195,8 @@ def serve_fixture(phone, fixture, guest_port):
 def remove_reverse(phone, guest):
     # The emulator is thrown away after the run, so a flaky adb daemon here must not fail it.
     try:
+        # adb 37 aborts its server when the app connects to a forwarding that has just been removed.
+        phone.adb("shell", "am", "force-stop", APP)
         phone.adb("reverse", "--remove", guest)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
         print(f"Could not remove the {guest} reverse: {error}", flush=True)

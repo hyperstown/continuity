@@ -208,7 +208,6 @@ public class SidebarFragment extends Fragment {
 
 
         markdownColor = mCustomThemeWrapper.getPrimaryTextColor();
-        int spoilerBackgroundColor = markdownColor | 0xFF000000;
 
         MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
             @Override
@@ -249,8 +248,8 @@ public class SidebarFragment extends Fragment {
             urlMenuBottomSheetFragment.show(getChildFragmentManager(), null);
             return true;
         };
-        markwon = MarkdownUtils.createFullRedditMarkwon(activity,
-                miscPlugin, markdownColor, spoilerBackgroundColor, Glide.with(activity.getApplication()), onLinkLongClickListener, mDisableImagePreview);
+        markwon = MarkdownUtils.createTablesAdapterMarkwon(activity, miscPlugin, Glide.with(activity.getApplication()),
+                onLinkLongClickListener, mDisableImagePreview);
         markwonAdapter = MarkdownUtils.createTablesAdapter();
 
         linearLayoutManager = new LinearLayoutManagerBugFixed(activity);

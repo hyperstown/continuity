@@ -85,8 +85,8 @@ public class RulesRecyclerViewAdapter extends RecyclerView.Adapter<RulesRecycler
             }
             return true;
         };
-        markwon = MarkdownUtils.createFullRedditMarkwon(activity,
-                miscPlugin, mPrimaryTextColor, spoilerBackgroundColor, Glide.with(activity.getApplication()), onLinkLongClickListener, mDisableImagePreview);
+        markwon = MarkdownUtils.createTablesAdapterMarkwon(activity, miscPlugin, Glide.with(activity.getApplication()),
+                onLinkLongClickListener, mDisableImagePreview);
     }
 
     @NonNull

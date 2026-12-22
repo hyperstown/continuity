@@ -55,31 +55,50 @@ public class MarkdownUtils {
                                                   int spoilerBackgroundColor, RequestManager mGlide,
                                                   @Nullable BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener,
                                                   boolean dataSaverEnabled, boolean imagesAsLinks) {
-        Markwon result;
-        if (dataSaverEnabled || imagesAsLinks) {
-            result = buildWithLemmyMarkdown(Markwon.builder(context)
+        return createFullMarkwon(context, miscPlugin, mGlide, onLinkLongClickListener,
+                dataSaverEnabled || imagesAsLinks, TablePlugin.create(context));
+    }
+
+    /**
+     * Renders Markdown for {@link #createTablesAdapter()}, which shows each block in a view of its own and lays tables
+     * out as views. That needs TableEntryPlugin: with the TablePlugin of the other builders, which draw tables into a
+     * text view, the adapter crashes on the first table.
+     */
+    @NonNull
+    public static Markwon createTablesAdapterMarkwon(@NonNull Activity context, @NonNull MarkwonPlugin miscPlugin,
+                                                     RequestManager glide,
+                                                     @Nullable BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener,
+                                                     boolean imagesAsLinks) {
+        return createFullMarkwon(context, miscPlugin, glide, onLinkLongClickListener, imagesAsLinks,
+                TableEntryPlugin.create(context));
+    }
+
+    @NonNull
+    private static Markwon createFullMarkwon(@NonNull Activity context, @NonNull MarkwonPlugin miscPlugin,
+                                             RequestManager glide,
+                                             @Nullable BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener,
+                                             boolean imagesAsLinks, @NonNull MarkwonPlugin tablePlugin) {
+        MarkwonPlugin movementMethodPlugin = MovementMethodPlugin.create(
+                new SpoilerAwareMovementMethod().setOnLinkLongClickListener(onLinkLongClickListener));
+        if (imagesAsLinks) {
+            return buildWithLemmyMarkdown(Markwon.builder(context)
                     .usePlugin(new ImagesAsLinksPlugin(context.getString(R.string.markdown_image_link)))
                     .usePlugin(miscPlugin)
                     .usePlugin(StrikethroughPlugin.create())
-                    .usePlugin(TablePlugin.create(context))
-                    .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
-                            .setOnLinkLongClickListener(onLinkLongClickListener)))
+                    .usePlugin(tablePlugin)
+                    .usePlugin(movementMethodPlugin)
                     .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
-                    .usePlugin(new MarkwonLemmyLinkPlugin()), context);
-        } else {
-            result = buildWithLemmyMarkdown(Markwon.builder(context)
-                    .usePlugin(GlideImagesPlugin.create(new GlideMarkdownLoader(mGlide)))
-                    .usePlugin(miscPlugin)
-                    .usePlugin(StrikethroughPlugin.create())
-                    .usePlugin(MovementMethodPlugin.create(new SpoilerAwareMovementMethod()
-                            .setOnLinkLongClickListener(onLinkLongClickListener)))
-                    .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
-                    .usePlugin(TablePlugin.create(context))
-                    .usePlugin(ClickableGlideImagesPlugin.create(context))
                     .usePlugin(new MarkwonLemmyLinkPlugin()), context);
         }
-
-        return result;
+        return buildWithLemmyMarkdown(Markwon.builder(context)
+                .usePlugin(GlideImagesPlugin.create(new GlideMarkdownLoader(glide)))
+                .usePlugin(miscPlugin)
+                .usePlugin(StrikethroughPlugin.create())
+                .usePlugin(movementMethodPlugin)
+                .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
+                .usePlugin(tablePlugin)
+                .usePlugin(ClickableGlideImagesPlugin.create(context))
+                .usePlugin(new MarkwonLemmyLinkPlugin()), context);
     }
 
     @NonNull
@@ -129,7 +148,8 @@ public class MarkdownUtils {
     }
 
     /**
-     * Creates a MarkwonAdapter configured with support for tables.
+     * Creates a MarkwonAdapter configured with support for tables. Give it Markdown rendered by
+     * {@link #createTablesAdapterMarkwon}, the only builder that works with it.
      */
     @NonNull
     public static MarkwonAdapter createTablesAdapter() {

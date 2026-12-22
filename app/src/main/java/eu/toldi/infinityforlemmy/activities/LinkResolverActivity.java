@@ -55,8 +55,8 @@ public class LinkResolverActivity extends AppCompatActivity {
     private static final String POST_PATTERN = "https?:\\/\\/\\S+\\/post\\/\\d+";
     private static final String POST_PATTERN_3 = "/[\\w-]+$";
     private static final String COMMENT_PATTERN = "https?:\\/\\/\\S+\\/comment\\/\\d+";
-    private static final String SUBREDDIT_PATTERN = "(?:https?://[\\w.-]+)?/c/[\\w-]+(@[\\w.-]+)?";
-    private static final String USER_PATTERN = "(?:https?://[\\w.-]+)?/u(sers)?/[\\w-]+(@[\\w.-]+)?";
+    private static final String SUBREDDIT_PATTERN = "(?:https?://[\\w.-]+(?::\\d+)?)?/c/[\\w-]+(@[\\w.-]+)?";
+    private static final String USER_PATTERN = "(?:https?://[\\w.-]+(?::\\d+)?)?/u(sers)?/[\\w-]+(@[\\w.-]+)?";
     private static final String SIDEBAR_PATTERN = "/[rR]/[\\w-]+/about/sidebar";
     private static final String MULTIREDDIT_PATTERN = "/user/[\\w-]+/m/\\w+/?";
     private static final String MULTIREDDIT_PATTERN_2 = "/[rR]/(\\w+\\+?)+/?";

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check that Lemmy Markdown shows as it does on Lemmy: spoiler blocks, ^superscript^ and ~subscript~, HTML as typed,
-feed previews that keep spoilers hidden, and a Markdown toolbar that writes Lemmy's syntax."""
+tables with working links, feed previews that keep spoilers hidden, and a Markdown toolbar that writes Lemmy's syntax."""
 
 import argparse
 import os
@@ -8,7 +8,6 @@ import subprocess
 import re
 import time
 from urllib.parse import parse_qs, urlsplit
-from xml.etree import ElementTree
 
 import android_ui
 from android_ui import APP, Emulator, serve_fixture
@@ -38,6 +37,9 @@ First hidden
 After the spoilers"""
 COMMENT_BODY = "::: spoiler Comment spoiler\nHidden in comment\n\n- Hidden list item\n:::\nAfter the comment spoiler"
 MESSAGE_BODY = "::: spoiler Message spoiler\nHidden in message\n:::"
+# A post, its comment and its community's sidebar all end with a table that links to the community.
+TABLE_POST = 24
+TABLE = "Episode|Link\n:-:|:-:\n1|[Watch]({origin}/c/sample)"
 
 
 class MarkdownFixture(InboxFixture):
@@ -57,25 +59,28 @@ class MarkdownHandler(Handler):
     def do_GET(self):
         uri = urlsplit(self.path)
         query = parse_qs(uri.query)
+        table = TABLE.format(origin=self.server.origin)
+        if uri.path == "/api/v3/post" and query.get("id") == [str(TABLE_POST)]:
+            view = self.server.vote_view("post", "Downvoted")
+            view["post"].update(id=TABLE_POST, name="Episode list", body="All episodes\n\n" + table)
+            return self.send_json(200, {"post_view": view, "moderators": [], "cross_posts": []})
+        if uri.path == "/api/v3/comment/list" and query.get("post_id") == [str(TABLE_POST)]:
+            view = self.server.vote_view("comment", "Downvoted")
+            view["comment"].update(post_id=TABLE_POST, content="Also here\n\n" + table)
+            return self.send_json(200, {"comments": [view] if query.get("page", ["1"]) == ["1"] else []})
+        if uri.path == "/api/v3/community":
+            community = {"id": 2, "name": "sample", "title": "Sample", "actor_id": self.server.origin + "/c/sample",
+                         "description": "Sidebar table\n\n" + table, "nsfw": False, "removed": False, "deleted": False,
+                         "local": True, "hidden": False, "posting_restricted_to_mods": False, "instance_id": 1,
+                         "published": "2026-01-01T00:00:00Z"}
+            return self.send_json(200, {"community_view": {
+                "community": community, "subscribed": "NotSubscribed", "blocked": False,
+                "counts": {"subscribers": 1, "users_active_month": 1, "posts": 1, "comments": 1}},
+                "moderators": [], "discussion_languages": []})
         if uri.path == "/api/v3/comment/list" and query.get("post_id") == ["22"]:
             rows = [self.server.vote_view("comment", "Downvoted")] if query.get("page", ["1"]) == ["1"] else []
             return self.send_json(200, {"comments": rows})
         return super().do_GET()
-
-
-def nodes(phone):
-    path = "/sdcard/continuity-markdown-ui.xml"
-    for attempt in range(5):
-        phone.adb("shell", "uiautomator", "dump", path)
-        try:
-            found = list(ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node"))
-        except ElementTree.ParseError:
-            # A dump taken while System UI is not responding can come back empty.
-            time.sleep(1)
-            continue
-        if not phone.dismiss_not_responding(found):
-            return found
-    raise AssertionError("Could not read the screen")
 
 
 def density(phone):
@@ -83,7 +88,7 @@ def density(phone):
 
 
 def texts(phone):
-    return [node.get("text", "") for node in nodes(phone)]
+    return [node.get("text", "") for node in phone.nodes()]
 
 
 def swipe(phone, up=True):
@@ -98,7 +103,7 @@ def find_text(phone, part, scrolls=4, wait=10):
     deadline = time.monotonic() + wait
     for attempt in range(scrolls + 1):
         while True:
-            for node in nodes(phone):
+            for node in phone.nodes():
                 if part in node.get("text", ""):
                     return node
             if attempt > 0 or time.monotonic() > deadline:
@@ -114,7 +119,7 @@ def tap_title(phone, title, hidden):
     20 dp, and these offsets stay within the first two lines and any padding, so they can't open another spoiler."""
     deadline = time.monotonic() + 10
     while True:
-        node = next((n for n in nodes(phone) if n.get("text", "").startswith(title)), None)
+        node = next((n for n in phone.nodes() if n.get("text", "").startswith(title)), None)
         if node is not None or time.monotonic() > deadline:
             break
         time.sleep(0.5)
@@ -150,25 +155,10 @@ def shot(phone, name):
 
 
 def set_immersive_interface(phone, enabled):
-    """Writes the immersive interface setting into the app's default preferences while the app is stopped."""
-    # Signing in saves the account in the background, so let it finish before stopping the app.
+    # Signing in saves the account in the background, so let it finish before the app is stopped.
     time.sleep(5)
-    phone.adb("shell", "am", "force-stop", APP)
-    prefs = f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml"
-    current = subprocess.run(phone.command + ["shell", f"cat {prefs}"], capture_output=True, text=True).stdout
-    if "</map>" not in current:
-        # Never replace preferences that could not be read: that would also drop the instance and account settings.
-        files = subprocess.run(phone.command + ["shell", f"ls -la /data/data/{APP}/shared_prefs"],
-                               capture_output=True, text=True).stdout
-        raise AssertionError(f"Could not read {prefs}: {current[:200]!r}. Preference files:\n{files}")
-    current = re.sub(r'\s*<boolean name="immersive_interface" value="\w+" />', "", current)
-    value = "true" if enabled else "false"
-    updated = current.replace("</map>", f'    <boolean name="immersive_interface" value="{value}" />\n</map>')
-    subprocess.run(phone.command + ["shell", f"cat > {prefs}"], input=updated, text=True, check=True)
-    owner = phone.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{APP}").strip()
-    phone.adb("shell", "chown", owner, prefs)
-    phone.adb("shell", "restorecon", prefs)
-    print(f"Immersive interface {value}", flush=True)
+    phone.set_preferences(immersive_interface=enabled)
+    print(f"Immersive interface {enabled}", flush=True)
 
 
 def require(condition, message):
@@ -183,7 +173,7 @@ def hide_keyboard(phone):
 
 
 def edit_text(phone):
-    node = next(n for n in nodes(phone) if n.get("resource-id") == APP + ":id/comment_comment_edit_text")
+    node = next(n for n in phone.nodes() if n.get("resource-id") == APP + ":id/comment_comment_edit_text")
     return node.get("text", "")
 
 
@@ -221,6 +211,8 @@ def check_comment(phone):
 
 
 def check_toolbar(phone):
+    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", "22")
+    find_text(phone, "After the spoilers")
     for attempt in range(3):
         swipe(phone, up=False)
     phone.element("action_comment_view_post_detail_fragment", tap=True)
@@ -236,7 +228,7 @@ def check_toolbar(phone):
     phone.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
     time.sleep(1)
     require(edit_text(phone) == "^2^~x~", f"Superscript and subscript should use Lemmy's markers: {edit_text(phone)!r}")
-    bar = next(n for n in nodes(phone) if n.get("resource-id") == APP + ":id/comment_markdown_bottom_bar_recycler_view")
+    bar = next(n for n in phone.nodes() if n.get("resource-id") == APP + ":id/comment_markdown_bottom_bar_recycler_view")
     left, top, right, bottom = map(int, re.findall(r"\d+", bar.get("bounds")))
     phone.adb("shell", "input", "swipe", str(right - 40), str((top + bottom) // 2), str(left + 40), str((top + bottom) // 2), "400")
     time.sleep(1)
@@ -259,6 +251,71 @@ def check_toolbar(phone):
     shot(phone, "preview")
 
 
+def bounds(node):
+    return list(map(int, re.findall(r"\d+", node.get("bounds"))))
+
+
+def tap_drawn_table_link(phone, text):
+    """Opens the link in the last row of a table at the end of a text. The rows are drawn by the text, not views of
+    their own, so this taps upwards from the end of the right column until the link opens its community."""
+    left, top, right, bottom = bounds(find_text(phone, text))
+    step = max(4, int(8 * density(phone)))
+    for y in range(bottom - step, top, -step):
+        phone.adb("shell", "input", "tap", str(left + (right - left) * 3 // 4), str(y))
+        try:
+            phone.await_activity("ViewSubredditDetailActivity", timeout=2)
+            break
+        except AssertionError:
+            continue
+    else:
+        raise AssertionError(f"No link in the table after {text!r} opened")
+    phone.adb("shell", "input", "keyevent", "4")
+    phone.await_activity("ViewPostDetailActivity")
+
+
+def table_cell(phone, text):
+    """A table laid out as views has a node for each cell."""
+    require(any(node.get("text") == text for node in phone.nodes()), f"No table cell {text!r}: {[t for t in texts(phone) if t]}")
+
+
+def check_table_links(phone):
+    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(TABLE_POST))
+    find_text(phone, "All episodes")
+    shot(phone, "table-post")
+    tap_drawn_table_link(phone, "All episodes")
+    tap_drawn_table_link(phone, "Also here")
+    require(any("Also here" in t for t in texts(phone)), "Opening a link in a comment's table must not collapse the comment")
+
+
+def check_table_screens(phone):
+    """The screens that lay tables out as views: replying, a community's sidebar and the composer's preview."""
+    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(TABLE_POST))
+    find_text(phone, "All episodes")
+    phone.element("action_comment_view_post_detail_fragment", tap=True)
+    phone.await_activity("CommentActivity")
+    time.sleep(2)
+    table_cell(phone, "Episode")
+    shot(phone, "table-reply")
+    hide_keyboard(phone)
+    phone.element("Watch", tap=True)
+    phone.await_activity("ViewSubredditDetailActivity")
+    phone.start("ViewSubredditDetailActivity", "--es", "ESN", "sample", "--es", "ECFNK",
+                f"sample@127.0.0.1:{GUEST_PORT}", "--ez", "EVSB", "true")
+    find_text(phone, "Sidebar table")
+    table_cell(phone, "Episode")
+    shot(phone, "table-sidebar")
+    phone.start("PostTextActivity")
+    phone.element("post_text_content_edit_text_post_text_activity", tap=True)
+    for line in ("A1|B1", "-|-", "C1|D1"):
+        phone.adb("shell", "input", "text", f"'{line}'")
+        phone.adb("shell", "input", "keyevent", "66")
+    hide_keyboard(phone)
+    phone.element("action_preview_post_text_activity", tap=True)
+    phone.await_activity("FullMarkdownActivity")
+    table_cell(phone, "C1")
+    shot(phone, "table-preview")
+
+
 def check_messages(phone):
     phone.start("InboxActivity", "--ei", "inbox_tab", "2")
     row = find_text(phone, "Message spoiler", scrolls=0).get("text")
@@ -279,6 +336,7 @@ def main():
     parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
     parser.add_argument("--shots", help="Directory for screenshots of each checked screen")
     parser.add_argument("--no-immersive", action="store_true", help="Turn the immersive interface off first")
+    parser.add_argument("--only", action="append", help="Run only this check, for example check_post. Can be repeated")
     args = parser.parse_args()
     global SHOTS
     SHOTS = args.shots
@@ -292,7 +350,9 @@ def main():
         phone.sign_in("tester", fixture.origin)
         if args.no_immersive:
             set_immersive_interface(phone, False)
-        for check in (check_feed_preview, check_post, check_comment, check_toolbar, check_messages):
+        checks = (check_feed_preview, check_post, check_comment, check_table_links, check_table_screens, check_toolbar,
+                  check_messages)
+        for check in [c for c in checks if not args.only or c.__name__ in args.only]:
             try:
                 check(phone)
                 print(f"PASS {check.__name__}", flush=True)

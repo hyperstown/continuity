@@ -4,7 +4,6 @@
 import argparse
 import json
 import re
-import subprocess
 import time
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
@@ -110,30 +109,6 @@ def tap_after_scrolling(phone, label):
     return phone.element(label, tap=True, timeout=6)
 
 
-def set_preferences(phone, **values):
-    """Writes switches into the app's default preferences while the app is stopped."""
-    # Signing in saves the account in the background, so let it finish before stopping the app.
-    time.sleep(5)
-    phone.adb("shell", "am", "force-stop", APP)
-    prefs = f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml"
-    exists = subprocess.run(phone.command + ["shell", f"test -e {prefs}"]).returncode == 0
-    if exists:
-        current = subprocess.run(phone.command + ["shell", f"cat {prefs}"], capture_output=True, text=True).stdout
-    else:
-        # A freshly signed-in app may not have written its default preferences yet.
-        current = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n</map>\n"
-    if "</map>" not in current:
-        # Never replace preferences that could not be read: that would also drop the instance and account settings.
-        raise AssertionError(f"Could not read {prefs}: {current[:200]!r}")
-    for key, value in values.items():
-        current = re.sub(rf'\s*<boolean name="{key}" value="\w+" />', "", current)
-        current = current.replace("</map>", f'    <boolean name="{key}" value="{str(value).lower()}" />\n</map>')
-    subprocess.run(phone.command + ["shell", f"cat > {prefs}"], input=current, text=True, check=True)
-    owner = phone.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{APP}").strip()
-    phone.adb("shell", "chown", owner, prefs)
-    phone.adb("shell", "restorecon", prefs)
-
-
 def text_bounds(phone, text):
     path = "/sdcard/continuity-thread-ui.xml"
     phone.adb("shell", "uiautomator", "dump", path)
@@ -176,7 +151,9 @@ def check_swipe_actions(phone, fixture):
     vote and the next one downvotes again.
     """
     # Opening the thread first also checks that a screen started without the home screen uses the account's instance.
-    set_preferences(phone, enable_swipe_action=True)
+    # Signing in saves the account in the background, so let it finish before the app is stopped.
+    time.sleep(5)
+    phone.set_preferences(enable_swipe_action=True)
     open_thread(phone)
     before = text_bounds(phone, "Root of discussion")
 
@@ -203,12 +180,12 @@ def check_swipe_actions(phone, fixture):
     print("Swipe actions keep their direction with animations turned off.", flush=True)
 
     # Swiping between posts turns the thread into a pager, which must leave swipes on comments to the comments.
-    set_preferences(phone, enable_swipe_action=True, swipe_between_posts=True)
+    phone.set_preferences(enable_swipe_action=True, swipe_between_posts=True)
     open_thread(phone)
     swipe_right(phone, "Root of discussion")
     expect_vote(phone, fixture, ("like", ROOT, 0), "With swiping between posts on, a swipe on a comment must vote")
     print("Swipe actions work together with swiping between posts.", flush=True)
-    set_preferences(phone, enable_swipe_action=True, swipe_between_posts=False)
+    phone.set_preferences(enable_swipe_action=True, swipe_between_posts=False)
 
 
 def main():
