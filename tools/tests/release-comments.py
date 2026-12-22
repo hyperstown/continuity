@@ -4,6 +4,8 @@
 import argparse
 import json
 import re
+import subprocess
+import time
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
@@ -50,6 +52,12 @@ class ThreadHandler(Handler):
         self.send_json(200, {"comments": rows})
 
     def do_POST(self):
+        if self.path == "/api/v3/comment/like":
+            form = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if self.account() != self.server.owner:
+                return self.send_json(403, {})
+            self.server.events.append(("like", form.get("comment_id"), form.get("score")))
+            return self.send_json(200, {"comment_view": self.comment([ROOT], "Root of discussion", 2)})
         if self.path != "/api/v3/comment":
             return super().do_POST()
         form = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -102,6 +110,107 @@ def tap_after_scrolling(phone, label):
     return phone.element(label, tap=True, timeout=6)
 
 
+def set_preferences(phone, **values):
+    """Writes switches into the app's default preferences while the app is stopped."""
+    # Signing in saves the account in the background, so let it finish before stopping the app.
+    time.sleep(5)
+    phone.adb("shell", "am", "force-stop", APP)
+    prefs = f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml"
+    exists = subprocess.run(phone.command + ["shell", f"test -e {prefs}"]).returncode == 0
+    if exists:
+        current = subprocess.run(phone.command + ["shell", f"cat {prefs}"], capture_output=True, text=True).stdout
+    else:
+        # A freshly signed-in app may not have written its default preferences yet.
+        current = "<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n</map>\n"
+    if "</map>" not in current:
+        # Never replace preferences that could not be read: that would also drop the instance and account settings.
+        raise AssertionError(f"Could not read {prefs}: {current[:200]!r}")
+    for key, value in values.items():
+        current = re.sub(rf'\s*<boolean name="{key}" value="\w+" />', "", current)
+        current = current.replace("</map>", f'    <boolean name="{key}" value="{str(value).lower()}" />\n</map>')
+    subprocess.run(phone.command + ["shell", f"cat > {prefs}"], input=current, text=True, check=True)
+    owner = phone.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{APP}").strip()
+    phone.adb("shell", "chown", owner, prefs)
+    phone.adb("shell", "restorecon", prefs)
+
+
+def text_bounds(phone, text):
+    path = "/sdcard/continuity-thread-ui.xml"
+    phone.adb("shell", "uiautomator", "dump", path)
+    for node in ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node"):
+        if node.get("text") == text:
+            return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
+    raise AssertionError(f"{text} is not on screen")
+
+
+def swipe_right(phone, text, start=0.1, end=0.9):
+    """Drags from one share of the screen's width to another, across the row that shows text."""
+    _, top, _, bottom = text_bounds(phone, text)
+    width = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][0])
+    y = str((top + bottom) // 2)
+    phone.adb("shell", "input", "swipe", str(int(width * start)), y, str(int(width * end)), y, "600")
+
+
+def expect_vote(phone, fixture, expected, message):
+    """Waits for the votes sent since the last check and compares them with the one expected."""
+    deadline = time.monotonic() + 10
+    while time.monotonic() < deadline and not any(event[0] == "like" for event in fixture.events):
+        time.sleep(0.5)
+    time.sleep(2)
+    sent = [event for event in fixture.events if event[0] == "like"]
+    fixture.events[:] = [event for event in fixture.events if event[0] != "like"]
+    if sent != [expected]:
+        raise AssertionError(f"{message}: expected {expected}, sent {sent}")
+
+
+def open_thread(phone):
+    phone.start("ViewPostDetailActivity", "--ei", "EPI", "22")
+    phone.element("Root of discussion", timeout=40)
+    time.sleep(2)
+
+
+def check_swipe_actions(phone, fixture):
+    """A comment swiped past the threshold votes once when released and slides back; a short drag does nothing.
+
+    Swiping right downvotes by default. The fixture's comments start out downvoted, so the first swipe removes the
+    vote and the next one downvotes again.
+    """
+    # Opening the thread first also checks that a screen started without the home screen uses the account's instance.
+    set_preferences(phone, enable_swipe_action=True)
+    open_thread(phone)
+    before = text_bounds(phone, "Root of discussion")
+
+    # The touch slop in comments is five times the system's, and the threshold is 30 % of the width.
+    swipe_right(phone, "Root of discussion", end=0.26)
+    time.sleep(2)
+    if any(event[0] == "like" for event in fixture.events):
+        raise AssertionError("A short drag on a comment must not vote")
+    swipe_right(phone, "Root of discussion")
+    expect_vote(phone, fixture, ("like", ROOT, 0), "A full swipe right on a downvoted comment must remove the vote once")
+    after = text_bounds(phone, "Root of discussion")
+    if after != before:
+        raise AssertionError(f"The swiped comment did not slide back: it is at {after}, was at {before}")
+    print("Swipe actions: a short drag does nothing, a full swipe votes once and the comment slides back.", flush=True)
+
+    # Without animations the comment is back in place at once, which must not turn the swipe around.
+    phone.adb("shell", "settings", "put", "global", "animator_duration_scale", "0")
+    time.sleep(2)
+    try:
+        swipe_right(phone, "Root of discussion")
+        expect_vote(phone, fixture, ("like", ROOT, -1), "With animations off, a swipe right must still downvote")
+    finally:
+        phone.adb("shell", "settings", "put", "global", "animator_duration_scale", "1")
+    print("Swipe actions keep their direction with animations turned off.", flush=True)
+
+    # Swiping between posts turns the thread into a pager, which must leave swipes on comments to the comments.
+    set_preferences(phone, enable_swipe_action=True, swipe_between_posts=True)
+    open_thread(phone)
+    swipe_right(phone, "Root of discussion")
+    expect_vote(phone, fixture, ("like", ROOT, 0), "With swiping between posts on, a swipe on a comment must vote")
+    print("Swipe actions work together with swiping between posts.", flush=True)
+    set_preferences(phone, enable_swipe_action=True, swipe_between_posts=False)
+
+
 def main():
     global APP
     parser = argparse.ArgumentParser(description=__doc__)
@@ -115,9 +224,16 @@ def main():
     phone.adb("shell", "am", "force-stop", APP)
     with serve_fixture(phone, InboxFixture(GUEST_PORT, ThreadHandler), GUEST_PORT) as fixture:
         phone.sign_in("tester", fixture.origin)
+        check_swipe_actions(phone, fixture)
         phone.start("AccountSavedThingActivity", "--ei", "vote_filter", "-1")
         phone.element("Comments", tap=True)
         phone.element("Nested reply")
+        # The comment list sits in a pager here, which would answer a swipe right by going back to the posts.
+        time.sleep(2)
+        swipe_right(phone, "Nested reply")
+        expect_vote(phone, fixture, ("like", LEAF, 0), "A swipe on a listed comment must vote instead of changing tabs")
+        phone.element("Nested reply")
+        print("Swipe actions work in comment lists next to other tabs.", flush=True)
         phone.element("more_button_item_post_comment", tap=True)
         phone.element("Jump to parent comment", tap=True)
         phone.await_activity("ViewPostDetailActivity")
