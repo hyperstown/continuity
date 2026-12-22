@@ -81,7 +81,7 @@ the patch-level decisions made so far. All 7,474 distinct objects changed
 across these commits, including the before and after versions, are available
 in the local Git checkout for offline patch review. Reddit-related rows with
 shared Android changes still need a look at those shared hunks before they can
-be ruled out. As of December 19 the inventory covers 1,267 commits through `3214e19a`. 176 are ported and 28 remain port candidates. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
+be ruled out. As of December 22 every one of the 1,267 commits through `3214e19a` has a decision: 193 are ported and none is left as a port candidate. Refactor series wait under their migration statuses: binding (23), JobService (10), playback (9) and AsyncTask-to-Executor (12). Rows were decided by comparing each added and removed line with Continuity and with Infinity master, so that code later rewritten upstream did not count as missing. A full mirror of Infinity's history on the build VM keeps that comparison offline. The six newer changes since `17649df5` implement Reddit’s
 Mod Mail composer. Each patch was inspected, including the shared paging
 imports, shrinker rules, and Compose sizing helper. Four more commits through
 `e8233482` change the Mod Mail launch, shared error types and Compose snackbar
@@ -98,6 +98,13 @@ there in an `Authorization` header. So did a few Lemmy calls routed through
 those clients, such as marking a message read from a notification, with the
 token in their body. Both clients are now built on the account's instance,
 and community suggestions use Lemmy's search.
+
+Until December 22 the shared API client started out on `lemmy.world`, without
+the account's token, and only the home screen and the link resolver pointed it
+at the account's instance. A screen that started without them, such as a post
+that Android restored after stopping the app, asked lemmy.world for a post
+with the same number or showed nothing. The client now starts on the current
+account's instance.
 
 | Upstream area | Decision |
 | --- | --- |
@@ -295,3 +302,11 @@ behind a pict-rs URL ending in `.webp` and sent as PNG, downloads as
 `sample-7.png` with the type `image/png`. The comment and Markdown device tests
 passed. On the full Android 15 system image the image viewer's action bar sits
 below the status bar, and its Download action saves the file.
+
+On December 22 the comment device test on Android 15 also covered swipe
+actions: a short drag does nothing, a full swipe votes once and the comment
+slides back. It checked them with the system's animations turned off, with
+swiping between posts turned on, and in the saved comments next to another
+tab. The same test opens a post without the home screen first. On the full
+Android 15 system image the video viewer's controls sit above the navigation
+bar.

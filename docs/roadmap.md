@@ -5,22 +5,19 @@ Lemmy's web interface, with Voyager as the minimum for features and polish.
 [The Lemmy client review](lemmy-client-review.md) records what is done and how
 it was checked; this page lists what is still open, in the planned order.
 
-## 1. Finish the Infinity sync
+## 1. Infinity sync
 
-[The commit inventory](infinity-commit-audit.tsv) has a decision for every
-Infinity commit since the fork. The rows still marked *Port candidate*, by
-area:
-- the full-screen media viewers' insets, and the video pages of galleries and
-  Imgur albums;
-- gestures: swipe action sensitivity, the swipe-back panel, Markdown table
-  scrolling and taps on links in Markdown;
-- read posts;
-- translations;
-- the uploaded images sheet.
+Done for Infinity up to `3214e19a` (9.0.0-beta2): every commit since the fork
+has a decision in [the inventory](infinity-commit-audit.tsv). What waits under
+its own status:
+- refactor series, to be done as a whole: view binding
+  (23 commits), playback with Media3 (9), JobService (10)
+  and AsyncTask to Executor (12);
+- commits tied to targeting Android 16 (7), see section 3;
+- one pending port (`5fbfbad6`): reading an attachment's image format from its
+  header when a provider reports the wrong type.
 
-Refactor series stay under their own statuses until they are done as a
-whole: view binding, JobService, playback (Media3) and AsyncTask to
-Executor.
+Still to check on a device: the uploaded images sheet with a long list.
 
 ## 2. Security audit
 
