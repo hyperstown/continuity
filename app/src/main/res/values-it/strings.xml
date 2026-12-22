@@ -1148,4 +1148,22 @@
     <string name="unable_to_load_font">Impossibile caricare il font personalizzato</string>
     <string name="option_1_hint">Opzione 1 (Obbligatorio)</string>
     <string name="option_5_hint">Opzione 5</string>
+    <string name="block_user_failed">"Blocco utente fallito"</string>
+    <string name="denied_notification_permission">"Autorizzazione all'invio di notifiche non concessa"</string>
+    <string name="edited_time">"Modificato il %s"</string>
+    <string name="error_unsupported_audio">"Il file multimediale include tracce audio, ma nessuna è riproducibile da questo dispositivo"</string>
+    <string name="error_unsupported_video">"Il file multimediale include tracce video, ma nessuna è riproducibile da questo dispositivo"</string>
+    <string name="exo_controls_volume_off_description">"Volume disattivato"</string>
+    <string name="exo_controls_volume_up_description">"Aumenta volume"</string>
+    <string name="extra_small">"Molto piccolo"</string>
+    <string name="go_to_settings">"Impostazioni"</string>
+    <string name="handle_link">"Gestisci link"</string>
+    <string name="image_index_in_gallery">"%1$d/%2$d"</string>
+    <string name="invalid_regex">"Schema regex non valido"</string>
+    <string name="load_more_posts_failed">"Caricamento di altri post fallito.
+Tocca per riprovare."</string>
+    <string name="no_more_posts">"Non ci sono altri post"</string>
+    <string name="select_a_ttf_font">"Seleziona un file di font ttf"</string>
+    <string name="settings_show_fewer_toolbar_options_threshold_title">"Mostra meno opzioni della barra degli strumenti a partire da"</string>
+    <string name="unable_to_get_font_file">"Impossibile ottenere il tuo carattere"</string>
 </resources>

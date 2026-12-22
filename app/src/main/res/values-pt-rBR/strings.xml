@@ -1205,4 +1205,7 @@
     <string name="active_users_number_detail">%1$,d Usuários ativos</string>
     <string name="denied_notification_permission">A permissão de notificação não foi concedida</string>
     <string name="blocks">Bloqueios</string>
+    <string name="apply_to">"Aplicar a"</string>
+    <string name="handle_link">"Gerenciar link"</string>
+    <string name="settings_easier_to_watch_in_full_screen_title">"Mais fácil de assistir em tela cheia"</string>
 </resources>

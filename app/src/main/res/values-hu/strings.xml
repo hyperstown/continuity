@@ -1074,4 +1074,16 @@
     <string name="unblock_instance_success">Szerver tiltása feldoldva!</string>
     <string name="settings_dont_hide_saved_read_posts_automatically">Ne rejtse el automatikusan az elmentett, olvasott bejegyzéseit</string>
     <string name="settings_dont_hide_your_own_read_posts_automatically">Ne rejtse el automatikusan a saját, olvasott bejegyzéseit</string>
+    <string name="apply_to">"Alkalmazd"</string>
+    <string name="backup_some_settings_failed">"Egyes beállítások biztonsági mentése nem sikerült, de másokat sikeresen exportáltunk a célkönyvtárba"</string>
+    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">"Hiba a v.redd.it videó lekérésekor: Nem sikerült lekérni a videó URL-t"</string>
+    <string name="exclude_domains_hint">"Domainek kizárása"</string>
+    <string name="restore_settings_failed_cannot_get_file">"Nem lehet hozzáférni a fájlhoz"</string>
+    <string name="restore_settings_failed_file_corrupted">"Nem lehet visszaállítani a beállításokat. Lehet, hogy a fájl sérült"</string>
+    <string name="restore_settings_partially_failed">"Előfordulhat, hogy egyes beállításokat nem lehet visszaállítani. A változások érvénybelépéséhez indítsa újra az alkalmazást."</string>
+    <string name="restore_settings_success">"A beállítások sikeresen visszaállítva. A változások érvénybelépéséhez indítsa újra az alkalmazást."</string>
+    <string name="set_by_battery_saver">"Akkumulátorkímélés bekapcsolása"</string>
+    <string name="settings_link_handler_value_custom_tab">"Egyéni lap"</string>
+    <string name="suicide_prevention_quote">"Ha jelet vársz, hogy ne öld meg magad, akkor EZ AZ.\u2764"</string>
+    <string name="theme_item_upvote_ratio_icon_tint">"A pozitív szavazás arány ikon színe"</string>
 </resources>

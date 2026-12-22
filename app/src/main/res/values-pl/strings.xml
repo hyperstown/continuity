@@ -1095,4 +1095,22 @@
     <string name="active_users_number_detail">%1$,d aktywnych użytkowników</string>
     <string name="post_count_detail">%1$,d wpisów</string>
     <string name="comment_count_detail">%1$,d komentarzy</string>
+    <string name="apply_to">"Zastosuj do"</string>
+    <string name="contain_domain">"Zawiera tą domenę"</string>
+    <string name="fetch_streamable_video_failed">"Błąd pobierania ze Streamable"</string>
+    <string name="post_filter_name_hint">"Nazwa filtru posta"</string>
+    <string name="post_gallery_activity_label">"Post z galerią zdjęć"</string>
+    <string name="settings_app_lock_timeout_title">"Limit czasu blokady aplikacji"</string>
+    <string name="settings_click_to_show_media_in_gallery_layout">"Kliknij by pokazać media w układzie galerii"</string>
+    <string name="settings_hide_upvote_ratio_title">"Ukryj stosunek upvoteów"</string>
+    <string name="settings_legacy_autoplay_video_controller_ui_title">"Stary kontroler Video UI"</string>
+    <string name="settings_link_handler_title">"Obsługa linków"</string>
+    <string name="settings_loop_video_summary">"Zrestartuj aplikację, żeby zastosować to ustawienie do autoodtwarzanych filmów"</string>
+    <string name="settings_swipe_between_posts_title">"Przesuwaj pomiędzy postami"</string>
+    <string name="settings_use_bottom_toolbar_in_media_viewer_title">"Używaj Dolny Toolbar w Przeglądarce Mediów"</string>
+    <string name="suicide_prevention_quote">"Jeśli szukasz znaku aby nie popełnić samobójstwa, to jest ten znak."</string>
+    <string name="theme_item_current_user_color_detail">"Przypisane do: Aktywnego użytkownika w komentarzach"</string>
+    <string name="title_contains_regex_hint">"Tytuł: zawiera regex"</string>
+    <string name="title_contains_strings_hint">"Tytuł: zawiera słowa kluczowe (słowo1,słowo2)"</string>
+    <string name="title_excludes_strings_hint">"Tytuł: wyklucza słowa kluczowe (słowo1,słowo2)"</string>
 </resources>

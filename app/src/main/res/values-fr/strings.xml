@@ -1271,4 +1271,5 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="exo_controls_volume_up_description">Volume +</string>
     <string name="exo_controls_volume_off_description">Volume −</string>
     <string name="invalid_regex">Motif d’expression rationnelle non valide</string>
+    <string name="apply_to">"Appliquer à"</string>
 </resources>

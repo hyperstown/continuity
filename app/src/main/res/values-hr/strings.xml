@@ -908,4 +908,5 @@
     <string name="settings_swipe_between_posts_title">Prijeđite prstom između objava</string>
     <string name="settings_navigation_drawer_title">Ladica za navigaciju</string>
     <string name="about">O aplikaciji</string>
+    <string name="post_filter_usage_user">"Korisnik: %1$s"</string>
 </resources>

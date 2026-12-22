@@ -1094,4 +1094,5 @@
     <string name="message_change_banner_failed">Thay đổi banner thất bại %s</string>
     <string name="message_save_profile_success">Lưu Hồ sơ thành công</string>
     <string name="message_save_profile_failed">Lưu hồ sơ %s thất bại</string>
+    <string name="apply_to">"Áp dụng vào"</string>
 </resources>

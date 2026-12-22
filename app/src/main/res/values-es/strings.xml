@@ -1161,4 +1161,22 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_comment_filter_title">Filtro de comentarios</string>
     <string name="settings_hide_fab_in_post_feed">Ocultar FAB (botón flotante) en el feed de publicaciones</string>
     <string name="post_layout_card_3">Diseño de tarjeta 3</string>
+    <string name="apply_to">"Aplicar a"</string>
+    <string name="extra_small">"Extra Chico"</string>
+    <string name="go_to_settings">"Ajustes"</string>
+    <string name="invalid_link">"Vinculo invalido"</string>
+    <string name="no_more_posts">"No hay más publicaciones "</string>
+    <string name="not_a_valid_number">"No es un número válido"</string>
+    <string name="option_1_hint">"Opción 1 (Obligatorio)"</string>
+    <string name="option_2_hint">"Opción 2 (Obligatorio)"</string>
+    <string name="option_3_hint">"Opción 3"</string>
+    <string name="option_4_hint">"Opción 4"</string>
+    <string name="option_5_hint">"Opción 5"</string>
+    <string name="option_6_hint">"Opción 6"</string>
+    <string name="reddit_gallery_item_caption_hint">"Subtítulo (máximo 180 caracteres)"</string>
+    <string name="reddit_gallery_item_url_hint">"Url"</string>
+    <string name="select_a_ttf_font">"Selecciona un archivo de fuentes ttf"</string>
+    <string name="unable_to_copy_font_file">"No se pudo copiar tu fuente"</string>
+    <string name="unable_to_get_font_file">"No se puede obtener tu fuente"</string>
+    <string name="unable_to_load_font">"No se pudo cargar la fuente personalizada"</string>
 </resources>
