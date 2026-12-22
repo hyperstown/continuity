@@ -17,7 +17,8 @@ public class LoadUserData {
                                     Retrofit retrofit, LoadUserDataAsyncTaskListener loadUserDataAsyncTaskListener) {
         executor.execute(() -> {
             UserDao userDao = redditDataRoomDatabase.userDao();
-            UserData userData= userDao.getUserDataByActorId(LemmyUtils.qualifiedUserName2ActorId(userName));
+            String[] nameAndHost = LemmyUtils.splitFullName(userName);
+            UserData userData = userDao.getUserData(nameAndHost[0], nameAndHost[1]);
             if (userData != null) {
                 String iconImageUrl = userData.getIconUrl();
                 handler.post(() -> loadUserDataAsyncTaskListener.loadUserDataSuccess(iconImageUrl));

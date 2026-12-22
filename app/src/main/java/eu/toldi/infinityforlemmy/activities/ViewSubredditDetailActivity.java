@@ -14,7 +14,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -283,7 +282,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     private boolean disableImagePreview;
 
     private boolean hideSubredditDescription;
-    private boolean isKbinMagazine = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -480,20 +478,12 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         }
 
         checkNewAccountAndBindView();
-
-        fetchSubredditData();
-        if (communityData != null) {
-            setupVisibleElements();
-        }
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        Log.e("ViewSubredditDetail", "onStart");
-        if (communityData != null) {
-            setupVisibleElements();
-        } else {
+        if (communityData == null) {
             fetchSubredditData();
         }
     }
@@ -634,11 +624,12 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             }
             return true;
         });
-        String actorID = (!isKbinMagazine) ? LemmyUtils.qualifiedCommunityName2ActorId(qualifiedName) : LemmyUtils.qualifiedMagazineName2ActorId(qualifiedName);
-        mSubredditViewModel = new ViewModelProvider(this,
-                new SubredditViewModel.Factory(getApplication(), mRedditDataRoomDatabase, actorID))
-                .get(SubredditViewModel.class);
-        addObserverToLiveData();
+        if (mSubredditViewModel == null) {
+            mSubredditViewModel = new ViewModelProvider(this,
+                    new SubredditViewModel.Factory(getApplication(), mRedditDataRoomDatabase, qualifiedName))
+                    .get(SubredditViewModel.class);
+            addObserverToLiveData();
+        }
     }
 
     private void addObserverToLiveData() {
@@ -849,14 +840,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                         communityName = communityData.getTitle();
                     }
                     mCommunityStats = communityData.getCommunityStats();
-                    if (communityData.getActorId().contains("/m/")) {
-                        isKbinMagazine = true;
-                        if (mSubredditViewModel != null) {
-                            // Remove current observer
-                            mSubredditViewModel.getSubredditLiveData().removeObservers(ViewSubredditDetailActivity.this);
-                            addObserverToLiveData();
-                        }
-                    }
                     setupVisibleElements();
                     communityId = communityData.getId();
                     ViewSubredditDetailActivity.this.communityData = communityData;

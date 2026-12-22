@@ -27,13 +27,11 @@ public class LemmyUtils {
         return "https://" + domain + "/u/" + userName;
     }
 
-    public static String qualifiedMagazineName2ActorId(String qualifiedName) {
-        String[] splitQualifiedName = qualifiedName.split("@");
-        String userName = splitQualifiedName[0];
-        String domain = splitQualifiedName[1];
-        return "https://" + domain + "/m/" + userName;
+    /** Splits a full name such as android@lemmy.world into the name and the host, which is empty when it is missing. */
+    public static String[] splitFullName(String fullName) {
+        int at = fullName.indexOf('@');
+        return at < 0 ? new String[]{fullName, ""} : new String[]{fullName.substring(0, at), fullName.substring(at + 1)};
     }
-
 
     public static Long dateStringToMills(String dateStr) {
         if (dateStr == null || dateStr.isEmpty()) return 0L;

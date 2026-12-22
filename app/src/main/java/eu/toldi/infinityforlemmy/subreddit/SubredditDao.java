@@ -14,15 +14,11 @@ public interface SubredditDao {
     @Query("DELETE FROM subreddits")
     void deleteAllSubreddits();
 
-    @Query("SELECT * from subreddits WHERE name = :namePrefixed COLLATE NOCASE LIMIT 1")
-    LiveData<SubredditData> getSubredditLiveDataByName(String namePrefixed);
+    // The rest of a community's address depends on the software there: https://lemmy.world/c/android,
+    // https://fedia.io/m/android or https://tilvids.com/video-channels/android.
+    @Query("SELECT * FROM subreddits WHERE name = :name COLLATE NOCASE AND actor_id LIKE '%://' || :host || '/%' LIMIT 1")
+    LiveData<SubredditData> getSubredditLiveData(String name, String host);
 
-    @Query("SELECT * from subreddits WHERE actor_id = :actor_id COLLATE NOCASE LIMIT 1")
-    LiveData<SubredditData> getSubredditLiveDataByActorId(String actor_id);
-
-    @Query("SELECT * from subreddits WHERE name = :namePrefixed COLLATE NOCASE LIMIT 1")
-    SubredditData getSubredditData(String namePrefixed);
-
-    @Query("SELECT * from subreddits WHERE actor_id = :actorId COLLATE NOCASE LIMIT 1")
-    SubredditData getSubredditDataByActorId(String actorId);
+    @Query("SELECT * FROM subreddits WHERE name = :name COLLATE NOCASE AND actor_id LIKE '%://' || :host || '/%' LIMIT 1")
+    SubredditData getSubredditData(String name, String host);
 }

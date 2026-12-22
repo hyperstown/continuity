@@ -121,8 +121,6 @@ import eu.toldi.infinityforlemmy.user.UserData;
 import eu.toldi.infinityforlemmy.user.UserFollowing;
 import eu.toldi.infinityforlemmy.user.UserStats;
 import eu.toldi.infinityforlemmy.user.UserViewModel;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import io.noties.markwon.AbstractMarkwonPlugin;
@@ -339,20 +337,12 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
         }
 
         checkNewAccountAndInitializeViewPager();
-
-        fetchUserInfo();
-
-        if (mUserData != null) {
-            setupVisibleElements();
-        }
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        if (mUserData != null) {
-            setupVisibleElements();
-        } else {
+        if (mUserData == null) {
             fetchUserInfo();
         }
     }
@@ -365,7 +355,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
 
     private void setupVisibleElements() {
         Resources resources = getResources();
-        String title = username;
+        String title = mUserData.getShownName();
         progressBar.setVisibility(View.GONE);
         userNameTextView.setText(title);
         qualifiedNameTextView.setText(UserTags.display(this, qualifiedName, qualifiedName));
@@ -544,7 +534,10 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
             return true;
         });
 
-        userViewModel = new ViewModelProvider(this, new UserViewModel.Factory(getApplication(), mRedditDataRoomDatabase, LemmyUtils.qualifiedUserName2ActorId(qualifiedName)))
+        if (userViewModel != null) {
+            return;  // Its observer keeps the rest of the header up to date.
+        }
+        userViewModel = new ViewModelProvider(this, new UserViewModel.Factory(getApplication(), mRedditDataRoomDatabase, qualifiedName))
                 .get(UserViewModel.class);
         userViewModel.getUserLiveData().observe(this, userData -> {
             if (userData != null) {
@@ -682,10 +675,10 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                     subscribeUserChip.setVisibility(View.GONE);
                 }
 
-                String userFullName = userData.getName();
-                userNameTextView.setText(userFullName);
-                if (!title.equals(userFullName)) {
-                    getSupportActionBar().setTitle(userFullName);
+                String shownName = userData.getShownName();
+                userNameTextView.setText(shownName);
+                if (!title.equals(shownName)) {
+                    getSupportActionBar().setTitle(shownName);
                 }
                 String karma = "";//getString(R.string.karma_info_user_detail, userData.getTotalKarma(), userData.getLinkKarma(), userData.getCommentKarma());
 
@@ -1233,7 +1226,7 @@ public class ViewUserDetailActivity extends BaseActivity implements SortTypeSele
                 @Override
                 public void onFetchUserDataSuccess(UserData userData, int inboxCount) {
                     mUserData = userData;
-                    username = userData.getDisplayName();
+                    username = userData.getName();
                     setupVisibleElements();
                     invalidateOptionsMenu();
                     FetchBlockedThings.fetchBlockedThings(mRetrofit.getRetrofit(), mAccessToken, mAccountQualifiedName, new FetchBlockedThings.FetchBlockedThingsListener() {

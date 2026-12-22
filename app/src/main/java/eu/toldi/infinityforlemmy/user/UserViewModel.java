@@ -9,23 +9,20 @@ import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
+/** What the database knows about one user. */
 public class UserViewModel extends AndroidViewModel {
-    private UserRepository mSubredditRepository;
-    private LiveData<UserData> mUserLiveData;
+    private final LiveData<UserData> mUserLiveData;
 
-    public UserViewModel(Application application, RedditDataRoomDatabase redditDataRoomDatabase, String id) {
+    public UserViewModel(Application application, RedditDataRoomDatabase redditDataRoomDatabase, String fullName) {
         super(application);
-        mSubredditRepository = new UserRepository(redditDataRoomDatabase, id);
-        mUserLiveData = mSubredditRepository.getUserLiveData();
+        String[] nameAndHost = LemmyUtils.splitFullName(fullName);
+        mUserLiveData = redditDataRoomDatabase.userDao().getUserLiveData(nameAndHost[0], nameAndHost[1]);
     }
 
     public LiveData<UserData> getUserLiveData() {
         return mUserLiveData;
-    }
-
-    public void insert(UserData userData) {
-        mSubredditRepository.insert(userData);
     }
 
     public static class Factory extends ViewModelProvider.NewInstanceFactory {
@@ -33,18 +30,20 @@ public class UserViewModel extends AndroidViewModel {
         @NonNull
         private final Application mApplication;
         private final RedditDataRoomDatabase mRedditDataRoomDatabase;
-        private final String mUsername;
+        private final String mFullName;
 
-        public Factory(@NonNull Application application, RedditDataRoomDatabase redditDataRoomDatabase, String username) {
+        /** @param fullName for example name@lemmy.world */
+        public Factory(@NonNull Application application, RedditDataRoomDatabase redditDataRoomDatabase, String fullName) {
             mApplication = application;
             mRedditDataRoomDatabase = redditDataRoomDatabase;
-            mUsername = username;
+            mFullName = fullName;
         }
 
+        @NonNull
         @Override
-        public <T extends ViewModel> T create(Class<T> modelClass) {
+        public <T extends ViewModel> T create(@NonNull Class<T> modelClass) {
             //noinspection unchecked
-            return (T) new UserViewModel(mApplication, mRedditDataRoomDatabase, mUsername);
+            return (T) new UserViewModel(mApplication, mRedditDataRoomDatabase, mFullName);
         }
     }
 }

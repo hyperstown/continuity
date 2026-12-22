@@ -17,15 +17,11 @@ public interface UserDao {
     @Query("DELETE FROM users")
     void deleteAllUsers();
 
-    @Query("SELECT * FROM users WHERE name = :userName COLLATE NOCASE LIMIT 1")
-    LiveData<UserData> getUserLiveData(String userName);
+    // The rest of a user's address depends on the software there, for example https://lemmy.world/u/name or
+    // https://mastodon.social/users/name.
+    @Query("SELECT * FROM users WHERE name = :name COLLATE NOCASE AND actor_id LIKE '%://' || :host || '/%' LIMIT 1")
+    LiveData<UserData> getUserLiveData(String name, String host);
 
-    @Query("SELECT * FROM users WHERE actor_id = :actor_id COLLATE NOCASE LIMIT 1")
-    LiveData<UserData> getUserLiveDataByActorId(String actor_id);
-
-    @Query("SELECT * FROM users WHERE name = :userName COLLATE NOCASE LIMIT 1")
-    UserData getUserData(String userName);
-
-    @Query("SELECT * FROM users WHERE actor_id = :actorId COLLATE NOCASE LIMIT 1")
-    UserData getUserDataByActorId(String actorId);
+    @Query("SELECT * FROM users WHERE name = :name COLLATE NOCASE AND actor_id LIKE '%://' || :host || '/%' LIMIT 1")
+    UserData getUserData(String name, String host);
 }

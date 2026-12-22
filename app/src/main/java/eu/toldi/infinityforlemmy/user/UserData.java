@@ -80,6 +80,11 @@ public class UserData {
         return displayName;
     }
 
+    /** The name to show for this user: the one they chose, or else their user name. */
+    public String getShownName() {
+        return displayName == null || displayName.isEmpty() ? name : displayName;
+    }
+
     public void setDisplayName(String displayName) {
         this.displayName = displayName;
     }

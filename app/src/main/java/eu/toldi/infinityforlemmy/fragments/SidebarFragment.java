@@ -50,7 +50,6 @@ import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditViewModel;
 import eu.toldi.infinityforlemmy.user.BasicUserRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
@@ -137,7 +136,6 @@ public class SidebarFragment extends Fragment {
 
     private String communityQualifiedName;
 
-    private boolean isKbinMagazine = false;
     private LinearLayoutManagerBugFixed linearLayoutManager;
     private int markdownColor;
     private String sidebarDescription;
@@ -273,17 +271,8 @@ public class SidebarFragment extends Fragment {
         moderatorsRecyclerView.setAdapter(moderatorAdapter);
 
         mSubredditViewModel = new ViewModelProvider(activity,
-                new SubredditViewModel.Factory(activity.getApplication(), mRedditDataRoomDatabase, (!isKbinMagazine) ? LemmyUtils.qualifiedCommunityName2ActorId(communityQualifiedName) :
-                        LemmyUtils.qualifiedMagazineName2ActorId(communityQualifiedName)))
+                new SubredditViewModel.Factory(activity.getApplication(), mRedditDataRoomDatabase, communityQualifiedName))
                 .get(SubredditViewModel.class);
-        addLiveDataObserver();
-
-        swipeRefreshLayout.setOnRefreshListener(this::fetchSubredditData);
-
-        return rootView;
-    }
-
-    private void addLiveDataObserver() {
         mSubredditViewModel.getSubredditLiveData().observe(getViewLifecycleOwner(), subredditData -> {
             if (subredditData != null) {
                 sidebarDescription = subredditData.getSidebarDescription();
@@ -292,20 +281,26 @@ public class SidebarFragment extends Fragment {
                     // noinspection NotifyDataSetChanged
                     markwonAdapter.notifyDataSetChanged();
                 }
-            } else {
-                fetchSubredditData();
-            }
-
-            if (mCommunityStats != null) {
-                communityStatisticsBlock.setVisibility(View.VISIBLE);
-                nSubscribersTextView.setText(getString(R.string.subscribers_number_detail, mCommunityStats.getSubscribers()));
-                nActiveUsersTextView.setText(getString(R.string.active_users_number_detail, mCommunityStats.getActiveUsers()));
-                nPostsTextView.setText(getString(R.string.post_count_detail, mCommunityStats.getPosts()));
-                nCommentsTextView.setText(getString(R.string.comment_count_detail, mCommunityStats.getComments()));
-            } else {
-                fetchSubredditData();
             }
         });
+        showCommunityStats();
+
+        swipeRefreshLayout.setOnRefreshListener(this::fetchSubredditData);
+        // Show what the database has and ask the instance once. Never fetch because of what the database lacks: every
+        // answer is saved there and reported back here, so a missing community would be requested without end.
+        fetchSubredditData();
+
+        return rootView;
+    }
+
+    private void showCommunityStats() {
+        if (mCommunityStats != null) {
+            communityStatisticsBlock.setVisibility(View.VISIBLE);
+            nSubscribersTextView.setText(getString(R.string.subscribers_number_detail, mCommunityStats.getSubscribers()));
+            nActiveUsersTextView.setText(getString(R.string.active_users_number_detail, mCommunityStats.getActiveUsers()));
+            nPostsTextView.setText(getString(R.string.post_count_detail, mCommunityStats.getPosts()));
+            nCommentsTextView.setText(getString(R.string.comment_count_detail, mCommunityStats.getComments()));
+        }
     }
 
     @Override
@@ -319,15 +314,12 @@ public class SidebarFragment extends Fragment {
         FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), communityQualifiedName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
             @Override
             public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                swipeRefreshLayout.setRefreshing(false);
-                mCommunityStats = subredditData.getCommunityStats();
-                moderatorAdapter.setUsers(subredditData.getModerators());
-                if (subredditData.getActorId().contains("/m/")) {
-                    isKbinMagazine = true;
-                    mSubredditViewModel.getSubredditLiveData().removeObservers(getViewLifecycleOwner());
-                    mSubredditViewModel.setSubredditName(LemmyUtils.qualifiedMagazineName2ActorId(communityQualifiedName));
-                    addLiveDataObserver();
+                if (getView() == null) {
+                    return;  // The user has left the screen.
                 }
+                mCommunityStats = subredditData.getCommunityStats();
+                showCommunityStats();
+                moderatorAdapter.setUsers(subredditData.getModerators());
                 InsertSubredditData.insertSubredditData(mExecutor, new Handler(), mRedditDataRoomDatabase,
                         subredditData, () -> swipeRefreshLayout.setRefreshing(false));
             }
