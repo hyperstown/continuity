@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check the screens of communities and users from other software than Lemmy, whose addresses look different: their
-details show up, and the app asks for them once instead of over and over."""
+details show up, and the app asks for them once instead of over and over. Also turn the phone with both screens open."""
 
 import argparse
 import time
@@ -59,6 +59,23 @@ def check_screen(phone, fixture, what, path, image, expected, *start):
     print(f"{what} shows its details and picture after {asked} request{'s' if asked > 1 else ''}.", flush=True)
 
 
+def check_rotation(phone, fixture):
+    """The two screens have only the home screen behind them, which on a phone stays upright. It must not make a turned
+    phone rotate back and forth, because each time recreates the screens and repeats their requests."""
+    phone.adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+    phone.adb("logcat", "-b", "events", "-c")
+    fixture.asked.clear()
+    try:
+        phone.adb("shell", "settings", "put", "system", "user_rotation", "1")
+        time.sleep(6)
+        rotations = phone.adb("logcat", "-b", "events", "-d").count("configuration_changed")
+        asked = sum(fixture.asked.count(path) for path in ("/api/v3/community", "/api/v3/user"))
+    finally:
+        phone.adb("shell", "settings", "put", "system", "user_rotation", "0")
+    assert 0 < rotations <= 2, f"Turning the phone once changed its orientation {rotations} times, with {asked} requests"
+    print(f"Turning the phone rotates its screens once, with {asked} requests.", flush=True)
+
+
 def main():
     global APP
     parser = argparse.ArgumentParser(description=__doc__)
@@ -71,12 +88,17 @@ def main():
     phone.check_disposable()
     with serve_fixture(phone, ProfileFixture(GUEST_PORT), GUEST_PORT) as fixture:
         phone.sign_in("tester", fixture.origin)
+        # Stop the app, which leaves only the home screen behind the next two screens. Signing in saves the account in
+        # the background, so let it finish first.
+        time.sleep(5)
+        phone.adb("shell", "am", "force-stop", APP)
         check_screen(phone, fixture, "A PeerTube channel", "/api/v3/community", CHANNEL_PICTURE,
                      ("A PeerTube channel", "news@tube.test", "About the channel"),
                      "ViewSubredditDetailActivity", "--es", "ESN", "news", "--es", "ECFNK", "news@tube.test", "--ez", "EVSB", "true")
         check_screen(phone, fixture, "A Mastodon user", "/api/v3/user", USER_PICTURE,
                      ("Ada from Mastodon", "ada@masto.test"),
                      "ViewUserDetailActivity", "--es", "EUNK", "ada", "--es", "EQUNK", "ada@masto.test")
+        check_rotation(phone, fixture)
 
 
 if __name__ == "__main__":

@@ -261,7 +261,10 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mSliderPanel != null) {
             // A screen that comes back within the delay below must not turn opaque afterwards.
             translucencyHandler.removeCallbacksAndMessages(null);
-            setTranslucent(true);
+            // Android also resumes a covered screen for a moment when it recreates it, and pauses it right after, which
+            // cancels this. Otherwise what is behind it would show and could decide the orientation: over a home screen
+            // that only knows portrait, a turned phone would rotate and recreate its screens without end.
+            translucencyHandler.post(() -> setTranslucent(true));
         }
     }
 
@@ -271,6 +274,7 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         // Swipe-to-go-back needs a translucent window, which keeps the screens below it drawing. Once another screen
         // covers this one, stop being translucent so they can rest; onResume turns it back on.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mSliderPanel != null && !isFinishing()) {
+            translucencyHandler.removeCallbacksAndMessages(null);
             translucencyHandler.postDelayed(() -> setTranslucent(false), 500);
         }
     }
