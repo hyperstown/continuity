@@ -59,8 +59,19 @@ abstract class NetworkModule {
     @Provides
     @Named("base")
     @Singleton
-    static RetrofitHolder provideBaseRetrofitHolder(@Named("base") OkHttpClient okHttpClient) {
-        return new RetrofitHolder(okHttpClient);
+    static RetrofitHolder provideBaseRetrofitHolder(@Named("base") OkHttpClient okHttpClient,
+                                                    @Named("current_account") SharedPreferences currentAccountSharedPreferences,
+                                                    @Named("default") SharedPreferences sharedPreferences) {
+        RetrofitHolder holder = new RetrofitHolder(okHttpClient);
+        // Screens also start without MainActivity, for example when Android restores one after it stopped the app,
+        // so the client starts on the current account's instance, as MainActivity would set it.
+        String token = currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
+        String instance = token == null
+                ? sharedPreferences.getString(SharedPreferencesUtils.ANONYMOUS_ACCOUNT_INSTANCE, APIUtils.API_BASE_URI)
+                : currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
+        boolean bearer = currentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true);
+        holder.setAccount(instance == null ? APIUtils.API_BASE_URI : instance, bearer ? token : null);
+        return holder;
     }
 
     /*@Provides
