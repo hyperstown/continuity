@@ -7,6 +7,7 @@ import static androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES;
 
 import android.Manifest;
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
@@ -225,6 +226,32 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     @Inject
     PostEnricher postEnricher;
 
+    /** Opens a post's video in the full-screen player and tells it what kind of video that is. */
+    public static Intent createIntent(@NonNull Context context, @NonNull Post post) {
+        Intent intent = new Intent(context, ViewVideoActivity.class);
+        if (post.isImgur()) {
+            intent.setData(Uri.parse(post.getVideoUrl()));
+            intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_IMGUR);
+        } else if (post.isRedgifs()) {
+            intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_REDGIFS);
+            intent.putExtra(EXTRA_REDGIFS_ID, post.getRedgifsId());
+            if (post.isLoadVideoSuccess()) {
+                intent.setData(Uri.parse(post.getVideoUrl()));
+                intent.putExtra(EXTRA_VIDEO_DOWNLOAD_URL, post.getVideoDownloadUrl());
+            }
+        } else if (post.isStreamable()) {
+            intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_STREAMABLE);
+            intent.putExtra(EXTRA_STREAMABLE_SHORT_CODE, post.getStreamableShortCode());
+        } else {
+            intent.setData(Uri.parse(post.getVideoUrl()));
+            intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_DIRECT);
+            intent.putExtra(EXTRA_VIDEO_DOWNLOAD_URL, post.getVideoDownloadUrl());
+        }
+        intent.putExtra(EXTRA_POST, post);
+        intent.putExtra(EXTRA_IS_NSFW, post.isNSFW());
+        return intent;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -395,6 +422,8 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
         Post post = intent.getParcelableExtra(EXTRA_POST);
         if (post != null) {
             titleTextView.setText(post.getTitle());
+            // Downloads can go into a folder for each community.
+            subredditName = post.getSubredditName();
         }
 
         trackSelector = new DefaultTrackSelector(this);

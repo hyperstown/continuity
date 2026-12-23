@@ -73,9 +73,10 @@
         app:title="@string/settings_autoplay_nsfw_videos_title" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="false"
+        app:defaultValue="true"
         app:key="easier_to_watch_in_full_screen"
-        app:title="@string/settings_easier_to_watch_in_full_screen_title" />
+        app:title="@string/settings_easier_to_watch_in_full_screen_title"
+        app:summary="@string/settings_easier_to_watch_in_full_screen_summary" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSeekBarPreference
         app:defaultValue="75"
