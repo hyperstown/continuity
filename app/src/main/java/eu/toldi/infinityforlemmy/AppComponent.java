@@ -30,7 +30,6 @@ import eu.toldi.infinityforlemmy.activities.UploadedMediaActivity;
 import eu.toldi.infinityforlemmy.activities.FetchRandomSubredditOrPostActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.FullMarkdownActivity;
-import eu.toldi.infinityforlemmy.activities.GiveAwardActivity;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
 import eu.toldi.infinityforlemmy.activities.InstanceInfoActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
@@ -46,13 +45,11 @@ import eu.toldi.infinityforlemmy.activities.PostLinkActivity;
 import eu.toldi.infinityforlemmy.activities.PostPollActivity;
 import eu.toldi.infinityforlemmy.activities.PostTextActivity;
 import eu.toldi.infinityforlemmy.activities.PostVideoActivity;
-import eu.toldi.infinityforlemmy.activities.ReportActivity;
 import eu.toldi.infinityforlemmy.activities.RulesActivity;
 import eu.toldi.infinityforlemmy.activities.SearchActivity;
 import eu.toldi.infinityforlemmy.activities.SearchResultActivity;
 import eu.toldi.infinityforlemmy.activities.SearchSubredditsResultActivity;
 import eu.toldi.infinityforlemmy.activities.SearchUsersResultActivity;
-import eu.toldi.infinityforlemmy.activities.SelectUserFlairActivity;
 import eu.toldi.infinityforlemmy.activities.SelectedSubredditsAndUsersActivity;
 import eu.toldi.infinityforlemmy.activities.SendPrivateMessageActivity;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
@@ -71,7 +68,6 @@ import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewVideoActivity;
 import eu.toldi.infinityforlemmy.activities.WebViewActivity;
-import eu.toldi.infinityforlemmy.activities.WikiActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMoreBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
@@ -217,9 +213,6 @@ public interface AppComponent {
     void inject(EditMultiRedditActivity editMultiRedditActivity);
 
     void inject(SelectedSubredditsAndUsersActivity selectedSubredditsAndUsersActivity);
-
-    void inject(ReportActivity reportActivity);
-
     void inject(ViewImgurMediaActivity viewImgurMediaActivity);
 
     void inject(ViewImgurVideoFragment viewImgurVideoFragment);
@@ -249,17 +242,11 @@ public interface AppComponent {
     void inject(SubmitCrosspostActivity submitCrosspostActivity);
 
     void inject(FullMarkdownActivity fullMarkdownActivity);
-
-    void inject(SelectUserFlairActivity selectUserFlairActivity);
-
     void inject(SecurityPreferenceFragment securityPreferenceFragment);
 
     void inject(NsfwAndSpoilerFragment nsfwAndSpoilerFragment);
 
     void inject(CustomizeBottomAppBarFragment customizeBottomAppBarFragment);
-
-    void inject(GiveAwardActivity giveAwardActivity);
-
     void inject(TranslationFragment translationFragment);
 
     void inject(FetchRandomSubredditOrPostActivity fetchRandomSubredditOrPostActivity);
@@ -293,10 +280,6 @@ public interface AppComponent {
     void inject(LockScreenActivity lockScreenActivity);
 
     void inject(PostGalleryActivity postGalleryActivity);
-
-
-    void inject(WikiActivity wikiActivity);
-
     void inject(Infinity infinity);
 
 

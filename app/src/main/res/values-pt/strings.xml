@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Pré-visualizar Tema</string>
     <string name="edit_multi_reddit_activity_label">Editar Multi-comunidade</string>
     <string name="selected_subeddits_activity_label">Comunidades selecionadas</string>
-    <string name="report_activity_label">Denunciar</string>
     <string name="view_imgur_media_activity_image_label">Imagem %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Enviar MP</string>
@@ -163,7 +162,6 @@
     <string name="no_rule">Sem regra</string>
     <string name="error_loading_rules">Erro ao carregar regras.
 \nToque para tentar novamente.</string>
-    <string name="error_loading_rules_without_retry">Erro ao Carregar Regras</string>
     <string name="search_in">Pesquisar em</string>
     <string name="all_communities">Todas as comunidades</string>
     <string name="sort_best">Melhor</string>
@@ -171,8 +169,6 @@
     <string name="sort_new">Novos</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Polémicos</string>
-    <string name="sort_relevance">Relevância</string>
-    <string name="sort_activity">Atividade</string>
     <string name="sort_old">Mais antigo</string>
     <!-- Fuzzy -->
     <string name="sort_time_hour">Hora</string>
@@ -233,7 +229,6 @@
     <string name="view_all_comments">Clique aqui para explorar todos os comentários</string>
     <string name="notification_new_messages">%1$d Mensagens Novas</string>
     <string name="label_account">Conta</string>
-    <string name="label_post">Publicação</string>
     <string name="label_preferences">Preferências</string>
     <string name="account_switched">Conta trocada. Portanto todas as outras páginas desapareceram.</string>
     <string name="settings_notification_master_title">Notificação</string>
@@ -607,14 +602,8 @@
     <string name="edit_multi_reddit">Editar Multi-comunidade</string>
     <string name="delete_multi_reddit">Eliminar Multi-comunidade</string>
     <string name="report">Denunciar</string>
-    <string name="reporting">A denunciar</string>
     <string name="report_successful">Denunciado</string>
     <string name="report_failed">Falhou ao denunciar</string>
-    <string name="report_reason_not_selected">Não selecionou uma razão</string>
-    <string name="report_reason_general_spam">Isto é \'Spam\'</string>
-    <string name="report_reason_general_copyright_issue">Contém Problemas de Direitos de Autor</string>
-    <string name="report_reason_general_child_pornography">Contém Pornografia Infantil</string>
-    <string name="report_reason_general_abusive_content">Contém Conteúdo Abusivo</string>
     <string name="subscribed_feed">Subscrito</string>
     <string name="local">Local</string>
     <string name="messages">Mensagens</string>
@@ -685,7 +674,6 @@
     <string name="settings_translation_title">Tradução</string>
     <string name="settings_credits_national_flags">Bandeiras Nacionais</string>
     <string name="settings_credits_national_flags_summary">Ícone criado por Freepik da www.flaticon.com</string>
-    <string name="copy_failed">A cópia falhou</string>
     <string name="delete_all_legacy_settings_success">A eliminação das definições antigas foi bem sucedida</string>
     <string name="downloading_media_finished">Transferido</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">A transferência falhou: não é possível aceder ao diretório de destino</string>
@@ -703,7 +691,6 @@
     <string name="refresh">Atualizar</string>
     <string name="change_sort_type">Alterar Tipo de Ordenação</string>
     <string name="change_post_layout">Alterar Visualização de Publicações</string>
-    <string name="anonymous">Anónimo</string>
     <string name="warning">Aviso</string>
     <string name="this_is_a_nsfw_community">Esta é uma comunidade 18+.</string>
     <string name="this_user_has_nsfw_content">Este utilizador tem conteúdo 18+</string>
@@ -910,11 +897,8 @@
     <string name="upload_image_failed">Incapaz de enviar a imagem</string>
     <string name="search_comments">Pesquisar Comentários</string>
     <string name="please_wait_image_is_uploading">Uma imagem ainda a ser enviada. Por favor aguarde.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Detalhes do Post</string>
     <string name="settings_secure_mode_title">Modo Seguro</string>
-    <string name="error_loading_wiki">Erro a carregar a Wiki</string>
-    <string name="no_wiki">Esta comunidade não tem wiki</string>
     <string name="about">Sobre</string>
     <string name="settings_link_handler_value_external_browser">Browser Externo</string>
     <string name="settings_link_handler_value_internal_browser">Browser interno</string>

@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">テーマをプレビュー</string>
     <string name="edit_multi_reddit_activity_label">カスタムフィードを編集</string>
     <string name="selected_subeddits_activity_label">選択したコミュニティー</string>
-    <string name="report_activity_label">通報</string>
     <string name="view_imgur_media_activity_image_label">画像 %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">動画 %1$d/%2$d</string>
     <string name="send_private_message_activity_label">個人メッセージを送信</string>
@@ -171,7 +170,6 @@
     <string name="no_rule">ルールなし</string>
     <string name="error_loading_rules">ルールをロード中にエラーが発生しました。
 \nタップでリトライします。</string>
-    <string name="error_loading_rules_without_retry">ルールをロード中にエラーが発生しました</string>
     <string name="search_in">検索範囲</string>
     <string name="all_communities">全てのSubreddit</string>
     <string name="sort_best">ベスト</string>
@@ -181,8 +179,6 @@
     <!-- There's no proper word for "controversial" in Japanese, so I've made it the phonetic translation. -->
     <!-- Fuzzy -->
     <string name="sort_controversial">論争中</string>
-    <string name="sort_relevance">関連度</string>
-    <string name="sort_activity">アクティビィティ</string>
     <!-- Fuzzy -->
     <string name="sort_old">古い</string>
     <!-- Fuzzy -->
@@ -250,7 +246,6 @@
     <string name="view_all_comments">タップして全てのコメントを表示</string>
     <string name="notification_new_messages">%1$d個の新しいメッセージ</string>
     <string name="label_account">アカウント</string>
-    <string name="label_post">投稿</string>
     <string name="label_preferences">環境設定</string>
     <string name="account_switched">アカウントを切り替えました。表示されるページが変化します。</string>
     <string name="settings_notification_master_title">通知</string>
@@ -654,14 +649,8 @@
     <string name="edit_multi_reddit">カスタムフィードを編集</string>
     <string name="delete_multi_reddit">カスタムフィードを削除</string>
     <string name="report">通報</string>
-    <string name="reporting">通報しています</string>
     <string name="report_successful">通報しました</string>
     <string name="report_failed">通報できませんでした</string>
-    <string name="report_reason_not_selected">理由を選択してください</string>
-    <string name="report_reason_general_spam">スパムである</string>
-    <string name="report_reason_general_copyright_issue">著作権侵害が含まれている</string>
-    <string name="report_reason_general_child_pornography">児童ポルノが含まれている</string>
-    <string name="report_reason_general_abusive_content">虐待的内容が含まれている</string>
     <string name="subscribed_feed">ホーム</string>
     <string name="local">人気</string>
     <string name="messages">メッセージ</string>
@@ -739,7 +728,6 @@
     <string name="settings_translation_title">翻訳</string>
     <string name="settings_credits_national_flags">国旗アイコン</string>
     <string name="settings_credits_national_flags_summary">Freepikにより作成されたアイコンを使用しています - www.flaticon.com</string>
-    <string name="copy_failed">コピーできませんでした</string>
     <string name="delete_all_legacy_settings_success">古い設定データを削除しました</string>
     <string name="downloading_media_finished">ダウンロードしました</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">ダウンロードに失敗しました (保存先のフォルダーにアクセスできません)</string>
@@ -757,7 +745,6 @@
     <string name="refresh">更新</string>
     <string name="change_sort_type">並べ替えを変更</string>
     <string name="change_post_layout">表示レイアウトを変更</string>
-    <string name="anonymous">匿名</string>
     <!-- Fuzzy -->
     <string name="warning">警告</string>
     <string name="this_is_a_nsfw_community">このSubredditはNSFWです</string>
@@ -909,7 +896,6 @@
     <string name="upload_image_failed">画像をアップロードできません</string>
     <string name="search_comments">コメントを検索</string>
     <string name="please_wait_image_is_uploading">画像はまだアップロード中です。お待ちください。</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">投稿の詳細</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">縦画面で投稿とコメントを分割する</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">横画面で投稿とコメントを分割する</string>
@@ -917,8 +903,6 @@
     <string name="settings_secure_mode_title">セキュアモード</string>
     <string name="settings_secure_mode_summary">スクリーンショットや画面録画は許可されません。アプリの履歴画面ではプレビューが表示されません。</string>
     <string name="discard_dialog_button">破棄</string>
-    <string name="error_loading_wiki">Wikiの読み込み中にエラーが発生しました</string>
-    <string name="no_wiki">このSubredditにはwikiのページがありません</string>
     <string name="action_playback_speed">再生速度</string>
     <string name="about">About</string>
     <string name="settings_loop_video_title">動画をループ再生する</string>

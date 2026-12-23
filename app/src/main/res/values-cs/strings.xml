@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Náhled motivu</string>
     <string name="edit_multi_reddit_activity_label">Upravit multireddit</string>
     <string name="selected_subeddits_activity_label">Vybrané subreddity</string>
-    <string name="report_activity_label">Nahlásit</string>
     <string name="view_imgur_media_activity_image_label">Obrázek %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Poslat SZ</string>
@@ -163,7 +162,6 @@
     <string name="no_rule">Žádná pravidla</string>
     <string name="error_loading_rules">Chyba při načítání pravidel.
 \nŤukněte pro opakování.</string>
-    <string name="error_loading_rules_without_retry">Chyba při načítání pravidel</string>
     <string name="search_in">Hledat v</string>
     <string name="all_communities">Všechny subreddity</string>
     <string name="sort_best">Aktivní</string>
@@ -171,8 +169,6 @@
     <string name="sort_new">Nové</string>
     <string name="sort_top">Nejčtenější</string>
     <string name="sort_controversial">Sporné</string>
-    <string name="sort_relevance">Relevantnost</string>
-    <string name="sort_activity">Aktivita</string>
     <string name="sort_old">Staré</string>
     <string name="sort_time_hour">Hodina</string>
     <string name="sort_time_day">Den</string>
@@ -230,7 +226,6 @@
     <string name="view_all_comments">Klikněte sem pro prohlížení všech komentářů</string>
     <string name="notification_new_messages">%1$d nových zpráv</string>
     <string name="label_account">Účet</string>
-    <string name="label_post">Příspěvek</string>
     <string name="label_preferences">Možnosti</string>
     <string name="account_switched">Účet přepnut. Všechny další stránky zmizely.</string>
     <string name="settings_notification_master_title">Oznámení</string>
@@ -615,14 +610,8 @@
     <string name="edit_multi_reddit">Upravit multireddit</string>
     <string name="delete_multi_reddit">Odstranit multireddit</string>
     <string name="report">Nahlásit</string>
-    <string name="reporting">Nahlašování</string>
     <string name="report_successful">Nahlášeno</string>
     <string name="report_failed">Nahlašování selhalo</string>
-    <string name="report_reason_not_selected">Nevybrali jste důvod</string>
-    <string name="report_reason_general_spam">Je to spam</string>
-    <string name="report_reason_general_copyright_issue">Obsahuje problém s autorskými právy</string>
-    <string name="report_reason_general_child_pornography">Obsahuje dětskou pornografii</string>
-    <string name="report_reason_general_abusive_content">Obsahuje zneužívající obsah</string>
     <string name="subscribed_feed">Odebíráno</string>
     <string name="local">Populární</string>
     <string name="messages">Zprávy</string>
@@ -693,7 +682,6 @@
     <string name="settings_translation_title">Překlad</string>
     <string name="settings_credits_national_flags">Národní vlajky</string>
     <string name="settings_credits_national_flags_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
-    <string name="copy_failed">Kopírování selhalo</string>
     <string name="delete_all_legacy_settings_success">Všechna stará nastavení úspěšně odstraněna</string>
     <string name="downloading_media_finished">Staženo</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Stahování selhalo: nelze přistupovat k cílovému adresáři</string>
@@ -711,7 +699,6 @@
     <string name="refresh">Obnovit</string>
     <string name="change_sort_type">Změnit typ řazení</string>
     <string name="change_post_layout">Změnit rozložení příspěvků</string>
-    <string name="anonymous">Anonymní</string>
     <string name="warning">Varování</string>
     <string name="this_is_a_nsfw_community">Toto je NSFW subreddit.</string>
     <string name="this_user_has_nsfw_content">Tento uživatel má NSFW obsah</string>
@@ -918,7 +905,6 @@
     <string name="upload_image_failed">Nepodařilo se nahrát obrázek</string>
     <string name="search_comments">Hledat komentáře</string>
     <string name="please_wait_image_is_uploading">Obrázek se stále nahrává. Čekejte prosím.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Podrobnosti o příspěvku</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Oddělit příspěvek a komentáře v režimu na výšku</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Oddělit příspěvek a komentáře v režimu na šířku</string>
@@ -927,8 +913,6 @@
     <string name="settings_secure_mode_title">Bezpečný režim</string>
     <string name="settings_secure_mode_summary">Snímání obrazovky a nahrávání videí není povoleno. Žádný náhled na obrazovce posledních aplikací.</string>
     <string name="discard_dialog_button">Zrušit</string>
-    <string name="error_loading_wiki">Chyba při načítání wiki</string>
-    <string name="no_wiki">Tento subreddit nemá žádnou wiki stránku</string>
     <string name="action_playback_speed">Rychlost přehrávání</string>
     <string name="about">O aplikaci</string>
     <string name="settings_link_handler_title">Chování odkazů</string>

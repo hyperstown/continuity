@@ -24,7 +24,6 @@
     <string name="theme_preview_activity_label">Thema-Vorschau</string>
     <string name="edit_multi_reddit_activity_label">Multicommunity bearbeiten</string>
     <string name="selected_subeddits_activity_label">Ausgewählte Communities</string>
-    <string name="report_activity_label">Melden</string>
     <string name="view_imgur_media_activity_image_label">Bild %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">PN senden</string>
@@ -164,7 +163,6 @@
     <string name="no_rule">Keine Regel</string>
     <string name="error_loading_rules">Fehler beim Laden der Regeln.
 \nTippen für Neuversuch.</string>
-    <string name="error_loading_rules_without_retry">Fehler beim Laden der Regeln</string>
     <string name="search_in">Suchen in</string>
     <string name="all_communities">Alle Subreddits</string>
     <string name="sort_best">Aktiv</string>
@@ -172,8 +170,6 @@
     <string name="sort_new">Neu</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Kontrovers</string>
-    <string name="sort_relevance">Relevanz</string>
-    <string name="sort_activity">Aktivität</string>
     <!-- Not sure what's meant here. -->
     <string name="sort_old">Alt</string>
     <string name="sort_time_hour">Stunde</string>
@@ -238,7 +234,6 @@
     <string name="view_all_comments">Hier klicken, um alle Kommentare anzuzeigen</string>
     <string name="notification_new_messages">%1$d neue Nachrichten</string>
     <string name="label_account">Konto</string>
-    <string name="label_post">Beitrag</string>
     <string name="label_preferences">Präferenzen</string>
     <string name="account_switched">Konto gewechselt. Alle anderen Seiten sind verschwunden.</string>
     <string name="settings_notification_master_title">Benachrichtigung</string>
@@ -642,14 +637,8 @@
     <string name="edit_multi_reddit">Multicommunity bearbeiten</string>
     <string name="delete_multi_reddit">Multicommunity löschen</string>
     <string name="report">Melden</string>
-    <string name="reporting">Melde</string>
     <string name="report_successful">Gemeldet</string>
     <string name="report_failed">Meldung fehlgeschlagen</string>
-    <string name="report_reason_not_selected">Du hast keinen Grund ausgewählt</string>
-    <string name="report_reason_general_spam">Es ist Spam</string>
-    <string name="report_reason_general_copyright_issue">Es enthält urheberrechtlich geschütztes Material</string>
-    <string name="report_reason_general_child_pornography">Es enthält Kinderpornografie</string>
-    <string name="report_reason_general_abusive_content">Es enthält gewalttätiges Material</string>
     <string name="subscribed_feed">Abonniert</string>
     <string name="local">Lokal</string>
     <string name="messages">Nachrichten</string>
@@ -726,7 +715,6 @@
     <string name="settings_translation_title">Übersetzung</string>
     <string name="settings_credits_national_flags">Nationalflaggen</string>
     <string name="settings_credits_national_flags_summary">Symbol erstellt von Freepik von www.freepik.com</string>
-    <string name="copy_failed">Kopieren fehlgeschlagen</string>
     <string name="delete_all_legacy_settings_success">Alle Legacy-Einstellungen wurden erfolgreich gelöscht</string>
     <string name="downloading_media_finished">Heruntergeladen</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Herunterladen fehlgeschlagen: Kann nicht auf Downloadpfad zugreifen</string>
@@ -744,7 +732,6 @@
     <string name="refresh">Aktualisieren</string>
     <string name="change_sort_type">Sortiertyp ändern</string>
     <string name="change_post_layout">Beitragslayout ändern</string>
-    <string name="anonymous">Anonym</string>
     <!-- Fuzzy -->
     <string name="warning">Warnung</string>
     <string name="this_is_a_nsfw_community">Dies ist ein NSFW-Subreddit.</string>
@@ -962,7 +949,6 @@
     <string name="search_comments">Kommentare durchsuchen</string>
     <string name="please_wait_image_is_uploading">Ein Bild wird noch hochgeladen. Bitte warten Sie.</string>
     <!-- Fuzzy -->
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Post Informationen</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Post und Kommentare im Hochformat trennen</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Post und Kommentare im Querformat trennen</string>
@@ -971,8 +957,6 @@
     <string name="settings_secure_mode_title">Sicherer Modus</string>
     <string name="settings_secure_mode_summary">Bildschirmaufnahmen und -aufzeichnungen sind nicht erlaubt. In der Appübersicht wird keine Voransicht gezeigt.</string>
     <string name="discard_dialog_button">Verwerfen</string>
-    <string name="error_loading_wiki">Fehler beim Laden des Wiki</string>
-    <string name="no_wiki">Dieser Subreddit hat keine Wiki-Seite</string>
     <string name="action_playback_speed">Abspielgeschwindigkeit</string>
     <string name="about">Über</string>
     <string name="settings_link_handler_title">Link Handler</string>

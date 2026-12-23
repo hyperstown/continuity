@@ -24,7 +24,6 @@
     <string name="theme_preview_activity_label">Previsualizar tema</string>
     <string name="edit_multi_reddit_activity_label">Editar multireddit</string>
     <string name="selected_subeddits_activity_label">Subreddits seleccionados</string>
-    <string name="report_activity_label">Reportar</string>
     <string name="view_imgur_media_activity_image_label">Imagen %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Enviar MP</string>
@@ -166,7 +165,6 @@
     <string name="no_rule">Sin regla</string>
     <string name="error_loading_rules">Error al cargar las reglas.
 \nToca para reintentar.</string>
-    <string name="error_loading_rules_without_retry">Error al cargar las reglas</string>
     <string name="search_in">Buscar en</string>
     <string name="all_communities">Todos los subreddits</string>
     <string name="sort_best">Lo mejor</string>
@@ -174,8 +172,6 @@
     <string name="sort_new">Nuevo</string>
     <string name="sort_top">Lo más alto</string>
     <string name="sort_controversial">Polémico</string>
-    <string name="sort_relevance">Relevante</string>
-    <string name="sort_activity">Actividad</string>
     <string name="sort_old">Viejo</string>
     <string name="sort_time_hour">Hora</string>
     <string name="sort_time_day">Día</string>
@@ -239,7 +235,6 @@
 Premio means prize, so it's better suited the first word instead of the second one -->
     <string name="notification_new_messages">%1$d Nuevos mensajes</string>
     <string name="label_account">Cuenta</string>
-    <string name="label_post">Publicación</string>
     <string name="label_preferences">Preferencias</string>
     <string name="account_switched">Cuenta cambiada. Las demás páginas han desaparecido.</string>
     <string name="settings_notification_master_title">Notificación</string>
@@ -635,14 +630,8 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="edit_multi_reddit">Editar multireddit</string>
     <string name="delete_multi_reddit">Borrar multireddit</string>
     <string name="report">Reportar</string>
-    <string name="reporting">Reportando</string>
     <string name="report_successful">Reportado</string>
     <string name="report_failed">No fue posible reportar</string>
-    <string name="report_reason_not_selected">No has seleccionado un motivo</string>
-    <string name="report_reason_general_spam">Es spam</string>
-    <string name="report_reason_general_copyright_issue">Contiene Copyright</string>
-    <string name="report_reason_general_child_pornography">Contiene pornografía infantil</string>
-    <string name="report_reason_general_abusive_content">Contiene contenido abusivo</string>
     <string name="subscribed_feed">Inicio</string>
     <string name="local">Popular</string>
     <string name="messages">Mensajes</string>
@@ -713,7 +702,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="settings_translation_title">Traducción</string>
     <string name="settings_credits_national_flags">Banderas nacionales</string>
     <string name="settings_credits_national_flags_summary">Ícono hecho por Freepik desde www.flaticon.com</string>
-    <string name="copy_failed">Copia fallida</string>
     <string name="delete_all_legacy_settings_success">Se han borrado todos los ajustes heredados</string>
     <string name="downloading_media_finished">Descargado</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Descarga fallida: directorio de destino inaccesible</string>
@@ -731,7 +719,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="refresh">Actualizar</string>
     <string name="change_sort_type">Cambiar orden</string>
     <string name="change_post_layout">Cambiar diseño</string>
-    <string name="anonymous">Anónimo</string>
     <!-- Código: %1$d/
 Mensaje: %2$s
 
@@ -946,7 +933,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="upload_image_failed">No es posible subir la imagen</string>
     <string name="search_comments">Buscar comentarios</string>
     <string name="please_wait_image_is_uploading">Aún se está cargando una imagen. Espere por favor.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Detalles</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separar publicación y comentarios en modo vertical</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separar publicación y comentarios en modo horizontal</string>
@@ -955,8 +941,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_secure_mode_title">Modo seguro</string>
     <string name="settings_secure_mode_summary">Las capturas de pantalla y de vídeo no están permitidas. No habrá vista previa en la pantalla de aplicación reciente.</string>
     <string name="discard_dialog_button">Descartar</string>
-    <string name="error_loading_wiki">Error al cargar la wiki</string>
-    <string name="no_wiki">Este subreddit no tiene página de wiki</string>
     <string name="action_playback_speed">Velocidad de reproducción</string>
     <string name="about">Acerca de</string>
     <string name="settings_link_handler_title">Controlador de enlaces</string>

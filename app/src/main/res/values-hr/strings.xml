@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Pregled teme</string>
     <string name="edit_multi_reddit_activity_label">Uredi multireddit</string>
     <string name="selected_subeddits_activity_label">Odaberi podreddite</string>
-    <string name="report_activity_label">Prijavi</string>
     <string name="view_imgur_media_activity_image_label">Slika %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Videozapis %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Pošalji poruku</string>
@@ -166,7 +165,6 @@
     <string name="no_rule">Nema pravila</string>
     <string name="error_loading_rules">Pogreška pri učitavanju pravila.
 \nDodirnite za ponovni pokušaj.</string>
-    <string name="error_loading_rules_without_retry">Pogreška pri učitavanju pravila</string>
     <string name="search_in">Pretraži u</string>
     <string name="all_communities">Svi podredditi</string>
     <string name="sort_best">Najbolje</string>
@@ -174,8 +172,6 @@
     <string name="sort_new">Novo</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Kontroverzno</string>
-    <string name="sort_relevance">Značaj</string>
-    <string name="sort_activity">Aktivnost</string>
     <string name="sort_old">Staro</string>
     <string name="sort_time_hour">Sat</string>
     <string name="sort_time_day">Dan</string>
@@ -240,7 +236,6 @@
     <string name="view_all_comments">Dodirnite ovdje da biste vidjeli sve komentare</string>
     <string name="notification_new_messages">%1$d Nove/ih poruke/a</string>
     <string name="label_account">Račun</string>
-    <string name="label_post">Objava</string>
     <string name="label_preferences">Preference</string>
     <string name="account_switched">Račun prebačen. Sve druge stranice su zatvorene.</string>
     <string name="settings_notification_master_title">Obavijest</string>
@@ -635,14 +630,8 @@
     <string name="edit_multi_reddit">Uredi Multireddit</string>
     <string name="delete_multi_reddit">Obriši Multireddit</string>
     <string name="report">Prijavi</string>
-    <string name="reporting">Prijavljivanje</string>
     <string name="report_successful">Prijavljeno</string>
     <string name="report_failed">Prijava nije uspjela</string>
-    <string name="report_reason_not_selected">Niste odabrali razlog</string>
-    <string name="report_reason_general_spam">Spam</string>
-    <string name="report_reason_general_copyright_issue">Sadrži povredu autorskih prava</string>
-    <string name="report_reason_general_child_pornography">Sadrži dječju pornografiju</string>
-    <string name="report_reason_general_abusive_content">Sadrži uvredljiv sadržaj</string>
     <string name="subscribed_feed">Naslovnica</string>
     <string name="local">Popularno</string>
     <string name="messages">Poruke</string>
@@ -717,7 +706,6 @@
     <string name="settings_translation_title">Prijevod</string>
     <string name="settings_credits_national_flags">Zastave država</string>
     <string name="settings_credits_national_flags_summary">Ikonu napravio Freepik na www.flaticon.com</string>
-    <string name="copy_failed">Koprianje nije uspjelo</string>
     <string name="delete_all_legacy_settings_success">Brisanje svih nasljeđenih postavki uspješno</string>
     <string name="downloading_media_finished">Preuzeto</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Preuzimanje neuspješno:nije moguće pristupiti odredišnom direktoriju</string>
@@ -735,7 +723,6 @@
     <string name="refresh">Osvježi</string>
     <string name="change_sort_type">Promijeni tip redosljeda</string>
     <string name="change_post_layout">Promjeni raspored objava</string>
-    <string name="anonymous">Anonimno</string>
     <!-- Fuzzy -->
     <string name="warning">Upozorenje</string>
     <string name="this_is_a_nsfw_community">Ovo je NSFW podreddit.</string>

@@ -99,11 +99,6 @@
             android:theme="@style/AppTheme.Slidable"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.WikiActivity"
-            android:label="@string/wiki_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
-        <activity
             android:name=".activities.PostGalleryActivity"
             android:label="@string/post_gallery_activity_label"
             android:parentActivityName=".activities.MainActivity"
@@ -153,10 +148,6 @@
             android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
-            android:name=".activities.SelectUserFlairActivity"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
-        <activity
             android:name=".activities.FullMarkdownActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
@@ -201,11 +192,6 @@
             android:configChanges="orientation|screenSize|layoutDirection"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Draggable" />
-        <activity
-            android:name=".activities.ReportActivity"
-            android:label="@string/report_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
         <activity
             android:name=".activities.SelectedSubredditsAndUsersActivity"
             android:label="@string/selected_subeddits_activity_label"

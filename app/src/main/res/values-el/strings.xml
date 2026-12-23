@@ -20,7 +20,6 @@
     <string name="theme_preview_activity_label">Προεπισκόπηση Θέματος</string>
     <string name="edit_multi_reddit_activity_label">Επεξεργασία Πολυκοινότητας</string>
     <string name="selected_subeddits_activity_label">Επιλεγμένες Κοινότητες</string>
-    <string name="report_activity_label">"Αναφορά"</string>
     <string name="view_imgur_media_activity_image_label">"Εικόνα %1$d/%2$d"</string>
     <string name="view_imgur_media_activity_video_label">"Βίντεο %1$d/%2$d"</string>
     <string name="send_private_message_activity_label">Αποστολή ΠΜ</string>
@@ -152,15 +151,12 @@
     <string name="no_rule">"Χωρίς κανόνες"</string>
     <string name="error_loading_rules">Σφάλμα φόρτωσης κανόνων.
 \nΠάτα για να δοκιμάσεις ξανά.</string>
-    <string name="error_loading_rules_without_retry">Σφάλμα Φόρτωσης Κανόνων</string>
     <string name="search_in">"Αναζήτηση σε"</string>
     <string name="sort_best">Ενεργό</string>
     <string name="sort_hot">Σε τάση</string>
     <string name="sort_new">Νέα</string>
     <string name="sort_top">"Κορυφαία"</string>
     <string name="sort_controversial">"Αμφιλεγόμενα"</string>
-    <string name="sort_relevance">"Σχετικότητα"</string>
-    <string name="sort_activity">"Δραστηριότητα"</string>
     <string name="sort_old">"Παλαιότητα"</string>
     <string name="sort_time_hour">"Ώρα"</string>
     <string name="sort_time_day">Ημέρα</string>
@@ -217,7 +213,6 @@
     <string name="view_all_comments">Κάνε κλικ εδώ για να περιηγηθείς σε όλα τα σχόλια</string>
     <string name="notification_new_messages">"%1$d Νέα Μηνύματα"</string>
     <string name="label_account">"Λογαριασμός"</string>
-    <string name="label_post">"Ανάρτηση"</string>
     <string name="label_preferences">"Προτιμήσεις"</string>
     <string name="account_switched">Άλλαξε ο λογαριασμός. Όλες οι άλλες σελίδες χάθηκαν.</string>
     <string name="settings_notification_master_title">"Ειδοποίηση"</string>
@@ -595,14 +590,8 @@
     <string name="edit_multi_reddit">Επεξεργασία Πολυκοινότητας</string>
     <string name="delete_multi_reddit">Διαγραφή Πολυκοινότητας</string>
     <string name="report">"Αναφορά"</string>
-    <string name="reporting">"Αναφέρεται"</string>
     <string name="report_successful">"Αναφέρθηκε"</string>
     <string name="report_failed">"Η αναφορά απέτυχε"</string>
-    <string name="report_reason_not_selected">Δεν έχεις επιλέξει λόγο</string>
-    <string name="report_reason_general_spam">"Είναι Ανεπιθύμητο"</string>
-    <string name="report_reason_general_copyright_issue">"Περιέχει πρόβλημα Πνευματικών Δικαιωμάτων"</string>
-    <string name="report_reason_general_child_pornography">"Περιέχει Παιδική Πορνογραφία"</string>
-    <string name="report_reason_general_abusive_content">"Περιέχει Υβριστικό Περιεχόμενο"</string>
     <string name="messages">"Μηνύματα"</string>
     <string name="message">"Μήνυμα"</string>
     <string name="fetch_redgifs_video_failed">"Η ανάκτηση του βίντεο Redgifs απέτυχε"</string>
@@ -671,7 +660,6 @@
     <string name="settings_translation_title">"Μετάφραση"</string>
     <string name="settings_credits_national_flags">"Εθνικές Σημαίες"</string>
     <string name="settings_credits_national_flags_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
-    <string name="copy_failed">"Η αντιγραφή απέτυχε"</string>
     <string name="delete_all_legacy_settings_success">"Διαγραφή όλων των απαρχαιωμένων ρυθμίσεων με επιτυχία"</string>
     <string name="downloading_media_finished">"Έγινε λήψη"</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">"Η λήψη απέτυχε: δεν είναι δυνατή η πρόσβαση της διεύθυνσης προορισμού"</string>
@@ -689,7 +677,6 @@
     <string name="refresh">"Ανανέωση"</string>
     <string name="change_sort_type">Αλλαγή Τύπου Ταξινόμησης</string>
     <string name="change_post_layout">"Αλλαγή Διάταξης Ανάρτησης"</string>
-    <string name="anonymous">"Ανώνυμος"</string>
     <string name="warning">"Προειδοποίηση"</string>
     <string name="this_user_has_nsfw_content">"Αυτός ο χρήστης έχει περιεχόμενο NSFW"</string>
     <string name="dismiss">"Απόρριψη"</string>
@@ -876,7 +863,6 @@
     <string name="upload_image_failed">Αδυναμία μεταμόρφωσης εικόνας</string>
     <string name="search_comments">"Αναζήτηση Σχολίων"</string>
     <string name="please_wait_image_is_uploading">Μια εικόνα μεταμορφώνεται ακόμα. Παρακαλώ περίμενε.</string>
-    <string name="wiki_activity_label">"Βίκι"</string>
     <string name="settings_post_details_title">"Πληροφορίες Ανάρτησης"</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">"Διαχωρισμός Αναρτήσεων Και Σχολίων σε Οριζόντιο Προσανατολισμό"</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">"Διαχωρισμός Αναρτήσεων Και Σχολίων σε Κάθετο Προσανατολισμό"</string>
@@ -885,8 +871,6 @@
     <string name="settings_secure_mode_title">"Ασφαλής Λειτουργία"</string>
     <string name="settings_secure_mode_summary">"Στιγμιότυπο και καταγραφή οθόνης δεν επιτρέπονται. Δεν γίνεται προεπισκόπηση στην οθόνη πρόσφατων εφαρμογών."</string>
     <string name="discard_dialog_button">"Απόρριψη"</string>
-    <string name="error_loading_wiki">Αδυναμία φόρτωσης βίκι</string>
-    <string name="no_wiki">Αυτό η κοινότητα δεν έχει σελίδα βίκι</string>
     <string name="action_playback_speed">"Ταχύτητα Αναπαραγωγής"</string>
     <string name="about">"Σχετικά"</string>
     <string name="settings_link_handler_title">"Διαχειριστής Συνδέσμου"</string>

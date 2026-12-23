@@ -20,7 +20,6 @@
     <string name="theme_preview_activity_label">"தோற்றம் முன்னோட்டம்"</string>
     <string name="edit_multi_reddit_activity_label">"பல்ரெட்டிட்டைத் திருத்து"</string>
     <string name="selected_subeddits_activity_label">"தேர்ந்த துணைரெட்டிட்கள்"</string>
-    <string name="report_activity_label">"புகாரளி"</string>
 
     <!-- Fuzzy -->
     <string name="view_imgur_media_activity_image_label">"படம் %1$d/%2$d"</string>
@@ -166,15 +165,12 @@
     <string name="no_rule">"விதி இல்லை"</string>
     <string name="error_loading_rules">"விதிகளை ஏற்றுவதில் பிழை.
 மீண்டும் முயல தட்டுக."</string>
-    <string name="error_loading_rules_without_retry">"விதிகளை ஏற்றுவதில் பிழை"</string>
     <string name="search_in">"இதில் தேடு"</string>
     <string name="sort_best">"சிறந்த"</string>
     <string name="sort_hot">"சூடான"</string>
     <string name="sort_new">"புதிய"</string>
     <string name="sort_top">"முன்னணி"</string>
     <string name="sort_controversial">"சர்ச்சைக்குரிய"</string>
-    <string name="sort_relevance">"ஏற்புடைய"</string>
-    <string name="sort_activity">"செயல்பாடு"</string>
     <string name="sort_old">"பழைய"</string>
     <string name="sort_time_hour">"மணிநேரம்"</string>
     <string name="sort_time_day">"நாள்"</string>
@@ -233,7 +229,6 @@
     <!-- Fuzzy -->
     <string name="notification_new_messages">"%1$d புதிய தகவல்கள்"</string>
     <string name="label_account">"கணக்கு"</string>
-    <string name="label_post">"இடுகை"</string>
     <string name="label_preferences">"விருப்பத்தேர்வுகள்"</string>
     <string name="account_switched">"கணக்கு நிலைமாறியது. ஆக மற்றவெல்லா பக்கங்களும் சென்றது."</string>
     <string name="settings_notification_master_title">"அறிவிப்பு"</string>
@@ -456,14 +451,8 @@
 
     <!-- Fuzzy -->
     <string name="report">"புகாரளி"</string>
-    <string name="reporting">"புகாரளிக்கிறது"</string>
     <string name="report_successful">"புகாரளிக்கப்பட்டது"</string>
     <string name="report_failed">"புகார் தோல்வி"</string>
-    <string name="report_reason_not_selected">"நீ காரணத்தைத் தேர்ந்தெடுக்கவில்லை"</string>
-    <string name="report_reason_general_spam">"வீண் ஆனது"</string>
-    <string name="report_reason_general_copyright_issue">"பதிப்புரிமைச் சிக்கல் கொண்டுள்ளது"</string>
-    <string name="report_reason_general_child_pornography">"சிறார் ஆபாசவியல் கொண்டுள்ளது"</string>
-    <string name="report_reason_general_abusive_content">"வன்கொடுமை உள்ளடக்கம் கொண்டுள்ளது"</string>
     <string name="messages">"தகவல்கள்"</string>
     <string name="message">"தகவல்"</string>
     <string name="error_fetching_imgur_media">"படங்களை ஏற்ற முடியவில்லை"</string>
@@ -518,7 +507,6 @@
     <string name="refresh">"புத்துணர்வூட்டு"</string>
     <string name="change_sort_type">"வகைப்படுத்தல் வகையை மாற்று"</string>
     <string name="change_post_layout">"இடுகை தளவமைப்பை மாற்று"</string>
-    <string name="anonymous">"அநாமதேய"</string>
     <string name="warning">"எச்சரிக்கை"</string>
     <string name="this_user_has_nsfw_content">"இப்பயனர் NSFW உள்ளடக்கம் கொண்டுள்ளார்"</string>
     <string name="dismiss">"நிராகரி"</string>
@@ -616,12 +604,9 @@
     <string name="upload_image_failed">"படத்தைப் பதிவேற்றவியலா"</string>
     <string name="search_comments">"கருத்துகளைத் தேடு"</string>
     <string name="please_wait_image_is_uploading">"ஒரு படம் இன்னும் பதிவேறுகிறது. காத்திருக்கவும்."</string>
-    <string name="wiki_activity_label">"விக்கி"</string>
     <string name="settings_post_details_title">"இடுகை விவரங்கள்"</string>
     <string name="settings_secure_mode_title">"பாதுகாப்பான பயன்முறை"</string>
     <string name="discard_dialog_button">"கைவிடு"</string>
-    <string name="error_loading_wiki">"விக்கியை ஏற்றுவதில் பிழை"</string>
-    <string name="no_wiki">"இத்துனைரெட்டிட்டுக்கு விக்கி பக்கம் இல்லை"</string>
     <string name="about">"பற்றி"</string>
     <string name="settings_open_navigation_drawer">"வழிசெலுத்தல் அலமாரியைத் திற"</string>
     <string name="settings_app_lock_title">"செயலி பூட்டு"</string>

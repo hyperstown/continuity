@@ -25,7 +25,6 @@
     <string name="theme_preview_activity_label">Prévisualiser le thème</string>
     <string name="edit_multi_reddit_activity_label">Modifier la multi-communauté</string>
     <string name="selected_subeddits_activity_label">Communautés sélectionnées</string>
-    <string name="report_activity_label">Signaler</string>
     <string name="view_imgur_media_activity_image_label">Image %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Vidéo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Envoyer un MP</string>
@@ -171,7 +170,6 @@
     <string name="no_rule">Aucune règle</string>
     <string name="error_loading_rules">Erreur de chargement des règles.
 \nAppuyez pour réessayer.</string>
-    <string name="error_loading_rules_without_retry">Erreur de chargement des règles</string>
     <string name="search_in">Rechercher dans</string>
     <string name="all_communities">toutes les communautés</string>
     <string name="sort_best">À la Une</string>
@@ -180,8 +178,6 @@
     <!-- Fuzzy -->
     <string name="sort_top">Le meilleur</string>
     <string name="sort_controversial">Controversé</string>
-    <string name="sort_relevance">Pertinence</string>
-    <string name="sort_activity">Activité</string>
     <!-- Fuzzy -->
     <string name="sort_old">Ancien</string>
     <string name="sort_time_hour">heure</string>
@@ -251,7 +247,6 @@
     <string name="view_all_comments">Appuyez ici pour parcourir tous les commentaires</string>
     <string name="notification_new_messages">%1$d nouveau(x) message(s)</string>
     <string name="label_account">Compte</string>
-    <string name="label_post">post</string>
     <string name="label_preferences">Préférence</string>
     <string name="account_switched">Le compte a été changé, toutes les autres pages ont disparu.</string>
     <string name="settings_notification_master_title">Notification</string>
@@ -666,14 +661,8 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="delete_multi_reddit">Supprimer la multi-communauté</string>
     <string name="report">Signaler</string>
     <!-- Not sure about the tense.. -->
-    <string name="reporting">Signalement en cours</string>
     <string name="report_successful">Signalé</string>
     <string name="report_failed">Signalement échoué</string>
-    <string name="report_reason_not_selected">Vous n\'avez pas sélectionné de raison de signaler</string>
-    <string name="report_reason_general_spam">C\'est du spam</string>
-    <string name="report_reason_general_copyright_issue">Ça contient des problèmes de droits d\'auteur</string>
-    <string name="report_reason_general_child_pornography">Ça contient de la pédopornographie</string>
-    <string name="report_reason_general_abusive_content">Ça contient du contenu abusif</string>
     <string name="subscribed_feed">Suivi</string>
     <string name="local">Local</string>
     <string name="messages">Messages</string>
@@ -748,7 +737,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_translation_title">Traduction</string>
     <string name="settings_credits_national_flags">Drapeaux nationaux</string>
     <string name="settings_credits_national_flags_summary">Icône réalisée par Freepik de www.flaticon.com</string>
-    <string name="copy_failed">Échec de la copie</string>
     <string name="delete_all_legacy_settings_success">Suppression des anciens paramètres avec succès</string>
     <string name="downloading_media_finished">Téléchargé</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Échec du téléchargement : impossible d’accéder au répertoire de destination</string>
@@ -766,7 +754,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="refresh">Rafraîchir</string>
     <string name="change_sort_type">Changer l\'ordre de tri</string>
     <string name="change_post_layout">Changer la disposition des posts</string>
-    <string name="anonymous">Anonyme</string>
     <!-- Fuzzy -->
     <string name="warning">Avertissement</string>
     <string name="this_is_a_nsfw_community">Cette communauté est NSFW.</string>
@@ -948,7 +935,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="upload_image_failed">Impossible de téléverser l\'image</string>
     <string name="search_comments">Chercher des commentaires</string>
     <string name="please_wait_image_is_uploading">Une image est toujours en train d\'être téléversée. Merci d\'attendre.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Détails du post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Séparez le post et les commentaires en mode portrait</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Séparez le post et les commentaires en mode paysage</string>
@@ -956,8 +942,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_secure_mode_title">Mode sécurisé</string>
     <string name="settings_secure_mode_summary">Les captures d\'écran et les enregistrements vidéo ne sont pas autorisés. Aucun aperçu dans l\'écran de l\'application récente.</string>
     <string name="discard_dialog_button">Jeter</string>
-    <string name="error_loading_wiki">Erreur de chargement du wiki</string>
-    <string name="no_wiki">Ce communauté n\'a pas de page wiki</string>
     <string name="about">À propos de</string>
     <string name="action_create_github_issue">Créer un ticket GitHub</string>
     <string name="settings_credits_love_animation_title">Animation Cœur</string>

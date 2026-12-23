@@ -20,7 +20,6 @@
     <string name="theme_preview_activity_label">"테마 미리보기"</string>
     <string name="edit_multi_reddit_activity_label">"멀티레딧 편집"</string>
     <string name="selected_subeddits_activity_label">"선택된 서브레딧"</string>
-    <string name="report_activity_label">"신고"</string>
 
     <!-- Fuzzy -->
     <string name="view_imgur_media_activity_image_label">"사진 %1$d/%2$d"</string>
@@ -171,15 +170,12 @@
     <string name="no_rule">"규칙 없음"</string>
     <string name="error_loading_rules">"규칙을 로드하는데 오류가 발생했습니다.
 재시도하려면 탭하세요."</string>
-    <string name="error_loading_rules_without_retry">"규칙을 로드하는데 오류가 발생했습니다"</string>
     <string name="search_in">"여기에서 검색"</string>
     <string name="sort_best">"최고"</string>
     <string name="sort_hot">"인기"</string>
     <string name="sort_new">"신규"</string>
     <string name="sort_top">"톱"</string>
     <string name="sort_controversial">"논쟁성"</string>
-    <string name="sort_relevance">"관련성"</string>
-    <string name="sort_activity">"활성"</string>
     <string name="sort_old">"예전"</string>
     <string name="sort_time_hour">"시간"</string>
     <string name="sort_time_day">"일"</string>
@@ -240,7 +236,6 @@
     <!-- Fuzzy -->
     <string name="notification_new_messages">"%1$d 개의 새 메세지"</string>
     <string name="label_account">"계정"</string>
-    <string name="label_post">"게시"</string>
     <string name="label_preferences">"설정"</string>
     <string name="account_switched">"계정이 변경되었습니다. 다른 모든 페이지가 제거되었습니다."</string>
     <string name="settings_notification_master_title">"알림"</string>

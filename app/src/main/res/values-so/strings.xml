@@ -22,7 +22,6 @@
     <string name="customize_theme_activity_create_theme_label">Samee Nashqad</string>
     <string name="edit_multi_reddit_activity_label">Tifatir Reddit-badane</string>
     <string name="selected_subeddits_activity_label">Qaybaha Ladoortay</string>
-    <string name="report_activity_label">Wari</string>
     <string name="view_imgur_media_activity_image_label">Sawirka %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Muuqaalka %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Dir farriin gaar ah</string>

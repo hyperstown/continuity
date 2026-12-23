@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Podgląd motywu</string>
     <string name="edit_multi_reddit_activity_label">Edytuj multireddit</string>
     <string name="selected_subeddits_activity_label">Zaznaczone subreddity</string>
-    <string name="report_activity_label">Zgłoś</string>
     <string name="view_imgur_media_activity_image_label">Obraz %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Film %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Wyślij wiadomość prywatną</string>
@@ -162,7 +161,6 @@
     <string name="no_rule">Brak zasad</string>
     <string name="error_loading_rules">Wystąpił błąd podczas ładowania zasad.
 \nNaciśnij, aby spróbować ponownie.</string>
-    <string name="error_loading_rules_without_retry">Wystąpił błąd podczas ładowania zasad</string>
     <string name="search_in">Szukaj w</string>
     <string name="all_communities">Wszystkie subreddity</string>
     <string name="sort_best">Najlepsze</string>
@@ -170,8 +168,6 @@
     <string name="sort_new">Nowe</string>
     <string name="sort_top">Najpopularniejsze</string>
     <string name="sort_controversial">Kontrowersyjne</string>
-    <string name="sort_relevance">Najbardziej istotne</string>
-    <string name="sort_activity">Aktywność</string>
     <string name="sort_old">Stare</string>
     <string name="sort_time_hour">Godzina</string>
     <string name="sort_time_day">Dzień</string>
@@ -228,7 +224,6 @@
     <string name="view_all_comments">Naciśnij tutaj aby przeglądać wszystkie komentarze</string>
     <string name="notification_new_messages">%1$d nowych wiadomości</string>
     <string name="label_account">Konto</string>
-    <string name="label_post">Post</string>
     <string name="label_preferences">Preferencje</string>
     <string name="account_switched">Konto zostało zmienione. Więc wszystkie inne strony zniknęły.</string>
     <string name="settings_notification_master_title">Powiadomienie</string>
@@ -618,14 +613,8 @@
     <string name="edit_multi_reddit">Edytuj multireddit</string>
     <string name="delete_multi_reddit">Usuń Multireddit</string>
     <string name="report">Zgłoś</string>
-    <string name="reporting">Zagłaszanie</string>
     <string name="report_successful">Zgłoszono</string>
     <string name="report_failed">Zgłaszanie nie powiodło się</string>
-    <string name="report_reason_not_selected">Nie wybrałeś powodu</string>
-    <string name="report_reason_general_spam">To jest spam</string>
-    <string name="report_reason_general_copyright_issue">Zawiera kwestię dotyczącą praw autorskich</string>
-    <string name="report_reason_general_child_pornography">Zawiera pornografię dziecięcą</string>
-    <string name="report_reason_general_abusive_content">Zawiera obraźliwe treści</string>
     <string name="subscribed_feed">Strona główna</string>
     <string name="local">Popularne</string>
     <string name="messages">Wiadomości</string>
@@ -699,7 +688,6 @@
     <string name="settings_translation_title">Tłumaczenie</string>
     <string name="settings_credits_national_flags">Flagi narodowe</string>
     <string name="settings_credits_national_flags_summary">Icon made by Freepik from www.flaticon.com</string>
-    <string name="copy_failed">Kopiowanie nie powiodło się</string>
     <string name="delete_all_legacy_settings_success">Usunięto wszystkie starsze ustawienia</string>
     <string name="downloading_media_finished">Pobrano</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Pobieranie nie powiodło się: nie można uzyskać dostępu do katalogu docelowego</string>
@@ -717,7 +705,6 @@
     <string name="refresh">Odśwież</string>
     <string name="change_sort_type">Zmień typ sortowania</string>
     <string name="change_post_layout">Zmień układ postów</string>
-    <string name="anonymous">Anonim</string>
     <!-- Fuzzy -->
     <string name="warning">Ostrzeżenie</string>
     <string name="this_is_a_nsfw_community">To jest subreddit NSFW.</string>
@@ -888,14 +875,11 @@
     <string name="upload_image_failed">Błąd przesyłania obrazu</string>
     <string name="search_comments">Szukaj w komentarzach</string>
     <string name="please_wait_image_is_uploading">Obraz jest wciąż przesyłany. Proszę czekać.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Informacje o poście</string>
     <string name="settings_separate_post_and_comments_summary">Autoodtwarzanie filmu będzie wyłączone na stronie informacji o poście</string>
     <string name="settings_secure_mode_title">Tryb Bezpieczny</string>
     <string name="settings_secure_mode_summary">Nagrywanie i zrzuty ekranu nie są dozwolone. Brak podglądu w Ostatnich aplikacjach.</string>
     <string name="discard_dialog_button">Anuluj</string>
-    <string name="error_loading_wiki">Błąd ładowania wiki</string>
-    <string name="no_wiki">Ten subreddit nie ma strony wiki</string>
     <string name="action_playback_speed">Prędkość odtwarzania</string>
     <string name="about">O nas</string>
     <string name="settings_open_navigation_drawer">Otwórz pasek nawigacji</string>

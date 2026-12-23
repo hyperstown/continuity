@@ -24,7 +24,6 @@
     <string name="edit_multi_reddit_activity_label">Изменить мультисообщество</string>
     <!-- This is a duplicate, and I forgot to add another "д" -->
     <string name="selected_subeddits_activity_label">Выбранные сообщества</string>
-    <string name="report_activity_label">Пожаловаться</string>
     <!-- Idk what this is supposed to be in english -->
     <string name="view_imgur_media_activity_image_label">Изображение %1$d/%2$d</string>
     <!-- Idk what this is supposed to mean. -->
@@ -166,7 +165,6 @@
     <string name="no_rule">Правил нет</string>
     <string name="error_loading_rules">Ошибка загрузки правил.
 \nНажмите, чтобы перезагрузить.</string>
-    <string name="error_loading_rules_without_retry">Ошибка загрузки правил</string>
     <string name="search_in">Искать в</string>
     <string name="all_communities">Все сообщества</string>
     <string name="sort_best">Активное</string>
@@ -174,8 +172,6 @@
     <string name="sort_new">Новое</string>
     <string name="sort_top">Лучшее</string>
     <string name="sort_controversial">Спорное</string>
-    <string name="sort_relevance">Релевантное</string>
-    <string name="sort_activity">Активность</string>
     <string name="sort_old">Старые</string>
     <string name="sort_time_hour">Час</string>
     <string name="sort_time_day">День</string>
@@ -234,7 +230,6 @@
     <string name="view_all_comments">Нажмите здесь, чтобы посмотреть все комментарии</string>
     <string name="notification_new_messages">%1$d новых сообщений</string>
     <string name="label_account">Аккаунт</string>
-    <string name="label_post">Пост</string>
     <string name="label_preferences">Настройки</string>
     <string name="account_switched">Аккаунт переключён, поэтому все страницы исчезли.</string>
     <string name="settings_notification_master_title">Уведомление</string>
@@ -621,14 +616,8 @@
     <string name="edit_multi_reddit">Изменить мультисообщество</string>
     <string name="delete_multi_reddit">Удалить мультисообщество</string>
     <string name="report">Пожаловаться</string>
-    <string name="reporting">Жалоба отправляется</string>
     <string name="report_successful">Жалоба отправлена</string>
     <string name="report_failed">Не удалось отправить жалобу</string>
-    <string name="report_reason_not_selected">Вы не выбрали причину</string>
-    <string name="report_reason_general_spam">Спам</string>
-    <string name="report_reason_general_copyright_issue">Содержит нарушение авторских прав</string>
-    <string name="report_reason_general_child_pornography">Содержит детскую порнографию</string>
-    <string name="report_reason_general_abusive_content">Содержит оскорбительный контент</string>
     <string name="subscribed_feed">Подписки</string>
     <string name="local">Локальное</string>
     <string name="messages">Сообщения</string>
@@ -699,7 +688,6 @@
     <string name="settings_translation_title">Перевод</string>
     <string name="settings_credits_national_flags">Национальные флаги</string>
     <string name="settings_credits_national_flags_summary">Значок создан Freepik из www.flaticon.com</string>
-    <string name="copy_failed">Невозможно скопировать</string>
     <string name="delete_all_legacy_settings_success">Все устаревшие настройки успешно удалены</string>
     <string name="downloading_media_finished">Скачано</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Ошибка при скачивании: невозможно получить доступ к папке</string>
@@ -717,7 +705,6 @@
     <string name="refresh">Обновить</string>
     <string name="change_sort_type">Изменить тип сортировки</string>
     <string name="change_post_layout">Изменить макет поста</string>
-    <string name="anonymous">Аноним</string>
     <string name="warning">Предупреждение</string>
     <string name="this_is_a_nsfw_community">Это NSFW-сообщество.</string>
     <string name="this_user_has_nsfw_content">У пользователя есть NSFW-контент</string>
@@ -925,7 +912,6 @@
     <string name="upload_image_failed">Невозможно загрузить изображение</string>
     <string name="search_comments">Поиск комментариев</string>
     <string name="please_wait_image_is_uploading">Изображение загружается, подождите.</string>
-    <string name="wiki_activity_label">Вики</string>
     <string name="settings_post_details_title">Детали поста</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Разделять пост и комментарии в портретном режиме</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Разделять пост и комментарии в альбомном режиме</string>
@@ -934,8 +920,6 @@
     <string name="settings_secure_mode_title">Безопасный режим</string>
     <string name="settings_secure_mode_summary">Снимки и запись экрана запрещены. Continuity не отображается в списке недавних приложений.</string>
     <string name="discard_dialog_button">Отмена</string>
-    <string name="error_loading_wiki">Ошибка загрузки вики</string>
-    <string name="no_wiki">У сообщества нет вики-страницы</string>
     <string name="action_playback_speed">Скорость воспроизведения</string>
     <string name="about">О приложении</string>
     <string name="settings_link_handler_title">Обработчик ссылок</string>

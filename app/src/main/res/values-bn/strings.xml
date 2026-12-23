@@ -21,7 +21,6 @@
     <string name="customize_theme_activity_label">সজ্জার নিজস্বীকরন</string>
     <string name="theme_preview_activity_label">সজ্জার প্রাকদর্শন</string>
     <string name="edit_multi_reddit_activity_label">কম্যুনিটিগুচ্ছ সম্পাদনা করুন</string>
-    <string name="report_activity_label">অভিযোগ করুন</string>
     <string name="view_imgur_media_activity_video_label">ভিডিও %1$d/%2$d</string>
     <string name="view_imgur_media_activity_image_label">ছবি %1$d/%2$d</string>
     <string name="send_private_message_activity_label">ব্যক্তিগত মেসেজ পাঠান</string>

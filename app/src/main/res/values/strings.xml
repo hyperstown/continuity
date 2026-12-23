@@ -26,7 +26,6 @@
     <string name="theme_preview_activity_label">Theme Preview</string>
     <string name="edit_multi_reddit_activity_label">Edit Multicommunity</string>
     <string name="selected_subeddits_activity_label">Selected Communities</string>
-    <string name="report_activity_label">Report</string>
     <string name="view_imgur_media_activity_image_label">Image %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Send PM</string>
@@ -40,7 +39,6 @@
     <string name="search_users_result_activity_label">Users</string>
     <string name="multireddit_selection_activity_label">Select a Multicommunity</string>
     <string name="post_gallery_activity_label">Gallery Post</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="post_poll_activity_label">Poll Post</string>
     <string name="comment_filter_preference_activity_label">Comment Filter</string>
     <string name="customize_comment_filter_activity_label">Customize Comment Filter</string>
@@ -208,7 +206,6 @@
     <string name="spoiler">Spoiler</string>
     <string name="no_rule">No rules</string>
     <string name="error_loading_rules">Error loading rules.\nTap to retry.</string>
-    <string name="error_loading_rules_without_retry">Error Loading Rules</string>
     <string name="search_in">Search in</string>
     <string name="all_communities">All communities</string>
     <string name="confirm">Confirm</string>
@@ -218,8 +215,6 @@
     <string name="sort_new">New</string>
     <string name="sort_top">Top</string>
     <string name="sort_controversial">Controversial</string>
-    <string name="sort_relevance">Relevance</string>
-    <string name="sort_activity">Activity</string>
     <string name="sort_old">Old</string>
     <string name="sort_time_hour">Hour</string>
     <string name="sort_time_day">Day</string>
@@ -282,7 +277,6 @@
     <string name="notification_new_messages">%1$d New Messages</string>
     <string name="label_account">Account</string>
     <string name="label_reddit">Lemmy</string>
-    <string name="label_post">Post</string>
     <string name="label_preferences">Preferences</string>
     <string name="account_switched">Account Switched. So all other pages are gone.</string>
     <string name="settings_notification_master_title">Notification</string>
@@ -611,7 +605,6 @@
     <string name="copy_raw_text">Copy Raw Text</string>
     <string name="copy_all_markdown">Copy All Markdown</string>
     <string name="copy_all_raw_text">Copy All Raw Text</string>
-    <string name="copy_failed">Copy failed</string>
     <string name="exit_app">Exit?</string>
     <string name="light_theme">Light Theme</string>
     <string name="dark_theme">Dark Theme</string>
@@ -857,14 +850,8 @@
     <string name="edit_multi_reddit">Edit Multicommunity</string>
     <string name="delete_multi_reddit">Delete Multicommunity</string>
     <string name="report">Report</string>
-    <string name="reporting">Reporting</string>
     <string name="report_successful">Reported</string>
     <string name="report_failed">Report failed</string>
-    <string name="report_reason_not_selected">You haven\'t selected a reason</string>
-    <string name="report_reason_general_spam">It Is Spam</string>
-    <string name="report_reason_general_copyright_issue">It Contains Copyright Issue</string>
-    <string name="report_reason_general_child_pornography">It Contains Child Pornography</string>
-    <string name="report_reason_general_abusive_content">It Contains Abusive Content</string>
     <string name="subscribed_feed">Subscribed</string>
     <string name="local">Local</string>
     <string name="messages">Messages</string>
@@ -912,7 +899,6 @@
     <string name="refresh">Refresh</string>
     <string name="change_sort_type">Change Sort Type</string>
     <string name="change_post_layout">Change Post Layout</string>
-    <string name="anonymous">Anonymous</string>
     <string name="edited">Edited</string>
     <string name="edited_time">Edited on %s</string>
     <string name="warning">Warning</string>
@@ -1030,8 +1016,6 @@
     <string name="upload_image_failed">Unable to upload the image</string>
     <string name="search_comments">Search Comments</string>
     <string name="please_wait_image_is_uploading">An image is still being uploaded. Please wait.</string>
-    <string name="error_loading_wiki">Error loading wiki</string>
-    <string name="no_wiki">This community has no wiki page</string>
     <string name="lock_screen_text">Whoa there!!!</string>
     <string name="app_lock_timeout_immediately">Immediately</string>
     <string name="app_lock_timeout_1_min">1 minute</string>

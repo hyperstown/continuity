@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Перегляд теми</string>
     <string name="edit_multi_reddit_activity_label">Змінити мультиспільноту</string>
     <string name="selected_subeddits_activity_label">Вибрані спільноти</string>
-    <string name="report_activity_label">Повідомити</string>
     <string name="view_imgur_media_activity_image_label">Зображення %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Відеозапис %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Надіслати ПП</string>
@@ -162,7 +161,6 @@
     <string name="no_rule">Без правил</string>
     <string name="error_loading_rules">Помилка завантаження правил.
 \nНатисніть, щоб повторити.</string>
-    <string name="error_loading_rules_without_retry">Помилка завантаження правил</string>
     <string name="search_in">Шукати в</string>
     <string name="all_communities">Усі спільноти</string>
     <string name="sort_best">Краще</string>
@@ -170,8 +168,6 @@
     <string name="sort_new">Нове</string>
     <string name="sort_top">Найвище</string>
     <string name="sort_controversial">Суперечливе</string>
-    <string name="sort_relevance">Актуальне</string>
-    <string name="sort_activity">Активність</string>
     <string name="sort_old">Старе</string>
     <string name="sort_time_hour">За годиною</string>
     <string name="sort_time_day">За днем</string>
@@ -228,7 +224,6 @@
     <string name="view_all_comments">Клацніть тут, щоб переглянути всі коментарі</string>
     <string name="notification_new_messages">%1$d нових повідомлень</string>
     <string name="label_account">Обліковий запис</string>
-    <string name="label_post">Допис</string>
     <string name="label_preferences">Властивості</string>
     <string name="account_switched">Обліковий запис змінено, тож усі інші сторінки зникли.</string>
     <string name="settings_notification_master_title">Сповіщення</string>
@@ -612,14 +607,8 @@
     <string name="edit_multi_reddit">Змінити мультиспільноту</string>
     <string name="delete_multi_reddit">Видалити мультиспільноту</string>
     <string name="report">Поскаржитися</string>
-    <string name="reporting">Надсилання скарги</string>
     <string name="report_successful">Скаргу надіслано</string>
     <string name="report_failed">Не вдалося надіслати скаргу</string>
-    <string name="report_reason_not_selected">Ви не вибрали причину</string>
-    <string name="report_reason_general_spam">Це спам</string>
-    <string name="report_reason_general_copyright_issue">Містить проблему авторських прав</string>
-    <string name="report_reason_general_child_pornography">Містить дитячу порнографію</string>
-    <string name="report_reason_general_abusive_content">Містить образливий вміст</string>
     <string name="subscribed_feed">Домівка</string>
     <string name="local">Локальне</string>
     <string name="messages">Повідомлення</string>
@@ -690,7 +679,6 @@
     <string name="settings_translation_title">Переклад</string>
     <string name="settings_credits_national_flags">Міжнародні прапори</string>
     <string name="settings_credits_national_flags_summary">Автор значка Freepik із www.flaticon.com</string>
-    <string name="copy_failed">Не вдалося скопіювати</string>
     <string name="delete_all_legacy_settings_success">Усі успадковані налаштування видалено успішно</string>
     <string name="downloading_media_finished">Завантажено</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Не вдалося завантажити: нема доступу до призначеного каталогу</string>
@@ -708,7 +696,6 @@
     <string name="refresh">Оновити</string>
     <string name="change_sort_type">Змінити тип сортування</string>
     <string name="change_post_layout">Змінити вигляд дописів</string>
-    <string name="anonymous">Анонімно</string>
     <string name="warning">Попередження</string>
     <string name="this_is_a_nsfw_community">Це спільнота НБДР.</string>
     <string name="this_user_has_nsfw_content">У цього користувача є вміст НБДР</string>
@@ -914,7 +901,6 @@
     <string name="upload_image_failed">Неможливо надіслати зображення</string>
     <string name="search_comments">Пошук коментарів</string>
     <string name="please_wait_image_is_uploading">Зображення все ще завантажується. Будь ласка, зачекайте.</string>
-    <string name="wiki_activity_label">Вікі</string>
     <string name="settings_post_details_title">Відомості дописів</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Відокремлювати дописи і коментарі в портретному режимі</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Відокремлювати дописи і коментарі в альбомному режимі</string>
@@ -923,8 +909,6 @@
     <string name="settings_secure_mode_title">Безпечний режим</string>
     <string name="settings_secure_mode_summary">Заборонено знімки екрана і запис відео. Нема передперегляду при перемиканні застосунків.</string>
     <string name="discard_dialog_button">Скасувати зміни</string>
-    <string name="error_loading_wiki">Помилка завантаження вікі</string>
-    <string name="no_wiki">Ця спільнота не має вікі-сторінки</string>
     <string name="action_playback_speed">Швидкість відтворення</string>
     <string name="about">Про</string>
     <string name="settings_link_handler_title">Обробник посилань</string>

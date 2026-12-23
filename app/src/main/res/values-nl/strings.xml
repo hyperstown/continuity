@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Thema voorvertonen</string>
     <string name="edit_multi_reddit_activity_label">Multireddit aanpassen</string>
     <string name="selected_subeddits_activity_label">Geselecteerde gemeenschappen</string>
-    <string name="report_activity_label">Melden</string>
     <string name="view_imgur_media_activity_image_label">Afbeelding %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Privébericht versturen</string>
@@ -160,7 +159,6 @@
     <string name="no_rule">Geen regel</string>
     <string name="error_loading_rules">De regels kunnen niet worden geladen.
 \nDruk om opnieuw te proberen.</string>
-    <string name="error_loading_rules_without_retry">De regels kunnen niet worden geladen</string>
     <string name="search_in">Doorzoeken:</string>
     <string name="all_communities">Alle gemeenschappen</string>
     <string name="sort_best">Beste</string>
@@ -168,8 +166,6 @@
     <string name="sort_new">Nieuw</string>
     <string name="sort_top">Populair</string>
     <string name="sort_controversial">Controversieel</string>
-    <string name="sort_relevance">Relevantie</string>
-    <string name="sort_activity">Activiteit</string>
     <string name="sort_old">Oud</string>
     <string name="sort_time_hour">Uur</string>
     <string name="sort_time_day">Dag</string>
@@ -227,7 +223,6 @@
     <string name="view_all_comments">Druk hier om alle reacties te tonen</string>
     <string name="notification_new_messages">%1$d nieuwe berichten</string>
     <string name="label_account">Account</string>
-    <string name="label_post">Bericht</string>
     <string name="label_preferences">Instellingen</string>
     <string name="account_switched">Er is een ander account gekozen, dus alle andere pagina\'s zijn verdwenen.</string>
     <string name="settings_notification_master_title">Melding</string>
@@ -618,14 +613,8 @@ not: "5 uren" -->
     <string name="edit_multi_reddit">Wijzig Multireddit</string>
     <string name="delete_multi_reddit">Verwijder Multireddit</string>
     <string name="report">Meld</string>
-    <string name="reporting">Aan het melden</string>
     <string name="report_successful">Gemeld</string>
     <string name="report_failed">Melden mislukt</string>
-    <string name="report_reason_not_selected">Je hebt geen reden gekozen</string>
-    <string name="report_reason_general_spam">Het is spam</string>
-    <string name="report_reason_general_copyright_issue">Het bevat een auteursrechtkwestie</string>
-    <string name="report_reason_general_child_pornography">Het bevat kinderpornografie</string>
-    <string name="report_reason_general_abusive_content">Het bevat beledigende inhoud</string>
     <string name="subscribed_feed">Thuis</string>
     <string name="local">Populair</string>
     <string name="messages">Berichten</string>
@@ -702,7 +691,6 @@ not: "5 uren" -->
     <string name="settings_translation_title">Vetaling</string>
     <string name="settings_credits_national_flags">Nationale Vlaggen</string>
     <string name="settings_credits_national_flags_summary">Icoon gemaakt door Freepik van www.flaticon.com</string>
-    <string name="copy_failed">Kopiëren mislukt</string>
     <string name="delete_all_legacy_settings_success">Verwijder alle oude instellingen gelukt</string>
     <string name="downloading_media_finished">Gedownload</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Download mislukt: geen toegang tot de bestemmingsmap</string>
@@ -720,7 +708,6 @@ not: "5 uren" -->
     <string name="refresh">Ververs</string>
     <string name="change_sort_type">Wijzig het sorteertype</string>
     <string name="change_post_layout">Wijzig het postlayout</string>
-    <string name="anonymous">Anoniem</string>
     <!-- Fuzzy -->
     <string name="warning">Waarschuwing</string>
     <string name="this_is_a_nsfw_community">Dit is een NSFW gemeenschap.</string>
@@ -898,7 +885,6 @@ not: "5 uren" -->
     <string name="upload_image_failed">Niet in staat de afbeelding te uploaden</string>
     <string name="search_comments">Zoek reacties</string>
     <string name="please_wait_image_is_uploading">Een afbeelding is nog aan het uploaden. Even geduld aub.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Post Details</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Scheid post en reacties in portretmodus</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Scheid post en reacties in landschapmodus</string>
@@ -906,8 +892,6 @@ not: "5 uren" -->
     <string name="settings_secure_mode_title">Beveiligde Modus</string>
     <string name="settings_secure_mode_summary">Schermafbeelding en video opname zijn niet toegestaan. Geen voorbeeld in recente apps scherm.</string>
     <string name="discard_dialog_button">Weggooien</string>
-    <string name="error_loading_wiki">Fout bij laden wiki</string>
-    <string name="no_wiki">Deze gemeenschap heeft geen wiki pagina</string>
     <string name="about">Over</string>
     <string name="go_to_top">Ga naar boven</string>
     <string name="action_block_user">Blokkeer gebruiker</string>

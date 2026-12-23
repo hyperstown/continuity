@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Xem trước chủ đề</string>
     <string name="edit_multi_reddit_activity_label">Sửa Multireddit</string>
     <string name="selected_subeddits_activity_label">Các Subreddit đã chọn</string>
-    <string name="report_activity_label">Báo cáo</string>
     <string name="view_imgur_media_activity_image_label">Hình ảnh %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Gửi tin nhắn riêng tư</string>
@@ -157,7 +156,6 @@
     <string name="spoiler">Spoiler</string>
     <string name="no_rule">Không có luật lệ</string>
     <string name="error_loading_rules">Lỗi khi tải qui định. Chạm để thử lại.</string>
-    <string name="error_loading_rules_without_retry">Lỗi khi tải qui định</string>
     <string name="search_in">Tìm kiếm trong</string>
     <string name="all_communities">Tất cả các subreddit</string>
     <string name="sort_best">Hay nhất</string>
@@ -165,8 +163,6 @@
     <string name="sort_new">Mới nhất</string>
     <string name="sort_top">Hàng đầu</string>
     <string name="sort_controversial">Đối thoại nhiều</string>
-    <string name="sort_relevance">Liên quan</string>
-    <string name="sort_activity">Hoạt động</string>
     <string name="sort_old">Cũ nhất</string>
     <string name="sort_time_hour">Giờ</string>
     <string name="sort_time_day">Ngày</string>
@@ -230,7 +226,6 @@
     <string name="view_all_comments">Nhấn vào đây để xem tất cả các bình luận</string>
     <string name="notification_new_messages">%1$d Tin nhắn mới</string>
     <string name="label_account">Tài khoản</string>
-    <string name="label_post">Bài đăng</string>
     <string name="label_preferences">Cài đặt</string>
     <string name="account_switched">Tài khoản đã được chuyển đổi. Các trang khác sẽ bị biến mất</string>
     <string name="settings_notification_master_title">Thông báo</string>
@@ -614,14 +609,8 @@
     <string name="edit_multi_reddit">Sửa Multireddit</string>
     <string name="delete_multi_reddit">Xoá Multireddit</string>
     <string name="report">Báo cáo</string>
-    <string name="reporting">Đang báo cáo</string>
     <string name="report_successful">Đã báo cáo</string>
     <string name="report_failed">Báo cáo thất bại</string>
-    <string name="report_reason_not_selected">Bạn chưa chọn lý do</string>
-    <string name="report_reason_general_spam">Nó là spam</string>
-    <string name="report_reason_general_copyright_issue">Nó chứa vấn đề bản quyền</string>
-    <string name="report_reason_general_child_pornography">Nó chứa porn trẻ em</string>
-    <string name="report_reason_general_abusive_content">Nó chứa nội dung lạm dụng</string>
     <string name="subscribed_feed">Trang chủ</string>
     <string name="local">Phổ biến</string>
     <string name="messages">Tin nhắn</string>
@@ -696,7 +685,6 @@
     <string name="settings_translation_title">Phiên dịch</string>
     <string name="settings_credits_national_flags">Cờ quốc gia</string>
     <string name="settings_credits_national_flags_summary">Biểu tượng được tạo bởi Freepik từ www.flaticon.com</string>
-    <string name="copy_failed">Sao chép thất bại</string>
     <string name="delete_all_legacy_settings_success">Xoá tất cả cài đặt cũ thành công</string>
     <string name="downloading_media_finished">Đã tải xuống</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Tải xuống thất bại: không thể truy cập thư mục đích</string>
@@ -714,7 +702,6 @@
     <string name="refresh">Làm mới</string>
     <string name="change_sort_type">Thay đổi loại sắp xếp</string>
     <string name="change_post_layout">Thay đổi bố cục bài đăng</string>
-    <string name="anonymous">Vô danh</string>
     <string name="warning">Cảnh báo</string>
     <string name="this_is_a_nsfw_community">Đây là một subreddit NSFW.</string>
     <string name="this_user_has_nsfw_content">Người dùng này có nội dung NSFW</string>
@@ -923,7 +910,6 @@
     <string name="upload_image_failed">Không thể tải hình ảnh lên</string>
     <string name="search_comments">Tìm kiếm bình luận</string>
     <string name="please_wait_image_is_uploading">Hình ảnh vẫn đang tải. Vui lòng đợi.</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Chi tiết bài đăng</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Chia tách bài đăng và bình luận ở chế độ xoay dọc</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Chia tách bài đăng và bình luận ở chế độ xoay ngang</string>
@@ -932,8 +918,6 @@
     <string name="settings_secure_mode_title">Chế độ bảo mật</string>
     <string name="settings_secure_mode_summary">Không cho phép chụp màn hình và quay video. Không có mục xem trước trong màn hình gần đây.</string>
     <string name="discard_dialog_button">Bỏ</string>
-    <string name="error_loading_wiki">Lỗi khi tải wiki</string>
-    <string name="no_wiki">Subreddit này không có trang wiki</string>
     <string name="action_playback_speed">Tốc độ phát</string>
     <string name="about">Về</string>
     <string name="settings_link_handler_title">Xử lý liên kết</string>

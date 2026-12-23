@@ -23,7 +23,6 @@
     <string name="theme_preview_activity_label">Anteprima tema</string>
     <string name="edit_multi_reddit_activity_label">Modifica Multireddit</string>
     <string name="selected_subeddits_activity_label">Seleziona Subreddit</string>
-    <string name="report_activity_label">Segnala</string>
     <string name="view_imgur_media_activity_image_label">Immagine %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Invia messaggio privato</string>
@@ -158,7 +157,6 @@
     <string name="spoiler">Spoiler</string>
     <string name="no_rule">Nessuna regola</string>
     <string name="error_loading_rules">Errore caricamento regole. Tocca per riprovare.</string>
-    <string name="error_loading_rules_without_retry">Errore caricamento regole</string>
     <string name="search_in">Cerca in</string>
     <string name="all_communities">Tutti i subreddit</string>
     <string name="sort_best">Migliori</string>
@@ -166,8 +164,6 @@
     <string name="sort_new">Nuovi</string>
     <string name="sort_top">Più votati</string>
     <string name="sort_controversial">Controversi</string>
-    <string name="sort_relevance">Rilevanza</string>
-    <string name="sort_activity">Attività</string>
     <!-- Fuzzy -->
     <string name="sort_old">Vecchi</string>
     <string name="sort_time_hour">Ora</string>
@@ -225,7 +221,6 @@
     <string name="view_all_comments">Clicca qui per sfogliare tutti i commenti</string>
     <string name="notification_new_messages">%1$d Nuovi Messaggi</string>
     <string name="label_account">Account</string>
-    <string name="label_post">Post</string>
     <string name="label_preferences">Preferenze</string>
     <string name="account_switched">Account cambiato. Tutte le altre pagine non sono più disponibili.</string>
     <string name="settings_notification_master_title">Notifiche</string>
@@ -604,14 +599,8 @@
     <string name="edit_multi_reddit">Modifica multireddit</string>
     <string name="delete_multi_reddit">Cancella Multireddit</string>
     <string name="report">Segnala</string>
-    <string name="reporting">Segnala</string>
     <string name="report_successful">Segnalato</string>
     <string name="report_failed">Segnalazione fallita</string>
-    <string name="report_reason_not_selected">Non hai selezionato una ragione</string>
-    <string name="report_reason_general_spam">È spam</string>
-    <string name="report_reason_general_copyright_issue">Contiene problemi di Copyright</string>
-    <string name="report_reason_general_child_pornography">Contiene pedopornografia</string>
-    <string name="report_reason_general_abusive_content">Contiene contenuto offensivo</string>
     <string name="subscribed_feed">Home</string>
     <string name="local">Popolari</string>
     <string name="messages">Messaggi</string>
@@ -686,7 +675,6 @@
     <string name="settings_translation_title">Traduzione</string>
     <string name="settings_credits_national_flags">Bandiere nazionali</string>
     <string name="settings_credits_national_flags_summary">Icone create da Freepik su www.flaticon.com</string>
-    <string name="copy_failed">\"Copia\" fallito</string>
     <string name="delete_all_legacy_settings_success">Eliminate correttamente tutte le impostazioni precedenti</string>
     <string name="downloading_media_finished">Scaricato</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Download fallito: impossibile accedere alla destinazione</string>
@@ -704,7 +692,6 @@
     <string name="refresh">Ricarica</string>
     <string name="change_sort_type">Cambia il tipo di ordinamento</string>
     <string name="change_post_layout">Cambia il layout dei post</string>
-    <string name="anonymous">Anonimo</string>
     <string name="warning">Avvertimento</string>
     <string name="this_is_a_nsfw_community">Questo è un subreddit marcato NSFW</string>
     <string name="this_user_has_nsfw_content">Questo utente è marcato NSFW</string>
@@ -911,7 +898,6 @@
     <string name="upload_image_failed">Impossibile caricare l\'immagine</string>
     <string name="search_comments">Cerca tra i commenti</string>
     <string name="please_wait_image_is_uploading">Attendere prego. Immagine in caricamento</string>
-    <string name="wiki_activity_label">Wiki</string>
     <string name="settings_post_details_title">Dettagli post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Dividi il post dai commenti in vista verticale</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Dividi il post dai commenti in vista orizzontale</string>
@@ -920,8 +906,6 @@
     <string name="settings_secure_mode_title">Modalità sicura</string>
     <string name="settings_secure_mode_summary">Screenshot e registrazione schermo non sono permessi. Nessuna anteprima nella schermata delle app recenti.</string>
     <string name="discard_dialog_button">Elimina</string>
-    <string name="error_loading_wiki">Errore nel caricare la Wiki</string>
-    <string name="no_wiki">Questo subreddit non ha una Wiki</string>
     <string name="action_playback_speed">Velocità di riproduzione</string>
     <string name="about">Info</string>
     <string name="settings_link_handler_title">Gestore link</string>
