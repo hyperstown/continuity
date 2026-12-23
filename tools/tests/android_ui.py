@@ -28,19 +28,30 @@ class Emulator:
         if "Exception" in result or "Error:" in result:
             raise RuntimeError(result)
 
+    def dump(self):
+        """The views on the screen, or None while something on it moves or the device is too busy to list them."""
+        path = "/sdcard/continuity-ui.xml"
+        for _ in range(3):
+            try:
+                # A dump that fails leaves the previous one in place, so read the file only after a good one.
+                if "dumped to:" in self.adb("shell", "uiautomator", "dump", path).lower():
+                    return list(ElementTree.fromstring(self.adb("exec-out", "cat", path)).iter("node"))
+                return None
+            except ElementTree.ParseError:
+                return None  # A dump taken while System UI is not responding can come back empty.
+            except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+                # A full system image can be that busy for minutes after its boot. The dump then goes on without the
+                # test, and another one crashes while it does.
+                print("The device took too long to list its views", flush=True)
+                self.adb("shell", "pkill uiautomator || true")
+        return None
+
     def element(self, name, tap=False, resource_id=None, timeout=40):
         deadline = time.monotonic() + timeout
         labels = []
         while time.monotonic() < deadline:
-            path = "/sdcard/continuity-inbox-ui.xml"
-            result = self.adb("shell", "uiautomator", "dump", path)
-            if "dumped to:" not in result.lower():
-                time.sleep(0.5)
-                continue
-            xml = self.adb("exec-out", "cat", path)
-            try:
-                nodes = list(ElementTree.fromstring(xml).iter("node"))
-            except ElementTree.ParseError:
+            nodes = self.dump()
+            if nodes is None:
                 time.sleep(0.5)
                 continue
             labels = []
@@ -65,17 +76,11 @@ class Emulator:
 
     def nodes(self):
         """The views on the screen. It has to come to rest first, which one with a playing video never does."""
-        path = "/sdcard/continuity-ui.xml"
         deadline = time.monotonic() + 40
         while time.monotonic() < deadline:
-            # A dump that fails leaves the previous one in place, so read the file only after a good one.
-            if "dumped to:" in self.adb("shell", "uiautomator", "dump", path).lower():
-                try:
-                    found = list(ElementTree.fromstring(self.adb("exec-out", "cat", path)).iter("node"))
-                    if not self.dismiss_not_responding(found):
-                        return found
-                except ElementTree.ParseError:
-                    pass  # A dump taken while System UI is not responding can come back empty.
+            found = self.dump()
+            if found is not None and not self.dismiss_not_responding(found):
+                return found
             time.sleep(0.5)
         raise AssertionError("The screen does not come to rest. Something on it keeps moving or loading.")
 
@@ -131,9 +136,16 @@ class Emulator:
             self.adb("shell", "input", "keyevent", "4")
 
     def sign_in(self, name, origin):
-        self.start("LoginActivity", "--es", "INPUT_INSTANCE", origin, "--es", "INPUT_USERNAME", name)
-        self.enter("user_password_input", "fixture")
-        self.element("user_login_button", tap=True)
+        for attempt in range(3):
+            self.start("LoginActivity", "--es", "INPUT_INSTANCE", origin, "--es", "INPUT_USERNAME", name)
+            self.enter("user_password_input", "fixture")
+            try:
+                self.element("user_login_button", tap=True, timeout=15)
+                break
+            except AssertionError:
+                # A busy device can report its keyboard and not show it. Hiding it then leaves the screen instead.
+                if attempt == 2:
+                    raise
         self.await_activity("LoginActivity", active=False)
 
     def set_preferences(self, **values):
