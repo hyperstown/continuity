@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Exercise the Android media composer, Markdown attachment picker and theme settings."""
 
-import argparse
 from email.parser import BytesParser
 from email.policy import default
 import json
@@ -12,7 +11,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 import zlib
 
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19128
@@ -90,7 +89,7 @@ def check_theme(phone):
     phone.element("Amoled Dark")
 
     def selection():
-        xml = phone.adb("shell", "cat", f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml")
+        xml = phone.adb("shell", "cat", f"/data/data/{phone.app}/shared_prefs/{phone.app}_preferences.xml")
         entry = ElementTree.fromstring(xml).find("./string[@name='theme']")
         return entry.text if entry is not None else "2"
 
@@ -108,10 +107,10 @@ def check_theme(phone):
 
 
 def check_composers(phone, fixture, video, image):
-    folder = f"Android/data/{APP}/files/continuity-test"
+    folder = f"Android/data/{phone.app}/files/continuity-test"
     phone.adb("shell", "mkdir", "-p", "/sdcard/" + folder)
     phone.adb("push", str(video), f"/sdcard/{folder}/sample.webm")
-    uri = f"content://{APP}.provider/external_app_storage/{folder}/sample.webm"
+    uri = f"content://{phone.app}.provider/external_app_storage/{folder}/sample.webm"
     phone.start("PostImageActivity", "-d", uri, "--es", "ESN", "sample")
     phone.element("sample")
     phone.enter("post_title_edit_text_post_image_activity", "SampleVideo")
@@ -152,23 +151,20 @@ def check_composers(phone, fixture, video, image):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted Android 6 emulator with English locale")
+    parser = check_parser(__doc__)
     parser.add_argument("--video", required=True, type=Path, help="Small local WebM clip for the test instance")
     args = parser.parse_args()
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    # Close unfinished external pickers before a retry on the same disposable AVD.
-    phone.adb("shell", "am", "force-stop", APP)
-    phone.adb("shell", "input", "keyevent", "3")
-    with tempfile.TemporaryDirectory() as temp_dir:
-        image = Path(temp_dir) / IMAGE_NAME
-        image.write_bytes(png_sample())
-        with serve_fixture(phone, InboxFixture(GUEST_PORT, MediaHandler), GUEST_PORT) as fixture:
-            fixture.assets = {"video/webm": args.video.read_bytes(), "image/png": image.read_bytes()}
-            phone.sign_in("tester", fixture.origin)
-            check_theme(phone)
-            check_composers(phone, fixture, args.video, image)
+    with tested_app(args) as phone:
+        # Close unfinished external pickers before a retry on the same disposable AVD.
+        phone.adb("shell", "input", "keyevent", "3")
+        with tempfile.TemporaryDirectory() as temp_dir:
+            image = Path(temp_dir) / IMAGE_NAME
+            image.write_bytes(png_sample())
+            with serve_fixture(phone, InboxFixture(GUEST_PORT, MediaHandler), GUEST_PORT) as fixture:
+                fixture.assets = {"video/webm": args.video.read_bytes(), "image/png": image.read_bytes()}
+                phone.sign_in("tester", fixture.origin)
+                check_theme(phone)
+                check_composers(phone, fixture, args.video, image)
 
 
 if __name__ == "__main__":

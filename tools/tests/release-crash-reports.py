@@ -2,12 +2,10 @@
 """Check that a crash report can be saved, shared and reported without personal details, and that the About screen
 leads to Continuity. Saving and sharing need a system image with a file picker and a share sheet; others skip them."""
 
-import argparse
 import re
 import time
 
-import android_ui
-from android_ui import APP, Emulator
+from android_ui import check_parser, tested_app
 
 REPOSITORY = "https://github.com/hyperstown/continuity"
 # What CrashyReporter's logs also record, and a report must leave out.
@@ -33,13 +31,12 @@ def close_question(phone):
 
 def crash(phone):
     """Crashes the app once it is up, and waits until it has ended, which is after it has written its report."""
-    phone.adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
     phone.start("MainActivity", "--activity-clear-task")
     phone.await_activity("MainActivity", timeout=60)
     time.sleep(3)
-    phone.adb("shell", "am", "crash", APP)
+    phone.adb("shell", "am", "crash", phone.app)
     deadline = time.monotonic() + 30
-    while phone.adb("shell", f"pidof {APP} || true").strip():
+    while phone.adb("shell", f"pidof {phone.app} || true").strip():
         assert time.monotonic() < deadline, "The app did not crash"
         time.sleep(0.5)
 
@@ -113,18 +110,11 @@ def check_about(phone):
 
 
 def main():
-    global APP
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
-    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
-    args = parser.parse_args()
-    APP = android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    check_report(phone)
-    check_export(phone)
-    check_about(phone)
+    args = check_parser(__doc__).parse_args()
+    with tested_app(args, may_crash=True) as phone:
+        check_report(phone)
+        check_export(phone)
+        check_about(phone)
 
 
 if __name__ == "__main__":

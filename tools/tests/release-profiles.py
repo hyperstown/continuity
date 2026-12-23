@@ -2,12 +2,10 @@
 """Check the screens of communities and users from other software than Lemmy, whose addresses look different: their
 details show up, and the app asks for them once instead of over and over. Also turn the phone with both screens open."""
 
-import argparse
 import time
 from urllib.parse import urlsplit
 
-import android_ui
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19144
@@ -77,28 +75,23 @@ def check_rotation(phone, fixture):
 
 
 def main():
-    global APP
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
-    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
-    args = parser.parse_args()
-    APP = android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    with serve_fixture(phone, ProfileFixture(GUEST_PORT), GUEST_PORT) as fixture:
-        phone.sign_in("tester", fixture.origin)
-        # Stop the app, which leaves only the home screen behind the next two screens. Signing in saves the account in
-        # the background, so let it finish first.
-        time.sleep(5)
-        phone.adb("shell", "am", "force-stop", APP)
-        check_screen(phone, fixture, "A PeerTube channel", "/api/v3/community", CHANNEL_PICTURE,
-                     ("A PeerTube channel", "news@tube.test", "About the channel"),
-                     "ViewSubredditDetailActivity", "--es", "ESN", "news", "--es", "ECFNK", "news@tube.test", "--ez", "EVSB", "true")
-        check_screen(phone, fixture, "A Mastodon user", "/api/v3/user", USER_PICTURE,
-                     ("Ada from Mastodon", "ada@masto.test"),
-                     "ViewUserDetailActivity", "--es", "EUNK", "ada", "--es", "EQUNK", "ada@masto.test")
-        check_rotation(phone, fixture)
+    args = check_parser(__doc__).parse_args()
+    with tested_app(args) as phone:
+        with serve_fixture(phone, ProfileFixture(GUEST_PORT), GUEST_PORT) as fixture:
+            phone.sign_in("tester", fixture.origin)
+            # Stop the app, which leaves only the home screen behind the next two screens. Signing in saves the account in
+            # the background, so let it finish first.
+            time.sleep(5)
+            phone.adb("shell", "am", "force-stop", phone.app)
+            check_screen(phone, fixture, "A PeerTube channel", "/api/v3/community", CHANNEL_PICTURE,
+                         ("A PeerTube channel", "news@tube.test"),
+                         "ViewSubredditDetailActivity", "--es", "ECFNK", "news@tube.test")
+            phone.element("About", tap=True)
+            phone.await_text("About the channel")
+            check_screen(phone, fixture, "A Mastodon user", "/api/v3/user", USER_PICTURE,
+                         ("Ada from Mastodon", "ada@masto.test"),
+                         "ViewUserDetailActivity", "--es", "EQUNK", "ada@masto.test")
+            check_rotation(phone, fixture)
 
 
 if __name__ == "__main__":

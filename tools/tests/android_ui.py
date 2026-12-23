@@ -1,5 +1,6 @@
 """ADB controls and loopback HTTP routing for Continuity release tests."""
 
+import argparse
 from contextlib import contextmanager, ExitStack
 from pathlib import Path
 import os
@@ -11,11 +12,62 @@ import time
 from xml.etree import ElementTree
 
 APP = "io.github.hyperstown.continuity"
-ACTIVITIES = APP + "/eu.toldi.infinityforlemmy.activities."
+SCREENS = "eu.toldi.infinityforlemmy.activities."
+
+
+def check_parser(description):
+    """The command line of a check. All checks take these two arguments, and some add their own."""
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
+    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
+    return parser
+
+
+def run_steps(args, given, *steps):
+    """Runs the steps of a check, each with the given arguments, and goes on after a failure, so that one run shows all.
+    With --only, which add_only() adds, just the named ones run."""
+    failed = []
+    for step in steps:
+        if args.only and step.__name__ not in args.only:
+            continue
+        try:
+            step(*given)
+            print(f"PASS {step.__name__}", flush=True)
+        except Exception as error:
+            print(f"FAIL {step.__name__}: {type(error).__name__}: {error}", flush=True)
+            failed.append(step.__name__)
+    if failed:
+        raise SystemExit(f"Failed: {', '.join(failed)}")
+
+
+def add_only(parser):
+    parser.add_argument("--only", action="append", help="Run only this step, for example check_post. Can be repeated")
+    return parser
+
+
+@contextmanager
+def tested_app(args, may_crash=False):
+    """The emulator with the app stopped and allowed to notify, which it would otherwise ask for on top of a screen.
+    The check fails when the app crashes meanwhile."""
+    phone = Emulator(args.serial, args.app)
+    if phone.adb("shell", "getprop", "ro.kernel.qemu").strip() != "1" or phone.adb("shell", "id", "-u").strip() != "0":
+        raise ValueError("Use a disposable emulator with adb root so internal activities can be opened.")
+    phone.adb("shell", "am", "force-stop", phone.app)
+    if int(phone.adb("shell", "getprop", "ro.build.version.sdk")) >= 33:
+        phone.adb("shell", "pm", "grant", phone.app, "android.permission.POST_NOTIFICATIONS")
+    phone.adb("logcat", "-b", "crash", "-c")
+    try:
+        yield phone
+    finally:
+        crashes = phone.adb("logcat", "-b", "crash", "-d")
+        if f"Process: {phone.app}," in crashes and not may_crash:
+            print(crashes, flush=True)
+            raise AssertionError("The app crashed")
 
 
 class Emulator:
-    def __init__(self, serial):
+    def __init__(self, serial, app):
+        self.app = app
         sdk = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk"))
         self.command = [shutil.which("adb") or str(sdk / "platform-tools/adb"), "-s", serial]
 
@@ -24,7 +76,7 @@ class Emulator:
 
     def start(self, activity, *extras):
         print(f"Opening {activity}", flush=True)
-        result = self.adb("shell", "am", "start", "-n", ACTIVITIES + activity, *extras)
+        result = self.adb("shell", "am", "start", "-n", f"{self.app}/{SCREENS}{activity}", *extras)
         if "Exception" in result or "Error:" in result:
             raise RuntimeError(result)
 
@@ -61,7 +113,7 @@ class Emulator:
                 labels.append(label or resource)
                 if resource_id is not None and resource != resource_id:
                     continue
-                if name not in (resource, resource.removeprefix(APP + ":id/"), label, node.get("content-desc")):
+                if name not in (resource, resource.removeprefix(self.app + ":id/"), label, node.get("content-desc")):
                     continue
                 if tap:
                     if node.get("enabled") != "true":
@@ -98,6 +150,53 @@ class Emulator:
                 raise AssertionError(f"{part!r} is {'still' if gone else 'not'} on the screen: {found}")
             time.sleep(0.5)
 
+    def beside(self, label, resource_id):
+        """The view with this id on the row of a label, or None."""
+        found = self.nodes()
+        rows = [bounds(node) for node in found if node.get("text") == label]
+        for left, top, right, bottom in rows:
+            for node in found:
+                if node.get("resource-id", "").removeprefix(self.app + ":id/") == resource_id:
+                    box = bounds(node)
+                    # The button of a list row is level with its label; that of a comment is just below its text.
+                    if box[1] <= (top + bottom) // 2 <= box[3] or 0 <= box[1] - bottom < 60:
+                        return node
+        return None
+
+    def tap_beside(self, label, resource_id):
+        deadline = time.monotonic() + 20
+        while (node := self.beside(label, resource_id)) is None:
+            if time.monotonic() > deadline:
+                raise AssertionError(f"No {resource_id} beside {label!r}: {self.texts()}")
+            time.sleep(0.5)
+        self.tap(node)
+
+    def await_description(self, label, resource_id, wanted):
+        """Waits until the button on the row of a label has this description for screen readers."""
+        deadline = time.monotonic() + 20
+        while True:
+            node = self.beside(label, resource_id)
+            if node is not None and node.get("content-desc") == wanted:
+                return
+            if time.monotonic() > deadline:
+                raise AssertionError(f"The {resource_id} beside {label!r} is {node is not None and node.get('content-desc')!r}, not {wanted!r}")
+            time.sleep(0.5)
+
+    def tap(self, node):
+        left, top, right, bottom = bounds(node)
+        self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+
+    def swipe(self, start, end, millis=400):
+        """Swipes between two points, given in parts of the screen's width and height."""
+        width, height = map(int, re.findall(r"(\d+)x(\d+)", self.adb("shell", "wm", "size"))[-1])
+        self.adb("shell", "input", "swipe", *(str(int(part * size)) for part, size in zip(start + end, (width, height) * 2)), str(millis))
+        time.sleep(1)
+
+    def menu(self, label):
+        """Chooses an entry of the toolbar's overflow menu."""
+        self.element("More options", tap=True)
+        self.element(label, tap=True)
+
     def scroll_to(self, label):
         width, height = map(int, re.findall(r"(\d+)x(\d+)", self.adb("shell", "wm", "size"))[-1])
         for _ in range(8):
@@ -110,7 +209,7 @@ class Emulator:
 
     def open_setting(self, *path):
         """Restarts the app in its settings and follows the given entries."""
-        self.adb("shell", "am", "force-stop", APP)
+        self.adb("shell", "am", "force-stop", self.app)
         self.start("SettingsActivity")
         for label in path:
             self.scroll_to(label)
@@ -150,8 +249,8 @@ class Emulator:
 
     def set_preferences(self, **values):
         """Writes switches (bool) and choices (str) into the app's default preferences while the app is stopped."""
-        self.adb("shell", "am", "force-stop", APP)
-        path = f"/data/data/{APP}/shared_prefs/{APP}_preferences.xml"
+        self.adb("shell", "am", "force-stop", self.app)
+        path = f"/data/data/{self.app}/shared_prefs/{self.app}_preferences.xml"
         if subprocess.run(self.command + ["shell", f"test -e {path}"]).returncode == 0:
             text = subprocess.run(self.command + ["shell", f"cat {path}"], capture_output=True, text=True).stdout
         else:
@@ -168,7 +267,7 @@ class Emulator:
                      else f'<string name="{key}">{value}</string>')
             text = text.replace("</map>", f"    {entry}\n</map>")
         subprocess.run(self.command + ["shell", f"mkdir -p {path.rsplit('/', 1)[0]} && cat > {path}"], input=text, text=True, check=True)
-        owner = self.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{APP}").strip()
+        owner = self.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{self.app}").strip()
         self.adb("shell", "chown", "-R", owner, path.rsplit("/", 1)[0])
         self.adb("shell", "restorecon", "-R", path.rsplit("/", 1)[0])
 
@@ -183,9 +282,9 @@ class Emulator:
             time.sleep(0.5)
         raise AssertionError(f"Unexpected foreground activity while waiting for {name}")
 
-    def check_disposable(self):
-        if self.adb("shell", "getprop", "ro.kernel.qemu").strip() != "1" or self.adb("shell", "id", "-u").strip() != "0":
-            raise ValueError("Use a disposable emulator with adb root so internal activities can be opened.")
+
+def bounds(node):
+    return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
 
 
 @contextmanager
@@ -208,7 +307,7 @@ def remove_reverse(phone, guest):
     # The emulator is thrown away after the run, so a flaky adb daemon here must not fail it.
     try:
         # adb 37 aborts its server when the app connects to a forwarding that has just been removed.
-        phone.adb("shell", "am", "force-stop", APP)
+        phone.adb("shell", "am", "force-stop", phone.app)
         phone.adb("reverse", "--remove", guest)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
         print(f"Could not remove the {guest} reverse: {error}", flush=True)

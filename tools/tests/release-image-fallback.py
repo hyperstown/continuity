@@ -2,13 +2,11 @@
 """Check images that the user's instance cannot load. An old error from a cache is passed by asking the same instance
 again, another server is only asked once the user agrees, and a change of the setting for this works at once."""
 
-import argparse
 import re
 import time
 from urllib.parse import parse_qs, quote, urlsplit
 
-import android_ui
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19143
@@ -160,22 +158,14 @@ def check_setting(phone, fixture):
 
 
 def main():
-    global APP
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
-    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
-    args = parser.parse_args()
-    APP = android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    phone.adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
-    with serve_fixture(phone, ImageFixture(GUEST_PORT), GUEST_PORT) as fixture:
-        phone.sign_in("tester", fixture.origin)
-        phone.set_preferences(default_post_layout="0", image_proxy_fallback="ask")
-        check_old_error(phone, fixture)
-        check_question(phone, fixture)
-        check_setting(phone, fixture)
+    args = check_parser(__doc__).parse_args()
+    with tested_app(args) as phone:
+        with serve_fixture(phone, ImageFixture(GUEST_PORT), GUEST_PORT) as fixture:
+            phone.sign_in("tester", fixture.origin)
+            phone.set_preferences(default_post_layout="0", image_proxy_fallback="ask")
+            check_old_error(phone, fixture)
+            check_question(phone, fixture)
+            check_setting(phone, fixture)
 
 
 if __name__ == "__main__":

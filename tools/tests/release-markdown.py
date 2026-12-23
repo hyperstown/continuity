@@ -2,15 +2,13 @@
 """Check that Lemmy Markdown shows as it does on Lemmy: spoiler blocks, ^superscript^ and ~subscript~, HTML as typed,
 tables with working links, feed previews that keep spoilers hidden, and a Markdown toolbar that writes Lemmy's syntax."""
 
-import argparse
 import os
 import subprocess
 import re
 import time
 from urllib.parse import parse_qs, urlsplit
 
-import android_ui
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture, message
 
 GUEST_PORT = 19131
@@ -173,7 +171,7 @@ def hide_keyboard(phone):
 
 
 def edit_text(phone):
-    node = next(n for n in phone.nodes() if n.get("resource-id") == APP + ":id/comment_comment_edit_text")
+    node = next(n for n in phone.nodes() if n.get("resource-id") == phone.app + ":id/comment_comment_edit_text")
     return node.get("text", "")
 
 
@@ -228,7 +226,7 @@ def check_toolbar(phone):
     phone.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
     time.sleep(1)
     require(edit_text(phone) == "^2^~x~", f"Superscript and subscript should use Lemmy's markers: {edit_text(phone)!r}")
-    bar = next(n for n in phone.nodes() if n.get("resource-id") == APP + ":id/comment_markdown_bottom_bar_recycler_view")
+    bar = next(n for n in phone.nodes() if n.get("resource-id") == phone.app + ":id/comment_markdown_bottom_bar_recycler_view")
     left, top, right, bottom = map(int, re.findall(r"\d+", bar.get("bounds")))
     phone.adb("shell", "input", "swipe", str(right - 40), str((top + bottom) // 2), str(left + 40), str((top + bottom) // 2), "400")
     time.sleep(1)
@@ -299,8 +297,8 @@ def check_table_screens(phone):
     hide_keyboard(phone)
     phone.element("Watch", tap=True)
     phone.await_activity("ViewSubredditDetailActivity")
-    phone.start("ViewSubredditDetailActivity", "--es", "ESN", "sample", "--es", "ECFNK",
-                f"sample@127.0.0.1:{GUEST_PORT}", "--ez", "EVSB", "true")
+    phone.start("ViewSubredditDetailActivity", "--es", "ECFNK", f"sample@127.0.0.1:{GUEST_PORT}")
+    phone.element("About", tap=True)
     find_text(phone, "Sidebar table")
     table_cell(phone, "Episode")
     shot(phone, "table-sidebar")
@@ -330,37 +328,19 @@ def check_messages(phone):
 
 
 def main():
-    global APP
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
-    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
+    parser = check_parser(__doc__)
     parser.add_argument("--shots", help="Directory for screenshots of each checked screen")
     parser.add_argument("--no-immersive", action="store_true", help="Turn the immersive interface off first")
-    parser.add_argument("--only", action="append", help="Run only this check, for example check_post. Can be repeated")
-    args = parser.parse_args()
+    args = add_only(parser).parse_args()
     global SHOTS
     SHOTS = args.shots
-    APP = android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    phone.adb("shell", "am", "force-stop", APP)
-    failed = []
-    with serve_fixture(phone, MarkdownFixture(GUEST_PORT), GUEST_PORT) as fixture:
-        phone.sign_in("tester", fixture.origin)
-        if args.no_immersive:
-            set_immersive_interface(phone, False)
-        checks = (check_feed_preview, check_post, check_comment, check_table_links, check_table_screens, check_toolbar,
-                  check_messages)
-        for check in [c for c in checks if not args.only or c.__name__ in args.only]:
-            try:
-                check(phone)
-                print(f"PASS {check.__name__}", flush=True)
-            except Exception as error:
-                print(f"FAIL {check.__name__}: {error}", flush=True)
-                failed.append(check.__name__)
-    if failed:
-        raise SystemExit(f"Failed: {', '.join(failed)}")
+    with tested_app(args) as phone:
+        with serve_fixture(phone, MarkdownFixture(GUEST_PORT), GUEST_PORT) as fixture:
+            phone.sign_in("tester", fixture.origin)
+            if args.no_immersive:
+                set_immersive_interface(phone, False)
+            run_steps(args, (phone,), check_feed_preview, check_post, check_comment, check_table_links, check_table_screens,
+                      check_toolbar, check_messages)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@
 """Check videos that play in the feed and on a post's page: their box has the shape of the video, a tap opens the video in full screen and
 plays it there, and a video with sound has a sound button. Uses sample videos from the Android emulator package."""
 
-import argparse
 import os
 import re
 import struct
@@ -11,8 +10,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
-import android_ui
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19142
@@ -165,37 +163,30 @@ def check_post(phone, fixture, screen):
 
 
 def main():
-    global APP
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
-    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
+    parser = check_parser(__doc__)
     parser.add_argument("--layout", action="append", choices=LAYOUTS, help="Check only this card layout. Can be repeated")
     args = parser.parse_args()
-    APP = android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    # The device is disposable: skip the system's one-time questions and notices, which cover the feed.
-    phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
-    phone.adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS")
-    screen = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][1])
-    with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
-        phone.sign_in("tester", fixture.origin)
-        for layout in args.layout or LAYOUTS:
-            value, suffix = LAYOUTS[layout]
-            frame = "aspect_ratio_frame_layout_item_post_" + suffix
-            # The first layout checks every shape, the others one.
-            for name in VIDEOS if layout == "card" else ["landscape"]:
-                show_feed(phone, fixture, name, default_post_layout=value)
-                box = find(phone, frame, accept=lambda view: check_box(phone, view, name, screen))
-                print(f"{layout}: the {name} video's box is {box.width}x{box.height}", flush=True)
-                if name == "square":
-                    find(phone, "corner_mute_button_autoplay_video", timeout=5)
-                    print(f"{layout}: a video with sound has a sound button", flush=True)
-            played = check_full_screen(phone, find(phone, "player_view_item_post_" + suffix))
-            print(f"{layout}: a tap plays the video in full screen, {played}", flush=True)
-        if not args.layout:
-            check_post(phone, fixture, screen)
+    with tested_app(args) as phone:
+        # The device is disposable: skip the system's one-time questions and notices, which cover the feed.
+        phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+        screen = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][1])
+        with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
+            phone.sign_in("tester", fixture.origin)
+            for layout in args.layout or LAYOUTS:
+                value, suffix = LAYOUTS[layout]
+                frame = "aspect_ratio_frame_layout_item_post_" + suffix
+                # The first layout checks every shape, the others one.
+                for name in VIDEOS if layout == "card" else ["landscape"]:
+                    show_feed(phone, fixture, name, default_post_layout=value)
+                    box = find(phone, frame, accept=lambda view: check_box(phone, view, name, screen))
+                    print(f"{layout}: the {name} video's box is {box.width}x{box.height}", flush=True)
+                    if name == "square":
+                        find(phone, "corner_mute_button_autoplay_video", timeout=5)
+                        print(f"{layout}: a video with sound has a sound button", flush=True)
+                played = check_full_screen(phone, find(phone, "player_view_item_post_" + suffix))
+                print(f"{layout}: a tap plays the video in full screen, {played}", flush=True)
+            if not args.layout:
+                check_post(phone, fixture, screen)
 
 
 if __name__ == "__main__":

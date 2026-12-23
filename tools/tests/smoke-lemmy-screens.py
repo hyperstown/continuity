@@ -4,7 +4,6 @@ Run against a disposable emulator with adb root and the app installed. Screensho
 written to --shots. The test fails if a screen does not show its expected content or the app crashes.
 """
 
-import argparse
 import base64
 import json
 import re
@@ -12,8 +11,7 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-import android_ui
-from android_ui import Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture, person
 
 GUEST_PORT = 8547
@@ -193,22 +191,14 @@ def screen(phone, shots, name, activity, expected, *extras, resource_id=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True)
-    parser.add_argument("--app", default=android_ui.APP, help="Application id, for example the .debug variant")
+    parser = check_parser(__doc__)
     parser.add_argument("--shots", required=True, type=Path)
     args = parser.parse_args()
-    android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
     args.shots.mkdir(parents=True, exist_ok=True)
 
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    phone.adb_bytes = lambda *a: __import__("subprocess").check_output(phone.command + list(a), timeout=40)
-    phone.adb("logcat", "-b", "crash", "-c")
-    fixture = InboxFixture(GUEST_PORT, ScreensHandler)
-    try:
-        with serve_fixture(phone, fixture, GUEST_PORT):
+    with tested_app(args) as phone:
+        phone.adb_bytes = lambda *a: __import__("subprocess").check_output(phone.command + list(a), timeout=40)
+        with serve_fixture(phone, InboxFixture(GUEST_PORT, ScreensHandler), GUEST_PORT) as fixture:
             # The sign-in form and its instance suggestions, before signing in.
             dismiss_not_responding(phone)
             phone.start("LoginActivity")
@@ -263,11 +253,6 @@ def main():
             phone.await_activity("ViewPostDetailActivity", active=False)
             print("sensitive-warning: shows the warning and Leave closes the post", flush=True)
             check_download(phone, args.shots, fixture.origin)
-    finally:
-        crashes = phone.adb("logcat", "-b", "crash", "-d")
-        if "FATAL EXCEPTION" in crashes:
-            print(crashes, flush=True)
-            raise AssertionError("The app crashed")
     print("No crashes", flush=True)
 
 

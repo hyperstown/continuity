@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Check parent navigation and nested replies against a disposable Lemmy instance."""
 
-import argparse
 import json
 import re
 import time
 from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
-import android_ui
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19130
@@ -74,12 +72,12 @@ def tap_comment_action(phone, body, action):
         phone.adb("shell", "uiautomator", "dump", path)
         xml = ElementTree.fromstring(phone.adb("exec-out", "cat", path))
         for row in xml.iter("node"):
-            if row.get("resource-id") != APP + ":id/linear_layout_item_comment":
+            if row.get("resource-id") != phone.app + ":id/linear_layout_item_comment":
                 continue
             if not any(n.get("text") == body for n in row.iter("node")):
                 continue
             for button in row.iter("node"):
-                if button.get("resource-id") == APP + ":id/" + action:
+                if button.get("resource-id") == phone.app + ":id/" + action:
                     left, top, right, bottom = map(int, re.findall(r"\d+", button.get("bounds")))
                     if right > left and bottom > top:
                         phone.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
@@ -189,75 +187,67 @@ def check_swipe_actions(phone, fixture):
 
 
 def main():
-    global APP
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="Disposable rooted emulator with English locale")
-    parser.add_argument("--app", default=APP, help="Application id, for example the .debug variant")
-    args = parser.parse_args()
-    APP = android_ui.APP = args.app
-    android_ui.ACTIVITIES = args.app + "/eu.toldi.infinityforlemmy.activities."
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    phone.adb("shell", "am", "force-stop", APP)
-    with serve_fixture(phone, InboxFixture(GUEST_PORT, ThreadHandler), GUEST_PORT) as fixture:
-        phone.sign_in("tester", fixture.origin)
-        check_swipe_actions(phone, fixture)
-        phone.start("AccountSavedThingActivity", "--ei", "vote_filter", "-1")
-        phone.element("Comments", tap=True)
-        phone.element("Nested reply")
-        # The comment list sits in a pager here, which would answer a swipe right by going back to the posts.
-        time.sleep(2)
-        swipe_right(phone, "Nested reply")
-        expect_vote(phone, fixture, ("like", LEAF, 0), "A swipe on a listed comment must vote instead of changing tabs")
-        phone.element("Nested reply")
-        print("Swipe actions work in comment lists next to other tabs.", flush=True)
-        phone.element("more_button_item_post_comment", tap=True)
-        phone.element("Jump to parent comment", tap=True)
-        phone.await_activity("ViewPostDetailActivity")
-        phone.element("Immediate parent")
-        if ("thread", PARENT) not in fixture.events:
-            raise AssertionError("Opening the parent from vote history must request the immediate parent's ID")
-        print("Parent opened from vote history.", flush=True)
+    args = check_parser(__doc__).parse_args()
+    with tested_app(args) as phone:
+        with serve_fixture(phone, InboxFixture(GUEST_PORT, ThreadHandler), GUEST_PORT) as fixture:
+            phone.sign_in("tester", fixture.origin)
+            check_swipe_actions(phone, fixture)
+            phone.start("AccountSavedThingActivity", "--ei", "vote_filter", "-1")
+            phone.element("Comments", tap=True)
+            phone.element("Nested reply")
+            # The comment list sits in a pager here, which would answer a swipe right by going back to the posts.
+            time.sleep(2)
+            swipe_right(phone, "Nested reply")
+            expect_vote(phone, fixture, ("like", LEAF, 0), "A swipe on a listed comment must vote instead of changing tabs")
+            phone.element("Nested reply")
+            print("Swipe actions work in comment lists next to other tabs.", flush=True)
+            phone.element("more_button_item_post_comment", tap=True)
+            phone.element("Jump to parent comment", tap=True)
+            phone.await_activity("ViewPostDetailActivity")
+            phone.element("Immediate parent")
+            if ("thread", PARENT) not in fixture.events:
+                raise AssertionError("Opening the parent from vote history must request the immediate parent's ID")
+            print("Parent opened from vote history.", flush=True)
 
-        requested = fixture.events.count(("thread", PARENT))
-        tap_comment_action(phone, "Nested reply", "more_button_item_post_comment")
-        phone.element("Jump to parent comment", tap=True)
-        phone.element("Immediate parent")
-        if fixture.events.count(("thread", PARENT)) != requested:
-            raise AssertionError("Jumping to a parent already in the thread unexpectedly reopened it")
+            requested = fixture.events.count(("thread", PARENT))
+            tap_comment_action(phone, "Nested reply", "more_button_item_post_comment")
+            phone.element("Jump to parent comment", tap=True)
+            phone.element("Immediate parent")
+            if fixture.events.count(("thread", PARENT)) != requested:
+                raise AssertionError("Jumping to a parent already in the thread unexpectedly reopened it")
 
-        tap_comment_action(phone, "Immediate parent", "reply_button_item_post_comment")
-        phone.enter("comment_comment_edit_text", "ReplyFromContinuity")
-        phone.element("action_send_comment_activity", tap=True)
-        phone.await_activity("CommentActivity", active=False)
-        phone.element("ReplyFromContinuity")
-        if ("reply", PARENT, "ReplyFromContinuity") not in fixture.events:
-            raise AssertionError("The nested reply did not reach the selected parent")
-        shown = visible_texts(phone).count("Nested reply")
-        if shown != 1:
-            raise AssertionError(f"Replying in a thread must not show its existing replies again, saw Nested reply {shown} times")
-        print("In-thread parent navigation and nested reply passed.", flush=True)
+            tap_comment_action(phone, "Immediate parent", "reply_button_item_post_comment")
+            phone.enter("comment_comment_edit_text", "ReplyFromContinuity")
+            phone.element("action_send_comment_activity", tap=True)
+            phone.await_activity("CommentActivity", active=False)
+            phone.element("ReplyFromContinuity")
+            if ("reply", PARENT, "ReplyFromContinuity") not in fixture.events:
+                raise AssertionError("The nested reply did not reach the selected parent")
+            shown = visible_texts(phone).count("Nested reply")
+            if shown != 1:
+                raise AssertionError(f"Replying in a thread must not show its existing replies again, saw Nested reply {shown} times")
+            print("In-thread parent navigation and nested reply passed.", flush=True)
 
-        try:
-            phone.element("Reply on the second page")
-        except AssertionError:
-            print("Comment requests:", [event[1] for event in fixture.events if event[0] == "list"], flush=True)
-            raise
-        print("The thread's second page of comments loaded.", flush=True)
-        fixture.events[:] = [event for event in fixture.events if event[0] != "all"]
-        phone.element("Click here to browse all comments", tap=True)
-        phone.element("View all comments", tap=True)
-        phone.element("Root of discussion")
-        pages = [event[1] for event in fixture.events if event[0] == "all"]
-        if pages[:1] != ["1"]:
-            raise AssertionError(f"Browsing all comments from a thread must start at the first page, requested {pages}")
-        print("Browsing all comments from a thread starts at the first page.", flush=True)
+            try:
+                phone.element("Reply on the second page")
+            except AssertionError:
+                print("Comment requests:", [event[1] for event in fixture.events if event[0] == "list"], flush=True)
+                raise
+            print("The thread's second page of comments loaded.", flush=True)
+            fixture.events[:] = [event for event in fixture.events if event[0] != "all"]
+            phone.element("Click here to browse all comments", tap=True)
+            phone.element("View all comments", tap=True)
+            phone.element("Root of discussion")
+            pages = [event[1] for event in fixture.events if event[0] == "all"]
+            if pages[:1] != ["1"]:
+                raise AssertionError(f"Browsing all comments from a thread must start at the first page, requested {pages}")
+            print("Browsing all comments from a thread starts at the first page.", flush=True)
 
-        tap_comment_action(phone, "Root of discussion", "more_button_item_post_comment")
-        tap_after_scrolling(phone, "Add author to a comment filter")
-        phone.element("fab_comment_filter_preference_activity", tap=True)
-        phone.element(f"robin@127.0.0.1:{GUEST_PORT}")
-        print("Adding a comment's author to a comment filter fills in Exclude users.", flush=True)
+            tap_comment_action(phone, "Root of discussion", "more_button_item_post_comment")
+            tap_after_scrolling(phone, "Add author to a comment filter")
+            phone.element("fab_comment_filter_preference_activity", tap=True)
+            phone.element(f"robin@127.0.0.1:{GUEST_PORT}")
+            print("Adding a comment's author to a comment filter fills in Exclude users.", flush=True)
 
 
 if __name__ == "__main__":

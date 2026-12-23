@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 """Exercise the installed Continuity release on a disposable Android emulator."""
 
-import argparse
 import re
 import time
 
-from android_ui import APP, Emulator, serve_fixture
+from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import InboxFixture
 
 GUEST_PORT = 19126
@@ -102,7 +101,7 @@ def check_system_notification(phone, fixture):
     deadline = time.monotonic() + 120
     while time.monotonic() < deadline:
         posted = phone.adb("shell", "dumpsys", "notification")
-        if any("NotificationRecord(" in line and APP in line and f"tag={owner}" in line
+        if any("NotificationRecord(" in line and phone.app in line and f"tag={owner}" in line
                for line in posted.splitlines()):
             break
         time.sleep(2)
@@ -124,28 +123,26 @@ def check_system_notification(phone, fixture):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--serial", required=True, help="ADB serial of a disposable rooted emulator")
+    parser = check_parser(__doc__)
     parser.add_argument("--system-notification", action="store_true",
                         help="Test the notification shade on a fresh Android 6 app profile")
     parser.add_argument("--post-actions", action="store_true", help="Also test Hide and Undo on Continuity 0.1.4+")
     args = parser.parse_args()
     if args.system_notification and args.post_actions:
         parser.error("--post-actions runs after the inbox and vote-history test")
-    phone = Emulator(args.serial)
-    phone.check_disposable()
-    with serve_fixture(phone, InboxFixture(GUEST_PORT), GUEST_PORT) as fixture:
-        try:
-            if args.system_notification:
-                check_system_notification(phone, fixture)
-            else:
-                check_inbox(phone, fixture)
-                if args.post_actions:
-                    check_post_undo(phone, fixture)
-        except AssertionError:
-            print(f"Fixture requests: {fixture.events}", flush=True)
-            raise
-    print("System notification test passed." if args.system_notification else "Release inbox test passed.")
+    with tested_app(args) as phone:
+        with serve_fixture(phone, InboxFixture(GUEST_PORT), GUEST_PORT) as fixture:
+            try:
+                if args.system_notification:
+                    check_system_notification(phone, fixture)
+                else:
+                    check_inbox(phone, fixture)
+                    if args.post_actions:
+                        check_post_undo(phone, fixture)
+            except AssertionError:
+                print(f"Fixture requests: {fixture.events}", flush=True)
+                raise
+        print("System notification test passed." if args.system_notification else "Release inbox test passed.")
 
 
 if __name__ == "__main__":
