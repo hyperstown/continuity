@@ -5,12 +5,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.Editable;
 import android.util.Log;
 import android.view.InflateException;
 import android.view.MenuItem;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
@@ -33,7 +31,6 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -42,12 +39,14 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
+import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.account.AccountSettingsAPI;
+import eu.toldi.infinityforlemmy.account.AccountSync;
 import eu.toldi.infinityforlemmy.adapters.CustomArrayAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
-import eu.toldi.infinityforlemmy.asynctasks.ParseAndInsertNewAccount;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
@@ -57,9 +56,9 @@ import eu.toldi.infinityforlemmy.lemmyverse.LemmyVerseFetchInstances;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
 import eu.toldi.infinityforlemmy.user.MyUserInfo;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import okhttp3.HttpUrl;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -72,9 +71,6 @@ import androidx.core.graphics.Insets;
 import android.view.View;
 
 public class LoginActivity extends BaseActivity {
-
-    private static final String ENABLE_DOM_STATE = "EDS";
-    private static final String IS_AGREE_TO_USER_AGGREMENT_STATE = "IATUAS";
 
     public static final String EXTRA_INPUT_USERNAME = "INPUT_USERNAME";
     public static final String EXTRA_INPUT_INSTANCE = "INPUT_INSTANCE";
@@ -133,8 +129,6 @@ public class LoginActivity extends BaseActivity {
     Retrofit mLemmyVerseRetrofit;
 
     @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
-    @Inject
     @Named("default")
     SharedPreferences mSharedPreferences;
     @Inject
@@ -143,10 +137,7 @@ public class LoginActivity extends BaseActivity {
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
     @Inject
-    Executor mExecutor;
-    private String authCode;
-    private boolean enableDom = false;
-    private boolean isAgreeToUserAgreement = false;
+    AccountSync mAccountSync;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -201,11 +192,6 @@ public class LoginActivity extends BaseActivity {
         setSupportActionBar(toolbar);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
-        if (savedInstanceState != null) {
-            enableDom = savedInstanceState.getBoolean(ENABLE_DOM_STATE);
-            isAgreeToUserAgreement = savedInstanceState.getBoolean(IS_AGREE_TO_USER_AGGREMENT_STATE);
-        }
 
         // Get username and instance from intent
         Intent intent = getIntent();
@@ -309,14 +295,14 @@ public class LoginActivity extends BaseActivity {
     }
 
     private String instanceOrigin() {
-        String value = instance_input.getText().toString().trim();
-        HttpUrl url = value.isEmpty() ? null : HttpUrl.parse(correctURL(value));
-        if (url == null || !url.username().isEmpty() || !url.password().isEmpty()) {
-            instance_input.setError(getString(R.string.instance_cannot_be_empty));
+        String text = instance_input.getText().toString();
+        String instance = LemmyUtils.instanceUrl(text);
+        if (instance == null) {
+            instance_input.setError(getString(text.trim().isEmpty()
+                    ? R.string.instance_cannot_be_empty : R.string.invalid_instance_address));
             instance_input.requestFocus();
-            return null;
         }
-        return url.newBuilder().encodedPath("/").query(null).fragment(null).build().toString();
+        return instance;
     }
 
     LemmyAPI registrationApi(String origin) {
@@ -324,41 +310,39 @@ public class LoginActivity extends BaseActivity {
     }
 
     private void loadAccount(String instance, String token) {
-        FetchSiteInfo.fetchSiteInfo(mRetrofit.forAccount(instance, token), token, new FetchSiteInfo.FetchSiteInfoListener() {
+        FetchSiteInfo.fetchSiteInfo(mRetrofit, instance, token, new ApiCall.Listener<>() {
             @Override
-            public void onFetchSiteInfoSuccess(SiteInfo siteInfo, MyUserInfo user) {
+            public void onSuccess(SiteInfo siteInfo) {
+                MyUserInfo user = siteInfo.getUser();
                 if (user == null) {
-                    onFetchSiteInfoFailed(true);
+                    onFailure(new LoadFailure(200, null));
                     return;
                 }
                 boolean canDownvote = siteInfo.isEnable_downvotes();
                 boolean bearerAuth = siteInfo.supportsBearerAuth();
-                ParseAndInsertNewAccount.parseAndInsertNewAccount(mExecutor, new Handler(),
-                        user.getQualifiedName(), user.getDisplayName(), token, user.getProfileImageUrl(),
-                        user.getBannerImageUrl(), authCode, instance, canDownvote, mRedditDataRoomDatabase,
-                        () -> {
-                            mRetrofit.setAccount(instance, bearerAuth ? token : null);
-                            mCurrentAccountSharedPreferences.edit()
-                                    .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
-                                    .putString(SharedPreferencesUtils.ACCOUNT_NAME, user.getDisplayName())
-                                    .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, user.getQualifiedName())
-                                    .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
-                                    .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, user.getProfileImageUrl())
-                                    .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote)
-                                    .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, user.isAdmin())
-                                    .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
-                                    .putBoolean(SharedPreferencesUtils.instanceBearerAuthKey(instance), bearerAuth)
-                                    .apply();
-                            setResult(Activity.RESULT_OK, new Intent());
-                            finish();
-                        });
+                mAccountSync.signIn(new Account(user.getQualifiedName(), user.getDisplayName(), token, null,
+                        user.getProfileImageUrl(), user.getBannerImageUrl(), true, instance, canDownvote), siteInfo, () -> {
+                    mRetrofit.setAccount(instance, bearerAuth ? token : null);
+                    mCurrentAccountSharedPreferences.edit()
+                            .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
+                            .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, user.getQualifiedName())
+                            .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
+                            .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, user.getProfileImageUrl())
+                            .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote)
+                            .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, user.isAdmin())
+                            .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
+                            .putBoolean(SharedPreferencesUtils.instanceBearerAuthKey(instance), bearerAuth)
+                            .apply();
+                    setResult(Activity.RESULT_OK, new Intent());
+                    finish();
+                });
             }
 
             @Override
-            public void onFetchSiteInfoFailed(boolean parseFailed) {
+            public void onFailure(LoadFailure failure) {
                 setLoginInProgress(false);
-                int error = parseFailed ? R.string.parse_user_info_error : R.string.cannot_fetch_user_info;
-                Toast.makeText(LoginActivity.this, error, Toast.LENGTH_SHORT).show();
+                Toast.makeText(LoginActivity.this, getString(R.string.cannot_fetch_user_info) + "\n"
+                        + failure.describe(LoginActivity.this), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -466,25 +450,6 @@ public class LoginActivity extends BaseActivity {
             result = false;
         }
         return result;
-    }
-    private static String correctURL(String url) {
-        if (url == null || url.isEmpty()) {
-            throw new IllegalArgumentException("URL cannot be null or empty");
-        }
-
-        if (!url.startsWith("http://") && !url.startsWith("https://")) {
-            url = "https://" + url;
-        }
-
-        return url;
-    }
-
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(ENABLE_DOM_STATE, enableDom);
-        outState.putBoolean(IS_AGREE_TO_USER_AGGREMENT_STATE, isAgreeToUserAgreement);
     }
 
     @Override

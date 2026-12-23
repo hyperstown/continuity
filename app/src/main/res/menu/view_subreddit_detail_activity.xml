@@ -65,11 +65,6 @@
         android:title="@string/view_instance"
         app:showAsAction="never" />
 
-    <item
-        android:id="@+id/action_contact_mods_view_subreddit_detail_activity"
-        android:orderInCategory="10"
-        android:title="@string/action_contact_mods"
-        app:showAsAction="never" />
     <item android:id="@+id/edit_community"
         android:title="@string/community_editor_edit"
         android:visible="false"

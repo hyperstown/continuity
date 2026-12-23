@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">コミュニティーを選択</string>
     <string name="post_link_activity_label">リンク</string>
     <string name="post_image_activity_label">画像</string>
-    <string name="post_video_activity_label">動画</string>
     <string name="rules_activity_label">ルール</string>
     <string name="search_community_activity_label">コミュニティー</string>
     <string name="edit_post_activity_label">投稿を編集</string>
@@ -139,11 +138,9 @@
     <!-- Fuzzy -->
     <string name="title_required">タイトルが必要です</string>
     <string name="link_required">リンクが必要です</string>
-    <string name="select_an_image">画像を選択してください</string>
     <string name="posting">投稿中</string>
     <string name="post_failed">投稿できませんでした</string>
     <string name="error_processing_image">画像の処理中にエラーが発生しました</string>
-    <string name="error_processing_video">動画の処理中にエラーが発生しました</string>
     <string name="download_started">ダウンロードを開始しました。進捗は通知で確認してください。</string>
     <string name="comment_load_more_comments">コメントをさらにロードする</string>
     <string name="comment_load_more_comments_failed">ロードに失敗しました。タップでリトライします。</string>
@@ -163,7 +160,6 @@
     <string name="select_from_gallery">画像を選択</string>
     <string name="select_again">追加選択</string>
     <string name="error_getting_image">画像を取得中にエラーが発生しました</string>
-    <string name="error_getting_video">動画を取得中にエラーが発生しました</string>
     <string name="no_camera_available">カメラアプリがありません</string>
     <string name="error_creating_temp_file">一時ファイル作成中にエラーが発生しました</string>
     <string name="spoiler">ネタバレ</string>
@@ -401,8 +397,6 @@
     <string name="elapsed_time_a_year_ago">1年</string>
     <string name="elapsed_time_years_ago">%1$d年</string>
     <string name="error_getting_multi_reddit_data">カスタムフィードのデータを取得中にエラーが発生しました</string>
-    <string name="error_loading_multi_reddit_list">カスタムフィードの同期ができませんでした</string>
-    <string name="error_loading_subscriptions">登録済み情報を同期できませんでした</string>
     <string name="error_getting_community_name">Subreddit名を取得中にエラーが発生しました</string>
     <string name="share_post_link">投稿リンクを共有</string>
     <string name="share_image_link">画像リンクを共有</string>
@@ -895,7 +889,6 @@
     <string name="uploading_image">アップロード中</string>
     <string name="upload_image_failed">画像をアップロードできません</string>
     <string name="search_comments">コメントを検索</string>
-    <string name="please_wait_image_is_uploading">画像はまだアップロード中です。お待ちください。</string>
     <string name="settings_post_details_title">投稿の詳細</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">縦画面で投稿とコメントを分割する</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">横画面で投稿とコメントを分割する</string>
@@ -929,8 +922,6 @@
     <string name="app_lock_timeout_6_hours">6時間</string>
     <string name="app_lock_timeout_12_hours">12時間</string>
     <string name="app_lock_timeout_24_hours">24時間</string>
-    <string name="post_gallery_activity_label">ギャラリー</string>
-    <string name="post_poll_activity_label">投票</string>
     <string name="comment_filter_preference_activity_label">コメントをフィルター</string>
     <string name="customize_comment_filter_activity_label">コメントフィルターをカスタマイズ</string>
     <string name="action_open_external_browser">ブラウザーで開く</string>
@@ -950,17 +941,10 @@
     <string name="go_to_top">"トップへ"</string>
     <string name="no_activity_found_for_external_browser">"開くための外部アプリがありません"</string>
     <string name="no_more_posts">"投稿はこれ以上ありません"</string>
-    <string name="option_1_hint">"選択肢1（必須）"</string>
-    <string name="option_2_hint">"選択肢2（必須）"</string>
-    <string name="option_3_hint">"選択肢3"</string>
-    <string name="option_4_hint">"選択肢4"</string>
-    <string name="option_5_hint">"選択肢5"</string>
-    <string name="option_6_hint">"選択肢6"</string>
     <string name="post_filter_usage_search">"検索"</string>
     <string name="post_layout_gallery">"ギャラリーレイアウト"</string>
     <string name="post_type_gallery">"ギャラリー"</string>
     <string name="posting_gallery">"ギャラリーを投稿"</string>
-    <string name="reddit_gallery_item_caption_hint">"説明文（180字以内）"</string>
     <string name="save_comment">"保存"</string>
     <string name="select_a_ttf_font">"ttfフォントファイルを選択してください"</string>
     <string name="set_by_battery_saver">"バッテリーセーバーが設定されました"</string>
@@ -970,10 +954,8 @@
     <string name="settings_post_history_title">"投稿履歴"</string>
     <string name="settings_require_authentication_to_show_accounts">"アカウントを表示するためには認証が必要です"</string>
     <string name="theme_item_current_user_color">"現在のユーザー"</string>
-    <string name="two_options_required">"良い投票には2つ以上の選択肢が必要です！"</string>
     <string name="unable_to_copy_font_file">"このフォントをコピーできません"</string>
     <string name="unable_to_get_font_file">"このフォントを取得できません"</string>
     <string name="unable_to_load_font">"カスタムフォントを読み込めません"</string>
     <string name="unsave_comment">"保存しない"</string>
-    <string name="voting_length">"投票期間: %1$d日間"</string>
 </resources>

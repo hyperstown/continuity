@@ -8,7 +8,6 @@
     <string name="community_selection_activity_label">Wähle eine Community</string>
     <string name="post_link_activity_label">Link-Beitrag</string>
     <string name="post_image_activity_label">Bild-Beitrag</string>
-    <string name="post_video_activity_label">Video-Beitrag</string>
     <string name="rules_activity_label">Regeln</string>
     <string name="search_community_activity_label">Communities</string>
     <string name="edit_post_activity_label">Beitrag bearbeiten</string>
@@ -132,11 +131,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Der Beitrag braucht einen guten Titel</string>
     <string name="link_required">Hey, wo ist der Link\?</string>
-    <string name="select_an_image">Bitte wähle zuerst ein Bild</string>
     <string name="posting">Poste</string>
     <string name="post_failed">Konnte es nicht posten</string>
     <string name="error_processing_image">Fehler beim Verarbeiten des Bildes</string>
-    <string name="error_processing_video">Fehler beim Bearbeiten des Videos</string>
     <string name="download_started">Herunterladen gestartet. Prüfe die Benachrichtigung bezüglich des Fortschritts.</string>
     <string name="comment_load_more_comments">Lade mehr Kommentare</string>
     <string name="comment_load_more_comments_failed">Laden fehlgeschlagen. Tippen für Neuversuch.</string>
@@ -156,7 +153,6 @@
     <string name="select_from_gallery">Wähle ein Bild</string>
     <string name="select_again">Erneut auswählen</string>
     <string name="error_getting_image">Fehler beim Abruf des Bildes</string>
-    <string name="error_getting_video">Fehler beim Abruf des Videos</string>
     <string name="no_camera_available">Keine Kamera-App verfügbar</string>
     <string name="error_creating_temp_file">Fehler beim Erstellen der temporären Datei</string>
     <string name="spoiler">Spoiler</string>
@@ -387,8 +383,6 @@
     <string name="elapsed_time_a_year_ago">1 Jahr</string>
     <string name="elapsed_time_years_ago">%1$d Jahre</string>
     <string name="error_getting_multi_reddit_data">Fehler beim Abrufen der Multicommunity-Daten</string>
-    <string name="error_loading_multi_reddit_list">Kann Multicommunities nicht synchronisieren</string>
-    <string name="error_loading_subscriptions">Kann Abonnements nicht synchronisieren</string>
     <string name="share_this_app">Probier Continuity aus, ein fantastischer Lemmy-Client!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Fehler beim Abrufen des Subreddit-Namens</string>
@@ -917,7 +911,6 @@
 \n
 \nMöchtest du trotzdem fortfahren\?</string>
     <string name="reply">Antworten</string>
-    <string name="post_gallery_activity_label">Galeriebeitrag</string>
     <string name="receive_post_reply_notifications">Benachrichtigungen für Antworten auf Beiträge empfangen</string>
     <string name="posting_gallery">Posts Galerie</string>
     <string name="label_reddit">Reddit</string>
@@ -947,7 +940,6 @@
     <string name="get_image_bitmap_failed">Konnte das Bitmap des Bildes nicht herunterladen</string>
     <string name="upload_image_failed">Das Bild konnte nicht hochgeladen werden</string>
     <string name="search_comments">Kommentare durchsuchen</string>
-    <string name="please_wait_image_is_uploading">Ein Bild wird noch hochgeladen. Bitte warten Sie.</string>
     <!-- Fuzzy -->
     <string name="settings_post_details_title">Post Informationen</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Post und Kommentare im Hochformat trennen</string>
@@ -1013,10 +1005,7 @@
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Anzeige-Name</string>
-    <string name="post_poll_activity_label">Umfrage-Post</string>
     <string name="action_open_external_browser">Im Browser öffnen</string>
-    <string name="voting_length">Abstimmungslänge: %1$d tage</string>
-    <string name="two_options_required">Eine gute Umfrage braucht zwei oder mehr Optionen!</string>
     <string name="no_activity_found_for_external_browser">Keinen externen Browser gefunden</string>
     <string name="settings_require_authentication_to_show_accounts">Authentifizierung benötigt um Profile anzuzeigen</string>
     <string name="settings_custom_font_family_title">Benutzerdefinierte Schriftart-familie</string>
@@ -1037,14 +1026,6 @@
     <string name="unable_to_get_font_file">Schriftart konnte nicht geladen werden</string>
     <string name="unable_to_load_font">Benutzerdefinierte Schriftart konnte nicht geladen werden</string>
     <string name="unable_to_copy_font_file">Schriftart konnte nicht kopiert werden</string>
-    <string name="reddit_gallery_item_caption_hint">Titel (max 180 Buchstaben)</string>
-    <string name="reddit_gallery_item_url_hint">Url</string>
-    <string name="option_1_hint">Option 1 (notwendig)</string>
-    <string name="option_2_hint">Option 2 (notwendig)</string>
-    <string name="option_3_hint">Option 3</string>
-    <string name="option_4_hint">Option 4</string>
-    <string name="option_5_hint">Option 5</string>
-    <string name="option_6_hint">Option 6</string>
     <string name="not_a_valid_number">Keine valide Nummer</string>
     <string name="action_create_github_issue">GitHub Issue erstellen</string>
     <string name="action_more_options">Erweiterte Optionen</string>

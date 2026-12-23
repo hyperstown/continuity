@@ -630,66 +630,17 @@ public class CustomizeMainPageTabsFragment extends Fragment {
     }
 
     private void selectName(int tab) {
-        switch (tab) {
-            case 0:
-                switch (tab1CurrentPostType) {
-                    case 3: {
-                        Intent intent = new Intent(activity, SubredditSelectionActivity.class);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                    case 4: {
-                        Intent intent = new Intent(activity, MultiredditSelectionActivity.class);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                    case 5: {
-                        Intent intent = new Intent(activity, SearchActivity.class);
-                        intent.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                }
+        int postType = tab == 0 ? tab1CurrentPostType : tab == 1 ? tab2CurrentPostType : tab3CurrentPostType;
+        switch (postType) {
+            case SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_SUBREDDIT:
+                startActivityForResult(new Intent(activity, SubredditSelectionActivity.class), tab);
                 break;
-            case 1:
-                switch (tab2CurrentPostType) {
-                    case 3: {
-                        Intent intent = new Intent(activity, SubredditSelectionActivity.class);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                    case 4: {
-                        Intent intent = new Intent(activity, MultiredditSelectionActivity.class);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                    case 5: {
-                        Intent intent = new Intent(activity, SearchActivity.class);
-                        intent.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                }
+            case SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_MULTIREDDIT:
+                startActivityForResult(new Intent(activity, MultiredditSelectionActivity.class), tab);
                 break;
-            case 2:
-                switch (tab3CurrentPostType) {
-                    case 3: {
-                        Intent intent = new Intent(activity, SubredditSelectionActivity.class);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                    case 4: {
-                        Intent intent = new Intent(activity, MultiredditSelectionActivity.class);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                    case 5: {
-                        Intent intent = new Intent(activity, SearchActivity.class);
-                        intent.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true);
-                        startActivityForResult(intent, tab);
-                        break;
-                    }
-                }
+            case SharedPreferencesUtils.MAIN_PAGE_TAB_POST_TYPE_USER:
+                startActivityForResult(new Intent(activity, SearchActivity.class)
+                        .putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true), tab);
                 break;
         }
     }
@@ -697,64 +648,39 @@ public class CustomizeMainPageTabsFragment extends Fragment {
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (resultCode == Activity.RESULT_OK && data != null) {
-            switch (requestCode) {
-                case 0:
-                    if (data.hasExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA)) {
-                        tab1CurrentName = ((SubscribedSubredditData) data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA)).getName();
-                        tab1NameSummaryTextView.setText(tab1CurrentName);
-                        mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_1_NAME, tab1CurrentName).apply();
-                    } else if (data.hasExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT)) {
-                        MultiReddit multireddit = data.getParcelableExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT);
-                        if (multireddit != null) {
-                            tab1CurrentName = multireddit.getPath();
-                            tab1NameSummaryTextView.setText(tab1CurrentName);
-                            mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_1_NAME, tab1CurrentName).apply();
-                        }
-                    } else if (data.hasExtra(SearchActivity.EXTRA_RETURN_USER_NAME)) {
-                        tab1CurrentName = data.getStringExtra(SearchActivity.EXTRA_RETURN_USER_NAME);
-                        tab1NameSummaryTextView.setText(tab1CurrentName);
-                        mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_1_NAME, tab1CurrentName).apply();
-                    }
-                    break;
-                case 1:
-                    if (data.hasExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA)) {
-                        tab2CurrentName = ((SubscribedSubredditData) data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA)).getName();
-                        tab2NameSummaryTextView.setText(tab2CurrentName);
-                        mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_2_NAME, tab2CurrentName).apply();
-                    } else if (data.hasExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT)) {
-                        MultiReddit multireddit = data.getParcelableExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT);
-                        if (multireddit != null) {
-                            tab2CurrentName = multireddit.getPath();
-                            tab2NameSummaryTextView.setText(tab2CurrentName);
-                            mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_2_NAME, tab2CurrentName).apply();
-                        }
-                    } else if (data.hasExtra(SearchActivity.EXTRA_RETURN_USER_NAME)) {
-                        tab2CurrentName = data.getStringExtra(SearchActivity.EXTRA_RETURN_USER_NAME);
-                        tab2NameSummaryTextView.setText(tab2CurrentName);
-                        mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_2_NAME, tab2CurrentName).apply();
-                    }
-                    break;
-                case 2:
-                    if (data.hasExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA)) {
-                        tab3CurrentName = ((SubscribedSubredditData) data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA)).getName();
-                        tab3NameSummaryTextView.setText(tab3CurrentName);
-                        mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_3_NAME, tab3CurrentName).apply();
-                    } else if (data.hasExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT)) {
-                        MultiReddit multireddit = data.getParcelableExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT);
-                        if (multireddit != null) {
-                            tab3CurrentName = multireddit.getPath();
-                            tab3NameSummaryTextView.setText(tab3CurrentName);
-                            mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_3_NAME, tab3CurrentName).apply();
-                        }
-                    } else if (data.hasExtra(SearchActivity.EXTRA_RETURN_USER_NAME)) {
-                        tab3CurrentName = data.getStringExtra(SearchActivity.EXTRA_RETURN_USER_NAME);
-                        tab3NameSummaryTextView.setText(tab3CurrentName);
-                        mainActivityTabsSharedPreferences.edit().putString((accountName == null ? "" : accountName) + SharedPreferencesUtils.MAIN_PAGE_TAB_3_NAME, tab3CurrentName).apply();
-                    }
-                    break;
-            }
+        String name = resultCode == Activity.RESULT_OK && data != null ? getPickedName(data) : null;
+        if (name == null) {
+            return;
         }
+        String account = accountName == null ? "" : accountName;
+        switch (requestCode) {
+            case 0:
+                tab1CurrentName = name;
+                tab1NameSummaryTextView.setText(name);
+                mainActivityTabsSharedPreferences.edit().putString(account + SharedPreferencesUtils.MAIN_PAGE_TAB_1_NAME, name).apply();
+                break;
+            case 1:
+                tab2CurrentName = name;
+                tab2NameSummaryTextView.setText(name);
+                mainActivityTabsSharedPreferences.edit().putString(account + SharedPreferencesUtils.MAIN_PAGE_TAB_2_NAME, name).apply();
+                break;
+            case 2:
+                tab3CurrentName = name;
+                tab3NameSummaryTextView.setText(name);
+                mainActivityTabsSharedPreferences.edit().putString(account + SharedPreferencesUtils.MAIN_PAGE_TAB_3_NAME, name).apply();
+                break;
+        }
+    }
+
+    /** What a feed needs to show the picked community, group or person: a full name, or the path of a group. */
+    @Nullable
+    private static String getPickedName(Intent data) {
+        SubscribedSubredditData community = data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA);
+        if (community != null) {
+            return community.getQualified_name();
+        }
+        MultiReddit group = data.getParcelableExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT);
+        return group != null ? group.getPath() : data.getStringExtra(SearchActivity.EXTRA_RETURN_USER_HANDLE);
     }
 
     @Override

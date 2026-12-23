@@ -6,9 +6,10 @@ import android.os.Handler;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.account.Account;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
-import eu.toldi.infinityforlemmy.user.MyUserInfo;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class SwitchAccount {
@@ -46,7 +47,6 @@ public class SwitchAccount {
         holder.setAccount(instance, bearer ? token : null);
         prefs.edit()
                 .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
-                .putString(SharedPreferencesUtils.ACCOUNT_NAME, account.getDisplay_name())
                 .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, account.getAccountName())
                 .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
                 .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearer)
@@ -59,21 +59,21 @@ public class SwitchAccount {
             return;
         }
 
-        FetchSiteInfo.fetchSiteInfo(holder.forAccount(instance, token), null, new FetchSiteInfo.FetchSiteInfoListener() {
+        FetchSiteInfo.fetchSiteInfo(holder, instance, token, new ApiCall.Listener<>() {
             @Override
-            public void onFetchSiteInfoSuccess(SiteInfo site, MyUserInfo user) {
+            public void onSuccess(SiteInfo site) {
                 if (!SharedPreferencesUtils.isCurrentAccount(prefs, account.getAccountName(), instance, token)) return;
                 boolean useBearer = site.supportsBearerAuth();
                 holder.setAccount(instance, useBearer ? token : null);
                 prefs.edit().putBoolean(modeKey, useBearer)
                         .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, useBearer)
                         .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes())
-                        .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, user != null && user.isAdmin()).apply();
+                        .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, site.getUser() != null && site.getUser().isAdmin()).apply();
                 listener.switched(account);
             }
 
             @Override
-            public void onFetchSiteInfoFailed(boolean parseFailed) {
+            public void onFailure(LoadFailure failure) {
                 if (SharedPreferencesUtils.isCurrentAccount(prefs, account.getAccountName(), instance, token)) {
                     listener.switched(account);
                 }

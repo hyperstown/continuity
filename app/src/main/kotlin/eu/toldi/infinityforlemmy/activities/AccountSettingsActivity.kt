@@ -436,8 +436,7 @@ class AccountSettingsActivity : BaseActivity() {
         model.save(changes) { updated ->
             if (name == null) return@save
             val displayName = updated.displayName.ifBlank { updated.name.ifBlank { name.substringBefore('@') } }
-            account.edit().putString(SharedPreferencesUtils.ACCOUNT_NAME, displayName)
-                .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, updated.avatar).apply()
+            account.edit().putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, updated.avatar).apply()
             executor.execute { database.accountDao().updateProfile(name, displayName, updated.avatar, updated.banner) }
         }
     }

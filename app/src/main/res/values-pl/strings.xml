@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Wybierz subreddit</string>
     <string name="post_link_activity_label">Link</string>
     <string name="post_image_activity_label">Obraz</string>
-    <string name="post_video_activity_label">Film</string>
     <string name="rules_activity_label">Zasady</string>
     <string name="search_community_activity_label">Subreddity</string>
     <string name="edit_post_activity_label">Edytuj post</string>
@@ -130,11 +129,9 @@
     <string name="select_a_community">Wybierz najpierw subreddit</string>
     <string name="title_required">Post wymaga dobrego tytułu</string>
     <string name="link_required">Halo! Gdzie jest link\?</string>
-    <string name="select_an_image">Wybierz najpierw obraz</string>
     <string name="posting">Tworzę post</string>
     <string name="post_failed">Nie można było utworzyć posta</string>
     <string name="error_processing_image">Wystąpił błąd podczas przetwarzania obrazu</string>
-    <string name="error_processing_video">Wystąpił błąd podczas przetwarzania filmu</string>
     <string name="download_started">Rozpoczęto pobieranie. Sprawdź postęp w powiadomieniu.</string>
     <string name="comment_load_more_comments">Załaduj więcej komentarzy</string>
     <string name="comment_load_more_comments_failed">Nie udało się załadować. Naciśnij, aby spróbować ponownie.</string>
@@ -154,7 +151,6 @@
     <string name="select_from_gallery">Wybierz obraz</string>
     <string name="select_again">Wybierz ponownie</string>
     <string name="error_getting_image">Wystąpił błąd podczas pobierania obrazu</string>
-    <string name="error_getting_video">Wystąpił błąd podczas pobierania filmu</string>
     <string name="no_camera_available">Brak aplikacji aparatu</string>
     <string name="error_creating_temp_file">Wystąpił błąd podczas tworzenia pliku tymczasowego</string>
     <string name="spoiler">Spoiler</string>
@@ -374,8 +370,6 @@
     <string name="elapsed_time_a_year_ago">Rok temu</string>
     <string name="elapsed_time_years_ago">%1$d lat temu</string>
     <string name="error_getting_multi_reddit_data">Błąd podczas pobierania danych multiredditu</string>
-    <string name="error_loading_multi_reddit_list">Nie można zsynchronizować multiredditów</string>
-    <string name="error_loading_subscriptions">Nie można zsynchronizować subskrypcji</string>
     <string name="share_this_app">Sprawdź Continuity, niesamowitego klienta dla Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Błąd podczas uzyskiwania nazwy subreddita</string>
@@ -874,7 +868,6 @@
     <string name="uploading_image">Przesyłanie</string>
     <string name="upload_image_failed">Błąd przesyłania obrazu</string>
     <string name="search_comments">Szukaj w komentarzach</string>
-    <string name="please_wait_image_is_uploading">Obraz jest wciąż przesyłany. Proszę czekać.</string>
     <string name="settings_post_details_title">Informacje o poście</string>
     <string name="settings_separate_post_and_comments_summary">Autoodtwarzanie filmu będzie wyłączone na stronie informacji o poście</string>
     <string name="settings_secure_mode_title">Tryb Bezpieczny</string>
@@ -912,10 +905,7 @@
     <string name="app_lock_timeout_24_hours">24 godziny</string>
     <string name="action_contact_mods">Kontakt z modami</string>
     <!-- EditProfileActivity -->
-    <string name="post_poll_activity_label">Ankieta</string>
     <string name="action_open_external_browser">Otwórz w przeglądarce</string>
-    <string name="voting_length">Czas głosowania: %1$d dni</string>
-    <string name="two_options_required">Dobra ankieta wymaga dwóch lub więcej opcji!</string>
     <string name="no_activity_found_for_external_browser">Nie masz aplikacji, która obsłuży akcję uruchomienia w zewnętrznej przeglądarce</string>
     <!-- Fuzzy -->
     <string name="settings_require_authentication_to_show_accounts">Wymagaj autoryzacji, aby pokazać konta</string>
@@ -931,14 +921,6 @@
     <string name="unable_to_get_font_file">Nie udało się zdobyć Twojej czcionki</string>
     <string name="unable_to_load_font">Nie udało się załadować własnej czcionki</string>
     <string name="unable_to_copy_font_file">Nie udało się skopiować Twojej czcionki</string>
-    <string name="reddit_gallery_item_caption_hint">Podpis (maks. 180 znaków)</string>
-    <string name="reddit_gallery_item_url_hint">Url</string>
-    <string name="option_1_hint">Opcja 1 (Wymagane)</string>
-    <string name="option_2_hint">Opcja 2 (Wymagane)</string>
-    <string name="option_3_hint">Opcja 3</string>
-    <string name="option_4_hint">Opcja 4</string>
-    <string name="option_5_hint">Opcja 5</string>
-    <string name="option_6_hint">Opcja 6</string>
     <string name="not_a_valid_number">Nieprawidłowa liczba</string>
     <string name="blocks">Zablokowani</string>
     <string name="block_community_success">Społeczność została zablokowana!</string>
@@ -995,7 +977,6 @@
     <string name="contain_domain">"Zawiera tą domenę"</string>
     <string name="fetch_streamable_video_failed">"Błąd pobierania ze Streamable"</string>
     <string name="post_filter_name_hint">"Nazwa filtru posta"</string>
-    <string name="post_gallery_activity_label">"Post z galerią zdjęć"</string>
     <string name="settings_app_lock_timeout_title">"Limit czasu blokady aplikacji"</string>
     <string name="settings_click_to_show_media_in_gallery_layout">"Kliknij by pokazać media w układzie galerii"</string>
     <string name="settings_hide_upvote_ratio_title">"Ukryj stosunek upvoteów"</string>

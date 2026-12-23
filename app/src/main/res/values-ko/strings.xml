@@ -6,7 +6,6 @@
     <string name="post_text_activity_label">"텍스트 글"</string>
     <string name="post_link_activity_label">"링크 글"</string>
     <string name="post_image_activity_label">"사진 글"</string>
-    <string name="post_video_activity_label">"둥영상 글"</string>
     <string name="rules_activity_label">"규칙"</string>
     <string name="edit_post_activity_label">"글 편집"</string>
     <string name="edit_comment_activity_label">"댓글 편집"</string>
@@ -139,11 +138,9 @@
     <!-- Fuzzy -->
     <string name="title_required">"글은 좋은 제목이 필요합니다"</string>
     <string name="link_required">"링크가 어디 있죠?"</string>
-    <string name="select_an_image">"사진을 먼저 선택하세요"</string>
     <string name="posting">"글 게시 중"</string>
     <string name="post_failed">"게시에 실패했습니다"</string>
     <string name="error_processing_image">"사진 처리에 오류가 발생했습니다"</string>
-    <string name="error_processing_video">"둥영상 처리에 오류가 발생했습니다"</string>
     <string name="download_started">"다운로드가 시작되었습니다. 알림창에서 진행 상태를 확인하세요."</string>
     <string name="comment_load_more_comments">"댓글들 더 불러오기"</string>
     <string name="comment_load_more_comments_failed">"불러오기에 실패했습니다. 재시도하려면 탭하세요."</string>
@@ -161,7 +158,6 @@
     <string name="select_from_gallery">"사진을 선택하기"</string>
     <string name="select_again">"다시 선택"</string>
     <string name="error_getting_image">"사진을 불러오는데 오류가 발생했습니다"</string>
-    <string name="error_getting_video">"둥영상을 불러오는데 오류가 발생했습니다"</string>
     <string name="no_camera_available">"사용 가능한 카메라 어플이 없습니다"</string>
     <string name="error_creating_temp_file">"임시 파일을 생성하는데 오류가 발생했습니다"</string>
     <string name="spoiler">"스포일러"</string>
@@ -334,7 +330,6 @@
     <!-- Fuzzy -->
     <string name="elapsed_time_years_ago">"%1$d년"</string>
     <string name="error_getting_multi_reddit_data">"멀티레딧 데이터를 가져오는데 오류가 발생했습니다"</string>
-    <string name="error_loading_multi_reddit_list">"멀티레딧 동기화를 할 수 없음"</string>
     <string name="share_post_link">"글 링크 공유"</string>
     <string name="share_image_link">"사진 링크 공유"</string>
     <string name="share_gif_link">"Gif 링크 공유"</string>

@@ -4,764 +4,286 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Spanned;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
-import androidx.paging.PagedListAdapter;
+import androidx.core.util.Consumer;
 import androidx.recyclerview.widget.DiffUtil;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.button.MaterialButton;
 
+import java.util.List;
 import java.util.Locale;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.NetworkState;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.SaveComment;
-import eu.toldi.infinityforlemmy.SaveThing;
-import eu.toldi.infinityforlemmy.VoteThing;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
+import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMoreBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.Comment;
+import eu.toldi.infinityforlemmy.comment.CommentActions;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.CommentIndentationView;
-import eu.toldi.infinityforlemmy.customviews.CustomMarkwonAdapter;
-import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
-import eu.toldi.infinityforlemmy.customviews.SpoilerOnClickTextView;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockInterface;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockLinearLayoutManager;
 import eu.toldi.infinityforlemmy.databinding.ItemCommentBinding;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
-import io.noties.markwon.MarkwonPlugin;
 import io.noties.markwon.core.MarkwonTheme;
-import me.saket.bettermovementmethod.BetterLinkMovementMethod;
-import retrofit2.Retrofit;
 
-public class CommentsListingRecyclerViewAdapter extends PagedListAdapter<Comment, RecyclerView.ViewHolder> {
-    private static final int VIEW_TYPE_DATA = 0;
-    private static final int VIEW_TYPE_ERROR = 1;
-    private static final int VIEW_TYPE_LOADING = 2;
-    private static final DiffUtil.ItemCallback<Comment> DIFF_CALLBACK = new DiffUtil.ItemCallback<Comment>() {
+/** Comments outside their posts: somebody's, saved ones, voted ones or the results of a search. */
+public class CommentsListingRecyclerViewAdapter extends ListingAdapter<Comment, CommentsListingRecyclerViewAdapter.CommentViewHolder> {
+    private static final DiffUtil.ItemCallback<Comment> DIFFERENCES = new DiffUtil.ItemCallback<>() {
         @Override
-        public boolean areItemsTheSame(@NonNull Comment comment, @NonNull Comment t1) {
-            return comment.getId() == t1.getId();
+        public boolean areItemsTheSame(@NonNull Comment comment, @NonNull Comment newer) {
+            return comment.getId() == newer.getId();
         }
 
         @Override
-        public boolean areContentsTheSame(@NonNull Comment comment, @NonNull Comment t1) {
-            return comment.getCommentMarkdown().equals(t1.getCommentMarkdown());
+        public boolean areContentsTheSame(@NonNull Comment comment, @NonNull Comment newer) {
+            return comment.isUpToDate(newer);
         }
     };
-    private BaseActivity mActivity;
-    private Retrofit retrofit;
-    private Locale mLocale;
-    private Markwon mMarkwon;
-    private RecyclerView.RecycledViewPool recycledViewPool;
-    private String mAccessToken;
-    private String mAccountName;
-    private int mColorPrimaryLightTheme;
-    private int mSecondaryTextColor;
-    private int mCommentBackgroundColor;
-    private int mCommentColor;
-    private int mDividerColor;
-    private int mUsernameColor;
-    private int mAuthorFlairColor;
-    private int mSubredditColor;
-    private int mUpvotedColor;
-    private int mDownvotedColor;
-    private int mButtonTextColor;
-    private int mColorAccent;
-    private int mCommentIconAndInfoColor;
-    private boolean mVoteButtonsOnTheRight;
-    private boolean mShowElapsedTime;
-    private String mTimeFormatPattern;
-    private boolean mShowCommentDivider;
-    private boolean mShowAbsoluteNumberOfVotes;
-    private NetworkState networkState;
-    private RetryLoadingMoreCallback mRetryLoadingMoreCallback;
 
-    public CommentsListingRecyclerViewAdapter(BaseActivity activity, Retrofit oauthRetrofit,
-                                              CustomThemeWrapper customThemeWrapper, Locale locale,
-                                              SharedPreferences sharedPreferences, String accessToken,
-                                              String accountName, RetryLoadingMoreCallback retryLoadingMoreCallback) {
-        super(DIFF_CALLBACK);
-        mActivity = activity;
-        retrofit = oauthRetrofit;
-        mCommentColor = customThemeWrapper.getCommentColor();
-        int commentSpoilerBackgroundColor = mCommentColor | 0xFF000000;
-        mLocale = locale;
-        mAccessToken = accessToken;
-        mAccountName = accountName;
-        mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
-        mShowCommentDivider = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_COMMENT_DIVIDER, false);
-        mShowAbsoluteNumberOfVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true);
-        mVoteButtonsOnTheRight = sharedPreferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
-        mTimeFormatPattern = sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
-        mRetryLoadingMoreCallback = retryLoadingMoreCallback;
-        mColorPrimaryLightTheme = customThemeWrapper.getColorPrimaryLightTheme();
-        mSecondaryTextColor = customThemeWrapper.getSecondaryTextColor();
-        mCommentBackgroundColor = customThemeWrapper.getCommentBackgroundColor();
-        mCommentColor = customThemeWrapper.getCommentColor();
-        mDividerColor = customThemeWrapper.getDividerColor();
-        mSubredditColor = customThemeWrapper.getSubreddit();
-        mUsernameColor = customThemeWrapper.getUsername();
-        mAuthorFlairColor = customThemeWrapper.getAuthorFlairTextColor();
-        mUpvotedColor = customThemeWrapper.getUpvoted();
-        mDownvotedColor = customThemeWrapper.getDownvoted();
-        mButtonTextColor = customThemeWrapper.getButtonTextColor();
-        mColorAccent = customThemeWrapper.getColorAccent();
-        mCommentIconAndInfoColor = customThemeWrapper.getCommentIconAndInfoColor();
-        int linkColor = customThemeWrapper.getLinkColor();
-        MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
-            @Override
-            public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (mActivity.contentTypeface != null) {
-                    textView.setTypeface(mActivity.contentTypeface);
-                }
-                textView.setTextColor(mCommentColor);
-                textView.setHighlightColor(Color.TRANSPARENT);
-            }
+    private final CommentActions actions;
+    @Nullable
+    private final String accessToken;
+    @Nullable
+    private final String accountName;
+    private final boolean showAuthors;
+    private final boolean canDownvote;
+    private final Markwon markwon;
+    private final Locale locale;
+    private final boolean showElapsedTime;
+    private final String timeFormat;
+    private final boolean showDivider;
+    private final boolean showAbsoluteVotes;
+    private final boolean voteButtonsOnTheRight;
 
-            @Override
-            public void configureConfiguration(@NonNull MarkwonConfiguration.Builder builder) {
-                builder.linkResolver((view, link) -> {
-                    Intent intent = new Intent(mActivity, LinkResolverActivity.class);
-                    Uri uri = Uri.parse(link);
-                    intent.setData(uri);
-                    mActivity.startActivity(intent);
-                });
-            }
+    /** @param showAuthors whether the comments are by several people */
+    public CommentsListingRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper theme, SharedPreferences preferences,
+                                              CommentActions actions, @Nullable String accessToken, @Nullable String accountName,
+                                              boolean canDownvote, boolean showAuthors, Runnable retryLoadingMore) {
+        super(DIFFERENCES, activity, theme, R.string.load_comments_failed, retryLoadingMore);
+        this.actions = actions;
+        this.accessToken = accessToken;
+        this.accountName = accountName;
+        this.canDownvote = canDownvote;
+        this.showAuthors = showAuthors;
+        locale = activity.getResources().getConfiguration().locale;
+        showElapsedTime = preferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
+        timeFormat = preferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
+        showDivider = preferences.getBoolean(SharedPreferencesUtils.SHOW_COMMENT_DIVIDER, false);
+        showAbsoluteVotes = preferences.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true);
+        voteButtonsOnTheRight = preferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
+        int textColor = theme.getCommentColor();
+        markwon = MarkdownUtils.createFullRedditMarkwon(activity, new AbstractMarkwonPlugin() {
+                    @Override
+                    public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
+                        if (activity.contentTypeface != null) {
+                            textView.setTypeface(activity.contentTypeface);
+                        }
+                        textView.setTextColor(textColor);
+                        textView.setHighlightColor(Color.TRANSPARENT);
+                    }
 
-            @Override
-            public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
-                builder.linkColor(linkColor);
-            }
-        };
-        BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener = (textView, url) -> {
-            if (!activity.isDestroyed() && !activity.isFinishing()) {
-                UrlMenuBottomSheetFragment urlMenuBottomSheetFragment = UrlMenuBottomSheetFragment.newInstance(url);
-                urlMenuBottomSheetFragment.show(activity.getSupportFragmentManager(), null);
-            }
-            return true;
-        };
-        mMarkwon = MarkdownUtils.createFullRedditMarkwon(mActivity,
-                miscPlugin, mCommentColor, commentSpoilerBackgroundColor, Glide.with(mActivity.getApplication()), onLinkLongClickListener, sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false),
-                sharedPreferences.getBoolean(SharedPreferencesUtils.COMMENT_IMAGES_AS_LINKS, false));
-        recycledViewPool = new RecyclerView.RecycledViewPool();
+                    @Override
+                    public void configureConfiguration(@NonNull MarkwonConfiguration.Builder builder) {
+                        builder.linkResolver((view, link) -> activity.startActivity(
+                                new Intent(activity, LinkResolverActivity.class).setData(Uri.parse(link))));
+                    }
+
+                    @Override
+                    public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
+                        builder.linkColor(theme.getLinkColor());
+                    }
+                }, textColor, textColor | 0xFF000000, Glide.with(activity.getApplication()), (textView, url) -> {
+                    if (!activity.isDestroyed() && !activity.isFinishing()) {
+                        UrlMenuBottomSheetFragment.newInstance(url).show(activity.getSupportFragmentManager(), null);
+                    }
+                    return true;
+                }, preferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false),
+                preferences.getBoolean(SharedPreferencesUtils.COMMENT_IMAGES_AS_LINKS, false));
     }
 
-    @NonNull
-    @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == VIEW_TYPE_DATA) {
-            return new CommentViewHolder(ItemCommentBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
-        } else if (viewType == VIEW_TYPE_ERROR) {
-            return new ErrorViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_footer_error, parent, false));
-        } else {
-            return new LoadingViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_footer_loading, parent, false));
-        }
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof CommentBaseViewHolder) {
-            Comment comment = getItem(holder.getBindingAdapterPosition());
-            if (comment != null) {
-                String name = comment.getCommunityQualifiedName();
-                ((CommentBaseViewHolder) holder).authorTextView.setText(name);
-                ((CommentBaseViewHolder) holder).authorTextView.setTextColor(mSubredditColor);
-
-
-                if (mShowElapsedTime) {
-                    ((CommentBaseViewHolder) holder).commentTimeTextView.setText(
-                            Utils.getElapsedTime(mActivity, comment.getCommentTimeMillis()));
-                } else {
-                    ((CommentBaseViewHolder) holder).commentTimeTextView.setText(Utils.getFormattedTime(mLocale, comment.getCommentTimeMillis(), mTimeFormatPattern));
-                }
-                mMarkwon.setMarkdown(((CommentBaseViewHolder) holder).commentMarkdownView, comment.getCommentMarkdown());
-
-                String commentText = Utils.getNVotes(mShowAbsoluteNumberOfVotes,
-                        comment.getScore() + comment.getVoteType());
-
-                ((CommentViewHolder) holder).scoreTextView.setText(commentText);
-
-                switch (comment.getVoteType()) {
-                    case Comment.VOTE_TYPE_UPVOTE:
-                        ((CommentBaseViewHolder) holder).upvoteButton.setIconResource(R.drawable.ic_upvote_filled_24dp);
-                        ((CommentBaseViewHolder) holder).upvoteButton.setIconTint(ColorStateList.valueOf(mUpvotedColor));
-                        ((CommentBaseViewHolder) holder).scoreTextView.setTextColor(mUpvotedColor);
-                        break;
-                    case Comment.VOTE_TYPE_DOWNVOTE:
-                        ((CommentBaseViewHolder) holder).downvoteButton.setIconResource(R.drawable.ic_downvote_filled_24dp);
-                        ((CommentBaseViewHolder) holder).downvoteButton.setIconTint(ColorStateList.valueOf(mDownvotedColor));
-                        ((CommentBaseViewHolder) holder).scoreTextView.setTextColor(mDownvotedColor);
-                        break;
-                }
-
-                if (comment.isSaved()) {
-                    ((CommentBaseViewHolder) holder).saveButton.setIconResource(R.drawable.ic_bookmark_grey_24dp);
-                } else {
-                    ((CommentBaseViewHolder) holder).saveButton.setIconResource(R.drawable.ic_bookmark_border_grey_24dp);
-                }
+    /** Shows the new state of a comment, if it is in this list. */
+    public void update(Comment newer) {
+        List<Comment> comments = getCurrentList();
+        for (int i = 0; comments != null && i < comments.size(); i++) {
+            Comment comment = comments.get(i);
+            if (comment != null && comment.getId() == newer.getId()) {
+                comment.update(newer);
+                notifyItemChanged(i);
             }
         }
     }
 
+    public void runSwipeAction(RecyclerView.ViewHolder holder, int action) {
+        ItemCommentBinding binding = ((CommentViewHolder) holder).binding;
+        if (action == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
+            binding.upvoteButtonItemPostComment.performClick();
+        } else if (action == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE && canDownvote) {
+            binding.downvoteButtonItemPostComment.performClick();
+        }
+    }
+
     @Override
-    public int getItemViewType(int position) {
-        // Reached at the end
-        if (hasExtraRow() && position == getItemCount() - 1) {
-            if (networkState.getStatus() == NetworkState.Status.LOADING) {
-                return VIEW_TYPE_LOADING;
+    protected CommentViewHolder createItem(LayoutInflater inflater, ViewGroup parent) {
+        return new CommentViewHolder(ItemCommentBinding.inflate(inflater, parent, false));
+    }
+
+    @Override
+    protected void bindItem(CommentViewHolder holder, Comment comment) {
+        ItemCommentBinding binding = holder.binding;
+        binding.authorTextViewItemPostComment.setText(comment.getCommunityQualifiedName());
+        binding.authorFlairTextViewItemPostComment.setText(comment.getAuthorQualifiedName());
+        binding.postTitleTextViewItemPostComment.setText(comment.getPostTitle());
+        binding.editedTextViewItemPostComment.setVisibility(comment.isEdited() ? View.VISIBLE : View.GONE);
+        binding.commentTimeTextViewItemPostComment.setText(showElapsedTime
+                ? Utils.getElapsedTime(activity, comment.getCommentTimeMillis())
+                : Utils.getFormattedTime(locale, comment.getCommentTimeMillis(), timeFormat));
+
+        String text = comment.isRemoved() ? "*" + activity.getString(R.string.removed_by_moderator) + "*"
+                : comment.isDeleted() ? "*" + activity.getString(R.string.deleted_by_creator) + "*"
+                : comment.getCommentMarkdown();
+        markwon.setMarkdown(binding.commentMarkdownViewItemPostComment, text);
+        // Links still work, but a tap next to them belongs to the whole row.
+        binding.commentMarkdownViewItemPostComment.setClickable(false);
+        binding.commentMarkdownViewItemPostComment.setLongClickable(false);
+
+        int plain = theme.getCommentIconAndInfoColor();
+        boolean isUpvoted = comment.getVoteType() == Comment.VOTE_TYPE_UPVOTE;
+        boolean isDownvoted = comment.getVoteType() == Comment.VOTE_TYPE_DOWNVOTE;
+        showButton(binding.upvoteButtonItemPostComment, isUpvoted ? R.drawable.ic_upvote_filled_24dp : R.drawable.ic_upvote_24dp,
+                isUpvoted ? theme.getUpvoted() : plain);
+        showButton(binding.downvoteButtonItemPostComment, isDownvoted ? R.drawable.ic_downvote_filled_24dp : R.drawable.ic_downvote_24dp,
+                isDownvoted ? theme.getDownvoted() : plain);
+        binding.scoreTextViewItemPostComment.setText(Utils.getNVotes(showAbsoluteVotes, comment.getScore() + comment.getVoteType()));
+        binding.scoreTextViewItemPostComment.setTextColor(isUpvoted ? theme.getUpvoted() : isDownvoted ? theme.getDownvoted() : plain);
+        showButton(binding.saveButtonItemPostComment, comment.isSaved() ? R.drawable.ic_bookmark_grey_24dp : R.drawable.ic_bookmark_border_grey_24dp, plain);
+    }
+
+    private static void showButton(MaterialButton button, int icon, int color) {
+        button.setIconResource(icon);
+        button.setIconTint(ColorStateList.valueOf(color));
+    }
+
+    /** Puts the vote buttons behind the other ones. */
+    private static void moveVoteButtonsToTheRight(ItemCommentBinding binding) {
+        ConstraintLayout row = binding.bottomConstraintLayoutItemPostComment;
+        View[] order = {binding.replyButtonItemPostComment, binding.saveButtonItemPostComment, binding.expandButtonItemPostComment,
+                binding.moreButtonItemPostComment, binding.placeholderItemPostComment, binding.upvoteButtonItemPostComment,
+                binding.scoreTextViewItemPostComment, binding.downvoteButtonItemPostComment};
+        ConstraintSet constraints = new ConstraintSet();
+        constraints.clone(row);
+        for (View view : order) {
+            constraints.clear(view.getId(), ConstraintSet.START);
+            constraints.clear(view.getId(), ConstraintSet.END);
+        }
+        for (int i = 0; i < order.length; i++) {
+            int id = order[i].getId();
+            if (i == 0) {
+                constraints.connect(id, ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START);
             } else {
-                return VIEW_TYPE_ERROR;
+                constraints.connect(id, ConstraintSet.START, order[i - 1].getId(), ConstraintSet.END);
             }
-        } else {
-            return VIEW_TYPE_DATA;
-        }
-    }
-
-    @Override
-    public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
-        if (holder instanceof CommentBaseViewHolder) {
-            ((CommentBaseViewHolder) holder).authorFlairTextView.setText("");
-            ((CommentBaseViewHolder) holder).authorFlairTextView.setVisibility(View.GONE);
-            ((CommentBaseViewHolder) holder).upvoteButton.setIconResource(R.drawable.ic_upvote_24dp);
-            ((CommentBaseViewHolder) holder).upvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-            ((CommentBaseViewHolder) holder).scoreTextView.setTextColor(mCommentIconAndInfoColor);
-            ((CommentBaseViewHolder) holder).downvoteButton.setIconResource(R.drawable.ic_downvote_24dp);
-            ((CommentBaseViewHolder) holder).downvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-        }
-    }
-
-    @Override
-    public int getItemCount() {
-        if (hasExtraRow()) {
-            return super.getItemCount() + 1;
-        }
-        return super.getItemCount();
-    }
-
-    private boolean hasExtraRow() {
-        return networkState != null && networkState.getStatus() != NetworkState.Status.SUCCESS;
-    }
-
-    public void setNetworkState(NetworkState newNetworkState) {
-        NetworkState previousState = this.networkState;
-        boolean previousExtraRow = hasExtraRow();
-        this.networkState = newNetworkState;
-        boolean newExtraRow = hasExtraRow();
-        if (previousExtraRow != newExtraRow) {
-            if (previousExtraRow) {
-                notifyItemRemoved(super.getItemCount());
+            if (i == order.length - 1) {
+                constraints.connect(id, ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END);
             } else {
-                notifyItemInserted(super.getItemCount());
-            }
-        } else if (newExtraRow && !previousState.equals(newNetworkState)) {
-            notifyItemChanged(getItemCount() - 1);
-        }
-    }
-
-    public void onItemSwipe(RecyclerView.ViewHolder viewHolder, int direction, int swipeLeftAction, int swipeRightAction) {
-        if (viewHolder instanceof CommentBaseViewHolder) {
-            if (direction == ItemTouchHelper.LEFT || direction == ItemTouchHelper.START) {
-                if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((CommentBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((CommentBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            } else {
-                if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((CommentBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((CommentBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
+                constraints.connect(id, ConstraintSet.END, order[i + 1].getId(), ConstraintSet.START);
             }
         }
+        constraints.applyTo(row);
     }
 
-    public void editComment(String commentContentMarkdown, int position) {
-        Comment comment = getItem(position);
-        if (comment != null) {
-            comment.setCommentMarkdown(commentContentMarkdown);
-            notifyItemChanged(position);
-        }
-    }
+    public final class CommentViewHolder extends RecyclerView.ViewHolder {
+        private final ItemCommentBinding binding;
 
-    public interface RetryLoadingMoreCallback {
-        void retryLoadingMore();
-    }
-
-    public class CommentBaseViewHolder extends RecyclerView.ViewHolder {
-        LinearLayout linearLayout;
-        TextView authorTextView;
-        TextView authorFlairTextView;
-        TextView commentTimeTextView;
-        TextView commentMarkdownView;
-        ConstraintLayout bottomConstraintLayout;
-        MaterialButton upvoteButton;
-        TextView scoreTextView;
-        MaterialButton downvoteButton;
-        View placeholder;
-        MaterialButton moreButton;
-        MaterialButton saveButton;
-        MaterialButton replyButton;
-        View commentDivider;
-
-        CommentBaseViewHolder(@NonNull View itemView) {
-            super(itemView);
-        }
-
-        void setBaseView(LinearLayout linearLayout,
-                         TextView authorTextView,
-                         TextView authorFlairTextView,
-                         TextView commentTimeTextView,
-                         TextView commentMarkdownView,
-                         ConstraintLayout bottomConstraintLayout,
-                         MaterialButton upvoteButton,
-                         TextView scoreTextView,
-                         MaterialButton downvoteButton,
-                         View placeholder,
-                         MaterialButton moreButton,
-                         MaterialButton saveButton,
-                         TextView expandButton,
-                         MaterialButton replyButton,
-                         CommentIndentationView commentIndentationView,
-                         View commentDivider) {
-            this.linearLayout = linearLayout;
-            this.authorTextView = authorTextView;
-            this.authorFlairTextView = authorFlairTextView;
-            this.commentTimeTextView = commentTimeTextView;
-            this.commentMarkdownView = commentMarkdownView;
-            this.bottomConstraintLayout = bottomConstraintLayout;
-            this.upvoteButton = upvoteButton;
-            this.scoreTextView = scoreTextView;
-            this.downvoteButton = downvoteButton;
-            this.placeholder = placeholder;
-            this.moreButton = moreButton;
-            this.saveButton = saveButton;
-            this.replyButton = replyButton;
-            this.commentDivider = commentDivider;
-
-            replyButton.setVisibility(View.GONE);
-
-            ((ConstraintLayout.LayoutParams) authorTextView.getLayoutParams()).setMarginStart(0);
-            ((ConstraintLayout.LayoutParams) authorFlairTextView.getLayoutParams()).setMarginStart(0);
-
-            if (mVoteButtonsOnTheRight) {
-                ConstraintSet constraintSet = new ConstraintSet();
-                constraintSet.clone(bottomConstraintLayout);
-                constraintSet.clear(upvoteButton.getId(), ConstraintSet.START);
-                constraintSet.clear(upvoteButton.getId(), ConstraintSet.END);
-                constraintSet.clear(scoreTextView.getId(), ConstraintSet.START);
-                constraintSet.clear(scoreTextView.getId(), ConstraintSet.END);
-                constraintSet.clear(downvoteButton.getId(), ConstraintSet.START);
-                constraintSet.clear(downvoteButton.getId(), ConstraintSet.END);
-                constraintSet.clear(expandButton.getId(), ConstraintSet.START);
-                constraintSet.clear(expandButton.getId(), ConstraintSet.END);
-                constraintSet.clear(saveButton.getId(), ConstraintSet.START);
-                constraintSet.clear(saveButton.getId(), ConstraintSet.END);
-                constraintSet.clear(replyButton.getId(), ConstraintSet.START);
-                constraintSet.clear(replyButton.getId(), ConstraintSet.END);
-                constraintSet.clear(moreButton.getId(), ConstraintSet.START);
-                constraintSet.clear(moreButton.getId(), ConstraintSet.END);
-                constraintSet.connect(upvoteButton.getId(), ConstraintSet.END, scoreTextView.getId(), ConstraintSet.START);
-                constraintSet.connect(upvoteButton.getId(), ConstraintSet.START, placeholder.getId(), ConstraintSet.END);
-                constraintSet.connect(scoreTextView.getId(), ConstraintSet.END, downvoteButton.getId(), ConstraintSet.START);
-                constraintSet.connect(scoreTextView.getId(), ConstraintSet.START, upvoteButton.getId(), ConstraintSet.END);
-                constraintSet.connect(downvoteButton.getId(), ConstraintSet.END, ConstraintSet.PARENT_ID, ConstraintSet.END);
-                constraintSet.connect(downvoteButton.getId(), ConstraintSet.START, scoreTextView.getId(), ConstraintSet.END);
-                constraintSet.connect(placeholder.getId(), ConstraintSet.END, upvoteButton.getId(), ConstraintSet.START);
-                constraintSet.connect(placeholder.getId(), ConstraintSet.START, moreButton.getId(), ConstraintSet.END);
-                constraintSet.connect(moreButton.getId(), ConstraintSet.START, expandButton.getId(), ConstraintSet.END);
-                constraintSet.connect(moreButton.getId(), ConstraintSet.END, placeholder.getId(), ConstraintSet.START);
-                constraintSet.connect(expandButton.getId(), ConstraintSet.START, saveButton.getId(), ConstraintSet.END);
-                constraintSet.connect(expandButton.getId(), ConstraintSet.END, moreButton.getId(), ConstraintSet.START);
-                constraintSet.connect(saveButton.getId(), ConstraintSet.START, replyButton.getId(), ConstraintSet.END);
-                constraintSet.connect(saveButton.getId(), ConstraintSet.END, expandButton.getId(), ConstraintSet.START);
-                constraintSet.connect(replyButton.getId(), ConstraintSet.START, ConstraintSet.PARENT_ID, ConstraintSet.START);
-                constraintSet.connect(replyButton.getId(), ConstraintSet.END, saveButton.getId(), ConstraintSet.START);
-                constraintSet.applyTo(bottomConstraintLayout);
-            }
-
-            linearLayout.getLayoutTransition().setAnimateParentHierarchy(false);
-
-            commentIndentationView.setVisibility(View.GONE);
-
-            if (mShowCommentDivider) {
-                commentDivider.setVisibility(View.VISIBLE);
-            }
-
-            if (mActivity.typeface != null) {
-                authorTextView.setTypeface(mActivity.typeface);
-                authorFlairTextView.setTypeface(mActivity.typeface);
-                commentTimeTextView.setTypeface(mActivity.typeface);
-                upvoteButton.setTypeface(mActivity.typeface);
-            }
-            itemView.setBackgroundColor(mCommentBackgroundColor);
-            authorTextView.setTextColor(mUsernameColor);
-            authorFlairTextView.setTextColor(mAuthorFlairColor);
-            commentTimeTextView.setTextColor(mSecondaryTextColor);
-            upvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-            scoreTextView.setTextColor(mCommentIconAndInfoColor);
-            downvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-            moreButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-            saveButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-            replyButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-            commentDivider.setBackgroundColor(mDividerColor);
-
-            authorTextView.setOnClickListener(view -> {
-                int position = getBindingAdapterPosition();
-                if (position < 0) {
-                    return;
-                }
-                Comment comment = getItem(getBindingAdapterPosition());
-                if (comment != null) {
-                    Intent intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                    intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, comment.getCommunityName());
-                    intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, comment.getCommunityQualifiedName());
-                    mActivity.startActivity(intent);
-                }
-            });
-
-            moreButton.setOnClickListener(view -> {
-                int position = getBindingAdapterPosition();
-                if (position < 0) {
-                    return;
-                }
-                Comment comment = getItem(getBindingAdapterPosition());
-                if (comment != null) {
-                    Bundle bundle = new Bundle();
-                    if (comment.getAuthorName().equals(mAccountName)) {
-                        bundle.putBoolean(CommentMoreBottomSheetFragment.EXTRA_EDIT_AND_DELETE_AVAILABLE, true);
-                    }
-                    bundle.putString(CommentMoreBottomSheetFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                    bundle.putParcelable(CommentMoreBottomSheetFragment.EXTRA_COMMENT, comment);
-                    bundle.putInt(CommentMoreBottomSheetFragment.EXTRA_POSITION, getBindingAdapterPosition());
-                    CommentMoreBottomSheetFragment commentMoreBottomSheetFragment = new CommentMoreBottomSheetFragment();
-                    commentMoreBottomSheetFragment.setArguments(bundle);
-                    commentMoreBottomSheetFragment.show(mActivity.getSupportFragmentManager(), commentMoreBottomSheetFragment.getTag());
-                }
-            });
-
-            itemView.setOnClickListener(view -> {
-                int position = getBindingAdapterPosition();
-                if (position < 0) {
-                    return;
-                }
-                Comment comment = getItem(getBindingAdapterPosition());
-                if (comment != null) {
-                    Intent intent = new Intent(mActivity, ViewPostDetailActivity.class);
-                    intent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId());
-                    intent.putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId());
-                    intent.putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId());
-                    mActivity.startActivity(intent);
-                }
-            });
-
-
-            LinearLayoutManagerBugFixed linearLayoutManager = new SwipeLockLinearLayoutManager(mActivity, new SwipeLockInterface() {
-                @Override
-                public void lockSwipe() {
-                    mActivity.lockSwipeRightToGoBack();
-                }
-
-                @Override
-                public void unlockSwipe() {
-                    mActivity.unlockSwipeRightToGoBack();
-                }
-            });
-
-
-            upvoteButton.setOnClickListener(view -> {
-                if (mAccessToken == null) {
-                    Toast.makeText(mActivity, R.string.login_first, Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                int position = getBindingAdapterPosition();
-                if (position < 0) {
-                    return;
-                }
-                Comment comment = getItem(getBindingAdapterPosition());
-                if (comment != null) {
-                    int previousVoteType = comment.getVoteType();
-                    int newVoteType;
-
-                    downvoteButton.setIconResource(R.drawable.ic_downvote_24dp);
-                    downvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-
-                    if (previousVoteType != Comment.VOTE_TYPE_UPVOTE) {
-                        //Not upvoted before
-                        comment.setVoteType(Comment.VOTE_TYPE_UPVOTE);
-                        newVoteType = Integer.parseInt(APIUtils.DIR_UPVOTE);
-                        upvoteButton.setIconResource(R.drawable.ic_upvote_filled_24dp);
-                        upvoteButton.setIconTint(ColorStateList.valueOf(mUpvotedColor));
-                        scoreTextView.setTextColor(mUpvotedColor);
-                    } else {
-                        //Upvoted before
-                        comment.setVoteType(Comment.VOTE_TYPE_NO_VOTE);
-                        newVoteType = Integer.parseInt(APIUtils.DIR_UNVOTE);
-                        upvoteButton.setIconResource(R.drawable.ic_upvote_24dp);
-                        upvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-                        scoreTextView.setTextColor(mCommentIconAndInfoColor);
-                    }
-
-
-                    scoreTextView.setText(Utils.getNVotes(mShowAbsoluteNumberOfVotes,
-                            comment.getScore() + comment.getVoteType()));
-
-
-                    VoteThing.voteComment(mActivity, retrofit, mAccessToken, new VoteThing.VoteThingListener() {
-                        @Override
-                        public void onVoteThingSuccess(int position1) {
-                            int currentPosition = getBindingAdapterPosition();
-                            if (newVoteType == Integer.parseInt(APIUtils.DIR_UPVOTE)) {
-                                comment.setVoteType(Comment.VOTE_TYPE_UPVOTE);
-                                if (currentPosition == position) {
-                                    upvoteButton.setIconResource(R.drawable.ic_upvote_filled_24dp);
-                                    upvoteButton.setIconTint(ColorStateList.valueOf(mUpvotedColor));
-                                    scoreTextView.setTextColor(mUpvotedColor);
-                                }
-                            } else {
-                                comment.setVoteType(Comment.VOTE_TYPE_NO_VOTE);
-                                if (currentPosition == position) {
-                                    upvoteButton.setIconResource(R.drawable.ic_upvote_24dp);
-                                    upvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-                                    scoreTextView.setTextColor(mCommentIconAndInfoColor);
-                                }
-                            }
-
-                            if (currentPosition == position) {
-                                downvoteButton.setIconResource(R.drawable.ic_downvote_24dp);
-                                downvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-
-                                scoreTextView.setText(Utils.getNVotes(mShowAbsoluteNumberOfVotes,
-                                        comment.getScore() + comment.getVoteType()));
-                            }
-                        }
-
-                        @Override
-                        public void onVoteThingFail(int position) {
-                        }
-                    }, comment.getId(), newVoteType, getBindingAdapterPosition());
-                }
-            });
-
-            scoreTextView.setOnClickListener(view -> {
-                upvoteButton.performClick();
-            });
-
-            downvoteButton.setOnClickListener(view -> {
-                if (mAccessToken == null) {
-                    Toast.makeText(mActivity, R.string.login_first, Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                int position = getBindingAdapterPosition();
-                if (position < 0) {
-                    return;
-                }
-                Comment comment = getItem(getBindingAdapterPosition());
-                if (comment != null) {
-                    int previousVoteType = comment.getVoteType();
-                    int newVoteType;
-
-                    upvoteButton.setIconResource(R.drawable.ic_upvote_24dp);
-                    upvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-
-                    if (previousVoteType != Comment.VOTE_TYPE_DOWNVOTE) {
-                        //Not downvoted before
-                        comment.setVoteType(Comment.VOTE_TYPE_DOWNVOTE);
-                        newVoteType = Integer.parseInt(APIUtils.DIR_DOWNVOTE);
-                        downvoteButton.setIconResource(R.drawable.ic_downvote_filled_24dp);
-                        downvoteButton.setIconTint(ColorStateList.valueOf(mDownvotedColor));
-                        scoreTextView.setTextColor(mDownvotedColor);
-                    } else {
-                        //Downvoted before
-                        comment.setVoteType(Comment.VOTE_TYPE_NO_VOTE);
-                        newVoteType = Integer.parseInt(APIUtils.DIR_UNVOTE);
-                        downvoteButton.setIconResource(R.drawable.ic_downvote_24dp);
-                        downvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-                        scoreTextView.setTextColor(mCommentIconAndInfoColor);
-                    }
-
-
-                    scoreTextView.setText(Utils.getNVotes(mShowAbsoluteNumberOfVotes,
-                            comment.getScore() + comment.getVoteType()));
-
-
-                    VoteThing.voteComment(mActivity, retrofit, mAccessToken, new VoteThing.VoteThingListener() {
-                        @Override
-                        public void onVoteThingSuccess(int position1) {
-                            int currentPosition = getBindingAdapterPosition();
-                            if (newVoteType == Integer.parseInt(APIUtils.DIR_DOWNVOTE)) {
-                                comment.setVoteType(Comment.VOTE_TYPE_DOWNVOTE);
-                                if (currentPosition == position) {
-                                    downvoteButton.setIconResource(R.drawable.ic_downvote_filled_24dp);
-                                    downvoteButton.setIconTint(ColorStateList.valueOf(mDownvotedColor));
-                                    scoreTextView.setTextColor(mDownvotedColor);
-                                }
-                            } else {
-                                comment.setVoteType(Comment.VOTE_TYPE_NO_VOTE);
-                                if (currentPosition == position) {
-                                    downvoteButton.setIconResource(R.drawable.ic_downvote_24dp);
-                                    downvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-                                    scoreTextView.setTextColor(mCommentIconAndInfoColor);
-                                }
-                            }
-
-                            if (currentPosition == position) {
-                                upvoteButton.setIconResource(R.drawable.ic_upvote_24dp);
-                                upvoteButton.setIconTint(ColorStateList.valueOf(mCommentIconAndInfoColor));
-                                scoreTextView.setText(Utils.getNVotes(mShowAbsoluteNumberOfVotes,
-                                        comment.getScore() + comment.getVoteType()));
-                            }
-                        }
-
-                        @Override
-                        public void onVoteThingFail(int position1) {
-                        }
-                    }, comment.getId(), newVoteType, getBindingAdapterPosition());
-                }
-            });
-
-            saveButton.setOnClickListener(view -> {
-                int position = getBindingAdapterPosition();
-                if (position < 0) {
-                    return;
-                }
-                Comment comment = getItem(position);
-                if (comment != null) {
-                    SaveComment saveComment = new SaveComment();
-                    if (comment.isSaved()) {
-                        comment.setSaved(false);
-                        saveComment.unsaveThing(retrofit, mAccessToken, comment.getId(), new SaveThing.SaveThingListener() {
-                            @Override
-                            public void success() {
-                                comment.setSaved(false);
-                                if (getBindingAdapterPosition() == position) {
-                                    saveButton.setIconResource(R.drawable.ic_bookmark_border_grey_24dp);
-                                }
-                                Toast.makeText(mActivity, R.string.comment_unsaved_success, Toast.LENGTH_SHORT).show();
-                            }
-
-                            @Override
-                            public void failed() {
-                                comment.setSaved(true);
-                                if (getBindingAdapterPosition() == position) {
-                                    saveButton.setIconResource(R.drawable.ic_bookmark_grey_24dp);
-                                }
-                                Toast.makeText(mActivity, R.string.comment_unsaved_failed, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    } else {
-                        comment.setSaved(true);
-                        saveComment.saveThing(retrofit, mAccessToken, comment.getId(), new SaveThing.SaveThingListener() {
-                            @Override
-                            public void success() {
-                                comment.setSaved(true);
-                                if (getBindingAdapterPosition() == position) {
-                                    saveButton.setIconResource(R.drawable.ic_bookmark_grey_24dp);
-                                }
-                                Toast.makeText(mActivity, R.string.comment_saved_success, Toast.LENGTH_SHORT).show();
-                            }
-
-                            @Override
-                            public void failed() {
-                                comment.setSaved(false);
-                                if (getBindingAdapterPosition() == position) {
-                                    saveButton.setIconResource(R.drawable.ic_bookmark_border_grey_24dp);
-                                }
-                                Toast.makeText(mActivity, R.string.comment_saved_failed, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    }
-                }
-            });
-        }
-    }
-
-    class CommentViewHolder extends CommentBaseViewHolder {
-        ItemCommentBinding binding;
-
-        CommentViewHolder(ItemCommentBinding binding) {
+        private CommentViewHolder(ItemCommentBinding binding) {
             super(binding.getRoot());
             this.binding = binding;
-            setBaseView(binding.linearLayoutItemComment,
-                    binding.authorTextViewItemPostComment,
-                    binding.authorFlairTextViewItemPostComment,
-                    binding.commentTimeTextViewItemPostComment,
-                    binding.commentMarkdownViewItemPostComment,
-                    binding.bottomConstraintLayoutItemPostComment,
-                    binding.upvoteButtonItemPostComment,
-                    binding.scoreTextViewItemPostComment,
-                    binding.downvoteButtonItemPostComment,
-                    binding.placeholderItemPostComment,
-                    binding.moreButtonItemPostComment,
-                    binding.saveButtonItemPostComment,
-                    binding.expandButtonItemPostComment,
-                    binding.replyButtonItemPostComment,
-                    binding.verticalBlockIndentationItemComment,
-                    binding.dividerItemComment);
-        }
-    }
+            TextView community = binding.authorTextViewItemPostComment;
+            TextView author = binding.authorFlairTextViewItemPostComment;
+            TextView postTitle = binding.postTitleTextViewItemPostComment;
 
-    class ErrorViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.error_text_view_item_footer_error)
-        TextView errorTextView;
-        @BindView(R.id.retry_button_item_footer_error)
-        Button retryButton;
-
-        ErrorViewHolder(View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            if (mActivity.typeface != null) {
-                errorTextView.setTypeface(mActivity.typeface);
-                retryButton.setTypeface(mActivity.typeface);
+            binding.verticalBlockIndentationItemComment.setVisibility(View.GONE);
+            binding.replyButtonItemPostComment.setVisibility(View.GONE);
+            binding.downvoteButtonItemPostComment.setVisibility(canDownvote ? View.VISIBLE : View.GONE);
+            binding.dividerItemComment.setVisibility(showDivider ? View.VISIBLE : View.GONE);
+            author.setVisibility(showAuthors ? View.VISIBLE : View.GONE);
+            postTitle.setVisibility(View.VISIBLE);
+            ((ConstraintLayout.LayoutParams) community.getLayoutParams()).setMarginStart(0);
+            ((ConstraintLayout.LayoutParams) author.getLayoutParams()).setMarginStart(0);
+            binding.linearLayoutItemComment.getLayoutTransition().setAnimateParentHierarchy(false);
+            if (voteButtonsOnTheRight) {
+                moveVoteButtonsToTheRight(binding);
             }
-            errorTextView.setText(R.string.load_comments_failed);
-            retryButton.setOnClickListener(view -> mRetryLoadingMoreCallback.retryLoadingMore());
-            errorTextView.setTextColor(mSecondaryTextColor);
-            retryButton.setBackgroundTintList(ColorStateList.valueOf(mColorPrimaryLightTheme));
-            retryButton.setTextColor(mButtonTextColor);
+
+            if (activity.typeface != null) {
+                for (TextView view : new TextView[]{community, author, binding.commentTimeTextViewItemPostComment,
+                        binding.editedTextViewItemPostComment, binding.scoreTextViewItemPostComment}) {
+                    view.setTypeface(activity.typeface);
+                }
+            }
+            if (activity.titleTypeface != null) {
+                postTitle.setTypeface(activity.titleTypeface, Typeface.BOLD);
+            }
+            itemView.setBackgroundColor(theme.getCommentBackgroundColor());
+            binding.dividerItemComment.setBackgroundColor(theme.getDividerColor());
+            community.setTextColor(theme.getSubreddit());
+            author.setTextColor(theme.getUsername());
+            postTitle.setTextColor(theme.getPrimaryTextColor());
+            binding.commentTimeTextViewItemPostComment.setTextColor(theme.getSecondaryTextColor());
+            binding.editedTextViewItemPostComment.setTextColor(theme.getSecondaryTextColor());
+            binding.moreButtonItemPostComment.setIconTint(ColorStateList.valueOf(theme.getCommentIconAndInfoColor()));
+
+            onTap(community, comment -> activity.startActivity(
+                    ViewSubredditDetailActivity.intent(activity, comment.getCommunityQualifiedName())));
+            onTap(author, comment -> activity.startActivity(
+                    ViewUserDetailActivity.intent(activity, comment.getAuthorQualifiedName())));
+            onTap(itemView, comment -> activity.startActivity(new Intent(activity, ViewPostDetailActivity.class)
+                    .putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId())
+                    .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
+                    .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId())));
+            onTap(binding.upvoteButtonItemPostComment, comment -> actions.vote(comment, Comment.VOTE_TYPE_UPVOTE));
+            onTap(binding.scoreTextViewItemPostComment, comment -> actions.vote(comment, Comment.VOTE_TYPE_UPVOTE));
+            onTap(binding.downvoteButtonItemPostComment, comment -> actions.vote(comment, Comment.VOTE_TYPE_DOWNVOTE));
+            onTap(binding.saveButtonItemPostComment, comment -> actions.save(comment, !comment.isSaved()));
+            onTap(binding.moreButtonItemPostComment, comment -> {
+                Bundle arguments = new Bundle();
+                arguments.putBoolean(CommentMoreBottomSheetFragment.EXTRA_EDIT_AND_DELETE_AVAILABLE, comment.isBy(accountName));
+                arguments.putString(CommentMoreBottomSheetFragment.EXTRA_ACCESS_TOKEN, accessToken);
+                arguments.putParcelable(CommentMoreBottomSheetFragment.EXTRA_COMMENT, comment);
+                CommentMoreBottomSheetFragment menu = new CommentMoreBottomSheetFragment();
+                menu.setArguments(arguments);
+                menu.show(activity.getSupportFragmentManager(), menu.getTag());
+            });
         }
-    }
 
-    class LoadingViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.progress_bar_item_footer_loading)
-        ProgressBar progressBar;
-
-        LoadingViewHolder(@NonNull View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            progressBar.setIndeterminateTintList(ColorStateList.valueOf(mColorAccent));
+        private void onTap(View view, Consumer<Comment> action) {
+            view.setOnClickListener(tapped -> {
+                int position = getBindingAdapterPosition();
+                Comment comment = position < 0 ? null : getItem(position);
+                if (comment != null) {
+                    action.accept(comment);
+                }
+            });
         }
     }
 }

@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Alege un Subreddit</string>
     <string name="post_link_activity_label">Postare Link</string>
     <string name="post_image_activity_label">Postare Imagine</string>
-    <string name="post_video_activity_label">Postare Video</string>
     <string name="rules_activity_label">Reguli</string>
     <string name="search_community_activity_label">Subreddit-uri</string>
     <string name="edit_post_activity_label">Editare Postare</string>
@@ -139,11 +138,9 @@
     <string name="select_a_community">Alege un subreddit mai întâi</string>
     <string name="title_required">Postarea are nevoie de un titlu bun</string>
     <string name="link_required">Hei, unde-i linkul\?</string>
-    <string name="select_an_image">Selectează o imagine mai întâi</string>
     <string name="posting">Se postează</string>
     <string name="post_failed">Nu s-a putut posta</string>
     <string name="error_processing_image">Eroare de procesare a imaginii</string>
-    <string name="error_processing_video">Eroare de procesare a videoclipului</string>
     <string name="download_started">Descărcarea a început. Verifică notificarea pentru progres.</string>
     <string name="comment_load_more_comments">Încarcă mai multe comentarii</string>
     <string name="comment_load_more_comments_failed">Încărcarea a eșuat. Atinge pentru a reîncerca.</string>
@@ -163,7 +160,6 @@
     <string name="select_from_gallery">Selectează o imagine</string>
     <string name="select_again">Selectează din nou</string>
     <string name="error_getting_image">Eroare la încărcarea imaginii</string>
-    <string name="error_getting_video">Eroare la încărcarea videoclipului</string>
     <string name="no_camera_available">Nu este disponibilă nicio aplicație de cameră foto</string>
     <string name="error_creating_temp_file">Eroare la crearea unui fișier temporar</string>
     <string name="spoiler">Spoiler</string>
@@ -387,8 +383,6 @@
     <!-- Fuzzy -->
     <string name="elapsed_time_years_ago">%1$d Ani</string>
     <string name="error_getting_multi_reddit_data">Eroare la obținerea datelor multireddit</string>
-    <string name="error_loading_multi_reddit_list">Nu s-a putut sincroniza multireddit-urile</string>
-    <string name="error_loading_subscriptions">Nu s-a putut sincroniza abonamentele</string>
     <string name="share_this_app">Aruncați o privire la Continuity, un client Lemmy grozav!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Eroare la obținerea numelui subreddit-ului</string>
@@ -896,7 +890,6 @@
 \n
 \nÎncă dorești să-l activezi\?</string>
     <string name="reply">Răspunde</string>
-    <string name="post_gallery_activity_label">Postare Galerie</string>
     <string name="receive_post_reply_notifications">Primește notificări de răspuns la postări</string>
     <string name="posting_gallery">Galeria de Postări</string>
     <string name="label_reddit">Reddit</string>
@@ -925,7 +918,6 @@
     <string name="get_image_bitmap_failed">Nu s-a putut obține bitmap-ul imaginii</string>
     <string name="upload_image_failed">Nu s-a putut încărca imaginea</string>
     <string name="search_comments">Caută Comentariile</string>
-    <string name="please_wait_image_is_uploading">O imagine este încă în curs de încărcare. Te rugăm să aștepți.</string>
     <string name="settings_post_details_title">Detalii Postare</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separă Postarea de Comentarii în Orientarea Portret</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separă Postarea de Comentarii în Orientarea Peisaj</string>
@@ -992,11 +984,8 @@
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Numele Afișat</string>
-    <string name="post_poll_activity_label">Postare Sondaj</string>
     <string name="action_open_external_browser">Deschide în browser</string>
     <!-- Fuzzy -->
-    <string name="voting_length">Durata de vot: %1$d zile</string>
-    <string name="two_options_required">Unui sondaj bun îi trebuie două sau mai multe opțiuni!</string>
     <!-- Fuzzy -->
     <string name="no_activity_found_for_external_browser">Nu există browser extern pentru această acțiune</string>
     <string name="settings_require_authentication_to_show_accounts">Necesită Autentificare pentru a Afișa Conturile</string>
@@ -1019,14 +1008,6 @@
     <string name="unable_to_get_font_file">Nu s-a putut obține fontul tău</string>
     <string name="unable_to_load_font">Nu s-a putut încărca fontul personalizat</string>
     <string name="unable_to_copy_font_file">Nu s-a putut copia fontul tău</string>
-    <string name="reddit_gallery_item_caption_hint">Notiță (maxim 180 caractere)</string>
-    <string name="reddit_gallery_item_url_hint">Adresă</string>
-    <string name="option_1_hint">Opțiunea 1 (Obligatoriu)</string>
-    <string name="option_2_hint">Opțiunea 2 (Obligatoriu)</string>
-    <string name="option_3_hint">Opțiunea 3</string>
-    <string name="option_4_hint">Opțiunea 4</string>
-    <string name="option_5_hint">Opțiunea 5</string>
-    <string name="option_6_hint">Opțiunea 6</string>
     <string name="not_a_valid_number">Nu e o cifră validă</string>
     <string name="action_block_user">Blochează Utilizator</string>
     <string name="user_2fa_token">Jeton 2FA (dacă e necesar)</string>

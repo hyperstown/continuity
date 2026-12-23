@@ -1,140 +1,123 @@
 package eu.toldi.infinityforlemmy.subreddit;
 
 import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.WorkerThread;
+
+import org.json.JSONObject;
 
 import java.util.concurrent.Executor;
 
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.account.Account;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.dto.FollowCommunityDTO;
+import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditDao;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
-import retrofit2.Call;
-import retrofit2.Callback;
 import retrofit2.Retrofit;
 
-public class CommunitySubscription {
-    public static void subscribeToCommunity(Executor executor, Handler handler,
-                                            Retrofit retrofit, String accessToken, int communityId, String communityQualifiedName,
-                                            String accountName, RedditDataRoomDatabase redditDataRoomDatabase,
-                                            SubredditSubscriptionListener subredditSubscriptionListener) {
-        communitySubscription(executor, handler, retrofit, accessToken, communityId, communityQualifiedName,
-                accountName, "sub", redditDataRoomDatabase, subredditSubscriptionListener);
+/** Follows and leaves communities: on the instance while signed in, otherwise only in the list on this device. */
+public final class CommunitySubscription {
+
+    private static final String ANONYMOUS_ACCOUNT = "-";
+
+    public enum State {
+        NOT_SUBSCRIBED,
+        /** The community's instance has not confirmed the subscription yet. */
+        PENDING,
+        SUBSCRIBED;
+
+        /** Reads the "subscribed" field of a community view. */
+        public static State read(JSONObject communityView) {
+            switch (communityView.optString("subscribed")) {
+                case "Subscribed":
+                    return SUBSCRIBED;
+                case "Pending":
+                    return PENDING;
+                default:
+                    return NOT_SUBSCRIBED;
+            }
+        }
     }
 
-    public static void anonymousSubscribeToSubreddit(Executor executor, Handler handler, Retrofit retrofit,
-                                                     RedditDataRoomDatabase redditDataRoomDatabase,
-                                                     String subredditName,
-                                                     SubredditSubscriptionListener subredditSubscriptionListener) {
-        FetchSubredditData.fetchSubredditData(retrofit, subredditName, null, new FetchSubredditData.FetchSubredditDataListener() {
+    public interface Listener {
+        void onChanged(State state);
+
+        void onFailed(LoadFailure failure);
+    }
+
+    private CommunitySubscription() {
+    }
+
+    /** Follows or leaves a community, for the device's own list when there is no access token. */
+    public static void change(Executor executor, RedditDataRoomDatabase database, Retrofit retrofit,
+                              @Nullable String accessToken, @Nullable String accountName, SubredditData community,
+                              boolean follow, Listener listener) {
+        if (accessToken == null) {
+            State state = follow ? State.SUBSCRIBED : State.NOT_SUBSCRIBED;
+            executor.execute(() -> {
+                store(database, null, community, state);
+                new Handler(Looper.getMainLooper()).post(() -> listener.onChanged(state));
+            });
+            return;
+        }
+
+        ApiCall.start(retrofit.create(LemmyAPI.class)
+                .communityFollow(new FollowCommunityDTO(community.getId(), follow, accessToken)), body -> {
+            State state = State.read(new JSONObject(body).getJSONObject("community_view"));
+            store(database, accountName, community, state);
+            return state;
+        }, new ApiCall.Listener<>() {
             @Override
-            public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                insertSubscription(executor, handler, redditDataRoomDatabase,
-                        subredditData, "-", subredditSubscriptionListener);
+            public void onSuccess(State state) {
+                listener.onChanged(state);
             }
 
             @Override
-            public void onFetchSubredditDataFail(boolean isQuarantined) {
-                subredditSubscriptionListener.onSubredditSubscriptionFail();
+            public void onFailure(LoadFailure failure) {
+                listener.onFailed(failure);
             }
         });
     }
 
-    public static void unsubscribeToCommunity(Executor executor, Handler handler,
-                                              Retrofit retrofit, String accessToken, int communityId, String communityQualifiedName, String accountName,
-                                              RedditDataRoomDatabase redditDataRoomDatabase,
-                                              SubredditSubscriptionListener subredditSubscriptionListener) {
-        communitySubscription(executor, handler, retrofit, accessToken, communityId, communityQualifiedName,
-                accountName, "unsub", redditDataRoomDatabase, subredditSubscriptionListener);
+    /**
+     * Settles the state of a community that was just loaded: the instance knows it for an account, whose list here
+     * follows; without an account only the list on this device knows it.
+     */
+    @WorkerThread
+    public static void settle(RedditDataRoomDatabase database, @Nullable String accountName, SubredditData community) {
+        if (accountName != null) {
+            store(database, accountName, community, community.getSubscription());
+        } else {
+            community.setSubscription(database.subscribedSubredditDao().getSubscribedSubredditByQualifiedName(
+                    community.getFullName(), ANONYMOUS_ACCOUNT) == null ? State.NOT_SUBSCRIBED : State.SUBSCRIBED);
+        }
     }
 
-    public static void anonymousUnsubscribeToSubreddit(Executor executor, Handler handler,
-                                                       RedditDataRoomDatabase redditDataRoomDatabase,
-                                                       String subredditName,
-                                                       SubredditSubscriptionListener subredditSubscriptionListener) {
-        removeSubscription(executor, handler, redditDataRoomDatabase, subredditName, "-", subredditSubscriptionListener);
-    }
-
-    private static void communitySubscription(Executor executor, Handler handler,
-                                              Retrofit retrofit, String accessToken, int communityId, String communityQualifiedName,
-                                              String accountName, String action,
-                                              RedditDataRoomDatabase redditDataRoomDatabase,
-                                              SubredditSubscriptionListener subredditSubscriptionListener) {
-        LemmyAPI api = retrofit.create(LemmyAPI.class);
-
-
-        Call<String> subredditSubscriptionCall = api.communityFollow(new FollowCommunityDTO(communityId, action.equals("sub"), accessToken));
-        subredditSubscriptionCall.enqueue(new Callback<String>() {
-            @Override
-            public void onResponse(@NonNull Call<String> call, @NonNull retrofit2.Response<String> response) {
-                if (response.isSuccessful()) {
-                    if (action.equals("sub")) {
-                        FetchSubredditData.fetchSubredditData(retrofit, communityQualifiedName, accessToken, new FetchSubredditData.FetchSubredditDataListener() {
-                            @Override
-                            public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                                insertSubscription(executor, handler, redditDataRoomDatabase,
-                                        subredditData, accountName, subredditSubscriptionListener);
-                            }
-
-                            @Override
-                            public void onFetchSubredditDataFail(boolean isQuarantined) {
-
-                            }
-                        });
-                    } else {
-                        removeSubscription(executor, handler, redditDataRoomDatabase, communityQualifiedName,
-                                accountName, subredditSubscriptionListener);
-                    }
-                } else {
-                    subredditSubscriptionListener.onSubredditSubscriptionFail();
-                }
+    /** Brings the list on this device in line with the state of one community; favorites stay favorites. */
+    @WorkerThread
+    public static void store(RedditDataRoomDatabase database, @Nullable String accountName, @NonNull SubredditData community,
+                             State state) {
+        String account = accountName == null ? ANONYMOUS_ACCOUNT : accountName;
+        SubscribedSubredditDao subscriptions = database.subscribedSubredditDao();
+        database.runInTransaction(() -> {
+            if (state == State.NOT_SUBSCRIBED) {
+                subscriptions.deleteSubscribedSubreddit(community.getFullName(), account);
+                return;
             }
-
-            @Override
-            public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                subredditSubscriptionListener.onSubredditSubscriptionFail();
+            if (accountName == null && !database.accountDao().isAnonymousAccountInserted()) {
+                database.accountDao().insert(Account.getAnonymousAccount());
             }
-        });
-    }
-
-    public interface SubredditSubscriptionListener {
-        void onSubredditSubscriptionSuccess();
-
-        void onSubredditSubscriptionFail();
-    }
-
-    private static void insertSubscription(Executor executor, Handler handler,
-                                           RedditDataRoomDatabase redditDataRoomDatabase,
-                                           SubredditData subredditData, String accountName,
-                                           SubredditSubscriptionListener subredditSubscriptionListener) {
-        executor.execute(() -> {
-            SubscribedSubredditData subscribedSubredditData = new SubscribedSubredditData(subredditData.getId(), subredditData.getName(), LemmyUtils.actorID2FullName(subredditData.getActorId()),
-                    subredditData.getIconUrl(), accountName, false);
-            if (accountName.equals("-")) {
-                if (!redditDataRoomDatabase.accountDao().isAnonymousAccountInserted()) {
-                    redditDataRoomDatabase.accountDao().insert(Account.getAnonymousAccount());
-                }
+            if (database.accountDao().getAccountData(account) != null) {
+                SubscribedSubredditData known = subscriptions.getSubscribedSubredditByQualifiedName(community.getFullName(), account);
+                subscriptions.insert(new SubscribedSubredditData(community.getId(), community.getTitle(), community.getFullName(),
+                        community.getIconUrl(), account, known != null && known.isFavorite()));
             }
-            redditDataRoomDatabase.subscribedSubredditDao().insert(subscribedSubredditData);
-            handler.post(subredditSubscriptionListener::onSubredditSubscriptionSuccess);
-        });
-    }
-
-    private static void removeSubscription(Executor executor, Handler handler,
-                                           RedditDataRoomDatabase redditDataRoomDatabase,
-                                           String subredditName, String accountName,
-                                           SubredditSubscriptionListener subredditSubscriptionListener) {
-        executor.execute(() -> {
-            if (accountName.equals("-")) {
-                if (!redditDataRoomDatabase.accountDao().isAnonymousAccountInserted()) {
-                    redditDataRoomDatabase.accountDao().insert(Account.getAnonymousAccount());
-                }
-            }
-            redditDataRoomDatabase.subscribedSubredditDao().deleteSubscribedSubreddit(subredditName, accountName);
-            handler.post(subredditSubscriptionListener::onSubredditSubscriptionSuccess);
         });
     }
 }

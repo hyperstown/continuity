@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Subreddit Seç</string>
     <string name="post_link_activity_label">Bağlantı Gönderisi</string>
     <string name="post_image_activity_label">Fotoğraf Gönderisi</string>
-    <string name="post_video_activity_label">Video Gönderisi</string>
     <string name="rules_activity_label">Kurallar</string>
     <string name="search_community_activity_label">Subredditler</string>
     <string name="edit_post_activity_label">Gönderiyi Düzenle</string>
@@ -135,11 +134,9 @@ This translation does it work well in this kinda format. People use "since" in s
     <!-- Fuzzy -->
     <string name="title_required">Gönderinin iyi bir başlığa ihtiyacı var</string>
     <string name="link_required">Hey, bağlantı nerede\?</string>
-    <string name="select_an_image">Lütfen önce bir resim seçin</string>
     <string name="posting">Paylaşılıyor</string>
     <string name="post_failed">Paylaşılamadı</string>
     <string name="error_processing_image">Görüntü işlenirken hata oluştu</string>
-    <string name="error_processing_video">Video işlenirken hata oluştu</string>
     <string name="download_started">İndirme Başladı. Gelişme için bildirimi kontrol edin.</string>
     <string name="comment_load_more_comments">Daha fazla yorum yükle</string>
     <string name="comment_load_more_comments_failed">Yükleme başarısız. Tekrar denemek için tıklayın.</string>
@@ -159,7 +156,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="select_from_gallery">Bir resim seç</string>
     <string name="select_again">Tekrar seç</string>
     <string name="error_getting_image">Görüntü alınırken hata oluştu</string>
-    <string name="error_getting_video">Video alınırken hata oluştu</string>
     <string name="no_camera_available">Hiç kamera uygulaması yok</string>
     <string name="error_creating_temp_file">Geçici dosya oluşturulurken hata oluştu</string>
     <string name="spoiler">Spoiler</string>
@@ -381,8 +377,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="elapsed_time_a_year_ago">1 Yıl</string>
     <string name="elapsed_time_years_ago">%1$d Yıl</string>
     <string name="error_getting_multi_reddit_data">Multireddit verileri alınırken hata oluştu</string>
-    <string name="error_loading_multi_reddit_list">Multireddit senkronize edilemiyor</string>
-    <string name="error_loading_subscriptions">Abonelikler senkronize edilemiyor</string>
     <string name="share_this_app">Harika bir Lemmy uygulaması olan Continuity\'e bir göz atın!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Subreddit adı alınırken hata oluştu</string>
@@ -897,7 +891,6 @@ This translation does it work well in this kinda format. People use "since" in s
 \nYine de etkinleştirmek istiyor musunuz\?</string>
     <string name="reply">Yanıtla</string>
     <!-- What is RPAN? -->
-    <string name="post_gallery_activity_label">Galeri Gönderisi</string>
     <string name="receive_post_reply_notifications">Gönderi yanıtlanınca bildirimlerini al</string>
     <string name="posting_gallery">Galeri Paylaşma</string>
     <string name="label_reddit">Reddit</string>
@@ -926,7 +919,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="get_image_bitmap_failed">Fotoğrafın bitmap\'i alınamıyor</string>
     <string name="upload_image_failed">Fotoğraf yüklenemiyor</string>
     <string name="search_comments">Yorumları Ara</string>
-    <string name="please_wait_image_is_uploading">Hâlâ bir fotoğraf yükleniyor. Lütfen bekleyin.</string>
     <string name="settings_post_details_title">Gönderi Ayrıntıları</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Portre Modunda Gönderi ve Yorumları Ayır</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Manzara Modunda Gönderi ve Yorumları Ayır</string>
@@ -996,18 +988,15 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="comment_count_detail">%1$,d Yorum</string>
     <string name="invalid_response">Sunucudan geçersiz yanıt</string>
     <string name="invalid_username_or_password">Yanlış kullanıcı adı veya şifre</string>
-    <string name="two_options_required">İyi bir anketin iki veya daha fazla seçeneğe ihtiyacı vardır!</string>
     <string name="settings_backup_settings_summary">Yedek dosyanın şifresi \"123321\".</string>
     <string name="settings_custom_title_font_family_title">Özel Başlık Yazı Tipi Ailesi</string>
     <string name="user_number_detail">%1$,d Kullanıcı</string>
     <string name="community_number_detail">%1$,d Topluluk</string>
-    <string name="voting_length">Oy verme süresi: %1$d gün</string>
     <string name="settings_custom_font_family_title">Özel Yazı Tipi Ailesi</string>
     <string name="settings_custom_content_font_family_title">Özel İçerik Yazı Tipi Ailesi</string>
     <string name="action_block_user">Kullanıcıyı Engelle</string>
     <string name="action_open_external_browser">Tarayıcı içinde aç</string>
     <string name="action_more_options">Daha Fazla Seçenekler</string>
-    <string name="post_poll_activity_label">Anket</string>
     <string name="apply_to">"Uygulanan:"</string>
     <string name="block_user">"Kullanıcıyı Engelle"</string>
     <string name="block_user_failed">"Kullanıcı engellenemedi"</string>
@@ -1030,14 +1019,6 @@ Tekrar denemek için dokun."</string>
     <string name="no_activity_found_for_external_browser">"Harici tarayıcıda açma işlemini gerçekleştirebilecek bir uygulama yok"</string>
     <string name="no_more_posts">"Başka gönderi yok"</string>
     <string name="not_a_valid_number">"Bu geçerli bir sayı değil"</string>
-    <string name="option_1_hint">"Seçenek 1 (Zorunlu)"</string>
-    <string name="option_2_hint">"Seçenek 2 (Zorunlu)"</string>
-    <string name="option_3_hint">"Seçenek 3"</string>
-    <string name="option_4_hint">"Seçenek 4"</string>
-    <string name="option_5_hint">"Seçenek 5"</string>
-    <string name="option_6_hint">"Seçenek 6"</string>
-    <string name="reddit_gallery_item_caption_hint">"Altyazı (en fazla 180 karakter)"</string>
-    <string name="reddit_gallery_item_url_hint">"Bağlantı Adresi"</string>
     <string name="select_a_ttf_font">"Bir ttf yazı tipi dosyası seçin"</string>
     <string name="settings_always_show_child_comment_count_title">"Her Zaman Alt Yorum Sayısını Göster"</string>
     <string name="settings_comment_divider_type">"Yorum Bölücü Türü"</string>

@@ -92,7 +92,7 @@ public class LinkResolverActivity extends AppCompatActivity {
     PostEnricher postEnricher;
 
     private String mAccessToken;
-    private String mAccountQualifedName;
+    private String mAccountName;
 
     private Uri getRedditUriByPath(String path) {
         if (path.charAt(0) != '/') {
@@ -108,7 +108,7 @@ public class LinkResolverActivity extends AppCompatActivity {
 
         ((Infinity) getApplication()).getAppComponent().inject(this);
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountQualifedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME,null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME,null);
         if (mAccessToken != null) {
             String instance = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
             if (instance != null) {
@@ -201,17 +201,9 @@ public class LinkResolverActivity extends AppCompatActivity {
                             intent.putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, id + ".jpg");
                             startActivity(intent);
                         } else if (uri.toString().matches(SUBREDDIT_PATTERN)) {
-                            Intent intent = new Intent(this, ViewSubredditDetailActivity.class);
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, uri.getScheme() != null ? LemmyUtils.actorID2FullName(uri.toString()) : path.substring(3));
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_MESSAGE_FULLNAME, messageFullname);
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_NEW_ACCOUNT_NAME, newAccountName);
-                            startActivity(intent);
+                            startActivity(ViewSubredditDetailActivity.intent(this, uri.getScheme() != null ? LemmyUtils.actorID2FullName(uri.toString()) : path.substring(3)));
                         } else if (uri.toString().matches(USER_PATTERN)) {
-                            Intent intent = new Intent(this, ViewUserDetailActivity.class);
-                            intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, uri.getScheme() != null ? LemmyUtils.actorID2FullName(uri.toString()) : path.substring(3));
-                            intent.putExtra(ViewUserDetailActivity.EXTRA_MESSAGE_FULLNAME, messageFullname);
-                            intent.putExtra(ViewUserDetailActivity.EXTRA_NEW_ACCOUNT_NAME, newAccountName);
-                            startActivity(intent);
+                            startActivity(ViewUserDetailActivity.intent(this, uri.getScheme() != null ? LemmyUtils.actorID2FullName(uri.toString()) : path.substring(3)));
                         } else if (uri.toString().matches(POST_PATTERN)) {
                             if (mAccessToken == null) {
                                 // switch retrofit to use the current instance for anonymous requests
@@ -222,7 +214,7 @@ public class LinkResolverActivity extends AppCompatActivity {
                                 intent.putExtra(ViewPostDetailActivity.EXTRA_NEW_ACCOUNT_NAME, newAccountName);
                                 startActivity(intent);
                             } else {
-                                if (mAccountQualifedName == null || newAccountName != null && !mAccountQualifedName.equals(newAccountName)) {
+                                if (mAccountName == null || newAccountName != null && !mAccountName.equals(newAccountName)) {
                                     SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
                                             new Handler(), newAccountName, newAccount -> {
                                                 EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
@@ -257,7 +249,7 @@ public class LinkResolverActivity extends AppCompatActivity {
                                     }
                                 });
                             } else {
-                                if (mAccountQualifedName == null || newAccountName != null && !mAccountQualifedName.equals(newAccountName)) {
+                                if (mAccountName == null || newAccountName != null && !mAccountName.equals(newAccountName)) {
                                     SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
                                             new Handler(), newAccountName, newAccount -> {
                                                 EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));

@@ -1,301 +1,87 @@
 package eu.toldi.infinityforlemmy.fragments;
 
-
-import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.res.Resources;
-import android.os.Build;
-import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-
-import androidx.annotation.NonNull;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-
-import com.bumptech.glide.Glide;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executor;
 
-import javax.inject.Inject;
-import javax.inject.Named;
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
-import eu.toldi.infinityforlemmy.Infinity;
-import eu.toldi.infinityforlemmy.NetworkState;
+import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.SearchUsersResultActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
+import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.adapters.UserListingRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.user.ParseUserData;
 import eu.toldi.infinityforlemmy.user.UserData;
-import eu.toldi.infinityforlemmy.user.UserListingViewModel;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import retrofit2.Retrofit;
-import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
 
-
-/**
- * A simple {@link Fragment} subclass.
- */
-public class UserListingFragment extends Fragment implements FragmentCommunicator {
-
+/** The people found by a search. */
+public class UserListingFragment extends ListingFragment<UserData> {
     public static final String EXTRA_QUERY = "EQ";
+    /** Whether a tap hands the person to {@link SearchUsersResultActivity} instead of opening the profile. */
     public static final String EXTRA_IS_GETTING_USER_INFO = "EIGUI";
     public static final String EXTRA_IS_MULTI_SELECTION = "EIMS";
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_ACCOUNT_NAME = "EAN";
 
-    @BindView(R.id.coordinator_layout_user_listing_fragment)
-    CoordinatorLayout mCoordinatorLayout;
-    @BindView(R.id.recycler_view_user_listing_fragment)
-    RecyclerView mUserListingRecyclerView;
-    @BindView(R.id.swipe_refresh_layout_user_listing_fragment)
-    SwipeRefreshLayout mSwipeRefreshLayout;
-    @BindView(R.id.fetch_user_listing_info_linear_layout_user_listing_fragment)
-    LinearLayout mFetchUserListingInfoLinearLayout;
-    @BindView(R.id.fetch_user_listing_info_image_view_user_listing_fragment)
-    ImageView mFetchUserListingInfoImageView;
-    @BindView(R.id.fetch_user_listing_info_text_view_user_listing_fragment)
-    TextView mFetchUserListingInfoTextView;
-    UserListingViewModel mUserListingViewModel;
-    @Inject
-    @Named("no_oauth")
-    RetrofitHolder mRetrofit;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
-    @Inject
-    @Named("default")
-    SharedPreferences mSharedPreferences;
-    @Inject
-    @Named("sort_type")
-    SharedPreferences mSortTypeSharedPreferences;
-    @Inject
-    @Named("nsfw_and_spoiler")
-    SharedPreferences mNsfwAndSpoilerSharedPreferences;
-    @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
-    @Inject
-    Executor mExecutor;
-    private LinearLayoutManagerBugFixed mLinearLayoutManager;
-    private String mQuery;
-    private UserListingRecyclerViewAdapter mAdapter;
-    private BaseActivity mActivity;
-    private SortType sortType;
-
-    public UserListingFragment() {
-        // Required empty public constructor
-    }
-
+    private UserListingRecyclerViewAdapter adapter;
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        View rootView = inflater.inflate(R.layout.fragment_user_listing, container, false);
+    void inject(AppComponent component) {
+        component.inject(this);
+    }
 
-        ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
+    @Override
+    ListingViewModel<UserData> createModel(SortType sortType) {
+        LemmyAPI api = retrofit.getRetrofit().create(LemmyAPI.class);
+        String query = getArguments().getString(EXTRA_QUERY);
+        String token = accessToken;
+        return ListingViewModel.of(this,
+                (sort, page) -> api.search(query, null, null, null, "Users", sort, "All", page, 25, token),
+                "users", ParseUserData::readPerson, sortType);
+    }
 
-        ButterKnife.bind(this, rootView);
-
-        applyTheme();
-
-        Resources resources = getResources();
-
-        if ((mActivity instanceof BaseActivity && ((BaseActivity) mActivity).isImmersiveInterfaceRespectForcedEdgeToEdge())) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, ((BaseActivity) mActivity).isForcedImmersiveInterface());
-                    mUserListingRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
-
-        mLinearLayoutManager = new LinearLayoutManagerBugFixed(mActivity);
-        mUserListingRecyclerView.setLayoutManager(mLinearLayoutManager);
-
-        mQuery = getArguments().getString(EXTRA_QUERY);
-        boolean isGettingUserInfo = getArguments().getBoolean(EXTRA_IS_GETTING_USER_INFO);
-        String accessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
-        String accountName = getArguments().getString(EXTRA_ACCOUNT_NAME);
-        String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_SEARCH_USER, SortType.Type.TOP_ALL.value);
-        sortType = new SortType(SortType.Type.fromValue(sort));
-        boolean nsfw = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.NSFW_BASE, false);
-
-        mAdapter = new UserListingRecyclerViewAdapter(mActivity, mExecutor, mOauthRetrofit, mRetrofit.getRetrofit(),
-                mCustomThemeWrapper, accessToken, accountName, mRedditDataRoomDatabase,
-                getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION, false),
-                new UserListingRecyclerViewAdapter.Callback() {
-                    @Override
-                    public void retryLoadingMore() {
-                        mUserListingViewModel.retryLoadingMore();
-                    }
-
-                    @Override
-                    public void userSelected(String username, String iconUrl, String userQualifiedName) {
-                        if (isGettingUserInfo) {
-                            ((SearchUsersResultActivity) mActivity).getSelectedUser(username, iconUrl, userQualifiedName);
-                        } else {
-                            Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
-                            intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, username);
-                            intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, userQualifiedName);
-                            mActivity.startActivity(intent);
-                        }
-                    }
-                });
-
-        mUserListingRecyclerView.setAdapter(mAdapter);
-
-        if (mActivity instanceof RecyclerViewContentScrollingInterface) {
-            mUserListingRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    if (dy > 0) {
-                        ((RecyclerViewContentScrollingInterface) mActivity).contentScrollDown();
-                    } else if (dy < 0) {
-                        ((RecyclerViewContentScrollingInterface) mActivity).contentScrollUp();
-                    }
-                }
-            });
-        }
-
-        UserListingViewModel.Factory factory = new UserListingViewModel.Factory(mRetrofit.getRetrofit(), mQuery,
-                sortType, nsfw);
-        mUserListingViewModel = new ViewModelProvider(this, factory).get(UserListingViewModel.class);
-
-        mUserListingViewModel.getUsers().observe(getViewLifecycleOwner(), (UserData) -> {
-            if (UserData != null && !UserData.isEmpty()) {
-                mAdapter.submitList(UserData);
+    @Override
+    ListingAdapter<UserData, ?> createAdapter(Runnable retryLoadingMore) {
+        adapter = new UserListingRecyclerViewAdapter(activity, theme, getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION), user -> {
+            if (getArguments().getBoolean(EXTRA_IS_GETTING_USER_INFO)) {
+                ((SearchUsersResultActivity) activity).getSelectedUser(user.getName(), user.getIconUrl(), user.getFullName());
             } else {
-                mAdapter.submitList(null);
+                activity.startActivity(ViewUserDetailActivity.intent(activity, user.getFullName()));
             }
-
-        });
-
-        mUserListingViewModel.hasUser().observe(getViewLifecycleOwner(), hasUser -> {
-            mSwipeRefreshLayout.setRefreshing(false);
-            if (hasUser) {
-                mFetchUserListingInfoLinearLayout.setVisibility(View.GONE);
-            } else {
-                mFetchUserListingInfoLinearLayout.setOnClickListener(view -> {
-                    //Do nothing
-                });
-                showErrorView(R.string.no_users);
-            }
-        });
-
-        mUserListingViewModel.getInitialLoadingState().observe(getViewLifecycleOwner(), networkState -> {
-            if (networkState.getStatus().equals(NetworkState.Status.SUCCESS)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-            } else if (networkState.getStatus().equals(NetworkState.Status.FAILED)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-                mFetchUserListingInfoLinearLayout.setOnClickListener(view -> refresh());
-                showErrorView(R.string.search_users_error);
-            } else {
-                mSwipeRefreshLayout.setRefreshing(true);
-            }
-        });
-
-        mUserListingViewModel.getPaginationNetworkState().observe(getViewLifecycleOwner(), networkState -> {
-            mAdapter.setNetworkState(networkState);
-        });
-
-        mSwipeRefreshLayout.setOnRefreshListener(() -> mUserListingViewModel.refresh());
-
-        return rootView;
+        }, retryLoadingMore);
+        return adapter;
     }
 
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        mActivity = (BaseActivity) context;
-    }
-
-    private void showErrorView(int stringResId) {
-        if (getActivity() != null && isAdded()) {
-            mSwipeRefreshLayout.setRefreshing(false);
-            mFetchUserListingInfoLinearLayout.setVisibility(View.VISIBLE);
-            mFetchUserListingInfoTextView.setText(stringResId);
-            Glide.with(this).load(R.mipmap.ic_launcher_round).into(mFetchUserListingInfoImageView);
-        }
-    }
-
-    public void changeSortType(SortType sortType) {
-        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_SEARCH_USER, sortType.getType().name()).apply();
-        mUserListingViewModel.changeSortType(sortType);
-        this.sortType = sortType;
-    }
-
-    @Override
-    public void refresh() {
-        mFetchUserListingInfoLinearLayout.setVisibility(View.GONE);
-        mUserListingViewModel.refresh();
-        mAdapter.setNetworkState(null);
-    }
-
-    @Override
-    public void applyTheme() {
-        mSwipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
-        mSwipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
-        mFetchUserListingInfoTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            mFetchUserListingInfoTextView.setTypeface(mActivity.contentTypeface);
-        }
-    }
-
-    public void goBackToTop() {
-        if (mLinearLayoutManager != null) {
-            mLinearLayoutManager.scrollToPositionWithOffset(0, 0);
-        }
-    }
-
-    public SortType getSortType() {
-        return sortType;
-    }
-
+    /** The full names of the selected people. */
     public ArrayList<String> getSelectedUsernames() {
-        if (mUserListingViewModel != null) {
-            List<UserData> allUsers = mUserListingViewModel.getUsers().getValue();
-            if (allUsers != null) {
-                ArrayList<String> selectedUsernames = new ArrayList<>();
-                for (UserData u : allUsers) {
-                    if (u.isSelected()) {
-                        selectedUsernames.add(u.getName());
-                    }
-                }
-                return selectedUsernames;
-            } else {
-                return null;
+        ArrayList<String> selected = new ArrayList<>();
+        List<UserData> users = adapter == null ? null : adapter.getCurrentList();
+        for (int i = 0; users != null && i < users.size(); i++) {
+            UserData user = users.get(i);
+            if (user != null && user.isSelected()) {
+                selected.add(user.getFullName());
             }
         }
-        return null;
+        return selected;
+    }
+
+    @Override
+    String getSortTypeKey() {
+        return SharedPreferencesUtils.SORT_TYPE_SEARCH_USER;
+    }
+
+    @Override
+    SortType.Type getDefaultSortType() {
+        return SortType.Type.TOP_ALL;
+    }
+
+    @Override
+    int getEmptyText() {
+        return R.string.no_users;
+    }
+
+    @Override
+    int getFailureText() {
+        return R.string.search_users_error;
     }
 }

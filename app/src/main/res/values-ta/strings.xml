@@ -6,7 +6,6 @@
     <string name="post_text_activity_label">"உரை இடுகை"</string>
     <string name="post_link_activity_label">"இணைப்பு இடுகை"</string>
     <string name="post_image_activity_label">"பட இடுகை"</string>
-    <string name="post_video_activity_label">"காணொளி இடுகை"</string>
     <string name="rules_activity_label">"விதிகள்"</string>
     <string name="edit_post_activity_label">"இடுகையைத் திருத்து"</string>
     <string name="edit_comment_activity_label">"கருத்தைத் திருத்து"</string>
@@ -134,11 +133,9 @@
     <!-- Fuzzy -->
     <string name="title_required">"இந்த இடுகைக்கு தலைப்பு தேவை"</string>
     <string name="link_required">"ஏய் இணைப்பு எங்கே?"</string>
-    <string name="select_an_image">"முதலில் படத்தைத் தேர்ந்தெடுப்பீர்"</string>
     <string name="posting">"இடுகையிடுகிறது"</string>
     <string name="post_failed">"இடுகையிட முடியவில்லை"</string>
     <string name="error_processing_image">"படத்தைச் செயலாக்குவதில் பிழை"</string>
-    <string name="error_processing_video">"காணொளியைச் செயலாக்குவதில் பிழை"</string>
     <string name="download_started">"பதிவிறக்கம் துவங்கியது. முன்னேற்றத்திற்கு அறிவிப்பைச் சரிபார்."</string>
     <string name="comment_load_more_comments">"கூடுதல் கருத்துகளை ஏற்று"</string>
     <string name="comment_load_more_comments_failed">"ஏற்றம் தோல்வி. மீண்டும் முயல தட்டுக."</string>
@@ -156,7 +153,6 @@
     <string name="select_from_gallery">"படத்தைத் தேர்ந்தெடு"</string>
     <string name="select_again">"மீண்டும் தேர்ந்தெடு"</string>
     <string name="error_getting_image">"படத்தைப் பெறுவதில் பிழை"</string>
-    <string name="error_getting_video">"காணொளியைப் பெறுவதில் பிழை"</string>
     <string name="no_camera_available">"படக்கருவி செயலி ஏதுமில்லை"</string>
     <string name="error_creating_temp_file">"தற்காலிக கோப்பை உருவாக்குவதில் பிழை"</string>
     <string name="spoiler">"கெடுப்பி"</string>
@@ -343,7 +339,6 @@
     <!-- Fuzzy -->
     <string name="elapsed_time_years_ago">"%1$d வருடங்கள்"</string>
     <string name="error_getting_multi_reddit_data">"பல்ரெட்டிட் தரவைப் பெருவதில் பிழை"</string>
-    <string name="error_loading_multi_reddit_list">"பல்ரெட்டிட்களை ஒத்திசைக்க முடியவில்லை"</string>
     <string name="share_post_link">"இடுகை தொடுப்பைப் பகிர்"</string>
     <string name="share_image_link">"பட தொடுப்பைப் பகிர்"</string>
     <string name="share_video_link">"காணொளி தொடுப்பைப் பகிர்"</string>
@@ -603,7 +598,6 @@
     <string name="upload_image_success">"படம்  பதிவேற்றம் வெற்றி. பதிவேற்றிய படங்களைப் பார்க்க படம் பொத்தானை மீண்டும் சொடுக்கு."</string>
     <string name="upload_image_failed">"படத்தைப் பதிவேற்றவியலா"</string>
     <string name="search_comments">"கருத்துகளைத் தேடு"</string>
-    <string name="please_wait_image_is_uploading">"ஒரு படம் இன்னும் பதிவேறுகிறது. காத்திருக்கவும்."</string>
     <string name="settings_post_details_title">"இடுகை விவரங்கள்"</string>
     <string name="settings_secure_mode_title">"பாதுகாப்பான பயன்முறை"</string>
     <string name="discard_dialog_button">"கைவிடு"</string>

@@ -67,12 +67,6 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity
-            android:name=".activities.PostPollActivity"
-            android:label="@string/post_poll_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activities.UploadedMediaActivity"
             android:exported="false"
             android:label="@string/uploaded_media"
@@ -99,12 +93,6 @@
             android:theme="@style/AppTheme.Slidable"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activities.PostGalleryActivity"
-            android:label="@string/post_gallery_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activities.LockScreenActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
@@ -121,7 +109,7 @@
             android:name=".activities.MultiredditSelectionActivity"
             android:label="@string/multireddit_selection_activity_label"
             android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.Slidable" />
         <activity
             android:name=".activities.SearchUsersResultActivity"
             android:label="@string/search_users_result_activity_label"
@@ -408,12 +396,6 @@
             android:label="@string/rules_activity_label"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
-        <activity
-            android:name=".activities.PostVideoActivity"
-            android:label="@string/post_video_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.PostImageActivity"
             android:label="@string/post_image_activity_label"

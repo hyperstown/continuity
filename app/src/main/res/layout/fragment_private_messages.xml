@@ -3,9 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
-    <include layout="@layout/fragment_inbox"
+
+    <include
+        android:id="@+id/list"
+        layout="@layout/fragment_listing"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1" />
+
     <include layout="@layout/private_message_history_button" />
+
 </LinearLayout>

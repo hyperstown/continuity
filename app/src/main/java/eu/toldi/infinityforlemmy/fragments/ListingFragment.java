@@ -1,0 +1,215 @@
+package eu.toldi.infinityforlemmy.fragments;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.snackbar.Snackbar;
+
+import javax.inject.Inject;
+import javax.inject.Named;
+
+import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
+import eu.toldi.infinityforlemmy.AppComponent;
+import eu.toldi.infinityforlemmy.FragmentCommunicator;
+import eu.toldi.infinityforlemmy.Infinity;
+import eu.toldi.infinityforlemmy.NetworkState;
+import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
+import eu.toldi.infinityforlemmy.RetrofitHolder;
+import eu.toldi.infinityforlemmy.SortType;
+import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
+import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.databinding.FragmentListingBinding;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import eu.toldi.infinityforlemmy.utils.Utils;
+
+/** A screen with a list that the instance hands out page by page: comments, communities, people or replies. */
+public abstract class ListingFragment<T> extends Fragment implements FragmentCommunicator {
+    @Inject
+    @Named("no_oauth")
+    RetrofitHolder retrofit;
+    @Inject
+    @Named("current_account")
+    SharedPreferences currentAccount;
+    @Inject
+    @Named("sort_type")
+    SharedPreferences sortTypes;
+    @Inject
+    CustomThemeWrapper theme;
+
+    BaseActivity activity;
+    FragmentListingBinding binding;
+    @Nullable
+    String accessToken;
+    /** The full name of the current account; null while signed out. */
+    @Nullable
+    String accountName;
+    private ListingViewModel<T> model;
+    private ListingAdapter<T, ?> adapter;
+    private LinearLayoutManagerBugFixed layoutManager;
+    private boolean goToTopWhenLoaded;
+
+    abstract void inject(AppComponent component);
+
+    /** The view model of this fragment, see {@link ListingViewModel#of}. */
+    abstract ListingViewModel<T> createModel(SortType sortType);
+
+    abstract ListingAdapter<T, ?> createAdapter(Runnable retryLoadingMore);
+
+    abstract int getEmptyText();
+
+    abstract int getFailureText();
+
+    /** The preference that remembers how this list is sorted; null for a list that is always sorted the same way. */
+    @Nullable
+    String getSortTypeKey() {
+        return null;
+    }
+
+    SortType.Type getDefaultSortType() {
+        return SortType.Type.NEW;
+    }
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        activity = (BaseActivity) context;
+    }
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        inject(((Infinity) activity.getApplication()).getAppComponent());
+        accessToken = currentAccount.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
+        accountName = currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        binding = FragmentListingBinding.inflate(inflater, container, false);
+        applyTheme();
+
+        RecyclerView list = binding.recyclerViewListingFragment;
+        if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
+                list.setPadding(0, 0, 0, Utils.getInsets(insets, false, activity.isForcedImmersiveInterface()).bottom);
+                return WindowInsetsCompat.CONSUMED;
+            });
+        }
+        if (activity instanceof RecyclerViewContentScrollingInterface) {
+            list.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                    if (dy > 0) {
+                        ((RecyclerViewContentScrollingInterface) activity).contentScrollDown();
+                    } else if (dy < 0) {
+                        ((RecyclerViewContentScrollingInterface) activity).contentScrollUp();
+                    }
+                }
+            });
+        }
+
+        model = createModel(new SortType(getSortTypeKey() == null ? getDefaultSortType()
+                : SortType.Type.read(sortTypes.getString(getSortTypeKey(), null), getDefaultSortType())));
+        adapter = createAdapter(model::retryLoadingMore);
+        layoutManager = new LinearLayoutManagerBugFixed(activity);
+        list.setLayoutManager(layoutManager);
+        list.setAdapter(adapter);
+        binding.swipeRefreshLayoutListingFragment.setOnRefreshListener(this::refresh);
+
+        model.getItems().observe(getViewLifecycleOwner(), items -> adapter.submitList(items, () -> {
+            if (goToTopWhenLoaded) {
+                goToTopWhenLoaded = false;
+                goBackToTop();
+            }
+        }));
+        model.getInitialLoadingState().observe(getViewLifecycleOwner(), this::showInitialLoadingState);
+        model.isEmpty().observe(getViewLifecycleOwner(), isEmpty -> {
+            if (isEmpty) {
+                showInfo(getString(getEmptyText()), null);
+            } else {
+                hideInfo();
+            }
+        });
+        model.getPaginationState().observe(getViewLifecycleOwner(), adapter::setState);
+        if (activity instanceof ActivityToolbarInterface) {
+            ((ActivityToolbarInterface) activity).displaySortType();
+        }
+        return binding.getRoot();
+    }
+
+    private void showInitialLoadingState(NetworkState state) {
+        binding.swipeRefreshLayoutListingFragment.setRefreshing(state.getStatus() == NetworkState.Status.LOADING);
+        if (state.getStatus() == NetworkState.Status.LOADING) {
+            hideInfo();
+            adapter.setState(NetworkState.LOADED);
+        } else if (state.getStatus() == NetworkState.Status.FAILED) {
+            if (adapter.getItemCount() == 0) {
+                showInfo(state.describe(activity, getFailureText()), view -> refresh());
+            } else {
+                Snackbar.make(binding.getRoot(), state.describe(activity, getFailureText()), Snackbar.LENGTH_LONG)
+                        .setAction(R.string.retry, view -> refresh()).show();
+            }
+        }
+    }
+
+    private void showInfo(String text, @Nullable View.OnClickListener listener) {
+        binding.infoTextViewListingFragment.setText(text);
+        binding.infoLinearLayoutListingFragment.setOnClickListener(listener);
+        binding.infoLinearLayoutListingFragment.setClickable(listener != null);
+        binding.infoLinearLayoutListingFragment.setVisibility(View.VISIBLE);
+    }
+
+    private void hideInfo() {
+        binding.infoLinearLayoutListingFragment.setVisibility(View.GONE);
+    }
+
+    @Override
+    public void refresh() {
+        if (model != null) {
+            goToTopWhenLoaded = true;
+            model.refresh();
+        }
+    }
+
+    @Nullable
+    public SortType getSortType() {
+        return model == null ? null : model.getSortType();
+    }
+
+    public void changeSortType(SortType sortType) {
+        if (model == null) {
+            return;
+        }
+        if (getSortTypeKey() != null) {
+            sortTypes.edit().putString(getSortTypeKey(), sortType.getType().value).apply();
+        }
+        adapter.submitList(null);
+        model.changeSortType(sortType);
+    }
+
+    @Override
+    public void applyTheme() {
+        binding.swipeRefreshLayoutListingFragment.setProgressBackgroundColorSchemeColor(theme.getCircularProgressBarBackground());
+        binding.swipeRefreshLayoutListingFragment.setColorSchemeColors(theme.getColorAccent());
+        binding.infoTextViewListingFragment.setTextColor(theme.getSecondaryTextColor());
+        if (activity.typeface != null) {
+            binding.infoTextViewListingFragment.setTypeface(activity.typeface);
+        }
+    }
+
+    public void goBackToTop() {
+        if (layoutManager != null) {
+            layoutManager.scrollToPositionWithOffset(0, 0);
+        }
+    }
+}

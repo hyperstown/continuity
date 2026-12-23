@@ -39,7 +39,6 @@ import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
-import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserData;
 import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
@@ -113,10 +112,6 @@ public class BackupSettings {
             String anonymousSubscribedSubredditsDataJson = new Gson().toJson(anonymousSubscribedSubredditsData);
             boolean res11 = saveDatabaseTableToFile(anonymousSubscribedSubredditsDataJson, databaseDirFile.getAbsolutePath(), "/anonymous_subscribed_subreddits.json");
 
-            List<SubscribedUserData> anonymousSubscribedUsersData = redditDataRoomDatabase.subscribedUserDao().getAllSubscribedUsersList("-");
-            String anonymousSubscribedUsersDataJson = new Gson().toJson(anonymousSubscribedUsersData);
-            boolean res12 = saveDatabaseTableToFile(anonymousSubscribedUsersDataJson, databaseDirFile.getAbsolutePath(), "/anonymous_subscribed_users.json");
-
             List<MultiReddit> anonymousMultireddits = redditDataRoomDatabase.multiRedditDao().getAllMultiRedditsList("-");
             String anonymousMultiredditsJson = new Gson().toJson(anonymousMultireddits);
             boolean res13 = saveDatabaseTableToFile(anonymousMultiredditsJson, databaseDirFile.getAbsolutePath(), "/anonymous_multireddits.json");
@@ -155,7 +150,7 @@ public class BackupSettings {
 
             handler.post(() -> {
                 boolean finalResult = res && res1 && res2 && res3 && res4 && res5 && res6 && res7 && res8
-                        && res9 && res10 && userTags && commentDrafts && res11 && res12 && res13 && res14 && res15 && res16 && res17 && res18 && res19 && zipRes;
+                        && res9 && res10 && userTags && commentDrafts && res11 && res13 && res14 && res15 && res16 && res17 && res18 && res19 && zipRes;
                 if (finalResult) {
                     backupSettingsListener.success();
                 } else {

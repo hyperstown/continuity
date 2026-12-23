@@ -633,7 +633,7 @@ public class SubmitCrosspostActivity extends BaseActivity implements
         if (requestCode == SUBREDDIT_SELECTION_REQUEST_CODE) {
             if (resultCode == RESULT_OK && data != null) {
                 communityData = data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA);
-                subredditName = communityData.getName();
+                subredditName = communityData.getQualified_name();
                 iconUrl = communityData.getIconUrl();
                 subredditSelected = true;
                 subredditIsUser = false;

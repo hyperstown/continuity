@@ -14,6 +14,7 @@ import java.util.List;
 
 import eu.toldi.infinityforlemmy.community.CommunityStats;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 @Entity(tableName = "subreddits")
 public class SubredditData implements Parcelable {
@@ -83,6 +84,9 @@ public class SubredditData implements Parcelable {
     @Ignore
     private List<BasicUserInfo> moderators = new ArrayList<>();
 
+    @Ignore
+    private CommunitySubscription.State subscription;
+
     protected SubredditData(Parcel in) {
         id = in.readInt();
         name = in.readString();
@@ -104,6 +108,8 @@ public class SubredditData implements Parcelable {
         blocked = in.readByte() != 0;
         isSelected = in.readByte() != 0;
         communityStats = in.readParcelable(CommunityStats.class.getClassLoader());
+        in.readTypedList(moderators, BasicUserInfo.CREATOR);
+        subscription = (CommunitySubscription.State) in.readSerializable();
     }
 
     @Override
@@ -128,6 +134,8 @@ public class SubredditData implements Parcelable {
         dest.writeByte((byte) (blocked ? 1 : 0));
         dest.writeByte((byte) (isSelected ? 1 : 0));
         dest.writeParcelable(communityStats, flags);
+        dest.writeTypedList(moderators);
+        dest.writeSerializable(subscription);
     }
 
     @Override
@@ -217,6 +225,11 @@ public class SubredditData implements Parcelable {
 
     public void setNsfw(boolean nsfw) {
         this.nsfw = nsfw;
+    }
+
+    /** The name with its instance, such as android@lemmy.world. */
+    public String getFullName() {
+        return LemmyUtils.fullName(name, actorId);
     }
 
     public String getActorId() {
@@ -372,6 +385,15 @@ public class SubredditData implements Parcelable {
 
     public void setCommunityStats(CommunityStats communityStats) {
         this.communityStats = communityStats;
+    }
+
+    /** The signed-in account's subscription according to the instance, or null when it did not say. */
+    public CommunitySubscription.State getSubscription() {
+        return subscription;
+    }
+
+    public void setSubscription(CommunitySubscription.State subscription) {
+        this.subscription = subscription;
     }
 
     public List<BasicUserInfo> getModerators() {

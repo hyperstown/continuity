@@ -2,15 +2,15 @@ package eu.toldi.infinityforlemmy.account;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
-import androidx.room.Insert;
-import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Upsert;
 
 import java.util.List;
 
 @Dao
 public interface AccountDao {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    /** Does not replace the row of a known account: that would delete everything that belongs to it. */
+    @Upsert
     void insert(Account account);
 
     @Query("SELECT EXISTS (SELECT 1 FROM accounts WHERE username = '-')")
@@ -46,11 +46,11 @@ public interface AccountDao {
     @Query("SELECT * FROM accounts WHERE is_current_user = 1 AND username != '-' LIMIT 1")
     LiveData<Account> getCurrentAccountLiveData();
 
-    @Query("UPDATE accounts SET profile_image_url = :profileImageUrl, banner_image_url = :bannerImageUrl WHERE username = :username")
-    void updateAccountInfo(String username, String profileImageUrl, String bannerImageUrl);
-
     @Query("UPDATE accounts SET display_name = :displayName, profile_image_url = :profileImageUrl, banner_image_url = :bannerImageUrl WHERE username = :username")
     void updateProfile(String username, String displayName, String profileImageUrl, String bannerImageUrl);
+
+    @Query("UPDATE accounts SET display_name = :displayName, profile_image_url = :profileImageUrl, banner_image_url = :bannerImageUrl, can_downvote = :canDownvote WHERE username = :username")
+    void updateProfile(String username, String displayName, String profileImageUrl, String bannerImageUrl, boolean canDownvote);
 
     @Query("SELECT * FROM accounts WHERE is_current_user = 0 AND username != '-' ORDER BY username COLLATE NOCASE ASC")
     LiveData<List<Account>> getAccountsExceptCurrentAccountLiveData();

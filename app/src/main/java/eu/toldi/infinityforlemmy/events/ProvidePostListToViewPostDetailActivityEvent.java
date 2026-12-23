@@ -15,14 +15,14 @@ public class ProvidePostListToViewPostDetailActivityEvent {
     public String userWhere;
     public String multiPath;
     public String query;
-    public String trendingSource;
+    public int creatorId;
     public PostFilter postFilter;
     public SortType sortType;
     public ArrayList<String> readPostList;
 
     public ProvidePostListToViewPostDetailActivityEvent(long postFragmentId, ArrayList<Post> posts, int postType,
                                                         String subredditName, String username, String userWhere,
-                                                        String multiPath, String query, String trendingSource,
+                                                        String multiPath, String query, int creatorId,
                                                         PostFilter postFilter, SortType sortType, ArrayList<String> readPostList) {
         this.postFragmentId = postFragmentId;
         this.posts = posts;
@@ -32,7 +32,7 @@ public class ProvidePostListToViewPostDetailActivityEvent {
         this.userWhere = userWhere;
         this.multiPath = multiPath;
         this.query = query;
-        this.trendingSource = trendingSource;
+        this.creatorId = creatorId;
         this.postFilter = postFilter;
         this.sortType = sortType;
         this.readPostList = readPostList;

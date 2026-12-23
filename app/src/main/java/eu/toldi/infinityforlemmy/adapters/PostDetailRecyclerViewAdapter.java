@@ -28,10 +28,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -92,8 +90,6 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.AspectRatioGifImageView;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockInterface;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockLinearLayoutManager;
 import eu.toldi.infinityforlemmy.databinding.ItemPostDetailGalleryBinding;
 import eu.toldi.infinityforlemmy.databinding.ItemPostDetailImageAndGifAutoplayBinding;
 import eu.toldi.infinityforlemmy.databinding.ItemPostDetailLinkBinding;
@@ -1125,25 +1121,6 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         return true;
     }
 
-    public void onItemSwipe(RecyclerView.ViewHolder viewHolder, int direction, int swipeLeftAction, int swipeRightAction) {
-        if (viewHolder instanceof PostDetailBaseViewHolder) {
-            if (direction == ItemTouchHelper.LEFT || direction == ItemTouchHelper.START) {
-                if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((PostDetailBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((PostDetailBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            } else {
-                if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((PostDetailBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((PostDetailBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            }
-        }
-    }
-
-
     public void addOneComment() {
         if (mPost != null) {
             mPost.setNComments(mPost.getNComments() + 1);
@@ -1305,12 +1282,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
             iconGifImageView.setOnClickListener(view -> subredditTextView.performClick());
 
             View.OnClickListener communityClickListener = view -> {
-                Intent intent;
-                intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY,
-                        mPost.getSubredditName());
-                intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, mPost.getSubredditNamePrefixed());
-                mActivity.startActivity(intent);
+                mActivity.startActivity(ViewSubredditDetailActivity.intent(mActivity, mPost.getSubredditNamePrefixed()));
             };
             subredditTextView.setOnClickListener(communityClickListener);
             mCommunityInstanceTextView.setOnClickListener(communityClickListener);
@@ -1319,10 +1291,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
                 if (mPost.isAuthorDeleted()) {
                     return;
                 }
-                Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
-                intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, mPost.getAuthor());
-                intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, mPost.getAuthorNamePrefixed());
-                mActivity.startActivity(intent);
+                mActivity.startActivity(ViewUserDetailActivity.intent(mActivity, mPost.getAuthorNamePrefixed()));
             };
             userTextView.setOnClickListener(onUserClick);
             mUserInstanceTextView.setOnClickListener(onUserClick);

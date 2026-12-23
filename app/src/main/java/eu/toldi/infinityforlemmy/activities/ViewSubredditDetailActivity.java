@@ -2,18 +2,15 @@ package eu.toldi.infinityforlemmy.activities;
 
 import static android.graphics.BitmapFactory.decodeResource;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.Menu;
@@ -22,7 +19,6 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.inputmethod.EditorInfo;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -35,8 +31,6 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -54,13 +48,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
-import com.google.android.material.textfield.TextInputEditText;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-import java.util.ArrayList;
-import java.util.Locale;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -78,23 +69,20 @@ import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
-import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.apis.LemmyAPI;
-import eu.toldi.infinityforlemmy.asynctasks.AddSubredditOrUserToMultiReddit;
-import eu.toldi.infinityforlemmy.asynctasks.CheckIsSubscribedToSubreddit;
-import eu.toldi.infinityforlemmy.asynctasks.InsertSubredditData;
-import eu.toldi.infinityforlemmy.asynctasks.SwitchAccount;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
+import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
+import eu.toldi.infinityforlemmy.blocks.Block;
+import eu.toldi.infinityforlemmy.blocks.Blocks;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FABMoreOptionsBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostLayoutBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTimeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
-import eu.toldi.infinityforlemmy.community.BlockCommunity;
 import eu.toldi.infinityforlemmy.community.CommunityStats;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customviews.GoToDialog;
 import eu.toldi.infinityforlemmy.customviews.NavigationWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
@@ -103,35 +91,21 @@ import eu.toldi.infinityforlemmy.events.GoBackToMainPageEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.fragments.SidebarFragment;
-import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
-import eu.toldi.infinityforlemmy.message.ReadMessage;
-import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
 import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.readpost.InsertReadPost;
 import eu.toldi.infinityforlemmy.shortcut.ShortcutManager;
+import eu.toldi.infinityforlemmy.subreddit.CommunitySource;
 import eu.toldi.infinityforlemmy.subreddit.CommunitySubscription;
-import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
-import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditViewModel;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import io.noties.markwon.AbstractMarkwonPlugin;
-import io.noties.markwon.Markwon;
-import io.noties.markwon.MarkwonConfiguration;
-import io.noties.markwon.MarkwonPlugin;
-import io.noties.markwon.core.MarkwonTheme;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
-import me.saket.bettermovementmethod.BetterLinkMovementMethod;
 import pl.droidsonroids.gif.GifImageView;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
@@ -143,18 +117,9 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         ActivityToolbarInterface, FABMoreOptionsBottomSheetFragment.FABOptionSelectionCallback,
         RandomBottomSheetFragment.RandomOptionSelectionCallback, MarkPostAsReadInterface, RecyclerViewContentScrollingInterface {
 
-    public static final String EXTRA_SUBREDDIT_NAME_KEY = "ESN";
-    public static final String EXTRA_MESSAGE_FULLNAME = "ENF";
-    public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
-    public static final String EXTRA_VIEW_SIDEBAR = "EVSB";
-    public static final String EXTRA_COMMUNITY_FULL_NAME_KEY = "ECFNK";
+    /** Shortcuts on home screens hold this too, so it must not change. */
+    private static final String EXTRA_COMMUNITY_FULL_NAME = "ECFNK";
 
-    private static final String FETCH_SUBREDDIT_INFO_STATE = "FSIS";
-    private static final String CURRENT_ONLINE_SUBSCRIBERS_STATE = "COSS";
-    private static final String MESSAGE_FULLNAME_STATE = "MFS";
-    private static final String NEW_ACCOUNT_NAME_STATE = "NANS";
-    private static final int ADD_TO_MULTIREDDIT_REQUEST_CODE = 1;
-    public SubredditViewModel mSubredditViewModel;
     @BindView(R.id.coordinator_layout_view_subreddit_detail_activity)
     CoordinatorLayout coordinatorLayout;
     @BindView(R.id.view_pager_view_subreddit_detail_activity)
@@ -201,9 +166,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     @BindView(R.id.community_statistics_block_view_subreddit_detail_activity)
     ConstraintLayout communityStatisticsBlock;
 
-
-    @BindView(R.id.description_text_view_view_subreddit_detail_activity)
-    TextView descriptionTextView;
     @Inject
     @Named("no_oauth")
     RetrofitHolder mRetrofit;
@@ -213,14 +175,8 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     @Named("default")
     SharedPreferences mSharedPreferences;
     @Inject
-    @Named("sort_type")
-    SharedPreferences mSortTypeSharedPreferences;
-    @Inject
     @Named("nsfw_and_spoiler")
     SharedPreferences mNsfwAndSpoilerSharedPreferences;
-    @Inject
-    @Named("post_layout")
-    SharedPreferences mPostLayoutSharedPreferences;
     @Inject
     @Named("bottom_app_bar")
     SharedPreferences mBottomAppBarSharedPreference;
@@ -237,33 +193,23 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     private FragmentManager fragmentManager;
     private SectionsPagerAdapter sectionsPagerAdapter;
     private NavigationWrapper navigationWrapper;
-    private Call<String> subredditAutocompleteCall;
-    private AlertDialog subredditOrUserDialog;
     private String mAccessToken;
     private String mAccountName;
-    private String mAccountQualifiedName;
-    private String communityName;
-
-    private int communityId;
-
+    /** For example android@lemmy.world. */
+    private String fullName;
+    private LoadingViewModel<SubredditData> communityViewModel;
+    /** What the instance answered; null until then. */
+    @Nullable
+    private SubredditData community;
     @State
-    SubredditData communityData;
-    @State
-    CommunityStats mCommunityStats;
-    private String description;
-
-    private String qualifiedName;
-    private boolean mFetchSubredditInfoSuccess = false;
-    private int mNCurrentOnlineSubscribers = 0;
+    boolean nsfwWarningDismissed;
+    private AlertDialog nsfwWarning;
     private boolean isNsfwSubreddit = false;
-    private boolean subscriptionReady = false;
     private boolean showToast = false;
     private int topSystemBarHeight;
     private boolean hideFab;
     private boolean showBottomAppBar;
     private boolean lockBottomAppBar;
-    private int mMessageFullname;
-    private String mNewAccountName;
     private RequestManager glide;
     private int expandedTabTextColor;
     private int expandedTabBackgroundColor;
@@ -274,14 +220,16 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     private int unsubscribedColor;
     private int subscribedColor;
     private int fabOption;
-    private MaterialAlertDialogBuilder nsfwWarningBuilder;
     private Bitmap subredditIconBitmap;
 
     private boolean showStatistics;
 
     private boolean disableImagePreview;
 
-    private boolean hideSubredditDescription;
+    /** @param fullName for example android@lemmy.world; a name without a host is one of the current instance */
+    public static Intent intent(Context context, String fullName) {
+        return new Intent(context, ViewSubredditDetailActivity.class).putExtra(EXTRA_COMMUNITY_FULL_NAME, fullName);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -452,46 +400,33 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         }
 
         lockBottomAppBar = mSharedPreferences.getBoolean(SharedPreferencesUtils.LOCK_BOTTOM_APP_BAR, false);
-        hideSubredditDescription = mSharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_SUBREDDIT_DESCRIPTION, false);
-
-        communityName = getIntent().getStringExtra(EXTRA_SUBREDDIT_NAME_KEY);
-        qualifiedName = getIntent().getStringExtra(EXTRA_COMMUNITY_FULL_NAME_KEY);
 
         fragmentManager = getSupportFragmentManager();
 
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
-        mAccountQualifiedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         String instance = (mAccessToken == null) ? mSharedPreferences.getString(SharedPreferencesUtils.ANONYMOUS_ACCOUNT_INSTANCE, APIUtils.API_BASE_URI) : mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
         mRetrofit.setAccount(instance == null ? APIUtils.API_BASE_URI : instance, mAccessToken);
 
-        if (savedInstanceState == null) {
-            mMessageFullname = getIntent().getIntExtra(EXTRA_MESSAGE_FULLNAME, 0);
-            mNewAccountName = getIntent().getStringExtra(EXTRA_NEW_ACCOUNT_NAME);
-        } else {
-            mFetchSubredditInfoSuccess = savedInstanceState.getBoolean(FETCH_SUBREDDIT_INFO_STATE);
-            mNCurrentOnlineSubscribers = savedInstanceState.getInt(CURRENT_ONLINE_SUBSCRIBERS_STATE);
-            mMessageFullname = savedInstanceState.getInt(MESSAGE_FULLNAME_STATE);
-            mNewAccountName = savedInstanceState.getString(NEW_ACCOUNT_NAME_STATE);
+        fullName = LemmyUtils.fullName(getIntent().getStringExtra(EXTRA_COMMUNITY_FULL_NAME),
+                mAccountName == null ? mRetrofit.getBaseURL() : LemmyUtils.splitFullName(mAccountName)[1]);
+        glide = Glide.with(getApplication());
+        showNames(LemmyUtils.splitFullName(fullName)[0]);
+        setSupportActionBar(toolbar);
+        setToolbarGoToTop(toolbar);
 
-        }
+        communityViewModel = LoadingViewModel.of(this, mExecutor, new CommunitySource(mRedditDataRoomDatabase,
+                mRetrofit.getRetrofit(), mAccessToken, mAccountName, fullName));
+        communityViewModel.getData().observe(this, this::showCommunity);
+        communityViewModel.getFailure().observe(this, failure -> {
+            if (failure != null) {
+                showMessage(getString(R.string.cannot_fetch_community_info) + "\n" + failure.describe(this),
+                        view -> communityViewModel.refresh());
+            }
+        });
 
-        checkNewAccountAndBindView();
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        if (communityData == null) {
-            fetchSubredditData();
-        }
-    }
-
-    @Override
-    protected void onStop() {
-        super.onStop();
-        mFetchSubredditInfoSuccess = false;
+        bindView();
     }
 
     @Override
@@ -542,7 +477,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         nActiveUsersImageView.setColorFilter(mCustomThemeWrapper.getPrimaryTextColor(), PorterDuff.Mode.SRC_IN);
         nPostsImageView.setColorFilter(mCustomThemeWrapper.getPrimaryTextColor(), PorterDuff.Mode.SRC_IN);
         nCommentsImageView.setColorFilter(mCustomThemeWrapper.getPrimaryTextColor(), PorterDuff.Mode.SRC_IN);
-        descriptionTextView.setTextColor(primaryTextColor);
         navigationWrapper.applyCustomTheme(mCustomThemeWrapper.getBottomAppBarIconColor(), mCustomThemeWrapper.getBottomAppBarBackgroundColor());
         applyTabLayoutTheme(tabLayout);
         applyFABTheme(navigationWrapper.floatingActionButton, mSharedPreferences.getBoolean(SharedPreferencesUtils.USE_CIRCULAR_FAB, false));
@@ -553,312 +487,136 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             nActiveUsersTextView.setTypeface(typeface);
             nPostsTextView.setTypeface(typeface);
             nCommentsTextView.setTypeface(typeface);
-            descriptionTextView.setTypeface(typeface);
         }
         unsubscribedColor = mCustomThemeWrapper.getUnsubscribed();
         subscribedColor = mCustomThemeWrapper.getSubscribed();
     }
 
-    private void checkNewAccountAndBindView() {
-        if (mNewAccountName != null) {
-            if (mAccountName == null || !mAccountName.equals(mNewAccountName)) {
-                SwitchAccount.switchAccount(mRedditDataRoomDatabase,mRetrofit, mCurrentAccountSharedPreferences,
-                        new Handler(), mNewAccountName, newAccount -> {
-                            EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
-                            Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
+    private void showNames(String title) {
+        toolbar.setTitle(title);
+        subredditNameTextView.setText(title);
+        communityFullNameTextView.setText(fullName);
+    }
 
-                            mNewAccountName = null;
-                            if (newAccount != null) {
-                                mAccessToken = newAccount.getAccessToken();
-                                mAccountName = newAccount.getAccountName();
-                            }
+    /** Shows the copy on this device, and then the instance's answer: only that one can be changed. */
+    private void showCommunity(SubredditData data) {
+        if (data.getSubscription() != null) {
+            community = data;
+            showSubscription();
+            invalidateOptionsMenu();
+        }
+        fullName = data.getFullName();
+        showNames(data.getTitle());
+        isNsfwSubreddit = data.isNSFW();
+        if (isNsfwSubreddit) {
+            warnAboutNsfw();
+        }
 
-                            bindView();
-                        });
-            } else {
-                bindView();
-            }
+        showImage(bannerImageView, data.getBannerUrl(), "-banner.jpg");
+        if (!data.getBannerUrl().isEmpty()) {
+            glide.load(data.getBannerUrl()).into(bannerImageView);
+        }
+        showImage(iconGifImageView, data.getIconUrl(), "-icon.jpg");
+        if (data.getIconUrl().isEmpty()) {
+            glide.load(getDrawable(R.drawable.subreddit_default_icon))
+                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0)))
+                    .into(iconGifImageView);
         } else {
-            bindView();
+            glide.asBitmap()
+                    .load(data.getIconUrl())
+                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0)))
+                    .error(glide.load(R.drawable.subreddit_default_icon)
+                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0))))
+                    .into(new CustomTarget<Bitmap>() {
+                        @Override
+                        public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
+                            subredditIconBitmap = resource;
+                            iconGifImageView.setImageBitmap(resource);
+                        }
+
+                        @Override
+                        public void onLoadCleared(@Nullable Drawable placeholder) {
+                            subredditIconBitmap = null;
+                        }
+                    });
+        }
+
+        CommunityStats statistics = data.getCommunityStats();
+        if (statistics != null && showStatistics) {
+            communityStatisticsBlock.setVisibility(View.VISIBLE);
+            nSubscribersTextView.setText(getString(R.string.subscribers_number_detail, statistics.getSubscribers()));
+            nActiveUsersTextView.setText(getString(R.string.active_users_number_detail, statistics.getActiveUsers()));
+            nPostsTextView.setText(getString(R.string.post_count_detail, statistics.getPosts()));
+            nCommentsTextView.setText(getString(R.string.comment_count_detail, statistics.getComments()));
         }
     }
 
-    private void setupVisibleElements() {
-        subredditNameTextView.setText(communityName);
-        communityFullNameTextView.setText(qualifiedName);
+    /** Opens the whole image when the view is tapped. */
+    private void showImage(View view, String url, String fileNameEnd) {
+        String name = LemmyUtils.splitFullName(fullName)[0];
+        view.setOnClickListener(url.isEmpty() ? null : clicked -> startActivity(new Intent(this, ViewImageOrGifActivity.class)
+                .putExtra(ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, url)
+                .putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, name + fileNameEnd)
+                .putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, name)));
+    }
 
-        toolbar.setTitle(communityName);
-        setSupportActionBar(toolbar);
-        setToolbarGoToTop(toolbar);
+    private boolean isNsfwAllowed() {
+        return SharedPreferencesUtils.isNsfwAllowed(mSharedPreferences, mNsfwAndSpoilerSharedPreferences, mAccountName);
+    }
 
-        glide = Glide.with(getApplication());
-        Locale locale = getResources().getConfiguration().locale;
-
-        MarkwonPlugin miscPlugin = new AbstractMarkwonPlugin() {
-            @Override
-            public void configureConfiguration(@NonNull MarkwonConfiguration.Builder builder) {
-                builder.linkResolver((view, link) -> {
-                    Intent intent = new Intent(ViewSubredditDetailActivity.this, LinkResolverActivity.class);
-                    Uri uri = Uri.parse(link);
-                    intent.setData(uri);
-                    startActivity(intent);
-                });
-            }
-
-            @Override
-            public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
-                builder.linkColor(mCustomThemeWrapper.getLinkColor());
-            }
-        };
-        BetterLinkMovementMethod.OnLinkLongClickListener onLinkLongClickListener = (textView, url) -> {
-            UrlMenuBottomSheetFragment urlMenuBottomSheetFragment = UrlMenuBottomSheetFragment.newInstance(url);
-            urlMenuBottomSheetFragment.show(getSupportFragmentManager(), null);
-            return true;
-        };
-
-        Markwon markwon = MarkdownUtils.createDescriptionMarkwon(this, miscPlugin, onLinkLongClickListener, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
-
-        descriptionTextView.setOnLongClickListener(view -> {
-            if (description != null && !description.equals("") && descriptionTextView.getSelectionStart() == -1 && descriptionTextView.getSelectionEnd() == -1) {
-                CopyTextBottomSheetFragment.show(getSupportFragmentManager(), description, null);
-            }
-            return true;
-        });
-        if (mSubredditViewModel == null) {
-            mSubredditViewModel = new ViewModelProvider(this,
-                    new SubredditViewModel.Factory(getApplication(), mRedditDataRoomDatabase, qualifiedName))
-                    .get(SubredditViewModel.class);
-            addObserverToLiveData();
+    private void warnAboutNsfw() {
+        if (isNsfwAllowed() || nsfwWarningDismissed || nsfwWarning != null) {
+            return;
         }
+        nsfwWarning = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+                .setTitle(R.string.warning)
+                .setMessage(R.string.this_is_a_nsfw_community)
+                .setPositiveButton(R.string.leave, (dialog, which) -> finish())
+                .setNegativeButton(R.string.dismiss, (dialog, which) -> nsfwWarningDismissed = true)
+                .setOnCancelListener(dialog -> nsfwWarningDismissed = true)
+                .show();
     }
 
-    private void addObserverToLiveData() {
-        mSubredditViewModel.getSubredditLiveData().observe(this, subredditData -> {
-            if (subredditData != null) {
-                isNsfwSubreddit = subredditData.isNSFW();
-
-                if (subredditData.getBannerUrl().equals("")) {
-                    iconGifImageView.setOnClickListener(view -> {
-                        //Do nothing as it has no image
-                    });
-                } else {
-                    glide.load(subredditData.getBannerUrl()).into(bannerImageView);
-                    bannerImageView.setOnClickListener(view -> {
-                        Intent intent = new Intent(ViewSubredditDetailActivity.this, ViewImageOrGifActivity.class);
-                        intent.putExtra(ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, subredditData.getBannerUrl());
-                        intent.putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, communityName + "-banner.jpg");
-                        intent.putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, communityName);
-                        startActivity(intent);
-                    });
-                }
-
-                if (subredditData.getIconUrl().equals("")) {
-                    glide.load(getDrawable(R.drawable.subreddit_default_icon))
-                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0)))
-                            .into(iconGifImageView);
-                    iconGifImageView.setOnClickListener(null);
-                } else {
-                    glide.asBitmap()
-                            .load(subredditData.getIconUrl())
-                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0)))
-                            .error(glide.load(R.drawable.subreddit_default_icon)
-                                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0))))
-                            .into(new CustomTarget<Bitmap>() {
-                                @Override
-                                public void onResourceReady(@NonNull Bitmap resource, @Nullable Transition<? super Bitmap> transition) {
-                                    subredditIconBitmap = resource;
-                                    iconGifImageView.setImageBitmap(resource);
-                                }
-
-                                @Override
-                                public void onLoadCleared(@Nullable Drawable placeholder) {
-                                    subredditIconBitmap = null;
-                                }
-                            });
-                    iconGifImageView.setOnClickListener(view -> {
-                        Intent intent = new Intent(ViewSubredditDetailActivity.this, ViewImageOrGifActivity.class);
-                        intent.putExtra(ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, subredditData.getIconUrl());
-                        intent.putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, communityName + "-icon.jpg");
-                        intent.putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, communityName);
-                        startActivity(intent);
-                    });
-                }
-
-                String subredditFullName = subredditData.getTitle();
-                if (!communityName.equals(subredditFullName)) {
-                    getSupportActionBar().setTitle(subredditFullName);
-                }
-                subredditNameTextView.setText(subredditFullName);
-                qualifiedName = LemmyUtils.actorID2FullName(subredditData.getActorId());
-                communityFullNameTextView.setText(qualifiedName);
-                String nSubscribers = getString(R.string.subscribers_number_detail, subredditData.getNSubscribers());
-                nSubscribersTextView.setText(nSubscribers);
-
-                if (mCommunityStats != null && showStatistics) {
-                    communityStatisticsBlock.setVisibility(View.VISIBLE);
-                    nActiveUsersTextView.setText(getString(R.string.active_users_number_detail, mCommunityStats.getActiveUsers()));
-                    nPostsTextView.setText(getString(R.string.post_count_detail, mCommunityStats.getPosts()));
-                    nCommentsTextView.setText(getString(R.string.comment_count_detail, mCommunityStats.getComments()));
-                }
-                description = subredditData.getDescription();
-
-
-                descriptionTextView.setVisibility(View.GONE);
-
-
-                if (subredditData.isNSFW()) {
-                    if (nsfwWarningBuilder == null
-                            && mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) || !mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false)) {
-                        nsfwWarningBuilder = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-                                .setTitle(R.string.warning)
-                                .setMessage(R.string.this_is_a_nsfw_community)
-                                .setPositiveButton(R.string.leave, (dialogInterface, i)
-                                        -> {
-                                    finish();
-                                })
-                                .setNegativeButton(R.string.dismiss, null);
-                        nsfwWarningBuilder.show();
-                    }
-                }
-            }
-        });
+    private void showSubscription() {
+        CommunitySubscription.State state = community.getSubscription();
+        boolean subscribed = state != CommunitySubscription.State.NOT_SUBSCRIBED;
+        subscribeSubredditChip.setText(state == CommunitySubscription.State.PENDING ? R.string.subscription_pending
+                : subscribed ? R.string.unsubscribe : R.string.subscribe);
+        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(subscribed ? subscribedColor : unsubscribedColor));
+        subscribeSubredditChip.setOnClickListener(view -> changeSubscription(!subscribed));
+        subscribeSubredditChip.setEnabled(true);
+        subscribeSubredditChip.setVisibility(View.VISIBLE);
     }
 
-    private void setupSubscribeChip() {
-        subscribeSubredditChip.setOnClickListener(view -> {
-            if (mAccessToken == null) {
-                if (subscriptionReady) {
-                    subscriptionReady = false;
-                    if (getResources().getString(R.string.subscribe).contentEquals(subscribeSubredditChip.getText())) {
-                        CommunitySubscription.anonymousSubscribeToSubreddit(mExecutor, new Handler(),
-                                mRetrofit.getRetrofit(), mRedditDataRoomDatabase, qualifiedName,
-                                new CommunitySubscription.SubredditSubscriptionListener() {
-                                    @Override
-                                    public void onSubredditSubscriptionSuccess() {
-                                        subscribeSubredditChip.setText(R.string.unsubscribe);
-                                        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(subscribedColor));
-                                        makeSnackbar(R.string.subscribed, false);
-                                        subscriptionReady = true;
-                                    }
-
-                                    @Override
-                                    public void onSubredditSubscriptionFail() {
-                                        makeSnackbar(R.string.subscribe_failed, false);
-                                        subscriptionReady = true;
-                                    }
-                                });
-                    } else {
-                        CommunitySubscription.anonymousUnsubscribeToSubreddit(mExecutor, new Handler(),
-                                mRedditDataRoomDatabase, qualifiedName,
-                                new CommunitySubscription.SubredditSubscriptionListener() {
-                                    @Override
-                                    public void onSubredditSubscriptionSuccess() {
-                                        subscribeSubredditChip.setText(R.string.subscribe);
-                                        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(unsubscribedColor));
-                                        makeSnackbar(R.string.unsubscribed, false);
-                                        subscriptionReady = true;
-                                    }
-
-                                    @Override
-                                    public void onSubredditSubscriptionFail() {
-                                        makeSnackbar(R.string.unsubscribe_failed, false);
-                                        subscriptionReady = true;
-                                    }
-                                });
-                    }
-                }
-            } else {
-                if (subscriptionReady) {
-                    subscriptionReady = false;
-                    if (getResources().getString(R.string.subscribe).contentEquals(subscribeSubredditChip.getText())) {
-                        CommunitySubscription.subscribeToCommunity(mExecutor, new Handler(),
-                                mRetrofit.getRetrofit(), mAccessToken, communityId, qualifiedName, mAccountQualifiedName, mRedditDataRoomDatabase,
-                                new CommunitySubscription.SubredditSubscriptionListener() {
-                                    @Override
-                                    public void onSubredditSubscriptionSuccess() {
-                                        subscribeSubredditChip.setText(R.string.unsubscribe);
-                                        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(subscribedColor));
-                                        makeSnackbar(R.string.subscribed, false);
-                                        subscriptionReady = true;
-                                    }
-
-                                    @Override
-                                    public void onSubredditSubscriptionFail() {
-                                        makeSnackbar(R.string.subscribe_failed, false);
-                                        subscriptionReady = true;
-                                    }
-                                });
-                    } else {
-                        CommunitySubscription.unsubscribeToCommunity(mExecutor, new Handler(),
-                                mRetrofit.getRetrofit(), mAccessToken, communityId, qualifiedName, mAccountQualifiedName, mRedditDataRoomDatabase,
-                                new CommunitySubscription.SubredditSubscriptionListener() {
-                                    @Override
-                                    public void onSubredditSubscriptionSuccess() {
-                                        subscribeSubredditChip.setText(R.string.subscribe);
-                                        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(unsubscribedColor));
-                                        makeSnackbar(R.string.unsubscribed, false);
-                                        subscriptionReady = true;
-                                    }
-
-                                    @Override
-                                    public void onSubredditSubscriptionFail() {
-                                        makeSnackbar(R.string.unsubscribe_failed, false);
-                                        subscriptionReady = true;
-                                    }
-                                });
-                    }
-                }
-            }
-        });
-
-        CheckIsSubscribedToSubreddit.checkIsSubscribedToSubreddit(mExecutor, new Handler(),
-                mRedditDataRoomDatabase, qualifiedName, mAccountQualifiedName,
-                new CheckIsSubscribedToSubreddit.CheckIsSubscribedToSubredditListener() {
+    private void changeSubscription(boolean subscribe) {
+        subscribeSubredditChip.setEnabled(false);
+        CommunitySubscription.change(mExecutor, mRedditDataRoomDatabase, mRetrofit.getRetrofit(), mAccessToken,
+                mAccountName, community, subscribe, new CommunitySubscription.Listener() {
                     @Override
-                    public void isSubscribed() {
-                        subscribeSubredditChip.setText(R.string.unsubscribe);
-                        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(subscribedColor));
-                        subscriptionReady = true;
+                    public void onChanged(CommunitySubscription.State state) {
+                        community.setSubscription(state);
+                        communityViewModel.show(community);
+                        showMessage(getString(state == CommunitySubscription.State.PENDING ? R.string.subscription_pending
+                                : subscribe ? R.string.subscribed : R.string.unsubscribed), null);
                     }
 
                     @Override
-                    public void isNotSubscribed() {
-                        subscribeSubredditChip.setText(R.string.subscribe);
-                        subscribeSubredditChip.setChipBackgroundColor(ColorStateList.valueOf(unsubscribedColor));
-                        subscriptionReady = true;
+                    public void onFailed(LoadFailure failure) {
+                        subscribeSubredditChip.setEnabled(true);
+                        showMessage(getString(subscribe ? R.string.subscribe_failed : R.string.unsubscribe_failed)
+                                + "\n" + failure.describe(ViewSubredditDetailActivity.this), null);
                     }
                 });
     }
 
-    private void fetchSubredditData() {
-        if (!mFetchSubredditInfoSuccess) {
-            FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), qualifiedName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
-                @Override
-                public void onFetchSubredditDataSuccess(SubredditData communityData, int nCurrentOnlineSubscribers) {
-                    qualifiedName = LemmyUtils.actorID2FullName(communityData.getActorId());
-                    if (communityName == null) {
-                        communityName = communityData.getTitle();
-                    }
-                    mCommunityStats = communityData.getCommunityStats();
-                    setupVisibleElements();
-                    communityId = communityData.getId();
-                    ViewSubredditDetailActivity.this.communityData = communityData;
-                    setupSubscribeChip();
-                    invalidateOptionsMenu();
+    /** The community of this screen, for its fragments too. */
+    public LoadingViewModel<SubredditData> getCommunityViewModel() {
+        return communityViewModel;
+    }
 
-                    mNCurrentOnlineSubscribers = nCurrentOnlineSubscribers;
-
-                    InsertSubredditData.insertSubredditData(mExecutor, new Handler(), mRedditDataRoomDatabase,
-                            communityData, () -> mFetchSubredditInfoSuccess = true);
-                }
-
-                @Override
-                public void onFetchSubredditDataFail(boolean isQuarantined) {
-                    makeSnackbar(R.string.cannot_fetch_community_info, true);
-                    mFetchSubredditInfoSuccess = false;
-                }
-            });
-        }
+    private void search() {
+        startActivity(new Intent(this, SearchActivity.class)
+                .putExtra(SearchActivity.EXTRA_COMMUNITY_FULL_NAME, fullName));
     }
 
     private void bottomAppBarOptionAction(int option) {
@@ -878,10 +636,7 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                 break;
             }
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_PROFILE: {
-                Intent intent = new Intent(this, ViewUserDetailActivity.class);
-                intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, mAccountName);
-                intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, mAccountQualifiedName);
-                startActivity(intent);
+                startActivity(ViewUserDetailActivity.intent(this, mAccountName));
                 break;
             }
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_MULTIREDDITS: {
@@ -897,7 +652,7 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             }
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_REFRESH: {
                 if (sectionsPagerAdapter != null) {
-                    sectionsPagerAdapter.refresh(false);
+                    sectionsPagerAdapter.refresh();
                 }
                 break;
             }
@@ -911,16 +666,14 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                 break;
             }
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_SEARCH: {
-                Intent intent = new Intent(this, SearchActivity.class);
-                intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, communityName);
-                startActivity(intent);
+                search();
                 break;
             }
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_GO_TO_SUBREDDIT:
-                goToSubreddit();
+                GoToDialog.community(this, mCustomThemeWrapper, mRetrofit, mAccessToken, isNsfwAllowed());
                 break;
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_GO_TO_USER:
-                goToUser();
+                GoToDialog.user(this);
                 break;
             case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_RANDOM:
                 random();
@@ -1025,20 +778,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     }
 
     private void bindView() {
-        if (mMessageFullname != 0) {
-            ReadMessage.readMessage(mRetrofit.getRetrofit(), mAccessToken, mMessageFullname, new ReadMessage.ReadMessageListener() {
-                @Override
-                public void readSuccess() {
-                    mMessageFullname = 0;
-                }
-
-                @Override
-                public void readFailed() {
-
-                }
-            });
-        }
-
         if (showBottomAppBar) {
             int optionCount = mBottomAppBarSharedPreference.getInt((mAccessToken == null ? "-" : "") + SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_COUNT, 4);
             int option1 = mBottomAppBarSharedPreference.getInt((mAccessToken == null ? "-" : "") + SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_1, SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_OPTION_HOME);
@@ -1173,7 +912,7 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             switch (fabOption) {
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_REFRESH: {
                     if (sectionsPagerAdapter != null) {
-                        sectionsPagerAdapter.refresh(false);
+                        sectionsPagerAdapter.refresh();
                     }
                     break;
                 }
@@ -1187,16 +926,14 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                     break;
                 }
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_SEARCH: {
-                    Intent intent = new Intent(this, SearchActivity.class);
-                    intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, communityName);
-                    startActivity(intent);
+                    search();
                     break;
                 }
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_GO_TO_SUBREDDIT:
-                    goToSubreddit();
+                    GoToDialog.community(this, mCustomThemeWrapper, mRetrofit, mAccessToken, isNsfwAllowed());
                     break;
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_GO_TO_USER:
-                    goToUser();
+                    GoToDialog.user(this);
                     break;
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_RANDOM:
                     random();
@@ -1265,11 +1002,6 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             }
         }).attach();
         fixViewPager2Sensitivity(viewPager2);
-
-        boolean viewSidebar = getIntent().getBooleanExtra(EXTRA_VIEW_SIDEBAR, false);
-        if (viewSidebar) {
-            viewPager2.setCurrentItem(1, false);
-        }
     }
 
     private void displaySortTypeBottomSheetFragment() {
@@ -1281,9 +1013,9 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     }
 
     private boolean isModerator() {
-        if (communityData == null || mAccessToken == null || mAccountQualifiedName == null) return false;
-        for (BasicUserInfo moderator : communityData.getModerators()) {
-            if (mAccountQualifiedName.equalsIgnoreCase(moderator.getQualifiedName())) return true;
+        if (community == null || mAccountName == null) return false;
+        for (BasicUserInfo moderator : community.getModerators()) {
+            if (mAccountName.equalsIgnoreCase(moderator.getQualifiedName())) return true;
         }
         return false;
     }
@@ -1291,11 +1023,10 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.view_subreddit_detail_activity, menu);
-        if (communityData != null && communityData.isBlocked()) {
-            menu.findItem(R.id.block_community_view_subreddit_detail_activity).setVisible(false);
-        } else {
-            menu.findItem(R.id.unblock_community_view_subreddit_detail_activity).setVisible(false);
-        }
+        menu.findItem(R.id.block_community_view_subreddit_detail_activity).setVisible(community != null && !community.isBlocked());
+        menu.findItem(R.id.unblock_community_view_subreddit_detail_activity).setVisible(community != null && community.isBlocked());
+        menu.findItem(R.id.action_view_instance_view_subreddit_detail_activity).setVisible(community != null);
+        menu.findItem(R.id.open_moderation).setVisible(community != null);
         menu.findItem(R.id.edit_community).setVisible(isModerator());
         applyMenuItemTheme(menu);
         return true;
@@ -1304,14 +1035,11 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.edit_community) {
-            if (communityId > 0) startActivity(CommunityEditorActivity.edit(this, communityId));
+            startActivity(CommunityEditorActivity.edit(this, community.getId()));
             return true;
         }
         if (item.getItemId() == R.id.open_moderation) {
-            Intent moderation = new Intent(this, ModerationActivity.class);
-            if (communityId <= 0) return true;
-            moderation.putExtra("community", communityId);
-            startActivity(moderation);
+            startActivity(new Intent(this, ModerationActivity.class).putExtra("community", community.getId()));
             return true;
         }
         int itemId = item.getItemId();
@@ -1322,14 +1050,11 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             displaySortTypeBottomSheetFragment();
             return true;
         } else if (itemId == R.id.action_search_view_subreddit_detail_activity) {
-            Intent intent = new Intent(this, SearchActivity.class);
-            intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, communityName);
-            intent.putExtra(SearchActivity.EXTRA_COMMUNITY_FULL_NAME, qualifiedName);
-            startActivity(intent);
+            search();
             return true;
         } else if (itemId == R.id.action_refresh_view_subreddit_detail_activity) {
             if (sectionsPagerAdapter != null) {
-                sectionsPagerAdapter.refresh(true);
+                sectionsPagerAdapter.refresh();
             }
             return true;
         } else if (itemId == R.id.action_change_post_layout_view_subreddit_detail_activity) {
@@ -1338,24 +1063,19 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             return true;
         } else if (itemId == R.id.action_add_to_post_filter_view_subreddit_detail_activity) {
             Intent intent = new Intent(this, PostFilterPreferenceActivity.class);
-            intent.putExtra(PostFilterPreferenceActivity.EXTRA_SUBREDDIT_NAME, communityName);
+            intent.putExtra(PostFilterPreferenceActivity.EXTRA_SUBREDDIT_NAME, LemmyUtils.splitFullName(fullName)[0]);
             startActivity(intent);
             return true;
         } else if (itemId == R.id.action_share_view_subreddit_detail_activity) {
             Intent shareIntent = new Intent(Intent.ACTION_SEND);
             shareIntent.setType("text/plain");
             String baseURL = mRetrofit.getBaseURL().endsWith("/") ? mRetrofit.getBaseURL() : mRetrofit.getBaseURL() + "/";
-            shareIntent.putExtra(Intent.EXTRA_TEXT, baseURL + "c/" + qualifiedName);
+            shareIntent.putExtra(Intent.EXTRA_TEXT, baseURL + "c/" + fullName);
             if (shareIntent.resolveActivity(getPackageManager()) != null) {
                 startActivity(Intent.createChooser(shareIntent, getString(R.string.share)));
             } else {
                 Toast.makeText(this, R.string.no_app, Toast.LENGTH_SHORT).show();
             }
-            return true;
-        } else if (itemId == R.id.action_contact_mods_view_subreddit_detail_activity) {
-           /* Intent intent = new Intent(this, SendPrivateMessageActivity.class);
-            intent.putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_USERNAME, "r/" + communityName);*/
-            //startActivity(intent);
             return true;
         } else if (itemId == R.id.block_community_view_subreddit_detail_activity) {
             if (mAccessToken == null) {
@@ -1366,92 +1086,51 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                     .setTitle(R.string.block_community)
                     .setMessage(R.string.are_you_sure)
                     .setPositiveButton(R.string.yes, (dialogInterface, i)
-                            -> BlockCommunity.INSTANCE.blockCommunity(mRetrofit.getRetrofit(), communityId, mAccessToken, new BlockCommunity.BlockCommunityListener() {
-                        @Override
-                        public void onBlockCommunitySuccess() {
-                            communityData.setBlocked(true);
-                            Toast.makeText(ViewSubredditDetailActivity.this, R.string.block_community_success, Toast.LENGTH_SHORT).show();
-                            ViewSubredditDetailActivity.this.invalidateOptionsMenu();
-                            sectionsPagerAdapter.refresh(false);
-                        }
-
-                        @Override
-                        public void onBlockCommunityError() {
-                            Toast.makeText(ViewSubredditDetailActivity.this, R.string.block_community_failed, Toast.LENGTH_SHORT).show();
-                        }
-                    }))
+                            -> setBlocked(true))
                     .setNegativeButton(R.string.no, null)
                     .show();
             return true;
         } else if (itemId == R.id.unblock_community_view_subreddit_detail_activity) {
-            BlockCommunity.INSTANCE.unBlockCommunity(mRetrofit.getRetrofit(), communityId, mAccessToken, new BlockCommunity.BlockCommunityListener() {
-                @Override
-                public void onBlockCommunitySuccess() {
-                    communityData.setBlocked(false);
-                    Toast.makeText(ViewSubredditDetailActivity.this, R.string.unblock_community_success, Toast.LENGTH_SHORT).show();
-                    ViewSubredditDetailActivity.this.invalidateOptionsMenu();
-                    sectionsPagerAdapter.refresh(false);
-                }
-
-                @Override
-                public void onBlockCommunityError() {
-                    Toast.makeText(ViewSubredditDetailActivity.this, R.string.unblock_community_failed, Toast.LENGTH_SHORT).show();
-                }
-            });
+            setBlocked(false);
             return true;
         } else if (itemId == R.id.action_add_to_home_screen_view_subreddit_detail_activity) {
             Bitmap icon = subredditIconBitmap == null ? decodeResource(getResources(), R.drawable.subreddit_default_icon) : subredditIconBitmap;
-            return ShortcutManager.requestPinShortcut(this, qualifiedName, icon);
+            return ShortcutManager.requestPinShortcut(this, fullName, icon);
         } else if (itemId == R.id.action_view_instance_view_subreddit_detail_activity) {
-            String instance = communityData.getActorId().split("/")[2];
-            Intent intent = new Intent(this,InstanceInfoActivity.class);
-            intent.putExtra(InstanceInfoActivity.EXTRA_INSTANCE_DOMAIN, instance);
-            intent.putExtra(InstanceInfoActivity.EXTRA_INSTANCE_ID, communityData.getInstanceId());
-            startActivity(intent);
+            startActivity(InstanceInfoActivity.intent(this, LemmyUtils.host(community.getActorId()), community.getInstanceId()));
+            return true;
         }
         return false;
     }
 
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == ADD_TO_MULTIREDDIT_REQUEST_CODE && resultCode == RESULT_OK) {
-            if (data != null) {
-                MultiReddit multiReddit = data.getParcelableExtra(MultiredditSelectionActivity.EXTRA_RETURN_MULTIREDDIT);
-                if (multiReddit != null) {
-                    AddSubredditOrUserToMultiReddit.addSubredditOrUserToMultiReddit(mRetrofit.getRetrofit(),
-                            mAccessToken, multiReddit.getPath(), communityName,
-                            new AddSubredditOrUserToMultiReddit.AddSubredditOrUserToMultiRedditListener() {
-                                @Override
-                                public void success() {
-                                    Toast.makeText(ViewSubredditDetailActivity.this,
-                                            getString(R.string.add_community_or_user_to_multireddit_success, communityName, multiReddit.getDisplayName()), Toast.LENGTH_LONG).show();
-                                }
-
-                                @Override
-                                public void failed(int code) {
-                                    Toast.makeText(ViewSubredditDetailActivity.this,
-                                            getString(R.string.add_community_or_user_to_multireddit_failed, communityName, multiReddit.getDisplayName()), Toast.LENGTH_LONG).show();
-                                }
-                            });
+    private void setBlocked(boolean blocked) {
+        Blocks.change(mRedditDataRoomDatabase, mRetrofit.getRetrofit(), mAccessToken, Block.of(mAccountName, community),
+                blocked, new ApiCall.Listener<>() {
+            @Override
+            public void onSuccess(Boolean isBlocked) {
+                community.setBlocked(isBlocked);
+                if (isBlocked) {
+                    // Lemmy also ends the subscription.
+                    community.setSubscription(CommunitySubscription.State.NOT_SUBSCRIBED);
                 }
-
+                communityViewModel.show(community);
+                showMessage(Blocks.describe(ViewSubredditDetailActivity.this, Block.Kind.COMMUNITY, isBlocked, null), null);
+                sectionsPagerAdapter.refresh();
             }
-        }
-    }
 
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(FETCH_SUBREDDIT_INFO_STATE, mFetchSubredditInfoSuccess);
-        outState.putInt(CURRENT_ONLINE_SUBSCRIBERS_STATE, mNCurrentOnlineSubscribers);
-        outState.putInt(MESSAGE_FULLNAME_STATE, mMessageFullname);
-        outState.putString(NEW_ACCOUNT_NAME_STATE, mNewAccountName);
+            @Override
+            public void onFailure(LoadFailure failure) {
+                showMessage(Blocks.describe(ViewSubredditDetailActivity.this, Block.Kind.COMMUNITY, blocked, failure), null);
+            }
+        });
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        if (nsfwWarning != null) {
+            nsfwWarning.dismiss();
+        }
         EventBus.getDefault().unregister(this);
     }
 
@@ -1459,17 +1138,16 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         return isNsfwSubreddit;
     }
 
-    private void makeSnackbar(int resId, boolean retry) {
+    private void showMessage(String message, @Nullable View.OnClickListener retry) {
         if (showToast) {
-            Toast.makeText(this, resId, Toast.LENGTH_SHORT).show();
-        } else {
-            if (retry) {
-                Snackbar.make(coordinatorLayout, resId, Snackbar.LENGTH_SHORT).setAction(R.string.retry,
-                        view -> fetchSubredditData()).show();
-            } else {
-                Snackbar.make(coordinatorLayout, resId, Snackbar.LENGTH_SHORT).show();
-            }
+            Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            return;
         }
+        Snackbar snackbar = Snackbar.make(coordinatorLayout, message, Snackbar.LENGTH_LONG);
+        if (retry != null) {
+            snackbar.setAction(R.string.retry, retry);
+        }
+        snackbar.show();
     }
 
     @Override
@@ -1494,39 +1172,24 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         switch (postType) {
             case PostTypeBottomSheetFragment.TYPE_TEXT:
                 intent = new Intent(this, PostTextActivity.class);
-                intent.putExtra(PostTextActivity.EXTRA_SUBREDDIT_NAME, qualifiedName);
+                intent.putExtra(PostTextActivity.EXTRA_SUBREDDIT_NAME, fullName);
                 startActivity(intent);
                 break;
             case PostTypeBottomSheetFragment.TYPE_LINK:
                 intent = new Intent(this, PostLinkActivity.class);
-                intent.putExtra(PostLinkActivity.EXTRA_SUBREDDIT_NAME, qualifiedName);
+                intent.putExtra(PostLinkActivity.EXTRA_SUBREDDIT_NAME, fullName);
                 startActivity(intent);
                 break;
             case PostTypeBottomSheetFragment.TYPE_IMAGE:
                 intent = new Intent(this, PostImageActivity.class);
-                intent.putExtra(PostImageActivity.EXTRA_SUBREDDIT_NAME, qualifiedName);
+                intent.putExtra(PostImageActivity.EXTRA_SUBREDDIT_NAME, fullName);
                 startActivity(intent);
                 break;
-            case PostTypeBottomSheetFragment.TYPE_VIDEO:
-                intent = new Intent(this, PostVideoActivity.class);
-                intent.putExtra(PostVideoActivity.EXTRA_SUBREDDIT_NAME, qualifiedName);
-                startActivity(intent);
-                break;
-            case PostTypeBottomSheetFragment.TYPE_GALLERY:
-                intent = new Intent(this, PostGalleryActivity.class);
-                intent.putExtra(PostGalleryActivity.EXTRA_SUBREDDIT_NAME, qualifiedName);
-                startActivity(intent);
-                break;
-            case PostTypeBottomSheetFragment.TYPE_POLL:
-                intent = new Intent(this, PostPollActivity.class);
-                intent.putExtra(PostPollActivity.EXTRA_SUBREDDIT_NAME, qualifiedName);
-                startActivity(intent);
         }
     }
 
     @Override
     public void postLayoutSelected(int postLayout) {
-        mPostLayoutSharedPreferences.edit().putInt(SharedPreferencesUtils.POST_LAYOUT_SUBREDDIT_POST_BASE + communityName, postLayout).apply();
         sectionsPagerAdapter.changePostLayout(postLayout);
     }
 
@@ -1603,7 +1266,7 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                 break;
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_REFRESH:
                 if (sectionsPagerAdapter != null) {
-                    sectionsPagerAdapter.refresh(false);
+                    sectionsPagerAdapter.refresh();
                 }
                 break;
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_CHANGE_SORT_TYPE:
@@ -1614,16 +1277,14 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
                 postLayoutBottomSheetFragment.show(getSupportFragmentManager(), postLayoutBottomSheetFragment.getTag());
                 break;
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_SEARCH:
-                Intent intent = new Intent(this, SearchActivity.class);
-                intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, communityName);
-                startActivity(intent);
+                search();
                 break;
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_GO_TO_SUBREDDIT: {
-                goToSubreddit();
+                GoToDialog.community(this, mCustomThemeWrapper, mRetrofit, mAccessToken, isNsfwAllowed());
                 break;
             }
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_GO_TO_USER: {
-                goToUser();
+                GoToDialog.user(this);
                 break;
             }
             case FABMoreOptionsBottomSheetFragment.FAB_HIDE_READ_POSTS: {
@@ -1647,164 +1308,10 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         }
     }
 
-    private void goToSubreddit() {
-        View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, coordinatorLayout, false);
-        TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
-        RecyclerView recyclerView = rootView.findViewById(R.id.recycler_view_go_to_thing_edit_text);
-        thingEditText.requestFocus();
-        SubredditAutocompleteRecyclerViewAdapter adapter = new SubredditAutocompleteRecyclerViewAdapter(
-                this, mCustomThemeWrapper, subredditData -> {
-            Utils.hideKeyboard(this);
-            Intent intent = new Intent(ViewSubredditDetailActivity.this, ViewSubredditDetailActivity.class);
-            intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditData.getName());
-            startActivity(intent);
-            if (subredditOrUserDialog != null) {
-                subredditOrUserDialog.dismiss();
-            }
-        });
-        recyclerView.setAdapter(adapter);
-        Utils.showKeyboard(this, new Handler(), thingEditText);
-        thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
-            if (i == EditorInfo.IME_ACTION_DONE) {
-                Utils.hideKeyboard(this);
-                Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                String communityName = thingEditText.getText().toString().trim();
-                if (communityName.startsWith("!")) {
-                    communityName = communityName.substring(1);
-                }
-                subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, communityName);
-                startActivity(subredditIntent);
-                if (subredditOrUserDialog != null) {
-                    subredditOrUserDialog.dismiss();
-                }
-                return true;
-            }
-            return false;
-        });
-
-        boolean nsfw = mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false);
-        thingEditText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-                if (subredditAutocompleteCall != null) {
-                    subredditAutocompleteCall.cancel();
-                }
-                String communityQuery = editable.toString().trim();
-                if (communityQuery.isEmpty()) {
-                    return;
-                }
-                // Lemmy's community search; Reddit's autocomplete endpoint does not exist on Lemmy.
-                subredditAutocompleteCall = mRetrofit.getRetrofit().create(LemmyAPI.class).search(communityQuery, null, null, null,
-                        "Communities", "TopAll", "All", 1, 10, mAccessToken);
-                subredditAutocompleteCall.enqueue(new Callback<String>() {
-                    @Override
-                    public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                        if (response.isSuccessful()) {
-                            ParseSubredditData.parseSubredditListingData(response.body(), nsfw, new ParseSubredditData.ParseSubredditListingDataListener() {
-                                @Override
-                                public void onParseSubredditListingDataSuccess(ArrayList<SubredditData> subredditData, String after) {
-                                    adapter.setSubreddits(subredditData);
-                                }
-
-                                @Override
-                                public void onParseSubredditListingDataFail() {
-
-                                }
-                            });
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-
-                    }
-                });
-            }
-        });
-        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-                .setTitle(R.string.go_to_community)
-                .setView(rootView)
-                .setPositiveButton(R.string.ok, (dialogInterface, i)
-                        -> {
-                    Utils.hideKeyboard(this);
-                    Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                    String communityName = thingEditText.getText().toString().trim();
-                    if (communityName.startsWith("!")) {
-                        communityName = communityName.substring(1);
-                    }
-                    subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, communityName);
-                    startActivity(subredditIntent);
-                })
-                .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
-                    Utils.hideKeyboard(this);
-                })
-                .setOnDismissListener(dialogInterface -> {
-                    subredditOrUserDialog = null;
-                    Utils.hideKeyboard(this);
-                })
-                .show();
-    }
-
-    private void goToUser() {
-        View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, coordinatorLayout, false);
-        TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
-        thingEditText.requestFocus();
-        Utils.showKeyboard(this, new Handler(), thingEditText);
-        thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
-            if (i == EditorInfo.IME_ACTION_DONE) {
-                Utils.hideKeyboard(this);
-                Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                String qualifiedName = thingEditText.getText().toString().trim();
-                if (qualifiedName.startsWith("@")) {
-                    qualifiedName = qualifiedName.substring(1);
-                }
-                userIntent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, qualifiedName);
-                startActivity(userIntent);
-                if (subredditOrUserDialog != null) {
-                    subredditOrUserDialog.dismiss();
-                }
-                return true;
-            }
-            return false;
-        });
-        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-                .setTitle(R.string.go_to_user)
-                .setView(rootView)
-                .setPositiveButton(R.string.ok, (dialogInterface, i)
-                        -> {
-                    Utils.hideKeyboard(this);
-                    Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                    String qualifiedName = thingEditText.getText().toString().trim();
-                    if (qualifiedName.startsWith("@")) {
-                        qualifiedName = qualifiedName.substring(1);
-                    }
-                    userIntent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, qualifiedName);
-                    startActivity(userIntent);
-                })
-                .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
-                    Utils.hideKeyboard(this);
-                })
-                .setOnDismissListener(dialogInterface -> {
-                    subredditOrUserDialog = null;
-                    Utils.hideKeyboard(this);
-                })
-                .show();
-    }
-
     private void random() {
         RandomBottomSheetFragment randomBottomSheetFragment = new RandomBottomSheetFragment();
         Bundle bundle = new Bundle();
-        bundle.putBoolean(RandomBottomSheetFragment.EXTRA_IS_NSFW, !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false));
+        bundle.putBoolean(RandomBottomSheetFragment.EXTRA_IS_NSFW, isNsfwAllowed());
         randomBottomSheetFragment.setArguments(bundle);
         randomBottomSheetFragment.show(getSupportFragmentManager(), randomBottomSheetFragment.getTag());
     }
@@ -1821,7 +1328,7 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
         markPostAsRead.markPostAsRead(post.getId(), mAccessToken, new MarkPostAsRead.MarkPostAsReadListener() {
             @Override
             public void onMarkPostAsReadSuccess() {
-                InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountQualifiedName, post.getId());
+                InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountName, post.getId());
             }
 
             @Override
@@ -1858,18 +1365,15 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             if (position == 0) {
                 PostFragment fragment = new PostFragment();
                 Bundle bundle = new Bundle();
-                bundle.putString(PostFragment.EXTRA_NAME, qualifiedName);
+                bundle.putString(PostFragment.EXTRA_NAME, fullName);
                 bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostPagingSource.TYPE_SUBREDDIT);
                 bundle.putString(PostFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountQualifiedName);
+                bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountName);
                 fragment.setArguments(bundle);
                 return fragment;
             }
             SidebarFragment fragment = new SidebarFragment();
             Bundle bundle = new Bundle();
-            bundle.putString(SidebarFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-            bundle.putString(SidebarFragment.EXTRA_SUBREDDIT_NAME, communityName);
-            bundle.putString(SidebarFragment.EXTRA_COMMUNITY_QUALIFIED_NAME, qualifiedName);
             bundle.putBoolean(SidebarFragment.EXTRA_SHOW_STATISTICS, !showStatistics);
             bundle.putBoolean(SidebarFragment.EXTRA_DISABLE_IMAGE_PREVIEW, disableImagePreview);
             fragment.setArguments(bundle);
@@ -1894,19 +1398,12 @@ public class ViewSubredditDetailActivity extends BaseActivity implements SortTyp
             return false;
         }
 
-        public void refresh(boolean refreshSubredditData) {
+        public void refresh() {
             Fragment fragment = fragmentManager.findFragmentByTag("f0");
             if (fragment instanceof PostFragment) {
                 ((PostFragment) fragment).refresh();
-                if (refreshSubredditData) {
-                    mFetchSubredditInfoSuccess = false;
-                    fetchSubredditData();
-                }
             }
-            fragment = fragmentManager.findFragmentByTag("f1");
-            if (fragment instanceof SidebarFragment) {
-                ((SidebarFragment) fragment).fetchSubredditData();
-            }
+            communityViewModel.refresh();
         }
 
         public void changeSortType(SortType sortType) {

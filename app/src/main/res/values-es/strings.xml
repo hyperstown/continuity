@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Elige un subreddit</string>
     <string name="post_link_activity_label">Enlace</string>
     <string name="post_image_activity_label">Imagen</string>
-    <string name="post_video_activity_label">Vídeo</string>
     <string name="rules_activity_label">Reglas</string>
     <string name="search_community_activity_label">Subreddits</string>
     <string name="edit_post_activity_label">Editar publicación</string>
@@ -134,11 +133,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Se requiere un título</string>
     <string name="link_required">¿Dónde ha quedado ese link\?</string>
-    <string name="select_an_image">Selecciona una imagen</string>
     <string name="posting">Publicando</string>
     <string name="post_failed">Error al publicar</string>
     <string name="error_processing_image">Error procesando la imagen</string>
-    <string name="error_processing_video">Error procesando el vídeo</string>
     <string name="download_started">Descarga iniciada. Verifica el progreso en la notificación.</string>
     <string name="comment_load_more_comments">Cargar más comentarios</string>
     <string name="comment_load_more_comments_failed">Error al cargar. Toca para reintentar.</string>
@@ -158,7 +155,6 @@
     <string name="select_from_gallery">Elige una imagen</string>
     <string name="select_again">Elige otra vez</string>
     <string name="error_getting_image">Error obteniendo la imagen</string>
-    <string name="error_getting_video">Error obteniendo el vídeo</string>
     <string name="no_camera_available">No se encontró una aplicación de cámara</string>
     <string name="error_creating_temp_file">Error creando el archivo temporal</string>
     <string name="spoiler">Spoiler</string>
@@ -384,8 +380,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="elapsed_time_a_year_ago">Hace 1 año</string>
     <string name="elapsed_time_years_ago">Hace %1$d años</string>
     <string name="error_getting_multi_reddit_data">No fue posible obtener los datos del multireddit</string>
-    <string name="error_loading_multi_reddit_list">No fue posible sincronizar los multireddit</string>
-    <string name="error_loading_subscriptions">No fue posible sincronizar las suscripciones</string>
     <string name="share_this_app">¡Echa un vistazo a Continuity, un increíble cliente de Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">No fue posible obtener el nombre del subreddit</string>
@@ -903,7 +897,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
 \n
 \n¿Seguro que quieres activarlo\?</string>
     <string name="reply">Responder</string>
-    <string name="post_gallery_activity_label">Publicación de galería</string>
     <string name="receive_post_reply_notifications">Recibir notificaciones de respuesta a publicaciones</string>
     <string name="posting_gallery">Publicación de galería</string>
     <string name="label_reddit">Reddit</string>
@@ -932,7 +925,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="get_image_bitmap_failed">No es posible obtener el mapa de bits de la imagen</string>
     <string name="upload_image_failed">No es posible subir la imagen</string>
     <string name="search_comments">Buscar comentarios</string>
-    <string name="please_wait_image_is_uploading">Aún se está cargando una imagen. Espere por favor.</string>
     <string name="settings_post_details_title">Detalles</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separar publicación y comentarios en modo vertical</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separar publicación y comentarios en modo horizontal</string>
@@ -1002,12 +994,9 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="action_more_options">Mas Opciones</string>
     <string name="settings_custom_title_font_family_title">Fuente Personalizada para el Titulo</string>
     <string name="settings_custom_content_font_family_title">Fuente Personalizada para el Contenido</string>
-    <string name="post_poll_activity_label">Publicar Encuesta</string>
     <string name="action_create_github_issue">Abrir conflicto en GitHub</string>
     <string name="invalid_response">Respuesta invalida del servidor</string>
     <string name="invalid_username_or_password">Usuario o Contraseña invalido</string>
-    <string name="voting_length">Tiempo de votación: %1$d dias</string>
-    <string name="two_options_required">¡Una buena encuesta necesita dos o mas opciones!</string>
     <string name="no_activity_found_for_external_browser">No hay aplicación que pueda ejecutar la acción \"abrir en aplicación externa\"</string>
     <string name="settings_require_authentication_to_show_accounts">Requiere Autenticación para Mostrar Cuentas</string>
     <string name="settings_backup_settings_summary">El archivo de respaldo de la contraseña es \"123321\".</string>
@@ -1044,14 +1033,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="invalid_link">"Vinculo invalido"</string>
     <string name="no_more_posts">"No hay más publicaciones "</string>
     <string name="not_a_valid_number">"No es un número válido"</string>
-    <string name="option_1_hint">"Opción 1 (Obligatorio)"</string>
-    <string name="option_2_hint">"Opción 2 (Obligatorio)"</string>
-    <string name="option_3_hint">"Opción 3"</string>
-    <string name="option_4_hint">"Opción 4"</string>
-    <string name="option_5_hint">"Opción 5"</string>
-    <string name="option_6_hint">"Opción 6"</string>
-    <string name="reddit_gallery_item_caption_hint">"Subtítulo (máximo 180 caracteres)"</string>
-    <string name="reddit_gallery_item_url_hint">"Url"</string>
     <string name="select_a_ttf_font">"Selecciona un archivo de fuentes ttf"</string>
     <string name="unable_to_copy_font_file">"No se pudo copiar tu fuente"</string>
     <string name="unable_to_get_font_file">"No se puede obtener tu fuente"</string>

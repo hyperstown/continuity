@@ -43,7 +43,7 @@ public class PostViewModel extends ViewModel {
     private SharedPreferences postFeedScrolledPositionSharedPreferences;
     private String name;
     private String query;
-    private String trendingSource;
+    private int creatorId;
     private int postType;
     private SortType sortType;
     private PostFilter postFilter;
@@ -191,7 +191,7 @@ public class PostViewModel extends ViewModel {
     public PostViewModel(Executor executor, RetrofitHolder retrofit, String accessToken, String accountName,
                          SharedPreferences sharedPreferences, SharedPreferences postFeedScrolledPositionSharedPreferences,
                          @Nullable SharedPreferences postHistorySharedPreferences, String subredditName, String query,
-                         String trendingSource, int postType, SortType sortType, PostFilter postFilter,
+                         int creatorId, int postType, SortType sortType, PostFilter postFilter,
                          List<String> readPostList, PostEnricher postEnricher) {
         this.executor = executor;
         this.retrofit = retrofit;
@@ -205,7 +205,7 @@ public class PostViewModel extends ViewModel {
         this.readPostList = readPostList;
         this.name = subredditName;
         this.query = query;
-        this.trendingSource = trendingSource;
+        this.creatorId = creatorId;
         this.postEnricher = postEnricher;
 
         sortTypeLiveData = new MutableLiveData<>(sortType);
@@ -275,7 +275,7 @@ public class PostViewModel extends ViewModel {
                 break;
             case PostPagingSource.TYPE_SEARCH:
                 paging3PagingSource = new PostPagingSource(executor, retrofit, accessToken, accountName,
-                        sharedPreferences, postFeedScrolledPositionSharedPreferences, name, query, trendingSource,
+                        sharedPreferences, postFeedScrolledPositionSharedPreferences, name, query, creatorId,
                         postType, sortType, postFilter, readPostList, postEnricher);
                 break;
             default:
@@ -311,7 +311,7 @@ public class PostViewModel extends ViewModel {
         private SharedPreferences postHistorySharedPreferences;
         private String name;
         private String query;
-        private String trendingSource;
+        private int creatorId;
         private int postType;
         private SortType sortType;
         private PostFilter postFilter;
@@ -381,7 +381,7 @@ public class PostViewModel extends ViewModel {
 
         public Factory(Executor executor, RetrofitHolder retrofit, String accessToken, String accountName,
                        SharedPreferences sharedPreferences, SharedPreferences postFeedScrolledPositionSharedPreferences,
-                       SharedPreferences postHistorySharedPreferences, String name, String query, String trendingSource,
+                       SharedPreferences postHistorySharedPreferences, String name, String query, int creatorId,
                        int postType, SortType sortType, PostFilter postFilter, List<String> readPostList,
                        PostEnricher postEnricher) {
             this.executor = executor;
@@ -393,7 +393,7 @@ public class PostViewModel extends ViewModel {
             this.postHistorySharedPreferences = postHistorySharedPreferences;
             this.name = name;
             this.query = query;
-            this.trendingSource = trendingSource;
+            this.creatorId = creatorId;
             this.postType = postType;
             this.sortType = sortType;
             this.postFilter = postFilter;
@@ -427,7 +427,7 @@ public class PostViewModel extends ViewModel {
             } else if (postType == PostPagingSource.TYPE_SEARCH) {
                 return (T) new PostViewModel(executor, retrofit, accessToken, accountName, sharedPreferences,
                         postFeedScrolledPositionSharedPreferences, postHistorySharedPreferences, name, query,
-                        trendingSource, postType, sortType, postFilter, readPostList, postEnricher);
+                        creatorId, postType, sortType, postFilter, readPostList, postEnricher);
             } else if (postType == PostPagingSource.TYPE_SUBREDDIT || postType == PostPagingSource.TYPE_MULTI_REDDIT) {
                 return (T) new PostViewModel(executor, retrofit, accessToken, accountName, sharedPreferences,
                         postFeedScrolledPositionSharedPreferences, postHistorySharedPreferences, name,

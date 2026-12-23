@@ -1,251 +1,33 @@
 package eu.toldi.infinityforlemmy.activities;
 
-import android.app.Activity;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.os.Build;
-import android.os.Bundle;
-import android.os.Handler;
-import android.view.MenuItem;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.widget.Toolbar;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.fragment.app.Fragment;
-
-import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.appbar.CollapsingToolbarLayout;
-
-import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
-
-import java.util.ArrayList;
-import java.util.concurrent.Executor;
-
-import javax.inject.Inject;
-import javax.inject.Named;
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
-import eu.toldi.infinityforlemmy.Infinity;
+import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.asynctasks.InsertMultireddit;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
-import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.MultiRedditListingFragment;
-import eu.toldi.infinityforlemmy.multireddit.FetchMyMultiReddits;
 import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import retrofit2.Retrofit;
-import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
-import android.view.View;
 
-public class MultiredditSelectionActivity extends BaseActivity implements ActivityToolbarInterface {
-
+/** Picks one of the groups of communities. */
+public class MultiredditSelectionActivity extends ThingListActivity {
     public static final String EXTRA_RETURN_MULTIREDDIT = "ERM";
 
-    private static final String INSERT_SUBSCRIBED_MULTIREDDIT_STATE = "ISSS";
-    private static final String FRAGMENT_OUT_STATE = "FOS";
-
-    @BindView(R.id.coordinator_layout_multireddit_selection_activity)
-    CoordinatorLayout coordinatorLayout;
-    @BindView(R.id.appbar_layout_multireddit_selection_activity)
-    AppBarLayout appBarLayout;
-    @BindView(R.id.collapsing_toolbar_layout_multireddit_selection_activity)
-    CollapsingToolbarLayout collapsingToolbarLayout;
-    @BindView(R.id.toolbar_multireddit_selection_activity)
-    Toolbar toolbar;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
-    @Inject
-    @Named("default")
-    SharedPreferences mSharedPreferences;
-    @Inject
-    @Named("current_account")
-    SharedPreferences mCurrentAccountSharedPreferences;
-    @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
-    @Inject
-    Executor mExecutor;
-    private String mAccessToken;
-    private String mAccountName;
-    private boolean mInsertSuccess = false;
-    private Fragment mFragment;
-
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        ((Infinity) getApplication()).getAppComponent().inject(this);
-
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_multireddit_selection);
-
-        ButterKnife.bind(this);
-
-        EventBus.getDefault().register(this);
-
-        applyCustomTheme();
-
-        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-            mSliderPanel = Slidr.attach(this);
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            Window window = getWindow();
-
-            if (isChangeStatusBarIconColor()) {
-                addOnOffsetChangedListener(appBarLayout);
-            }
-
-            if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    window.setDecorFitsSystemWindows(false);
-                } else {
-                    window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-                }
-                ViewCompat.setOnApplyWindowInsetsListener(coordinatorLayout, new OnApplyWindowInsetsListener() {
-                    @NonNull
-                    @Override
-                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                        Insets allInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
-
-                        setMargins(toolbar,
-                                allInsets.left,
-                                allInsets.top,
-                                allInsets.right,
-                                BaseActivity.IGNORE_MARGIN);
-
-                        return insets;
-                    }
-                });
-            }
-        }
-
-        setSupportActionBar(toolbar);
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
-        mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
-
-        if (savedInstanceState == null) {
-            bindView(true);
-        } else {
-            mInsertSuccess = savedInstanceState.getBoolean(INSERT_SUBSCRIBED_MULTIREDDIT_STATE);
-            mFragment = getSupportFragmentManager().getFragment(savedInstanceState, FRAGMENT_OUT_STATE);
-            getSupportFragmentManager().beginTransaction().replace(R.id.frame_layout_multireddit_selection_activity, mFragment).commit();
-            bindView(false);
-        }
+    void inject(AppComponent component) {
+        component.inject(this);
     }
 
     @Override
-    protected SharedPreferences getDefaultSharedPreferences() {
-        return mSharedPreferences;
+    int[] getListTitles() {
+        return new int[]{R.string.multi_reddits};
     }
 
     @Override
-    protected CustomThemeWrapper getCustomThemeWrapper() {
-        return mCustomThemeWrapper;
+    MultiRedditListingFragment createList(int position) {
+        return new MultiRedditListingFragment();
     }
 
-    @Override
-    protected void applyCustomTheme() {
-        coordinatorLayout.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
-        applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(appBarLayout, collapsingToolbarLayout, toolbar);
-    }
-
-    private void bindView(boolean initializeFragment) {
-        if (isFinishing() || isDestroyed()) {
-            return;
-        }
-
-        if (mAccessToken != null) {
-            loadMultiReddits();
-        }
-
-        if (initializeFragment) {
-            mFragment = new MultiRedditListingFragment();
-            Bundle bundle = new Bundle();
-            bundle.putString(MultiRedditListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-            bundle.putString(MultiRedditListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-            bundle.putBoolean(MultiRedditListingFragment.EXTRA_IS_GETTING_MULTIREDDIT_INFO, true);
-            mFragment.setArguments(bundle);
-            getSupportFragmentManager().beginTransaction().replace(R.id.frame_layout_multireddit_selection_activity, mFragment).commit();
-        }
-    }
-
-    private void loadMultiReddits() {
-        if (!mInsertSuccess) {
-            FetchMyMultiReddits.fetchMyMultiReddits(mOauthRetrofit, mAccessToken, new FetchMyMultiReddits.FetchMyMultiRedditsListener() {
-                @Override
-                public void success(ArrayList<MultiReddit> multiReddits) {
-                    InsertMultireddit.insertMultireddits(mExecutor, new Handler(), mRedditDataRoomDatabase,
-                            multiReddits, mAccountName, () -> {
-                        mInsertSuccess = true;
-                        ((MultiRedditListingFragment) mFragment).stopRefreshProgressbar();
-                    });
-                }
-
-                @Override
-                public void failed() {
-                    mInsertSuccess = false;
-                    ((MultiRedditListingFragment) mFragment).stopRefreshProgressbar();
-                    Toast.makeText(MultiredditSelectionActivity.this, R.string.error_loading_multi_reddit_list, Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            finish();
-            return true;
-        }
-
-        return false;
-    }
-
-    public void getSelectedMultireddit(MultiReddit multiReddit) {
-        Intent returnIntent = new Intent();
-        returnIntent.putExtra(EXTRA_RETURN_MULTIREDDIT, multiReddit);
-        setResult(Activity.RESULT_OK, returnIntent);
+    public void getSelectedMultireddit(MultiReddit group) {
+        setResult(RESULT_OK, new Intent().putExtra(EXTRA_RETURN_MULTIREDDIT, group));
         finish();
-    }
-
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        getSupportFragmentManager().putFragment(outState, FRAGMENT_OUT_STATE, mFragment);
-        outState.putBoolean(INSERT_SUBSCRIBED_MULTIREDDIT_STATE, mInsertSuccess);
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        EventBus.getDefault().unregister(this);
-    }
-
-    @Subscribe
-    public void onAccountSwitchEvent(SwitchAccountEvent event) {
-        finish();
-    }
-
-    @Override
-    public void onLongPress() {
-        if (mFragment != null) {
-            ((MultiRedditListingFragment) mFragment).goBackToTop();
-        }
     }
 }

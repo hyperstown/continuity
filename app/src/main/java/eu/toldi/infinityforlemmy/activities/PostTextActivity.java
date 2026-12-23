@@ -60,6 +60,8 @@ import eu.toldi.infinityforlemmy.UploadImageEnabledActivity;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.adapters.MarkdownBottomBarRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.asynctasks.LoadSubredditIcon;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
@@ -310,22 +312,20 @@ public class PostTextActivity extends BaseActivity implements FlairBottomSheetFr
             if (getIntent().hasExtra(EXTRA_SUBREDDIT_NAME)) {
                 loadSubredditIconSuccessful = false;
                 subredditName = getIntent().getStringExtra(EXTRA_SUBREDDIT_NAME);
-                FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), subredditName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
+                FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), subredditName, mAccessToken, new ApiCall.Listener<>() {
                     @Override
-                    public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                        {
-                            communityData = new SubscribedSubredditData(subredditData);
-                            subredditName = communityData.getName();
-                            subredditIsUser = false;
-                            subredditSelected = true;
-                            subredditNameTextView.setTextColor(primaryTextColor);
-                            subredditNameTextView.setText(subredditName);
-                            loadSubredditIcon();
-                        }
+                    public void onSuccess(SubredditData subredditData) {
+                        communityData = new SubscribedSubredditData(subredditData);
+                        subredditName = communityData.getQualified_name();
+                        subredditIsUser = false;
+                        subredditSelected = true;
+                        subredditNameTextView.setTextColor(primaryTextColor);
+                        subredditNameTextView.setText(subredditName);
+                        loadSubredditIcon();
                     }
 
                     @Override
-                    public void onFetchSubredditDataFail(boolean isQuarantined) {
+                    public void onFailure(LoadFailure failure) {
                         finish();
                     }
                 });
@@ -643,7 +643,7 @@ public class PostTextActivity extends BaseActivity implements FlairBottomSheetFr
         if (resultCode == RESULT_OK) {
             if (requestCode == SUBREDDIT_SELECTION_REQUEST_CODE) {
                 communityData = data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA);
-                subredditName = communityData.getName();
+                subredditName = communityData.getQualified_name();
                 iconUrl = communityData.getIconUrl();
                 subredditSelected = true;
                 subredditIsUser = false;

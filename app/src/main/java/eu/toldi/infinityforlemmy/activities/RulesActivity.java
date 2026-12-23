@@ -12,6 +12,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.recyclerview.widget.RecyclerView;
@@ -35,6 +36,8 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.Rule;
 import eu.toldi.infinityforlemmy.adapters.RulesRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.customviews.slidr.widget.SliderPanel;
@@ -42,7 +45,6 @@ import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import retrofit2.Retrofit;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -70,10 +72,6 @@ public class RulesActivity extends BaseActivity {
     @Inject
     @Named("no_oauth")
     RetrofitHolder mRetrofit;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
-
     private String mAccessToken;
     @Inject
     @Named("current_account")
@@ -155,27 +153,7 @@ public class RulesActivity extends BaseActivity {
 
         mAdapter = new RulesRecyclerViewAdapter(this, mCustomThemeWrapper, sliderPanel, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
         recyclerView.setAdapter(mAdapter);
-        FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), mSubredditName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
-            @Override
-            public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                progressBar.setVisibility(View.GONE);
-                String description = subredditData.getDescription();
-                if (description == null || description.isEmpty()) {
-                    errorTextView.setVisibility(View.VISIBLE);
-                    errorTextView.setText(R.string.no_rule);
-                    errorTextView.setOnClickListener(view -> {
-                    });
-                }
-                ArrayList<Rule> rules = new ArrayList<>();
-                rules.add(new Rule("Rules", description));
-                mAdapter.changeDataset(rules);
-            }
-
-            @Override
-            public void onFetchSubredditDataFail(boolean isQuarantined) {
-                displayError();
-            }
-        });
+        load();
     }
 
     @Override
@@ -199,35 +177,35 @@ public class RulesActivity extends BaseActivity {
         }
     }
 
-    private void displayError() {
-        progressBar.setVisibility(View.GONE);
-        errorTextView.setVisibility(View.VISIBLE);
-        errorTextView.setText(R.string.error_loading_rules);
-        errorTextView.setOnClickListener(view -> {
-            progressBar.setVisibility(View.VISIBLE);
-            errorTextView.setVisibility(View.GONE);
-            FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), mSubredditName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
-                @Override
-                public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                    progressBar.setVisibility(View.GONE);
-                    String description = subredditData.getDescription();
-                    if (description == null || description.isEmpty()) {
-                        errorTextView.setVisibility(View.VISIBLE);
-                        errorTextView.setText(R.string.no_rule);
-                        errorTextView.setOnClickListener(view -> {
-                        });
-                    }
-                    ArrayList<Rule> rules = new ArrayList<>();
-                    rules.add(new Rule("Rules", description));
-                    mAdapter.changeDataset(rules);
+    /** Lemmy has no list of rules: communities write them in their description. */
+    private void load() {
+        progressBar.setVisibility(View.VISIBLE);
+        errorTextView.setVisibility(View.GONE);
+        FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), mSubredditName, mAccessToken, new ApiCall.Listener<>() {
+            @Override
+            public void onSuccess(SubredditData community) {
+                progressBar.setVisibility(View.GONE);
+                if (community.getDescription().isEmpty()) {
+                    showMessage(getString(R.string.no_rule), null);
+                    return;
                 }
+                ArrayList<Rule> rules = new ArrayList<>();
+                rules.add(new Rule(getString(R.string.rules), community.getDescription()));
+                mAdapter.changeDataset(rules);
+            }
 
-                @Override
-                public void onFetchSubredditDataFail(boolean isQuarantined) {
-                    displayError();
-                }
-            });
+            @Override
+            public void onFailure(LoadFailure failure) {
+                progressBar.setVisibility(View.GONE);
+                showMessage(getString(R.string.error_loading_rules) + "\n" + failure.describe(RulesActivity.this), view -> load());
+            }
         });
+    }
+
+    private void showMessage(String message, @Nullable View.OnClickListener onClick) {
+        errorTextView.setVisibility(View.VISIBLE);
+        errorTextView.setText(message);
+        errorTextView.setOnClickListener(onClick);
     }
 
     @Override

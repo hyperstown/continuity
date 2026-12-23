@@ -1,326 +1,86 @@
 package eu.toldi.infinityforlemmy.adapters;
 
-import android.content.res.ColorStateList;
-import android.os.Handler;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.constraintlayout.widget.ConstraintLayout;
-import androidx.paging.PagedListAdapter;
 import androidx.recyclerview.widget.DiffUtil;
-import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.RequestManager;
-import com.bumptech.glide.request.RequestOptions;
-import com.google.android.material.checkbox.MaterialCheckBox;
+import java.util.Collections;
+import java.util.Locale;
+import java.util.Set;
 
-import java.util.concurrent.Executor;
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.NetworkState;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
-import eu.toldi.infinityforlemmy.asynctasks.CheckIsSubscribedToSubreddit;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.subreddit.CommunitySubscription;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
-import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
-import pl.droidsonroids.gif.GifImageView;
-import retrofit2.Retrofit;
 
-public class SubredditListingRecyclerViewAdapter extends PagedListAdapter<SubredditData, RecyclerView.ViewHolder> {
-    private static final int VIEW_TYPE_DATA = 0;
-    private static final int VIEW_TYPE_ERROR = 1;
-    private static final int VIEW_TYPE_LOADING = 2;
-    private static final DiffUtil.ItemCallback<SubredditData> DIFF_CALLBACK = new DiffUtil.ItemCallback<SubredditData>() {
+/** Communities to open, subscribe to or select. */
+public class SubredditListingRecyclerViewAdapter extends ListingAdapter<SubredditData, CommunityViewHolder> {
+    private static final DiffUtil.ItemCallback<SubredditData> DIFFERENCES = new DiffUtil.ItemCallback<>() {
         @Override
-        public boolean areItemsTheSame(@NonNull SubredditData oldItem, @NonNull SubredditData newItem) {
-            return oldItem.getId() == newItem.getId();
+        public boolean areItemsTheSame(@NonNull SubredditData community, @NonNull SubredditData newer) {
+            return community.getId() == newer.getId();
         }
 
         @Override
-        public boolean areContentsTheSame(@NonNull SubredditData oldItem, @NonNull SubredditData newItem) {
-            return true;
+        public boolean areContentsTheSame(@NonNull SubredditData community, @NonNull SubredditData newer) {
+            return false;
         }
     };
-    private RequestManager glide;
-    private BaseActivity activity;
-    private Executor executor;
-    private Retrofit oauthRetrofit;
-    private Retrofit retrofit;
-    private String accessToken;
-    private String accountName;
-    private RedditDataRoomDatabase redditDataRoomDatabase;
-    private boolean isMultiSelection;
-    private int colorPrimaryLightTheme;
-    private int primaryTextColor;
-    private int secondaryTextColor;
-    private int colorAccent;
-    private int buttonTextColor;
-    private int unsubscribed;
-
-    private NetworkState networkState;
-    private Callback callback;
-
-    public SubredditListingRecyclerViewAdapter(BaseActivity activity, Executor executor, Retrofit oauthRetrofit, Retrofit retrofit,
-                                               CustomThemeWrapper customThemeWrapper,
-                                               String accessToken, String accountName,
-                                               RedditDataRoomDatabase redditDataRoomDatabase,
-                                               boolean isMultiSelection, Callback callback) {
-        super(DIFF_CALLBACK);
-        this.activity = activity;
-        this.executor = executor;
-        this.oauthRetrofit = oauthRetrofit;
-        this.retrofit = retrofit;
-        this.accessToken = accessToken;
-        this.accountName = accountName;
-        this.redditDataRoomDatabase = redditDataRoomDatabase;
-        this.isMultiSelection = isMultiSelection;
-        this.callback = callback;
-        glide = Glide.with(this.activity);
-        colorPrimaryLightTheme = customThemeWrapper.getColorPrimaryLightTheme();
-        primaryTextColor = customThemeWrapper.getPrimaryTextColor();
-        secondaryTextColor = customThemeWrapper.getSecondaryTextColor();
-        colorAccent = customThemeWrapper.getColorAccent();
-        buttonTextColor = customThemeWrapper.getButtonTextColor();
-        unsubscribed = customThemeWrapper.getUnsubscribed();
-    }
-
-    @NonNull
-    @Override
-    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        if (viewType == VIEW_TYPE_DATA) {
-            ConstraintLayout constraintLayout = (ConstraintLayout) LayoutInflater.from(parent.getContext()).inflate(R.layout.item_subreddit_listing, parent, false);
-            return new DataViewHolder(constraintLayout);
-        } else if (viewType == VIEW_TYPE_ERROR) {
-            RelativeLayout relativeLayout = (RelativeLayout) LayoutInflater.from(parent.getContext()).inflate(R.layout.item_footer_error, parent, false);
-            return new ErrorViewHolder(relativeLayout);
-        } else {
-            RelativeLayout relativeLayout = (RelativeLayout) LayoutInflater.from(parent.getContext()).inflate(R.layout.item_footer_loading, parent, false);
-            return new LoadingViewHolder(relativeLayout);
-        }
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof DataViewHolder) {
-            SubredditData subredditData = getItem(position);
-            if (subredditData != null) {
-                if (isMultiSelection) {
-                    ((DataViewHolder) holder).checkBox.setOnCheckedChangeListener((compoundButton, b) -> subredditData.setSelected(b));
-                }
-                ((DataViewHolder) holder).constraintLayout.setOnClickListener(view -> {
-                    if (isMultiSelection) {
-                        ((DataViewHolder) holder).checkBox.performClick();
-                    } else {
-                        callback.subredditSelected(subredditData);
-                    }
-                });
-
-                if (!subredditData.getIconUrl().equals("")) {
-                    glide.load(subredditData.getIconUrl())
-                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
-                            .error(glide.load(R.drawable.subreddit_default_icon)
-                                    .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0))))
-                            .into(((DataViewHolder) holder).iconGifImageView);
-                } else {
-                    glide.load(R.drawable.subreddit_default_icon)
-                            .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0)))
-                            .into(((DataViewHolder) holder).iconGifImageView);
-                }
-
-                ((DataViewHolder) holder).subredditNameTextView.setText(subredditData.getTitle());
-                ((DataViewHolder) holder).communityInstanceTextView.setText('@' + LemmyUtils.actorID2FullName(subredditData.getActorId()).split("@")[1]);
-                ((DataViewHolder) holder).subscriberCountTextView.setText(activity.getString(R.string.subscribers_number_detail, subredditData.getNSubscribers()));
-
-                if (!isMultiSelection) {
-                    CheckIsSubscribedToSubreddit.checkIsSubscribedToSubreddit(executor, new Handler(),
-                            redditDataRoomDatabase, LemmyUtils.actorID2FullName(subredditData.getActorId()), accountName,
-                            new CheckIsSubscribedToSubreddit.CheckIsSubscribedToSubredditListener() {
-                                @Override
-                                public void isSubscribed() {
-                                    ((DataViewHolder) holder).subscribeButton.setVisibility(View.GONE);
-                                }
-
-                                @Override
-                                public void isNotSubscribed() {
-                                    ((DataViewHolder) holder).subscribeButton.setVisibility(View.VISIBLE);
-                                    ((DataViewHolder) holder).subscribeButton.setOnClickListener(view -> {
-                                        if (accessToken != null) {
-                                            CommunitySubscription.subscribeToCommunity(executor, new Handler(),
-                                                    retrofit, accessToken, subredditData.getId(), LemmyUtils.actorID2FullName(subredditData.getActorId()),
-                                                    accountName, redditDataRoomDatabase,
-                                                    new CommunitySubscription.SubredditSubscriptionListener() {
-                                                        @Override
-                                                        public void onSubredditSubscriptionSuccess() {
-                                                            ((DataViewHolder) holder).subscribeButton.setVisibility(View.GONE);
-                                                            Toast.makeText(activity, R.string.subscribed, Toast.LENGTH_SHORT).show();
-                                                        }
-
-                                                        @Override
-                                                        public void onSubredditSubscriptionFail() {
-                                                            Toast.makeText(activity, R.string.subscribe_failed, Toast.LENGTH_SHORT).show();
-                                                        }
-                                                    });
-                                        } else {
-                                            CommunitySubscription.anonymousSubscribeToSubreddit(executor, new Handler(),
-                                                    retrofit, redditDataRoomDatabase, subredditData.getName(),
-                                                    new CommunitySubscription.SubredditSubscriptionListener() {
-                                                        @Override
-                                                        public void onSubredditSubscriptionSuccess() {
-                                                            ((DataViewHolder) holder).subscribeButton.setVisibility(View.GONE);
-                                                            Toast.makeText(activity, R.string.subscribed, Toast.LENGTH_SHORT).show();
-                                                        }
-
-                                                        @Override
-                                                        public void onSubredditSubscriptionFail() {
-                                                            Toast.makeText(activity, R.string.subscribe_failed, Toast.LENGTH_SHORT).show();
-                                                        }
-                                                    });
-                                        }
-                                    });
-                                }
-                            });
-                } else {
-                    ((DataViewHolder) holder).checkBox.setChecked(subredditData.isSelected());
-                }
-            }
-        }
-    }
-
-    @Override
-    public int getItemViewType(int position) {
-        // Reached at the end
-        if (hasExtraRow() && position == getItemCount() - 1) {
-            if (networkState.getStatus() == NetworkState.Status.LOADING) {
-                return VIEW_TYPE_LOADING;
-            } else {
-                return VIEW_TYPE_ERROR;
-            }
-        } else {
-            return VIEW_TYPE_DATA;
-        }
-    }
-
-    @Override
-    public int getItemCount() {
-        if (hasExtraRow()) {
-            return super.getItemCount() + 1;
-        }
-        return super.getItemCount();
-    }
-
-    private boolean hasExtraRow() {
-        return networkState != null && networkState.getStatus() != NetworkState.Status.SUCCESS;
-    }
-
-    public void setNetworkState(NetworkState newNetworkState) {
-        NetworkState previousState = this.networkState;
-        boolean previousExtraRow = hasExtraRow();
-        this.networkState = newNetworkState;
-        boolean newExtraRow = hasExtraRow();
-        if (previousExtraRow != newExtraRow) {
-            if (previousExtraRow) {
-                notifyItemRemoved(super.getItemCount());
-            } else {
-                notifyItemInserted(super.getItemCount());
-            }
-        } else if (newExtraRow && !previousState.equals(newNetworkState)) {
-            notifyItemChanged(getItemCount() - 1);
-        }
-    }
-
-    @Override
-    public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
-        if (holder instanceof DataViewHolder) {
-            glide.clear(((DataViewHolder) holder).iconGifImageView);
-            ((DataViewHolder) holder).subscribeButton.setVisibility(View.GONE);
-        }
-    }
 
     public interface Callback {
-        void retryLoadingMore();
+        void onSelected(SubredditData community);
 
-        void subredditSelected(SubredditData communityData);
+        void onSubscriptionToggled(SubredditData community, boolean subscribe);
     }
 
-    class DataViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.constraint_layout_item_subreddit_listing)
-        ConstraintLayout constraintLayout;
-        @BindView(R.id.subreddit_icon_gif_image_view_item_subreddit_listing)
-        GifImageView iconGifImageView;
-        @BindView(R.id.subreddit_name_text_view_item_subreddit_listing)
-        TextView subredditNameTextView;
+    private final boolean isMultiSelection;
+    private final Callback callback;
+    private Set<String> subscriptions = Collections.emptySet();
 
-        @BindView(R.id.community_instance_text_view_item_subreddit_listing)
-        TextView communityInstanceTextView;
-        @BindView(R.id.subscriber_count_text_view_item_subreddit_listing)
-        TextView subscriberCountTextView;
-        @BindView(R.id.subscribe_image_view_item_subreddit_listing)
-        ImageView subscribeButton;
-        @BindView(R.id.checkbox_item_subreddit_listing)
-        MaterialCheckBox checkBox;
+    /** @param failureText what to say when the communities could not be loaded */
+    public SubredditListingRecyclerViewAdapter(BaseActivity activity, CustomThemeWrapper theme, boolean isMultiSelection,
+                                               Callback callback, int failureText, Runnable retryLoadingMore) {
+        super(DIFFERENCES, activity, theme, failureText, retryLoadingMore);
+        this.isMultiSelection = isMultiSelection;
+        this.callback = callback;
+    }
 
-        DataViewHolder(View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            subredditNameTextView.setTextColor(primaryTextColor);
-            communityInstanceTextView.setTextColor(CustomThemeWrapper.darkenColor(primaryTextColor, 0.7f));
-            subscriberCountTextView.setTextColor(secondaryTextColor);
-            subscribeButton.setColorFilter(unsubscribed, android.graphics.PorterDuff.Mode.SRC_IN);
-            if (isMultiSelection) {
-                checkBox.setVisibility(View.VISIBLE);
-            }
-
-            if (activity.typeface != null) {
-                subredditNameTextView.setTypeface(activity.typeface);
-                subscriberCountTextView.setTypeface(activity.typeface);
-            }
+    /** The communities the user is subscribed to, by their full names in lower case. */
+    public void setSubscriptions(Set<String> subscriptions) {
+        if (!this.subscriptions.equals(subscriptions)) {
+            this.subscriptions = subscriptions;
+            notifyItemRangeChanged(0, getItemCount());
         }
     }
 
-    class ErrorViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.error_text_view_item_footer_error)
-        TextView errorTextView;
-        @BindView(R.id.retry_button_item_footer_error)
-        Button retryButton;
-
-        ErrorViewHolder(View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            retryButton.setOnClickListener(view -> callback.retryLoadingMore());
-            errorTextView.setText(R.string.load_comments_failed);
-            errorTextView.setTextColor(secondaryTextColor);
-            retryButton.setBackgroundTintList(ColorStateList.valueOf(colorPrimaryLightTheme));
-            retryButton.setTextColor(buttonTextColor);
-
-            if (activity.typeface != null) {
-                retryButton.setTypeface(activity.typeface);
-                errorTextView.setTypeface(activity.typeface);
-            }
-        }
+    @Override
+    protected CommunityViewHolder createItem(LayoutInflater inflater, ViewGroup parent) {
+        CommunityViewHolder holder = new CommunityViewHolder(inflater, parent, activity, theme);
+        holder.binding.subscribeImageViewItemSubredditListing.setVisibility(isMultiSelection ? View.GONE : View.VISIBLE);
+        holder.binding.checkboxItemSubredditListing.setVisibility(isMultiSelection ? View.VISIBLE : View.GONE);
+        return holder;
     }
 
-    class LoadingViewHolder extends RecyclerView.ViewHolder {
-        @BindView(R.id.progress_bar_item_footer_loading)
-        ProgressBar progressBar;
-
-        LoadingViewHolder(@NonNull View itemView) {
-            super(itemView);
-            ButterKnife.bind(this, itemView);
-            progressBar.setIndeterminateTintList(ColorStateList.valueOf(colorAccent));
+    @Override
+    protected void bindItem(CommunityViewHolder holder, SubredditData community) {
+        holder.show(community);
+        if (isMultiSelection) {
+            holder.binding.checkboxItemSubredditListing.setOnCheckedChangeListener(null);
+            holder.binding.checkboxItemSubredditListing.setChecked(community.isSelected());
+            holder.binding.checkboxItemSubredditListing.setOnCheckedChangeListener((view, isChecked) -> community.setSelected(isChecked));
+            holder.itemView.setOnClickListener(view -> holder.binding.checkboxItemSubredditListing.toggle());
+            return;
         }
+        holder.itemView.setOnClickListener(view -> callback.onSelected(community));
+        boolean isSubscribed = subscriptions.contains(community.getFullName().toLowerCase(Locale.ROOT));
+        ImageView toggle = holder.binding.subscribeImageViewItemSubredditListing;
+        toggle.setImageResource(isSubscribed ? R.drawable.ic_check_circle_toolbar_24dp : R.drawable.ic_add_24dp);
+        toggle.setColorFilter(isSubscribed ? theme.getSubscribed() : theme.getUnsubscribed());
+        toggle.setContentDescription(activity.getString(isSubscribed ? R.string.unsubscribe : R.string.subscribe));
+        toggle.setOnClickListener(view -> callback.onSubscriptionToggled(community, !isSubscribed));
     }
 }

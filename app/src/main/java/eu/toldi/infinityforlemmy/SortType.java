@@ -11,7 +11,7 @@ public class SortType {
     private final Time time;
 
     public SortType(@NonNull Type type) {
-        this(type, null);
+        this(type, type.getTime());
     }
 
     public SortType(@NonNull Type type, @Nullable Time time) {
@@ -59,6 +59,27 @@ public class SortType {
         Type(String value, String fullName) {
             this.value = value;
             this.fullName = fullName;
+        }
+
+        /** Reads a stored type, given by its value or, by older versions, by the name of its constant. */
+        public static Type read(@Nullable String stored, Type otherwise) {
+            for (Type type : values()) {
+                if (type.value.equalsIgnoreCase(stored) || type.name().equalsIgnoreCase(stored)) {
+                    return type;
+                }
+            }
+            return otherwise;
+        }
+
+        /** The period of a "top" sort, such as the last week. */
+        @Nullable
+        Time getTime() {
+            for (Time time : Time.values()) {
+                if (value.equalsIgnoreCase(TOP.value + time.value)) {
+                    return time;
+                }
+            }
+            return null;
         }
 
         public static Type fromValue(String value) {

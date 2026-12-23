@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.bottomsheetfragments;
 
-
 import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Build;
@@ -20,7 +19,6 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
-
 /**
  * A simple {@link Fragment} subclass.
  */
@@ -29,9 +27,6 @@ public class PostTypeBottomSheetFragment extends LandscapeExpandedRoundedBottomS
     public static final int TYPE_TEXT = 0;
     public static final int TYPE_LINK = 1;
     public static final int TYPE_IMAGE = 2;
-    public static final int TYPE_VIDEO = 3;
-    public static final int TYPE_GALLERY = 4;
-    public static final int TYPE_POLL = 5;
     @BindView(R.id.text_type_linear_layout_post_type_bottom_sheet_fragment)
     TextView textTypeTextView;
     @BindView(R.id.link_type_linear_layout_post_type_bottom_sheet_fragment)

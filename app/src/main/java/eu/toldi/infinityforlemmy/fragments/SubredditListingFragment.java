@@ -1,299 +1,179 @@
 package eu.toldi.infinityforlemmy.fragments;
 
-
-import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.Resources;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
-import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-
-import com.bumptech.glide.Glide;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
-import eu.toldi.infinityforlemmy.Infinity;
-import eu.toldi.infinityforlemmy.NetworkState;
+import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.SearchSubredditsResultActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
+import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.adapters.SubredditListingRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
+import eu.toldi.infinityforlemmy.subreddit.CommunitySubscription;
+import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditListingViewModel;
 import eu.toldi.infinityforlemmy.subreddit.SubredditWithSelection;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
+import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
 
-
-/**
- * A simple {@link Fragment} subclass.
- */
-public class SubredditListingFragment extends Fragment implements FragmentCommunicator {
-
+/** The communities found by a search, or all that the instance knows. */
+public class SubredditListingFragment extends ListingFragment<SubredditData> {
+    /** What to search for; without it the list shows the communities of {@link #EXTRA_LISTING}. */
     public static final String EXTRA_QUERY = "EQ";
+    /** One of Lemmy's listing types: Local, All or Subscribed. */
+    public static final String EXTRA_LISTING = "EL";
+    /** How to sort the communities of a listing at first, as one of {@link SortType.Type#value}. */
+    public static final String EXTRA_LISTING_SORT = "ELS";
+    /** Whether a tap hands the community to {@link SearchSubredditsResultActivity} instead of opening it. */
     public static final String EXTRA_IS_GETTING_SUBREDDIT_INFO = "EIGSI";
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_ACCOUNT_NAME = "EAN";
-    public static final String EXTRA_ACCOUNT_QUALIFIED_NAME = "EAQN";
     public static final String EXTRA_IS_MULTI_SELECTION = "EIMS";
 
-    @BindView(R.id.coordinator_layout_subreddit_listing_fragment)
-    CoordinatorLayout mCoordinatorLayout;
-    @BindView(R.id.recycler_view_subreddit_listing_fragment)
-    RecyclerView mSubredditListingRecyclerView;
-    @BindView(R.id.swipe_refresh_layout_subreddit_listing_fragment)
-    SwipeRefreshLayout mSwipeRefreshLayout;
-    @BindView(R.id.fetch_subreddit_listing_info_linear_layout_subreddit_listing_fragment)
-    LinearLayout mFetchSubredditListingInfoLinearLayout;
-    @BindView(R.id.fetch_subreddit_listing_info_image_view_subreddit_listing_fragment)
-    ImageView mFetchSubredditListingInfoImageView;
-    @BindView(R.id.fetch_subreddit_listing_info_text_view_subreddit_listing_fragment)
-    TextView mFetchSubredditListingInfoTextView;
-    SubredditListingViewModel mSubredditListingViewModel;
-    @Inject
-    @Named("no_oauth")
-    RetrofitHolder mRetrofit;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
     @Named("default")
-    SharedPreferences mSharedPreferences;
-    @Inject
-    @Named("sort_type")
-    SharedPreferences mSortTypeSharedPreferences;
+    SharedPreferences preferences;
     @Inject
     @Named("nsfw_and_spoiler")
-    SharedPreferences mNsfwAndSpoilerSharedPreferences;
+    SharedPreferences nsfwPreferences;
     @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
+    RedditDataRoomDatabase database;
     @Inject
-    Executor mExecutor;
-    private LinearLayoutManagerBugFixed mLinearLayoutManager;
-    private SubredditListingRecyclerViewAdapter mAdapter;
-    private BaseActivity mActivity;
-    private SortType sortType;
-
-    public SubredditListingFragment() {
-        // Required empty public constructor
-    }
-
+    Executor executor;
+    private SubredditListingRecyclerViewAdapter adapter;
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        View rootView = inflater.inflate(R.layout.fragment_subreddit_listing, container, false);
+    void inject(AppComponent component) {
+        component.inject(this);
+    }
 
-        ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = super.onCreateView(inflater, container, savedInstanceState);
+        database.subscribedSubredditDao().getAllSubscribedSubredditsWithSearchQuery(accountName == null ? "-" : accountName, "")
+                .observe(getViewLifecycleOwner(), subscriptions -> {
+                    Set<String> names = new HashSet<>();
+                    for (SubscribedSubredditData subscription : subscriptions) {
+                        names.add(subscription.getQualified_name().toLowerCase(Locale.ROOT));
+                    }
+                    adapter.setSubscriptions(names);
+                });
+        return view;
+    }
 
-        ButterKnife.bind(this, rootView);
-
-        applyTheme();
-
-        Resources resources = getResources();
-
-        if ((mActivity != null && ((BaseActivity) mActivity).isImmersiveInterfaceRespectForcedEdgeToEdge())) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, ((BaseActivity) mActivity).isForcedImmersiveInterface());
-                    mSubredditListingRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
-
-        mLinearLayoutManager = new LinearLayoutManagerBugFixed(getActivity());
-        mSubredditListingRecyclerView.setLayoutManager(mLinearLayoutManager);
-
+    @Override
+    ListingViewModel<SubredditData> createModel(SortType sortType) {
+        LemmyAPI api = retrofit.getRetrofit().create(LemmyAPI.class);
         String query = getArguments().getString(EXTRA_QUERY);
-        boolean isGettingSubredditInfo = getArguments().getBoolean(EXTRA_IS_GETTING_SUBREDDIT_INFO);
-        String accessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
-        String accountName = getArguments().getString(EXTRA_ACCOUNT_NAME);
-        String accountQualifiedName = getArguments().getString(EXTRA_ACCOUNT_QUALIFIED_NAME);
+        String listing = getArguments().getString(EXTRA_LISTING);
+        String token = accessToken;
+        String account = accountName;
+        RedditDataRoomDatabase subscriptions = database;
+        boolean nsfw = SharedPreferencesUtils.isNsfwAllowed(preferences, nsfwPreferences, accountName);
+        return ListingViewModel.of(this, (sort, page) -> query == null ? api.listCommunities(listing, sort, page, 25, token)
+                : api.search(query, null, null, null, "Communities", sort, "All", page, 25, token), "communities", view -> {
+            SubredditData community = ParseSubredditData.parseSubredditData(view, nsfw);
+            if (community != null) {
+                CommunitySubscription.settle(subscriptions, account, community);
+            }
+            return community;
+        }, sortType);
+    }
 
-        String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_SEARCH_SUBREDDIT, SortType.Type.TOP_ALL.value);
-        sortType = new SortType(SortType.Type.fromValue(sort));
-        boolean nsfw = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.NSFW_BASE, false);
-
-        mAdapter = new SubredditListingRecyclerViewAdapter(mActivity, mExecutor, mRetrofit.getRetrofit(), mRetrofit.getRetrofit(),
-                mCustomThemeWrapper, accessToken, accountQualifiedName,
-                mRedditDataRoomDatabase, getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION, false),
+    @Override
+    ListingAdapter<SubredditData, ?> createAdapter(Runnable retryLoadingMore) {
+        adapter = new SubredditListingRecyclerViewAdapter(activity, theme, getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION),
                 new SubredditListingRecyclerViewAdapter.Callback() {
                     @Override
-                    public void retryLoadingMore() {
-                        mSubredditListingViewModel.retryLoadingMore();
+                    public void onSelected(SubredditData community) {
+                        if (getArguments().getBoolean(EXTRA_IS_GETTING_SUBREDDIT_INFO)) {
+                            ((SearchSubredditsResultActivity) activity).getSelectedSubreddit(community);
+                        } else {
+                            activity.startActivity(ViewSubredditDetailActivity.intent(activity, community.getFullName()));
+                        }
                     }
 
                     @Override
-                    public void subredditSelected(SubredditData communityData) {
-                        if (isGettingSubredditInfo) {
-                            ((SearchSubredditsResultActivity) mActivity).getSelectedSubreddit(communityData);
-                        } else {
-                            Intent intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, communityData.getName());
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, LemmyUtils.actorID2FullName(communityData.getActorId()));
-                            mActivity.startActivity(intent);
-                        }
+                    public void onSubscriptionToggled(SubredditData community, boolean subscribe) {
+                        changeSubscription(community, subscribe);
+                    }
+                }, getFailureText(), retryLoadingMore);
+        return adapter;
+    }
+
+    /** The row follows the list of subscriptions on this device, see {@link #onCreateView}. */
+    private void changeSubscription(SubredditData community, boolean subscribe) {
+        CommunitySubscription.change(executor, database, retrofit.getRetrofit(), accessToken, accountName, community, subscribe,
+                new CommunitySubscription.Listener() {
+                    @Override
+                    public void onChanged(CommunitySubscription.State state) {
+                        Toast.makeText(activity, state == CommunitySubscription.State.PENDING ? R.string.subscription_pending
+                                : state == CommunitySubscription.State.SUBSCRIBED ? R.string.subscribed
+                                : R.string.unsubscribed, Toast.LENGTH_SHORT).show();
+                    }
+
+                    @Override
+                    public void onFailed(LoadFailure failure) {
+                        Toast.makeText(activity, activity.getString(subscribe ? R.string.subscribe_failed : R.string.unsubscribe_failed)
+                                + "\n" + failure.describe(activity), Toast.LENGTH_LONG).show();
                     }
                 });
-
-        mSubredditListingRecyclerView.setAdapter(mAdapter);
-
-        if (mActivity instanceof RecyclerViewContentScrollingInterface) {
-            mSubredditListingRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    if (dy > 0) {
-                        ((RecyclerViewContentScrollingInterface) mActivity).contentScrollDown();
-                    } else if (dy < 0) {
-                        ((RecyclerViewContentScrollingInterface) mActivity).contentScrollUp();
-                    }
-                }
-            });
-        }
-
-        SubredditListingViewModel.Factory factory = new SubredditListingViewModel.Factory(
-                mRetrofit.getRetrofit(), query, sortType, accessToken, nsfw);
-        mSubredditListingViewModel = new ViewModelProvider(this, factory).get(SubredditListingViewModel.class);
-        mSubredditListingViewModel.getSubreddits().observe(getViewLifecycleOwner(), subredditData -> {
-            if (subredditData != null && !subredditData.isEmpty()) {
-                mAdapter.submitList(subredditData);
-            } else {
-                mAdapter.submitList(null);
-            }
-
-        });
-
-        mSubredditListingViewModel.hasSubredditLiveData().observe(getViewLifecycleOwner(), hasSubreddit -> {
-            mSwipeRefreshLayout.setRefreshing(false);
-            if (hasSubreddit) {
-                mFetchSubredditListingInfoLinearLayout.setVisibility(View.GONE);
-            } else {
-                mFetchSubredditListingInfoLinearLayout.setOnClickListener(null);
-                showErrorView(R.string.no_communities);
-            }
-        });
-
-        mSubredditListingViewModel.getInitialLoadingState().observe(getViewLifecycleOwner(), networkState -> {
-            if (networkState.getStatus().equals(NetworkState.Status.SUCCESS)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-            } else if (networkState.getStatus().equals(NetworkState.Status.FAILED)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-                mFetchSubredditListingInfoLinearLayout.setOnClickListener(view -> refresh());
-                showErrorView(R.string.search_communities_error);
-            } else {
-                mSwipeRefreshLayout.setRefreshing(true);
-            }
-        });
-
-        mSubredditListingViewModel.getPaginationNetworkState().observe(getViewLifecycleOwner(), networkState -> {
-            mAdapter.setNetworkState(networkState);
-        });
-
-        mSwipeRefreshLayout.setOnRefreshListener(() -> mSubredditListingViewModel.refresh());
-
-        return rootView;
     }
 
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        mActivity = (BaseActivity) context;
-    }
-
-    private void showErrorView(int stringResId) {
-        if (getActivity() != null && isAdded()) {
-            mSwipeRefreshLayout.setRefreshing(false);
-            mFetchSubredditListingInfoLinearLayout.setVisibility(View.VISIBLE);
-            mFetchSubredditListingInfoTextView.setText(stringResId);
-            Glide.with(this).load(R.mipmap.ic_launcher_round).into(mFetchSubredditListingInfoImageView);
-        }
-    }
-
-    public void changeSortType(SortType sortType) {
-        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_SEARCH_SUBREDDIT, sortType.getType().value).apply();
-        mSubredditListingViewModel.changeSortType(sortType);
-        this.sortType = sortType;
-    }
-
-    @Override
-    public void refresh() {
-        mFetchSubredditListingInfoLinearLayout.setVisibility(View.GONE);
-        mSubredditListingViewModel.refresh();
-        mAdapter.setNetworkState(null);
-    }
-
-    @Override
-    public void applyTheme() {
-        mSwipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
-        mSwipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
-        mFetchSubredditListingInfoTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            mFetchSubredditListingInfoTextView.setTypeface(mActivity.contentTypeface);
-        }
-    }
-
-    public void goBackToTop() {
-        if (mLinearLayoutManager != null) {
-            mLinearLayoutManager.scrollToPositionWithOffset(0, 0);
-        }
-    }
-
-    public SortType getSortType() {
-        return sortType;
+    private boolean isSearch() {
+        return getArguments().getString(EXTRA_QUERY) != null;
     }
 
     public ArrayList<SubredditWithSelection> getSelectedSubredditNames() {
-        if (mSubredditListingViewModel != null) {
-            List<SubredditData> allSubreddits = mSubredditListingViewModel.getSubreddits().getValue();
-            if (allSubreddits == null) {
-                return null;
+        ArrayList<SubredditWithSelection> selected = new ArrayList<>();
+        List<SubredditData> communities = adapter == null ? null : adapter.getCurrentList();
+        for (int i = 0; communities != null && i < communities.size(); i++) {
+            SubredditData community = communities.get(i);
+            if (community != null && community.isSelected()) {
+                selected.add(new SubredditWithSelection(community.getName(), community.getIconUrl(), community.getFullName()));
             }
-
-            ArrayList<SubredditWithSelection> selectedSubreddits = new ArrayList<>();
-            for (SubredditData s : allSubreddits) {
-                if (s.isSelected()) {
-                    selectedSubreddits.add(new SubredditWithSelection(s.getName(), s.getIconUrl(), LemmyUtils.actorID2FullName(s.getActorId())));
-                }
-            }
-            return selectedSubreddits;
         }
+        return selected;
+    }
 
-        return null;
+    @Nullable
+    @Override
+    String getSortTypeKey() {
+        return isSearch() ? SharedPreferencesUtils.SORT_TYPE_SEARCH_SUBREDDIT : null;
+    }
+
+    @Override
+    SortType.Type getDefaultSortType() {
+        return SortType.Type.read(getArguments().getString(EXTRA_LISTING_SORT), SortType.Type.TOP_ALL);
+    }
+
+    @Override
+    int getEmptyText() {
+        return R.string.no_communities;
+    }
+
+    @Override
+    int getFailureText() {
+        return isSearch() ? R.string.search_communities_error : R.string.load_communities_failed;
     }
 }

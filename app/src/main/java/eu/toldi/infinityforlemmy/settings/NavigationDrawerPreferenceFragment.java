@@ -9,7 +9,6 @@ import org.greenrobot.eventbus.EventBus;
 
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
-import eu.toldi.infinityforlemmy.events.ChangeHideKarmaEvent;
 import eu.toldi.infinityforlemmy.events.ChangeShowAvatarOnTheRightInTheNavigationDrawerEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
@@ -22,18 +21,10 @@ public class NavigationDrawerPreferenceFragment extends CustomFontPreferenceFrag
         setPreferencesFromResource(R.xml.navigation_drawer_preferences, rootKey);
 
         SwitchPreference showAvatarOnTheRightSwitch = findPreference(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT);
-        SwitchPreference hideKarmaSwitch = findPreference(SharedPreferencesUtils.HIDE_ACCOUNT_KARMA_NAV_BAR);
 
         if (showAvatarOnTheRightSwitch != null) {
             showAvatarOnTheRightSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
                 EventBus.getDefault().post(new ChangeShowAvatarOnTheRightInTheNavigationDrawerEvent((Boolean) newValue));
-                return true;
-            });
-        }
-
-        if (hideKarmaSwitch != null) {
-            hideKarmaSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeHideKarmaEvent((Boolean) newValue));
                 return true;
             });
         }

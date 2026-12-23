@@ -1,238 +1,101 @@
 package eu.toldi.infinityforlemmy.fragments;
 
-import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
-import android.content.res.Resources;
-import android.os.Build;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.annotation.Nullable;
+import androidx.lifecycle.LiveData;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.RequestManager;
+import java.util.List;
 
-import java.util.concurrent.Executor;
-
-import javax.inject.Inject;
-import javax.inject.Named;
-
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
-import eu.toldi.infinityforlemmy.Infinity;
+import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.MultiredditSelectionActivity;
-import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.ViewMultiRedditDetailActivity;
-import eu.toldi.infinityforlemmy.adapters.MultiRedditListingRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.adapters.ThingListAdapter;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.MultiRedditOptionsBottomSheetFragment;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
-import eu.toldi.infinityforlemmy.multireddit.MultiRedditViewModel;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import me.zhanghai.android.fastscroll.FastScrollerBuilder;
-import retrofit2.Retrofit;
-import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
 
-public class MultiRedditListingFragment extends Fragment implements FragmentCommunicator {
+/** The current account's groups of communities, to open them or to pick one. */
+public class MultiRedditListingFragment extends ThingListFragment<MultiReddit> {
 
-    public static final String EXTRA_ACCOUNT_NAME = "EAN";
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_IS_GETTING_MULTIREDDIT_INFO = "EIGMI";
+    @Override
+    void inject(AppComponent component) {
+        component.inject(this);
+    }
 
-    @BindView(R.id.swipe_refresh_layout_multi_reddit_listing_fragment)
-    SwipeRefreshLayout mSwipeRefreshLayout;
-    @BindView(R.id.recycler_view_multi_reddit_listing_fragment)
-    RecyclerView mRecyclerView;
-    @BindView(R.id.fetch_multi_reddit_listing_info_linear_layout_multi_reddit_listing_fragment)
-    LinearLayout mErrorLinearLayout;
-    @BindView(R.id.fetch_multi_reddit_listing_info_image_view_multi_reddit_listing_fragment)
-    ImageView mErrorImageView;
-    @BindView(R.id.fetch_multi_reddit_listing_info_text_view_multi_reddit_listing_fragment)
-    TextView mErrorTextView;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
-    @Inject
-    @Named("default")
-    SharedPreferences mSharedPreferences;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
-    @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
-    @Inject
-    Executor mExecutor;
-
-    public MultiRedditViewModel mMultiRedditViewModel;
-    private BaseActivity mActivity;
-    private RequestManager mGlide;
-    private LinearLayoutManagerBugFixed mLinearLayoutManager;
-
-    public MultiRedditListingFragment() {
-        // Required empty public constructor
+    /** Lemmy knows no groups. They are only on this device. */
+    @Nullable
+    @Override
+    String getSyncedAccount() {
+        return null;
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        View rootView = inflater.inflate(R.layout.fragment_multi_reddit_listing, container, false);
+    LiveData<List<MultiReddit>> find(String query) {
+        return database.multiRedditDao().getAllMultiRedditsWithSearchQuery(
+                currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, "-"), query);
+    }
 
-        ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
+    @Override
+    int getEmptyText() {
+        return R.string.no_multi_reddits;
+    }
 
-        ButterKnife.bind(this, rootView);
+    @Override
+    ThingListAdapter<MultiReddit> createAdapter() {
+        return new ThingListAdapter<>(activity, theme, theme.getPrimaryTextColor(), null, new ThingListAdapter.Content<>() {
+            @Override
+            public Object getId(MultiReddit group) {
+                return group.getPath();
+            }
 
-        applyTheme();
+            @Override
+            public String getName(MultiReddit group) {
+                return group.getDisplayName();
+            }
 
-        if ((mActivity != null && ((BaseActivity) mActivity).isImmersiveInterfaceRespectForcedEdgeToEdge())) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, ((BaseActivity) mActivity).isForcedImmersiveInterface());
-                    mRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
+            @Override
+            public String getDetail(MultiReddit group) {
+                return group.getDescription();
+            }
 
-        String accountName = getArguments().getString(EXTRA_ACCOUNT_NAME, "-");
-        String accessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
-        boolean isGettingMultiredditInfo = getArguments().getBoolean(EXTRA_IS_GETTING_MULTIREDDIT_INFO, false);
+            @Override
+            public String getIconUrl(MultiReddit group) {
+                return group.getIconUrl();
+            }
 
+            @Override
+            public boolean isFavorite(MultiReddit group) {
+                return group.isFavorite();
+            }
 
-        mSwipeRefreshLayout.setEnabled(false);
+            @Override
+            public void onButton(MultiReddit group) {
+                executor.execute(() -> database.multiRedditDao().setFavorite(group.getPath(), group.getOwner(), !group.isFavorite()));
+            }
 
-
-        mGlide = Glide.with(this);
-
-        mLinearLayoutManager = new LinearLayoutManagerBugFixed(mActivity);
-        mRecyclerView.setLayoutManager(mLinearLayoutManager);
-        MultiRedditListingRecyclerViewAdapter adapter = new MultiRedditListingRecyclerViewAdapter(mActivity,
-                mExecutor, mOauthRetrofit, mRedditDataRoomDatabase, mCustomThemeWrapper, accessToken,
-                new MultiRedditListingRecyclerViewAdapter.OnItemClickListener() {
-                    @Override
-            public void onClick(MultiReddit multiReddit) {
-                if (mActivity instanceof MultiredditSelectionActivity) {
-                    ((MultiredditSelectionActivity) mActivity).getSelectedMultireddit(multiReddit);
+            @Override
+            public void onOpen(@Nullable MultiReddit group) {
+                if (activity instanceof MultiredditSelectionActivity) {
+                    ((MultiredditSelectionActivity) activity).getSelectedMultireddit(group);
                 } else {
-                    Intent intent = new Intent(mActivity, ViewMultiRedditDetailActivity.class);
-                    intent.putExtra(ViewMultiRedditDetailActivity.EXTRA_MULTIREDDIT_DATA, multiReddit);
-                    mActivity.startActivity(intent);
+                    startActivity(new Intent(activity, ViewMultiRedditDetailActivity.class)
+                            .putExtra(ViewMultiRedditDetailActivity.EXTRA_MULTIREDDIT_DATA, group));
                 }
             }
 
             @Override
-            public void onLongClick(MultiReddit multiReddit) {
-                if (!isGettingMultiredditInfo) {
-                    showOptionsBottomSheetFragment(multiReddit);
+            public void onLongPress(MultiReddit group) {
+                if (!(activity instanceof MultiredditSelectionActivity)) {
+                    MultiRedditOptionsBottomSheetFragment options = new MultiRedditOptionsBottomSheetFragment();
+                    Bundle arguments = new Bundle();
+                    arguments.putParcelable(MultiRedditOptionsBottomSheetFragment.EXTRA_MULTI_REDDIT, group);
+                    options.setArguments(arguments);
+                    options.show(activity.getSupportFragmentManager(), options.getTag());
                 }
             }
         });
-        mRecyclerView.setAdapter(adapter);
-        if (mActivity instanceof SubscribedThingListingActivity) {
-            mRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    super.onScrolled(recyclerView, dx, dy);
-                    if (dy > 0) {
-                        ((SubscribedThingListingActivity) mActivity).hideFabInMultiredditTab();
-                    } else {
-                        ((SubscribedThingListingActivity) mActivity).showFabInMultiredditTab();
-                    }
-                }
-            });
-        }
-        new FastScrollerBuilder(mRecyclerView).useMd2Style().build();
-
-        mMultiRedditViewModel = new ViewModelProvider(this,
-                new MultiRedditViewModel.Factory(mActivity.getApplication(), mRedditDataRoomDatabase, accountName))
-                .get(MultiRedditViewModel.class);
-
-        mMultiRedditViewModel.getAllMultiReddits().observe(getViewLifecycleOwner(), subscribedUserData -> {
-            if (subscribedUserData == null || subscribedUserData.size() == 0) {
-                mRecyclerView.setVisibility(View.GONE);
-                mErrorLinearLayout.setVisibility(View.VISIBLE);
-                mGlide.load(R.mipmap.ic_launcher_round).into(mErrorImageView);
-            } else {
-                mErrorLinearLayout.setVisibility(View.GONE);
-                mRecyclerView.setVisibility(View.VISIBLE);
-                mGlide.clear(mErrorImageView);
-            }
-            adapter.setMultiReddits(subscribedUserData);
-        });
-
-        mMultiRedditViewModel.getAllFavoriteMultiReddits().observe(getViewLifecycleOwner(), favoriteSubscribedUserData -> {
-            if (favoriteSubscribedUserData != null && favoriteSubscribedUserData.size() > 0) {
-                mErrorLinearLayout.setVisibility(View.GONE);
-                mRecyclerView.setVisibility(View.VISIBLE);
-                mGlide.clear(mErrorImageView);
-            }
-            adapter.setFavoriteMultiReddits(favoriteSubscribedUserData);
-        });
-
-        return rootView;
-    }
-
-    private void showOptionsBottomSheetFragment(MultiReddit multiReddit) {
-        MultiRedditOptionsBottomSheetFragment fragment = new MultiRedditOptionsBottomSheetFragment();
-        Bundle bundle = new Bundle();
-        bundle.putParcelable(MultiRedditOptionsBottomSheetFragment.EXTRA_MULTI_REDDIT, multiReddit);
-        fragment.setArguments(bundle);
-        fragment.show(mActivity.getSupportFragmentManager(), fragment.getTag());
-    }
-
-    public void goBackToTop() {
-        if (mLinearLayoutManager != null) {
-            mLinearLayoutManager.scrollToPositionWithOffset(0, 0);
-        }
-    }
-
-    public void changeSearchQuery(String searchQuery) {
-        mMultiRedditViewModel.setSearchQuery(searchQuery);
-    }
-
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        mActivity = (BaseActivity) context;
-    }
-
-    @Override
-    public void applyTheme() {
-        if (mActivity instanceof SubscribedThingListingActivity) {
-            mSwipeRefreshLayout.setOnRefreshListener(() -> ((SubscribedThingListingActivity) mActivity).loadSubscriptions(true));
-            mSwipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
-            mSwipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
-        } else {
-            mSwipeRefreshLayout.setEnabled(false);
-        }
-
-        mErrorTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            mErrorTextView.setTypeface(mActivity.typeface);
-        }
-    }
-
-    @Override
-    public void stopRefreshProgressbar() {
-        mSwipeRefreshLayout.setRefreshing(false);
     }
 }

@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.utils;
 
 import android.content.SharedPreferences;
+import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
@@ -82,6 +83,8 @@ public class SharedPreferencesUtils {
     public static final String SORT_TIME_USER_POST_BASE = "sort_time_user_post_";
     public static final String SORT_TYPE_USER_COMMENT = "sort_type_user_comment";
     public static final String SORT_TIME_USER_COMMENT = "sort_time_user_comment";
+    public static final String SORT_TYPE_SEARCH_COMMENT = "sort_type_search_comment";
+    public static final String INBOX_UNREAD_ONLY = "inbox_unread_only";
     public static final String SORT_TYPE_SEARCH_SUBREDDIT = "sort_type_search_subreddit";
     public static final String SORT_TYPE_SEARCH_USER = "sort_type_search_user";
     public static final String SORT_TYPE_POST_COMMENT = "sort_type_post_comment";
@@ -181,7 +184,6 @@ public class SharedPreferencesUtils {
     public static final String DATA_SAVING_MODE_ALWAYS = "2";
     public static final String NATIONAL_FLAGS = "national_flags";
     public static final String UFO_CAPTURING_ANIMATION = "ufo_capturing_animation";
-    public static final String HIDE_SUBREDDIT_DESCRIPTION = "hide_subreddit_description";
     public static final String DISABLE_IMAGE_PREVIEW = "disable_image_preview";
     public static final String SWIPE_LEFT_ACTION = "swipe_left_action";
     public static final String SWIPE_RIGHT_ACTION = "swipe_right_action";
@@ -227,7 +229,6 @@ public class SharedPreferencesUtils {
     public static final String REMEMBER_MUTING_OPTION_IN_POST_FEED = "remember_muting_option_in_post_feed";
     public static final String DEFAULT_LINK_POST_LAYOUT_KEY = "default_link_post_layout";
     public static final String USE_BOTTOM_TOOLBAR_IN_MEDIA_VIEWER = "use_bottom_toolbar_in_media_viewer";
-    public static final String HIDE_ACCOUNT_KARMA_NAV_BAR = "hide_account_karma";
     public static final String LOCK_SCREEN_ANIMATION = "lock_screen_animation";
 
     public static final String ORIGINAL_APP = "original_app";
@@ -249,7 +250,6 @@ public class SharedPreferencesUtils {
     public static final String EASIER_TO_WATCH_IN_FULL_SCREEN = "easier_to_watch_in_full_screen";
     public static final String HIDE_THE_NUMBER_OF_VOTES_IN_COMMENTS = "hide_the_number_of_votes_in_comments";
     public static final String COMMENT_DIVIDER_TYPE = "comment_divider_type";
-    public static final String SUBSCRIBED_THINGS_SYNC_TIME = "subscribed_things_sync_time";
     public static final String COMMENT_FILTER = "comment_filter";
 
     public static final String DEFAULT_PREFERENCES_FILE = "eu.toldi.infinityforlemmy_preferences";
@@ -364,6 +364,11 @@ public class SharedPreferencesUtils {
 
     public static final String NSFW_AND_SPOILER_SHARED_PREFERENCES_FILE = "eu.toldi.infinityforlemmy.nsfw_and_spoiler";
     public static final String NSFW_BASE = "_nsfw";
+    /** Whether an account wants to see NSFW posts and communities; null and "-" both stand for no account. */
+    public static boolean isNsfwAllowed(SharedPreferences settings, SharedPreferences nsfwSettings, @Nullable String accountName) {
+        return !settings.getBoolean(DISABLE_NSFW_FOREVER, false)
+                && nsfwSettings.getBoolean((accountName == null || accountName.equals("-") ? "" : accountName) + NSFW_BASE, false);
+    }
     public static final String BLUR_NSFW_BASE = "_blur_nsfw";
     public static final String DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS = "do_not_blur_nsfw_in_nsfw_subreddits";
     public static final String BLUR_SPOILER_BASE = "_blur_spoiler";
@@ -441,7 +446,6 @@ public class SharedPreferencesUtils {
 
     public static final String INTERNAL_SHARED_PREFERENCES_FILE = "eu.toldi.infinityforlemmy.internal";
     public static final String HAS_REQUESTED_NOTIFICATION_PERMISSION = "has_requested_notification_permission";
-    public static final String DO_NOT_SHOW_REDDIT_API_INFO_V2_AGAIN = "do_not_show_reddit_api_info_v2_again";
 
     //Legacy Settings
     public static final String MAIN_PAGE_TAB_1_TITLE_LEGACY = "main_page_tab_1_title";

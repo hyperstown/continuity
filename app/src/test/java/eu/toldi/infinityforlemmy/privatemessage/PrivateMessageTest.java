@@ -93,7 +93,7 @@ public class PrivateMessageTest {
 
         json.set("{\"private_messages\":[" + view + "]}");
         Result<List<PrivateMessage>> history = new Result<>();
-        api.fetch(2, 7, history);
+        api.fetch(2, 7, false, history);
         assertEquals(19, history.get().get(0).getId());
         assertEquals("2", last.get().url().queryParameter("page"));
         assertEquals("7", last.get().url().queryParameter("creator_id"));
@@ -131,7 +131,7 @@ public class PrivateMessageTest {
 
         json.set("{\"unexpected\":true}");
         Result<List<PrivateMessage>> invalid = new Result<>();
-        api.fetch(1, null, invalid);
+        api.fetch(1, null, false, invalid);
         assertThrows(java.util.concurrent.ExecutionException.class, invalid::get);
     }
 }

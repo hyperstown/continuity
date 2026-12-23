@@ -2,12 +2,13 @@ package eu.toldi.infinityforlemmy.asynctasks;
 
 import android.os.Handler;
 
-import java.util.ArrayList;
 import java.util.concurrent.Executor;
 
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditDao;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
+import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import retrofit2.Retrofit;
@@ -18,29 +19,29 @@ public class LoadSubredditIcon {
                                          String subredditName, String accessToken, Retrofit retrofit,
                                          LoadSubredditIconAsyncTaskListener loadSubredditIconAsyncTaskListener) {
         executor.execute(() -> {
-            SubredditDao subredditDao = redditDataRoomDatabase.subredditDao();
             String[] nameAndHost = LemmyUtils.splitFullName(subredditName);
-            SubredditData subredditData = subredditDao.getSubredditData(nameAndHost[0], nameAndHost[1]);
-            if (subredditData != null) {
-                String iconImageUrl = subredditData.getIconUrl();
-                handler.post(() -> loadSubredditIconAsyncTaskListener.loadIconSuccess(iconImageUrl));
-            } else {
-                handler.post(() -> FetchSubredditData.fetchSubredditData(retrofit, subredditName, accessToken, new FetchSubredditData.FetchSubredditDataListener() {
+            SubredditData stored = redditDataRoomDatabase.subredditDao().getSubredditData(nameAndHost[0], nameAndHost[1]);
+            handler.post(() -> {
+                if (stored != null) {
+                    loadSubredditIconAsyncTaskListener.loadIconSuccess(stored.getIconUrl());
+                    return;
+                }
+                ApiCall.start(retrofit.create(LemmyAPI.class).communityInfo(subredditName, accessToken), body -> {
+                    SubredditData community = ParseSubredditData.readCommunity(body);
+                    redditDataRoomDatabase.subredditDao().insert(community);
+                    return community.getIconUrl();
+                }, new ApiCall.Listener<>() {
                     @Override
-                    public void onFetchSubredditDataSuccess(SubredditData subredditData1, int nCurrentOnlineSubscribers) {
-                        ArrayList<SubredditData> singleSubredditDataList = new ArrayList<>();
-                        singleSubredditDataList.add(subredditData1);
-                        InsertSubscribedThings.insertSubscribedThings(executor, handler, redditDataRoomDatabase, null,
-                                null, null, singleSubredditDataList,
-                                () -> loadSubredditIconAsyncTaskListener.loadIconSuccess(subredditData1.getIconUrl()));
+                    public void onSuccess(String iconUrl) {
+                        loadSubredditIconAsyncTaskListener.loadIconSuccess(iconUrl);
                     }
 
                     @Override
-                    public void onFetchSubredditDataFail(boolean isQuarantined) {
+                    public void onFailure(LoadFailure failure) {
                         loadSubredditIconAsyncTaskListener.loadIconSuccess(null);
                     }
-                }));
-            }
+                });
+            });
         });
     }
 

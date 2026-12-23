@@ -6,7 +6,6 @@
     <string name="post_text_activity_label">Ανάρτηση Κειμένου</string>
     <string name="post_link_activity_label">Ανάρτηση Συνδέσμου</string>
     <string name="post_image_activity_label">Ανάρτηση Εικόνας</string>
-    <string name="post_video_activity_label">Ανάρτηση Βίντεο</string>
     <string name="rules_activity_label">"Κανόνες"</string>
     <string name="edit_post_activity_label">Επεξεργασία Ανάρτησης</string>
     <string name="edit_comment_activity_label">Επεξεργασία Σχολίου</string>
@@ -122,11 +121,9 @@
     <string name="send_message_failed">"Αποτυχία αποστολής μηνύματος"</string>
     <string name="title_required">"Η ανάρτηση χρειάζεται έναν καλό τίτλο"</string>
     <string name="link_required">Ε, πού είναι ο σύνδεσμος;</string>
-    <string name="select_an_image">"Παρακαλώ διάλεξε πρώτα μια εικόνα"</string>
     <string name="posting">Δημοσιεύεται</string>
     <string name="post_failed">"Αποτυχία δημοσίευσης"</string>
     <string name="error_processing_image">"Αποτυχία επεξεργασίας εικόνας"</string>
-    <string name="error_processing_video">"Αποτυχία επεξεργασίας βίντεο"</string>
     <string name="download_started">Η λήψη ξεκίνησε. Έλεγξε την ειδοποίηση για την πρόοδο.</string>
     <string name="comment_load_more_comments">"Λήψη περισσότερων σχολίων"</string>
     <string name="comment_load_more_comments_failed">Η λήψη απέτυχε. Πάτα για επανάληψη.</string>
@@ -144,7 +141,6 @@
     <string name="select_from_gallery">Διάλεξε μια εικόνα</string>
     <string name="select_again">Διάλεξε ξανά</string>
     <string name="error_getting_image">"Αποτυχία λήψης εικόνας"</string>
-    <string name="error_getting_video">"Αποτυχία λήψης βίντεο"</string>
     <string name="no_camera_available">"Δεν βρέθηκε εφαρμογή κάμερας"</string>
     <string name="error_creating_temp_file">"Αποτυχία δημιουργίας προσωρινού αρχείου"</string>
     <string name="spoiler">Σπόιλερ</string>
@@ -356,8 +352,6 @@
     <string name="elapsed_time_a_year_ago">"1 Χρόνος"</string>
     <string name="elapsed_time_years_ago">"%1$d Χρόνια"</string>
     <string name="error_getting_multi_reddit_data">Αδυναμία απόκτησης δεδομένων πολυκοινότητας</string>
-    <string name="error_loading_multi_reddit_list">Αδυναμία συγχρονισμού πολυκοινοτήτων</string>
-    <string name="error_loading_subscriptions">Αδυναμία συγχρονισμού εγγράφων</string>
     <string name="share_this_app">Ρίξε μια ματιά στο Continuity, ένας φοβερός πελάτης για το Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="share_post_link">"Κοινοποίηση Συνδέσμου Ανάρτησης"</string>
@@ -833,7 +827,6 @@
 \n
 \nΘες σίγουρα να το ενεργοποιήσεις;</string>
     <string name="reply">"Απάντηση"</string>
-    <string name="post_gallery_activity_label">Ανάρτηση Συλλογής</string>
     <string name="receive_post_reply_notifications">Λήψη ειδοποιήσεων για απαντήσεις στην αναρτήση</string>
     <string name="posting_gallery">Δημοσιεύεται Συλλογή</string>
     <string name="label_reddit">Lemmy</string>
@@ -862,7 +855,6 @@
     <string name="get_image_bitmap_failed">Αδυναμία απόκτησης bitmap εικόνας</string>
     <string name="upload_image_failed">Αδυναμία μεταμόρφωσης εικόνας</string>
     <string name="search_comments">"Αναζήτηση Σχολίων"</string>
-    <string name="please_wait_image_is_uploading">Μια εικόνα μεταμορφώνεται ακόμα. Παρακαλώ περίμενε.</string>
     <string name="settings_post_details_title">"Πληροφορίες Ανάρτησης"</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">"Διαχωρισμός Αναρτήσεων Και Σχολίων σε Οριζόντιο Προσανατολισμό"</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">"Διαχωρισμός Αναρτήσεων Και Σχολίων σε Κάθετο Προσανατολισμό"</string>
@@ -926,10 +918,7 @@
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">"Όνομα Εμφάνισης"</string>
-    <string name="post_poll_activity_label">"Ανάρτηση Δημοσκόπησης"</string>
     <string name="action_open_external_browser">"Άνοιγμα σε περιηγητή"</string>
-    <string name="voting_length">"Διάρκεια Δημοσκόπησης: %1$d μέρες"</string>
-    <string name="two_options_required">"Μια καλή δημοσκόπηση χρειάζεται τουλάχιστον 2 επιλογές!"</string>
     <string name="no_activity_found_for_external_browser">"Δεν υπάρχει εφαρμογή που μπορεί να χειριστεί την ενέργεια άνοιγμα σε εξωτερική εφαρμογή"</string>
     <string name="settings_require_authentication_to_show_accounts">Απαίτηση Ταυτοποίησης για Εμφάνιση Λογαριασμών</string>
     <string name="settings_custom_font_family_title">"Προσαρμοσμένη Γραμματοσειρά"</string>
@@ -950,14 +939,6 @@
     <string name="unable_to_get_font_file">Αδυναμία απόκτησης της γραμματοσειράς σου</string>
     <string name="unable_to_load_font">"Αδυναμία φόρτωσης προσαρμοσμένης γραμματοσειράς"</string>
     <string name="unable_to_copy_font_file">Αδυναμία αντιγραφής της γραμματοσειράς σου</string>
-    <string name="reddit_gallery_item_caption_hint">"Περιγραφή (έως 180 χαρακτήρες)"</string>
-    <string name="reddit_gallery_item_url_hint">"Url"</string>
-    <string name="option_1_hint">"Επιλογή 1 (Απαιτείται)"</string>
-    <string name="option_2_hint">"Επιλογή 2 (Απαιτείται)"</string>
-    <string name="option_3_hint">"Επιλογή 3"</string>
-    <string name="option_4_hint">"Επιλογή 4"</string>
-    <string name="option_5_hint">"Επιλογή 5"</string>
-    <string name="option_6_hint">"Επιλογή 6"</string>
     <string name="not_a_valid_number">"Μη έγκυρος αριθμός"</string>
     <string name="settings_easier_to_watch_in_full_screen_title">"Ευκολότερο στη θέαση στην Πλήρη Οθόνη"</string>
     <string name="extra_small">"Πολύ Μικρό"</string>

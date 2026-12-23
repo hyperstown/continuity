@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Selecione uma comunidade</string>
     <string name="post_link_activity_label">Postar Link</string>
     <string name="post_image_activity_label">Postar Imagem</string>
-    <string name="post_video_activity_label">Postar Vídeo</string>
     <string name="rules_activity_label">Regras</string>
     <string name="search_community_activity_label">Comunidades</string>
     <string name="edit_post_activity_label">Editar publicação</string>
@@ -133,11 +132,9 @@
     <string name="select_a_community">Por favor, selecione uma comunidade primeiro</string>
     <string name="title_required">O post precisa de um bom título</string>
     <string name="link_required">Ei, onde está o link\?</string>
-    <string name="select_an_image">Por favor, selecione uma imagem primeiro</string>
     <string name="posting">Postando</string>
     <string name="post_failed">Não foi possível postar</string>
     <string name="error_processing_image">Erro ao processar a imagem</string>
-    <string name="error_processing_video">Erro ao processar o vídeo</string>
     <string name="download_started">Download iniciado. Verifique a notificação para ver o progresso.</string>
     <string name="comment_load_more_comments">Carregar mais comentários</string>
     <string name="comment_load_more_comments_failed">Erro no carregamento. Toque para tentar novamente.</string>
@@ -157,7 +154,6 @@
     <string name="select_from_gallery">Selecione uma imagem</string>
     <string name="select_again">Selecione novamente</string>
     <string name="error_getting_image">Erro ao obter imagem</string>
-    <string name="error_getting_video">Erro ao obter vídeo</string>
     <string name="no_camera_available">Nenhum aplicativo de câmera disponível</string>
     <string name="error_creating_temp_file">Erro ao criar arquivo temporário</string>
     <string name="spoiler">Spoiler</string>
@@ -372,8 +368,6 @@
     <string name="elapsed_time_a_year_ago">1 Ano</string>
     <string name="elapsed_time_years_ago">%1$d Anos</string>
     <string name="error_getting_multi_reddit_data">Erro ao obter dados da multicomunidade</string>
-    <string name="error_loading_multi_reddit_list">Não foi possível sincronizar as multicomunidades</string>
-    <string name="error_loading_subscriptions">Não foi possível sincronizar as inscrições</string>
     <string name="share_this_app">Conheça o Continuity, um cliente incrível para o Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Erro ao obter o nome da comunidade</string>
@@ -875,7 +869,6 @@
 \n
 \nAinda deseja ativá-lo\?</string>
     <string name="reply">Responder</string>
-    <string name="post_gallery_activity_label">Postar galeria</string>
     <string name="receive_post_reply_notifications">Receber notificações de respostas nas postagens</string>
     <string name="posting_gallery">Postando galeria</string>
     <string name="label_reddit">Lemmy</string>
@@ -904,7 +897,6 @@
     <string name="get_image_bitmap_failed">Erro ao receber o bitmap da imagem</string>
     <string name="upload_image_failed">Erro ao enviar a imagem</string>
     <string name="search_comments">Procurar Comentários</string>
-    <string name="please_wait_image_is_uploading">Uma imagem ainda está sendo enviada. Por favor, aguarde.</string>
     <string name="settings_post_details_title">Detalhes do post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separar a postagem dos comentários no modo retrato</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separar a postagem dos comentários no modo paisagem</string>
@@ -970,10 +962,7 @@
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Nome de Exibição</string>
-    <string name="post_poll_activity_label">Postagem de enquete</string>
     <string name="action_open_external_browser">Abrir no navegador</string>
-    <string name="voting_length">Duração do voto: %1$d dias</string>
-    <string name="two_options_required">Uma boa enquete pede duas ou mais opções!</string>
     <string name="no_activity_found_for_external_browser">Não há aplicativos aptos a lidar com a ação de abrir em navegador externo</string>
     <string name="settings_require_authentication_to_show_accounts">Exigir autenticação para exibir contas</string>
     <string name="settings_custom_font_family_title">Família da fonte customizada</string>
@@ -994,14 +983,6 @@
     <string name="unable_to_get_font_file">Incapaz de conseguir sua fonte</string>
     <string name="unable_to_load_font">Incapaz de carregar fonte customizada</string>
     <string name="unable_to_copy_font_file">Incapaz de copiar sua fonte</string>
-    <string name="reddit_gallery_item_caption_hint">Legenda (até 180 caracteres)</string>
-    <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="option_1_hint">Opção 1 (exigida)</string>
-    <string name="option_2_hint">Opção 2 (exigida)</string>
-    <string name="option_3_hint">Opção 3</string>
-    <string name="option_4_hint">Opção 4</string>
-    <string name="option_5_hint">Opção 5</string>
-    <string name="option_6_hint">Opção 6</string>
     <string name="not_a_valid_number">N. inválido</string>
     <string name="settings_category_community_and_user_pages_title">Páginas da comunidade e do usuário</string>
     <string name="settings_show_statistics">Mostrar estatísticas</string>

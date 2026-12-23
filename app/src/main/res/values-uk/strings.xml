@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Виберіть спільноту</string>
     <string name="post_link_activity_label">Допис-посилання</string>
     <string name="post_image_activity_label">Зображення</string>
-    <string name="post_video_activity_label">Відеозапис</string>
     <string name="rules_activity_label">Правила</string>
     <string name="search_community_activity_label">Спільноти</string>
     <string name="edit_post_activity_label">Змінити допис</string>
@@ -130,11 +129,9 @@
     <string name="select_a_community">Спочатку оберіть спільноту</string>
     <string name="title_required">Допису треба дати хороший заголовок</string>
     <string name="link_required">Де ж посилання\?</string>
-    <string name="select_an_image">Спочатку оберіть зображення</string>
     <string name="posting">Публікування</string>
     <string name="post_failed">Не вдалося це опублікувати</string>
     <string name="error_processing_image">Помилка обробки зображення</string>
-    <string name="error_processing_video">Помилка обробки відеозапису</string>
     <string name="download_started">Завантаження розпочато. Перевіряйте прогрес у сповіщеннях.</string>
     <string name="comment_load_more_comments">Завантажити більше коментарів</string>
     <string name="comment_load_more_comments_failed">Не вдалося завантажити. Натисніть, щоб повторити.</string>
@@ -154,7 +151,6 @@
     <string name="select_from_gallery">Вибрати картинку</string>
     <string name="select_again">Вибрати ще раз</string>
     <string name="error_getting_image">Помилка отримання зображення</string>
-    <string name="error_getting_video">Помилка отримання відеозапису</string>
     <string name="no_camera_available">Не доступна програма камери</string>
     <string name="error_creating_temp_file">Помилка створення тимчасового файлу</string>
     <string name="spoiler">Спойлер</string>
@@ -369,8 +365,6 @@
     <string name="elapsed_time_a_year_ago">1 рік</string>
     <string name="elapsed_time_years_ago">%1$d років</string>
     <string name="error_getting_multi_reddit_data">Помилка отримання даних мультиспільноти</string>
-    <string name="error_loading_multi_reddit_list">Неможливо синхронізувати мультиспільноти</string>
-    <string name="error_loading_subscriptions">Неможливо синхронізувати підписки</string>
     <string name="share_this_app">Спробуйте Continuity — чудовий клієнт для Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Помилка отримання назви спільноти</string>
@@ -871,7 +865,6 @@
 \n
 \nУсе ще бажаєте ввімкнути це\?</string>
     <string name="reply">Відповісти</string>
-    <string name="post_gallery_activity_label">Допис галереї</string>
     <string name="receive_post_reply_notifications">Отримувати сповіщення про відповіді на дописи</string>
     <string name="posting_gallery">Публікування галереї</string>
     <string name="label_reddit">Lemmy</string>
@@ -900,7 +893,6 @@
     <string name="get_image_bitmap_failed">Неможливо отримати bitmap зображення</string>
     <string name="upload_image_failed">Неможливо надіслати зображення</string>
     <string name="search_comments">Пошук коментарів</string>
-    <string name="please_wait_image_is_uploading">Зображення все ще завантажується. Будь ласка, зачекайте.</string>
     <string name="settings_post_details_title">Відомості дописів</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Відокремлювати дописи і коментарі в портретному режимі</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Відокремлювати дописи і коментарі в альбомному режимі</string>
@@ -965,10 +957,7 @@
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Відображуване ім\'я</string>
-    <string name="post_poll_activity_label">Опитування</string>
     <string name="action_open_external_browser">Відкрити в оглядачі</string>
-    <string name="voting_length">Тривалість голосування: %1$d днів</string>
-    <string name="two_options_required">Хороше опитування потребує два або більше варіантів!</string>
     <string name="no_activity_found_for_external_browser">Нема програми, яка може обробити дію відкривання в зовнішньому оглядачі</string>
     <string name="settings_require_authentication_to_show_accounts">Вимагати автентифікацію, щоб показати облікові записи</string>
     <string name="settings_custom_font_family_title">Власне сімейство шрифтів</string>
@@ -989,14 +978,6 @@
     <string name="unable_to_get_font_file">Не вдалося отримати Ваш шрифт</string>
     <string name="unable_to_load_font">Не вдалося завантажити власний шрифт</string>
     <string name="unable_to_copy_font_file">Не вдалося скопіювати власний шрифт</string>
-    <string name="reddit_gallery_item_caption_hint">Заголовок (не більше 180 знаків)</string>
-    <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="option_1_hint">Варіант 1 (обовʼязково)</string>
-    <string name="option_2_hint">Варіант 2 (обовʼязково)</string>
-    <string name="option_3_hint">Варіант 3</string>
-    <string name="option_4_hint">Варіант 4</string>
-    <string name="option_5_hint">Варіант 5</string>
-    <string name="option_6_hint">Варіант 6</string>
     <string name="not_a_valid_number">Неправильне число</string>
     <string name="comment_count_detail">%1$,d коментарів</string>
     <string name="user_2fa_token">Токен 2FA (якщо є)</string>

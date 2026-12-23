@@ -13,12 +13,8 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.account.AccountDao;
-import eu.toldi.infinityforlemmy.blockedcommunity.BlockedCommunityDao;
-import eu.toldi.infinityforlemmy.blockedcommunity.BlockedCommunityData;
-import eu.toldi.infinityforlemmy.blockedinstances.BlockedInstanceDao;
-import eu.toldi.infinityforlemmy.blockedinstances.BlockedInstanceData;
-import eu.toldi.infinityforlemmy.blockeduser.BlockedUserDao;
-import eu.toldi.infinityforlemmy.blockeduser.BlockedUserData;
+import eu.toldi.infinityforlemmy.blocks.Block;
+import eu.toldi.infinityforlemmy.blocks.BlockDao;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilterDao;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
@@ -41,15 +37,13 @@ import eu.toldi.infinityforlemmy.subreddit.SubredditDao;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditDao;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
-import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserDao;
-import eu.toldi.infinityforlemmy.subscribeduser.SubscribedUserData;
 import eu.toldi.infinityforlemmy.user.UserDao;
 import eu.toldi.infinityforlemmy.user.UserData;
 
 @Database(entities = {Account.class, SubredditData.class, SubscribedSubredditData.class, UserData.class,
-        SubscribedUserData.class, MultiReddit.class, CustomTheme.class, RecentSearchQuery.class,
+        MultiReddit.class, CustomTheme.class, RecentSearchQuery.class,
         ReadPost.class, PostFilter.class, PostFilterUsage.class, AnonymousMultiredditSubreddit.class,
-        BlockedUserData.class, BlockedCommunityData.class, BlockedInstanceData.class, CommentFilter.class, CommentFilterUsage.class}, version = 30)
+        Block.class, CommentFilter.class, CommentFilterUsage.class}, version = 31)
 public abstract class RedditDataRoomDatabase extends RoomDatabase {
 
     public static RedditDataRoomDatabase create(final Context context) {
@@ -62,7 +56,7 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
                         MIGRATION_17_18, MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21,
                         MIGRATION_21_22, MIGRATION_22_23, MIGRATION_23_24, MIGRATION_24_25,
                         MIGRATION_25_26, MIGRATION_26_27, MIGRATION_27_28, MIGRATION_28_29,
-                        MIGRATION_29_30)
+                        MIGRATION_29_30, MIGRATION_30_31)
                 .build();
     }
 
@@ -72,15 +66,9 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
 
     public abstract SubscribedSubredditDao subscribedSubredditDao();
 
-    public abstract BlockedUserDao blockedUserDao();
-
-    public abstract BlockedCommunityDao blockedCommunityDao();
-
-    public abstract BlockedInstanceDao blockedInstanceDao();
+    public abstract BlockDao blockDao();
 
     public abstract UserDao userDao();
-
-    public abstract SubscribedUserDao subscribedUserDao();
 
     public abstract MultiRedditDao multiRedditDao();
 
@@ -468,6 +456,27 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
             database.execSQL("ALTER TABLE blocked_instances ADD COLUMN instance_name TEXT");
             database.execSQL("ALTER TABLE blocked_instances ADD COLUMN icon TEXT");
 
+        }
+    };
+
+    /** One table for everything that is blocked. Following people was a feature of Reddit. */
+    private static final Migration MIGRATION_30_31 = new Migration(30, 31) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE blocks (account_name TEXT NOT NULL, kind TEXT NOT NULL, id INTEGER NOT NULL, "
+                    + "name TEXT, full_name TEXT NOT NULL, icon TEXT, PRIMARY KEY(account_name, kind, id), "
+                    + "FOREIGN KEY(account_name) REFERENCES accounts(username) ON UPDATE NO ACTION ON DELETE CASCADE)");
+            moveBlocks(database, "blocked_communities", "'COMMUNITY'", "name", "qualified_name", "icon");
+            moveBlocks(database, "blocked_users", "'USER'", "name", "qualified_name", "avatar");
+            moveBlocks(database, "blocked_instances", "'INSTANCE'", "instance_name", "domain", "icon");
+            database.execSQL("DROP TABLE subscribed_users");
+        }
+
+        private void moveBlocks(SupportSQLiteDatabase database, String table, String kind, String name, String fullName, String icon) {
+            // The old tables kept the blocks of accounts that were removed.
+            database.execSQL("INSERT INTO blocks SELECT account_name, " + kind + ", id, " + name + ", " + fullName + ", " + icon
+                    + " FROM " + table + " WHERE " + fullName + " IS NOT NULL AND account_name IN (SELECT username FROM accounts)");
+            database.execSQL("DROP TABLE " + table);
         }
     };
 }

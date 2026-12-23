@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy.utils;
 
+import org.json.JSONObject;
+
 /**
  * Created by alex on 2/25/18.
  */
@@ -182,4 +184,14 @@ public class JSONUtils {
     public static final String URLS_KEY = "urls";
     public static final String HD_KEY = "hd";
     public static final String SUGGESTED_SORT_KEY = "suggested_sort";
+
+    /** The text of a field, or nothing when it is missing or null, for which optString() would return "null". */
+    public static String text(JSONObject object, String key) {
+        return text(object, key, "");
+    }
+
+    public static String text(JSONObject object, String key, String otherwise) {
+        String text = object.isNull(key) ? "" : object.optString(key);
+        return text.isEmpty() ? otherwise : text;
+    }
 }

@@ -40,6 +40,7 @@ import eu.toldi.infinityforlemmy.databinding.ActivityAccountSavedThingBinding;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
+import eu.toldi.infinityforlemmy.fragments.ListingFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
@@ -77,9 +78,8 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
     private FragmentManager fragmentManager;
     private SectionsPagerAdapter sectionsPagerAdapter;
     private String mAccessToken;
-    private String mAccountName;
 
-    private String mAccountQualifiedName;
+    private String mAccountName;
     private PostLayoutBottomSheetFragment postLayoutBottomSheetFragment;
     private ActivityAccountSavedThingBinding binding;
     static final String EXTRA_VOTE_FILTER = "vote_filter";
@@ -149,8 +149,7 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
         fragmentManager = getSupportFragmentManager();
 
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
-        mAccountQualifiedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         initializeViewPager();
     }
@@ -287,7 +286,7 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
         markPostAsRead.markPostAsRead(post.getId(), mAccessToken, new MarkPostAsRead.MarkPostAsReadListener() {
             @Override
             public void onMarkPostAsReadSuccess() {
-                InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountQualifiedName, post.getId());
+                InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountName, post.getId());
             }
 
             @Override
@@ -310,20 +309,18 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
                 PostFragment fragment = new PostFragment();
                 Bundle bundle = new Bundle();
                 bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostPagingSource.TYPE_USER);
-                bundle.putString(PostFragment.EXTRA_USER_NAME, mAccountQualifiedName);
+                bundle.putString(PostFragment.EXTRA_USER_NAME, mAccountName);
                 bundle.putString(PostFragment.EXTRA_USER_WHERE, voteFilter == 0 ? PostPagingSource.USER_WHERE_SAVED
                         : voteFilter > 0 ? PostPagingSource.USER_WHERE_UPVOTED : PostPagingSource.USER_WHERE_DOWNVOTED);
                 bundle.putString(PostFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountQualifiedName);
+                bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountName);
                 bundle.putBoolean(PostFragment.EXTRA_DISABLE_READ_POSTS, true);
                 fragment.setArguments(bundle);
                 return fragment;
             }
             CommentsListingFragment fragment = new CommentsListingFragment();
             Bundle bundle = new Bundle();
-            bundle.putString(CommentsListingFragment.EXTRA_USERNAME, mAccountQualifiedName);
-            bundle.putString(CommentsListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-            bundle.putString(CommentsListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
+            bundle.putString(CommentsListingFragment.EXTRA_USERNAME, mAccountName);
             bundle.putBoolean(CommentsListingFragment.EXTRA_ARE_SAVED_COMMENTS, voteFilter == 0);
             bundle.putInt(CommentsListingFragment.EXTRA_VOTE_FILTER, voteFilter);
             fragment.setArguments(bundle);
@@ -352,8 +349,8 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
             Fragment fragment = getCurrentFragment();
             if (fragment instanceof PostFragment) {
                 ((PostFragment) fragment).refresh();
-            } else if (fragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) fragment).refresh();
+            } else if (fragment instanceof ListingFragment) {
+                ((ListingFragment<?>) fragment).refresh();
             }
         }
 
@@ -376,8 +373,8 @@ public class AccountSavedThingActivity extends BaseActivity implements ActivityT
             Fragment fragment = getCurrentFragment();
             if (fragment instanceof PostFragment) {
                 ((PostFragment) fragment).goBackToTop();
-            } else if (fragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) fragment).goBackToTop();
+            } else if (fragment instanceof ListingFragment) {
+                ((ListingFragment<?>) fragment).goBackToTop();
             }
         }
 

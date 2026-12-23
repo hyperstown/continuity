@@ -20,7 +20,7 @@ import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.account.UploadedImage
 import eu.toldi.infinityforlemmy.account.UploadedMediaAPI
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
-import eu.toldi.infinityforlemmy.databinding.ActivityCommunityBrowserBinding
+import eu.toldi.infinityforlemmy.databinding.ActivityUploadedMediaBinding
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import okhttp3.HttpUrl
@@ -38,21 +38,18 @@ class UploadedMediaActivity : BaseActivity() {
     @Inject @field:Named("current_account") lateinit var account: SharedPreferences
     @Inject @field:Named("default") lateinit var prefs: SharedPreferences
     @Inject lateinit var colors: CustomThemeWrapper
-    private lateinit var binding: ActivityCommunityBrowserBinding
+    private lateinit var binding: ActivityUploadedMediaBinding
     private lateinit var model: UploadedMediaModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         (application as Infinity).appComponent.inject(this)
         super.onCreate(savedInstanceState)
-        // The browser layout provides a toolbar, progress bar, status line and list; the filters are not used here.
-        binding = ActivityCommunityBrowserBinding.inflate(layoutInflater)
+        binding = ActivityUploadedMediaBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyEdgeToEdgeInsets(binding.root, binding.toolbar, false)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         setTitle(R.string.uploaded_media)
-        binding.listing.visibility = View.GONE
-        binding.sort.visibility = View.GONE
         applyCustomTheme()
 
         val token = account.getString(SharedPreferencesUtils.ACCESS_TOKEN, null)

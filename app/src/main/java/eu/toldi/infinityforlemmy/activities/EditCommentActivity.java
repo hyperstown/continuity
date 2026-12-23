@@ -42,22 +42,24 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.comment.Comment;
+import eu.toldi.infinityforlemmy.comment.CommentActions;
 import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.UploadImageEnabledActivity;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import eu.toldi.infinityforlemmy.adapters.MarkdownBottomBarRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UploadedImagesBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.dto.EditCommentDTO;
+import eu.toldi.infinityforlemmy.events.CommentChangedEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 import retrofit2.Retrofit;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -272,41 +274,34 @@ public class EditCommentActivity extends BaseActivity implements UploadImageEnab
     }
 
     private void editComment() {
-        if (!isSubmitting) {
-            isSubmitting = true;
-
-            Snackbar.make(coordinatorLayout, R.string.posting, Snackbar.LENGTH_SHORT).show();
-
-            String content = contentEditText.getText().toString();
-
-            retrofit.getRetrofit().create(LemmyAPI.class).commentEdit(new EditCommentDTO(mCommentId, content, null, null, mAccessToken))
-                    .enqueue(new Callback<String>() {
-                        @Override
-                        public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                            isSubmitting = false;
-                            if (response.isSuccessful()) {
-                                Toast.makeText(EditCommentActivity.this, R.string.edit_success, Toast.LENGTH_SHORT).show();
-                                CommentDrafts.delete(EditCommentActivity.this, draftKey);
-
-                                Intent returnIntent = new Intent();
-                                returnIntent.putExtra(EXTRA_EDITED_COMMENT_CONTENT, Utils.modifyMarkdown(content));
-                                returnIntent.putExtra(EXTRA_EDITED_COMMENT_POSITION, getIntent().getExtras().getInt(EXTRA_POSITION));
-                                setResult(RESULT_OK, returnIntent);
-
-                                finish();
-                            } else {
-                                Snackbar.make(coordinatorLayout, R.string.post_failed, Snackbar.LENGTH_SHORT).show();
-                            }
-                        }
-
-                        @Override
-                        public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                            isSubmitting = false;
-                            Snackbar.make(coordinatorLayout, R.string.post_failed, Snackbar.LENGTH_SHORT).show();
-                        }
-                    });
-
+        if (isSubmitting) {
+            return;
         }
+        isSubmitting = true;
+        Snackbar.make(coordinatorLayout, R.string.posting, Snackbar.LENGTH_SHORT).show();
+
+        String content = contentEditText.getText().toString();
+        ApiCall.start(retrofit.getRetrofit().create(LemmyAPI.class).commentEdit(new EditCommentDTO(mCommentId, content, null, null, mAccessToken)),
+                CommentActions::readAnswer, new ApiCall.Listener<>() {
+                    @Override
+                    public void onSuccess(Comment comment) {
+                        Toast.makeText(getApplicationContext(), R.string.edit_success, Toast.LENGTH_SHORT).show();
+                        CommentDrafts.delete(EditCommentActivity.this, draftKey);
+                        EventBus.getDefault().post(new CommentChangedEvent(comment));
+
+                        setResult(RESULT_OK, new Intent()
+                                .putExtra(EXTRA_EDITED_COMMENT_CONTENT, comment.getCommentMarkdown())
+                                .putExtra(EXTRA_EDITED_COMMENT_POSITION, getIntent().getIntExtra(EXTRA_POSITION, 0)));
+                        finish();
+                    }
+
+                    @Override
+                    public void onFailure(LoadFailure failure) {
+                        isSubmitting = false;
+                        Snackbar.make(coordinatorLayout, getString(R.string.post_failed) + "\n"
+                                + failure.describe(EditCommentActivity.this), Snackbar.LENGTH_LONG).show();
+                    }
+                });
     }
 
     private void promptAlertDialog(int titleResId, int messageResId) {

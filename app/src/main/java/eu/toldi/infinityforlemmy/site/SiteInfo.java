@@ -8,6 +8,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
+import eu.toldi.infinityforlemmy.user.MyUserInfo;
+import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 public class SiteInfo {
@@ -26,7 +28,9 @@ public class SiteInfo {
 
     SiteStatistics siteStatistics;
 
-    public SiteInfo(int id, String name, String version, String sidebar, String description, boolean enable_downvotes, boolean enable_nsfw, boolean community_creation_admin_only, List<BasicUserInfo> admins, SiteStatistics siteStatistics) {
+    private final MyUserInfo user;
+
+    public SiteInfo(int id, String name, String version, String sidebar, String description, boolean enable_downvotes, boolean enable_nsfw, boolean community_creation_admin_only, List<BasicUserInfo> admins, SiteStatistics siteStatistics, MyUserInfo user) {
         this.id = id;
         this.name = name;
         this.version = version;
@@ -37,6 +41,12 @@ public class SiteInfo {
         this.community_creation_admin_only = community_creation_admin_only;
         this.admins = admins;
         this.siteStatistics = siteStatistics;
+        this.user = user;
+    }
+
+    /** Who asked, or null when signed out. */
+    public MyUserInfo getUser() {
+        return user;
     }
 
     public int getId() {
@@ -98,18 +108,13 @@ public class SiteInfo {
 
         int id = site.getInt("id");
         String name = site.getString("name");
-        String sidebar = null;
-        if (site.has("sidebar"))
-            sidebar = site.getString("sidebar");
+        String sidebar = JSONUtils.text(site, "sidebar", null);
         String version = siteInfo.getString("version");
+        String description = JSONUtils.text(site, "description", null);
 
-        String description = null;
-        if (site.has("description"))
-            description = site.getString("description");
-
-        boolean enable_downvotes = localSite.getBoolean("enable_downvotes");
-        boolean enable_nsfw = localSite.getBoolean("enable_nsfw");
-        boolean community_creation_admin_only = localSite.getBoolean("community_creation_admin_only");
+        boolean enable_downvotes = localSite.optBoolean("enable_downvotes", true);
+        boolean enable_nsfw = localSite.optBoolean("enable_nsfw");
+        boolean community_creation_admin_only = localSite.optBoolean("community_creation_admin_only");
 
         JSONObject counts = siteView.getJSONObject("counts");
         List<BasicUserInfo> admins = new ArrayList<>();
@@ -118,12 +123,14 @@ public class SiteInfo {
             for (int i = 0; i < adminsJson.length(); i++) {
                 JSONObject adminJson = adminsJson.getJSONObject(i).getJSONObject("person");
                 admins.add(new BasicUserInfo(adminJson.getInt("id"), adminJson.getString("name"),
-                        LemmyUtils.actorID2FullName(adminJson.getString("actor_id")), adminJson.optString("avatar", ""),
-                        adminJson.optString("display_name", adminJson.getString("name")))
+                        LemmyUtils.fullName(adminJson.getString("name"), adminJson.getString("actor_id")),
+                        JSONUtils.text(adminJson, "avatar"),
+                        JSONUtils.text(adminJson, "display_name", adminJson.getString("name")))
                 );
             }
         }
 
-        return new SiteInfo(id, name, version, sidebar, description, enable_downvotes, enable_nsfw, community_creation_admin_only, admins, SiteStatistics.parseSiteStatistics(counts));
+        return new SiteInfo(id, name, version, sidebar, description, enable_downvotes, enable_nsfw, community_creation_admin_only, admins, SiteStatistics.parseSiteStatistics(counts),
+                MyUserInfo.parse(siteInfo.optJSONObject("my_user")));
     }
 }

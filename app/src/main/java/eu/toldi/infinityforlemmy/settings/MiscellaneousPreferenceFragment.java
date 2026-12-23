@@ -22,6 +22,7 @@ import eu.toldi.infinityforlemmy.events.ChangePostFeedMaxResolutionEvent;
 import eu.toldi.infinityforlemmy.events.ChangeSavePostFeedScrolledPositionEvent;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
 import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmentCompat {
@@ -74,20 +75,14 @@ public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmen
 
         if (anonymousAccountInstance != null) {
             anonymousAccountInstance.setOnPreferenceChangeListener((preference, newValue) -> {
-                String url = (String) newValue;
-                if (url == null || url.equals("")) {
-                    Toast.makeText(activity, R.string.url_cannot_be_null_or_empty, Toast.LENGTH_SHORT).show();
-                    return false;
-
+                String instance = LemmyUtils.instanceUrl((String) newValue);
+                if (instance == null) {
+                    Toast.makeText(activity, R.string.invalid_instance_address, Toast.LENGTH_LONG).show();
+                } else {
+                    // Keeps the complete address instead of what was typed. The home screen notices the change.
+                    anonymousAccountInstance.setText(instance);
                 }
-
-                if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                    Toast.makeText(activity, "The url has to start with https:// or http://", Toast.LENGTH_SHORT).show();
-                    return false;
-                }
-
-                EventBus.getDefault().post(new RecreateActivityEvent());
-                return true;
+                return false;
             });
         }
 

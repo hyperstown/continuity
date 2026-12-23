@@ -14,11 +14,10 @@ import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 
 public class ShortcutManager {
     private static ShortcutInfoCompat getInfo(Context context, @NonNull String subreddit, @NonNull Bitmap icon) {
-        final Intent shortcut = new Intent(context, ViewSubredditDetailActivity.class);
+        final Intent shortcut = ViewSubredditDetailActivity.intent(context, subreddit);
         shortcut.setPackage(context.getPackageName());
         shortcut.setAction(Intent.ACTION_MAIN);
         shortcut.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        shortcut.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, subreddit);
 
         String shortcutId = BuildConfig.APPLICATION_ID + ".shortcut." + subreddit;
         String subredditName = subreddit;

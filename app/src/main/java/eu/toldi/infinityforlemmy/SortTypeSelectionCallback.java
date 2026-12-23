@@ -5,5 +5,4 @@ public interface SortTypeSelectionCallback {
 
     default void sortTypeSelected(String sortType){}
 
-    default void searchUserAndSubredditSortTypeSelected(SortType sortType, int fragmentPosition){}
 }

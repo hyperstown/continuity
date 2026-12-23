@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.activities;
 
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,11 +22,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.transition.AutoTransition;
 import androidx.transition.TransitionManager;
 
-import com.evernote.android.state.State;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.snackbar.Snackbar;
-
-
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -142,10 +138,7 @@ public class ViewPrivateMessagesActivity extends BaseActivity implements Activit
         setSupportActionBar(mToolbar);
         setTitle(peer);
         mToolbar.setOnClickListener(v -> {
-            Intent profile = new Intent(this, ViewUserDetailActivity.class);
-            profile.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, peer.split("@", 2)[0]);
-            profile.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, peer);
-            startActivity(profile);
+            startActivity(ViewUserDetailActivity.intent(this, peer));
         });
 
         mLinearLayoutManager = new LinearLayoutManagerBugFixed(this);
@@ -155,7 +148,7 @@ public class ViewPrivateMessagesActivity extends BaseActivity implements Activit
                 this, mSharedPreferences, getResources().getConfiguration().locale, account, mCustomThemeWrapper);
         mRecyclerView.setAdapter(adapter);
 
-        PrivateMessageViewModel model = new ViewModelProvider(this, new PrivateMessageViewModel.Factory(api, account, peerId))
+        PrivateMessageViewModel model = new ViewModelProvider(this, new PrivateMessageViewModel.Factory(api, account, peerId, () -> false))
                 .get(PrivateMessageViewModel.class);
         android.widget.Button more = findViewById(R.id.private_message_history);
         more.setTextColor(mCustomThemeWrapper.getColorAccent());

@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Выберите сообщество</string>
     <string name="post_link_activity_label">Пост со ссылкой</string>
     <string name="post_image_activity_label">Пост с изображением</string>
-    <string name="post_video_activity_label">Пост с видео</string>
     <string name="rules_activity_label">Правила</string>
     <string name="search_community_activity_label">Сообщества</string>
     <string name="edit_post_activity_label">Изменить пост</string>
@@ -134,11 +133,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Требуется заголовок поста</string>
     <string name="link_required">А где ссылка\?</string>
-    <string name="select_an_image">Пожалуйста, сначала выберите изображение</string>
     <string name="posting">Публикация</string>
     <string name="post_failed">Невозможно опубликовать пост</string>
     <string name="error_processing_image">Ошибка при обработке изображения</string>
-    <string name="error_processing_video">Ошибка при обработке видео</string>
     <string name="download_started">Загрузка началась. Проверьте уведомления для отслеживания прогресса.</string>
     <string name="comment_load_more_comments">Загрузить больше комментариев</string>
     <string name="comment_load_more_comments_failed">Загрузка не удалась. Нажмите для повторной загрузки.</string>
@@ -158,7 +155,6 @@
     <string name="select_from_gallery">Выберите изображение</string>
     <string name="select_again">Выбрать снова</string>
     <string name="error_getting_image">Невозможно получить изображение</string>
-    <string name="error_getting_video">Невозможно получить видео</string>
     <string name="no_camera_available">Нет доступных приложений камеры</string>
     <string name="error_creating_temp_file">Невозможно создать временный файл</string>
     <string name="spoiler">Спойлер</string>
@@ -378,8 +374,6 @@
     <string name="elapsed_time_a_year_ago">1 год</string>
     <string name="elapsed_time_years_ago">%1$d лет</string>
     <string name="error_getting_multi_reddit_data">Ошибка при получении данных о мультисообществе</string>
-    <string name="error_loading_multi_reddit_list">Невозможно синхронизировать мультисообщества</string>
-    <string name="error_loading_subscriptions">Невозможно синхронизировать подписки</string>
     <string name="share_this_app">Попробуйте Continuity - отличный клиент для Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Ошибка при получении названия сообщества</string>
@@ -882,7 +876,6 @@
 \n
 \nВсё ещё хотите включить его\?</string>
     <string name="reply">Ответ</string>
-    <string name="post_gallery_activity_label">Пост в галерее</string>
     <string name="receive_post_reply_notifications">Получать уведомления об ответах на пост</string>
     <string name="posting_gallery">Галерея постов</string>
     <string name="label_reddit">Lemmy</string>
@@ -911,7 +904,6 @@
     <string name="get_image_bitmap_failed">Невозможно получить растровое изображение</string>
     <string name="upload_image_failed">Невозможно загрузить изображение</string>
     <string name="search_comments">Поиск комментариев</string>
-    <string name="please_wait_image_is_uploading">Изображение загружается, подождите.</string>
     <string name="settings_post_details_title">Детали поста</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Разделять пост и комментарии в портретном режиме</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Разделять пост и комментарии в альбомном режиме</string>
@@ -976,10 +968,7 @@
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Отображаемое имя</string>
-    <string name="post_poll_activity_label">Пост с опросом</string>
     <string name="action_open_external_browser">Открыть в браузере</string>
-    <string name="voting_length">Продолжительность голосования: %1$d дней</string>
-    <string name="two_options_required">Хороший опрос требует двух или более вариантов!</string>
     <string name="no_activity_found_for_external_browser">Нет приложения, способного обработать \"Открыть в внешнем приложении\"</string>
     <string name="settings_require_authentication_to_show_accounts">Для отображения аккаунтов необходима аутентификация</string>
     <string name="settings_custom_font_family_title">Пользовательское семейство шрифтов</string>
@@ -1000,14 +989,6 @@
     <string name="unable_to_get_font_file">Невозможно получить ваш шрифт</string>
     <string name="unable_to_load_font">Невозможно загрузить ваш шрифт</string>
     <string name="unable_to_copy_font_file">Невозможно скопировать ваш шрифт</string>
-    <string name="reddit_gallery_item_caption_hint">Подпись (не более 180 символов)</string>
-    <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="option_1_hint">Вариант 1 (обязательно)</string>
-    <string name="option_2_hint">Вариант 2 (обязательно)</string>
-    <string name="option_3_hint">Вариант 3</string>
-    <string name="option_4_hint">Вариант 4</string>
-    <string name="option_5_hint">Вариант 5</string>
-    <string name="option_6_hint">Вариант 6</string>
     <string name="not_a_valid_number">Неправильное число</string>
     <string name="extra_small">Очень маленький</string>
     <string name="invalid_link">Неправильная ссылка</string>

@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Válassz egy közösséget</string>
     <string name="post_link_activity_label">Link bejegyzés</string>
     <string name="post_image_activity_label">Kép bejegyzés</string>
-    <string name="post_video_activity_label">Videó bejegyzés</string>
     <string name="rules_activity_label">Szabályok</string>
     <string name="search_community_activity_label">Közösségek</string>
     <string name="edit_post_activity_label">Bejegyzés szerkesztése</string>
@@ -125,11 +124,9 @@
     <!-- Fuzzy -->
     <string name="title_required">A posztnak szüksége van egy jó címre</string>
     <string name="link_required">Hé! Hol a link\?</string>
-    <string name="select_an_image">Kérlek előbb válassz egy képet</string>
     <string name="posting">Posztolás</string>
     <string name="post_failed">Nem sikerült posztolni</string>
     <string name="error_processing_image">Hiba a kép feldolgozása közben</string>
-    <string name="error_processing_video">Hiba a videó feldolgozása közben</string>
     <string name="download_started">Letöltés elkezdődött. Tekintsd meg az értesítést az folyamat értékéhez.</string>
     <string name="comment_load_more_comments">Tölts be több kommentet</string>
     <string name="comment_load_more_comments_failed">Betöltés sikertelen. Koppints az újraprbálkozáshoz.</string>
@@ -149,7 +146,6 @@
     <string name="select_from_gallery">Válassz egy képet</string>
     <string name="select_again">Válassz mégegyszer</string>
     <string name="error_getting_image">Hiba a kép megszerzésekor</string>
-    <string name="error_getting_video">Hiba a videó megszerzésekor</string>
     <string name="no_camera_available">Nincs rendelkezésre álló kamera app</string>
     <string name="error_creating_temp_file">Hiba temp fájl létrehozása közben</string>
     <string name="spoiler">Spoiler</string>
@@ -372,8 +368,6 @@
     <string name="elapsed_time_a_year_ago">1 év</string>
     <string name="elapsed_time_years_ago">%1$d év</string>
     <string name="error_getting_multi_reddit_data">Hiba multireddit adatok megszerzésekor</string>
-    <string name="error_loading_multi_reddit_list">Nem lehet szinkronizálni a multiredditeket</string>
-    <string name="error_loading_subscriptions">Nem lehet szinkronizálni a feliratkozásokat</string>
     <string name="share_this_app">Nézz rá a Continuityre, ami egy remek Lemmy kliens!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Hiba a közösség nevének megszerzésekor</string>
@@ -841,11 +835,9 @@
     <string name="label_reddit">Lemmy</string>
     <string name="about">Az appról</string>
     <string name="settings_open_navigation_drawer">Navigációs fiók megnyitása</string>
-    <string name="post_gallery_activity_label">Galéria Poszt</string>
     <string name="action_block_user">Felhasználó tiltása</string>
     <string name="action_open_external_browser">Megnyitás böngészőben</string>
     <string name="action_delete_logs">Logok törlése</string>
-    <string name="post_poll_activity_label">Szavazás Poszt</string>
     <string name="action_create_github_issue">GitHub hibajegy létrehozása</string>
     <string name="action_playback_speed">Lejátszási sebesség</string>
     <string name="action_more_options">További műveletek</string>
@@ -941,8 +933,6 @@
     <string name="comment_count_detail">%1$,d Komment</string>
     <string name="settings_video_player_automatic_landscape_orientation">Döntött képernyőre váltás a videólejátszóban automatikusan</string>
     <string name="settings_secure_mode_summary">Képernyőfotók és videofelvételek tiltása. Nincs előnézet a legutóbbi alkalmazások képernyőjén.</string>
-    <string name="voting_length">Szabazás hossza: %1$d nap</string>
-    <string name="two_options_required">A jó szavazáshoz legalább két opció kell!</string>
     <string name="settings_require_authentication_to_show_accounts">Hitelesítés megkövetelése a fiókok megjelenítéséhez</string>
     <string name="settings_default_playback_speed_title">Alapértelmezett lejátszási sebesség</string>
     <string name="active_users_number_detail">%1$,d Aktív felhasználó</string>

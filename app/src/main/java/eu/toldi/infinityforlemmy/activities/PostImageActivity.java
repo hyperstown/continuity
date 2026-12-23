@@ -64,6 +64,8 @@ import eu.toldi.infinityforlemmy.UploadImageEnabledActivity;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.adapters.MarkdownBottomBarRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.asynctasks.LoadSubredditIcon;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
@@ -71,7 +73,6 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.UploadedImagesBottomSheetF
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.events.SubmitImagePostEvent;
-import eu.toldi.infinityforlemmy.events.SubmitVideoOrGifPostEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.post.PostLanguageChooser;
 import eu.toldi.infinityforlemmy.services.SubmitPostService;
@@ -278,7 +279,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
         resources = getResources();
 
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         if (savedInstanceState != null) {
             selectedAccount = savedInstanceState.getParcelable(SELECTED_ACCOUNT_STATE);
@@ -336,22 +337,20 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
             if (getIntent().hasExtra(EXTRA_SUBREDDIT_NAME)) {
                 loadSubredditIconSuccessful = false;
                 subredditName = getIntent().getStringExtra(EXTRA_SUBREDDIT_NAME);
-                FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), subredditName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
+                FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), subredditName, mAccessToken, new ApiCall.Listener<>() {
                     @Override
-                    public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                        {
-                            communityData = new SubscribedSubredditData(subredditData);
-                            subredditName = communityData.getName();
-                            subredditIsUser = false;
-                            subredditSelected = true;
-                            subredditNameTextView.setTextColor(primaryTextColor);
-                            subredditNameTextView.setText(subredditName);
-                            loadSubredditIcon();
-                        }
+                    public void onSuccess(SubredditData subredditData) {
+                        communityData = new SubscribedSubredditData(subredditData);
+                        subredditName = communityData.getQualified_name();
+                        subredditIsUser = false;
+                        subredditSelected = true;
+                        subredditNameTextView.setTextColor(primaryTextColor);
+                        subredditNameTextView.setText(subredditName);
+                        loadSubredditIcon();
                     }
 
                     @Override
-                    public void onFetchSubredditDataFail(boolean isQuarantined) {
+                    public void onFailure(LoadFailure failure) {
                         finish();
                     }
                 });
@@ -725,7 +724,7 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
         if (requestCode == SUBREDDIT_SELECTION_REQUEST_CODE) {
             if (resultCode == RESULT_OK) {
                 communityData = data.getExtras().getParcelable(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA);
-                subredditName = communityData.getName();
+                subredditName = communityData.getQualified_name();
                 iconUrl = communityData.getIconUrl();
                 subredditSelected = true;
                 subredditIsUser = false;
@@ -810,31 +809,6 @@ public class PostImageActivity extends BaseActivity implements FlairBottomSheetF
             } else {
                 Snackbar.make(coordinatorLayout, submitImagePostEvent.errorMessage.substring(0, 1).toUpperCase()
                         + submitImagePostEvent.errorMessage.substring(1), Snackbar.LENGTH_SHORT).show();
-            }
-        }
-    }
-
-    @Subscribe
-    public void onSubmitGifPostEvent(SubmitVideoOrGifPostEvent submitVideoOrGifPostEvent) {
-        isPosting = false;
-        mPostingSnackbar.dismiss();
-        mMemu.findItem(R.id.action_send_post_image_activity).setEnabled(true);
-        mMemu.findItem(R.id.action_send_post_image_activity).getIcon().setAlpha(255);
-
-        if (submitVideoOrGifPostEvent.postSuccess) {
-            Intent intent = new Intent(this, ViewUserDetailActivity.class);
-            intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY,
-                    mAccountName);
-            startActivity(intent);
-            finish();
-        } else if (submitVideoOrGifPostEvent.errorProcessingVideoOrGif) {
-            Snackbar.make(coordinatorLayout, R.string.error_processing_image, Snackbar.LENGTH_SHORT).show();
-        } else {
-            if (submitVideoOrGifPostEvent.errorMessage == null || submitVideoOrGifPostEvent.errorMessage.equals("")) {
-                Snackbar.make(coordinatorLayout, R.string.post_failed, Snackbar.LENGTH_SHORT).show();
-            } else {
-                Snackbar.make(coordinatorLayout, submitVideoOrGifPostEvent.errorMessage.substring(0, 1).toUpperCase()
-                        + submitVideoOrGifPostEvent.errorMessage.substring(1), Snackbar.LENGTH_SHORT).show();
             }
         }
     }

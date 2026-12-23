@@ -59,6 +59,7 @@ open class LemmyFormModel : ViewModel() {
 
         private val ERRORS = mapOf(
             "incorrect_login" to R.string.account_settings_wrong_password,
+            "not_logged_in" to R.string.sign_in_again,
             "incorrect_totp_token" to R.string.account_settings_wrong_code,
             "email_already_exists" to R.string.account_settings_email_taken,
             "email_required" to R.string.account_settings_email_required,
@@ -74,6 +75,8 @@ open class LemmyFormModel : ViewModel() {
             "couldnt_find_person" to R.string.community_editor_person_not_found,
             "couldnt_find_object" to R.string.community_editor_person_not_found,
             "banned_from_community" to R.string.community_editor_banned,
+            "cant_block_admin" to R.string.cannot_block_admin,
+            "cant_block_local_instance" to R.string.cannot_block_own_instance,
         )
 
         /** Text for [message] in the user's language. */

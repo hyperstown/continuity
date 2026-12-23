@@ -27,8 +27,10 @@ import java.util.concurrent.Executor;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 import pl.droidsonroids.gif.GifImageView;
@@ -38,20 +40,18 @@ public class HeaderSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
     private CustomThemeWrapper customThemeWrapper;
     private Resources resources;
     private RequestManager glide;
-    private String accountName;
-    private String accountQualifiedName;
+    private final String accountName;
+    private String displayName;
     private String profileImageUrl;
     private String bannerImageUrl;
-    private int karma;
     private boolean requireAuthToAccountSection;
     private boolean showAvatarOnTheRightInTheNavigationDrawer;
-    private boolean isLoggedIn;
+    private final boolean isLoggedIn;
     private boolean isInMainPage = true;
     private PageToggle pageToggle;
-    private boolean hideKarma;
 
     public HeaderSectionRecyclerViewAdapter(BaseActivity baseActivity, CustomThemeWrapper customThemeWrapper,
-                                            RequestManager glide, String accountName, String accountQualifiedName,
+                                            RequestManager glide, String accountName,
                                             SharedPreferences sharedPreferences,
                                             SharedPreferences navigationDrawerSharedPreferences,
                                             SharedPreferences securitySharedPreferences,
@@ -62,12 +62,12 @@ public class HeaderSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
         this.glide = glide;
         this.accountName = accountName;
         isLoggedIn = accountName != null;
+        // The accounts table knows the name the account shows; until it answers, the first part of the full name does.
+        displayName = isLoggedIn ? LemmyUtils.splitFullName(accountName)[0] : null;
         this.pageToggle = pageToggle;
-        this.accountQualifiedName = accountQualifiedName;
         requireAuthToAccountSection = securitySharedPreferences.getBoolean(SharedPreferencesUtils.REQUIRE_AUTHENTICATION_TO_GO_TO_ACCOUNT_SECTION_IN_NAVIGATION_DRAWER, false);
         showAvatarOnTheRightInTheNavigationDrawer = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT, false);
         showAvatarOnTheRightInTheNavigationDrawer = navigationDrawerSharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT, false);
-        this.hideKarma = true;
     }
 
     @NonNull
@@ -90,10 +90,10 @@ public class HeaderSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
             if (isLoggedIn) {
 
                 ((NavHeaderViewHolder) holder).karmaTextView.setVisibility(View.VISIBLE);
-                ((NavHeaderViewHolder) holder).karmaTextView.setText(accountQualifiedName);
+                ((NavHeaderViewHolder) holder).karmaTextView.setText(accountName);
                 ((NavHeaderViewHolder) holder).accountNameTextView.setTranslationY(0);
 
-                ((NavHeaderViewHolder) holder).accountNameTextView.setText(accountName);
+                ((NavHeaderViewHolder) holder).accountNameTextView.setText(displayName);
                 if (profileImageUrl != null && !profileImageUrl.equals("")) {
                     glide.load(profileImageUrl)
                             .apply(RequestOptions.bitmapTransform(new RoundedCornersTransformation(144, 0)))
@@ -181,9 +181,12 @@ public class HeaderSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
         }
     }
 
-    public void updateAccountInfo(String profileImageUrl, String bannerImageUrl) {
-        this.profileImageUrl = profileImageUrl;
-        this.bannerImageUrl = bannerImageUrl;
+    public void updateAccountInfo(Account account) {
+        if (account.getDisplay_name() != null && !account.getDisplay_name().isEmpty()) {
+            displayName = account.getDisplay_name();
+        }
+        profileImageUrl = account.getProfileImageUrl();
+        bannerImageUrl = account.getBannerImageUrl();
         notifyItemChanged(0);
     }
 
@@ -193,11 +196,6 @@ public class HeaderSectionRecyclerViewAdapter extends RecyclerView.Adapter<Recyc
 
     public void setShowAvatarOnTheRightInTheNavigationDrawer(boolean showAvatarOnTheRightInTheNavigationDrawer) {
         this.showAvatarOnTheRightInTheNavigationDrawer = showAvatarOnTheRightInTheNavigationDrawer;
-    }
-
-    public void setHideKarma(boolean hideKarma) {
-        this.hideKarma = hideKarma;
-        notifyItemChanged(0);
     }
 
     class NavHeaderViewHolder extends RecyclerView.ViewHolder {

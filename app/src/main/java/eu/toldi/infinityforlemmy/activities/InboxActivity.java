@@ -50,7 +50,6 @@ import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
 import eu.toldi.infinityforlemmy.fragments.PrivateMessageFragment;
-import eu.toldi.infinityforlemmy.message.FetchMessage;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -290,6 +289,8 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.inbox_activity, menu);
+        menu.findItem(R.id.action_unread_only_inbox_activity)
+                .setChecked(mSharedPreferences.getBoolean(SharedPreferencesUtils.INBOX_UNREAD_ONLY, false));
         applyMenuItemTheme(menu);
         return true;
     }
@@ -299,6 +300,14 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
         if (item.getItemId() == R.id.open_moderation) {
             Intent moderation = new Intent(this, ModerationActivity.class);
             startActivity(moderation);
+            return true;
+        }
+        if (item.getItemId() == R.id.action_unread_only_inbox_activity) {
+            item.setChecked(!item.isChecked());
+            mSharedPreferences.edit().putBoolean(SharedPreferencesUtils.INBOX_UNREAD_ONLY, item.isChecked()).apply();
+            if (sectionsPagerAdapter != null) {
+                sectionsPagerAdapter.refreshAll();
+            }
             return true;
         }
         if (item.getItemId() == R.id.action_refresh_inbox_activity) {
@@ -313,7 +322,7 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
                     public void readSuccess() {
                         Toast.makeText(InboxActivity.this, R.string.read_all_messages_success, Toast.LENGTH_SHORT).show();
                         if (sectionsPagerAdapter != null) {
-                            sectionsPagerAdapter.readAllMessages();
+                            sectionsPagerAdapter.refreshAll();
                         }
                         SharedPreferencesUtils.changeInboxCount(mCurrentAccountSharedPreferences, 0);
                         EventBus.getDefault().post(new ChangeInboxCountEvent(0));
@@ -408,7 +417,7 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
             else if (fragment instanceof PrivateMessageFragment) ((PrivateMessageFragment) fragment).goBackToTop();
         }
 
-        void readAllMessages() {
+        void refreshAll() {
             for (Fragment fragment : fragmentManager.getFragments()) {
                 if (!fragment.isAdded() || fragment.getView() == null) continue;
                 if (fragment instanceof InboxFragment) ((InboxFragment) fragment).refresh();
@@ -419,20 +428,12 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
         @NonNull
         @Override
         public Fragment createFragment(int position) {
+            if (position == TAB_MESSAGES) {
+                return new PrivateMessageFragment();
+            }
             Fragment fragment = new InboxFragment();
             Bundle bundle = new Bundle();
-            bundle.putString(InboxFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-            switch (position) {
-                case 0:
-                    bundle.putString(InboxFragment.EXTRA_MESSAGE_WHERE, FetchMessage.WHERE_REPLIES);
-                    break;
-                case 1:
-                    bundle.putString(InboxFragment.EXTRA_MESSAGE_WHERE, FetchMessage.WHERE_MENTIONS);
-                    break;
-                case 2:
-                    fragment = new PrivateMessageFragment();
-                    break;
-            }
+            bundle.putBoolean(InboxFragment.EXTRA_MENTIONS, position == TAB_MENTIONS);
             fragment.setArguments(bundle);
             return fragment;
         }

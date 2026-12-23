@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.utils;
 
 import android.app.Activity;
-import android.content.ContentResolver;
 import android.content.Context;
 import android.database.Cursor;
 import android.graphics.Typeface;
@@ -23,6 +22,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -34,6 +34,9 @@ import androidx.core.text.HtmlCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.RequestBuilder;
+import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputLayout;
@@ -57,6 +60,7 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import io.noties.markwon.core.spans.CustomTypefaceSpan;
+import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 
 public final class Utils {
     public static final int NETWORK_TYPE_OTHER = -1;
@@ -319,6 +323,17 @@ public final class Utils {
         }
 
         return false;
+    }
+
+    /** Shows the round icon of a community or a person, or the default icon if there is none. */
+    public static void showIcon(ImageView view, @Nullable String url) {
+        RequestOptions round = RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0));
+        RequestBuilder<Drawable> defaultIcon = Glide.with(view).load(R.drawable.subreddit_default_icon).apply(round);
+        if (url == null || url.isEmpty()) {
+            defaultIcon.into(view);
+        } else {
+            Glide.with(view).load(url).apply(round).error(defaultIcon).into(view);
+        }
     }
 
     public static void displaySortTypeInToolbar(SortType sortType, Toolbar toolbar) {

@@ -12,7 +12,6 @@ import android.os.IBinder;
 import android.os.Looper;
 import android.os.Message;
 import android.os.Process;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -20,16 +19,10 @@ import androidx.core.app.NotificationChannelCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 
-
 import org.greenrobot.eventbus.EventBus;
-import org.json.JSONArray;
 import org.json.JSONException;
-import org.json.JSONObject;
 
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.util.Random;
 import java.util.concurrent.Executor;
 
@@ -42,21 +35,16 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.account.Account;
-import eu.toldi.infinityforlemmy.apis.RedditAPI;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.events.SubmitCrosspostEvent;
-import eu.toldi.infinityforlemmy.events.SubmitGalleryPostEvent;
 import eu.toldi.infinityforlemmy.events.SubmitImagePostEvent;
-import eu.toldi.infinityforlemmy.events.SubmitPollPostEvent;
 import eu.toldi.infinityforlemmy.events.SubmitTextOrLinkPostEvent;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.SubmitPost;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
-import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyMediaUploader;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
-import retrofit2.Response;
 import retrofit2.Retrofit;
 
 public class SubmitPostService extends Service {
@@ -67,8 +55,6 @@ public class SubmitPostService extends Service {
     public static final String EXTRA_ALT_TEXT = "alt_text";
 
     public static final String EXTRA_URL = "EU";
-    public static final String EXTRA_REDDIT_GALLERY_PAYLOAD = "ERGP";
-    public static final String EXTRA_POLL_PAYLOAD = "EPP";
     public static final String EXTRA_KIND = "EK";
     public static final String EXTRA_FLAIR = "EF";
     public static final String EXTRA_IS_SPOILER = "EIS";
@@ -80,8 +66,6 @@ public class SubmitPostService extends Service {
     public static final int EXTRA_POST_TEXT_OR_LINK = 0;
     public static final int EXTRA_POST_TYPE_IMAGE = 1;
     public static final int EXTRA_POST_TYPE_VIDEO = 2;
-    public static final int EXTRA_POST_TYPE_GALLERY = 3;
-    public static final int EXTRA_POST_TYPE_POLL = 4;
     public static final int EXTRA_POST_TYPE_CROSSPOST = 5;
 
     private static final String EXTRA_MEDIA_URI = "EU";
@@ -89,12 +73,6 @@ public class SubmitPostService extends Service {
     @Named("no_oauth")
     RetrofitHolder mRetrofit;
 
-    @Inject
-    @Named("upload_media")
-    Retrofit mUploadMediaRetrofit;
-    @Inject
-    @Named("upload_video")
-    Retrofit mUploadVideoRetrofit;
     @Inject
     RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
@@ -147,14 +125,10 @@ public class SubmitPostService extends Service {
             } else if (postType == EXTRA_POST_TYPE_CROSSPOST) {
                 submitCrosspost(mExecutor, handler, mRetrofit.getRetrofit(), account, subredditName, title, body,
                         url, isSpoiler, isNSFW, receivePostReplyNotifications, languageId);
-            } else if (postType == EXTRA_POST_TYPE_IMAGE || postType == EXTRA_POST_TYPE_VIDEO) {
+            } else {
                 Uri mediaUri = Uri.parse(bundle.getString(EXTRA_MEDIA_URI));
                 submitMediaPost(account, mediaUri, subredditName, title, body, bundle.getString(EXTRA_ALT_TEXT),
                         isNSFW, postType == EXTRA_POST_TYPE_VIDEO, languageId);
-            } else if (postType == EXTRA_POST_TYPE_GALLERY) {
-                submitGalleryPost(mRetrofit.getRetrofit(), account, bundle.getString(EXTRA_REDDIT_GALLERY_PAYLOAD));
-            } else {
-                submitPollPost(mRetrofit.getRetrofit(), account, bundle.getString(EXTRA_POLL_PAYLOAD));
             }
         }
     }
@@ -198,11 +172,9 @@ public class SubmitPostService extends Service {
         } else if (postType == EXTRA_POST_TYPE_IMAGE) {
             bundle.putString(EXTRA_MEDIA_URI, intent.getData().toString());
             startForeground(NotificationUtils.SUBMIT_POST_SERVICE_NOTIFICATION_ID + randomNotificationIdOffset, createNotification(R.string.posting_image));
-        } else if (postType == EXTRA_POST_TYPE_VIDEO) {
+        } else {
             bundle.putString(EXTRA_MEDIA_URI, intent.getData().toString());
             startForeground(NotificationUtils.SUBMIT_POST_SERVICE_NOTIFICATION_ID + randomNotificationIdOffset, createNotification(R.string.posting_video));
-        } else {
-            startForeground(NotificationUtils.SUBMIT_POST_SERVICE_NOTIFICATION_ID + randomNotificationIdOffset, createNotification(R.string.posting_gallery));
         }
 
         Message msg = serviceHandler.obtainMessage();
@@ -292,88 +264,6 @@ public class SubmitPostService extends Service {
         } catch (IOException | JSONException | SecurityException e) {
             handler.post(() -> EventBus.getDefault().post(new SubmitImagePostEvent(false, e.getMessage(), null)));
             stopService();
-        }
-    }
-
-
-    private void submitGalleryPost(Retrofit newAuthenticatorOauthRetrofit, Account selectedAccount, String payload) {
-        try {
-            Response<String> response = newAuthenticatorOauthRetrofit.create(RedditAPI.class).submitGalleryPost(APIUtils.getOAuthHeader(selectedAccount.getAccessToken()), payload).execute();
-            if (response.isSuccessful()) {
-                JSONObject responseObject = new JSONObject(response.body()).getJSONObject(JSONUtils.JSON_KEY);
-                if (responseObject.getJSONArray(JSONUtils.ERRORS_KEY).length() != 0) {
-                    JSONArray error = responseObject.getJSONArray(JSONUtils.ERRORS_KEY)
-                            .getJSONArray(responseObject.getJSONArray(JSONUtils.ERRORS_KEY).length() - 1);
-                    if (error.length() != 0) {
-                        String errorMessage;
-                        if (error.length() >= 2) {
-                            errorMessage = error.getString(1);
-                        } else {
-                            errorMessage = error.getString(0);
-                        }
-                        handler.post(() -> EventBus.getDefault().post(new SubmitGalleryPostEvent(false, null, errorMessage)));
-                    } else {
-                        handler.post(() -> EventBus.getDefault().post(new SubmitGalleryPostEvent(false, null, null)));
-                    }
-                } else {
-                    String postUrl = responseObject.getJSONObject(JSONUtils.DATA_KEY).getString(JSONUtils.URL_KEY);
-                    handler.post(() -> {
-                        EventBus.getDefault().post(new SubmitGalleryPostEvent(true, postUrl, null));
-                    });
-                }
-            } else {
-                handler.post(() -> EventBus.getDefault().post(new SubmitGalleryPostEvent(false, null, response.message())));
-            }
-        } catch (IOException | JSONException e) {
-            e.printStackTrace();
-            handler.post(() -> EventBus.getDefault().post(new SubmitGalleryPostEvent(false, null, e.getMessage())));
-        } finally {
-            stopService();
-        }
-    }
-
-    private void submitPollPost(Retrofit newAuthenticatorOauthRetrofit, Account selectedAccount, String payload) {
-        try {
-            Response<String> response = newAuthenticatorOauthRetrofit.create(RedditAPI.class).submitPollPost(APIUtils.getOAuthHeader(selectedAccount.getAccessToken()), payload).execute();
-            if (response.isSuccessful()) {
-                JSONObject responseObject = new JSONObject(response.body()).getJSONObject(JSONUtils.JSON_KEY);
-                if (responseObject.getJSONArray(JSONUtils.ERRORS_KEY).length() != 0) {
-                    JSONArray error = responseObject.getJSONArray(JSONUtils.ERRORS_KEY)
-                            .getJSONArray(responseObject.getJSONArray(JSONUtils.ERRORS_KEY).length() - 1);
-                    if (error.length() != 0) {
-                        String errorMessage;
-                        if (error.length() >= 2) {
-                            errorMessage = error.getString(1);
-                        } else {
-                            errorMessage = error.getString(0);
-                        }
-                        handler.post(() -> EventBus.getDefault().post(new SubmitPollPostEvent(false, null, errorMessage)));
-                    } else {
-                        handler.post(() -> EventBus.getDefault().post(new SubmitPollPostEvent(false, null, null)));
-                    }
-                } else {
-                    String postUrl = responseObject.getJSONObject(JSONUtils.DATA_KEY).getString(JSONUtils.URL_KEY);
-                    handler.post(() -> {
-                        EventBus.getDefault().post(new SubmitPollPostEvent(true, postUrl, null));
-                    });
-                }
-            } else {
-                handler.post(() -> EventBus.getDefault().post(new SubmitPollPostEvent(false, null, response.message())));
-            }
-        } catch (IOException | JSONException e) {
-            e.printStackTrace();
-            handler.post(() -> EventBus.getDefault().post(new SubmitPollPostEvent(false, null, e.getMessage())));
-        } finally {
-            stopService();
-        }
-    }
-
-    private static void copyFileToCache(InputStream fileInputStream, String destinationFilePath) throws IOException {
-        OutputStream out = new FileOutputStream(destinationFilePath);
-        byte[] buf = new byte[2048];
-        int len;
-        while ((len = fileInputStream.read(buf)) > 0) {
-            out.write(buf, 0, len);
         }
     }
 

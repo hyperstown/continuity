@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Vybrat subreddit</string>
     <string name="post_link_activity_label">Odkaz</string>
     <string name="post_image_activity_label">Obrázek</string>
-    <string name="post_video_activity_label">Příspěvek s videem</string>
     <string name="rules_activity_label">Pravidla</string>
     <string name="search_community_activity_label">Subreddity</string>
     <string name="edit_post_activity_label">Upravit příspěvek</string>
@@ -131,11 +130,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Příspěvek potřebuje dobrý název</string>
     <string name="link_required">Hej, kde je odkaz\?</string>
-    <string name="select_an_image">Nejprve prosím vyberte obrázek</string>
     <string name="posting">Odesílání</string>
     <string name="post_failed">Nepodařilo se zveřejnit příspěvek</string>
     <string name="error_processing_image">Chyba při zpracování obrázku</string>
-    <string name="error_processing_video">Chyba při zpracování videa</string>
     <string name="download_started">Stahování začalo. Pro postup sledujte oznámení.</string>
     <string name="comment_load_more_comments">Načíst další komentáře</string>
     <string name="comment_load_more_comments_failed">Načtení selhalo. Ťukněte pro opakování.</string>
@@ -155,7 +152,6 @@
     <string name="select_from_gallery">Vyberte obrázek</string>
     <string name="select_again">Vybrat znovu</string>
     <string name="error_getting_image">Chyba při získávání obrázku</string>
-    <string name="error_getting_video">Chyba při získávání videa</string>
     <string name="no_camera_available">Není dostupná aplikace na focení</string>
     <string name="error_creating_temp_file">Chyba při vytváření dočasného souboru</string>
     <string name="spoiler">Spoiler</string>
@@ -372,8 +368,6 @@
     <string name="elapsed_time_a_year_ago">1 rok</string>
     <string name="elapsed_time_years_ago">%1$d let</string>
     <string name="error_getting_multi_reddit_data">Chyba při získávání dat o multiredditu</string>
-    <string name="error_loading_multi_reddit_list">Nelze synchronizovat multireddity</string>
-    <string name="error_loading_subscriptions">Nelze synchronizovat odběry</string>
     <string name="share_this_app">Mrkni na Continuity, úžasný klient pro síť Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Chyba při získávání názvu subredditu</string>
@@ -875,7 +869,6 @@
 \n
 \nStále chcete tuto možnost povolit\?</string>
     <string name="reply">Odpovědět</string>
-    <string name="post_gallery_activity_label">Příspěvek galerie</string>
     <string name="receive_post_reply_notifications">Získávat oznámení o odpovědích na příspěvek</string>
     <string name="posting_gallery">Galerie příspěvků</string>
     <string name="label_reddit">Reddit</string>
@@ -904,7 +897,6 @@
     <string name="get_image_bitmap_failed">Nepodařilo se získat bitmapu obrázku</string>
     <string name="upload_image_failed">Nepodařilo se nahrát obrázek</string>
     <string name="search_comments">Hledat komentáře</string>
-    <string name="please_wait_image_is_uploading">Obrázek se stále nahrává. Čekejte prosím.</string>
     <string name="settings_post_details_title">Podrobnosti o příspěvku</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Oddělit příspěvek a komentáře v režimu na výšku</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Oddělit příspěvek a komentáře v režimu na šířku</string>
@@ -973,9 +965,7 @@
     <string name="action_create_github_issue">Vytvořit problém na GitHubu</string>
     <string name="settings_backup_settings_summary">Heslo k souboru se zálohami je „123321“.</string>
     <string name="comment_count_detail">%1$,d komentářů</string>
-    <string name="voting_length">Délka hlasování: %1$d dní</string>
     <string name="settings_custom_content_font_family_title">Vlastní rodina písem obsahu</string>
-    <string name="two_options_required">Správná anketa potřebuje alespoň dvě možnosti!</string>
     <string name="no_activity_found_for_external_browser">Nenašli jsme aplikaci, která by dokázala otevřít daný odkaz</string>
     <string name="settings_require_authentication_to_show_accounts">Vyžadovat ověření pro zobrazení účtů</string>
     <string name="settings_post_feed_max_resolution_warning_title">Pro zobrazení náhledů ve vyšším rozlišení zvyšte hodnotu. Aplikace se ale může neočekávaně ukončit.</string>
@@ -999,7 +989,6 @@
     <string name="unblock_user_success">Odblokován</string>
     <string name="unblock_user_failed">Nepodařilo se odblokovat uživatele</string>
     <string name="report_post">Nahlásit příspěvek</string>
-    <string name="post_poll_activity_label">Příspěvek s anketou</string>
     <string name="action_open_external_browser">Otevřít v prohlížeči</string>
     <string name="action_more_options">Další možnosti</string>
     <string name="block_user">Zablokovat uživatele</string>
@@ -1026,14 +1015,6 @@
     <string name="edited_time">Upraveno %s</string>
     <string name="unable_to_get_font_file">Nepodařilo se načíst vaše písmo</string>
     <string name="unable_to_copy_font_file">Nepodařilo se zkopírovat vaše písmo</string>
-    <string name="reddit_gallery_item_caption_hint">Popisek (max. 180 znaků)</string>
-    <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="option_1_hint">Možnost 1 (vyžadována)</string>
-    <string name="option_2_hint">Možnost 2 (vyžadována)</string>
-    <string name="option_3_hint">Možnost 3</string>
-    <string name="option_4_hint">Možnost 4</string>
-    <string name="option_5_hint">Možnost 5</string>
-    <string name="option_6_hint">Možnost 6</string>
     <string name="not_a_valid_number">Není platné číslo</string>
     <string name="handle_link">Zpracovat odkaz</string>
     <string name="invalid_link">Neplatný odkaz</string>

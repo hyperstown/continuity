@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Kies een gemeenschap</string>
     <string name="post_link_activity_label">Link plaatsen</string>
     <string name="post_image_activity_label">Afbeelding plaatsen</string>
-    <string name="post_video_activity_label">Video plaatsen</string>
     <string name="rules_activity_label">Regels</string>
     <string name="search_community_activity_label">Gemeenschappen</string>
     <string name="edit_post_activity_label">Bericht aanpassen</string>
@@ -128,11 +127,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Dit bericht heeft een goede titel nodig</string>
     <string name="link_required">Hé, waar is de link\?</string>
-    <string name="select_an_image">Kies eerst een afbeelding</string>
     <string name="posting">Bezig met plaatsen…</string>
     <string name="post_failed">Het bericht kan niet worden geplaatst</string>
     <string name="error_processing_image">De afbeelding kan niet worden verwerkt</string>
-    <string name="error_processing_video">De video kan niet worden verwerkt</string>
     <string name="download_started">Het downloaden is gestart - de voortgang wordt in een melding getoond.</string>
     <string name="comment_load_more_comments">Meer reacties laden</string>
     <string name="comment_load_more_comments_failed">Het laden is mislukt - druk om opnieuw te proberen.</string>
@@ -152,7 +149,6 @@
     <string name="select_from_gallery">Kies een foto</string>
     <string name="select_again">Opnieuw kiezen</string>
     <string name="error_getting_image">De afbeelding kan niet worden opgehaald</string>
-    <string name="error_getting_video">De video kan niet worden opgehaald</string>
     <string name="no_camera_available">Er is geen camera-app beschikbaar</string>
     <string name="error_creating_temp_file">Het tijdelijke bestand kan niet worden aangemaakt</string>
     <string name="spoiler">Leeswaarschuwing</string>
@@ -377,8 +373,6 @@ not: "5 uren" -->
     <string name="elapsed_time_a_year_ago">1 jaar</string>
     <string name="elapsed_time_years_ago">%1$d jaar</string>
     <string name="error_getting_multi_reddit_data">De multiredditgegevens kunnen niet worden opgehaald</string>
-    <string name="error_loading_multi_reddit_list">De multireddits kunnen niet worden gesynchroniseerd</string>
-    <string name="error_loading_subscriptions">De abonnementen kunnen niet worden gesynchroniseerd</string>
     <string name="error_getting_community_name">De gemeenschapsnaam kan niet worden opgehaald</string>
     <string name="share_post_link">Berichtlink delen</string>
     <string name="share_image_link">Afbeeldingslink delen</string>
@@ -860,7 +854,6 @@ not: "5 uren" -->
 \n
 \nWil je het nog steeds activeren\?</string>
     <string name="reply">Antwoord</string>
-    <string name="post_gallery_activity_label">Gallerijpost</string>
     <string name="receive_post_reply_notifications">Ontvang Post Reactie Notificaties</string>
     <string name="posting_gallery">Post gallerij</string>
     <string name="label_reddit">Reddit</string>
@@ -884,7 +877,6 @@ not: "5 uren" -->
     <string name="upload_image_success">Afbeelding succesvol geüpload. Klik de afbeelding knop nogmaals om de geüploade afbeeldingen te zien.</string>
     <string name="upload_image_failed">Niet in staat de afbeelding te uploaden</string>
     <string name="search_comments">Zoek reacties</string>
-    <string name="please_wait_image_is_uploading">Een afbeelding is nog aan het uploaden. Even geduld aub.</string>
     <string name="settings_post_details_title">Post Details</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Scheid post en reacties in portretmodus</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Scheid post en reacties in landschapmodus</string>
@@ -895,15 +887,12 @@ not: "5 uren" -->
     <string name="about">Over</string>
     <string name="go_to_top">Ga naar boven</string>
     <string name="action_block_user">Blokkeer gebruiker</string>
-    <string name="post_poll_activity_label">Peiling plaatsen</string>
     <string name="action_open_external_browser">Open in browser</string>
     <string name="action_create_github_issue">Creëer GitHub issue</string>
     <string name="action_playback_speed">Afspeelsnelheid</string>
     <string name="action_contact_mods">Contacteer moderators</string>
     <string name="action_more_options">Meer Opties</string>
     <string name="invalid_response">Ongeldig antwoord van server ontvangen</string>
-    <string name="voting_length">Tijd om te stemmen: %1$d days</string>
-    <string name="two_options_required">Een goede peiling heeft twee of meer opties!</string>
     <string name="settings_link_handler_title">Link Handler</string>
     <string name="settings_apply_material_you_summary">Indien Continuity het thema niet kon aanpassen</string>
     <string name="settings_nsfw_download_location_title">NSFW Download Locatie</string>
@@ -911,7 +900,6 @@ not: "5 uren" -->
     <string name="exclude_communities_hint">Sluit gemeenschap uit (bijv. memes, AskLemmy)</string>
     <string name="exclude_users_hint">Sluit gebruikers uit (bijv. Hostilenemy,random)</string>
     <string name="contain_domain">Bevat dit domein</string>
-    <string name="reddit_gallery_item_url_hint">Url</string>
     <string name="invalid_username_or_password">Ongeldige gebruikersnaam of wachtwoord</string>
     <string name="upload_image">Upload een afbeelding</string>
     <string name="select_a_ttf_font">Selecteer een ttf lettertype bestand</string>

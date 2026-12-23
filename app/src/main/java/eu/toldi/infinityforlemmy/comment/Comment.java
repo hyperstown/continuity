@@ -3,6 +3,8 @@ package eu.toldi.infinityforlemmy.comment;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -31,11 +33,9 @@ public class Comment implements Parcelable {
     private int id;
     private String fullName;
     private BasicUserInfo author;
-    private String linkAuthor;
     private long commentTimeMillis;
     private String commentMarkdown;
     private String commentRawText;
-    private String linkId;
     private String communityName;
 
     private String communityQualifiedName;
@@ -66,20 +66,19 @@ public class Comment implements Parcelable {
 
     private List<String> path;
     private int postId;
+    private String postTitle;
 
-    public Comment(int id, int postId, BasicUserInfo author, String linkAuthor,
+    public Comment(int id, int postId, BasicUserInfo author,
                    long commentTimeMillis, String commentMarkdown, String commentRawText,
-                   String linkId, String communityName, String communityQualifiedName, Integer parentId, int downvotes, int upvotes,
+                   String communityName, String communityQualifiedName, Integer parentId, int downvotes, int upvotes,
                    int voteType, boolean isSubmitter, boolean isModerator, boolean isAdmin, String permalink,
                    int depth, boolean collapsed, boolean hasReply, boolean saved, boolean deleted,boolean removed, long edited, String[] path) {
         this.id = id;
         this.postId = postId;
         this.author = author;
-        this.linkAuthor = linkAuthor;
         this.commentTimeMillis = commentTimeMillis;
         this.commentMarkdown = commentMarkdown;
         this.commentRawText = commentRawText;
-        this.linkId = linkId;
         this.communityName = communityName;
         this.communityQualifiedName = communityQualifiedName;
         this.parentId = parentId;
@@ -120,18 +119,20 @@ public class Comment implements Parcelable {
 
     }
 
+    @SuppressWarnings("unchecked")
     protected Comment(Parcel in) {
         id = in.readInt();
+        fullName = in.readString();
+        postTitle = in.readString();
+        editedTimeMillis = in.readLong();
         postId = in.readInt();
         author = in.readParcelable(BasicUserInfo.class.getClassLoader());
-        linkAuthor = in.readString();
         commentTimeMillis = in.readLong();
         commentMarkdown = in.readString();
         commentRawText = in.readString();
-        linkId = in.readString();
         communityName = in.readString();
         communityQualifiedName = in.readString();
-        parentId = in.readInt();
+        parentId = (Integer) in.readValue(null);
         downvotes = in.readInt();
         upvotes = in.readInt();
         voteType = in.readInt();
@@ -143,18 +144,14 @@ public class Comment implements Parcelable {
         childCount = in.readInt();
         collapsed = in.readByte() != 0;
         hasReply = in.readByte() != 0;
+        saved = in.readByte() != 0;
         isExpanded = in.readByte() != 0;
         hasExpandedBefore = in.readByte() != 0;
         isDeleted = in.readByte() != 0;
         isRemoved = in.readByte() != 0;
         children = new ArrayList<>();
         in.readTypedList(children, Comment.CREATOR);
-        moreChildrenIds = new ArrayList<>();
-        List<String> childrenIDs = new ArrayList<>();
-        in.readStringList(childrenIDs);
-        for (int i = 0; i < childrenIDs.size(); i++) {
-            moreChildrenIds.add(Integer.valueOf(childrenIDs.get(i)));
-        }
+        moreChildrenIds = in.readArrayList(null);
         placeholderType = in.readInt();
         isLoadingMoreChildren = in.readByte() != 0;
         loadMoreChildrenFailed = in.readByte() != 0;
@@ -174,26 +171,8 @@ public class Comment implements Parcelable {
         return author.getDisplayName();
     }
 
-    public boolean isAuthorDeleted() {
-        return author != null && author.equals("[deleted]");
-    }
-
-    public void setAuthor(String author) {
-        //this.author = author;
-    }
-
-
     public String getAuthorIconUrl() {
         return author.getAvatar();
-    }
-
-    public void setAuthorIconUrl(String authorIconUrl) {
-
-        //this.authorIconUrl = authorIconUrl;
-    }
-
-    public String getLinkAuthor() {
-        return linkAuthor;
     }
 
     public long getCommentTimeMillis() {
@@ -214,10 +193,6 @@ public class Comment implements Parcelable {
 
     public void setCommentRawText(String commentRawText) {
         this.commentRawText = commentRawText;
-    }
-
-    public String getLinkId() {
-        return linkId;
     }
 
     public String getCommunityName() {
@@ -436,16 +411,17 @@ public class Comment implements Parcelable {
     @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(id);
+        parcel.writeString(fullName);
+        parcel.writeString(postTitle);
+        parcel.writeLong(editedTimeMillis);
         parcel.writeInt(postId);
         parcel.writeParcelable(author, i);
-        parcel.writeString(linkAuthor);
         parcel.writeLong(commentTimeMillis);
         parcel.writeString(commentMarkdown);
         parcel.writeString(commentRawText);
-        parcel.writeString(linkId);
         parcel.writeString(communityName);
         parcel.writeString(communityQualifiedName);
-        parcel.writeInt(parentId == null ? 0 : parentId);
+        parcel.writeValue(parentId);
         parcel.writeInt(downvotes);
         parcel.writeInt(upvotes);
         parcel.writeInt(voteType);
@@ -457,18 +433,13 @@ public class Comment implements Parcelable {
         parcel.writeInt(childCount);
         parcel.writeByte((byte) (collapsed ? 1 : 0));
         parcel.writeByte((byte) (hasReply ? 1 : 0));
+        parcel.writeByte((byte) (saved ? 1 : 0));
         parcel.writeByte((byte) (isExpanded ? 1 : 0));
         parcel.writeByte((byte) (hasExpandedBefore ? 1 : 0));
         parcel.writeByte((byte) (isDeleted ? 1 : 0));
         parcel.writeByte((byte) (isRemoved ? 1 : 0));
         parcel.writeTypedList(children);
-        List<String> childrenIds = new ArrayList<>();
-        if (moreChildrenIds != null) {
-            for (int j = 0; j < moreChildrenIds.size(); j++) {
-                childrenIds.add(String.valueOf(moreChildrenIds.get(i)));
-            }
-        }
-        parcel.writeStringList(childrenIds);
+        parcel.writeList(moreChildrenIds);
         parcel.writeInt(placeholderType);
         parcel.writeByte((byte) (isLoadingMoreChildren ? 1 : 0));
         parcel.writeByte((byte) (loadMoreChildrenFailed ? 1 : 0));
@@ -509,5 +480,43 @@ public class Comment implements Parcelable {
 
     public boolean isDeleted() {
         return isDeleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        isDeleted = deleted;
+    }
+
+    /** The title of the post that the comment belongs to. */
+    public String getPostTitle() {
+        return postTitle;
+    }
+
+    public void setPostTitle(String postTitle) {
+        this.postTitle = postTitle;
+    }
+
+    /** Whether the account with this full name wrote the comment; null stands for no account. */
+    public boolean isBy(@Nullable String accountName) {
+        return author != null && author.getQualifiedName().equalsIgnoreCase(accountName);
+    }
+
+    /** Takes over what can change about a comment from a newer copy of it. */
+    public void update(Comment newer) {
+        commentMarkdown = newer.commentMarkdown;
+        commentRawText = newer.commentRawText;
+        editedTimeMillis = newer.editedTimeMillis;
+        upvotes = newer.upvotes;
+        downvotes = newer.downvotes;
+        voteType = newer.voteType;
+        saved = newer.saved;
+        isDeleted = newer.isDeleted;
+        isRemoved = newer.isRemoved;
+    }
+
+    /** Whether everything that {@link #update} takes over is the same in the other copy. */
+    public boolean isUpToDate(Comment newer) {
+        return commentMarkdown.equals(newer.commentMarkdown) && editedTimeMillis == newer.editedTimeMillis
+                && upvotes == newer.upvotes && downvotes == newer.downvotes && voteType == newer.voteType
+                && saved == newer.saved && isDeleted == newer.isDeleted && isRemoved == newer.isRemoved;
     }
 }

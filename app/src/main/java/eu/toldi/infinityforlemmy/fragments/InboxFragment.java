@@ -1,266 +1,107 @@
 package eu.toldi.infinityforlemmy.fragments;
 
-import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import androidx.paging.PagedList;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DividerItemDecoration;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
-
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.RequestManager;
 
 import org.greenrobot.eventbus.EventBus;
-import org.greenrobot.eventbus.Subscribe;
+import org.json.JSONObject;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
-import eu.toldi.infinityforlemmy.Infinity;
-import eu.toldi.infinityforlemmy.NetworkState;
+import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
-import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.SortType;
+import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.adapters.MessageRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
-import eu.toldi.infinityforlemmy.events.RepliedToPrivateMessageEvent;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.comment.ParseComment;
+import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
 import eu.toldi.infinityforlemmy.message.CommentInteraction;
-import eu.toldi.infinityforlemmy.message.FetchMessage;
-import eu.toldi.infinityforlemmy.message.MessageViewModel;
-import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
+import eu.toldi.infinityforlemmy.message.ReadMessage;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
-public class InboxFragment extends Fragment implements FragmentCommunicator {
+/** The replies to the user, or the comments that mention them. */
+public class InboxFragment extends ListingFragment<CommentInteraction> {
+    /** Whether to show the mentions instead of the replies. */
+    public static final String EXTRA_MENTIONS = "EM";
 
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_MESSAGE_WHERE = "EMT";
-    @BindView(R.id.swipe_refresh_layout_inbox_fragment)
-    SwipeRefreshLayout mSwipeRefreshLayout;
-    @BindView(R.id.recycler_view_inbox_fragment)
-    RecyclerView mRecyclerView;
-    @BindView(R.id.fetch_messages_info_linear_layout_inbox_fragment)
-    LinearLayout mFetchMessageInfoLinearLayout;
-    @BindView(R.id.fetch_messages_info_image_view_inbox_fragment)
-    ImageView mFetchMessageInfoImageView;
-    @BindView(R.id.fetch_messages_info_text_view_inbox_fragment)
-    TextView mFetchMessageInfoTextView;
-    MessageViewModel mMessageViewModel;
-    @Inject
-    @Named("no_oauth")
-    RetrofitHolder mRetrofit;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
     @Named("default")
-    SharedPreferences mSharedPreferences;
-    @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
-    private String mAccessToken;
-    private String mWhere;
-    private MessageRecyclerViewAdapter mAdapter;
-    private RequestManager mGlide;
-    private LinearLayoutManagerBugFixed mLinearLayoutManager;
-    private BaseActivity mActivity;
+    SharedPreferences preferences;
+    private MessageRecyclerViewAdapter adapter;
 
-    public InboxFragment() {
-        // Required empty public constructor
+    @Override
+    void inject(AppComponent component) {
+        component.inject(this);
+    }
+
+    private boolean areMentions() {
+        return getArguments().getBoolean(EXTRA_MENTIONS);
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        View rootView = inflater.inflate(R.layout.fragment_inbox, container, false);
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        View view = super.onCreateView(inflater, container, savedInstanceState);
+        binding.recyclerViewListingFragment.addItemDecoration(new DividerItemDecoration(activity, DividerItemDecoration.VERTICAL));
+        return view;
+    }
 
-        ((Infinity) mActivity.getApplication()).getAppComponent().inject(this);
+    @Override
+    ListingViewModel<CommentInteraction> createModel(SortType sortType) {
+        LemmyAPI api = retrofit.getRetrofit().create(LemmyAPI.class);
+        SharedPreferences settings = preferences;
+        String token = accessToken;
+        boolean mentions = areMentions();
+        return ListingViewModel.of(this, (sort, page) -> {
+            boolean unreadOnly = settings.getBoolean(SharedPreferencesUtils.INBOX_UNREAD_ONLY, false);
+            return mentions ? api.userMentions(sort, page, 25, unreadOnly, token) : api.userReplies(sort, page, 25, unreadOnly, token);
+        }, mentions ? "mentions" : "replies", view -> {
+            JSONObject interaction = view.getJSONObject(mentions ? "person_mention" : "comment_reply");
+            return new CommentInteraction(interaction.getInt("id"), ParseComment.parseSingleComment(view), interaction.getBoolean("read"));
+        }, sortType);
+    }
 
-        ButterKnife.bind(this, rootView);
+    @Override
+    ListingAdapter<CommentInteraction, ?> createAdapter(Runnable retryLoadingMore) {
+        adapter = new MessageRecyclerViewAdapter(activity, theme, preferences, this::markAsRead, retryLoadingMore);
+        return adapter;
+    }
 
-        EventBus.getDefault().register(this);
-
-        applyTheme();
-
-        Bundle arguments = getArguments();
-        if (arguments == null) {
-            return rootView;
-        }
-        mAccessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
-        mGlide = Glide.with(this);
-
-        if (mActivity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, mActivity.isForcedImmersiveInterface());
-                    mRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
-
-        mWhere = arguments.getString(EXTRA_MESSAGE_WHERE, FetchMessage.WHERE_INBOX);
-        mAdapter = new MessageRecyclerViewAdapter(mActivity, mRetrofit.getRetrofit(), mCustomThemeWrapper,
-                mAccessToken, mWhere, () -> mMessageViewModel.retryLoadingMore());
-        mLinearLayoutManager = new LinearLayoutManagerBugFixed(mActivity);
-        mRecyclerView.setLayoutManager(mLinearLayoutManager);
-        mRecyclerView.setAdapter(mAdapter);
-        DividerItemDecoration dividerItemDecoration = new DividerItemDecoration(mActivity, mLinearLayoutManager.getOrientation());
-        mRecyclerView.addItemDecoration(dividerItemDecoration);
-
-        if (mActivity instanceof RecyclerViewContentScrollingInterface) {
-            mRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    if (dy > 0) {
-                        ((RecyclerViewContentScrollingInterface) mActivity).contentScrollDown();
-                    } else if (dy < 0) {
-                        ((RecyclerViewContentScrollingInterface) mActivity).contentScrollUp();
+    private void markAsRead(CommentInteraction interaction) {
+        interaction.markAsRead();
+        adapter.update(interaction);
+        ReadMessage.readInteraction(retrofit.getRetrofit(), accessToken, interaction.getId(), areMentions(),
+                new ReadMessage.ReadMessageListener() {
+                    @Override
+                    public void readSuccess() {
+                        SharedPreferencesUtils.changeInboxCount(currentAccount, -1);
+                        EventBus.getDefault().post(new ChangeInboxCountEvent(-1));
                     }
-                }
-            });
-        }
 
-        MessageViewModel.Factory factory = new MessageViewModel.Factory(mRetrofit.getRetrofit(),
-                getResources().getConfiguration().locale, mAccessToken, mWhere);
-        mMessageViewModel = new ViewModelProvider(this, factory).get(MessageViewModel.class);
-        mMessageViewModel.getMessages().observe(getViewLifecycleOwner(), messages -> mAdapter.submitList(messages));
-
-        mMessageViewModel.hasMessage().observe(getViewLifecycleOwner(), hasMessage -> {
-            mSwipeRefreshLayout.setRefreshing(false);
-            if (hasMessage) {
-                mFetchMessageInfoLinearLayout.setVisibility(View.GONE);
-            } else {
-                mFetchMessageInfoLinearLayout.setOnClickListener(null);
-                showErrorView(R.string.no_messages);
-            }
-        });
-
-        mMessageViewModel.getInitialLoadingState().observe(getViewLifecycleOwner(), networkState -> {
-            if (networkState.getStatus().equals(NetworkState.Status.SUCCESS)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-            } else if (networkState.getStatus().equals(NetworkState.Status.FAILED)) {
-                mSwipeRefreshLayout.setRefreshing(false);
-                mFetchMessageInfoLinearLayout.setOnClickListener(view -> {
-                    mFetchMessageInfoLinearLayout.setVisibility(View.GONE);
-                    mMessageViewModel.refresh();
-                    mAdapter.setNetworkState(null);
+                    @Override
+                    public void readFailed() {
+                        interaction.markAsUnRead();
+                        adapter.update(interaction);
+                    }
                 });
-                showErrorView(R.string.load_messages_failed);
-            } else {
-                mSwipeRefreshLayout.setRefreshing(true);
-            }
-        });
-
-        mMessageViewModel.getPaginationNetworkState().observe(getViewLifecycleOwner(), networkState -> {
-            mAdapter.setNetworkState(networkState);
-        });
-
-        mSwipeRefreshLayout.setOnRefreshListener(this::refresh);
-
-        return rootView;
-    }
-
-    private void showErrorView(int stringResId) {
-        mSwipeRefreshLayout.setRefreshing(false);
-        mFetchMessageInfoLinearLayout.setVisibility(View.VISIBLE);
-        mFetchMessageInfoTextView.setText(stringResId);
-        mGlide.load(R.mipmap.ic_launcher_round).into(mFetchMessageInfoImageView);
     }
 
     @Override
-    public void applyTheme() {
-        mSwipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
-        mSwipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
-        mFetchMessageInfoTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        if (mActivity.typeface != null) {
-            mFetchMessageInfoTextView.setTypeface(mActivity.typeface);
-        }
-    }
-
-    public void goBackToTop() {
-        if (mLinearLayoutManager != null) {
-            mLinearLayoutManager.scrollToPositionWithOffset(0, 0);
-        }
-    }
-
-    public void markAllMessagesRead() {
-        if (mAdapter != null) {
-            mAdapter.setMarkAllMessagesAsRead(true);
-
-            int previousPosition = -1;
-            if (mLinearLayoutManager != null) {
-                previousPosition = mLinearLayoutManager.findFirstVisibleItemPosition();
-            }
-
-            RecyclerView.LayoutManager layoutManager = mRecyclerView.getLayoutManager();
-            mRecyclerView.setAdapter(null);
-            mRecyclerView.setLayoutManager(null);
-            mRecyclerView.setAdapter(mAdapter);
-            mRecyclerView.setLayoutManager(layoutManager);
-
-            if (previousPosition > 0) {
-                mRecyclerView.scrollToPosition(previousPosition);
-            }
-        }
+    int getEmptyText() {
+        return R.string.no_messages;
     }
 
     @Override
-    public void refresh() {
-        mMessageViewModel.refresh();
-        mAdapter.setNetworkState(null);
-    }
-
-    public CommentInteraction getMessageByIndex(int index) {
-        if (mMessageViewModel == null || index < 0) {
-            return null;
-        }
-        PagedList<CommentInteraction> messages = mMessageViewModel.getMessages().getValue();
-        if (messages == null) {
-            return null;
-        }
-        if (index >= messages.size()) {
-            return null;
-        }
-
-        return messages.get(index);
-    }
-
-    @Override
-    public void onDestroy() {
-        super.onDestroy();
-        EventBus.getDefault().unregister(this);
-    }
-
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        mActivity = (BaseActivity) context;
-    }
-
-    @Subscribe
-    public void onRepliedToPrivateMessageEvent(RepliedToPrivateMessageEvent repliedToPrivateMessageEvent) {
-       /* if (mAdapter != null && mWhere.equals(FetchMessage.WHERE_MESSAGES)) {
-            mAdapter.updateMessageReply(repliedToPrivateMessageEvent.newReply, repliedToPrivateMessageEvent.messagePosition);
-        }*/
+    int getFailureText() {
+        return R.string.load_messages_failed;
     }
 }

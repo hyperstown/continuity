@@ -8,21 +8,15 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.graphics.Canvas;
 import android.graphics.Rect;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
-import android.view.HapticFeedbackConstants;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -35,13 +29,11 @@ import android.widget.Toast;
 import androidx.annotation.DimenRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.paging.CombinedLoadStates;
 import androidx.paging.ItemSnapshotList;
 import androidx.paging.LoadState;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
@@ -91,9 +83,9 @@ import eu.toldi.infinityforlemmy.asynctasks.LoadSubredditIcon;
 import eu.toldi.infinityforlemmy.asynctasks.LoadUserData;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FABMoreOptionsBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.AdjustableTouchSlopItemTouchHelper;
 import eu.toldi.infinityforlemmy.customviews.CustomToroContainer;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.events.ChangeAutoplayNsfwVideosEvent;
 import eu.toldi.infinityforlemmy.events.ChangeCompactLayoutToolbarHiddenByDefaultEvent;
 import eu.toldi.infinityforlemmy.events.ChangeDataSavingModeEvent;
@@ -138,7 +130,7 @@ import eu.toldi.infinityforlemmy.events.ProvidePostListToViewPostDetailActivityE
 import eu.toldi.infinityforlemmy.events.ShowDividerInCompactLayoutPreferenceEvent;
 import eu.toldi.infinityforlemmy.events.ShowThumbnailOnTheRightInCompactLayoutEvent;
 import eu.toldi.infinityforlemmy.post.HidePost;
-import eu.toldi.infinityforlemmy.post.LoadFailure;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
@@ -146,7 +138,6 @@ import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import eu.toldi.infinityforlemmy.utils.SwipeActionDrawables;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
 import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
@@ -160,7 +151,6 @@ import androidx.core.graphics.Insets;
 import kotlin.jvm.functions.Function1;
 import kotlin.Unit;
 
-
 /**
  * A simple {@link Fragment} subclass.
  */
@@ -170,7 +160,8 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
     public static final String EXTRA_USER_NAME = "EUN";
     public static final String EXTRA_USER_WHERE = "EUW";
     public static final String EXTRA_QUERY = "EQ";
-    public static final String EXTRA_TRENDING_SOURCE = "ETS";
+    /** In a search: the id of the person whose posts to search. */
+    public static final String EXTRA_CREATOR_ID = "ECI";
     public static final String EXTRA_POST_TYPE = "EPT";
     public static final String EXTRA_FILTER = "EF";
     public static final String EXTRA_ACCESS_TOKEN = "EAT";
@@ -261,7 +252,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
     private String subredditName;
     private String username;
     private String query;
-    private String trendingSource;
+    private int creatorId;
     private String where;
     private String multiRedditPath;
     private String concatenatedSubredditNames;
@@ -269,16 +260,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
     private int postLayout;
     private SortType sortType;
     private PostFilter postFilter;
-    private ColorDrawable backgroundSwipeRight;
-    private ColorDrawable backgroundSwipeLeft;
-    private Drawable drawableSwipeRight;
-    private Drawable drawableSwipeLeft;
-    private int swipeLeftAction;
-    private int swipeRightAction;
-    private boolean vibrateWhenActionTriggered;
-    private float swipeActionThreshold;
-    private AdjustableTouchSlopItemTouchHelper touchHelper;
-    private boolean shouldSwipeBack;
+    private SwipeActions swipeActions;
     private ArrayList<String> readPosts;
     private Unbinder unbinder;
     private Map<String, String> subredditOrUserIcons = new HashMap<>();
@@ -431,7 +413,6 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
         }
 
         mPostRecyclerView.setOnTouchListener((view, motionEvent) -> {
-            shouldSwipeBack = motionEvent.getAction() == MotionEvent.ACTION_CANCEL || motionEvent.getAction() == MotionEvent.ACTION_UP;
             if (isInLazyMode) {
                 pauseLazyMode(true);
             }
@@ -469,7 +450,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
         if (postType == PostPagingSource.TYPE_SEARCH) {
             subredditName = getArguments().getString(EXTRA_NAME);
             query = getArguments().getString(EXTRA_QUERY);
-            trendingSource = getArguments().getString(EXTRA_TRENDING_SOURCE);
+            creatorId = getArguments().getInt(EXTRA_CREATOR_ID);
             if (savedInstanceState == null) {
                 postFragmentId += query.hashCode();
             }
@@ -493,7 +474,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                     Intent intent = new Intent(activity, FilteredPostsActivity.class);
                     intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
                     intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_TRENDING_SOURCE, trendingSource);
+                    intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
                     intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
                     intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
                     startActivity(intent);
@@ -504,7 +485,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                     Intent intent = new Intent(activity, FilteredPostsActivity.class);
                     intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
                     intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_TRENDING_SOURCE, trendingSource);
+                    intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
                     intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
                     intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
                     startActivity(intent);
@@ -515,7 +496,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                     Intent intent = new Intent(activity, FilteredPostsActivity.class);
                     intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
                     intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_TRENDING_SOURCE, trendingSource);
+                    intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
                     intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
                     intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
                     startActivity(intent);
@@ -1069,132 +1050,27 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
             }
         }
 
-        vibrateWhenActionTriggered = mSharedPreferences.getBoolean(SharedPreferencesUtils.VIBRATE_WHEN_ACTION_TRIGGERED, true);
-        swipeActionThreshold = Float.parseFloat(mSharedPreferences.getString(SharedPreferencesUtils.SWIPE_ACTION_THRESHOLD, "0.3"));
-        swipeRightAction = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.SWIPE_RIGHT_ACTION, "1"));
-        swipeLeftAction = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.SWIPE_LEFT_ACTION, "0"));
-        initializeSwipeActionDrawable();
-
-        touchHelper = new AdjustableTouchSlopItemTouchHelper(new AdjustableTouchSlopItemTouchHelper.Callback() {
-            boolean exceedThreshold = false;
-            // The side the item was dragged to. With the system's animations turned off, the item is already back in
-            // place when its action runs, so the direction cannot be read from dX then.
-            int swipedDirection;
-
+        swipeActions = new SwipeActions(mPostRecyclerView, mSharedPreferences, mCustomThemeWrapper, true, new SwipeActions.Target() {
             @Override
-            public int getMovementFlags(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-                if (!(viewHolder instanceof PostRecyclerViewAdapter.PostBaseViewHolder) &&
-                        !(viewHolder instanceof PostRecyclerViewAdapter.PostCompactBaseViewHolder)) {
-                    return makeMovementFlags(0, 0);
-                } else if (viewHolder instanceof PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) {
-                    if (((PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) viewHolder).isSwipeLocked()) {
-                        return makeMovementFlags(0, 0);
-                    }
+            public boolean canSwipe(RecyclerView.ViewHolder holder) {
+                if (holder instanceof PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) {
+                    return !((PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) holder).isSwipeLocked();
                 }
-                int swipeFlags = ItemTouchHelper.START | ItemTouchHelper.END;
-                return makeMovementFlags(0, swipeFlags);
+                return holder instanceof PostRecyclerViewAdapter.PostBaseViewHolder
+                        || holder instanceof PostRecyclerViewAdapter.PostCompactBaseViewHolder;
             }
 
             @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
-                return false;
-            }
-
-            @Override
-            public boolean isItemViewSwipeEnabled() {
-                return true;
-            }
-
-            @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {}
-
-            @Override
-            public int convertToAbsoluteDirection(int flags, int layoutDirection) {
-                // A released item always slides back; its action runs from onChildDraw instead.
-                if (shouldSwipeBack) {
-                    shouldSwipeBack = false;
-                    return 0;
+            public void run(RecyclerView.ViewHolder holder, int action) {
+                if (action == SharedPreferencesUtils.SWIPE_ACITON_HIDE) {
+                    hideSwipedPost(holder.getBindingAdapterPosition());
+                } else {
+                    mAdapter.onItemSwipe(holder, action);
                 }
-                return super.convertToAbsoluteDirection(flags, layoutDirection);
-            }
-
-            @Override
-            public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
-                View itemView = viewHolder.itemView;
-                int horizontalOffset = (int) Utils.convertDpToPixel(16, activity);
-                // The item stops at the threshold: it never slides further than the action needs.
-                if (dX > 0) {
-                    if (dX > (itemView.getRight() - itemView.getLeft()) * swipeActionThreshold) {
-                        dX = (itemView.getRight() - itemView.getLeft()) * swipeActionThreshold;
-                        if (isCurrentlyActive) {
-                            swipedDirection = ItemTouchHelper.END;
-                        }
-                        if (!exceedThreshold && isCurrentlyActive) {
-                            exceedThreshold = true;
-                            if (vibrateWhenActionTriggered) {
-                                itemView.setHapticFeedbackEnabled(true);
-                                itemView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                            }
-                        }
-                        backgroundSwipeRight.setBounds(0, itemView.getTop(), itemView.getRight(), itemView.getBottom());
-                    } else {
-                        exceedThreshold = false;
-                        backgroundSwipeRight.setBounds(0, 0, 0, 0);
-                    }
-
-                    drawableSwipeRight.setBounds(itemView.getLeft() + ((int) dX) - horizontalOffset - drawableSwipeRight.getIntrinsicWidth(),
-                            (itemView.getBottom() + itemView.getTop() - drawableSwipeRight.getIntrinsicHeight()) / 2,
-                            itemView.getLeft() + ((int) dX) - horizontalOffset,
-                            (itemView.getBottom() + itemView.getTop() + drawableSwipeRight.getIntrinsicHeight()) / 2);
-                    backgroundSwipeRight.draw(c);
-                    drawableSwipeRight.draw(c);
-                } else if (dX < 0) {
-                    if (-dX > (itemView.getRight() - itemView.getLeft()) * swipeActionThreshold) {
-                        dX = -(itemView.getRight() - itemView.getLeft()) * swipeActionThreshold;
-                        if (isCurrentlyActive) {
-                            swipedDirection = ItemTouchHelper.START;
-                        }
-                        if (!exceedThreshold && isCurrentlyActive) {
-                            exceedThreshold = true;
-                            if (vibrateWhenActionTriggered) {
-                                itemView.setHapticFeedbackEnabled(true);
-                                itemView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                            }
-                        }
-                        backgroundSwipeLeft.setBounds(0, itemView.getTop(), itemView.getRight(), itemView.getBottom());
-                    } else {
-                        exceedThreshold = false;
-                        backgroundSwipeLeft.setBounds(0, 0, 0, 0);
-                    }
-                    drawableSwipeLeft.setBounds(itemView.getRight() + ((int) dX) + horizontalOffset,
-                            (itemView.getBottom() + itemView.getTop() - drawableSwipeLeft.getIntrinsicHeight()) / 2,
-                            itemView.getRight() + ((int) dX) + horizontalOffset + drawableSwipeLeft.getIntrinsicWidth(),
-                            (itemView.getBottom() + itemView.getTop() + drawableSwipeLeft.getIntrinsicHeight()) / 2);
-                    backgroundSwipeLeft.draw(c);
-                    drawableSwipeLeft.draw(c);
-                }
-
-                if (!isCurrentlyActive && exceedThreshold) {
-                    if ((swipedDirection == ItemTouchHelper.END ? swipeRightAction : swipeLeftAction) == SharedPreferencesUtils.SWIPE_ACITON_HIDE) {
-                        hideSwipedPost(viewHolder.getBindingAdapterPosition());
-                    } else {
-                        mAdapter.onItemSwipe(viewHolder, swipedDirection, swipeLeftAction, swipeRightAction);
-                    }
-                    exceedThreshold = false;
-                }
-                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
-            }
-
-            @Override
-            public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder) {
-                return 1;
             }
         });
-
-        if (nColumns == 1 && mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false)) {
-            swipeActionEnabled = true;
-            touchHelper.attachToRecyclerView(mPostRecyclerView, 1);
-        }
+        swipeActionEnabled = nColumns == 1 && mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false);
+        swipeActions.setEnabled(swipeActionEnabled);
         mPostRecyclerView.setAdapter(mAdapter);
         mPostRecyclerView.setCacheManager(mAdapter);
         mPostRecyclerView.setPlayerInitializer(order -> {
@@ -1248,7 +1124,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                     mRetrofit, accessToken,
                     accountName, mSharedPreferences,
                     mPostFeedScrolledPositionSharedPreferences, mPostHistorySharedPreferences, subredditName,
-                    query, trendingSource, postType, sortType, postFilter, readPosts, postEnricher))
+                    query, creatorId, postType, sortType, postFilter, readPosts, postEnricher))
                     .get(PostViewModel.class);
         } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
             mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
@@ -1288,7 +1164,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
         if (postType == PostPagingSource.TYPE_SEARCH) {
             mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
                     mRetrofit, null, accountName, mSharedPreferences,
-                    mPostFeedScrolledPositionSharedPreferences, null, subredditName, query, trendingSource,
+                    mPostFeedScrolledPositionSharedPreferences, null, subredditName, query, creatorId,
                     postType, sortType, postFilter, readPosts, postEnricher)).get(PostViewModel.class);
         } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
             mPostViewModel = new ViewModelProvider(this, new PostViewModel.Factory(mExecutor,
@@ -1499,13 +1375,6 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
                 Toast.makeText(activity, hidden ? R.string.post_hide_failed : R.string.post_unhide_failed, Toast.LENGTH_SHORT).show();
             }
         });
-    }
-
-    private void initializeSwipeActionDrawable() {
-        backgroundSwipeRight = SwipeActionDrawables.background(mCustomThemeWrapper, swipeRightAction);
-        drawableSwipeRight = SwipeActionDrawables.icon(activity.getResources(), swipeRightAction, true);
-        backgroundSwipeLeft = SwipeActionDrawables.background(mCustomThemeWrapper, swipeLeftAction);
-        drawableSwipeLeft = SwipeActionDrawables.icon(activity.getResources(), swipeLeftAction, true);
     }
 
     public long getPostFragmentId() {
@@ -1788,7 +1657,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
             Intent intent = new Intent(activity, FilteredPostsActivity.class);
             intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
             intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-            intent.putExtra(FilteredPostsActivity.EXTRA_TRENDING_SOURCE, trendingSource);
+            intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
             intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
             startActivity(intent);
         } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
@@ -2078,18 +1947,16 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
 
     @Subscribe
     public void onChangeVibrateWhenActionTriggeredEvent(ChangeVibrateWhenActionTriggeredEvent changeVibrateWhenActionTriggeredEvent) {
-        vibrateWhenActionTriggered = changeVibrateWhenActionTriggeredEvent.vibrateWhenActionTriggered;
+        if (swipeActions != null) {
+            swipeActions.setVibrate(changeVibrateWhenActionTriggeredEvent.vibrateWhenActionTriggered);
+        }
     }
 
     @Subscribe
     public void onChangeEnableSwipeActionSwitchEvent(ChangeEnableSwipeActionSwitchEvent changeEnableSwipeActionSwitchEvent) {
-        if (getNColumns(getResources()) == 1 && touchHelper != null) {
+        if (getNColumns(getResources()) == 1 && swipeActions != null) {
             swipeActionEnabled = changeEnableSwipeActionSwitchEvent.enableSwipeAction;
-            if (changeEnableSwipeActionSwitchEvent.enableSwipeAction) {
-                touchHelper.attachToRecyclerView(mPostRecyclerView, 1);
-            } else {
-                touchHelper.attachToRecyclerView(null, 1);
-            }
+            swipeActions.setEnabled(swipeActionEnabled);
         }
     }
 
@@ -2116,7 +1983,9 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
 
     @Subscribe
     public void onChangeSwipeActionThresholdEvent(ChangeSwipeActionThresholdEvent changeSwipeActionThresholdEvent) {
-        swipeActionThreshold = changeSwipeActionThresholdEvent.swipeActionThreshold;
+        if (swipeActions != null) {
+            swipeActions.setThreshold(changeSwipeActionThresholdEvent.swipeActionThreshold);
+        }
     }
 
     @Subscribe
@@ -2151,9 +2020,9 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
 
     @Subscribe
     public void onChangeSwipeActionEvent(ChangeSwipeActionEvent changeSwipeActionEvent) {
-        swipeRightAction = changeSwipeActionEvent.swipeRightAction == -1 ? swipeRightAction : changeSwipeActionEvent.swipeRightAction;
-        swipeLeftAction = changeSwipeActionEvent.swipeLeftAction == -1 ? swipeLeftAction : changeSwipeActionEvent.swipeLeftAction;
-        initializeSwipeActionDrawable();
+        if (swipeActions != null) {
+            swipeActions.setActions(changeSwipeActionEvent.swipeLeftAction, changeSwipeActionEvent.swipeRightAction);
+        }
     }
 
     @Subscribe
@@ -2161,7 +2030,7 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
         if (postFragmentId == event.postFragmentTimeId && mAdapter != null) {
             EventBus.getDefault().post(new ProvidePostListToViewPostDetailActivityEvent(postFragmentId,
                     new ArrayList<>(mAdapter.snapshot()), postType, subredditName, username, where,
-                    multiRedditPath, query, trendingSource, postFilter, sortType, readPosts));
+                    multiRedditPath, query, creatorId, postFilter, sortType, readPosts));
         }
     }
 

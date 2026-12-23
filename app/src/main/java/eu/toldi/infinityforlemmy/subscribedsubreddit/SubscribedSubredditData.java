@@ -11,7 +11,6 @@ import androidx.room.ForeignKey;
 
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 @Entity(tableName = "subscribed_subreddits", primaryKeys = {"id", "username"},
         foreignKeys = @ForeignKey(entity = Account.class, parentColumns = "username",
@@ -45,10 +44,10 @@ public class SubscribedSubredditData implements Parcelable {
 
     public SubscribedSubredditData(@NonNull SubredditData communityData) {
         this.id = communityData.getId();
-        this.name = communityData.getName();
+        this.name = communityData.getTitle();
         this.iconUrl = communityData.getIconUrl();
         this.username = "-";
-        this.qualified_name = LemmyUtils.actorID2FullName(communityData.getActorId());
+        this.qualified_name = communityData.getFullName();
         this.favorite = false;
     }
 

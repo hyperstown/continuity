@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Chọn một Subreddit</string>
     <string name="post_link_activity_label">Bài đăng chứa Liên kết</string>
     <string name="post_image_activity_label">Bài đăng chứa hình ảnh</string>
-    <string name="post_video_activity_label">Bài đăng chứa video</string>
     <string name="rules_activity_label">Quy định</string>
     <string name="search_community_activity_label">Các Subreddit</string>
     <string name="edit_post_activity_label">Sửa bài đăng</string>
@@ -126,11 +125,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Bài đăng cần một tiêu đề hay</string>
     <string name="link_required">Này, Liên kết đâu rồi\?</string>
-    <string name="select_an_image">Hãy chọn một bức ảnh trước</string>
     <string name="posting">Đang đăng bài</string>
     <string name="post_failed">Không thể đăng bài được :(</string>
     <string name="error_processing_image">Lỗi khi xử lí ảnh</string>
-    <string name="error_processing_video">Lỗi khi xử lí video</string>
     <string name="download_started">Đã bắt đầu tải về. Hãy kiểm tra thông báo để xem tiến trình :)</string>
     <string name="comment_load_more_comments">Tải thêm bình luận</string>
     <string name="comment_load_more_comments_failed">Tải thất bại. Chạm để thử lại.</string>
@@ -150,7 +147,6 @@
     <string name="select_from_gallery">Chọn một bức ảnh</string>
     <string name="select_again">Hãy chọn lại</string>
     <string name="error_getting_image">Lỗi khi nhận hình ảnh</string>
-    <string name="error_getting_video">Lỗi khi nhận video</string>
     <string name="no_camera_available">Không ứng dụng camera nào có sẵn</string>
     <string name="error_creating_temp_file">Lỗi khi tạo tệp tạm thời</string>
     <string name="spoiler">Spoiler</string>
@@ -373,8 +369,6 @@
     <string name="elapsed_time_a_year_ago">1 năm</string>
     <string name="elapsed_time_years_ago">%1$d năm</string>
     <string name="error_getting_multi_reddit_data">Lỗi khi lấy dữ liệu multireddit</string>
-    <string name="error_loading_multi_reddit_list">Không thể đồng bộ các multireddit</string>
-    <string name="error_loading_subscriptions">Không thể đồng bộ mục đăng ký</string>
     <string name="error_getting_community_name">Lỗi khi lấy tên subreddit</string>
     <string name="share_post_link">Chia sẻ liên kết bài đăng</string>
     <string name="share_image_link">Chia sẻ liên kết hình ảnh</string>
@@ -880,7 +874,6 @@
 \n
 \nBạn có vẫn muốn bật tuỳ chọn này không\?</string>
     <string name="reply">Trả lời</string>
-    <string name="post_gallery_activity_label">Bài đăng bộ sưu tập</string>
     <string name="receive_post_reply_notifications">Nhận thông báo trả lời trong bài đăng</string>
     <string name="posting_gallery">Đăng bộ sưu tập</string>
     <string name="label_reddit">Reddit</string>
@@ -909,7 +902,6 @@
     <string name="get_image_bitmap_failed">Không thể lấy bitmap của hình ảnh</string>
     <string name="upload_image_failed">Không thể tải hình ảnh lên</string>
     <string name="search_comments">Tìm kiếm bình luận</string>
-    <string name="please_wait_image_is_uploading">Hình ảnh vẫn đang tải. Vui lòng đợi.</string>
     <string name="settings_post_details_title">Chi tiết bài đăng</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Chia tách bài đăng và bình luận ở chế độ xoay dọc</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Chia tách bài đăng và bình luận ở chế độ xoay ngang</string>

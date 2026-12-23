@@ -1,9 +1,13 @@
 package eu.toldi.infinityforlemmy.utils;
 
+import androidx.annotation.Nullable;
+
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+
+import okhttp3.HttpUrl;
 
 public class LemmyUtils {
     public static String actorID2FullName(String url) {
@@ -11,6 +15,36 @@ public class LemmyUtils {
         String userName = splitURL[splitURL.length - 1];
         String domain = splitURL[2];
         return (userName.contains("@")) ? userName : userName + "@" + domain;
+    }
+
+    /**
+     * The full name of a person or a community, such as android@lemmy.world. Prefer this to actorID2FullName(): the
+     * address does not have to end with the name.
+     */
+    public static String fullName(String name, String actorId) {
+        return name.contains("@") ? name : name + "@" + host(actorId);
+    }
+
+    /** The host of an address, with its port if it has one. */
+    public static String host(String address) {
+        int scheme = address.indexOf("://");
+        String rest = scheme < 0 ? address : address.substring(scheme + 3);
+        int end = 0;
+        while (end < rest.length() && "/?#".indexOf(rest.charAt(end)) < 0) {
+            end++;
+        }
+        return rest.substring(0, end);
+    }
+
+    /** The instance that someone typed, as an address such as https://lemmy.world/; null when it is not an address. */
+    @Nullable
+    public static String instanceUrl(String text) {
+        String address = text.trim();
+        HttpUrl url = HttpUrl.parse(address.contains("://") ? address : "https://" + address);
+        if (url == null || !url.username().isEmpty() || !url.password().isEmpty()) {
+            return null;
+        }
+        return url.newBuilder().encodedPath("/").query(null).fragment(null).build().toString();
     }
 
     public static String qualifiedCommunityName2ActorId(String qualifiedName) {

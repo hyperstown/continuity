@@ -5,40 +5,32 @@ import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.KeyEvent;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.view.inputmethod.EditorInfo;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
-import androidx.appcompat.app.AlertDialog;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
 import androidx.fragment.app.FragmentManager;
-import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
-import com.google.android.material.textfield.TextInputEditText;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-import java.util.ArrayList;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -52,10 +44,9 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
+import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
-import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FABMoreOptionsBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostLayoutBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostTypeBottomSheetFragment;
@@ -63,24 +54,19 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTimeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customviews.GoToDialog;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
+import eu.toldi.infinityforlemmy.fragments.ListingFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.fragments.SubredditListingFragment;
 import eu.toldi.infinityforlemmy.fragments.UserListingFragment;
 import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.recentsearchquery.InsertRecentSearchQuery;
-import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-import retrofit2.Retrofit;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
@@ -92,11 +78,8 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
         PostTypeBottomSheetFragment.PostTypeSelectionCallback, RecyclerViewContentScrollingInterface {
 
     static final String EXTRA_QUERY = "EQ";
-    static final String EXTRA_TRENDING_SOURCE = "ETS";
-    static final String EXTRA_SUBREDDIT_NAME = "ESN";
 
     private static final String INSERT_SEARCH_QUERY_SUCCESS_STATE = "ISQSS";
-    public static final String EXTRA_COMMUNITY_QUALIFIED_NAME = "ECQN";
     @BindView(R.id.coordinator_layout_search_result_activity)
     CoordinatorLayout coordinatorLayout;
     @BindView(R.id.appbar_layout_search_result_activity)
@@ -112,8 +95,8 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
     @BindView(R.id.fab_search_result_activity)
     FloatingActionButton fab;
     @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
+    @Named("no_oauth")
+    RetrofitHolder mRetrofit;
     @Inject
     RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
@@ -138,14 +121,12 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
     CustomThemeWrapper mCustomThemeWrapper;
     @Inject
     Executor executor;
-    private Call<String> subredditAutocompleteCall;
-    private AlertDialog subredditOrUserDialog;
     private String mAccessToken;
     private String mAccountName;
-    private String mAccountQualifiedName;
     private String mQuery;
-    private String mSubredditName;
-    private String mCommunityQualifiedName;
+    private String communityFullName;
+    private String userFullName;
+    private int userId;
     private boolean mInsertSearchQuerySuccess;
     private FragmentManager fragmentManager;
     private SectionsPagerAdapter sectionsPagerAdapter;
@@ -224,8 +205,9 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
         Intent intent = getIntent();
         String query = intent.getStringExtra(EXTRA_QUERY);
 
-        mSubredditName = intent.getStringExtra(EXTRA_SUBREDDIT_NAME);
-        mCommunityQualifiedName = intent.getStringExtra(EXTRA_COMMUNITY_QUALIFIED_NAME);
+        communityFullName = intent.getStringExtra(SearchActivity.EXTRA_COMMUNITY_FULL_NAME);
+        userFullName = intent.getStringExtra(SearchActivity.EXTRA_USER_FULL_NAME);
+        userId = intent.getIntExtra(SearchActivity.EXTRA_USER_ID, 0);
 
         if (query != null) {
             mQuery = query;
@@ -235,8 +217,7 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
         fragmentManager = getSupportFragmentManager();
 
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
-        mAccountQualifiedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         if (savedInstanceState != null) {
             mInsertSearchQuerySuccess = savedInstanceState.getBoolean(INSERT_SEARCH_QUERY_SUCCESS_STATE);
@@ -364,11 +345,7 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                     break;
                 }
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_CHANGE_SORT_TYPE: {
-                    Fragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment instanceof PostFragment) {
-                        SortTypeBottomSheetFragment searchPostSortTypeBottomSheetFragment = SortTypeBottomSheetFragment.getNewInstance(SortTypeBottomSheetFragment.PAGE_TYPE_SEARCH,((PostFragment) fragment).getSortType());
-                        searchPostSortTypeBottomSheetFragment.show(getSupportFragmentManager(), searchPostSortTypeBottomSheetFragment.getTag());
-                    }
+                    displaySortTypeBottomSheetFragment();
                     break;
                 }
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_CHANGE_POST_LAYOUT: {
@@ -377,18 +354,14 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                     break;
                 }
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_SEARCH: {
-                    Intent intent = new Intent(this, SearchActivity.class);
-                    if (mSubredditName != null && !mSubredditName.equals("")) {
-                        intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, mSubredditName);
-                    }
-                    startActivity(intent);
+                    startActivity(searchIntent());
                     break;
                 }
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_GO_TO_SUBREDDIT:
-                    goToSubreddit();
+                    GoToDialog.community(this, mCustomThemeWrapper, mRetrofit, mAccessToken, isNsfwAllowed());
                     break;
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_GO_TO_USER:
-                    goToUser();
+                    GoToDialog.user(this);
                     break;
                 case SharedPreferencesUtils.OTHER_ACTIVITIES_BOTTOM_APP_BAR_FAB_RANDOM:
                     random();
@@ -425,26 +398,27 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
 
         if (mAccountName != null && mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SEARCH_HISTORY, true) && !mInsertSearchQuerySuccess && mQuery != null) {
             InsertRecentSearchQuery.insertRecentSearchQueryListener(executor, new Handler(getMainLooper()),
-                    mRedditDataRoomDatabase, mAccountQualifiedName, mQuery, () -> mInsertSearchQuerySuccess = true);
+                    mRedditDataRoomDatabase, mAccountName, mQuery, () -> mInsertSearchQuerySuccess = true);
         }
     }
 
+    /** Another search in the same place. */
+    private Intent searchIntent() {
+        return new Intent(this, SearchActivity.class)
+                .putExtra(SearchActivity.EXTRA_COMMUNITY_FULL_NAME, communityFullName)
+                .putExtra(SearchActivity.EXTRA_USER_FULL_NAME, userFullName)
+                .putExtra(SearchActivity.EXTRA_USER_ID, userId);
+    }
+
+    private boolean isNsfwAllowed() {
+        return SharedPreferencesUtils.isNsfwAllowed(mSharedPreferences, mNsfwAndSpoilerSharedPreferences, mAccountName);
+    }
+
     private void displaySortTypeBottomSheetFragment() {
-        Fragment fragment = sectionsPagerAdapter.getCurrentFragment();
-        if (fragment instanceof PostFragment) {
-            SortTypeBottomSheetFragment searchPostSortTypeBottomSheetFragment = SortTypeBottomSheetFragment.getNewInstance(SortTypeBottomSheetFragment.PAGE_TYPE_SEARCH,((PostFragment) fragment).getSortType());
-            searchPostSortTypeBottomSheetFragment.show(getSupportFragmentManager(), searchPostSortTypeBottomSheetFragment.getTag());
-        } else {
-            if (fragment instanceof SubredditListingFragment) {
-                SortTypeBottomSheetFragment searchPostSortTypeBottomSheetFragment = SortTypeBottomSheetFragment.getNewInstance(SortTypeBottomSheetFragment.PAGE_TYPE_SEARCH,((SubredditListingFragment) fragment).getSortType());
-                searchPostSortTypeBottomSheetFragment.show(getSupportFragmentManager(), searchPostSortTypeBottomSheetFragment.getTag());
-            } else if (fragment instanceof UserListingFragment) {
-                SortTypeBottomSheetFragment searchPostSortTypeBottomSheetFragment = SortTypeBottomSheetFragment.getNewInstance(SortTypeBottomSheetFragment.PAGE_TYPE_SEARCH,((UserListingFragment) fragment).getSortType());
-                searchPostSortTypeBottomSheetFragment.show(getSupportFragmentManager(), searchPostSortTypeBottomSheetFragment.getTag());
-            } else if (fragment instanceof CommentsListingFragment) {
-                SortTypeBottomSheetFragment searchPostSortTypeBottomSheetFragment = SortTypeBottomSheetFragment.getNewInstance(SortTypeBottomSheetFragment.PAGE_TYPE_SEARCH,((CommentsListingFragment) fragment).getSortType());
-                searchPostSortTypeBottomSheetFragment.show(getSupportFragmentManager(), searchPostSortTypeBottomSheetFragment.getTag());
-            }
+        SortType sortType = sectionsPagerAdapter.getSortType();
+        if (sortType != null) {
+            SortTypeBottomSheetFragment fragment = SortTypeBottomSheetFragment.getNewInstance(SortTypeBottomSheetFragment.PAGE_TYPE_SEARCH, sortType);
+            fragment.show(getSupportFragmentManager(), fragment.getTag());
         }
     }
 
@@ -465,13 +439,8 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                 displaySortTypeBottomSheetFragment();
                 return true;
             case R.id.action_search_search_result_activity:
-                Intent intent = new Intent(this, SearchActivity.class);
-                if (mSubredditName != null && !mSubredditName.equals("")) {
-                    intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, mSubredditName);
-                }
-                intent.putExtra(SearchActivity.EXTRA_QUERY, mQuery);
                 finish();
-                startActivity(intent);
+                startActivity(searchIntent().putExtra(SearchActivity.EXTRA_QUERY, mQuery));
                 return true;
             case R.id.action_refresh_search_result_activity:
                 if (sectionsPagerAdapter != null) {
@@ -512,14 +481,6 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
         SortTimeBottomSheetFragment sortTimeBottomSheetFragment = new SortTimeBottomSheetFragment();
         sortTimeBottomSheetFragment.setArguments(bundle);
         sortTimeBottomSheetFragment.show(getSupportFragmentManager(), sortTimeBottomSheetFragment.getTag());
-    }
-
-    @Override
-    public void searchUserAndSubredditSortTypeSelected(SortType sortType, int fragmentPosition) {
-        if (sectionsPagerAdapter != null) {
-            sectionsPagerAdapter.changeSortType(sortType, fragmentPosition);
-        }
-
     }
 
     @Override
@@ -576,18 +537,14 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                 postLayoutBottomSheetFragment.show(getSupportFragmentManager(), postLayoutBottomSheetFragment.getTag());
                 break;
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_SEARCH:
-                Intent intent = new Intent(this, SearchActivity.class);
-                if (mSubredditName != null && !mSubredditName.equals("")) {
-                    intent.putExtra(SearchActivity.EXTRA_SUBREDDIT_NAME, mSubredditName);
-                }
-                startActivity(intent);
+                startActivity(searchIntent());
                 break;
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_GO_TO_SUBREDDIT: {
-                goToSubreddit();
+                GoToDialog.community(this, mCustomThemeWrapper, mRetrofit, mAccessToken, isNsfwAllowed());
                 break;
             }
             case FABMoreOptionsBottomSheetFragment.FAB_OPTION_GO_TO_USER: {
-                goToUser();
+                GoToDialog.user(this);
                 break;
             }
             case FABMoreOptionsBottomSheetFragment.FAB_HIDE_READ_POSTS: {
@@ -611,148 +568,10 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
         }
     }
 
-    private void goToSubreddit() {
-        View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, coordinatorLayout, false);
-        TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
-        RecyclerView recyclerView = rootView.findViewById(R.id.recycler_view_go_to_thing_edit_text);
-        thingEditText.requestFocus();
-        SubredditAutocompleteRecyclerViewAdapter adapter = new SubredditAutocompleteRecyclerViewAdapter(
-                this, mCustomThemeWrapper, subredditData -> {
-            Utils.hideKeyboard(this);
-            Intent intent = new Intent(SearchResultActivity.this, ViewSubredditDetailActivity.class);
-            intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditData.getName());
-            startActivity(intent);
-            if (subredditOrUserDialog != null) {
-                subredditOrUserDialog.dismiss();
-            }
-        });
-        recyclerView.setAdapter(adapter);
-        Utils.showKeyboard(this, new Handler(), thingEditText);
-        thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
-            if (i == EditorInfo.IME_ACTION_DONE) {
-                Utils.hideKeyboard(this);
-                Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, thingEditText.getText().toString().trim());
-                startActivity(subredditIntent);
-                if (subredditOrUserDialog != null) {
-                    subredditOrUserDialog.dismiss();
-                }
-                return true;
-            }
-            return false;
-        });
-
-        boolean nsfw = mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false);
-        thingEditText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-                if (subredditAutocompleteCall != null) {
-                    subredditAutocompleteCall.cancel();
-                }
-                String communityQuery = editable.toString().trim();
-                if (communityQuery.isEmpty()) {
-                    return;
-                }
-                // Lemmy's community search; Reddit's autocomplete endpoint does not exist on Lemmy.
-                subredditAutocompleteCall = mOauthRetrofit.create(LemmyAPI.class).search(communityQuery, null, null, null,
-                        "Communities", "TopAll", "All", 1, 10, mAccessToken);
-                subredditAutocompleteCall.enqueue(new Callback<String>() {
-                    @Override
-                    public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                        if (response.isSuccessful()) {
-                            ParseSubredditData.parseSubredditListingData(response.body(), nsfw, new ParseSubredditData.ParseSubredditListingDataListener() {
-                                @Override
-                                public void onParseSubredditListingDataSuccess(ArrayList<SubredditData> subredditData, String after) {
-                                    adapter.setSubreddits(subredditData);
-                                }
-
-                                @Override
-                                public void onParseSubredditListingDataFail() {
-
-                                }
-                            });
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-
-                    }
-                });
-            }
-        });
-        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-                .setTitle(R.string.go_to_community)
-                .setView(rootView)
-                .setPositiveButton(R.string.ok, (dialogInterface, i)
-                        -> {
-                    Utils.hideKeyboard(this);
-                    Intent subredditIntent = new Intent(this, ViewSubredditDetailActivity.class);
-                    subredditIntent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, thingEditText.getText().toString().trim());
-                    startActivity(subredditIntent);
-                })
-                .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
-                    Utils.hideKeyboard(this);
-                })
-                .setOnDismissListener(dialogInterface -> {
-                    subredditOrUserDialog = null;
-                    Utils.hideKeyboard(this);
-                })
-                .show();
-    }
-
-    private void goToUser() {
-        View rootView = getLayoutInflater().inflate(R.layout.dialog_go_to_thing_edit_text, coordinatorLayout, false);
-        TextInputEditText thingEditText = rootView.findViewById(R.id.text_input_edit_text_go_to_thing_edit_text);
-        thingEditText.requestFocus();
-        Utils.showKeyboard(this, new Handler(), thingEditText);
-        thingEditText.setOnEditorActionListener((textView, i, keyEvent) -> {
-            if (i == EditorInfo.IME_ACTION_DONE) {
-                Utils.hideKeyboard(this);
-                Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, thingEditText.getText().toString().trim());
-                startActivity(userIntent);
-                if (subredditOrUserDialog != null) {
-                    subredditOrUserDialog.dismiss();
-                }
-                return true;
-            }
-            return false;
-        });
-        subredditOrUserDialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-                .setTitle(R.string.go_to_user)
-                .setView(rootView)
-                .setPositiveButton(R.string.ok, (dialogInterface, i)
-                        -> {
-                    Utils.hideKeyboard(this);
-                    Intent userIntent = new Intent(this, ViewUserDetailActivity.class);
-                    userIntent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, thingEditText.getText().toString().trim());
-                    startActivity(userIntent);
-                })
-                .setNegativeButton(R.string.cancel, (dialogInterface, i) -> {
-                    Utils.hideKeyboard(this);
-                })
-                .setOnDismissListener(dialogInterface -> {
-                    subredditOrUserDialog = null;
-                    Utils.hideKeyboard(this);
-                })
-                .show();
-    }
-
     private void random() {
         RandomBottomSheetFragment randomBottomSheetFragment = new RandomBottomSheetFragment();
         Bundle bundle = new Bundle();
-        bundle.putBoolean(RandomBottomSheetFragment.EXTRA_IS_NSFW, !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false));
+        bundle.putBoolean(RandomBottomSheetFragment.EXTRA_IS_NSFW, isNsfwAllowed());
         randomBottomSheetFragment.setArguments(bundle);
         randomBottomSheetFragment.show(getSupportFragmentManager(), randomBottomSheetFragment.getTag());
     }
@@ -773,17 +592,6 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                 intent = new Intent(this, PostImageActivity.class);
                 startActivity(intent);
                 break;
-            case PostTypeBottomSheetFragment.TYPE_VIDEO:
-                intent = new Intent(this, PostVideoActivity.class);
-                startActivity(intent);
-                break;
-            case PostTypeBottomSheetFragment.TYPE_GALLERY:
-                intent = new Intent(this, PostGalleryActivity.class);
-                startActivity(intent);
-                break;
-            case PostTypeBottomSheetFragment.TYPE_POLL:
-                intent = new Intent(this, PostPollActivity.class);
-                startActivity(intent);
         }
     }
 
@@ -818,11 +626,11 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                     PostFragment mFragment = new PostFragment();
                     Bundle bundle = new Bundle();
                     bundle.putInt(PostFragment.EXTRA_POST_TYPE, PostPagingSource.TYPE_SEARCH);
-                    bundle.putString(PostFragment.EXTRA_NAME, mCommunityQualifiedName);
+                    bundle.putString(PostFragment.EXTRA_NAME, communityFullName);
                     bundle.putString(PostFragment.EXTRA_QUERY, mQuery);
-                    bundle.putString(PostFragment.EXTRA_TRENDING_SOURCE, getIntent().getStringExtra(EXTRA_TRENDING_SOURCE));
+                    bundle.putInt(PostFragment.EXTRA_CREATOR_ID, userId);
                     bundle.putString(PostFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                    bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountQualifiedName);
+                    bundle.putString(PostFragment.EXTRA_ACCOUNT_NAME, mAccountName);
                     mFragment.setArguments(bundle);
                     return mFragment;
                 }
@@ -830,10 +638,6 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                     SubredditListingFragment mFragment = new SubredditListingFragment();
                     Bundle bundle = new Bundle();
                     bundle.putString(SubredditListingFragment.EXTRA_QUERY, mQuery);
-                    bundle.putBoolean(SubredditListingFragment.EXTRA_IS_GETTING_SUBREDDIT_INFO, false);
-                    bundle.putString(SubredditListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                    bundle.putString(SubredditListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-                    bundle.putString(SubredditListingFragment.EXTRA_ACCOUNT_QUALIFIED_NAME, mAccountQualifiedName);
                     mFragment.setArguments(bundle);
                     return mFragment;
                 }
@@ -841,9 +645,6 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                     UserListingFragment mFragment = new UserListingFragment();
                     Bundle bundle = new Bundle();
                     bundle.putString(UserListingFragment.EXTRA_QUERY, mQuery);
-                    bundle.putBoolean(UserListingFragment.EXTRA_IS_GETTING_USER_INFO, false);
-                    bundle.putString(UserListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                    bundle.putString(UserListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
                     mFragment.setArguments(bundle);
                     return mFragment;
                 }
@@ -851,8 +652,8 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
                     CommentsListingFragment mFragment = new CommentsListingFragment();
                     Bundle bundle = new Bundle();
                     bundle.putString(CommentsListingFragment.EXTRA_SEARCH_QUERY, mQuery);
-                    bundle.putString(CommentsListingFragment.EXTRA_ACCESS_TOKEN, mAccessToken);
-                    bundle.putString(CommentsListingFragment.EXTRA_ACCOUNT_NAME, mAccountName);
+                    bundle.putString(CommentsListingFragment.EXTRA_SEARCH_COMMUNITY, communityFullName);
+                    bundle.putInt(CommentsListingFragment.EXTRA_SEARCH_CREATOR_ID, userId);
                     mFragment.setArguments(bundle);
                     return mFragment;
                 }
@@ -883,27 +684,18 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
 
             if (fragment instanceof PostFragment) {
                 ((PostFragment) fragment).changeSortType(sortType);
-                displaySortTypeInToolbar();
-            } else if (fragment instanceof SubredditListingFragment) {
-                ((SubredditListingFragment) fragment).changeSortType(sortType);
-                displaySortTypeInToolbar();
-            } else if (fragment instanceof UserListingFragment) {
-                ((UserListingFragment) fragment).changeSortType(sortType);
-                displaySortTypeInToolbar();
-            } else if (fragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) fragment).changeSortType(sortType);
-                displaySortTypeInToolbar();
-            }
-        }
-
-        void changeSortType(SortType sortType, int fragmentPosition) {
-            Fragment fragment = fragmentManager.findFragmentByTag("f" + fragmentPosition);
-            if (fragment instanceof SubredditListingFragment) {
-                ((SubredditListingFragment) fragment).changeSortType(sortType);
-            } else if (fragment instanceof UserListingFragment) {
-                ((UserListingFragment) fragment).changeSortType(sortType);
+            } else if (fragment instanceof ListingFragment) {
+                ((ListingFragment<?>) fragment).changeSortType(sortType);
             }
             displaySortTypeInToolbar();
+        }
+
+        /** How the list in front is sorted; null while it is not there yet. */
+        @Nullable
+        SortType getSortType() {
+            Fragment fragment = getCurrentFragment();
+            return fragment instanceof PostFragment ? ((PostFragment) fragment).getSortType()
+                    : fragment instanceof ListingFragment ? ((ListingFragment<?>) fragment).getSortType() : null;
         }
 
         public void refresh() {
@@ -931,30 +723,13 @@ public class SearchResultActivity extends BaseActivity implements SortTypeSelect
             Fragment fragment = getCurrentFragment();
             if (fragment instanceof PostFragment) {
                 ((PostFragment) fragment).goBackToTop();
-            } else if (fragment instanceof SubredditListingFragment) {
-                ((SubredditListingFragment) fragment).goBackToTop();
-            } else if (fragment instanceof UserListingFragment) {
-                ((UserListingFragment) fragment).goBackToTop();
-            } else if (fragment instanceof CommentsListingFragment) {
-                ((CommentsListingFragment) fragment).goBackToTop();
+            } else if (fragment instanceof ListingFragment) {
+                ((ListingFragment<?>) fragment).goBackToTop();
             }
         }
 
         void displaySortTypeInToolbar() {
-            Fragment fragment = getCurrentFragment();
-            if (fragment instanceof PostFragment) {
-                SortType sortType = ((PostFragment) fragment).getSortType();
-                Utils.displaySortTypeInToolbar(sortType, toolbar);
-            } else if (fragment instanceof SubredditListingFragment) {
-                SortType sortType = ((SubredditListingFragment) fragment).getSortType();
-                Utils.displaySortTypeInToolbar(sortType, toolbar);
-            } else if (fragment instanceof UserListingFragment) {
-                SortType sortType = ((UserListingFragment) fragment).getSortType();
-                Utils.displaySortTypeInToolbar(sortType, toolbar);
-            } else if (fragment instanceof CommentsListingFragment) {
-                SortType sortType = ((CommentsListingFragment) fragment).getSortType();
-                Utils.displaySortTypeInToolbar(sortType, toolbar);
-            }
+            Utils.displaySortTypeInToolbar(getSortType(), toolbar);
         }
 
         void filterPosts() {

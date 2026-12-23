@@ -39,12 +39,9 @@ import eu.toldi.infinityforlemmy.activities.MainActivity;
 import eu.toldi.infinityforlemmy.activities.MultiredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterUsageListingActivity;
-import eu.toldi.infinityforlemmy.activities.PostGalleryActivity;
 import eu.toldi.infinityforlemmy.activities.PostImageActivity;
 import eu.toldi.infinityforlemmy.activities.PostLinkActivity;
-import eu.toldi.infinityforlemmy.activities.PostPollActivity;
 import eu.toldi.infinityforlemmy.activities.PostTextActivity;
-import eu.toldi.infinityforlemmy.activities.PostVideoActivity;
 import eu.toldi.infinityforlemmy.activities.RulesActivity;
 import eu.toldi.infinityforlemmy.activities.SearchActivity;
 import eu.toldi.infinityforlemmy.activities.SearchResultActivity;
@@ -71,11 +68,8 @@ import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMoreBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
-import eu.toldi.infinityforlemmy.fragments.BlockedCommunitiesListingFragment;
-import eu.toldi.infinityforlemmy.fragments.BlockedInstancesListingFragment;
-import eu.toldi.infinityforlemmy.fragments.BlockedUsersListingFragment;
+import eu.toldi.infinityforlemmy.fragments.BlockListFragment;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
-import eu.toldi.infinityforlemmy.fragments.FollowedUsersListingFragment;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
 import eu.toldi.infinityforlemmy.fragments.MorePostsInfoFragment;
 import eu.toldi.infinityforlemmy.fragments.MultiRedditListingFragment;
@@ -141,9 +135,6 @@ public interface AppComponent {
     void inject(PostLinkActivity postLinkActivity);
 
     void inject(PostImageActivity postImageActivity);
-
-    void inject(PostVideoActivity postVideoActivity);
-
     void inject(FlairBottomSheetFragment flairBottomSheetFragment);
 
     void inject(RulesActivity rulesActivity);
@@ -157,8 +148,6 @@ public interface AppComponent {
     void inject(SearchResultActivity searchResultActivity);
 
     void inject(SearchSubredditsResultActivity searchSubredditsResultActivity);
-
-    void inject(FollowedUsersListingFragment followedUsersListingFragment);
 
     void inject(SubredditSelectionActivity subredditSelectionActivity);
 
@@ -278,8 +267,6 @@ public interface AppComponent {
     void inject(CrashReportsFragment crashReportsFragment);
 
     void inject(LockScreenActivity lockScreenActivity);
-
-    void inject(PostGalleryActivity postGalleryActivity);
     void inject(Infinity infinity);
 
 
@@ -294,9 +281,6 @@ public interface AppComponent {
     void inject(FontPreferenceFragment fontPreferenceFragment);
 
     void inject(CommentPreferenceFragment commentPreferenceFragment);
-
-    void inject(PostPollActivity postPollActivity);
-
     void inject(AccountChooserBottomSheetFragment accountChooserBottomSheetFragment);
 
     void inject(MaterialYouWorker materialYouWorker);
@@ -305,11 +289,7 @@ public interface AppComponent {
 
     void inject(BlockedThingListingActivity blockedThingListingActivity);
 
-    void inject(BlockedCommunitiesListingFragment blockedCommunitiesListingFragment);
-
-    void inject(BlockedUsersListingFragment blockedUsersListingFragment);
-
-    void inject(BlockedInstancesListingFragment blockedInstancesListingFragment);
+    void inject(BlockListFragment blockListFragment);
 
     void inject(CommentMoreBottomSheetFragment commentMoreBottomSheetFragment);
 

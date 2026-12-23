@@ -8,7 +8,6 @@
     <string name="settings_translation_title">Käännös</string>
     <string name="view_reddit_gallery_activity_video_label">Video %1$d/%2$d</string>
     <string name="app_lock_timeout_2_hours">2 tuntia</string>
-    <string name="option_6_hint">Valinta 6</string>
     <string name="dismiss">Hylkää</string>
     <string name="no_system_webview_error">Virhe avatessa järjestelmän WebView\'tä</string>
     <string name="settings_reset_all_settings_title">Nollaa kaikki asetukset</string>
@@ -75,7 +74,6 @@
     <string name="settings_show_comment_divider_title">Näytä kommenttijakaja</string>
     <string name="community_number_detail">%1$,d yhteisöä</string>
     <string name="no_posts">Viestejä ei löytynyt</string>
-    <string name="post_video_activity_label">Videon sisältävä viesti</string>
     <string name="settings_default_post_layout">Viestin oletusasettelu</string>
     <string name="settings_default_playback_speed_title">Toiston oletusnopeus</string>
     <string name="post_type_gallery">Galleria</string>
@@ -129,7 +127,6 @@
     <string name="action_stop_lazy_mode">Pysäytä laiskuustila</string>
     <string name="settings_customize_amoled_theme_title">Amoled-teema</string>
     <string name="set_to_lock_screen">Aseta lukitusnäytölle</string>
-    <string name="option_4_hint">Valinta 4</string>
     <string name="settings_tab_count">Välilehtien määrä</string>
     <string name="settings_hide_community_description_title">Piilota yhteisön kuvaus</string>
     <string name="edit_post_activity_label">Muokkaa viestiä</string>
@@ -165,7 +162,6 @@
     <string name="customize_post_filter_activity_label">Mukauta viestisuodatusta</string>
     <string name="action_add_comment">Lisää kommentti</string>
     <string name="cannot_fetch_community_info">Yhteisön tietoja ei voi noutaa</string>
-    <string name="option_1_hint">Valinta 1 (vaadittu)</string>
     <string name="comment_activity_label">Lähetä kommentti</string>
     <string name="theme_name_red">Punainen</string>
     <string name="post_filter_requires_a_name">Mikä on tämän viestisuodattimen nimi\?</string>
@@ -258,7 +254,6 @@
     <string name="settings_advanced_master_title">Lisäasetukset</string>
     <string name="small">Pieni</string>
     <string name="elapsed_time_years_ago">%1$d vuotta</string>
-    <string name="voting_length">Äänestyksen kesto: %1$d päivää</string>
     <string name="settings_show_divider_in_compact_layout">Näytä jakaja</string>
     <string name="app_lock_timeout_12_hours">12 tuntia</string>
     <string name="multi_reddit_name_hint">Nimi (enintään 50 merkkiä)</string>
@@ -291,7 +286,6 @@
     <string name="settings_link_handler_value_external_browser">Ulkoinen sovellus</string>
     <string name="theme_item_spoiler_text_color">Paljastustekstin väri</string>
     <string name="no_rule">Ei sääntöjä</string>
-    <string name="post_gallery_activity_label">Gallerian sisältävä viesti</string>
     <string name="error_getting_image">Virhe kuvaa noutaessa</string>
     <string name="always_on">Aina päällä</string>
     <string name="delete_post_success">Poisto onnistui</string>
@@ -314,7 +308,6 @@
     <string name="message_content_required">Kerro jotain vastaanottajalle</string>
     <string name="unfollow_failed">Seuraamisen lopettaminen epäonnistui</string>
     <string name="choose_a_user">Valitse käyttäjä</string>
-    <string name="option_3_hint">Valinta 3</string>
     <string name="no_more_posts">Ei enempää viestejä</string>
     <string name="user_themes">Omat teemat</string>
     <string name="sort_time_6months">6 kuukautta</string>
@@ -434,11 +427,9 @@
     <string name="share_theme">Jaa teema</string>
     <string name="comment_continue_thread">Jatka ketjua</string>
     <string name="no_communities">Yhteisöjä ei löytynyt</string>
-    <string name="option_5_hint">Valinta 5</string>
     <string name="color_picker">Värivalitsin</string>
     <string name="no_multi_reddits">Moniyhteisöjä ei löytynyt</string>
     <string name="sort_time_year">Vuosi</string>
-    <string name="select_an_image">Valitse ensin kuva</string>
     <string name="app_lock_timeout_10_mins">10 minuuttia</string>
     <string name="edit_theme_name">Muokkaa teeman nimeä</string>
     <string name="theme_item_spoiler_background_color">Paljastuksen taustaväri</string>
@@ -466,13 +457,11 @@
     <string name="only_spoiler">Vain paljastukset</string>
     <string name="app_lock_timeout_30_mins">30 minuuttia</string>
     <string name="communities">Yhteisöt</string>
-    <string name="error_getting_video">Virhe videota noutaessa</string>
     <string name="settings_acknowledgement_master_title">Tunnustukset</string>
     <string name="load_posts_error">Virhe ladatessa viestejä.
 \nNapauta yrittääksesi uudelleen.</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' on jo olemassa</string>
     <string name="settings_notification_interval_title">Ilmoitusten tarkastusväli</string>
-    <string name="error_loading_subscriptions">Tilauksia ei voi synkronoida</string>
     <string name="copy_text">Kopioi</string>
     <string name="message_username_required">Kenelle haluat lähettää tämän viestin\?</string>
     <string name="display_name_text">Näyttönimi</string>
@@ -482,7 +471,6 @@
     <string name="post_layout_card_2">Korttiasettelu 2</string>
     <string name="subscribe_failed">Tilaus epäonnistui</string>
     <string name="app_lock_timeout_6_hours">6 tuntia</string>
-    <string name="option_2_hint">Valinta 2 (vaadittu)</string>
     <string name="no_camera_available">Kamerasovellusta ei ole käytettävissä</string>
     <string name="view_imgur_media_activity_image_label">Kuva %1$d/%2$d</string>
     <string name="invalid_color">Virheellinen väri</string>
@@ -551,7 +539,6 @@
     <string name="settings_swipe_to_go_back_title">Pyyhkäise oikealle siirtyäksesi takaisin</string>
     <string name="load_comments_failed">Virhe ladatessa kommentteja.
 \nNapauta yrittääksesi uudelleen.</string>
-    <string name="error_processing_video">Virhe videota käsiteltäessä</string>
     <string name="error_processing_image">Virhe kuvaa käsiteltäessä</string>
     <string name="error_loading_rules">Virhe ladatessa sääntöjä.
 \nNapauta yrittääksesi uudelleen.</string>
@@ -566,7 +553,6 @@
     <string name="comment_load_more_comments_failed">Lataaminen epäonnistui. Napauta yrittääksesi uudelleen.</string>
     <string name="settings_immersive_interface_summary">Ei päde kaikkiin sivuihin</string>
     <string name="settings_immersive_interface_title">Immersiivinen käyttöliittymä</string>
-    <string name="post_poll_activity_label">Kyselyviesti</string>
     <string name="comment_filter_preference_activity_label">Kommenttisuodatin</string>
     <string name="write_comment_hint">Kiinnostavat ajatuksesi tähän</string>
     <string name="comment_content_required">Missä on kiinnostava ajatuksesi?</string>
@@ -575,7 +561,6 @@
     <string name="link_required">Hei, missä linkki?</string>
     <string name="posting">Lähetetään</string>
     <string name="post_failed">Ei pystytty lähettämään</string>
-    <string name="two_options_required">Hyvä kysely tarvitsee kaksi tai enemmän vaihtoehtoa!</string>
     <string name="download_started">Lataus aloitettu. Katso ilmoitus edistyksestä.</string>
     <string name="no_activity_found_for_share">Ei ole olemassa sovellusta, joka pystyisi käsittelemään tämän jakotoiminnon</string>
     <string name="posting_image">Lähetetään kuvaa</string>

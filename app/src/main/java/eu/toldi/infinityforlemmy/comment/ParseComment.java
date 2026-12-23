@@ -9,9 +9,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -284,72 +281,43 @@ public class ParseComment {
     }
 
 
-    public static Comment parseSingleComment(JSONObject jsonObject) throws JSONException {
-        JSONObject commentObj = jsonObject.getJSONObject("comment");
-        JSONObject creatorObj = jsonObject.getJSONObject("creator");
-        JSONObject postObj = jsonObject.getJSONObject("post");
-        JSONObject communityObj = jsonObject.getJSONObject("community");
-        JSONObject countsObj = jsonObject.getJSONObject("counts");
-        boolean isModerator = jsonObject.optBoolean("creator_is_moderator");
-        boolean isAdmin = jsonObject.optBoolean("creator_is_admin");
+    /** Reads a comment view, as in the comments of a post, in the inbox or in the results of a search. */
+    public static Comment parseSingleComment(JSONObject view) throws JSONException {
+        JSONObject comment = view.getJSONObject("comment");
+        JSONObject creator = view.getJSONObject("creator");
+        JSONObject post = view.getJSONObject("post");
+        JSONObject community = view.getJSONObject("community");
+        JSONObject counts = view.getJSONObject("counts");
 
+        String content = comment.getString("content");
+        String authorName = creator.getString("name");
+        BasicUserInfo author = new BasicUserInfo(creator.getInt("id"), authorName,
+                LemmyUtils.fullName(authorName, creator.getString("actor_id")), JSONUtils.text(creator, "avatar"),
+                JSONUtils.text(creator, "display_name", authorName));
+        String communityName = community.getString("name");
 
-        int id = commentObj.getInt("id");
-        int postID = postObj.getInt("id");
-        String fullName = creatorObj.getString("name");
-        String author = creatorObj.getString("name");
-        String authorQualifiedName = LemmyUtils.actorID2FullName(creatorObj.getString("actor_id"));
-        String linkAuthor = creatorObj.getString("actor_id");
+        // The counts contain the own vote, which the app adds itself.
+        int vote = view.optInt("my_vote");
+        int upvotes = counts.getInt("upvotes") - (vote > 0 ? 1 : 0);
+        int downvotes = counts.getInt("downvotes") - (vote < 0 ? 1 : 0);
 
-
-        String authorAvatar = null;
-        if(creatorObj.has("avatar")){
-            authorAvatar = creatorObj.getString("avatar");
-        }
-        long commentTimeMillis = ZonedDateTime.parse(commentObj.getString("published"),
-                DateTimeFormatter.ISO_DATE_TIME.withZone(ZoneId.of("Z"))).toInstant().toEpochMilli();
-        String content = commentObj.getString("content");
-        String commentMarkdown = content;
-        String commentRawText = content;
-        String linkId = postObj.getString("id");
-        String communityName = communityObj.getString("name");
-        String communityQualifiedName = LemmyUtils.actorID2FullName(communityObj.getString("actor_id"));
-
-        int upvotes = countsObj.getInt("upvotes");
-        int downvotes = countsObj.getInt("downvotes");
-        int voteType = (jsonObject.isNull("my_vote")) ? 0 : jsonObject.getInt("my_vote");
-        if (voteType != 0) {
-            if(voteType == 1) {
-                upvotes--;
-            } else {
-                downvotes--;
-            }
-        }
-        boolean isSubmitter = creatorObj.getInt("id") == postObj.getInt("creator_id");
-
-        String permalink = commentObj.getString("ap_id");
-        String[] path = commentObj.getString("path").split(Pattern.quote("."));
-
-
+        // Such as "0.12.34" for comment 34, which answers comment 12
+        String[] path = comment.getString("path").split(Pattern.quote("."));
         int depth = path.length - 2;
+        int childCount = counts.getInt("child_count");
 
-        Integer parentId = (depth > 0) ? Integer.valueOf(path[path.length - 2]) : null;
-        boolean collapsed = false;
-        boolean hasReply = countsObj.getInt("child_count") > 0;
-        boolean saved = jsonObject.getBoolean("saved");
-        boolean deleted = commentObj.getBoolean("deleted");
-        boolean removed = commentObj.getBoolean("removed");
-        long edited = 0;
-        BasicUserInfo authorInfo = new BasicUserInfo(creatorObj.getInt("id"), author, authorQualifiedName, creatorObj.optString("avatar", ""), creatorObj.optString("display_name", author));
-        Comment comment = new Comment(id, postID, authorInfo, linkAuthor, commentTimeMillis,
-                commentMarkdown, commentRawText, linkId, communityName, communityQualifiedName, parentId,
-                downvotes, upvotes, voteType, isSubmitter, isModerator, isAdmin, permalink, depth, collapsed, hasReply, saved, deleted, removed, edited, path);
-        int child_count = countsObj.getInt("child_count");
-        comment.setChildCount(child_count);
-        comment.setAuthorIconUrl(authorAvatar);
-        return comment;
+        Comment read = new Comment(comment.getInt("id"), post.getInt("id"), author,
+                LemmyUtils.dateStringToMills(comment.getString("published")), content, content,
+                communityName, LemmyUtils.fullName(communityName, community.getString("actor_id")),
+                depth > 0 ? Integer.valueOf(path[depth]) : null, downvotes, upvotes, vote,
+                creator.getInt("id") == post.getInt("creator_id"), view.optBoolean("creator_is_moderator"),
+                view.optBoolean("creator_is_admin"), comment.getString("ap_id"), depth, false, childCount > 0,
+                view.optBoolean("saved"), comment.optBoolean("deleted"), comment.optBoolean("removed"),
+                LemmyUtils.dateStringToMills(JSONUtils.text(comment, "updated")), path);
+        read.setChildCount(childCount);
+        read.setPostTitle(JSONUtils.text(post, "name"));
+        return read;
     }
-
 
     @Nullable
     private static String parseSentCommentErrorMessage(String response) {

@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Sélectionner une communauté</string>
     <string name="post_link_activity_label">Publier un lien</string>
     <string name="post_image_activity_label">Publier une image</string>
-    <string name="post_video_activity_label">Publier une vidéo</string>
     <string name="rules_activity_label">Règles</string>
     <!-- Everyone in france uses the english word for subreddits -->
     <string name="search_community_activity_label">Communautés</string>
@@ -139,11 +138,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Cette post a besoin d\'un bon titre</string>
     <string name="link_required">Hé, où est le lien \?</string>
-    <string name="select_an_image">Veuillez d\'abord sélectionner une image</string>
     <string name="posting">post en cours</string>
     <string name="post_failed">Impossible de publier</string>
     <string name="error_processing_image">Erreur de traitement d\'image</string>
-    <string name="error_processing_video">Erreur de traitement de la vidéo</string>
     <string name="download_started">Le téléchargement a commencé. Vérifiez l\'état de progression sur la notification.</string>
     <string name="comment_load_more_comments">Charger plus de commentaires</string>
     <string name="comment_load_more_comments_failed">Le chargement a échoué. Appuyez pour réessayer.</string>
@@ -163,7 +160,6 @@
     <string name="select_from_gallery">Sélectionner une image</string>
     <string name="select_again">Sélectionner à nouveau</string>
     <string name="error_getting_image">Erreur dans l\'obtention de l\'image</string>
-    <string name="error_getting_video">Erreur dans l\'obtention de la vidéo</string>
     <string name="no_camera_available">Aucune application d’appareil photo disponible</string>
     <string name="error_creating_temp_file">Erreur de création d\'un fichier temporaire</string>
     <string name="spoiler">Spoiler</string>
@@ -407,8 +403,6 @@
     <string name="elapsed_time_a_year_ago">1 an</string>
     <string name="elapsed_time_years_ago">%1$d ans</string>
     <string name="error_getting_multi_reddit_data">Erreur de récupération des données de la multi-communauté</string>
-    <string name="error_loading_multi_reddit_list">Impossible de synchroniser les multi-communautés</string>
-    <string name="error_loading_subscriptions">Impossible de synchroniser les abonnements</string>
     <string name="share_this_app">Essaie Continuity, un super client Lemmy !
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Impossible de récupérer le nom de la communauté</string>
@@ -934,7 +928,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="get_image_bitmap_failed">Impossible d\'obtenir le bitmap de l\'image</string>
     <string name="upload_image_failed">Impossible de téléverser l\'image</string>
     <string name="search_comments">Chercher des commentaires</string>
-    <string name="please_wait_image_is_uploading">Une image est toujours en train d\'être téléversée. Merci d\'attendre.</string>
     <string name="settings_post_details_title">Détails du post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Séparez le post et les commentaires en mode portrait</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Séparez le post et les commentaires en mode paysage</string>
@@ -953,7 +946,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_link_handler_title">Gestionnaire de liens</string>
     <string name="settings_loop_video_summary">Redémarrez l\'application pour appliquer ce réglage aux vidéos en lecture automatique</string>
     <string name="app_lock_timeout_1_hour">1 heure</string>
-    <string name="voting_length">Durée du vote : %1$d jours</string>
     <string name="no_activity_found_for_external_browser">Aucune application externe ne peut ouvrir ce lien</string>
     <string name="extra_small">Tout petit</string>
     <string name="settings_loop_video_title">Jouer en boucle</string>
@@ -977,20 +969,17 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="invalid_username_or_password">Nom ou mot de passe invalide</string>
     <string name="settings_user_default_sort_type_title">Type de tri des comptes par défaut</string>
     <string name="app_lock_timeout_6_hours">6 heures</string>
-    <string name="post_gallery_activity_label">Album</string>
     <string name="select_communities_and_users">Sélectionner des communautés et des comptes</string>
     <string name="settings_credits_lock_screen_animation_title">Animation de verrouillage de l\'écran</string>
     <string name="edited_time">Édité le %s</string>
     <string name="copy_multi_reddit_path_failed">Échec de copie du chemin de la multicommunauté</string>
     <string name="edited">Édité</string>
-    <string name="post_poll_activity_label">Sondage</string>
     <string name="action_block_user">Bloquer l’utilisateur</string>
     <string name="action_open_external_browser">Ouvrir dans le navigateur</string>
     <string name="action_playback_speed">Vitesse de lecture</string>
     <string name="action_contact_mods">Contacter les modérateurs</string>
     <string name="action_more_options">Plus d’options</string>
     <string name="invalid_response">Réponse invalide du serveur</string>
-    <string name="two_options_required">Un bon sondage a besoin de deux options ou plus !</string>
     <string name="settings_main_page_back_button_action">Action du bouton Retour sur la page d\'accueil</string>
     <string name="settings_open_navigation_drawer">Ouvrir le menu de navigation</string>
     <string name="settings_number_of_columns_in_post_feed_unfolded_portrait_title">Portrait (déplié)</string>
@@ -1066,14 +1055,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="select_a_ttf_font">Sélectionnez un fichier de police TTF</string>
     <string name="unable_to_load_font">Impossible de charger votre police personnalisée</string>
     <string name="unable_to_copy_font_file">Impossible de copier votre police</string>
-    <string name="reddit_gallery_item_caption_hint">Légende (180 caractères max)</string>
-    <string name="reddit_gallery_item_url_hint">URL</string>
-    <string name="option_1_hint">Option 1 (Requise)</string>
-    <string name="option_2_hint">Option 2 (Requise)</string>
-    <string name="option_3_hint">Option 3</string>
-    <string name="option_4_hint">Option 4</string>
-    <string name="option_5_hint">Option 5</string>
-    <string name="option_6_hint">Option 6</string>
     <string name="not_a_valid_number">Nombre non valide</string>
     <string name="settings_show_statistics">Afficher statistiques</string>
     <string name="settings_category_community_and_user_pages_title">Communauté et pages utilisateurs</string>

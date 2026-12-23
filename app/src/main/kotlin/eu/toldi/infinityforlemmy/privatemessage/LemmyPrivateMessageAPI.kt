@@ -15,8 +15,8 @@ import retrofit2.Retrofit
 class LemmyPrivateMessageAPI(val accountName: String?, retrofit: Retrofit?, private val legacyAuth: String?) {
     private val api = retrofit?.create(LemmyAPI::class.java)
 
-    fun fetch(page: Int, peerId: Int?, listener: Result<List<PrivateMessage>>) =
-        request(api?.privateMessageList(page, PAGE_SIZE, false, legacyAuth, peerId), listener) { json ->
+    fun fetch(page: Int, peerId: Int?, unreadOnly: Boolean, listener: Result<List<PrivateMessage>>) =
+        request(api?.privateMessageList(page, PAGE_SIZE, unreadOnly, legacyAuth, peerId), listener) { json ->
             val rows = json.getJSONArray("private_messages")
             (0 until rows.length()).map { parsePrivateMessage(rows.getJSONObject(it)) }
         }

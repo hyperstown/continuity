@@ -60,9 +60,7 @@ public class FetchRandomSubredditOrPostActivity extends BaseActivity {
             @Override
             public void community(@NonNull String qualifiedName) {
                 if (!isCanceled) {
-                    Intent intent = new Intent(FetchRandomSubredditOrPostActivity.this, ViewSubredditDetailActivity.class);
-                    intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, qualifiedName);
-                    startActivity(intent);
+                    startActivity(ViewSubredditDetailActivity.intent(FetchRandomSubredditOrPostActivity.this, qualifiedName));
                     finish();
                 }
             }

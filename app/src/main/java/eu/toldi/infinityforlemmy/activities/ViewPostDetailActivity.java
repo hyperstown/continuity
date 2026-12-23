@@ -47,10 +47,8 @@ import org.greenrobot.eventbus.Subscribe;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -177,7 +175,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
     @State
     String query;
     @State
-    String trendingSource;
+    int creatorId;
     @State
     PostFilter postFilter;
     @State
@@ -191,13 +189,11 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
     @State
     @LoadingMorePostsStatus
     int loadingMorePostsStatus = LoadingMorePostsStatus.NOT_LOADING;
-    public Map<String, String> authorIcons = new HashMap<>();
     private FragmentManager fragmentManager;
     private SectionsPagerAdapter sectionsPagerAdapter;
     private String mAccessToken;
-    private String mAccountName;
 
-    private String mAccountQalifiedName;
+    private String mAccountName;
     private long postFragmentId;
     private int postListPosition;
     private int orientation;
@@ -299,8 +295,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
         }
 
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
-        mAccountQalifiedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         mVolumeKeysNavigateComments = mSharedPreferences.getBoolean(SharedPreferencesUtils.VOLUME_KEYS_NAVIGATE_COMMENTS, false);
 
@@ -385,7 +380,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
 
     private void checkNewAccountAndBindView(Bundle savedInstanceState) {
         if (mNewAccountName != null) {
-            if (!mNewAccountName.equals(mAccountQalifiedName)) {
+            if (!mNewAccountName.equals(mAccountName)) {
                 SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
                         new Handler(), mNewAccountName, newAccount -> {
                             if (newAccount == null) {
@@ -397,8 +392,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
                             Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
 
                             mNewAccountName = null;
-                            mAccountName = newAccount.getDisplay_name();
-                            mAccountQalifiedName = newAccount.getAccountName();
+                            mAccountName = newAccount.getAccountName();
                             mAccessToken = newAccount.getAccessToken();
 
                             bindView(savedInstanceState);
@@ -461,11 +455,11 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
         return isNsfwSubreddit;
     }
 
-    private void editComment(String commentAuthor, String commentContentMarkdown, int position) {
+    private void editComment(String commentContentMarkdown, int position) {
         if (sectionsPagerAdapter != null) {
             ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
             if (fragment != null) {
-                fragment.editComment(commentAuthor, commentContentMarkdown, position);
+                fragment.editComment(commentContentMarkdown, position);
             }
         }
     }
@@ -573,7 +567,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
                         call = api.getUserPosts(username, sortType.value, nextPage, 25, false, mAccessToken);
                         break;
                     case PostPagingSource.TYPE_SEARCH:
-                        call = api.search(query, null, subredditName, null, "Post", sortType.value, "All", nextPage, 25, mAccessToken);
+                        call = api.search(query, null, subredditName, creatorId == 0 ? null : creatorId, "Posts", sortType.value, "All", nextPage, 25, mAccessToken);
                         break;
                     case PostPagingSource.TYPE_MULTI_REDDIT:
                         // TODO: Implement multi community
@@ -748,7 +742,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
             this.userWhere = event.userWhere;
             this.multiPath = event.multiPath;
             this.query = event.query;
-            this.trendingSource = event.trendingSource;
+            this.creatorId = event.creatorId;
             this.postFilter = event.postFilter;
             this.sortType = event.sortType.getType();
             this.sortTime = event.sortType.getTime();
@@ -775,8 +769,7 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == EDIT_COMMENT_REQUEST_CODE) {
             if (data != null && resultCode == Activity.RESULT_OK) {
-                editComment(null,
-                        data.getStringExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_CONTENT),
+                editComment(data.getStringExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_CONTENT),
                         data.getExtras().getInt(EditCommentActivity.EXTRA_EDITED_COMMENT_POSITION));
             }
         } else if (requestCode == CommentActivity.WRITE_COMMENT_REQUEST_CODE) {

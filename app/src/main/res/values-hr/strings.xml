@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Odaberi podreddit</string>
     <string name="post_link_activity_label">Poveznica</string>
     <string name="post_image_activity_label">Slika</string>
-    <string name="post_video_activity_label">Videozapis</string>
     <string name="rules_activity_label">Pravila</string>
     <string name="search_community_activity_label">Podredditi</string>
     <string name="edit_post_activity_label">Uredi objavu</string>
@@ -134,11 +133,9 @@
     <!-- Fuzzy -->
     <string name="title_required">Objava treba dobar naslov</string>
     <string name="link_required">Hej, gdje je poveznica\?</string>
-    <string name="select_an_image">Molim prvo odaberite sliku</string>
     <string name="posting">Objavljivanje</string>
     <string name="post_failed">Objavljivanje nije uspjelo</string>
     <string name="error_processing_image">Pogreška pri obradi slike</string>
-    <string name="error_processing_video">Pogreška pri obradi videozapisa</string>
     <string name="download_started">Preuzimanje započelo. Porovjerite obavijesti za napredak.</string>
     <string name="comment_load_more_comments">Učitaj više komentara</string>
     <string name="comment_load_more_comments_failed">Učitavanje nije uspjelo. Dodirnite za ponovni pokušaj.</string>
@@ -158,7 +155,6 @@
     <string name="select_from_gallery">Odaberite sliku</string>
     <string name="select_again">Odaberite ponovo</string>
     <string name="error_getting_image">Pogreška pri dohvaćanju slike</string>
-    <string name="error_getting_video">Pogreška pri dohvaćanju videozapisa</string>
     <string name="no_camera_available">Nema dostupne aplikacije kamere</string>
     <string name="error_creating_temp_file">Pogreška pri stvaranju temp datoteke</string>
     <string name="spoiler">Spojler</string>
@@ -386,8 +382,6 @@
     <string name="elapsed_time_a_year_ago">Prije godinu dana</string>
     <string name="elapsed_time_years_ago">Prije %1$d godine/a</string>
     <string name="error_getting_multi_reddit_data">Pogreška pri dohvaćanju podataka multireddita</string>
-    <string name="error_loading_multi_reddit_list">Nije moguće sinkronizirati multireddite</string>
-    <string name="error_loading_subscriptions">Nije moguće sinkronizirati pretplate</string>
     <string name="error_getting_community_name">Pogreška pri dohvaćanju imena podreddita</string>
     <string name="share_post_link">Podijeli poveznicu objave</string>
     <string name="share_image_link">Podijeli poveznicu slike</string>

@@ -5,51 +5,40 @@ import android.content.Intent;
 import android.graphics.PorterDuff;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.Spanned;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.bumptech.glide.Glide;
-import com.evernote.android.state.State;
 import com.google.android.material.card.MaterialCardView;
 
-import java.util.concurrent.Executor;
-
 import javax.inject.Inject;
-import javax.inject.Named;
 
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
-import eu.toldi.infinityforlemmy.adapters.ModeratorRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.asynctasks.InsertSubredditData;
+import eu.toldi.infinityforlemmy.adapters.ThingListAdapter;
+import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.community.CommunityStats;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
-import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditViewModel;
-import eu.toldi.infinityforlemmy.user.BasicUserRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonConfiguration;
@@ -57,7 +46,6 @@ import io.noties.markwon.MarkwonPlugin;
 import io.noties.markwon.core.MarkwonTheme;
 import io.noties.markwon.recycler.MarkwonAdapter;
 import me.saket.bettermovementmethod.BetterLinkMovementMethod;
-import retrofit2.Retrofit;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -66,13 +54,8 @@ import androidx.core.graphics.Insets;
 
 public class SidebarFragment extends Fragment {
 
-    public static final String EXTRA_SUBREDDIT_NAME = "ESN";
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_COMMUNITY_QUALIFIED_NAME = "ECQN";
-
     public static final String EXTRA_SHOW_STATISTICS = "ESS";
     public static final String EXTRA_DISABLE_IMAGE_PREVIEW = "EDIP";
-    public SubredditViewModel mSubredditViewModel;
     @BindView(R.id.swipe_refresh_layout_sidebar_fragment)
     SwipeRefreshLayout swipeRefreshLayout;
     @BindView(R.id.markdown_recycler_view_sidebar_fragment)
@@ -115,34 +98,18 @@ public class SidebarFragment extends Fragment {
     MaterialCardView statisticsCard;
 
     @Inject
-    @Named("no_oauth")
-    RetrofitHolder mRetrofit;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
-    @Inject
     CustomThemeWrapper mCustomThemeWrapper;
-    @Inject
-    Executor mExecutor;
     private ViewSubredditDetailActivity activity;
-    private String mAccessToken;
-    private String subredditName;
 
     private boolean mShowStatistics;
 
     private boolean mDisableImagePreview;
 
-    private String communityQualifiedName;
-
     private LinearLayoutManagerBugFixed linearLayoutManager;
     private int markdownColor;
     private String sidebarDescription;
 
-    @State
-    CommunityStats mCommunityStats;
-    private BasicUserRecyclerViewAdapter moderatorAdapter;
+    private ThingListAdapter<BasicUserInfo> moderatorAdapter;
     private Markwon markwon;
     private MarkwonAdapter markwonAdapter;
 
@@ -172,15 +139,8 @@ public class SidebarFragment extends Fragment {
             });
         }
 
-        mAccessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
-        subredditName = getArguments().getString(EXTRA_SUBREDDIT_NAME);
-        communityQualifiedName = getArguments().getString(EXTRA_COMMUNITY_QUALIFIED_NAME);
         mShowStatistics = getArguments().getBoolean(EXTRA_SHOW_STATISTICS, true);
         mDisableImagePreview = getArguments().getBoolean(EXTRA_DISABLE_IMAGE_PREVIEW, false);
-        if (communityQualifiedName == null) {
-            Toast.makeText(activity, R.string.error_getting_community_name, Toast.LENGTH_SHORT).show();
-            return rootView;
-        }
 
         swipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         swipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
@@ -257,49 +217,40 @@ public class SidebarFragment extends Fragment {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 if (dy > 0) {
-                    ((ViewSubredditDetailActivity) activity).contentScrollDown();
+                    activity.contentScrollDown();
                 } else if (dy < 0) {
-                    ((ViewSubredditDetailActivity) activity).contentScrollUp();
+                    activity.contentScrollUp();
                 }
 
             }
         });
 
         moderatorsRecyclerView.setLayoutManager(new LinearLayoutManagerBugFixed(activity));
-        moderatorAdapter = new ModeratorRecyclerViewAdapter(activity,
-                mCustomThemeWrapper);
+        moderatorAdapter = ThingListAdapter.people(activity, mCustomThemeWrapper, mCustomThemeWrapper.getModerator());
         moderatorsRecyclerView.setAdapter(moderatorAdapter);
 
-        mSubredditViewModel = new ViewModelProvider(activity,
-                new SubredditViewModel.Factory(activity.getApplication(), mRedditDataRoomDatabase, communityQualifiedName))
-                .get(SubredditViewModel.class);
-        mSubredditViewModel.getSubredditLiveData().observe(getViewLifecycleOwner(), subredditData -> {
-            if (subredditData != null) {
-                sidebarDescription = subredditData.getSidebarDescription();
-                if (sidebarDescription != null && !sidebarDescription.equals("")) {
-                    markwonAdapter.setMarkdown(markwon, sidebarDescription);
-                    // noinspection NotifyDataSetChanged
-                    markwonAdapter.notifyDataSetChanged();
-                }
-            }
-        });
-        showCommunityStats();
-
-        swipeRefreshLayout.setOnRefreshListener(this::fetchSubredditData);
-        // Show what the database has and ask the instance once. Never fetch because of what the database lacks: every
-        // answer is saved there and reported back here, so a missing community would be requested without end.
-        fetchSubredditData();
+        LoadingViewModel<SubredditData> community = activity.getCommunityViewModel();
+        community.getData().observe(getViewLifecycleOwner(), this::showCommunity);
+        community.isLoading().observe(getViewLifecycleOwner(), swipeRefreshLayout::setRefreshing);
+        swipeRefreshLayout.setOnRefreshListener(community::refresh);
 
         return rootView;
     }
 
-    private void showCommunityStats() {
-        if (mCommunityStats != null) {
+    private void showCommunity(SubredditData community) {
+        sidebarDescription = community.getSidebarDescription();
+        markwonAdapter.setMarkdown(markwon, sidebarDescription);
+        // noinspection NotifyDataSetChanged
+        markwonAdapter.notifyDataSetChanged();
+        moderatorAdapter.show(community.getModerators());
+
+        CommunityStats statistics = community.getCommunityStats();
+        if (statistics != null) {
             communityStatisticsBlock.setVisibility(View.VISIBLE);
-            nSubscribersTextView.setText(getString(R.string.subscribers_number_detail, mCommunityStats.getSubscribers()));
-            nActiveUsersTextView.setText(getString(R.string.active_users_number_detail, mCommunityStats.getActiveUsers()));
-            nPostsTextView.setText(getString(R.string.post_count_detail, mCommunityStats.getPosts()));
-            nCommentsTextView.setText(getString(R.string.comment_count_detail, mCommunityStats.getComments()));
+            nSubscribersTextView.setText(getString(R.string.subscribers_number_detail, statistics.getSubscribers()));
+            nActiveUsersTextView.setText(getString(R.string.active_users_number_detail, statistics.getActiveUsers()));
+            nPostsTextView.setText(getString(R.string.post_count_detail, statistics.getPosts()));
+            nCommentsTextView.setText(getString(R.string.comment_count_detail, statistics.getComments()));
         }
     }
 
@@ -307,29 +258,6 @@ public class SidebarFragment extends Fragment {
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         activity = (ViewSubredditDetailActivity) context;
-    }
-
-    public void fetchSubredditData() {
-        swipeRefreshLayout.setRefreshing(true);
-        FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), communityQualifiedName, mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
-            @Override
-            public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                if (getView() == null) {
-                    return;  // The user has left the screen.
-                }
-                mCommunityStats = subredditData.getCommunityStats();
-                showCommunityStats();
-                moderatorAdapter.setUsers(subredditData.getModerators());
-                InsertSubredditData.insertSubredditData(mExecutor, new Handler(), mRedditDataRoomDatabase,
-                        subredditData, () -> swipeRefreshLayout.setRefreshing(false));
-            }
-
-            @Override
-            public void onFetchSubredditDataFail(boolean isQuarantined) {
-                swipeRefreshLayout.setRefreshing(false);
-                Toast.makeText(activity, R.string.cannot_fetch_sidebar, Toast.LENGTH_SHORT).show();
-            }
-        });
     }
 
     public void goBackToTop() {

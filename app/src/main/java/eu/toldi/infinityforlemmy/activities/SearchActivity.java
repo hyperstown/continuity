@@ -27,6 +27,7 @@ import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.evernote.android.state.State;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -47,26 +48,19 @@ import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
+import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.adapters.SearchActivityRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
-import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customviews.CommunitySuggestions;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQuery;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQueryViewModel;
-import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditWithSelection;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-import retrofit2.Retrofit;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
@@ -75,8 +69,11 @@ import androidx.core.graphics.Insets;
 public class SearchActivity extends BaseActivity {
 
     public static final String EXTRA_QUERY = "EQ";
-    public static final String EXTRA_SUBREDDIT_NAME = "ESN";
-    public static final String EXTRA_SUBREDDIT_IS_USER = "ESIU";
+    /** The community to search in, as name@host. */
+    public static final String EXTRA_COMMUNITY_FULL_NAME = "ECF";
+    /** The person whose posts and comments to search, as name@host. Needs their id on the current instance as well. */
+    public static final String EXTRA_USER_FULL_NAME = "EUF";
+    public static final String EXTRA_USER_ID = "EUI";
     public static final String EXTRA_SEARCH_ONLY_SUBREDDITS = "ESOS";
     public static final String EXTRA_RETURN_USER_HANDLE = "selected_user_handle";
     public static final String EXTRA_SEARCH_ONLY_USERS = "ESOU";
@@ -88,15 +85,10 @@ public class SearchActivity extends BaseActivity {
     public static final String EXTRA_RETURN_USER_ICON_URL = "ERUIU";
     public static final String EXTRA_IS_MULTI_SELECTION = "EIMS";
     public static final int SUICIDE_PREVENTION_ACTIVITY_REQUEST_CODE = 101;
-    public static final String EXTRA_COMMUNITY_FULL_NAME = "ECF";
-
-    private static final String SUBREDDIT_NAME_STATE = "SNS";
-    private static final String SUBREDDIT_IS_USER_STATE = "SIUS";
 
     private static final int SUBREDDIT_SELECTION_REQUEST_CODE = 0;
     private static final int SUBREDDIT_SEARCH_REQUEST_CODE = 1;
     private static final int USER_SEARCH_REQUEST_CODE = 2;
-    private static final String COMMUNITY_QUALIFIED_NAME = "CQN";
 
     @BindView(R.id.coordinator_layout_search_activity)
     CoordinatorLayout coordinatorLayout;
@@ -123,8 +115,8 @@ public class SearchActivity extends BaseActivity {
     @BindView(R.id.recycler_view_search_activity)
     RecyclerView recyclerView;
     @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
+    @Named("no_oauth")
+    RetrofitHolder mRetrofit;
     @Inject
     RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
@@ -143,17 +135,17 @@ public class SearchActivity extends BaseActivity {
     private String mAccountName;
     private String mAccessToken;
     private String query;
-    private String subredditName;
-
-    private SubscribedSubredditData communityData;
-
-    private String communityQualifiedName;
-    private boolean subredditIsUser;
+    // Where to search: in one community, in what one person wrote, or, without either, everywhere.
+    @State
+    String communityFullName;
+    @State
+    String userFullName;
+    @State
+    int userId;
     private boolean searchOnlySubreddits;
     private boolean searchOnlyUsers;
     private SearchActivityRecyclerViewAdapter adapter;
     private SubredditAutocompleteRecyclerViewAdapter subredditAutocompleteRecyclerViewAdapter;
-    private Call<String> subredditAutocompleteCall;
     RecentSearchQueryViewModel mRecentSearchQueryViewModel;
 
     @Override
@@ -223,7 +215,7 @@ public class SearchActivity extends BaseActivity {
             searchEditText.setHint(getText(R.string.search_only_users_hint));
         }
 
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
         boolean nsfw = mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false);
 
@@ -233,7 +225,7 @@ public class SearchActivity extends BaseActivity {
                 Intent returnIntent = new Intent();
                 if (getIntent().getBooleanExtra(EXTRA_IS_MULTI_SELECTION, false)) {
                     ArrayList<SubredditWithSelection> subredditNameList = new ArrayList<>();
-                    subredditNameList.add(new SubredditWithSelection(subredditData.getName(), subredditData.getIconUrl(), LemmyUtils.actorID2FullName(subredditData.getActorId())));
+                    subredditNameList.add(new SubredditWithSelection(subredditData.getName(), subredditData.getIconUrl(), subredditData.getFullName()));
                     returnIntent.putParcelableArrayListExtra(RETURN_EXTRA_SELECTED_SUBREDDIT_NAMES, subredditNameList);
                 } else {
                     returnIntent.putExtra(EXTRA_RETURN_SUBREDDIT_NAME, new SubscribedSubredditData(subredditData));
@@ -241,9 +233,7 @@ public class SearchActivity extends BaseActivity {
                 }
                 setResult(Activity.RESULT_OK, returnIntent);
             } else {
-                Intent intent = new Intent(SearchActivity.this, ViewSubredditDetailActivity.class);
-                intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY, subredditData.getName());
-                startActivity(intent);
+                startActivity(ViewSubredditDetailActivity.intent(this, subredditData.getFullName()));
             }
             finish();
         });
@@ -265,58 +255,20 @@ public class SearchActivity extends BaseActivity {
 
             @Override
             public void afterTextChanged(Editable s) {
-                if (!s.toString().trim().isEmpty()) {
-                    if (subredditAutocompleteCall != null) {
-                        subredditAutocompleteCall.cancel();
-                    }
-
-                    String communityQuery = s.toString().trim();
-                    if (communityQuery.isEmpty()) {
-                        return;
-                    }
-                    // Lemmy's community search; Reddit's autocomplete endpoint does not exist on Lemmy.
-                    subredditAutocompleteCall = mOauthRetrofit.create(LemmyAPI.class).search(communityQuery, null, null, null,
-                            "Communities", "TopAll", "All", 1, 10, mAccessToken);
-                    subredditAutocompleteCall.enqueue(new Callback<>() {
-                        @Override
-                        public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                            if (response.isSuccessful() && !call.isCanceled()) {
-                                ParseSubredditData.parseSubredditListingData(response.body(), nsfw, new ParseSubredditData.ParseSubredditListingDataListener() {
-                                    @Override
-                                    public void onParseSubredditListingDataSuccess(ArrayList<SubredditData> subredditData, String after) {
-                                        subredditAutocompleteRecyclerViewAdapter.setSubreddits(subredditData);
-                                        recyclerView.setAdapter(subredditAutocompleteRecyclerViewAdapter);
-                                    }
-
-                                    @Override
-                                    public void onParseSubredditListingDataFail() {
-
-                                    }
-                                });
-                            }
-                        }
-
-                        @Override
-                        public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-
-                        }
-                    });
-                    clearSearchTextImageView.setVisibility(View.VISIBLE);
-                } else {
-                    // Back to recent searches; late suggestions for the old text must not replace them.
-                    if (subredditAutocompleteCall != null) {
-                        subredditAutocompleteCall.cancel();
-                    }
-                    if (adapter != null) {
-                        recyclerView.setAdapter(adapter);
-                    }
-                    clearSearchTextImageView.setVisibility(View.GONE);
-                }
+                clearSearchTextImageView.setVisibility(s.length() == 0 ? View.GONE : View.VISIBLE);
             }
         });
+        if (!searchOnlyUsers) {
+            CommunitySuggestions.attach(searchEditText, mRetrofit, mAccessToken, nsfw, communities -> {
+                subredditAutocompleteRecyclerViewAdapter.setSubreddits(communities);
+                // Without text: the recent searches of the account, or nothing.
+                boolean showRecentSearches = searchEditText.getText().toString().trim().isEmpty() && adapter != null;
+                recyclerView.setAdapter(showRecentSearches ? adapter : subredditAutocompleteRecyclerViewAdapter);
+            });
+        }
 
         searchEditText.setOnEditorActionListener((v, actionId, event) -> {
-            if ((actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_SEARCH) || (event.getKeyCode() == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN)) {
+            if ((actionId == EditorInfo.IME_ACTION_DONE || actionId == EditorInfo.IME_ACTION_SEARCH) || (event != null && event.getKeyCode() == KeyEvent.KEYCODE_ENTER && event.getAction() == KeyEvent.ACTION_DOWN)) {
                 if (!searchEditText.getText().toString().isEmpty()) {
                     search(searchEditText.getText().toString());
                     return true;
@@ -356,18 +308,13 @@ public class SearchActivity extends BaseActivity {
                     .show();
         });
 
-        if (savedInstanceState != null) {
-            subredditName = savedInstanceState.getString(SUBREDDIT_NAME_STATE);
-            subredditIsUser = savedInstanceState.getBoolean(SUBREDDIT_IS_USER_STATE);
-
-            if (subredditName == null) {
-                subredditNameTextView.setText(R.string.all_communities);
-            } else {
-                subredditNameTextView.setText(subredditName);
-            }
-        } else {
+        if (savedInstanceState == null) {
             query = getIntent().getStringExtra(EXTRA_QUERY);
+            communityFullName = getIntent().getStringExtra(EXTRA_COMMUNITY_FULL_NAME);
+            userFullName = getIntent().getStringExtra(EXTRA_USER_FULL_NAME);
+            userId = getIntent().getIntExtra(EXTRA_USER_ID, 0);
         }
+        showWhereToSearch();
         bindView();
 
         if (searchOnlySubreddits || searchOnlyUsers) {
@@ -379,17 +326,21 @@ public class SearchActivity extends BaseActivity {
                 startActivityForResult(intent, SUBREDDIT_SELECTION_REQUEST_CODE);
             });
         }
+    }
 
-        Intent intent = getIntent();
-        if (intent.hasExtra(EXTRA_SUBREDDIT_NAME)) {
-            subredditName = intent.getStringExtra(EXTRA_SUBREDDIT_NAME);
-            communityQualifiedName = intent.getStringExtra(EXTRA_COMMUNITY_FULL_NAME);
-            subredditNameTextView.setText(subredditName);
-            subredditIsUser = intent.getBooleanExtra(EXTRA_SUBREDDIT_IS_USER, false);
+    private void showWhereToSearch() {
+        if (communityFullName != null) {
+            subredditNameTextView.setText(communityFullName);
+        } else if (userFullName != null) {
+            subredditNameTextView.setText(userFullName);
+        } else {
+            subredditNameTextView.setText(R.string.all_communities);
         }
     }
 
     private void bindView() {
+        recyclerView.setVisibility(View.VISIBLE);
+        recyclerView.setNestedScrollingEnabled(false);
         if (mAccountName != null) {
             adapter = new SearchActivityRecyclerViewAdapter(this, mCustomThemeWrapper, new SearchActivityRecyclerViewAdapter.ItemOnClickListener() {
                 @Override
@@ -408,8 +359,6 @@ public class SearchActivity extends BaseActivity {
                     });
                 }
             });
-            recyclerView.setVisibility(View.VISIBLE);
-            recyclerView.setNestedScrollingEnabled(false);
             recyclerView.setAdapter(adapter);
 
             if (mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SEARCH_HISTORY, true)) {
@@ -460,17 +409,11 @@ public class SearchActivity extends BaseActivity {
         } else {
             Intent intent = new Intent(SearchActivity.this, SearchResultActivity.class);
             intent.putExtra(SearchResultActivity.EXTRA_QUERY, query);
-            if (subredditName != null) {
-                if (subredditIsUser) {
-                    intent.putExtra(SearchResultActivity.EXTRA_SUBREDDIT_NAME, "u_" + subredditName);
-                } else {
-                    intent.putExtra(SearchResultActivity.EXTRA_SUBREDDIT_NAME, subredditName);
-                    intent.putExtra(SearchResultActivity.EXTRA_COMMUNITY_QUALIFIED_NAME, communityQualifiedName);
-                }
-            }
+            intent.putExtra(EXTRA_COMMUNITY_FULL_NAME, communityFullName);
+            intent.putExtra(EXTRA_USER_FULL_NAME, userFullName);
+            intent.putExtra(EXTRA_USER_ID, userId);
             startActivity(intent);
             finish();
-
         }
     }
 
@@ -527,17 +470,11 @@ public class SearchActivity extends BaseActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         if (resultCode == RESULT_OK && data != null) {
             if (requestCode == SUBREDDIT_SELECTION_REQUEST_CODE) {
-                communityData = data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA);
-
-                subredditIsUser = false;
-
-                if (communityData == null) {
-                    subredditNameTextView.setText(R.string.all_communities);
-                } else {
-                    subredditName = communityData.getName();
-                    communityQualifiedName = communityData.getQualified_name();
-                    subredditNameTextView.setText(subredditName);
-                }
+                SubscribedSubredditData community = data.getParcelableExtra(SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA);
+                communityFullName = community == null ? null : community.getQualified_name();
+                userFullName = null;
+                userId = 0;
+                showWhereToSearch();
             } else if (requestCode == SUBREDDIT_SEARCH_REQUEST_CODE) {
                 Intent returnIntent = new Intent();
                 if (getIntent().getBooleanExtra(EXTRA_IS_MULTI_SELECTION, false)) {
@@ -579,14 +516,6 @@ public class SearchActivity extends BaseActivity {
         }
 
         return false;
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putString(SUBREDDIT_NAME_STATE, subredditName);
-        outState.putString(COMMUNITY_QUALIFIED_NAME, communityQualifiedName);
-        outState.putBoolean(SUBREDDIT_IS_USER_STATE, subredditIsUser);
     }
 
     @Override

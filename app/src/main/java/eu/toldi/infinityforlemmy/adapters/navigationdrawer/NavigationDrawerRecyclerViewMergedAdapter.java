@@ -29,12 +29,12 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
                                                      SharedPreferences navigationDrawerSharedPreferences,
                                                      SharedPreferences securitySharedPreferences,
                                                      CustomThemeWrapper customThemeWrapper,
-                                                     String accountName, String accountQualifiedName,
+                                                     String accountName,
                                                      ItemClickListener itemClickListener) {
         RequestManager glide = Glide.with(baseActivity);
 
         headerSectionRecyclerViewAdapter = new HeaderSectionRecyclerViewAdapter(baseActivity, customThemeWrapper,
-                glide, accountName, accountQualifiedName, sharedPreferences, navigationDrawerSharedPreferences, securitySharedPreferences,
+                glide, accountName, sharedPreferences, navigationDrawerSharedPreferences, securitySharedPreferences,
                 new HeaderSectionRecyclerViewAdapter.PageToggle() {
                     @Override
                     public void openAccountManagement() {
@@ -97,8 +97,8 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
         }
     }
 
-    public void updateAccountInfo(String profileImageUrl, String bannerImageUrl) {
-        headerSectionRecyclerViewAdapter.updateAccountInfo(profileImageUrl, bannerImageUrl);
+    public void updateAccountInfo(Account account) {
+        headerSectionRecyclerViewAdapter.updateAccountInfo(account);
     }
 
     public void setRequireAuthToAccountSection(boolean requireAuthToAccountSection) {
@@ -127,10 +127,6 @@ public class NavigationDrawerRecyclerViewMergedAdapter {
 
     public void setSubscribedSubreddits(List<SubscribedSubredditData> subscribedSubreddits) {
         subscribedSubredditsRecyclerViewAdapter.setSubscribedSubreddits(subscribedSubreddits);
-    }
-
-    public void setHideKarma(boolean hideKarma) {
-        headerSectionRecyclerViewAdapter.setHideKarma(hideKarma);
     }
 
     public interface ItemClickListener {

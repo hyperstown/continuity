@@ -6,6 +6,8 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
+
 @Entity(tableName = "users")
 public class UserData {
     @PrimaryKey
@@ -52,6 +54,13 @@ public class UserData {
     @Ignore
     private UserStats stats;
 
+    // Only a fresh answer of the instance has these two.
+    @Ignore
+    private String banner = "";
+
+    @Ignore
+    private String bio = "";
+
     public boolean isSelected() {
         return isSelected;
     }
@@ -83,6 +92,11 @@ public class UserData {
     /** The name to show for this user: the one they chose, or else their user name. */
     public String getShownName() {
         return displayName == null || displayName.isEmpty() ? name : displayName;
+    }
+
+    /** The unique name on the network, as name@host. */
+    public String getFullName() {
+        return LemmyUtils.fullName(name, actorId);
     }
 
     public void setDisplayName(String displayName) {
@@ -200,25 +214,20 @@ public class UserData {
         this.stats = stats;
     }
 
-
-    public boolean isCanBeFollowed() {
-        return false;
-    }
-
-
     public String getBanner() {
-        return "";
+        return banner;
     }
 
-    public Object getCakeday() {
-        return published;
+    public void setBanner(String banner) {
+        this.banner = banner;
     }
 
-    public String getDescription() {
-        return null;
+    /** What the person wrote about themselves, as Markdown. */
+    public String getBio() {
+        return bio;
     }
 
-    public String getTitle() {
-        return displayName;
+    public void setBio(String bio) {
+        this.bio = bio;
     }
 }

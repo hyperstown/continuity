@@ -5,37 +5,36 @@ import android.os.Handler;
 import java.util.concurrent.Executor;
 
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.user.FetchUserData;
-import eu.toldi.infinityforlemmy.user.UserDao;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.user.UserData;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
+import eu.toldi.infinityforlemmy.user.UserSource;
 import retrofit2.Retrofit;
 
 public class LoadUserData {
 
     public static void loadUserData(Executor executor, Handler handler, RedditDataRoomDatabase redditDataRoomDatabase, String userName,
                                     Retrofit retrofit, LoadUserDataAsyncTaskListener loadUserDataAsyncTaskListener) {
+        UserSource source = new UserSource(redditDataRoomDatabase, retrofit, null, userName);
         executor.execute(() -> {
-            UserDao userDao = redditDataRoomDatabase.userDao();
-            String[] nameAndHost = LemmyUtils.splitFullName(userName);
-            UserData userData = userDao.getUserData(nameAndHost[0], nameAndHost[1]);
-            if (userData != null) {
-                String iconImageUrl = userData.getIconUrl();
-                handler.post(() -> loadUserDataAsyncTaskListener.loadUserDataSuccess(iconImageUrl));
-            } else {
-                handler.post(() -> FetchUserData.fetchUserData(retrofit, userName, new FetchUserData.FetchUserDataListener() {
+            UserData stored = source.stored();
+            handler.post(() -> {
+                if (stored != null) {
+                    loadUserDataAsyncTaskListener.loadUserDataSuccess(stored.getIconUrl());
+                    return;
+                }
+                source.load(new ApiCall.Listener<>() {
                     @Override
-                    public void onFetchUserDataSuccess(UserData userData, int inboxCount) {
-                        InsertUserData.insertUserData(executor, handler, redditDataRoomDatabase, userData,
-                                () -> loadUserDataAsyncTaskListener.loadUserDataSuccess(userData.getIconUrl()));
+                    public void onSuccess(UserData userData) {
+                        loadUserDataAsyncTaskListener.loadUserDataSuccess(userData.getIconUrl());
                     }
 
                     @Override
-                    public void onFetchUserDataFailed() {
+                    public void onFailure(LoadFailure failure) {
                         loadUserDataAsyncTaskListener.loadUserDataSuccess(null);
                     }
-                }));
-            }
+                });
+            });
         });
     }
 

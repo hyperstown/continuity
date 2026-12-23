@@ -156,7 +156,9 @@ public class APIUtils {
                     url.port() != origin.port() || chain.request().header("Authorization") != null) {
                 return chain.proceed(chain.request());
             }
+            // The header is enough for Lemmy 0.19 and later; a token in the address would end up in the server's logs.
             Request newRequest = chain.request().newBuilder()
+                    .url(url.newBuilder().removeAllQueryParameters("auth").build())
                     .header("Authorization", "Bearer " + accessToken)
                     .build();
             return chain.proceed(newRequest);

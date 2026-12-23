@@ -5,10 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import retrofit2.Call
 
+/** A conversation with [peerId], or the list of all conversations. [unreadOnly] is asked for each page. */
 class PrivateMessageViewModel(
     private val api: LemmyPrivateMessageAPI,
     private val account: String,
-    private val peerId: Int?
+    private val peerId: Int?,
+    private val unreadOnly: () -> Boolean
 ) : ViewModel() {
     private val loaded = LinkedHashMap<Int, PrivateMessage>()
     private val sentDuringFetch = LinkedHashMap<Int, PrivateMessage>()
@@ -33,7 +35,7 @@ class PrivateMessageViewModel(
     fun loadMore() {
         if (fetch != null || exhausted) return
         state.value = State.LOADING
-        fetch = api.fetch(page, peerId, object : LemmyPrivateMessageAPI.Result<List<PrivateMessage>> {
+        fetch = api.fetch(page, peerId, unreadOnly(), object : LemmyPrivateMessageAPI.Result<List<PrivateMessage>> {
             override fun success(value: List<PrivateMessage>) {
                 fetch = null
                 if (page == 1) loaded.clear()
@@ -105,11 +107,11 @@ class PrivateMessageViewModel(
         reading?.cancel()
     }
 
-    class Factory(private val api: LemmyPrivateMessageAPI, private val account: String, private val peer: Int?) :
-        ViewModelProvider.NewInstanceFactory() {
+    class Factory(private val api: LemmyPrivateMessageAPI, private val account: String, private val peer: Int?,
+                  private val unreadOnly: () -> Boolean) : ViewModelProvider.NewInstanceFactory() {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T =
-            PrivateMessageViewModel(api, account, peer) as T
+            PrivateMessageViewModel(api, account, peer, unreadOnly) as T
     }
 
     companion object {

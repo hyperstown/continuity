@@ -28,14 +28,12 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.constraintlayout.widget.Barrier;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.ConstraintSet;
 import androidx.core.content.ContextCompat;
 import androidx.paging.PagingDataAdapter;
 import androidx.recyclerview.widget.DiffUtil;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.PagerSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -2714,35 +2712,21 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
         return null;
     }
 
-    public void onItemSwipe(RecyclerView.ViewHolder viewHolder, int direction, int swipeLeftAction, int swipeRightAction) {
-        if (viewHolder instanceof PostBaseViewHolder) {
-            if (direction == ItemTouchHelper.LEFT || direction == ItemTouchHelper.START) {
-                if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((PostBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((PostBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            } else {
-                if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((PostBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((PostBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            }
-        } else if (viewHolder instanceof PostCompactBaseViewHolder) {
-            if (direction == ItemTouchHelper.LEFT || direction == ItemTouchHelper.START) {
-                if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((PostCompactBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeLeftAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((PostCompactBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            } else {
-                if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
-                    ((PostCompactBaseViewHolder) viewHolder).upvoteButton.performClick();
-                } else if (swipeRightAction == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE) {
-                    ((PostCompactBaseViewHolder) viewHolder).downvoteButton.performClick();
-                }
-            }
+    /** Runs one of the swipe actions that vote; a button the instance has no use for is not shown. */
+    public void onItemSwipe(RecyclerView.ViewHolder holder, int action) {
+        View upvoteButton;
+        View downvoteButton;
+        if (holder instanceof PostBaseViewHolder) {
+            upvoteButton = ((PostBaseViewHolder) holder).upvoteButton;
+            downvoteButton = ((PostBaseViewHolder) holder).downvoteButton;
+        } else {
+            upvoteButton = ((PostCompactBaseViewHolder) holder).upvoteButton;
+            downvoteButton = ((PostCompactBaseViewHolder) holder).downvoteButton;
+        }
+        if (action == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE) {
+            upvoteButton.performClick();
+        } else if (action == SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE && downvoteButton.getVisibility() == View.VISIBLE) {
+            downvoteButton.performClick();
         }
     }
 
@@ -3022,10 +3006,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     return;
                 }
                 canStartActivity = false;
-                Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
-                intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, post.getAuthor());
-                intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, post.getAuthorNamePrefixed());
-                mActivity.startActivity(intent);
+                mActivity.startActivity(ViewUserDetailActivity.intent(mActivity, post.getAuthorNamePrefixed()));
             };
             userTextView.setOnClickListener(onClickListener);
             userInstanceTextView.setOnClickListener(onClickListener);
@@ -3040,12 +3021,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 if (post != null) {
                     if (canStartActivity) {
                         canStartActivity = false;
-                        Intent intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                        intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY,
-                                post.getSubredditName());
-                        intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY,
-                                post.getSubredditNamePrefixed());
-                        mActivity.startActivity(intent);
+                        mActivity.startActivity(ViewSubredditDetailActivity.intent(mActivity, post.getSubredditNamePrefixed()));
                     }
                 }
             };
@@ -4416,17 +4392,9 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 if (post != null && canStartActivity) {
                     canStartActivity = false;
                     if (mDisplaySubredditName) {
-                        Intent intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                        intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY,
-                                post.getSubredditName());
-                        intent.putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY,
-                                post.getSubredditNamePrefixed());
-                        mActivity.startActivity(intent);
+                        mActivity.startActivity(ViewSubredditDetailActivity.intent(mActivity, post.getSubredditNamePrefixed()));
                     } else if (!post.isAuthorDeleted()) {
-                        Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
-                        intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, post.getAuthor());
-                        intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, post.getAuthorNamePrefixed());
-                        mActivity.startActivity(intent);
+                        mActivity.startActivity(ViewUserDetailActivity.intent(mActivity, post.getAuthorNamePrefixed()));
                     }
                 }
             };
@@ -5872,9 +5840,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     return;
                 }
                 canStartActivity = false;
-                Intent intent = new Intent(mActivity, ViewUserDetailActivity.class);
-                intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, post.getAuthor());
-                mActivity.startActivity(intent);
+                mActivity.startActivity(ViewUserDetailActivity.intent(mActivity, post.getAuthorNamePrefixed()));
             });
 
             if (mDisplaySubredditName) {
@@ -5887,10 +5853,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     if (post != null) {
                         if (canStartActivity) {
                             canStartActivity = false;
-                            Intent intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY,
-                                    post.getSubredditName());
-                            mActivity.startActivity(intent);
+                            mActivity.startActivity(ViewSubredditDetailActivity.intent(mActivity, post.getSubredditNamePrefixed()));
                         }
                     }
                 });
@@ -5906,10 +5869,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     if (post != null) {
                         if (canStartActivity) {
                             canStartActivity = false;
-                            Intent intent = new Intent(mActivity, ViewSubredditDetailActivity.class);
-                            intent.putExtra(ViewSubredditDetailActivity.EXTRA_SUBREDDIT_NAME_KEY,
-                                    post.getSubredditName());
-                            mActivity.startActivity(intent);
+                            mActivity.startActivity(ViewSubredditDetailActivity.intent(mActivity, post.getSubredditNamePrefixed()));
                         }
                     }
                 });

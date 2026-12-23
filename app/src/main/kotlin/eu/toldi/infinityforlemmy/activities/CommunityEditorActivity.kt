@@ -124,8 +124,7 @@ class CommunityEditorActivity : BaseActivity() {
         }
         model.created.observe(this) { name ->
             if (name != null) {
-                startActivity(Intent(this, ViewSubredditDetailActivity::class.java)
-                    .putExtra(ViewSubredditDetailActivity.EXTRA_COMMUNITY_FULL_NAME_KEY, name))
+                startActivity(ViewSubredditDetailActivity.intent(this, name))
                 finish()
             }
         }
@@ -306,9 +305,7 @@ class CommunityEditorActivity : BaseActivity() {
             .setItems(arrayOf(getString(R.string.community_editor_view_profile),
                 getString(R.string.community_editor_remove_moderator))) { _, which ->
                 if (which == 0) {
-                    startActivity(Intent(this, ViewUserDetailActivity::class.java)
-                        .putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, moderator.name)
-                        .putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, moderator.qualifiedName))
+                    startActivity(ViewUserDetailActivity.intent(this, moderator.qualifiedName))
                 } else {
                     MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.community_editor_remove_moderator)

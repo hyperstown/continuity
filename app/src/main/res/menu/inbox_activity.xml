@@ -12,6 +12,13 @@
         android:orderInCategory="2"
         android:title="@string/action_read_all_messages"
         app:showAsAction="never" />
+    <item
+        android:id="@+id/action_unread_only_inbox_activity"
+        android:checkable="true"
+        android:orderInCategory="3"
+        android:title="@string/inbox_unread_only"
+        app:showAsAction="never" />
+
     <item android:id="@+id/open_moderation"
         android:title="@string/moderation"
         app:showAsAction="never" />

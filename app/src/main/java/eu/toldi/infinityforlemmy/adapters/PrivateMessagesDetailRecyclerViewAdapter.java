@@ -144,10 +144,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
 
                 ((ReceivedMessageViewHolder) holder).userAvatarImageView.setOnClickListener(view -> {
 
-                    Intent intent = new Intent(mViewPrivateMessagesActivity, ViewUserDetailActivity.class);
-                    intent.putExtra(ViewUserDetailActivity.EXTRA_USER_NAME_KEY, message.getCreatorName());
-                    intent.putExtra(ViewUserDetailActivity.EXTRA_QUALIFIED_USER_NAME_KEY, message.getCreatorQualifiedName());
-                    mViewPrivateMessagesActivity.startActivity(intent);
+                    mViewPrivateMessagesActivity.startActivity(ViewUserDetailActivity.intent(mViewPrivateMessagesActivity, message.getCreatorQualifiedName()));
                 });
 
                 ((ReceivedMessageViewHolder) holder).messageTextView.setBackground(

@@ -29,6 +29,7 @@ import java.util.regex.Pattern;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.utils.MultiCommunityUtils;
@@ -61,7 +62,8 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
     private SharedPreferences postFeedScrolledPositionSharedPreferences;
     private String subredditOrUserName;
     private String query;
-    private String trendingSource;
+    // 0 means everyone.
+    private int creatorId;
     private int postType;
     private SortType sortType;
     private PostFilter postFilter;
@@ -146,7 +148,7 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
 
     PostPagingSource(Executor executor, RetrofitHolder retrofit, String accessToken, String accountName,
                      SharedPreferences sharedPreferences, SharedPreferences postFeedScrolledPositionSharedPreferences,
-                     String subredditOrUserName, String query, String trendingSource, int postType,
+                     String subredditOrUserName, String query, int creatorId, int postType,
                      SortType sortType, PostFilter postFilter, List<String> readPostList, PostEnricher postEnricher) {
         this.executor = executor;
         this.retrofit = retrofit;
@@ -156,7 +158,7 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
         this.postFeedScrolledPositionSharedPreferences = postFeedScrolledPositionSharedPreferences;
         this.subredditOrUserName = subredditOrUserName;
         this.query = query;
-        this.trendingSource = trendingSource;
+        this.creatorId = creatorId;
         this.postType = postType;
         this.sortType = sortType == null ? new SortType(SortType.Type.TOP) : sortType;
         this.postFilter = postFilter;
@@ -331,7 +333,7 @@ public class PostPagingSource extends ListenableFuturePagingSource<Integer, Post
     private ListenableFuture<LoadResult<Integer, Post>> loadSearchPosts(@NonNull LoadParams<Integer> loadParams, LemmyAPI api) {
         ListenableFuture<Response<String>> searchPosts;
 
-        searchPosts = api.searchLive(query, null, subredditOrUserName, null, "Posts", sortType.getType().value, "All", loadParams.getKey(), 25, accessToken);
+        searchPosts = api.searchLive(query, null, subredditOrUserName, creatorId == 0 ? null : creatorId, "Posts", sortType.getType().value, "All", loadParams.getKey(), 25, accessToken);
 
 
         ListenableFuture<LoadResult<Integer, Post>> pageFuture = Futures.transform(searchPosts, this::transformData, executor);

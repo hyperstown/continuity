@@ -12,23 +12,17 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
-import android.graphics.Canvas;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import android.view.MenuItem;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -36,14 +30,11 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.menu.MenuItemImpl;
-import androidx.core.content.res.ResourcesCompat;
 import androidx.core.view.MenuItemCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.ConcatAdapter;
-import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSmoothScroller;
 import androidx.recyclerview.widget.RecyclerView;
@@ -90,21 +81,25 @@ import eu.toldi.infinityforlemmy.activities.SubmitCrosspostActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.CommentsRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.adapters.PostDetailRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.apis.StreamableAPI;
-import eu.toldi.infinityforlemmy.asynctasks.LoadUserData;
+import eu.toldi.infinityforlemmy.blocks.Block;
+import eu.toldi.infinityforlemmy.blocks.Blocks;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostCommentSortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.FetchComment;
 import eu.toldi.infinityforlemmy.comment.PostVisits;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
 import eu.toldi.infinityforlemmy.commentfilter.FetchCommentFilter;
-import eu.toldi.infinityforlemmy.community.BlockCommunity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.AdjustableTouchSlopItemTouchHelper;
 import eu.toldi.infinityforlemmy.customviews.CustomToroContainer;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.customviews.ReportDialog;
+import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.dto.EditPostDTO;
+import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWBlurEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
 import eu.toldi.infinityforlemmy.events.ChangeSpoilerBlurEvent;
@@ -115,19 +110,12 @@ import eu.toldi.infinityforlemmy.message.ReadMessage;
 import eu.toldi.infinityforlemmy.post.FetchPost;
 import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
 import eu.toldi.infinityforlemmy.post.HidePost;
-import eu.toldi.infinityforlemmy.post.LemmyPostAPI;
 import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.readpost.InsertReadPost;
-import eu.toldi.infinityforlemmy.subreddit.FetchSubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.user.BlockUser;
-import eu.toldi.infinityforlemmy.user.FetchUserData;
-import eu.toldi.infinityforlemmy.user.UserData;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import eu.toldi.infinityforlemmy.utils.SwipeActionDrawables;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
 import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
@@ -202,8 +190,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     @Inject
     MarkPostAsRead markPostAsRead;
     @Inject
-    LemmyPostAPI mLemmyPostAPI;
-    @Inject
     PostEnricher postEnricher;
     @State
     Post mPost;
@@ -250,7 +236,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     private Menu mMenu;
     private String mAccessToken;
     private String mAccountName;
-    private String mAccountQualifiedName;
     private int postListPosition = -1;
     private Integer mSingleCommentId;
     private Integer mSingleCommentParentId;
@@ -268,15 +253,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     private RecyclerView.SmoothScroller mSmoothScroller;
     private Drawable mSavedIcon;
     private Drawable mUnsavedIcon;
-    private ColorDrawable backgroundSwipeRight;
-    private ColorDrawable backgroundSwipeLeft;
-    private Drawable drawableSwipeRight;
-    private Drawable drawableSwipeLeft;
-    private int swipeLeftAction;
-    private int swipeRightAction;
-    private float swipeActionThreshold;
-    private AdjustableTouchSlopItemTouchHelper touchHelper;
-    private boolean shouldSwipeBack;
     private int scrollPosition;
 
     public ViewPostDetailFragment() {
@@ -304,8 +280,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
 
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_NAME, null);
-        mAccountQualifiedName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         mSavedIcon = getMenuItemIcon(R.drawable.ic_bookmark_toolbar_24dp);
         mUnsavedIcon = getMenuItemIcon(R.drawable.ic_bookmark_border_toolbar_24dp);
@@ -467,129 +442,20 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             });
         }
 
-        boolean enableSwipeAction = mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false);
-        boolean vibrateWhenActionTriggered = mSharedPreferences.getBoolean(SharedPreferencesUtils.VIBRATE_WHEN_ACTION_TRIGGERED, true);
-        swipeActionThreshold = Float.parseFloat(mSharedPreferences.getString(SharedPreferencesUtils.SWIPE_ACTION_THRESHOLD, "0.3"));
-        swipeRightAction = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.SWIPE_RIGHT_ACTION, "1"));
-        swipeLeftAction = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.SWIPE_LEFT_ACTION, "0"));
-        initializeSwipeActionDrawable();
-        touchHelper = new AdjustableTouchSlopItemTouchHelper(new AdjustableTouchSlopItemTouchHelper.Callback() {
-            boolean exceedThreshold = false;
-            // The side the item was dragged to. With the system's animations turned off, the item is already back in
-            // place when its action runs, so the direction cannot be read from dX then.
-            int swipedDirection;
+        new SwipeActions(mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView, mSharedPreferences,
+                mCustomThemeWrapper, false, new SwipeActions.Target() {
+            @Override
+            public boolean canSwipe(RecyclerView.ViewHolder holder) {
+                return holder instanceof CommentsRecyclerViewAdapter.CommentBaseViewHolder;
+            }
 
             @Override
-            public int getMovementFlags(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
-                if (!(viewHolder instanceof CommentsRecyclerViewAdapter.CommentBaseViewHolder)) {
-                    return makeMovementFlags(0, 0);
+            public void run(RecyclerView.ViewHolder holder, int action) {
+                if (mCommentsAdapter != null) {
+                    mCommentsAdapter.onItemSwipe(holder, action);
                 }
-                int swipeFlags = ItemTouchHelper.START | ItemTouchHelper.END;
-                return makeMovementFlags(0, swipeFlags);
             }
-
-            @Override
-            public boolean onMove(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, @NonNull RecyclerView.ViewHolder target) {
-                return false;
-            }
-
-            @Override
-            public boolean isItemViewSwipeEnabled() {
-                return true;
-            }
-
-            @Override
-            public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {}
-
-            @Override
-            public int convertToAbsoluteDirection(int flags, int layoutDirection) {
-                // A released item always slides back; its action runs from onChildDraw instead.
-                if (shouldSwipeBack) {
-                    shouldSwipeBack = false;
-                    return 0;
-                }
-                return super.convertToAbsoluteDirection(flags, layoutDirection);
-            }
-
-            @Override
-            public void onChildDraw(@NonNull Canvas c, @NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder, float dX, float dY, int actionState, boolean isCurrentlyActive) {
-                View itemView = viewHolder.itemView;
-                int horizontalOffset = (int) Utils.convertDpToPixel(16, activity);
-                // The item stops at the threshold: it never slides further than the action needs.
-                if (dX > 0) {
-                    if (dX > (itemView.getRight() - itemView.getLeft()) * swipeActionThreshold) {
-                        dX = (itemView.getRight() - itemView.getLeft()) * swipeActionThreshold;
-                        if (isCurrentlyActive) {
-                            swipedDirection = ItemTouchHelper.END;
-                        }
-                        if (!exceedThreshold && isCurrentlyActive) {
-                            exceedThreshold = true;
-                            if (vibrateWhenActionTriggered) {
-                                itemView.setHapticFeedbackEnabled(true);
-                                itemView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                            }
-                        }
-                        backgroundSwipeRight.setBounds(0, itemView.getTop(), itemView.getRight(), itemView.getBottom());
-                    } else {
-                        exceedThreshold = false;
-                        backgroundSwipeRight.setBounds(0, 0, 0, 0);
-                    }
-
-                    drawableSwipeRight.setBounds(itemView.getLeft() + ((int) dX) - horizontalOffset - drawableSwipeRight.getIntrinsicWidth(),
-                            (itemView.getBottom() + itemView.getTop() - drawableSwipeRight.getIntrinsicHeight()) / 2,
-                            itemView.getLeft() + ((int) dX) - horizontalOffset,
-                            (itemView.getBottom() + itemView.getTop() + drawableSwipeRight.getIntrinsicHeight()) / 2);
-                    backgroundSwipeRight.draw(c);
-                    drawableSwipeRight.draw(c);
-                } else if (dX < 0) {
-                    if (-dX > (itemView.getRight() - itemView.getLeft()) * swipeActionThreshold) {
-                        dX = -(itemView.getRight() - itemView.getLeft()) * swipeActionThreshold;
-                        if (isCurrentlyActive) {
-                            swipedDirection = ItemTouchHelper.START;
-                        }
-                        if (!exceedThreshold && isCurrentlyActive) {
-                            exceedThreshold = true;
-                            if (vibrateWhenActionTriggered) {
-                                itemView.setHapticFeedbackEnabled(true);
-                                itemView.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
-                            }
-                        }
-                        backgroundSwipeLeft.setBounds(0, itemView.getTop(), itemView.getRight(), itemView.getBottom());
-                    } else {
-                        exceedThreshold = false;
-                        backgroundSwipeLeft.setBounds(0, 0, 0, 0);
-                    }
-                    drawableSwipeLeft.setBounds(itemView.getRight() + ((int) dX) + horizontalOffset,
-                            (itemView.getBottom() + itemView.getTop() - drawableSwipeLeft.getIntrinsicHeight()) / 2,
-                            itemView.getRight() + ((int) dX) + horizontalOffset + drawableSwipeLeft.getIntrinsicWidth(),
-                            (itemView.getBottom() + itemView.getTop() + drawableSwipeLeft.getIntrinsicHeight()) / 2);
-                    backgroundSwipeLeft.draw(c);
-                    drawableSwipeLeft.draw(c);
-                }
-
-                if (!isCurrentlyActive && exceedThreshold) {
-                    if (mCommentsAdapter != null) {
-                        mCommentsAdapter.onItemSwipe(viewHolder, swipedDirection, swipeLeftAction, swipeRightAction);
-                    }
-                    exceedThreshold = false;
-                }
-                super.onChildDraw(c, recyclerView, viewHolder, dX, dY, actionState, isCurrentlyActive);
-            }
-
-            @Override
-            public float getSwipeThreshold(@NonNull RecyclerView.ViewHolder viewHolder) {
-                return 100;
-            }
-        });
-
-        (mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView).setOnTouchListener((view, motionEvent) -> {
-            shouldSwipeBack = motionEvent.getAction() == MotionEvent.ACTION_CANCEL || motionEvent.getAction() == MotionEvent.ACTION_UP;
-            return false;
-        });
-
-        if (enableSwipeAction) {
-            touchHelper.attachToRecyclerView((mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView), 5);
-        }
+        }).setEnabled(mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false));
 
         mSwipeRefreshLayout.setOnRefreshListener(() -> refresh(true, true));
 
@@ -659,7 +525,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     });
             mCommentsAdapter = new CommentsRecyclerViewAdapter(activity,
                     this, mCustomThemeWrapper, mExecutor, mRetrofit,
-                    mAccessToken, mAccountQualifiedName, mPost, mLocale, mSingleCommentId
+                    mAccessToken, mAccountName, mPost, mLocale, mSingleCommentId
                     , isSingleCommentThreadMode, mSharedPreferences, mCurrentAccountSharedPreferences,
                     new CommentsRecyclerViewAdapter.CommentRecyclerViewAdapterCallback() {
                         @Override
@@ -728,7 +594,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     }
 
     private boolean isPostHidden() {
-        return mPost.isHidden() || HidePost.getHiddenIds(mSharedPreferences, mAccountQualifiedName, mRetrofit.getBaseURL())
+        return mPost.isHidden() || HidePost.getHiddenIds(mSharedPreferences, mAccountName, mRetrofit.getBaseURL())
                 .contains(Integer.toString(mPost.getId()));
     }
 
@@ -737,11 +603,40 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, getString(title));
     }
 
+    /** Tells the user if they have to sign in first. */
+    private boolean isSignedIn() {
+        if (mAccessToken == null) {
+            Toast.makeText(activity, R.string.login_first, Toast.LENGTH_SHORT).show();
+        }
+        return mAccessToken != null;
+    }
+
+    private void block(Block block) {
+        new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
+                .setTitle(block.kind == Block.Kind.USER ? R.string.block_user : R.string.block_community)
+                .setMessage(block.fullName + "\n" + getString(R.string.are_you_sure))
+                .setPositiveButton(R.string.yes, (dialogInterface, i) -> Blocks.change(mRedditDataRoomDatabase,
+                        mRetrofit.getRetrofit(), mAccessToken, block, true, new ApiCall.Listener<>() {
+                    @Override
+                    public void onSuccess(Boolean isBlocked) {
+                        Toast.makeText(activity, Blocks.describe(activity, block.kind, isBlocked, null), Toast.LENGTH_SHORT).show();
+                        activity.finish();
+                    }
+
+                    @Override
+                    public void onFailure(LoadFailure failure) {
+                        Toast.makeText(activity, Blocks.describe(activity, block.kind, true, failure), Toast.LENGTH_LONG).show();
+                    }
+                }))
+                .setNegativeButton(R.string.no, null)
+                .show();
+    }
+
     private void changePostVisibility(Post post, boolean hidden, boolean offerUndo) {
         MenuItem item = mMenu.findItem(R.id.action_hide_view_post_detail_fragment);
         if (!item.isEnabled()) return;
         View view = getView();
-        String account = mAccountQualifiedName;
+        String account = mAccountName;
         String token = mAccessToken;
         Retrofit api = mRetrofit.getRetrofit();
         item.setEnabled(false);
@@ -757,7 +652,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                             if (offerUndo) {
                                 Snackbar.make(view, message, Snackbar.LENGTH_LONG).setAction(R.string.undo, v -> {
                                     if (getView() == view && mPost == post && post.isHidden() == hidden
-                                            && java.util.Objects.equals(account, mAccountQualifiedName)
+                                            && java.util.Objects.equals(account, mAccountName)
                                             && api.baseUrl().equals(mRetrofit.getRetrofit().baseUrl())) {
                                         changePostVisibility(post, !hidden, false);
                                     }
@@ -809,7 +704,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             hideItem.setVisible(true);
             updateHideItem(hideItem, isPostHidden());
 
-            if (mPost.getAuthorNamePrefixed().equals(mAccountQualifiedName)) {
+            if (mPost.getAuthorNamePrefixed().equals(mAccountName)) {
                 mMenu.findItem(R.id.action_edit_view_post_detail_fragment).setVisible(true);
                 mMenu.findItem(R.id.action_delete_view_post_detail_fragment).setVisible(true);
 
@@ -828,13 +723,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             mMenu.findItem(R.id.action_view_crosspost_parent_view_post_detail_fragment).setVisible(mPost.getCrosspostParentId() != null);
 
         }
-    }
-
-    private void initializeSwipeActionDrawable() {
-        backgroundSwipeRight = SwipeActionDrawables.background(mCustomThemeWrapper, swipeRightAction);
-        drawableSwipeRight = SwipeActionDrawables.icon(getResources(), swipeRightAction, false);
-        backgroundSwipeLeft = SwipeActionDrawables.background(mCustomThemeWrapper, swipeLeftAction);
-        drawableSwipeLeft = SwipeActionDrawables.icon(getResources(), swipeLeftAction, false);
     }
 
     private Drawable getMenuItemIcon(int drawableId) {
@@ -864,11 +752,9 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
     }
 
-    public void editComment(String commentAuthor, String commentContentMarkdown, int position) {
+    public void editComment(String commentContentMarkdown, int position) {
         if (mCommentsAdapter != null) {
-            mCommentsAdapter.editComment(commentAuthor,
-                    commentContentMarkdown,
-                    position);
+            mCommentsAdapter.editComment(commentContentMarkdown, position);
         }
     }
 
@@ -896,7 +782,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         String global = SharedPreferencesUtils.SORT_TYPE_POST_COMMENT;
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SAVE_SORT_TYPE, true)
                 && mSharedPreferences.getBoolean(SharedPreferencesUtils.COMMUNITY_COMMENT_SORT, false)) {
-            return global + ":" + (mAccountQualifiedName == null ? "-" : mAccountQualifiedName)
+            return global + ":" + (mAccountName == null ? "-" : mAccountName)
                     + ":" + mPost.getSubredditNamePrefixed();
         }
         return global;
@@ -980,18 +866,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     public void resetSearchCommentIndex() {
         if (mCommentsAdapter != null) {
             mCommentsAdapter.resetCommentSearchIndex();
-        }
-    }
-
-    public void loadIcon(String authorName, LoadIconListener loadIconListener) {
-        if (activity.authorIcons.containsKey(authorName)) {
-            loadIconListener.loadIconSuccess(authorName, activity.authorIcons.get(authorName));
-        } else {
-            LoadUserData.loadUserData(mExecutor, new Handler(), mRedditDataRoomDatabase, authorName,
-                    mRetrofit.getRetrofit(), iconImageUrl -> {
-                        activity.authorIcons.put(authorName, iconImageUrl);
-                        loadIconListener.loadIconSuccess(authorName, iconImageUrl);
-                    });
         }
     }
 
@@ -1173,117 +1047,22 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         } else if (itemId == R.id.action_spoiler_view_post_detail_fragment) {
             return true;
         } else if (itemId == R.id.action_block_user_view_post_detail_fragment) {
-            if (mAccessToken == null) {
-                Toast.makeText(activity, R.string.login_first, Toast.LENGTH_SHORT).show();
-                return true;
+            if (mPost != null && isSignedIn()) {
+                block(Block.of(mAccountName, mPost.getAuthorInfo()));
             }
-            new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                    .setTitle(R.string.block_user)
-                    .setMessage(R.string.are_you_sure)
-                    .setPositiveButton(R.string.yes, (dialogInterface, i)
-                            -> FetchUserData.fetchUserData(mRetrofit.getRetrofit(), mPost.getAuthorNamePrefixed(), new FetchUserData.FetchUserDataListener() {
-
-                        @Override
-                        public void onFetchUserDataSuccess(UserData userData, int inboxCount) {
-                            BlockUser.blockUser(mRetrofit.getRetrofit(), mAccessToken, userData.getId(), true, new BlockUser.BlockUserListener() {
-
-                                @Override
-                                public void success() {
-                                    Toast.makeText(activity, R.string.block_user_success, Toast.LENGTH_SHORT).show();
-                                    activity.finish();
-                                }
-
-                                @Override
-                                public void failed() {
-                                    Toast.makeText(activity, R.string.block_user_failed, Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        }
-
-                        @Override
-                        public void onFetchUserDataFailed() {
-                            Toast.makeText(activity, R.string.block_user_failed, Toast.LENGTH_SHORT).show();
-                        }
-                    }))
-                    .setNegativeButton(R.string.no, null)
-                    .show();
             return true;
         } else if (itemId == R.id.action_block_community_view_post_detail_fragment) {
-            if (mAccessToken == null) {
-                Toast.makeText(activity, R.string.login_first, Toast.LENGTH_SHORT).show();
-                return true;
+            if (mPost != null && isSignedIn()) {
+                block(Block.of(mAccountName, mPost.getCommunityInfo()));
             }
-            new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                    .setTitle(R.string.block_community)
-                    .setMessage(R.string.are_you_sure)
-                    .setPositiveButton(R.string.yes, (dialogInterface, i)
-                            -> FetchSubredditData.fetchSubredditData(mRetrofit.getRetrofit(), mPost.getSubredditNamePrefixed(), mAccessToken, new FetchSubredditData.FetchSubredditDataListener() {
-                        @Override
-                        public void onFetchSubredditDataSuccess(SubredditData subredditData, int nCurrentOnlineSubscribers) {
-                            BlockCommunity.INSTANCE.blockCommunity(mRetrofit.getRetrofit(), subredditData.getId(), mAccessToken, new BlockCommunity.BlockCommunityListener() {
-                                @Override
-                                public void onBlockCommunitySuccess() {
-                                    Toast.makeText(activity, R.string.block_community_success, Toast.LENGTH_SHORT).show();
-                                    activity.finish();
-                                }
-
-                                @Override
-                                public void onBlockCommunityError() {
-                                    Toast.makeText(activity, R.string.block_community_failed, Toast.LENGTH_SHORT).show();
-                                }
-                            });
-                        }
-
-                        @Override
-                        public void onFetchSubredditDataFail(boolean isQuarantined) {
-                            Toast.makeText(activity, R.string.block_community_failed, Toast.LENGTH_SHORT).show();
-                        }
-                    }))
-                    .setNegativeButton(R.string.no, null)
-                    .show();
             return true;
         } else if (itemId == R.id.action_report_view_post_detail_fragment) {
             if (mAccessToken == null) {
                 Toast.makeText(activity, R.string.login_first, Toast.LENGTH_SHORT).show();
                 return true;
             }
-            LayoutInflater inflater = LayoutInflater.from(activity);
-            View view = inflater.inflate(R.layout.dialog_report, null);
-            EditText reasonEditText = view.findViewById(R.id.reasonEditText);
-            reasonEditText.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-            reasonEditText.setHintTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-            if (activity.typeface != null) {
-                reasonEditText.setTypeface(activity.typeface);
-            }
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
-                    .setTitle(R.string.report_post)
-                    .setView(view)
-                    .setNegativeButton(R.string.cancel, (dialogInterface, i) -> dialogInterface.dismiss())
-                    .setPositiveButton(R.string.send_report, (dialogInterface, i) -> {
-                        String reason = reasonEditText.getText().toString();
-                        if (reason.isEmpty()) {
-                            Toast.makeText(activity, "A report reason must be provided", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        mLemmyPostAPI.reportPost(mPost.getId(), reason, mAccessToken, new LemmyPostAPI.ReportPostCallback() {
-                            @Override
-                            public void onSuccess() {
-                                Toast.makeText(activity, R.string.report_successful, Toast.LENGTH_SHORT).show();
-                            }
-
-                            @Override
-                            public void onFailure() {
-                                Toast.makeText(activity, R.string.report_failed, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    });
-            AlertDialog dialog = builder.create();
-            dialog.show();
-
-            Button positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            Button negativeButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-            positiveButton.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-            negativeButton.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
+            ReportDialog.show(activity, mCustomThemeWrapper, R.string.report_post, reason -> mRetrofit.getRetrofit()
+                    .create(LemmyAPI.class).postReport(new ReportPostDTO(mPost.getId(), reason, mAccessToken)));
             return true;
         } else if (itemId == R.id.action_crosspost_view_post_detail_fragment) {
             Intent submitCrosspostIntent = new Intent(activity, SubmitCrosspostActivity.class);
@@ -1325,7 +1104,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             markPostAsRead.markPostAsRead(mPost.getId(), mAccessToken, new MarkPostAsRead.MarkPostAsReadListener() {
                 @Override
                 public void onMarkPostAsReadSuccess() {
-                    InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountQualifiedName, mPost.getId());
+                    InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountName, mPost.getId());
                     EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
                 }
 
@@ -1361,7 +1140,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     private void highlightNewComments() {
         if (mCommentsAdapter == null || mPost == null) return;
         if (newCommentsSince < 0) {
-            newCommentsSince = PostVisits.visit(activity, mAccountQualifiedName,
+            newCommentsSince = PostVisits.visit(activity, mAccountName,
                     mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, mRetrofit.getBaseURL()),
                     mPost.getId(), System.currentTimeMillis());
         }
@@ -1470,7 +1249,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                 pages_loaded++;
                                 mCommentsAdapter = new CommentsRecyclerViewAdapter(activity,
                                         ViewPostDetailFragment.this, mCustomThemeWrapper, mExecutor,
-                                        mRetrofit, mAccessToken, mAccountQualifiedName, mPost, mLocale,
+                                        mRetrofit, mAccessToken, mAccountName, mPost, mLocale,
                                         mSingleCommentId, isSingleCommentThreadMode, mSharedPreferences, mCurrentAccountSharedPreferences,
                                         new CommentsRecyclerViewAdapter.CommentRecyclerViewAdapterCallback() {
                                             @Override
@@ -1970,7 +1749,4 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
     }
 
-    public interface LoadIconListener {
-        void loadIconSuccess(String authorName, String iconUrl);
-    }
 }

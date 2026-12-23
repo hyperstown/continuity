@@ -2,19 +2,22 @@ package eu.toldi.infinityforlemmy.multireddit;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
-import androidx.room.Insert;
-import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
+import androidx.room.Upsert;
 
 import java.util.List;
 
 @Dao
 public interface MultiRedditDao {
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    /** Does not replace the row of a known group: that would delete its communities. */
+    @Upsert
     void insert(MultiReddit multiReddit);
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     void insertAll(List<MultiReddit> multiReddits);
+
+    @Query("UPDATE multi_reddits SET is_favorite = :favorite WHERE path = :path AND username = :username")
+    void setFavorite(String path, String username, boolean favorite);
 
     @Query("SELECT * FROM multi_reddits WHERE username = :username AND display_name LIKE '%' || :searchQuery || '%' ORDER BY name COLLATE NOCASE ASC")
     LiveData<List<MultiReddit>> getAllMultiRedditsWithSearchQuery(String username, String searchQuery);

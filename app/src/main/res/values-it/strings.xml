@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Seleziona un subreddit</string>
     <string name="post_link_activity_label">Post link</string>
     <string name="post_image_activity_label">Post immagine</string>
-    <string name="post_video_activity_label">Post video</string>
     <string name="rules_activity_label">Regole</string>
     <string name="search_community_activity_label">Subreddit</string>
     <string name="edit_post_activity_label">Modifica post</string>
@@ -127,11 +126,9 @@
     <string name="select_a_community">Seleziona un subreddit</string>
     <string name="title_required">Al post manca un bel titolo</string>
     <string name="link_required">Hey, dov\'è il link\?</string>
-    <string name="select_an_image">Selezionare un\'immagine</string>
     <string name="posting">Pubblicazione in corso...</string>
     <string name="post_failed">Pubblicazione non riuscita</string>
     <string name="error_processing_image">Errore durante l\'elaborazione dell\'immagine</string>
-    <string name="error_processing_video">Errore durante l\'elaborazione del video</string>
     <string name="download_started">Download avviato. Ulteriori dettagli nella notifica.</string>
     <string name="comment_load_more_comments">Carica altri commenti</string>
     <string name="comment_load_more_comments_failed">Caricamento fallito. Tocca per riprovare.</string>
@@ -151,7 +148,6 @@
     <string name="select_from_gallery">Seleziona un\'immagine</string>
     <string name="select_again">Seleziona ancora</string>
     <string name="error_getting_image">Errore durante l\'acquisizione dell\'immagine</string>
-    <string name="error_getting_video">Errore durante l\'acquisizione del video</string>
     <string name="no_camera_available">Nessuna app disponibile per la fotocamera</string>
     <string name="error_creating_temp_file">Errore creazione file temporaneo</string>
     <string name="spoiler">Spoiler</string>
@@ -366,8 +362,6 @@
     <string name="elapsed_time_a_year_ago">1 anno</string>
     <string name="elapsed_time_years_ago">%1$d anni</string>
     <string name="error_getting_multi_reddit_data">Errore durante il recupero dei dati multireddit</string>
-    <string name="error_loading_multi_reddit_list">Impossibile sincronizzare multireddit</string>
-    <string name="error_loading_subscriptions">Impossibile sincronizzare iscrizioni</string>
     <string name="error_getting_community_name">Errore durante il recupero dei nomi subreddit</string>
     <string name="share_post_link">Condividi il link al post</string>
     <string name="share_image_link">Condividi il link all\'immagine</string>
@@ -868,7 +862,6 @@
 \n
 \nVuoi comunque abilitare l\'opzione\?</string>
     <string name="reply">Rispondi</string>
-    <string name="post_gallery_activity_label">Galleria post</string>
     <string name="receive_post_reply_notifications">Ricevi notifiche per le risposte</string>
     <string name="posting_gallery">Galleria dei post</string>
     <string name="label_reddit">Reddit</string>
@@ -897,7 +890,6 @@
     <string name="get_image_bitmap_failed">Impossibile prendere il bitmap dell\'immagine</string>
     <string name="upload_image_failed">Impossibile caricare l\'immagine</string>
     <string name="search_comments">Cerca tra i commenti</string>
-    <string name="please_wait_image_is_uploading">Attendere prego. Immagine in caricamento</string>
     <string name="settings_post_details_title">Dettagli post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Dividi il post dai commenti in vista verticale</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Dividi il post dai commenti in vista orizzontale</string>
@@ -965,8 +957,6 @@
     <!-- EditProfileActivity -->
     <string name="display_name_text">Nome visualizzato</string>
     <string name="action_block_user">Blocca utente</string>
-    <string name="voting_length">Durata delle votazioni: %1$d giorni</string>
-    <string name="post_poll_activity_label">Sondaggio</string>
     <string name="action_open_external_browser">Apri nel browser</string>
     <string name="action_create_github_issue">Segnala problema su GitHub</string>
     <string name="action_more_options">Altre opzioni</string>
@@ -977,7 +967,6 @@
     <string name="settings_custom_content_font_family_title">Famiglia di caratteri del contenuto personalizzata</string>
     <string name="settings_fixed_height_preview_in_card_title">Altezza della card fissa</string>
     <string name="settings_hide_text_post_content">Nascondi contenuto dei post di testo</string>
-    <string name="two_options_required">Un sondaggio richiede almeno due o più opzioni!</string>
     <string name="no_activity_found_for_external_browser">Non ci sono app che possono gestire l\'azione di apertura in app esterna</string>
     <string name="settings_backup_settings_summary">La password del file di backup è \"123321\".</string>
     <string name="user_number_detail">Utenti: %1$,d</string>
@@ -997,18 +986,12 @@
     <string name="active_users_number_detail">Utenti Attivi: %1$,d</string>
     <string name="post_count_detail">Post: %1$,d</string>
     <string name="comment_count_detail">Commenti: %1$,d</string>
-    <string name="option_4_hint">Opzione 4</string>
     <string name="comment_filter_preference_activity_label">Filtro Commenti</string>
     <string name="comment_filter_applied_to_all_subreddits">Applicato a tutte le comunità</string>
     <string name="block_user_success">Bloccato</string>
     <string name="edited">Modificato</string>
     <string name="post_filter_usage_embedded_user_all">Tutti gli Utenti</string>
     <string name="unable_to_copy_font_file">Impossibile copiare il font</string>
-    <string name="reddit_gallery_item_caption_hint">Descrizione (massimo 180 caratteri)</string>
-    <string name="reddit_gallery_item_url_hint">Url</string>
-    <string name="option_2_hint">Opzione 2 (Obbligatorio)</string>
-    <string name="option_3_hint">Opzione 3</string>
-    <string name="option_6_hint">Opzione 6</string>
     <string name="not_a_valid_number">Numero non valido</string>
     <string name="invalid_link">Link non valido</string>
     <string name="customize_comment_filter_activity_label">Modifica Filtro Commenti</string>
@@ -1020,8 +1003,6 @@
     <string name="apply_to">Applica a</string>
     <string name="post_filter_usage_embedded_subreddit_all">Tutte le Comunità</string>
     <string name="unable_to_load_font">Impossibile caricare il font personalizzato</string>
-    <string name="option_1_hint">Opzione 1 (Obbligatorio)</string>
-    <string name="option_5_hint">Opzione 5</string>
     <string name="block_user_failed">"Blocco utente fallito"</string>
     <string name="denied_notification_permission">"Autorizzazione all'invio di notifiche non concessa"</string>
     <string name="edited_time">"Modificato il %s"</string>

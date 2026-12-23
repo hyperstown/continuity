@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.bottomsheetfragments;
 
-
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -11,17 +10,12 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
-
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -30,20 +24,22 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.activities.CommentActivity;
 import eu.toldi.infinityforlemmy.activities.CommentFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
-import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.comment.Comment;
-import eu.toldi.infinityforlemmy.comment.LemmyCommentAPI;
+import eu.toldi.infinityforlemmy.comment.CommentActions;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
+import eu.toldi.infinityforlemmy.customviews.ReportDialog;
+import eu.toldi.infinityforlemmy.dto.ReportCommentDTO;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-
 
 /**
  * A simple {@link Fragment} subclass.
@@ -72,7 +68,8 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
     TextView reportTextView;
 
     @Inject
-    LemmyCommentAPI lemmyCommentAPI;
+    @Named("no_oauth")
+    RetrofitHolder mRetrofit;
 
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
@@ -116,12 +113,18 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
         boolean showReplyAndSaveOption = bundle.getBoolean(EXTRA_SHOW_REPLY_AND_SAVE_OPTION, false);
         mShareLinksOnLocalInstance = mSharedPreferences.getBoolean(SharedPreferencesUtils.SHARE_LINK_ON_LOCAL_INSTANCE, false);
 
-        if (accessToken != null && !accessToken.equals("")) {
-
-            if (editAndDeleteAvailable) {
+        if (accessToken != null && editAndDeleteAvailable) {
+            CommentActions actions = new CommentActions(activity, mRetrofit.getRetrofit(), accessToken);
+            deleteTextView.setVisibility(View.VISIBLE);
+            if (comment.isDeleted()) {
+                deleteTextView.setText(R.string.restore);
+                deleteTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_undo_24dp, 0, 0, 0);
+                deleteTextView.setOnClickListener(view -> {
+                    dismiss();
+                    actions.restore(comment);
+                });
+            } else {
                 editTextView.setVisibility(View.VISIBLE);
-                deleteTextView.setVisibility(View.VISIBLE);
-
                 editTextView.setOnClickListener(view -> {
                     Intent intent = new Intent(activity, EditCommentActivity.class);
                     intent.putExtra(EditCommentActivity.EXTRA_FULLNAME, comment.getId());
@@ -130,18 +133,16 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
                     if (activity instanceof ViewPostDetailActivity) {
                         activity.startActivityForResult(intent, ViewPostDetailActivity.EDIT_COMMENT_REQUEST_CODE);
                     } else {
-                        activity.startActivityForResult(intent, ViewUserDetailActivity.EDIT_COMMENT_REQUEST_CODE);
+                        activity.startActivity(intent);
                     }
-
                     dismiss();
                 });
-
                 deleteTextView.setOnClickListener(view -> {
                     dismiss();
                     if (activity instanceof ViewPostDetailActivity) {
                         ((ViewPostDetailActivity) activity).deleteComment(comment.getId(), bundle.getInt(EXTRA_POSITION));
-                    } else if (activity instanceof ViewUserDetailActivity) {
-                        ((ViewUserDetailActivity) activity).deleteComment(comment.getId());
+                    } else {
+                        actions.delete(comment);
                     }
                 });
             }
@@ -180,7 +181,7 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
                 dismiss();
             });
         }
-        String link = (mShareLinksOnLocalInstance) ? lemmyCommentAPI.getRetrofitHolder().getBaseURL() + "/comment/" + comment.getId() : comment.getPermalink();
+        String link = (mShareLinksOnLocalInstance) ? mRetrofit.getBaseURL() + "/comment/" + comment.getId() : comment.getPermalink();
         shareTextView.setOnClickListener(view -> {
             dismiss();
             try {
@@ -211,48 +212,10 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
                 dismiss();
                 return;
             }
-            LayoutInflater dialog_inflater = LayoutInflater.from(activity);
-            View dialog_view = dialog_inflater.inflate(R.layout.dialog_report, null);
-            EditText reasonEditText = dialog_view.findViewById(R.id.reasonEditText);
-            reasonEditText.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-            reasonEditText.setHintTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-            if (activity.typeface != null) {
-                reasonEditText.setTypeface(activity.typeface);
-            }
-            reasonEditText.setHighlightColor(mCustomThemeWrapper.getColorAccent());
-
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
-                    .setTitle(R.string.report_post)
-                    .setView(dialog_view)
-                    .setNegativeButton(R.string.cancel, (dialogInterface, i) -> dialogInterface.dismiss())
-                    .setPositiveButton(R.string.send_report, (dialogInterface, i) -> {
-                        String reason = reasonEditText.getText().toString();
-                        if (reason.isEmpty()) {
-                            Toast.makeText(activity, "A report reason must be provided", Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        lemmyCommentAPI.reportComment(comment.getId(), reason, accessToken, new LemmyCommentAPI.ReportCommentCallback() {
-                            @Override
-                            public void onSuccess() {
-                                Toast.makeText(activity, R.string.report_successful, Toast.LENGTH_SHORT).show();
-                            }
-
-                            @Override
-                            public void onFailure() {
-                                Toast.makeText(activity, R.string.report_failed, Toast.LENGTH_SHORT).show();
-                            }
-                        });
-                    });
-            AlertDialog dialog = builder.create();
-            dialog.show();
-
-            Button positiveButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            Button negativeButton = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-            positiveButton.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-            negativeButton.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
+            ReportDialog.show(activity, mCustomThemeWrapper, R.string.report_comment, reason -> mRetrofit.getRetrofit()
+                    .create(LemmyAPI.class).commentReport(new ReportCommentDTO(comment.getId(), reason, accessToken)));
             dismiss();
         });
-
 
         if (activity.typeface != null) {
             Utils.setFontToAllTextViews(rootView, activity.typeface);

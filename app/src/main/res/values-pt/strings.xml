@@ -7,7 +7,6 @@
     <string name="community_selection_activity_label">Selecione uma Comunidade</string>
     <string name="post_link_activity_label">Publicação de Ligação</string>
     <string name="post_image_activity_label">Publicação de Imagem</string>
-    <string name="post_video_activity_label">Publicação de vídeo</string>
     <string name="rules_activity_label">Regras</string>
     <string name="search_community_activity_label">Comunidades</string>
     <string name="edit_post_activity_label">Editar publicação</string>
@@ -131,11 +130,9 @@
     <!-- Fuzzy -->
     <string name="title_required">A publicação precisa de um bom título</string>
     <string name="link_required">Onde está o endereço\?</string>
-    <string name="select_an_image">Por favor selecione primeiro uma imagem</string>
     <string name="posting">A publicar</string>
     <string name="post_failed">Não foi possível publicar</string>
     <string name="error_processing_image">Erro ao processar imagem</string>
-    <string name="error_processing_video">Erro ao processar vídeo</string>
     <string name="download_started">Transferência Iniciada. Consultar a notificação para ver o progresso.</string>
     <string name="comment_load_more_comments">Carregar mais comentários</string>
     <string name="comment_load_more_comments_failed">Erro ao carregar. Toque para tentar novamente.</string>
@@ -155,7 +152,6 @@
     <string name="select_from_gallery">Enviar uma imagem</string>
     <string name="select_again">Selecione novamente</string>
     <string name="error_getting_image">Erro ao enviar a imagem</string>
-    <string name="error_getting_video">Erro ao enviar o vídeo</string>
     <string name="no_camera_available">Nenhuma aplicação de câmara disponível</string>
     <string name="error_creating_temp_file">Erro ao criar ficheiro temporário</string>
     <string name="spoiler">Spoiler</string>
@@ -375,8 +371,6 @@
     <string name="elapsed_time_a_year_ago">1 Ano</string>
     <string name="elapsed_time_years_ago">%1$d Anos</string>
     <string name="error_getting_multi_reddit_data">Erro ao obter dados da multi-comunidade</string>
-    <string name="error_loading_multi_reddit_list">Não foi possível sincronizar multi-comunidades</string>
-    <string name="error_loading_subscriptions">Não foi possível sincronizar as subscrições</string>
     <string name="share_this_app">Veja o Continuity, um cliente fantástico do Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Erro ao obter o nome da comunidade</string>
@@ -867,7 +861,6 @@
 \n
 \nAinda deseja ativar esta opção\?</string>
     <string name="reply">Responder</string>
-    <string name="post_gallery_activity_label">Publicação de Galeria</string>
     <string name="receive_post_reply_notifications">Receber notificações de respostas de publicações</string>
     <string name="posting_gallery">A Publicar Galeria</string>
     <string name="label_reddit">Lemmy</string>
@@ -896,7 +889,6 @@
     <string name="get_image_bitmap_failed">Incapaz de obter o bitmap da imagem</string>
     <string name="upload_image_failed">Incapaz de enviar a imagem</string>
     <string name="search_comments">Pesquisar Comentários</string>
-    <string name="please_wait_image_is_uploading">Uma imagem ainda a ser enviada. Por favor aguarde.</string>
     <string name="settings_post_details_title">Detalhes do Post</string>
     <string name="settings_secure_mode_title">Modo Seguro</string>
     <string name="about">Sobre</string>
@@ -947,11 +939,9 @@
     <string name="no_activity_found_for_external_browser">Não existe nenhuma aplicação que possa tratar a ação de abrir numa aplicação externa</string>
     <string name="settings_loop_video_summary">Reinicie a aplicação para aplicar esta definição para reproduzir vídeos automaticamente</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separar publicação e comentários no modo paisagem</string>
-    <string name="two_options_required">Uma boa pesquisa precisa de duas ou mais opções!</string>
     <string name="settings_credits_lock_screen_animation_title">Animação do ecrã de bloqueio</string>
     <string name="settings_app_lock_title">Bloqueio da Aplicação</string>
     <string name="settings_link_handler_value_custom_tab">Separador personalizado</string>
-    <string name="post_poll_activity_label">Votação</string>
     <string name="settings_app_lock_summary">Exigir autenticação antes de utilizar a aplicação</string>
     <string name="settings_enable_fold_support_title">Ativar o suporte do telemóvel dobrável</string>
     <string name="settings_default_playback_speed_title">Velocidade de reprodução predefinida</string>
@@ -965,9 +955,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Perigoso</string>
     <string name="block_user_success">Bloqueado</string>
     <string name="edited_time">Editado em %s</string>
-    <string name="option_4_hint">Opção 4</string>
-    <string name="option_5_hint">Opção 5</string>
-    <string name="option_6_hint">Opção 6</string>
     <string name="i_understand">Entendi</string>
     <string name="sort_time_6hours">6 Horas</string>
     <string name="sort_time_12hours">12 Horas</string>
@@ -980,8 +967,6 @@
     <string name="edited">Editado</string>
     <string name="settings_app_lock_timeout_title">Tempo limite de bloqueio da aplicação</string>
     <string name="settings_fixed_height_preview_in_card_title">Altura fixa em cartão</string>
-    <string name="reddit_gallery_item_url_hint">Url</string>
-    <string name="option_3_hint">Opção 3</string>
     <string name="go_to_settings">Definições</string>
     <string name="block_community_success">Comunidade Bloqueada!</string>
     <string name="block_community_failed">Falha ao bloquear comunidade</string>
@@ -1025,8 +1010,6 @@
     <string name="unable_to_copy_font_file">Não é possível copiar o seu tipo de letra</string>
     <string name="lock_screen_text">Calma ai!!!</string>
     <string name="display_name_text">Mostrar Nome</string>
-    <string name="option_1_hint">Opção 1 (Obrigatório)</string>
-    <string name="option_2_hint">Opção 2 (Obrigatório)</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="not_a_valid_number">Não é um número válido</string>
     <string name="invalid_link">Link invalido</string>
@@ -1054,7 +1037,6 @@
     <string name="instance_cannot_be_empty">O campo de instância não pode ficar vazio.</string>
     <string name="username_cannot_be_empty">O campo de utilizador não pode ficar vazio.</string>
     <string name="password_cannot_be_empty">O campo de palavra-passe não pode ficar vazio.</string>
-    <string name="voting_length">Duração da votação: %1$d dias</string>
     <string name="theme_item_media_indicator_icon_color_detail">Aplicado a: Ícone de vídeo ou galeria na pré-visualização da publicação</string>
     <string name="theme_item_media_indicator_icon_color">Cor do Ícone Indicador de Media</string>
     <string name="theme_item_tab_layout_with_expanded_collapsing_toolbar_tab_background">Cor de Fundo do Separador na Barra de Ferramentas Expandida</string>
@@ -1063,7 +1045,6 @@
     <string name="theme_item_no_preview_post_type_icon_tint_detail">Aplicado a: Ícone que indica o tipo de publicação quando não há pré-visualização disponível</string>
     <string name="theme_item_no_preview_post_type_background_color_detail">Aplicado a: Marcador de posição que indica o tipo de publicação quando não há pré-visualização disponível</string>
     <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Erro ao obter o vídeo v.redd.it: Não é possível obter o URL do vídeo</string>
-    <string name="reddit_gallery_item_caption_hint">Legenda (máx. 180 caracteres)</string>
     <string name="action_unblock_user">Desbloquear Utilizador</string>
     <string name="settings_show_statistics">Mostrar Estatísticas</string>
     <string name="active_users_number_detail">%1$,d Utilizadores Ativos</string>

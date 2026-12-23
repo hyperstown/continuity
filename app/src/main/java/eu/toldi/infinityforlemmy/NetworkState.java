@@ -1,28 +1,36 @@
 package eu.toldi.infinityforlemmy;
 
-public class NetworkState {
-    public static final NetworkState LOADED;
-    public static final NetworkState LOADING;
+import android.content.Context;
 
-    static {
-        LOADED = new NetworkState(Status.SUCCESS, "Success");
-        LOADING = new NetworkState(Status.LOADING, "Loading");
-    }
+import androidx.annotation.Nullable;
+
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
+
+public class NetworkState {
+    public static final NetworkState LOADED = new NetworkState(Status.SUCCESS, null);
+    public static final NetworkState LOADING = new NetworkState(Status.LOADING, null);
 
     private final Status status;
-    private final String msg;
+    @Nullable
+    private final LoadFailure failure;
 
-    public NetworkState(Status status, String msg) {
+    private NetworkState(Status status, @Nullable LoadFailure failure) {
         this.status = status;
-        this.msg = msg;
+        this.failure = failure;
+    }
+
+    public static NetworkState failed(LoadFailure failure) {
+        return new NetworkState(Status.FAILED, failure);
     }
 
     public Status getStatus() {
         return status;
     }
 
-    public String getMsg() {
-        return msg;
+    /** The reason, followed by what failed, given as a text resource such as "Error loading comments. Tap to retry." */
+    public String describe(Context context, int whatFailed) {
+        String what = context.getString(whatFailed);
+        return failure == null ? what : failure.describe(context) + "\n" + what;
     }
 
     public enum Status {
