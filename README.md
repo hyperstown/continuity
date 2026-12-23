@@ -82,6 +82,6 @@ those versions once before installing a newer release.
 
 ## Credits and license
 
-Continuity is a fork of [Eternity](https://codeberg.org/Bazsalanszky/Eternity),
+Continuity is a fork of [Eternity](https://github.com/Bazsalanszky/Eternity),
 which is based on [Infinity for Reddit](https://github.com/Docile-Alligator/Infinity-For-Reddit).
 The project is licensed under the [GNU Affero General Public License](LICENSE).

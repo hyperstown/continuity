@@ -40,7 +40,7 @@ public class CreditsPreferenceFragment extends CustomFontPreferenceFragmentCompa
         if (eternityPreference != null) {
             eternityPreference.setOnPreferenceClickListener(preference -> {
                 Intent intent = new Intent(activity, LinkResolverActivity.class);
-                intent.setData(Uri.parse("https://codeberg.org/Bazsalanszky/Eternity"));
+                intent.setData(Uri.parse("https://github.com/Bazsalanszky/Eternity"));
                 startActivity(intent);
                 return true;
             });
