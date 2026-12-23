@@ -31,6 +31,9 @@ class ForumFixture(InboxFixture):
         self.instances = {5: "loud.test", 11: "other.test"}
         self.posts = [self.post(21, "Tea in the garden", self.fan, 2), self.post(23, "Sensitive tea", self.fan, 2, nsfw=True)]
         self.comments = [self.comment(100 + n, f"Tea comment {n}", self.owner if n == 1 else self.fan, 21) for n in range(1, 61)]
+        # What this instance finds under the addresses of others, and the original address of a post of which another has a copy.
+        self.elsewhere = {f"{OTHER}/post/77": ("post", 21), f"{OTHER}/comment/88": ("comment", 105), "https://third.test/post/5": ("post", 21)}
+        self.copies = {"900": "https://third.test/post/5"}
         self.asked = []
 
     @staticmethod
@@ -166,15 +169,34 @@ class ForumHandler(Handler):
         return 200, {"posts": self.page(posts, query)}
 
     def get_post(self, query, account):
-        fx = self.server
-        found = [post for post in fx.posts if str(post["id"]) == query.get("id")]
+        fx, ident = self.server, query.get("id")
+        if ident in fx.copies:
+            return 200, {"post_view": fx.post_view({**fx.posts[0], "id": int(ident), "ap_id": fx.copies[ident]}), "moderators": [], "cross_posts": []}
+        found = [post for post in fx.posts if str(post["id"]) == ident]
         if not found:
             return 404, {"error": "couldnt_find_post"}
         return 200, {"post_view": fx.post_view(found[0]), "moderators": [], "cross_posts": []}
 
-    def get_comment_list(self, query, account):
+    def get_comment(self, query, account):
         fx = self.server
-        return 200, {"comments": self.page([fx.comment_view(comment) for comment in fx.comments], query)}
+        found = [comment for comment in fx.comments if str(comment["id"]) == query.get("id")]
+        return (200, {"comment_view": fx.comment_view(found[0]), "recipient_ids": []}) if found else (404, {"error": "couldnt_find_comment"})
+
+    def get_comment_list(self, query, account):
+        fx, parent = self.server, query.get("parent_id")
+        rows = [comment for comment in fx.comments if parent is None or parent in comment["path"].split(".")]
+        return 200, {"comments": self.page([fx.comment_view(comment) for comment in rows], query)}
+
+    def get_resolve_object(self, query, account):
+        fx, address = self.server, query.get("q", "")
+        if "slow" in address:
+            time.sleep(6)
+        if address not in fx.elsewhere:
+            return 400, {"error": "couldnt_find_object"}
+        kind, ident = fx.elsewhere[address]
+        if kind == "post":
+            return 200, {"post": fx.post_view(next(post for post in fx.posts if post["id"] == ident))}
+        return 200, {"comment": fx.comment_view(next(comment for comment in fx.comments if comment["id"] == ident))}
 
     def get_search(self, query, account):
         fx, words, kind = self.server, query.get("q", "").lower(), query.get("type_", "All")

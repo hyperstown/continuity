@@ -33,6 +33,7 @@ import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
+import eu.toldi.infinityforlemmy.utils.MediaKind;
 
 /**
  * Created by alex on 3/21/18.
@@ -165,8 +166,7 @@ public class ParsePost {
 
         String url = post.isNull("url") ? "" : post.getString("url");
         HttpUrl media = HttpUrl.parse(url);
-        String path = media == null ? "" : media.encodedPath().toLowerCase(Locale.ROOT);
-        String contentType = post.optString("url_content_type").toLowerCase(Locale.ROOT);
+        MediaKind kind = MediaKind.of(post.optString("url_content_type"), url);
         String body = post.isNull("body") ? "" : post.getString("body");
         String thumbnail = post.isNull("thumbnail_url") ? "" : post.getString("thumbnail_url");
         String streamCode = streamableCode(media);
@@ -176,13 +176,11 @@ public class ParsePost {
         int type;
         if (url.isEmpty()) {
             type = Post.TEXT_TYPE;
-        } else if (streamCode != null || redGifs || contentType.startsWith("video/")
-                || path.endsWith(".mp4") || path.endsWith(".webm") || path.endsWith(".gifv")) {
+        } else if (streamCode != null || redGifs || kind == MediaKind.VIDEO) {
             type = Post.VIDEO_TYPE;
-        } else if (contentType.startsWith("image/gif") || path.endsWith(".gif")) {
+        } else if (kind == MediaKind.GIF) {
             type = Post.GIF_TYPE;
-        } else if (contentType.startsWith("image/") || path.endsWith(".jpg") || path.endsWith(".jpeg")
-                || path.endsWith(".png") || path.endsWith(".webp") || path.endsWith(".avif")) {
+        } else if (kind == MediaKind.IMAGE) {
             type = Post.IMAGE_TYPE;
         } else {
             type = thumbnail.isEmpty() ? Post.NO_PREVIEW_LINK_TYPE : Post.LINK_TYPE;
@@ -198,9 +196,8 @@ public class ParsePost {
 
         if (type == Post.VIDEO_TYPE) {
             String videoUrl = url;
-            if ((host.equals("imgur.com") || host.endsWith(".imgur.com")) && path.endsWith(".gifv")) {
-                videoUrl = media.newBuilder().setPathSegment(media.pathSize() - 1,
-                        lastSegment.substring(0, lastSegment.length() - 5) + ".mp4").build().toString();
+            if (host.equals("imgur.com") || host.endsWith(".imgur.com")) {
+                videoUrl = imgurVideo(media).toString();
                 result.setIsImgur(true);
             }
             result.setVideoUrl(videoUrl);
@@ -245,6 +242,12 @@ public class ParsePost {
         result.setAltText(post.isNull("alt_text") ? null : post.getString("alt_text"));
         result.setHidden(data.optBoolean("hidden"));
         return result;
+    }
+
+    /** Imgur shows a page at its .gifv addresses. The video itself has the same address with .mp4. */
+    public static HttpUrl imgurVideo(HttpUrl url) {
+        int last = url.pathSize() - 1;
+        return url.newBuilder().setPathSegment(last, url.pathSegments().get(last).replaceFirst("(?i)\\.gifv$", ".mp4")).build();
     }
 
     public static String streamableCode(HttpUrl url) {

@@ -68,6 +68,7 @@ import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMoreBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.fragments.BlockListFragment;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
@@ -136,6 +137,8 @@ public interface AppComponent {
 
     void inject(PostImageActivity postImageActivity);
     void inject(FlairBottomSheetFragment flairBottomSheetFragment);
+
+    void inject(UrlMenuBottomSheetFragment urlMenuBottomSheetFragment);
 
     void inject(RulesActivity rulesActivity);
 

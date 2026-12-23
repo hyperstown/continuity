@@ -16,14 +16,21 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import javax.inject.Inject;
+import javax.inject.Named;
+
 import butterknife.BindView;
 import butterknife.ButterKnife;
+import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
+import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
+import eu.toldi.infinityforlemmy.utils.LemmyLink;
 import eu.toldi.infinityforlemmy.utils.Utils;
+import okhttp3.HttpUrl;
 
 public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSheetDialogFragment {
 
@@ -36,6 +43,9 @@ public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSh
     TextView copyLinkTextView;
     @BindView(R.id.share_link_text_view_url_menu_bottom_sheet_fragment)
     TextView shareLinkTextView;
+    @Inject
+    @Named("no_oauth")
+    RetrofitHolder mRetrofit;
     private Activity activity;
     private String url;
 
@@ -58,12 +68,11 @@ public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSh
         View rootView = inflater.inflate(R.layout.fragment_url_menu_bottom_sheet, container, false);
         ButterKnife.bind(this, rootView);
 
-        url = getArguments().getString(EXTRA_URL);
-
-        Uri uri = Uri.parse(url);
-        if (uri.getScheme() == null && uri.getHost() == null) {
-            url = "https://www.reddit.com" + url;
-        }
+        ((Infinity) activity.getApplication()).getAppComponent().inject(this);
+        // A link such as /c/linux@lemmy.ml needs its instance once it leaves the app.
+        String link = getArguments().getString(EXTRA_URL);
+        HttpUrl address = LemmyLink.readAddress(link, mRetrofit.getBaseURL());
+        url = address == null ? link : address.toString();
 
         linkTextView.setText(url);
 

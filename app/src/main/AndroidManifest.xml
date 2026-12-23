@@ -292,7 +292,8 @@
             android:theme="@style/AppTheme.Slidable" />
         <activity
             android:name=".activities.LinkResolverActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/AppTheme.Slidable">
             <intent-filter android:label="@string/handle_link">
                 <action android:name="android.intent.action.SEND" />
 
@@ -308,70 +309,62 @@
 
                 <data android:scheme="https" />
                 <data android:scheme="http" />
-                <data android:host="lemmy.world" />
-                <data android:host="lemmy.ml" />
-                <data android:host="beehaw.org" />
-                <data android:host="lemm.ee" />
-                <data android:host="sh.itjust.works" />
-                <data android:host="feddit.de" />
-                <data android:host="lemmy.fmhy.ml" />
-                <data android:host="lemmy.ca" />
-                <data android:host="hexbear.net" />
-                <data android:host="programming.dev" />
-                <data android:host="lemmy.dbzer0.com" />
-                <data android:host="lemmy.blahaj.zone" />
-                <data android:host="lemmy.one" />
-                <data android:host="vlemmy.net" />
-                <data android:host="lemmy.sdf.org" />
-                <data android:host="discuss.tchncs.de" />
-                <data android:host="lemmygrad.ml" />
-                <data android:host="sopuli.xyz" />
-                <data android:host="reddthat.com" />
+
+                <!-- Instances of Lemmy, PieFed and Mbin -->
+                <data android:host="ani.social" />
                 <data android:host="aussie.zone" />
-                <data android:host="feddit.uk" />
-                <data android:host="feddit.nl" />
-                <data android:host="midwest.social" />
-                <data android:host="infosec.pub" />
-                <data android:host="feddit.it" />
-                <data android:host="ttrpg.network" />
-                <data android:host="pawb.social" />
-                <data android:host="lemmy.zip" />
-                <data android:host="startrek.website" />
+                <data android:host="awful.systems" />
                 <data android:host="burggit.moe" />
-                <data android:host="slrpnk.net" />
-                <data android:host="mander.xyz" />
-                <data android:host="lemmy.eco.br" />
-                <data android:host="lemmy.nz" />
-                <data android:host="dormi.zone" />
-                <data android:host="exploding-heads.com" />
-                <data android:host="delraymisfitsboard.com" />
-                <data android:host="monyet.cc" />
-                <data android:host="feddit.dk" />
-                <data android:host="lemmy.pt" />
-                <data android:host="szmer.info" />
-                <data android:host="yiffit.net" />
-                <data android:host="geddit.social" />
-                <data android:host="waveform.social" />
                 <data android:host="discuss.online" />
-                <data android:host="monero.town" />
-                <data android:host="feddit.cl" />
-                <data android:host="iusearchlinux.fyi" />
-                <data android:host="dataterm.digital" />
-                <data android:host="lemmy.whynotdrs.org" />
-                <data android:host="feddit.ch" />
-                <data android:host="enterprise.lemmy.ml" />
-                <data android:host="lemmy.run" />
-                <data android:host="jlai.lu" />
-                <data android:host="pornlemmy.com" />
-                <data android:host="lemdro.id" />
-                <data android:host="lemmyrs.org" />
-                <data android:host="latte.isnot.coffee" />
+                <data android:host="discuss.tchncs.de" />
+                <data android:host="europe.pub" />
+                <data android:host="feddit.dk" />
+                <data android:host="feddit.it" />
+                <data android:host="feddit.nl" />
                 <data android:host="feddit.nu" />
-                <data android:host="lemmy.film" />
-                <data android:host="bakchodi.org" />
-                <data android:host="mujico.org" />
-                <data android:host="lemmy.studio" />
-                <data android:host="lemmy.toldi.eu" />
+                <data android:host="feddit.org" />
+                <data android:host="feddit.uk" />
+                <data android:host="fedia.io" />
+                <data android:host="fedinsfw.app" />
+                <data android:host="hexbear.net" />
+                <data android:host="infosec.pub" />
+                <data android:host="jlai.lu" />
+                <data android:host="lemdro.id" />
+                <data android:host="leminal.space" />
+                <data android:host="lemmings.world" />
+                <data android:host="lemmy.blahaj.zone" />
+                <data android:host="lemmy.ca" />
+                <data android:host="lemmy.dbzer0.com" />
+                <data android:host="lemmy.eco.br" />
+                <data android:host="lemmy.ml" />
+                <data android:host="lemmy.nz" />
+                <data android:host="lemmy.sdf.org" />
+                <data android:host="lemmy.today" />
+                <data android:host="lemmy.world" />
+                <data android:host="lemmy.wtf" />
+                <data android:host="lemmy.zip" />
+                <data android:host="lemmygrad.ml" />
+                <data android:host="lemy.lol" />
+                <data android:host="mander.xyz" />
+                <data android:host="midwest.social" />
+                <data android:host="monero.town" />
+                <data android:host="pawb.social" />
+                <data android:host="piefed.social" />
+                <data android:host="programming.dev" />
+                <data android:host="reddthat.com" />
+                <data android:host="sh.itjust.works" />
+                <data android:host="slrpnk.net" />
+                <data android:host="sopuli.xyz" />
+                <data android:host="startrek.website" />
+                <data android:host="szmer.info" />
+                <data android:host="thelemmy.club" />
+                <data android:host="ttrpg.network" />
+                <data android:host="vger.social" />
+
+                <!-- Sites that send visitors on to an instance -->
+                <data android:host="go.getvoyager.app" />
+                <data android:host="lemmyverse.link" />
+                <data android:host="vger.to" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -379,10 +372,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data
-                    android:host="www.google.com"
-                    android:pathPattern="/amp/s/amp.reddit.com/.*"
-                    android:scheme="https" />
+                <!-- How Voyager shares its links -->
+                <data android:scheme="vger" />
             </intent-filter>
         </activity>
         <activity

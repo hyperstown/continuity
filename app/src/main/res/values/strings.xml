@@ -1079,6 +1079,8 @@
     <string name="settings_image_proxy_fallback_always">Always load them from another server</string>
     <string name="settings_image_proxy_fallback_never">Never load them from another server</string>
     <string name="url_cannot_be_null_or_empty">URL cannot be null or empty</string>
+    <string name="opening_link">Opening link</string>
+    <string name="open_in_browser">Open in browser</string>
     <string name="could_not_resolve_link">Could not resolve URL :(</string>
     <string name="mark_post_as_read_failed">Failed to mark post as read</string>
     <string name="upload_image">Upload an image</string>
