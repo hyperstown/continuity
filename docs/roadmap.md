@@ -31,9 +31,7 @@ audit should make sure nothing similar is left:
 - **Network.** List every HTTP client and every host the app contacts on
   its own: link and media resolvers (Redgifs, Imgur, Streamable), instance
   lists and image loading. Check what each host learns. Confirm the token
-  only ever goes to the account's instance. The User-Agent sent with images, videos,
-  downloads and Redgifs calls still names Eternity's package, version 5.3.0
-  and its Reddit user. Limit cleartext HTTP, which the
+  only ever goes to the account's instance. Limit cleartext HTTP, which the
   manifest allows everywhere, to loopback for tests.
 - **Stored secrets.** Check where tokens and passwords are kept and what
   leaves the device with them: the settings backup, crash reports, logs,
@@ -61,6 +59,15 @@ audit should make sure nothing similar is left:
 - Markdown footnotes and custom emoji.
 - Administrators: purging and hiding communities.
 - Lemmy 1.0's random community endpoint.
+- Show the bio and banner on user profiles. The app reads both and drops them.
+- Full names of communities and users come from the last part of their address,
+  which is wrong for WordPress blogs, Discourse and Mobilizon. Use the name and
+  the host, as Lemmy's web interface does.
+- Use the image size that Lemmy 0.19.6 and later sends, so that posts do not
+  change height while their image loads.
+- A screen opened straight from a link or notification keeps the orientation of
+  the home screen behind it, which is upright on most phones, because it is
+  see-through for swiping back.
 - Comparisons still open with Voyager: cross-instance discovery, the server
   picker, read and hide settings, and the media, layout, accessibility and
   tablet controls.

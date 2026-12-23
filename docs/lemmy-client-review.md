@@ -18,16 +18,16 @@ scrolling after switching feeds, and server-specific controls still need coverag
 | Feeds and communities | Local, All, and subscription feeds with paging, sorting, subscriptions, favorites, and grouped community feeds. Explore communities pages through Local, All, or Subscribed communities with subscribe buttons. Signed-in users can create communities, and moderators can edit a community’s name, sidebar, images, NSFW flag, posting restriction, languages and (on 0.19.4 and later) local-only visibility, add or remove moderators, transfer it and delete or restore it. Random community and random post sample Lemmy’s lists. Cross-instance discovery and combined feed behavior still need comparison. |
 | Search and links | Post, comment, user, and community search. Existing Lemmy link resolution and sharing. Shared URL titles now use Android’s title or subject. Test searches and links on an instance other than the signed-in account’s. |
 | Sign-in and accounts | Multiple accounts, an optional two-factor code, and scoped requests to the selected instance. The form accepts a custom instance port. The sign-in screen suggests instance domains. Native registration supports open instances, application questions, email verification, and CAPTCHAs with an image or a playable audio challenge. The form links to the instance’s own registration page. Sign-in can request a password reset email, explains unverified, pending, denied, banned and deleted accounts, and can resend the verification email. Logging out invalidates the token on the instance. Account settings on the profile menu edit the avatar, banner, display name, bio, Matrix user, email and bot flag; the instance’s NSFW, bot, read-post, score and avatar filters; discussion languages; default sort and feed; and email notifications. They can also change the password, set up or turn off two-factor authentication, export and import Lemmy settings, and delete the account. Voyager’s curated server discovery still needs comparison. |
-| Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Text, link, media and crosspost composers can set the post language, or leave Lemmy to choose; editing a post keeps its language. Account settings list the images you uploaded (Lemmy 0.19.4 and later), which you can view, copy or delete, including those left by abandoned drafts. Upload progress and cancellation still need work. |
+| Posts | Text, links, images, and video uploads on servers that accept them. The media composer also handles Android shares. Authors can add or edit media descriptions, and readers can open them from the post menu. Media display uses Lemmy’s thumbnail, URL content type, and alt text. The composer can request a suggested title from the selected instance. Text, link, media and crosspost composers can set the post language, or leave Lemmy to choose; editing a post keeps its language. Account settings list the images you uploaded (Lemmy 0.19.4 and later), which you can view, copy or delete, including those left by abandoned drafts. A video that plays in the feed keeps its own shape and opens in full screen on a tap. When the instance's image proxy cannot load an image, the app offers to load it from the server that has it; Miscellaneous settings can make that always or never happen. Upload progress and cancellation still need work. |
 | Comments | Replies, edit and delete, Markdown images, sorting, collapsing, filtering, and single-thread viewing. The composer submits as the selected account. When that account belongs to another instance, it resolves the post or parent comment there and reloads the original thread after sending. The comment sort picker supports Hot, Top, New, Controversial, and Old. Sort settings can remember each community’s choice per account. Tap the comment navigation button to advance to the next top-level comment or hold it to go back. A reply’s menu can jump directly to its parent, including from a comment list. Leaving a reply or edit with unsent text offers to save a draft for 30 days. Comments posted since the previous visit to a post are tinted, which a comment setting can turn off. |
 | Markdown | Continuity renders Lemmy's Markdown dialect. A `::: spoiler title` block shows its title and opens or closes on tap, in posts, comments, messages and the composer preview. `^superscript^` and `~subscript~` follow Lemmy's rules: no spaces inside, and never inside code or URLs. Raw HTML shows as typed, as on Lemmy. Feed previews are plain text that names a spoiler without its content. The Markdown toolbar writes Lemmy's spoiler block, superscript and subscript. Footnotes and custom emoji, which Lemmy's web interface renders, are not supported yet. |
 | Votes and saved items | Post and comment voting, saved items, and separate upvote and downvote history. An optional setting upvotes posts that are saved without a vote. The Android 6 release test displayed upvoted and downvoted posts and comments and checked each authenticated request. |
 | Hidden posts and read state | Hide and unhide from post details and browse the posts hidden by this app from the account drawer. Guest hiding is local. Signed-in hiding also updates the instance. The list is local to each account and instance. Combined community feeds filter hidden posts for the active account and keep independent paging state per community. Post details offer Undo after hiding or unhiding an item. A swipe action can hide a post from a feed, with Undo, or collapse a comment’s replies in a thread. The remaining read/hide settings still need comparison. |
-| User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
+| User and instance controls | Profiles, reports, and lists for blocked users, communities, and instances. Profiles support a local colored tag and a link to the original profile. They do not show the user's bio and banner yet. Appearance settings control tag display and opt-in per-author vote counts. The tag editor displays counts of votes cast while tracking was enabled. Full settings backup and device coverage need verification. |
 | Inbox | Replies, mentions, and private messages have separate tabs and background notifications. Taps carry the receiving account and open the reply or the corresponding inbox tab. The Messages tab groups by correspondent. Opening a conversation fetches sent and received messages from the active instance, marks loaded incoming messages read, and supports loading older pages. Compose accepts typed handles and search results. Replying to a sent message goes to the other person. Read and send failures retain retry paths. Tap a received message to report it. Its report dialog also offers to block the sender. The conversation menu can block the correspondent directly. |
 | Moderation | Instance and community moderation logs, paginated post and comment report queues for moderators, and private message reports for instance administrators. Moderators can resolve or reopen reports and open the affected content. Post and comment menus open their moderation history. Moderators can remove or restore content, lock or unlock posts, pin or unpin them in the community, and ban or unban the author there. Logs can be filtered by action. Moderators can distinguish their own comments and list who voted on an item. Administrators can pin posts on the instance, ban authors from the instance, purge posts and comments, and approve or deny registration applications. From a profile, administrators can ban or unban the person on the instance (optionally for a number of days and removing their content), appoint or remove administrators and purge the person. The moderation screen lists banned users with their ban expiry and can unban them. Purging or hiding communities remains. |
 | Appearance and navigation | Eternity’s feed layouts, gestures, filtering, and customization with Infinity’s dark and AMOLED palettes. Continuity targets Android 15 (API 35) and draws edge to edge the way Infinity does: each screen keeps its toolbar below the status bar, its lists and buttons above the navigation bar, and its text fields above the keyboard. With the immersive interface off, the window keeps content below the status bar instead. Compare the remaining Voyager controls for media, layouts, accessibility, and tablets. Continuity’s Android layout remains based on Eternity. |
-| Device access and preferences | App lock supports immediate locking and delays from one minute to 24 hours, including every timeout offered by Voyager. Continuity’s ZIP backup includes themes, post and comment filters with their usages, anonymous subscriptions, user tags and comment drafts. Backup and restore still need a device round-trip test. Settings > Proxy routes API, image and download traffic through an HTTP or SOCKS proxy. |
+| Device access and preferences | App lock supports immediate locking and delays from one minute to 24 hours, including every timeout offered by Voyager. Continuity’s ZIP backup includes themes, post and comment filters with their usages, anonymous subscriptions, user tags and comment drafts. Backup and restore still need a device round-trip test. Settings > Proxy routes API, image and download traffic through an HTTP or SOCKS proxy. Settings > Advanced lists crash reports, which can be saved to a file, shared, or opened as a GitHub issue. They hold the time, the app version, the device, the Android version and the stack trace, and nothing that identifies the user. |
 | Server support | Lemmy 0.19 is the implemented API. Voyager’s Lemmy 1.0 and PieFed support require additional client adapters. |
 
 Lemmy’s `show_hidden` option includes ordinary posts alongside hidden posts. The
@@ -119,6 +119,53 @@ account's instance.
 | Network proxy | Ported. The base HTTP client, from which every instance client and the image loader derive, and both download services apply the proxy setting. |
 | Comment drafts and playback | Ported comment drafts (in preferences rather than a Room table), backups of drafts, the inbox badge, backup and download resource handling, the internal cache fallback, keep-awake autoplay, a load control per autoplay player, app-wide Remember Mute and stopping sound when the video viewer closes. |
 | Larger refactors | Media3 upgrades, binding migration, post-detail state management, and UI restructuring need a file-level review of their dependencies and Lemmy behavior. |
+
+## Problems reported on December 22
+
+**Videos in the feed had the wrong shape, and a tap did not play them in full
+screen.** The feed passed the player a height divided by a width, forced videos
+of unknown size into a square and never corrected that. A tap opened the
+full-screen player without the video's type, so it treated plain video files as
+Reddit streams. A video now starts in the shape of its thumbnail, or 16:9, takes
+its own shape once the player knows it, and is at most 80% of the window's
+height. A tap opens it in full screen, touch and hold shows its controls, and a
+button in its corner turns the sound on.
+
+**Replying to some posts closed the app.** The reply screen, sidebars, the
+composer's preview, rules, wiki pages and instance information lay tables out as
+views, but rendered Markdown with the plugin that draws tables into text, and
+the first table then crashed. Links in tables in posts and comments could not be
+tapped either.
+
+**Some images do not load on one instance only.** The example was an image that
+ani.social proxies from europe.pub, which proxies it from lemmy.ml. ani.social
+once answered 404, and Lemmy lets caches keep that answer for a week. The app
+now notices an error that a cache sent, which has an `Age` header, and asks the
+same instance again with an address that no cache knows. That loads the example.
+If the instance itself fails, the image can only come from the server that has
+it, which then sees the user's IP address, and somebody can host an image that
+only fails for instances. So the app names that server and asks first. A setting
+makes it always or never do so. Lemmy's web interface shows a broken-image
+picture instead, and Voyager has no fallback either.
+
+Looking into these also turned up:
+- A community's sidebar requested the community without end, about 30 times a
+  second, if its address did not have Lemmy's form, as with a PeerTube channel.
+  The address was a guess from the community's name, and every answer that did
+  not match it caused the next request. Communities and users are now looked up
+  by name and host. This also fills in the profile headers of Mastodon users,
+  and keeps their avatars from being requested again for every thread.
+- Profiles briefly showed the name a user chose and then replaced it with the
+  user name. Filtering a user's posts from their profile used the chosen name,
+  which matched nothing.
+- Images in a text that had no description left nothing to see or tap when they
+  failed.
+- On the small Android 15 test image, turning the phone with two screens open
+  over its home screen, for example after following a link from another app,
+  made it switch between upright and sideways about twice a second, and both
+  screens repeated their requests each time. A change ported from Infinity on
+  December 19 caused it. The full system image with Google's launcher rotates
+  once, with or without the fix.
 
 ## Verification
 
@@ -310,3 +357,30 @@ swiping between posts turned on, and in the saved comments next to another
 tab. The same test opens a post without the home screen first. On the full
 Android 15 system image the video viewer's controls sit above the navigation
 bar.
+
+On December 23 the debug build with the fixes above passed 72 JVM tests and these
+device tests on the Android 15 test image:
+
+```sh
+python3 tools/tests/release-videos.py --serial emulator-5554
+python3 tools/tests/release-image-fallback.py --serial emulator-5554
+python3 tools/tests/release-profiles.py --serial emulator-5554
+python3 tools/tests/release-crash-reports.py --serial emulator-5554
+```
+
+- Videos: landscape, upright and square samples have their own shape in the
+  feed and in the post itself, the sound button is there, and a tap plays the
+  video in full screen. The test covers all three card layouts.
+- Images: an old error from a cache is passed without another server; the feed,
+  a post and the image viewer ask before another server is contacted; the
+  setting works at once. The local server counted every request.
+- Profiles: a PeerTube channel and a Mastodon user show their details and
+  picture after two requests each, and turning the phone with both open rotates
+  them once.
+- Crash reports: the report holds no personal details, and reporting opens
+  GitHub. Saving and sharing need a file picker and a share sheet, so that part
+  ran on the full Android 15 system image.
+
+The comment, Markdown and screen smoke tests passed as well. The Markdown test
+now also taps links in tables and opens the reply screen, a sidebar and the
+composer's preview with a table.
