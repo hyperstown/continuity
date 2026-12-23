@@ -46,6 +46,14 @@
         app:title="@string/anonymous_account_instance"
         app:useSimpleSummaryProvider="true" />
 
+    <eu.toldi.infinityforlemmy.customviews.CustomFontListPreference
+        app:defaultValue="ask"
+        app:entries="@array/image_proxy_fallback"
+        app:entryValues="@array/image_proxy_fallback_values"
+        app:icon="@drawable/ic_image_24dp"
+        app:key="image_proxy_fallback"
+        app:title="@string/settings_image_proxy_fallback_title" />
+
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="share_link_on_local_instance"

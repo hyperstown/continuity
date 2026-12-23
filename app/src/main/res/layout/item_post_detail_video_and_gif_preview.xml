@@ -265,6 +265,8 @@
                 android:drawableTop="@drawable/ic_error_outline_black_24dp"
                 android:layout_centerInParent="true"
                 android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
                 android:text="@string/error_loading_image_tap_to_retry"
                 android:textSize="?attr/font_default"
                 android:fontFamily="?attr/font_family"

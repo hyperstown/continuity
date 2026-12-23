@@ -77,6 +77,7 @@ import eu.toldi.infinityforlemmy.font.FontStyle;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontStyle;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
+import eu.toldi.infinityforlemmy.utils.ImageLoadError;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.OkHttpClient;
@@ -96,6 +97,8 @@ public class ViewImageOrGifActivity extends AppCompatActivity implements SetAsWa
     BigImageView mImageView;
     @BindView(R.id.load_image_error_linear_layout_view_image_or_gif_activity)
     LinearLayout mLoadErrorLinearLayout;
+    @BindView(R.id.load_image_error_text_view_view_image_or_gif_activity)
+    TextView mLoadErrorTextView;
     @BindView(R.id.bottom_navigation_view_image_or_gif_activity)
     BottomAppBar bottomAppBar;
     @BindView(R.id.title_text_view_view_image_or_gif_activity)
@@ -224,6 +227,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity implements SetAsWa
         mLoadErrorLinearLayout.setOnClickListener(view -> {
             mProgressBar.setVisibility(View.VISIBLE);
             mLoadErrorLinearLayout.setVisibility(View.GONE);
+            ImageLoadError.onTap(mLoadErrorTextView);
             loadImage();
         });
 
@@ -305,6 +309,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity implements SetAsWa
             public void onFail(Exception error) {
                 mProgressBar.setVisibility(View.GONE);
                 mLoadErrorLinearLayout.setVisibility(View.VISIBLE);
+                ImageLoadError.show(mLoadErrorTextView, mImageUrl);
             }
         });
 

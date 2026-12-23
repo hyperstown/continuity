@@ -193,6 +193,7 @@ public class SharedPreferencesUtils {
     public static final String LANGUAGE_DEFAULT_VALUE = "auto";
 
     public static final String ANONYMOUS_ACCOUNT_INSTANCE = "anonymous_account_instance";
+    public static final String IMAGE_PROXY_FALLBACK = "image_proxy_fallback";
     public static final String ENABLE_SEARCH_HISTORY = "enable_search_history";
     public static final String POST_FILTER = "post_filter";
     public static final String ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS = "only_disable_preview_in_video_and_gif_posts";

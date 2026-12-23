@@ -43,6 +43,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.apis.DownloadFile;
 import eu.toldi.infinityforlemmy.broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
@@ -137,6 +138,7 @@ public class DownloadMediaService extends Service {
                                     .header("User-Agent", APIUtils.USER_AGENT)
                                     .build()
                     ))
+                    .addInterceptor(new ImageProxyFallback())
                     .build();
 
             // Keep this download's client local: the service handles several downloads, and replacing the shared

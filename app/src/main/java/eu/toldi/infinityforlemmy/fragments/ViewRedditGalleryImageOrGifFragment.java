@@ -71,6 +71,7 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment
 import eu.toldi.infinityforlemmy.customviews.GlideGifImageViewFactory;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
+import eu.toldi.infinityforlemmy.utils.ImageLoadError;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.OkHttpClient;
@@ -90,6 +91,8 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
     BigImageView imageView;
     @BindView(R.id.load_image_error_linear_layout_view_reddit_gallery_image_or_gif_fragment)
     LinearLayout errorLinearLayout;
+    @BindView(R.id.load_image_error_text_view_view_reddit_gallery_image_or_gif_fragment)
+    TextView errorTextView;
     @BindView(R.id.bottom_navigation_view_reddit_gallery_image_or_gif_fragment)
     BottomAppBar bottomAppBar;
     @BindView(R.id.caption_layout_view_reddit_gallery_image_or_gif_fragment)
@@ -222,6 +225,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
             public void onFail(Exception error) {
                 progressBar.setVisibility(View.GONE);
                 errorLinearLayout.setVisibility(View.VISIBLE);
+                ImageLoadError.show(errorTextView, isFallback ? media.fallbackUrl : media.url);
             }
         });
 
@@ -251,6 +255,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
         errorLinearLayout.setOnClickListener(view -> {
             progressBar.setVisibility(View.VISIBLE);
             errorLinearLayout.setVisibility(View.GONE);
+            ImageLoadError.onTap(errorTextView);
             loadImage();
         });
 

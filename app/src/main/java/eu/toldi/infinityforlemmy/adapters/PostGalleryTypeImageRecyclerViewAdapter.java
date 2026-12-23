@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
 import eu.toldi.infinityforlemmy.databinding.ItemGalleryImageInPostFeedBinding;
 import eu.toldi.infinityforlemmy.post.Post;
+import eu.toldi.infinityforlemmy.utils.ImageLoadError;
 import io.noties.markwon.Markwon;
 import jp.wasabeef.glide.transformations.BlurTransformation;
 
@@ -152,7 +153,7 @@ public class PostGalleryTypeImageRecyclerViewAdapter extends RecyclerView.Adapte
             @Override
             public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                 holder.binding.progressBarItemGalleryImageInPostFeed.setVisibility(View.GONE);
-                holder.binding.errorTextViewItemGalleryImageInPostFeed.setVisibility(View.VISIBLE);
+                ImageLoadError.show(holder.binding.errorTextViewItemGalleryImageInPostFeed, model);
                 return false;
             }
 
@@ -232,7 +233,7 @@ public class PostGalleryTypeImageRecyclerViewAdapter extends RecyclerView.Adapte
 
             binding.errorTextViewItemGalleryImageInPostFeed.setOnClickListener(view -> {
                 binding.progressBarItemGalleryImageInPostFeed.setVisibility(View.VISIBLE);
-                binding.errorTextViewItemGalleryImageInPostFeed.setVisibility(View.GONE);
+                ImageLoadError.onTap(binding.errorTextViewItemGalleryImageInPostFeed);
                 loadImage(this);
             });
         }

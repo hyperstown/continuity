@@ -119,6 +119,7 @@ import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostPagingSource;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
+import eu.toldi.infinityforlemmy.utils.ImageLoadError;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.AutoplayVideoFrame;
@@ -3893,7 +3894,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
             binding.loadImageErrorTextViewItemPostWithPreview.setOnClickListener(view -> {
                 binding.progressBarItemPostWithPreview.setVisibility(View.VISIBLE);
-                binding.loadImageErrorTextViewItemPostWithPreview.setVisibility(View.GONE);
+                ImageLoadError.onTap(binding.loadImageErrorTextViewItemPostWithPreview);
                 loadImage(this);
             });
 
@@ -3905,7 +3906,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 @Override
                 public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                     binding.progressBarItemPostWithPreview.setVisibility(View.GONE);
-                    binding.loadImageErrorTextViewItemPostWithPreview.setVisibility(View.VISIBLE);
+                    ImageLoadError.show(binding.loadImageErrorTextViewItemPostWithPreview, model);
                     return false;
                 }
 
@@ -4981,7 +4982,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
             errorTextView.setOnClickListener(view -> {
                 progressBar.setVisibility(View.VISIBLE);
-                errorTextView.setVisibility(View.GONE);
+                ImageLoadError.onTap(errorTextView);
                 loadImage(this);
             });
 
@@ -4993,7 +4994,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 @Override
                 public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                     progressBar.setVisibility(View.GONE);
-                    errorTextView.setVisibility(View.VISIBLE);
+                    ImageLoadError.show(errorTextView, model);
                     return false;
                 }
 
@@ -5637,7 +5638,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
             binding.loadImageErrorTextViewItemPostCard2WithPreview.setOnClickListener(view -> {
                 binding.progressBarItemPostCard2WithPreview.setVisibility(View.VISIBLE);
-                binding.loadImageErrorTextViewItemPostCard2WithPreview.setVisibility(View.GONE);
+                ImageLoadError.onTap(binding.loadImageErrorTextViewItemPostCard2WithPreview);
                 loadImage(this);
             });
 
@@ -5649,7 +5650,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 @Override
                 public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                     binding.progressBarItemPostCard2WithPreview.setVisibility(View.GONE);
-                    binding.loadImageErrorTextViewItemPostCard2WithPreview.setVisibility(View.VISIBLE);
+                    ImageLoadError.show(binding.loadImageErrorTextViewItemPostCard2WithPreview, model);
                     return false;
                 }
 
@@ -6601,7 +6602,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
             binding.loadImageErrorTextViewItemPostCard3WithPreview.setOnClickListener(view -> {
                 binding.progressBarItemPostCard3WithPreview.setVisibility(View.VISIBLE);
-                binding.loadImageErrorTextViewItemPostCard3WithPreview.setVisibility(View.GONE);
+                ImageLoadError.onTap(binding.loadImageErrorTextViewItemPostCard3WithPreview);
                 loadImage(this);
             });
 
@@ -6613,7 +6614,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 @Override
                 public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
                     binding.progressBarItemPostCard3WithPreview.setVisibility(View.GONE);
-                    binding.loadImageErrorTextViewItemPostCard3WithPreview.setVisibility(View.VISIBLE);
+                    ImageLoadError.show(binding.loadImageErrorTextViewItemPostCard3WithPreview, model);
                     return false;
                 }
 

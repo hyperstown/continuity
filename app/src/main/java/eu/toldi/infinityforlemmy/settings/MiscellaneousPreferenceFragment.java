@@ -21,6 +21,7 @@ import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
 import eu.toldi.infinityforlemmy.events.ChangePostFeedMaxResolutionEvent;
 import eu.toldi.infinityforlemmy.events.ChangeSavePostFeedScrolledPositionEvent;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
+import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmentCompat {
@@ -43,6 +44,7 @@ public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmen
         SwitchPreference savePostFeedScrolledPositionSwitch = findPreference(SharedPreferencesUtils.SAVE_FRONT_PAGE_SCROLLED_POSITION);
         ListPreference languageListPreference = findPreference(SharedPreferencesUtils.LANGUAGE);
         EditTextPreference anonymousAccountInstance = findPreference(SharedPreferencesUtils.ANONYMOUS_ACCOUNT_INSTANCE);
+        ListPreference imageProxyFallback = findPreference(SharedPreferencesUtils.IMAGE_PROXY_FALLBACK);
         EditTextPreference postFeedMaxResolution = findPreference(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION);
         ListPreference iconPreference = findPreference(SharedPreferencesUtils.ICON_PREFERENCE);
 
@@ -85,6 +87,15 @@ public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmen
                 }
 
                 EventBus.getDefault().post(new RecreateActivityEvent());
+                return true;
+            });
+        }
+
+        if (imageProxyFallback != null) {
+            imageProxyFallback.setSummaryProvider(preference ->
+                    getString(R.string.settings_image_proxy_fallback_summary, imageProxyFallback.getEntry()));
+            imageProxyFallback.setOnPreferenceChangeListener((preference, newValue) -> {
+                ImageProxyFallback.setMode(ImageProxyFallback.Mode.fromValue((String) newValue));
                 return true;
             });
         }

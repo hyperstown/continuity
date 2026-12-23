@@ -49,6 +49,7 @@ import eu.toldi.infinityforlemmy.events.ToggleSecureModeEvent;
 import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
+import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
 import eu.toldi.infinityforlemmy.utils.MaterialYouUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -126,6 +127,9 @@ public class Infinity extends Application implements LifecycleObserver {
         mAppComponent.inject(this);
 
         updateMaterialYouThemesIfColorsChanged();
+
+        ImageProxyFallback.setMode(ImageProxyFallback.Mode.fromValue(
+                mSharedPreferences.getString(SharedPreferencesUtils.IMAGE_PROXY_FALLBACK, null)));
 
         appLock = mSecuritySharedPreferences.getBoolean(SharedPreferencesUtils.APP_LOCK, false);
         appLockTimeout = Long.parseLong(mSecuritySharedPreferences.getString(SharedPreferencesUtils.APP_LOCK_TIMEOUT, "600000"));

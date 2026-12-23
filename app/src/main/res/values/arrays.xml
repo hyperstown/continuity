@@ -673,6 +673,18 @@
         <item>2</item>
     </string-array>
 
+    <string-array name="image_proxy_fallback">
+        <item>@string/settings_image_proxy_fallback_ask</item>
+        <item>@string/settings_image_proxy_fallback_always</item>
+        <item>@string/settings_image_proxy_fallback_never</item>
+    </string-array>
+
+    <string-array name="image_proxy_fallback_values">
+        <item>ask</item>
+        <item>always</item>
+        <item>never</item>
+    </string-array>
+
     <string-array name="settings_reddit_video_default_resolution">
         <item>Auto</item>
         <item>1080p</item>
