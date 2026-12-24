@@ -87,11 +87,8 @@
   @com.google.gson.annotations.SerializedName <fields>;
 }
 
-# Lemmy request bodies and response counts are serialized by field name with Gson.
+# Lemmy request bodies are serialized by field name with Gson.
 -keepclassmembers class eu.toldi.infinityforlemmy.dto.** { <fields>; }
 
 # Backups contain the filters.
 -keepclassmembers class eu.toldi.infinityforlemmy.filter.*Filter { <fields>; }
-# Gson constructs this Retrofit response through reflection. Keeping only the fields
-# lets R8 erase the class and rewrite Call<MessageCount> to Call<Object>.
--keep class eu.toldi.infinityforlemmy.message.MessageCount { *; }

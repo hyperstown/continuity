@@ -14,10 +14,8 @@ import dagger.Provides;
 import eu.toldi.infinityforlemmy.apis.RedgifsAPI;
 import eu.toldi.infinityforlemmy.apis.StreamableAPI;
 import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
-import eu.toldi.infinityforlemmy.privatemessage.LemmyPrivateMessageAPI;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.ProxySettings;
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.ConnectionPool;
 import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
@@ -144,17 +142,6 @@ abstract class NetworkModule {
     @Singleton
     static StreamableAPI provideStreamableApi(@Named("streamable") Retrofit streamableRetrofit) {
         return streamableRetrofit.create(StreamableAPI.class);
-    }
-
-    @Provides
-    static LemmyPrivateMessageAPI provideLemmyPrivateMessageAPI(@Named("base") RetrofitHolder holder,
-            @Named("current_account") SharedPreferences account) {
-        String instance = account.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null);
-        String token = account.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        String name = account.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
-        boolean bearer = account.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true);
-        return new LemmyPrivateMessageAPI(name, instance == null || token == null ? null :
-                holder.forAccount(instance, bearer ? token : null), bearer ? null : token);
     }
 
     @Provides

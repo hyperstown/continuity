@@ -77,7 +77,6 @@
     <string name="refresh_post_failed">Произошла ошибка при обновлении поста</string>
     <string name="load_messages_failed">Ошибка загрузки сообщений.
 \nНажмите для повтора.</string>
-    <string name="no_messages">Пусто</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Профиль</string>
     <string name="subscriptions">Подписки</string>
@@ -113,7 +112,6 @@
     <string name="send_comment_success">Комментарий отправлен</string>
     <string name="send_message_username_hint">Пользователь</string>
     <string name="send_message_content_hint">Сообщение</string>
-    <string name="reply_message_failed">Невозможно ответить на это сообщение</string>
     <string name="message_username_required">А кому вы хотите отправить это сообщение\?</string>
     <string name="message_content_required">Вам нужно что-то сказать получателю</string>
     <string name="send_message_success">Сообщение отправлено</string>

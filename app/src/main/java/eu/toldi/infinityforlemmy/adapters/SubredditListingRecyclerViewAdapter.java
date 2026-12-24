@@ -58,7 +58,7 @@ public class SubredditListingRecyclerViewAdapter extends ListingAdapter<Subreddi
     }
 
     @Override
-    protected CommunityViewHolder createItem(LayoutInflater inflater, ViewGroup parent) {
+    protected CommunityViewHolder createItem(LayoutInflater inflater, ViewGroup parent, int type) {
         CommunityViewHolder holder = new CommunityViewHolder(inflater, parent, activity, theme);
         holder.binding.subscribeImageViewItemSubredditListing.setVisibility(isMultiSelection ? View.GONE : View.VISIBLE);
         holder.binding.checkboxItemSubredditListing.setVisibility(isMultiSelection ? View.VISIBLE : View.GONE);

@@ -82,7 +82,6 @@ data class Comment(
             val post = view.getJSONObject("post")
             val community = view.getJSONObject("community")
             val counts = view.getJSONObject("counts")
-            val name = creator.getString("name")
             return Comment(
                 id = comment.getInt("id"),
                 // Such as "0.12.34" for comment 34, which answers comment 12
@@ -92,8 +91,7 @@ data class Comment(
                 isPostLocked = post.optBoolean("locked"),
                 isPostNsfw = post.optBoolean("nsfw"),
                 community = LemmyUtils.fullName(community.getString("name"), community.getString("actor_id")),
-                author = BasicUserInfo(creator.getInt("id"), name, LemmyUtils.fullName(name, creator.getString("actor_id")),
-                    JSONUtils.text(creator, "avatar"), JSONUtils.text(creator, "display_name", name)),
+                author = BasicUserInfo.read(creator),
                 text = comment.getString("content"),
                 published = LemmyUtils.dateStringToMills(comment.getString("published")),
                 edited = LemmyUtils.dateStringToMills(JSONUtils.text(comment, "updated")),

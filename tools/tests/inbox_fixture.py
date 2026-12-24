@@ -1,8 +1,8 @@
-"""Small, in-memory Lemmy 0.19 fixture for the Android release inbox test."""
+"""The smallest imitation of a Lemmy 0.19 instance that the app can use: two accounts, three private messages, and posts and
+comments that somebody has voted on. forum_fixture.py extends it to a whole one."""
 
 import json
 import struct
-import time
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -46,8 +46,6 @@ class InboxFixture(ThreadingHTTPServer):
             message(3, self.peer, self.second, "Second account only"),
         ]
         self.events = []
-        self.delay_site = False
-        self.hidden = set()
 
     def vote_view(self, kind, direction):
         score = 1 if direction == "Upvoted" else -1
@@ -57,7 +55,7 @@ class InboxFixture(ThreadingHTTPServer):
                 "nsfw": False, "locked": False, "deleted": False, "removed": False,
                 "featured_community": False, "featured_local": False}
         view = {"post": post, "creator": person(self.origin, "robin", 8), "creator_is_moderator": False, "creator_is_admin": False,
-                "saved": False, "read": True, "hidden": ident in self.hidden,
+                "saved": False, "read": True, "hidden": False,
                 "community": {"id": 2, "name": "sample", "title": "Sample", "actor_id": self.origin + "/c/sample"},
                 "counts": {"upvotes": int(score > 0), "downvotes": int(score < 0), "score": score,
                            "comments": 1, "child_count": 0}, "my_vote": score}
@@ -97,8 +95,6 @@ class Handler(BaseHTTPRequestHandler):
         account = self.account()
         if uri.path == "/api/v3/site":
             account = account or self.server.accounts.get(query.get("auth", [""])[0])
-            if self.server.delay_site:
-                time.sleep(3)
             data = {
                 "version": "0.19.21", "admins": [],
                 "site_view": {
@@ -116,14 +112,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(200, data)
         elif uri.path == "/api/v3/private_message/list":
             if not account:
-                self.server.events.append(("unauthenticated_inbox", uri.path))
                 return self.send_json(401, {})
             rows = [r for r in self.server.messages if account in (r["creator"], r["recipient"])]
             if query.get("unread_only") == ["true"]:
                 rows = [r for r in rows if r["recipient"] == account and not r["private_message"]["read"]]
-                self.server.events.append(("poll", account["name"]))
-            else:
-                self.server.events.append(("inbox", account["name"]))
             self.send_json(200, {"private_messages": rows if query.get("page", ["1"]) == ["1"] else []})
         elif uri.path == "/api/v3/post" and query.get("id") == ["22"]:
             view = self.server.vote_view("post", "Downvoted")
@@ -138,7 +130,6 @@ class Handler(BaseHTTPRequestHandler):
             if direction:
                 if account != self.server.owner:
                     return self.send_json(403, {})
-                self.server.events.append(("votes", kind, direction))
                 if query.get("page", ["1"]) == ["1"]:
                     rows.append(self.server.vote_view(kind, direction))
             self.send_json(200, {kind + "s": rows})
@@ -158,28 +149,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json(401, {"error": "incorrect_login"})
         if self.account() != fx.owner:
             return self.send_json(403, {})
-        if self.path == "/api/v3/private_message/mark_as_read" and data == {"private_message_id": 1, "read": True}:
-            row = next(r for r in fx.messages if r["private_message"]["id"] == 1)
-            row["private_message"]["read"] = True
-            fx.events.append(("read", 1))
+        if self.path == "/api/v3/private_message/mark_as_read":
+            row = next(r for r in fx.messages if r["private_message"]["id"] == data["private_message_id"])
+            row["private_message"]["read"] = data["read"]
             self.send_json(200, {"private_message_view": row})
-        elif self.path == "/api/v3/private_message" and data == {"recipient_id": 7, "content": "FixtureReply"}:
-            row = message(4, fx.owner, fx.peer, "FixtureReply")
-            fx.messages.insert(0, row)
-            fx.events.append(("reply", 7))
-            self.send_json(200, {"private_message_view": row})
-        elif self.path == "/api/v3/post/hide" and data.get("post_ids") == [22] and isinstance(data.get("hide"), bool):
-            if data["hide"]:
-                fx.hidden.add(22)
-            else:
-                fx.hidden.discard(22)
-            fx.events.append(("hide", 22, data["hide"]))
-            self.send_json(200, {"success": True})
-        elif self.path == "/api/v3/private_message/report" and data == {"private_message_id": 1, "reason": "FixtureReason"}:
-            fx.events.append(("report", 1))
-            self.send_json(200, {"private_message_report_view": {"private_message_report": {"private_message_id": 1}}})
-        elif self.path == "/api/v3/user/block" and data == {"person_id": 7, "block": True}:
-            fx.events.append(("block", 7))
-            self.send_json(200, {"blocked": True, "person_view": {"person": fx.peer}})
         else:
             self.send_json(422, {})

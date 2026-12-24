@@ -76,7 +76,6 @@
     <string name="refresh_post_failed">投稿を更新中にエラーが発生しました</string>
     <string name="load_messages_failed">メッセージをロード中にエラーが発生しました。
 \nタップでリトライします。</string>
-    <string name="no_messages">なし</string>
     <string name="nsfw">NSFW</string>
     <!-- Fuzzy -->
     <string name="profile">プロフィール</string>
@@ -118,7 +117,6 @@
     <string name="send_comment_success">送信しました</string>
     <string name="send_message_username_hint">ユーザー</string>
     <string name="send_message_content_hint">メッセージ</string>
-    <string name="reply_message_failed">返信できませんでした</string>
     <string name="message_username_required">宛先が必要です</string>
     <string name="message_content_required">メッセージ内容が必要です</string>
     <string name="send_message_success">送信しました</string>

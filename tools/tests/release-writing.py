@@ -271,9 +271,10 @@ def check_text(phone, fixture):
     phone.adb("shell", "input", "text", "'-%sone'")
     phone.adb("shell", "input", "keyevent", "KEYCODE_ENTER")
     phone.element("Bold", tap=True)
+    wanted += "\n- one\n- "
+    phone.await_text(wanted + "****")
     phone.adb("shell", "input", "text", "two")
-    wanted += "\n- one\n- **two**"
-    phone.await_text(wanted)
+    phone.await_text(wanted + "**two**")
     phone.element("action_preview", tap=True)
     phone.await_activity("MarkdownActivity")
     phone.await_text("Ask @teafan@other.test in !linux@other.test")

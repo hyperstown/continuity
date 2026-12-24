@@ -1,12 +1,11 @@
 package eu.toldi.infinityforlemmy.events;
 
+/** The current account is another one now. */
 public class SwitchAccountEvent {
-    public String excludeActivityClassName;
+    /** What has changed it. Its screen goes on with the new account; those that show something of the old one close. */
+    public final Object source;
 
-    public SwitchAccountEvent() {
-    }
-
-    public SwitchAccountEvent(String excludeActivityClassName) {
-        this.excludeActivityClassName = excludeActivityClassName;
+    public SwitchAccountEvent(Object source) {
+        this.source = source;
     }
 }

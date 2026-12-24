@@ -23,6 +23,8 @@ sealed class DiscussionLine {
         OPENED,
         /** It has the words that the user is looking for. */
         FOUND,
+        /** In the inbox: the user has not read it yet. */
+        UNREAD,
     }
 
     /** @property depth how far it is moved in */

@@ -16,7 +16,7 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.DialogReportBinding;
 import retrofit2.Call;
 
-/** Asks why something should be reported and sends the report to the moderators. */
+/** Asks why something should be reported and sends the report. */
 public final class ReportDialog {
 
     public interface Report {
@@ -26,7 +26,13 @@ public final class ReportDialog {
     private ReportDialog() {
     }
 
+    /** For a report that goes to the moderators, as users expect. */
     public static void show(BaseActivity activity, CustomThemeWrapper theme, int title, Report report) {
+        show(activity, theme, title, 0, report);
+    }
+
+    /** @param explanation says who will read the report, or 0 */
+    public static void show(BaseActivity activity, CustomThemeWrapper theme, int title, int explanation, Report report) {
         DialogReportBinding binding = DialogReportBinding.inflate(LayoutInflater.from(activity));
         EditText reasonEditText = binding.reasonEditText;
         reasonEditText.setTextColor(theme.getPrimaryTextColor());
@@ -34,12 +40,15 @@ public final class ReportDialog {
         if (activity.typeface != null) {
             reasonEditText.setTypeface(activity.typeface);
         }
-        AlertDialog dialog = new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
                 .setTitle(title)
                 .setView(binding.getRoot())
                 .setNegativeButton(R.string.cancel, null)
-                .setPositiveButton(R.string.send_report, null)
-                .show();
+                .setPositiveButton(R.string.send_report, null);
+        if (explanation != 0) {
+            builder.setMessage(explanation);
+        }
+        AlertDialog dialog = builder.show();
         // Set here, so that a missing reason does not close the dialog.
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             String reason = reasonEditText.getText().toString().trim();

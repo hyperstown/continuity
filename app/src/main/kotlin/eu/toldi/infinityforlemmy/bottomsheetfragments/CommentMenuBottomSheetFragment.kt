@@ -21,6 +21,11 @@ class CommentMenuBottomSheetFragment : OptionsBottomSheetFragment() {
 
         /** The comment as it is now, or null if the screen does not have it. */
         fun findComment(id: Int): Comment?
+
+        /** In the inbox, whether the user can mark the comment as read, or else as unread. Null anywhere else. */
+        fun isUnread(comment: Comment): Boolean? = null
+
+        fun setRead(comment: Comment, isRead: Boolean) = Unit
     }
 
     companion object {
@@ -47,6 +52,11 @@ class CommentMenuBottomSheetFragment : OptionsBottomSheetFragment() {
         val discussion = host.discussion
         val isOwn = actions.isOwn(comment)
 
+        host.isUnread(comment)?.let { isUnread ->
+            addOption(R.drawable.ic_check_circle_toolbar_24dp, if (isUnread) R.string.action_mark_read else R.string.action_mark_unread) {
+                host.setRead(comment, isUnread)
+            }
+        }
         // Without an account, only what the device can do by itself.
         if (actions.isSignedIn) {
             val isUpvoted = comment.vote > 0

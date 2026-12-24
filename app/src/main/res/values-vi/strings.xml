@@ -68,7 +68,6 @@
     <string name="vote_failed">Vote thất bại</string>
     <string name="refresh_post_failed">Lỗi khi làm mới bài đăng</string>
     <string name="load_messages_failed">Lỗi khi tải tin nhắn. Chạm để thử lại</string>
-    <string name="no_messages">Không có tin nhắn</string>
     <string name="nsfw">NSFW (18+)</string>
     <string name="profile">Trang cá nhân</string>
     <string name="subscriptions">Mục đã đăng kí</string>
@@ -105,7 +104,6 @@
     <string name="send_comment_success">Bình luận đã gửi thành công</string>
     <string name="send_message_username_hint">Người dùng</string>
     <string name="send_message_content_hint">Tin nhắn</string>
-    <string name="reply_message_failed">Không thể trả lời tin nhắn này</string>
     <string name="message_username_required">Này, bạn muốn gửi tin nhắn này cho ai\?</string>
     <string name="message_content_required">Bạn cần phải nói với người nhận điều gì đó</string>
     <string name="send_message_success">Tin nhắn đã được gửi thành công</string>

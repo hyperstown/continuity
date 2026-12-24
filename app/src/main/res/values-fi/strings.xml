@@ -130,7 +130,6 @@
 \n</string>
     <string name="action_more_options">Lisää valintoja</string>
     <string name="settings_post_filter_title">Viestien suodatus</string>
-    <string name="reply_message_failed">Viestiin vastaaminen ei onnistunut</string>
     <string name="unblock_community_failed">Yhteisön estämisen lopettaminen epäonnistui</string>
     <string name="action_sort">Lajittele</string>
     <string name="subscribers_number_detail">%1$,d tilaajaa</string>
@@ -375,7 +374,6 @@
     <string name="random_nsfw_post">Satunnainen NSFW-viesti</string>
     <string name="settings_amoled_dark_title">Amoled, tumma</string>
     <string name="login_activity_label">Kirjaudu</string>
-    <string name="no_messages">Tyhjä</string>
     <string name="video">VIDEO</string>
     <string name="settings_mute_autoplaying_videos_title">Mykistä automaattisesti toistettavat videot</string>
     <string name="comment_saved_success">Kommentti tallennettu</string>

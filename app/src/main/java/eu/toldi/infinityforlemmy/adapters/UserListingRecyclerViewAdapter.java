@@ -41,7 +41,7 @@ public class UserListingRecyclerViewAdapter extends ListingAdapter<UserData, Use
     }
 
     @Override
-    protected UserViewHolder createItem(LayoutInflater inflater, ViewGroup parent) {
+    protected UserViewHolder createItem(LayoutInflater inflater, ViewGroup parent, int type) {
         ItemUserListingBinding binding = ItemUserListingBinding.inflate(inflater, parent, false);
         binding.userNameTextViewItemUserListing.setTextColor(theme.getPrimaryTextColor());
         binding.userInstanceTextViewItemUserListing.setTextColor(theme.getSecondaryTextColor());

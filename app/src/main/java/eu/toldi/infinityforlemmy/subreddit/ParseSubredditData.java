@@ -12,7 +12,6 @@ import java.util.List;
 import eu.toldi.infinityforlemmy.community.CommunityStats;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 public class ParseSubredditData {
 
@@ -22,11 +21,7 @@ public class ParseSubredditData {
         SubredditData community = parseSubredditData(response.getJSONObject("community_view"), true);
         JSONArray moderators = response.getJSONArray("moderators");
         for (int i = 0; i < moderators.length(); i++) {
-            JSONObject moderator = moderators.getJSONObject(i).getJSONObject("moderator");
-            String name = moderator.getString("name");
-            community.addModerator(new BasicUserInfo(moderator.getInt("id"), name,
-                    LemmyUtils.fullName(name, moderator.getString("actor_id")), JSONUtils.text(moderator, "avatar"),
-                    JSONUtils.text(moderator, "display_name", name)));
+            community.addModerator(BasicUserInfo.read(moderators.getJSONObject(i).getJSONObject("moderator")));
         }
         JSONArray languages = response.optJSONArray("discussion_languages");
         for (int i = 0; languages != null && i < languages.length(); i++) {

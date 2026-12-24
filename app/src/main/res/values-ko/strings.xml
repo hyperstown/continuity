@@ -79,7 +79,6 @@
     <string name="refresh_post_failed">"글을 새로 고침하는데 오류가 발생했습니다"</string>
     <string name="load_messages_failed">"메시지들을 로드하는데 오류가 발생했습니다.
 재시도하려면 탭하세요."</string>
-    <string name="no_messages">"비어 있음"</string>
     <string name="nsfw">"NSFW"</string>
     <string name="profile">"프로필"</string>
     <string name="subscriptions">"구독"</string>
@@ -118,7 +117,6 @@
     <string name="send_comment_success">"댓글 전송됨"</string>
     <string name="send_message_username_hint">"사용자"</string>
     <string name="send_message_content_hint">"메시지"</string>
-    <string name="reply_message_failed">"이 메시지에 답변할 수 없습니다"</string>
     <string name="message_username_required">"누구에게 이 메시지를 전송할까요?"</string>
     <string name="message_content_required">"메시지는 내용을 필요로 합니다"</string>
     <string name="send_message_success">"메시지 전송됨"</string>

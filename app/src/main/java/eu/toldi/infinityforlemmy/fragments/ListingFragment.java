@@ -15,6 +15,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.divider.MaterialDividerItemDecoration;
 import com.google.android.material.snackbar.Snackbar;
 
 import javax.inject.Inject;
@@ -39,54 +40,61 @@ import eu.toldi.infinityforlemmy.databinding.FragmentListingBinding;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
-/** A screen with a list that the instance hands out page by page: comments, communities, people or replies. */
+/** A screen with a list that the instance hands out page by page, such as comments, communities or people. */
 public abstract class ListingFragment<T> extends Fragment implements ListPage, SortTypeSelectionCallback {
     @Inject
     @Named("no_oauth")
-    RetrofitHolder retrofit;
+    protected RetrofitHolder retrofit;
     @Inject
     @Named("current_account")
-    SharedPreferences currentAccount;
+    protected SharedPreferences currentAccount;
     @Inject
     @Named("sort_type")
     SharedPreferences sortTypes;
     @Inject
-    CustomThemeWrapper theme;
+    protected CustomThemeWrapper theme;
 
-    BaseActivity activity;
-    FragmentListingBinding binding;
+    protected BaseActivity activity;
+    protected FragmentListingBinding binding;
     @Nullable
-    String accessToken;
+    protected String accessToken;
     /** The full name of the current account; null while signed out. */
     @Nullable
-    String accountName;
+    protected String accountName;
     private ListingViewModel<T> model;
     private ListingAdapter<T, ?> adapter;
     private LinearLayoutManagerBugFixed layoutManager;
     private boolean goToTopWhenLoaded;
+    /** Whether the first page is there. */
+    private boolean isLoaded;
 
-    abstract void inject(AppComponent component);
+    protected abstract void inject(AppComponent component);
 
     /** The view model of this fragment, see {@link ListingViewModel#of}. */
-    abstract ListingViewModel<T> createModel(SortType sortType);
+    protected abstract ListingViewModel<T> createModel(SortType sortType);
 
-    abstract ListingAdapter<T, ?> createAdapter(Runnable retryLoadingMore);
+    protected abstract ListingAdapter<T, ?> createAdapter(Runnable retryLoadingMore);
 
-    abstract int getEmptyText();
+    protected abstract int getEmptyText();
 
-    abstract int getFailureText();
+    protected abstract int getFailureText();
+
+    /** Whether a line is below each row. */
+    protected boolean hasLines() {
+        return false;
+    }
 
     /** The preference that remembers how this list is sorted; null for a list that is always sorted the same way. */
     @Nullable
-    String getSortTypeKey() {
+    protected String getSortTypeKey() {
         return null;
     }
 
-    SortType.Type getDefaultSortType() {
+    protected SortType.Type getDefaultSortType() {
         return SortType.Type.NEW;
     }
 
-    SortTypeBottomSheetFragment.Choice getSortTypeChoice() {
+    protected SortTypeBottomSheetFragment.Choice getSortTypeChoice() {
         return SortTypeBottomSheetFragment.Choice.FEED;
     }
 
@@ -96,6 +104,7 @@ public abstract class ListingFragment<T> extends Fragment implements ListPage, S
         activity = (BaseActivity) context;
     }
 
+    @NonNull
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         inject(((Infinity) activity.getApplication()).getAppComponent());
@@ -130,6 +139,11 @@ public abstract class ListingFragment<T> extends Fragment implements ListPage, S
         layoutManager = new LinearLayoutManagerBugFixed(activity);
         list.setLayoutManager(layoutManager);
         list.setAdapter(adapter);
+        if (hasLines()) {
+            MaterialDividerItemDecoration lines = new MaterialDividerItemDecoration(activity, MaterialDividerItemDecoration.VERTICAL);
+            lines.setDividerColor(theme.getDividerColor());
+            list.addItemDecoration(lines);
+        }
         binding.swipeRefreshLayoutListingFragment.setOnRefreshListener(this::refresh);
 
         model.getItems().observe(getViewLifecycleOwner(), items -> adapter.submitList(items, () -> {
@@ -152,7 +166,7 @@ public abstract class ListingFragment<T> extends Fragment implements ListPage, S
     }
 
     /** Makes all rows again, for when the settings that shape them have changed. */
-    void rebuildRows() {
+    protected void rebuildRows() {
         Parcelable position = layoutManager.onSaveInstanceState();
         adapter = createAdapter(model::retryLoadingMore);
         adapter.submitList(model.getItems().getValue());
@@ -169,7 +183,13 @@ public abstract class ListingFragment<T> extends Fragment implements ListPage, S
         }
     }
 
+    /** Whether loading the list again would not take anything away from the user: it is there, and they see its beginning. */
+    protected boolean isResting() {
+        return isLoaded && (adapter.getItemCount() == 0 || layoutManager.findFirstCompletelyVisibleItemPosition() == 0);
+    }
+
     private void showInitialLoadingState(NetworkState state) {
+        isLoaded = state.getStatus() == NetworkState.Status.SUCCESS;
         binding.swipeRefreshLayoutListingFragment.setRefreshing(state.getStatus() == NetworkState.Status.LOADING);
         if (state.getStatus() == NetworkState.Status.LOADING) {
             hideInfo();

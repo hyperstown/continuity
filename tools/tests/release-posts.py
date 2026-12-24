@@ -215,6 +215,12 @@ def check_screen(phone, fixture):
     phone.await_text("Share")
     phone.element("Save Post", tap=True)
     fixture.await_request("Saving from its menu", "post/save", post_id=36, save=True)
+    with phone.patient_messages():
+        phone.menu("More Options")
+        phone.element("Hide Post", tap=True)
+        fixture.await_request("Hiding on the post's own screen", "post/hide", post_ids=[36], hide=True)
+        phone.element("Undo", tap=True)
+        fixture.await_request("Showing it again", "post/hide", post_ids=[36], hide=False)
     assert phone.below("A hidden secret", "post_score").get("text") == "3"
     back(phone)
     phone.await_activity("MainActivity")

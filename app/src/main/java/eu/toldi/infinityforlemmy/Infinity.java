@@ -50,16 +50,20 @@ import eu.toldi.infinityforlemmy.events.ToggleSecureModeEvent;
 import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
+import eu.toldi.infinityforlemmy.inbox.InboxCount;
 import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
 import eu.toldi.infinityforlemmy.network.VideoFrame;
 import eu.toldi.infinityforlemmy.network.VideoFrameLoader;
 import eu.toldi.infinityforlemmy.utils.MaterialYouUtils;
+import eu.toldi.infinityforlemmy.utils.Repeat;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.Call;
 import okhttp3.OkHttpClient;
 
 public class Infinity extends Application implements LifecycleObserver {
+    /** How often to ask for the number of unread things while the user has the app open. */
+    private static final long INBOX_PERIOD_MILLIS = 60_000;
     public Typeface typeface;
     public Typeface titleTypeface;
     public Typeface contentTypeface;
@@ -96,6 +100,8 @@ public class Infinity extends Application implements LifecycleObserver {
     CustomThemeWrapper customThemeWrapper;
     @Inject
     Executor executor;
+    @Inject
+    InboxCount inboxCount;
 
     /**
      * The wallpaper can change while the app is not running, and Android no longer tells apps that are not running.
@@ -206,6 +212,7 @@ public class Infinity extends Application implements LifecycleObserver {
         });
 
         ProcessLifecycleOwner.get().getLifecycle().addObserver(this);
+        ProcessLifecycleOwner.get().getLifecycle().addObserver(new Repeat(INBOX_PERIOD_MILLIS, inboxCount::renew));
 
         Bridge.initialize(getApplicationContext(), new SavedStateHandler() {
             @Override

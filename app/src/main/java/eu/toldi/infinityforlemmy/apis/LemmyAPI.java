@@ -24,7 +24,6 @@ import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
 import eu.toldi.infinityforlemmy.dto.SaveCommentDTO;
 import eu.toldi.infinityforlemmy.dto.SavePostDTO;
 import eu.toldi.infinityforlemmy.dto.UserBlockDTO;
-import eu.toldi.infinityforlemmy.message.MessageCount;
 import java.util.Map;
 import okhttp3.MultipartBody;
 import retrofit2.Call;
@@ -70,7 +69,7 @@ public interface LemmyAPI {
     Call<String> privateMessageList(@Query("page") Integer page, @Query("limit") Integer limit, @Query("unread_only") boolean unread_only, @Query("auth") String access_token, @Query("creator_id") Integer peerId);
 
     @GET("api/v3/user/unread_count")
-    Call<MessageCount> userUnreadCount(@NonNull @Query("auth") String access_token);
+    Call<String> userUnreadCount(@NonNull @Query("auth") String access_token);
 
     @GET("api/v3/user/validate_auth")
     Call<String> userValidateAuth();

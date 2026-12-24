@@ -158,9 +158,32 @@ class Emulator:
         self.start(activity, *extras)
         self.await_activity(activity)
 
+    def end_process(self):
+        """Leaves the app, and ends it like Android does when it needs the memory: its screens can come back, and its
+        notifications stay."""
+        # The light image ignores the home button.
+        self.adb("shell", "am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME")
+        deadline = time.monotonic() + 20
+        while self.adb("shell", f"pidof {self.app} || true").strip():
+            if time.monotonic() > deadline:
+                raise AssertionError("The app's process does not end")
+            # Android only ends a process that is in the background, which takes a moment after the button.
+            time.sleep(1)
+            self.adb("shell", "am", "kill", self.app)
+
     def allow_notifications(self):
         if int(self.adb("shell", "getprop", "ro.build.version.sdk")) >= 33:
             self.adb("shell", "pm", "grant", self.app, "android.permission.POST_NOTIFICATIONS")
+
+    def go_online(self):
+        """Gives the device a network, without which Android starts no work in the background that needs one. The light image
+        begins without; the app itself reaches a fixture through adb's forwarding."""
+        deadline = time.monotonic() + 40
+        while "Active default network: none" in self.adb("shell", "dumpsys", "connectivity"):
+            if time.monotonic() > deadline:
+                raise AssertionError("The emulator does not connect to its Wi-Fi")
+            self.adb("shell", "cmd", "wifi", "connect-network", "AndroidWifi", "open")
+            time.sleep(2)
 
     def clear_data(self):
         """The app as after its installation, but allowed to notify."""

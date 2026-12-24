@@ -75,7 +75,6 @@
     <string name="refresh_post_failed">Fehler beim Aktualisieren des Beitrags</string>
     <string name="load_messages_failed">Fehler beim Laden der Nachrichten.
 \nTippen für Neuversuch.</string>
-    <string name="no_messages">Leer</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Abonnements</string>
@@ -111,7 +110,6 @@
     <string name="send_comment_success">Kommentar gesendet</string>
     <string name="send_message_username_hint">Benutzer</string>
     <string name="send_message_content_hint">Nachricht</string>
-    <string name="reply_message_failed">Konnte nicht auf diese Nachricht antworten</string>
     <string name="message_username_required">Hey, an wen möchtest du diese Nachricht senden\?</string>
     <string name="message_content_required">Du musst dem Empfänger auch was schreiben</string>
     <string name="send_message_success">Nachricht gesendet</string>

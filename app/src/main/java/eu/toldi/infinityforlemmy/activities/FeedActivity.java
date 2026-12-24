@@ -39,10 +39,11 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.GoToDialog;
-import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
+import eu.toldi.infinityforlemmy.events.InboxCountEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.ListPage;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
+import eu.toldi.infinityforlemmy.inbox.InboxCount;
 import eu.toldi.infinityforlemmy.navigation.FeedAction;
 import eu.toldi.infinityforlemmy.navigation.FeedActionListener;
 import eu.toldi.infinityforlemmy.navigation.FeedNavigation;
@@ -84,6 +85,8 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
     CustomThemeWrapper mCustomThemeWrapper;
     @Inject
     Executor mExecutor;
+    @Inject
+    InboxCount inboxCount;
 
     /** Null when signed out. */
     @Nullable
@@ -208,7 +211,7 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
     @Override
     protected void onStart() {
         super.onStart();
-        navigation.update(SharedPreferencesUtils.inboxCount(mCurrentAccountSharedPreferences));
+        navigation.update(inboxCount.get());
     }
 
     @Override
@@ -358,7 +361,7 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
                         .putExtra(SubscribedThingListingActivity.EXTRA_SHOW_MULTIREDDITS, true));
                 break;
             case INBOX:
-                startActivity(new Intent(this, InboxActivity.class));
+                startActivity(InboxActivity.intent(this));
                 break;
             case PROFILE:
                 startActivity(ViewUserDetailActivity.intent(this, mAccountName));
@@ -428,9 +431,8 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
     }
 
     @Subscribe
-    public void onInboxCountChanged(ChangeInboxCountEvent event) {
-        // Whoever posts this has already stored the new count.
-        showInboxCount(SharedPreferencesUtils.inboxCount(mCurrentAccountSharedPreferences));
+    public void onInboxCountChanged(InboxCountEvent event) {
+        showInboxCount(event.count);
     }
 
     @Subscribe

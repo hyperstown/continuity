@@ -71,7 +71,6 @@
     <string name="refresh_post_failed">Het bericht kan niet opnieuw worden geladen</string>
     <string name="load_messages_failed">De berichten kunnen niet worden geladen.
 \nDruk om opnieuw te proberen.</string>
-    <string name="no_messages">Leeg</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profiel</string>
     <string name="subscriptions">Abonnementen</string>
@@ -107,7 +106,6 @@
     <string name="send_comment_success">Je reactie is geplaatst</string>
     <string name="send_message_username_hint">Gebruiker</string>
     <string name="send_message_content_hint">Bericht</string>
-    <string name="reply_message_failed">Dit bericht kan niet worden beantwoord</string>
     <string name="message_username_required">Hé, naar wie wil je dit bericht sturen\?</string>
     <string name="message_content_required">Vertel iets aan de ontvanger</string>
     <string name="send_message_success">Het bericht is verstuurd</string>

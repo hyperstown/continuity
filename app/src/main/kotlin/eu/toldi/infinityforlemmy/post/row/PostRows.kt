@@ -21,9 +21,9 @@ import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.PostSettings
 import eu.toldi.infinityforlemmy.post.VideoLookup
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
+import eu.toldi.infinityforlemmy.utils.TimeWriter
 import eu.toldi.infinityforlemmy.utils.Utils
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator
-import java.util.Locale
 
 /** Makes the rows for posts and has what they share. */
 class PostRows(
@@ -82,8 +82,6 @@ class PostRows(
         private set
 
     private val metrics: DisplayMetrics = activity.resources.displayMetrics
-    @Suppress("DEPRECATION")
-    private val locale: Locale = activity.resources.configuration.locale
     private var hasOpenedScreen = false
 
     internal fun pixels(dp: Int) = (dp * metrics.density).toInt()
@@ -114,8 +112,7 @@ class PostRows(
     internal fun getPicture(post: Post, isSmall: Boolean): Picture? =
         if (hidesPreview(post)) null else Picture.of(post, isSmall, settings.dataSaving, blurs(post), plays(post))
 
-    internal fun describeTime(millis: Long): String =
-        if (settings.elapsedTime) Utils.getElapsedTime(activity, millis) else Utils.getFormattedTime(locale, millis, settings.timeFormat)
+    internal fun describeTime(millis: Long) = TimeWriter(activity, settings.elapsedTime, settings.timeFormat).write(millis)
 
     // Making rows
 

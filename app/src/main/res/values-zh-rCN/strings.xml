@@ -68,7 +68,6 @@
     <string name="vote_failed">投票失败</string>
     <string name="refresh_post_failed">帖子刷新错误</string>
     <string name="load_messages_failed">信息加载失败，请点击重试。</string>
-    <string name="no_messages">空</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">档案</string>
     <string name="subscriptions">订阅</string>
@@ -106,7 +105,6 @@
     <string name="send_comment_success">评论已发送</string>
     <string name="send_message_username_hint">用户</string>
     <string name="send_message_content_hint">消息</string>
-    <string name="reply_message_failed">无法回复此消息</string>
     <string name="message_username_required">嗨，您想给谁发消息？</string>
     <string name="message_content_required">您应该告诉对方具体的内容</string>
     <string name="send_message_success">消息已发送</string>

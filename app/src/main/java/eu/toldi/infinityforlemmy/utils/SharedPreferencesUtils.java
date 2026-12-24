@@ -288,7 +288,6 @@ public class SharedPreferencesUtils {
                 && Objects.equals(token, preferences.getString(ACCESS_TOKEN, null));
     }
     public static final String ACCOUNT_IMAGE_URL = "account_image_url";
-    public static final String INBOX_COUNT = "inbox_count";
     /** Whether the current account administers its instance. */
     public static final String ACCOUNT_IS_ADMIN = "account_is_admin";
     /** The full names of the communities that the current account moderates. */
@@ -305,26 +304,13 @@ public class SharedPreferencesUtils {
         return currentAccount.getBoolean(ACCOUNT_IS_ADMIN, false)
                 || currentAccount.getStringSet(MODERATED_COMMUNITIES, Collections.emptySet()).contains(community);
     }
-    public static final String INBOX_COUNT_ACCOUNT = "inbox_count_account";
 
-    /** The last unread inbox count fetched for the current account, so every screen's Inbox button can show it. */
-    public static int inboxCount(SharedPreferences currentAccount) {
-        String account = currentAccount.getString(ACCOUNT_QUALIFIED_NAME, null);
-        return account != null && account.equals(currentAccount.getString(INBOX_COUNT_ACCOUNT, null))
-                ? currentAccount.getInt(INBOX_COUNT, 0) : 0;
+    /** Whether there is anything that the current account can moderate. */
+    public static boolean isModerator(SharedPreferences currentAccount) {
+        return currentAccount.getBoolean(ACCOUNT_IS_ADMIN, false)
+                || !currentAccount.getStringSet(MODERATED_COMMUNITIES, Collections.emptySet()).isEmpty();
     }
 
-    public static void storeInboxCount(SharedPreferences currentAccount, int count) {
-        currentAccount.edit().putString(INBOX_COUNT_ACCOUNT, currentAccount.getString(ACCOUNT_QUALIFIED_NAME, null))
-                .putInt(INBOX_COUNT, Math.max(0, count)).apply();
-    }
-
-    /** Applies a ChangeInboxCountEvent value to the stored count: a negative value is a change, otherwise a new count. */
-    public static int changeInboxCount(SharedPreferences currentAccount, int change) {
-        int count = change < 0 ? Math.max(0, inboxCount(currentAccount) + change) : change;
-        storeInboxCount(currentAccount, count);
-        return count;
-    }
     public static final String REDGIFS_ACCESS_TOKEN = "redgifs_access_token";
 
     public static final String NAVIGATION_DRAWER_SHARED_PREFERENCES_FILE = "eu.toldi.infinityforlemmy.navigation_drawer";

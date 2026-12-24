@@ -74,7 +74,6 @@
     <string name="refresh_post_failed">Gönderi yenilenirken hata oluştu</string>
     <string name="load_messages_failed">Mesajlar yüklenirken hata oluştu.
 \nTekrar denemek için tıklayın.</string>
-    <string name="no_messages">Boş</string>
     <string name="nsfw">NSFW</string>
     <!-- Since Turkish is an agglutinative lang, there is no good translation.
 Eng: Since 2010
@@ -114,7 +113,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="send_comment_success">Yorum gönderildi</string>
     <string name="send_message_username_hint">Kullanıcı</string>
     <string name="send_message_content_hint">Mesaj</string>
-    <string name="reply_message_failed">Bu mesaja yanıt verilemedi</string>
     <string name="message_username_required">Hey, bu mesajı kime göndermek istiyorsunuz\?</string>
     <string name="message_content_required">Alıcıya bir şey söylemelisiniz</string>
     <string name="send_message_success">Mesaj gönderildi</string>

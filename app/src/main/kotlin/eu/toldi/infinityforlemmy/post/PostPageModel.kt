@@ -29,7 +29,6 @@ import eu.toldi.infinityforlemmy.comment.DiscussionLine.Loading
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Mark
 import eu.toldi.infinityforlemmy.comment.PostVisits
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent
-import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent
 import eu.toldi.infinityforlemmy.events.CommentSentEvent
 import eu.toldi.infinityforlemmy.events.FiltersChangedEvent
@@ -37,7 +36,8 @@ import eu.toldi.infinityforlemmy.events.PostChangedEvent
 import eu.toldi.infinityforlemmy.filter.CommentFilter
 import eu.toldi.infinityforlemmy.filter.FilterPlace
 import eu.toldi.infinityforlemmy.filter.PostFilter
-import eu.toldi.infinityforlemmy.message.ReadMessage
+import eu.toldi.infinityforlemmy.inbox.InboxKind
+import eu.toldi.infinityforlemmy.inbox.ReadMarker
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import java.util.concurrent.Executor
@@ -65,6 +65,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
 
         private const val THREAD = "thread"
         private const val LAST_VISIT = "last_visit"
+        private const val NOTICE = "notice"
 
         /** The model of a page whose arguments are the extras of [ViewPostDetailActivity]. */
         fun of(page: Fragment): PostPageModel {
@@ -206,7 +207,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
         if (opened != null || !sortsPerCommunity) {
             loadComments()
         }
-        markReplyAsRead()
+        markNoticeAsRead()
     }
 
     override fun onCleared() {
@@ -575,20 +576,13 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
         }
     }
 
-    /** The user came from a notification about a reply. */
-    private fun markReplyAsRead() {
-        val key = ViewPostDetailActivity.EXTRA_COMMENT_REPLY_ID
-        val reply: Int = state[key] ?: arguments.getInt(key)
-        if (token != null && reply != 0) {
-            ReadMessage.readMessage(retrofit.retrofit, token, reply, object : ReadMessage.ReadMessageListener {
-                override fun readSuccess() {
-                    state[key] = 0
-                    SharedPreferencesUtils.changeInboxCount(currentAccount, -1)
-                    EventBus.getDefault().post(ChangeInboxCountEvent(-1))
-                }
-
-                override fun readFailed() = Unit
-            })
+    /** The user came from a notification about a comment. */
+    private fun markNoticeAsRead() {
+        val id: Int = state[NOTICE] ?: arguments.getInt(ViewPostDetailActivity.EXTRA_NOTICE_ID)
+        if (id != 0) {
+            state[NOTICE] = 0
+            val kind = InboxKind.valueOf(arguments.getString(ViewPostDetailActivity.EXTRA_NOTICE_KIND)!!)
+            ReadMarker(getApplication()).mark(kind, id, isRead = true, isQuiet = true)
         }
     }
 

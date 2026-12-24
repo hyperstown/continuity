@@ -76,7 +76,6 @@
     <string name="refresh_post_failed">"இடுகையைப் புத்துணர்வூட்டுவதில் பிழை"</string>
     <string name="load_messages_failed">"தகவல்களை ஏற்றுவதில் பிழை.
 மறுமுயல தட்டுக."</string>
-    <string name="no_messages">"காலி"</string>
     <string name="nsfw">"NSFW"</string>
     <string name="profile">"சுயவிவரம்"</string>
     <string name="subscriptions">"குழுசேர்வுகள்"</string>
@@ -114,7 +113,6 @@
     <string name="send_comment_success">"கருத்து அனுப்பப்பட்டது"</string>
     <string name="send_message_username_hint">"பயனர்"</string>
     <string name="send_message_content_hint">"தகவல்"</string>
-    <string name="reply_message_failed">"இத்தகவலுக்கு பதிலளிக்க முடியவில்லை"</string>
     <string name="message_username_required">"யாருக்கு இத்தகவலை நீங்கள் அனுப்ப வேண்டும்?"</string>
     <string name="message_content_required">"பெருநருக்கு நீங்கள் ஏதாவது சொல்ல வேண்டும்"</string>
     <string name="send_message_success">"தகவல் அனுப்பப்பட்டது"</string>

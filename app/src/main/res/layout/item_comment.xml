@@ -19,6 +19,20 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
+        <!-- Why the comment is in the inbox. -->
+        <TextView
+            android:id="@+id/comment_reason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="-4dp"
+            android:fontFamily="?attr/font_family"
+            android:textSize="?attr/font_12"
+            android:visibility="gone"
+            tools:text="@string/inbox_mention" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -39,14 +39,12 @@ public final class ParsePost {
         JSONObject community = view.getJSONObject("community");
         JSONObject counts = view.getJSONObject("counts");
 
-        String author = creator.getString("name");
         String communityName = community.getString("name");
         Post result = new Post(post.getInt("id"),
                 new BasicCommunityInfo(community.getInt("id"), communityName,
                         LemmyUtils.fullName(communityName, community.getString("actor_id")),
                         JSONUtils.text(community, "icon", ""), JSONUtils.text(community, "title", communityName)),
-                new BasicUserInfo(creator.getInt("id"), author, LemmyUtils.fullName(author, creator.getString("actor_id")),
-                        JSONUtils.text(creator, "avatar", ""), JSONUtils.text(creator, "display_name", author)));
+                BasicUserInfo.read(creator));
 
         String body = JSONUtils.text(post, "body", "");
         result.title = post.getString("name");

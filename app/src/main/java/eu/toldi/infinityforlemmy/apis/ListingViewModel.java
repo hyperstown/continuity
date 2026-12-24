@@ -24,11 +24,33 @@ import eu.toldi.infinityforlemmy.NetworkState;
 import eu.toldi.infinityforlemmy.SortType;
 import retrofit2.Call;
 
-/** A list of comments, communities or users that the instance hands out page by page. */
+/** A list that the instance hands out page by page, such as comments, communities or people. */
 public final class ListingViewModel<T> extends ViewModel {
 
-    /** The request for one page. It lives on when the screen turns, so it must not hold an activity. */
+    /** Where the items come from. It lives on when the screen turns, so it must not hold an activity. */
+    public interface Listing<T> {
+        /** Starts at the beginning. @param sort a sort type as the instance calls it */
+        Pages<T> open(String sort);
+    }
+
+    /** The items from the beginning to the end. */
+    public interface Pages<T> {
+        /** Loads what comes next. After a failure, that is the same again. */
+        void loadNext(ApiCall.Listener<Page<T>> listener);
+    }
+
+    public static final class Page<T> {
+        public final List<T> items;
+        public final boolean isLast;
+
+        public Page(List<T> items, boolean isLast) {
+            this.items = items;
+            this.isLast = isLast;
+        }
+    }
+
     public interface Request {
+        /** @param page the first one is 1 */
         Call<String> page(String sort, int page);
     }
 
@@ -39,28 +61,14 @@ public final class ListingViewModel<T> extends ViewModel {
     }
 
     private interface Result<T> {
-        void loaded(List<T> items, Integer nextPage);
+        void loaded(List<T> items, @Nullable Integer nextPage);
     }
 
-    private static final class Page<T> {
-        final List<T> items = new ArrayList<>();
-        boolean isLast;
-    }
-
-    /** How many pages in a row may turn out empty because all their items were left out. */
-    private static final int MAX_EMPTY_PAGES = 5;
-
-    private final Request request;
-    private final String key;
-    private final ItemReader<T> reader;
     private final MutableLiveData<SortType> sortType;
-    private final MutableLiveData<Source> source = new MutableLiveData<>();
+    private final MutableLiveData<Source<T>> source = new MutableLiveData<>();
     private final LiveData<PagedList<T>> items;
 
-    private ListingViewModel(Request request, String key, ItemReader<T> reader, SortType sortType) {
-        this.request = request;
-        this.key = key;
-        this.reader = reader;
+    private ListingViewModel(Listing<T> listing, SortType sortType) {
         this.sortType = new MutableLiveData<>(sortType);
         PagedList.Config config = new PagedList.Config.Builder().setEnablePlaceholders(false).setPageSize(25)
                 .setPrefetchDistance(10).setInitialLoadSizeHint(25).build();
@@ -68,24 +76,29 @@ public final class ListingViewModel<T> extends ViewModel {
             @NonNull
             @Override
             public DataSource<Integer, T> create() {
-                Source created = new Source(sort.getType().value);
+                Source<T> created = new Source<>(listing.open(sort.getType().value));
                 source.postValue(created);
                 return created;
             }
         }, config).build());
     }
 
-    /** The owner's view model; the other parameters are used only the first time. The key names the list in the answer. */
+    /** The owner's view model; the other parameters are used only the first time. */
     @SuppressWarnings("unchecked")
-    public static <T> ListingViewModel<T> of(ViewModelStoreOwner owner, Request request, String key, ItemReader<T> reader,
-                                             SortType sortType) {
+    public static <T> ListingViewModel<T> of(ViewModelStoreOwner owner, Listing<T> listing, SortType sortType) {
         return new ViewModelProvider(owner, new ViewModelProvider.NewInstanceFactory() {
             @NonNull
             @Override
             public <V extends ViewModel> V create(@NonNull Class<V> type) {
-                return (V) new ListingViewModel<>(request, key, reader, sortType);
+                return (V) new ListingViewModel<>(listing, sortType);
             }
         }).get(ListingViewModel.class);
+    }
+
+    /** The same for a list that comes from one kind of request. The key names it in the answers. */
+    public static <T> ListingViewModel<T> of(ViewModelStoreOwner owner, Request request, String key, ItemReader<T> reader,
+                                             SortType sortType) {
+        return of(owner, sort -> new RequestedPages<>(request, key, reader, sort), sortType);
     }
 
     public LiveData<PagedList<T>> getItems() {
@@ -107,16 +120,19 @@ public final class ListingViewModel<T> extends ViewModel {
     }
 
     public void refresh() {
-        Source current = source.getValue();
+        Source<T> current = source.getValue();
         if (current != null) {
             current.invalidate();
         }
     }
 
     public void retryLoadingMore() {
-        Source current = source.getValue();
+        Source<T> current = source.getValue();
         if (current != null && current.failedPage != null) {
-            current.failedPage.run();
+            Runnable failedPage = current.failedPage;
+            // A second tap must not load the page twice.
+            current.failedPage = null;
+            failedPage.run();
         }
     }
 
@@ -128,23 +144,24 @@ public final class ListingViewModel<T> extends ViewModel {
         this.sortType.setValue(sortType);
     }
 
-    private final class Source extends PageKeyedDataSource<Integer, T> {
+    private static final class Source<T> extends PageKeyedDataSource<Integer, T> {
         private final MutableLiveData<NetworkState> initialState = new MutableLiveData<>();
         private final MutableLiveData<NetworkState> paginationState = new MutableLiveData<>();
         private final MutableLiveData<Boolean> isEmpty = new MutableLiveData<>();
-        private final String sort;
+        private final Pages<T> pages;
+        /** Loads the page again that has failed. */
         private volatile Runnable failedPage;
 
-        private Source(String sort) {
-            this.sort = sort;
+        Source(Pages<T> pages) {
+            this.pages = pages;
         }
 
         @Override
         public void loadInitial(@NonNull LoadInitialParams<Integer> params, @NonNull LoadInitialCallback<Integer, T> callback) {
-            load(1, 0, initialState, (loaded, nextPage) -> {
+            load(1, initialState, (loaded, nextPage) -> {
                 callback.onResult(loaded, null, nextPage);
                 isEmpty.postValue(loaded.isEmpty());
-            });
+            }, null);
         }
 
         @Override
@@ -154,46 +171,84 @@ public final class ListingViewModel<T> extends ViewModel {
 
         @Override
         public void loadAfter(@NonNull LoadParams<Integer> params, @NonNull LoadCallback<Integer, T> callback) {
-            failedPage = () -> loadAfter(params, callback);
-            load(params.key, 0, paginationState, callback::onResult);
+            load(params.key, paginationState, callback::onResult, () -> loadAfter(params, callback));
         }
 
-        private void load(int page, int emptyPages, MutableLiveData<NetworkState> state, Result<T> result) {
+        private void load(int page, MutableLiveData<NetworkState> state, Result<T> result, @Nullable Runnable retry) {
             state.postValue(NetworkState.LOADING);
-            ApiCall.start(request.page(sort, page), ListingViewModel.this::read, new ApiCall.Listener<>() {
+            pages.loadNext(new ApiCall.Listener<>() {
                 @Override
-                public void onSuccess(Page<T> answer) {
-                    if (answer.items.isEmpty() && !answer.isLast && emptyPages < MAX_EMPTY_PAGES) {
-                        load(page + 1, emptyPages + 1, state, result);
-                        return;
-                    }
-                    result.loaded(answer.items, answer.isLast ? null : page + 1);
+                public void onSuccess(Page<T> loaded) {
+                    result.loaded(loaded.items, loaded.isLast ? null : page + 1);
                     state.postValue(NetworkState.LOADED);
                 }
 
                 @Override
                 public void onFailure(LoadFailure failure) {
+                    failedPage = retry;
                     state.postValue(NetworkState.failed(failure));
                 }
             });
         }
     }
 
-    private Page<T> read(String body) throws JSONException {
-        JSONArray listed = new JSONObject(body).getJSONArray(key);
-        Page<T> page = new Page<>();
-        // Instances can hand out fewer items than asked for, so only an empty page ends the list.
-        page.isLast = listed.length() == 0;
-        for (int i = 0; i < listed.length(); i++) {
-            try {
-                T item = reader.read(listed.getJSONObject(i));
-                if (item != null) {
-                    page.items.add(item);
-                }
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
+    private static final class RequestedPages<T> implements Pages<T> {
+        /** How many pages in a row may turn out empty because all their items were left out. */
+        private static final int MAX_EMPTY_PAGES = 5;
+
+        private final Request request;
+        private final String key;
+        private final ItemReader<T> reader;
+        private final String sort;
+        private int nextPage = 1;
+
+        RequestedPages(Request request, String key, ItemReader<T> reader, String sort) {
+            this.request = request;
+            this.key = key;
+            this.reader = reader;
+            this.sort = sort;
         }
-        return page;
+
+        @Override
+        public void loadNext(ApiCall.Listener<Page<T>> listener) {
+            loadNext(0, listener);
+        }
+
+        /** @param emptyPages how many there were just before */
+        private void loadNext(int emptyPages, ApiCall.Listener<Page<T>> listener) {
+            ApiCall.start(request.page(sort, nextPage), this::read, new ApiCall.Listener<>() {
+                @Override
+                public void onSuccess(Page<T> page) {
+                    nextPage++;
+                    if (page.items.isEmpty() && !page.isLast && emptyPages < MAX_EMPTY_PAGES) {
+                        loadNext(emptyPages + 1, listener);
+                    } else {
+                        listener.onSuccess(page);
+                    }
+                }
+
+                @Override
+                public void onFailure(LoadFailure failure) {
+                    listener.onFailure(failure);
+                }
+            });
+        }
+
+        private Page<T> read(String body) throws JSONException {
+            JSONArray listed = new JSONObject(body).getJSONArray(key);
+            List<T> items = new ArrayList<>();
+            for (int i = 0; i < listed.length(); i++) {
+                try {
+                    T item = reader.read(listed.getJSONObject(i));
+                    if (item != null) {
+                        items.add(item);
+                    }
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+            // Instances can hand out fewer items than asked for, so only an empty page ends the list.
+            return new Page<>(items, listed.length() == 0);
+        }
     }
 }

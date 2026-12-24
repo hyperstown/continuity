@@ -2,22 +2,20 @@ package eu.toldi.infinityforlemmy.user
 
 import android.os.Parcel
 import android.os.Parcelable
+import eu.toldi.infinityforlemmy.utils.JSONUtils
+import eu.toldi.infinityforlemmy.utils.LemmyUtils
+import org.json.JSONException
+import org.json.JSONObject
 
+/** Who has written something, as far as the instance says so along with it. */
 data class BasicUserInfo(
     val id: Int,
     val username: String,
     val qualifiedName: String,
     val avatar: String?,
-    val displayName: String
+    val displayName: String,
 ) : Parcelable {
-    constructor(parcel: Parcel) : this(
-        parcel.readInt(),
-        parcel.readString()!!,
-        parcel.readString()!!,
-        parcel.readString(),
-        parcel.readString()!!
-    ) {
-    }
+    constructor(parcel: Parcel) : this(parcel.readInt(), parcel.readString()!!, parcel.readString()!!, parcel.readString(), parcel.readString()!!)
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(id)
@@ -27,17 +25,24 @@ data class BasicUserInfo(
         parcel.writeString(displayName)
     }
 
-    override fun describeContents(): Int {
-        return 0
-    }
+    override fun describeContents() = 0
 
     companion object CREATOR : Parcelable.Creator<BasicUserInfo> {
-        override fun createFromParcel(parcel: Parcel): BasicUserInfo {
-            return BasicUserInfo(parcel)
+        override fun createFromParcel(parcel: Parcel) = BasicUserInfo(parcel)
+
+        override fun newArray(size: Int): Array<BasicUserInfo?> = arrayOfNulls(size)
+
+        /** @param person what Lemmy says about people wherever it names them */
+        @JvmStatic
+        @Throws(JSONException::class)
+        fun read(person: JSONObject): BasicUserInfo {
+            val name = person.getString("name")
+            return BasicUserInfo(person.getInt("id"), name, LemmyUtils.fullName(name, person.getString("actor_id")),
+                JSONUtils.text(person, "avatar"), JSONUtils.text(person, "display_name", name))
         }
 
-        override fun newArray(size: Int): Array<BasicUserInfo?> {
-            return arrayOfNulls(size)
-        }
+        /** Reads the person whom the instance was asked for. */
+        @Throws(JSONException::class)
+        fun readAnswer(body: String) = read(JSONObject(body).getJSONObject("person_view").getJSONObject("person"))
     }
 }

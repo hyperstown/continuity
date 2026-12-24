@@ -5,12 +5,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.os.Handler;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -35,11 +33,10 @@ import javax.inject.Named;
 
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
 import eu.toldi.infinityforlemmy.Infinity;
-import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.asynctasks.SwitchAccount;
+import eu.toldi.infinityforlemmy.account.AccountGate;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewPostDetailBinding;
@@ -48,6 +45,7 @@ import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.MorePostsFragment;
 import eu.toldi.infinityforlemmy.fragments.PostPageFragment;
+import eu.toldi.infinityforlemmy.inbox.InboxKind;
 import eu.toldi.infinityforlemmy.post.FeedLoaders;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostFeed;
@@ -64,9 +62,10 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     public static final String EXTRA_POST_ID = "EPI";
     /** The comment to show with everything below it, instead of the whole discussion. */
     public static final String EXTRA_SINGLE_COMMENT_ID = "ESCI";
-    /** The entry in the inbox that led here. It counts as read then. */
-    public static final String EXTRA_COMMENT_REPLY_ID = "comment_reply_id";
-    public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
+    /** What in the inbox has led here, and counts as read then: the name of its {@link InboxKind}. */
+    public static final String EXTRA_NOTICE_KIND = "notice_kind";
+    /** Its id, see {@link #EXTRA_NOTICE_KIND}. */
+    public static final String EXTRA_NOTICE_ID = "notice_id";
     /** The number of the list that the post was opened from. */
     public static final String EXTRA_POST_FRAGMENT_ID = "EPFI";
 
@@ -106,9 +105,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     @Inject
     FeedLoaders feedLoaders;
 
-    /** The account to change to first; a notification may be for another one than the current. */
-    @State
-    String newAccountName;
     // The list that the post was opened from. This is only needed if Android ends the app in the background.
     @State
     ArrayList<Post> posts;
@@ -124,7 +120,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     /** The post that the user opened; null if it has to be loaded first. */
     @Nullable
     private Post post;
-    private String accessToken;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -134,11 +129,9 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         Bridge.restoreInstanceState(this, savedInstanceState);
         EventBus.getDefault().register(this);
 
-        accessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
         post = getIntent().getParcelableExtra(EXTRA_POST_DATA);
         pager = PostPagerViewModel.of(this, feedLoaders);
         if (savedInstanceState == null) {
-            newAccountName = getIntent().getStringExtra(EXTRA_NEW_ACCOUNT_NAME);
             if (canSwipeBetweenPages()) {
                 // The list answers right away, if it is still there.
                 EventBus.getDefault().post(new PostListRequestEvent(getIntent().getLongExtra(EXTRA_POST_FRAGMENT_ID, -1), pager));
@@ -148,12 +141,7 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         }
 
         showScreen();
-        String accountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
-        if (newAccountName == null || newAccountName.equals(accountName)) {
-            showPages(savedInstanceState == null);
-        } else {
-            changeAccount();
-        }
+        AccountGate.of(this).pass(this, () -> showPages(savedInstanceState == null));
     }
 
     private void showScreen() {
@@ -186,28 +174,9 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         binding.previousResult.setOnClickListener(view -> searchComment(false));
         binding.nextResult.setOnClickListener(view -> searchComment(true));
         binding.closeSearchPanel.setOnClickListener(view -> closeSearchPanel());
-        if (accessToken == null) {
+        if (mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null) == null) {
             binding.searchText.setImeOptions(binding.searchText.getImeOptions() | EditorInfoCompat.IME_FLAG_NO_PERSONALIZED_LEARNING);
         }
-    }
-
-    private void changeAccount() {
-        SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences, new Handler(), newAccountName,
-                account -> {
-                    if (isDestroyed()) {
-                        return;
-                    }
-                    if (account == null) {
-                        Toast.makeText(this, R.string.notification_account_removed, Toast.LENGTH_SHORT).show();
-                        finish();
-                        return;
-                    }
-                    EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
-                    Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
-                    newAccountName = null;
-                    accessToken = account.getAccessToken();
-                    showPages(true);
-                });
     }
 
     @Override
@@ -427,7 +396,7 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
 
     @Subscribe
     public void onAccountSwitchEvent(SwitchAccountEvent event) {
-        if (!getClass().getName().equals(event.excludeActivityClassName)) {
+        if (event.source != AccountGate.of(this)) {
             finish();
         }
     }

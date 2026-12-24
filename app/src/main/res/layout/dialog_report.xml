@@ -9,7 +9,7 @@
         android:id="@+id/reasonEditText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="@string/pm_report_reason"
+        android:hint="@string/report_reason"
         android:inputType="textMultiLine" />
 
 </LinearLayout>

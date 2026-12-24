@@ -40,13 +40,13 @@ class NameWriter(private val activity: BaseActivity, private val showsDisplayNam
 
     fun writeCommunity(view: TextView, displayName: String, fullName: String) {
         view.setTextColor(theme.subreddit)
-        view.text = describe(view, displayName, fullName, theme.subreddit)
+        view.text = describe(view, displayName, fullName)
     }
 
     /** Also writes what sets the person apart. */
     fun writeAuthor(view: TextView, displayName: String, fullName: String, roles: List<Role>, isBot: Boolean, isBanned: Boolean) {
         val color = roles.firstOrNull()?.colorIn(theme) ?: theme.username
-        val text = SpannableStringBuilder(UserTags.display(activity, describe(view, displayName, fullName, color), fullName))
+        val text = SpannableStringBuilder(UserTags.display(activity, describe(view, displayName, fullName), fullName))
         if (isBot) {
             text.append(" · ").append(activity.getString(R.string.badge_bot))
         }
@@ -63,7 +63,7 @@ class NameWriter(private val activity: BaseActivity, private val showsDisplayNam
     }
 
     /** The name, shortened so that the instance stays readable, and the instance. */
-    private fun describe(view: TextView, displayName: String, fullName: String, color: Int): CharSequence {
+    private fun describe(view: TextView, displayName: String, fullName: String): CharSequence {
         val (name, instance) = LemmyUtils.splitFullName(fullName)
         val shown = if (showsDisplayNames) displayName else name
         if (hidesInstances || instance.isEmpty()) {
@@ -72,7 +72,7 @@ class NameWriter(private val activity: BaseActivity, private val showsDisplayNam
         val text = SpannableStringBuilder(TextUtils.ellipsize(shown, view.paint, longest, TextUtils.TruncateAt.END))
         val start = text.length
         text.append("@").append(instance)
-        text.setSpan(ForegroundColorSpan(CustomThemeWrapper.darkenColor(color, 0.7f)), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        text.setSpan(ForegroundColorSpan(theme.secondaryTextColor), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         return text
     }
 

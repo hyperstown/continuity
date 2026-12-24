@@ -53,12 +53,12 @@ import eu.toldi.infinityforlemmy.asynctasks.SwitchToAnonymousMode;
 import eu.toldi.infinityforlemmy.databinding.ActivityMainBinding;
 import eu.toldi.infinityforlemmy.databinding.DialogGoToThingEditTextBinding;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
+import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.navigation.HomeTab;
 import eu.toldi.infinityforlemmy.navigation.HomeTabSettings;
 import eu.toldi.infinityforlemmy.navigation.HomeViewModel;
 import eu.toldi.infinityforlemmy.navigation.NavigationDrawer;
-import eu.toldi.infinityforlemmy.user.FetchUserData;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -183,7 +183,7 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
         super.onStart();
         // The user may come back from the settings.
         showTabs();
-        drawer.update(SharedPreferencesUtils.inboxCount(mCurrentAccountSharedPreferences));
+        drawer.update(inboxCount.get());
     }
 
     @Override
@@ -275,17 +275,7 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
                 showTokenExpired();
             }
         });
-        FetchUserData.fetchUnreadCount(mRetrofit.getRetrofit(), mAccessToken, new FetchUserData.FetchUserUnreadCountListener() {
-            @Override
-            public void onFetchUserUnreadCountSuccess(int unreadCount) {
-                SharedPreferencesUtils.storeInboxCount(mCurrentAccountSharedPreferences, unreadCount);
-                showInboxCount(unreadCount);
-            }
-
-            @Override
-            public void onFetchUserUnreadCountFailed() {
-            }
-        });
+        inboxCount.renew();
     }
 
     private void showTokenExpired() {
@@ -382,6 +372,12 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     private void restart() {
         startActivity(new Intent(this, MainActivity.class));
         finish();
+    }
+
+    /** This page starts again as soon as the user comes back to it, see {@link #onResume}. */
+    @Subscribe
+    @Override
+    public void onAccountSwitched(SwitchAccountEvent event) {
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

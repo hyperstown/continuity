@@ -138,7 +138,7 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".activities.ViewPrivateMessagesActivity"
+            android:name=".activities.ConversationActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />

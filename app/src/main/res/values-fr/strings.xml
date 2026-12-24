@@ -82,7 +82,6 @@
     <string name="refresh_post_failed">Erreur d\'actualisation du post</string>
     <string name="load_messages_failed">Erreur lors du chargement des messages.
 \nAppuyez pour réessayer.</string>
-    <string name="no_messages">Vide</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Abonnements</string>
@@ -118,7 +117,6 @@
     <string name="send_comment_success">Commentaire envoyé</string>
     <string name="send_message_username_hint">Compte</string>
     <string name="send_message_content_hint">Message</string>
-    <string name="reply_message_failed">Échec de réponse à ce message</string>
     <string name="message_username_required">À qui voulez-vous envoyer ce message \?</string>
     <string name="message_content_required">Vous devez dire quelque chose au destinataire</string>
     <string name="send_message_success">Message envoyé</string>

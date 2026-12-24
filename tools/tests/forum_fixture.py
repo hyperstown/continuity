@@ -21,8 +21,9 @@ PUBLISHED = "2026-01-01T10:00:00Z"
 LANGUAGES = {0: ("und", "Undetermined"), 32: ("de", "Deutsch"), 37: ("en", "English"), 47: ("fr", "Français")}
 
 
-def now():
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+def now(**ago):
+    """The time as Lemmy writes it, now or for example now(hours=2) ago."""
+    return (datetime.now(timezone.utc) - timedelta(**ago)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def picture_size(data):
@@ -69,11 +70,13 @@ class ForumFixture(InboxFixture):
         self.failures = 0                              # how many of the next requests for lists of posts fail
         self.refused = {}                              # the changes that fail, such as "post/like", and Lemmy's name for the reason
         self.asked = []
+        self.notices = []                              # the replies and mentions in the inboxes, see notify
         self.languages = {3: [0, 37]}                  # the languages of the communities that do not allow all of them
         self.pages = {"https://www.example.org/page": "An example page"}  # the titles of pages that this instance can read
         self.files = {}                                # what was uploaded: the name with its type, its bytes and the account
         self.longest_side = 8000                       # of a picture that can be uploaded
         self.upload_seconds = 0                        # how long the instance looks through a file before it answers
+        self.site_seconds = 0                          # how long it takes to say who is signed in
 
     @staticmethod
     def community(ident, name, title, origin, **values):
@@ -88,10 +91,8 @@ class ForumFixture(InboxFixture):
 
     def add_posts(self, count, communities=(2, 3, 4, 6)):
         """Fills lists: "Post 1" is the newest one, and each of the others an hour older than the one before."""
-        now = datetime.now(timezone.utc)
         for n in range(1, count + 1):
-            self.posts.append(self.post(1000 + n, f"Post {n}", self.fan, communities[n % len(communities)],
-                                        published=(now - timedelta(hours=n)).strftime("%Y-%m-%dT%H:%M:%SZ")))
+            self.posts.append(self.post(1000 + n, f"Post {n}", self.fan, communities[n % len(communities)], published=now(hours=n)))
 
     def comment(self, ident, content, creator, post_id):
         return {"id": ident, "content": content, "post_id": post_id, "creator_id": creator["id"], "path": f"0.{ident}",
@@ -106,6 +107,18 @@ class ForumFixture(InboxFixture):
             comment = self.comment(int(path.split(".")[-1]), content, creator, post_id)
             comment.update(path=f"0.{path}", **(values[0] if values else {}))
             self.comments.append(comment)
+
+    def notify(self, kind, ident, recipient, comment_id, **ago):
+        """Puts a comment into the inbox of an account, as a "reply" or a "mention"."""
+        self.notices.append({"kind": kind, "id": ident, "recipient_id": recipient["id"], "comment_id": comment_id, "read": False,
+                             "published": now(**ago)})
+
+    def write(self, sender, recipient, content, **ago):
+        """Sends a private message."""
+        row = message(max((row["private_message"]["id"] for row in self.messages), default=0) + 1, sender, recipient, content)
+        row["private_message"].update(published=now(**ago), ap_id=f"{self.origin}/private_message/{len(self.messages) + 1}", local=True)
+        self.messages.insert(0, row)
+        return row
 
     def comments_on(self, post_id):
         own = post_id in self.discussions
@@ -252,6 +265,7 @@ class ForumHandler(Handler):
     def get_site(self, query, account):
         fx = self.server
         account = account or fx.accounts.get(query.get("auth"))
+        time.sleep(fx.site_seconds)
         site = {"version": "0.19.21", "admins": [fx.person_view(fx.second)],
                 "all_languages": [{"id": ident, "code": code, "name": name} for ident, (code, name) in LANGUAGES.items()],
                 "site_view": {"site": {"id": 1, "name": "Forum fixture", "sidebar": "About this instance"},
@@ -388,8 +402,99 @@ class ForumHandler(Handler):
             found["users"] = self.page([fx.person_view(who) for who in fx.people if words in who["name"]], query)
         return 200, found
 
+    def notices(self, kind, account, unread_only=False):
+        """The newest first. See CommentReplyQuery in crates/db_views_actor/src/comment_reply_view.rs."""
+        fx, name = self.server, {"reply": "comment_reply", "mention": "person_mention"}[kind]
+        rows = [(row, next(comment for comment in fx.comments if comment["id"] == row["comment_id"]))
+                for row in fx.notices if row["kind"] == kind and row["recipient_id"] == account["id"] and not (unread_only and row["read"])]
+        rows = [(row, comment) for row, comment in rows if comment["creator_id"] not in fx.blocked["person"]]
+        rows.sort(key=lambda row: row[0]["published"], reverse=True)
+        return [{**fx.comment_view(comment, account), "recipient": account,
+                 name: {key: value for key, value in row.items() if key != "kind"}} for row, comment in rows]
+
+    def messages(self, account, unread_only=False, peer=None):
+        """The newest first, without those that were deleted and those of blocked people. See PrivateMessageQuery in
+        crates/db_views/src/private_message_view.rs."""
+        rows, me = [], account["id"]
+        for row in self.server.messages:
+            about = row["private_message"]
+            sender, recipient = about["creator_id"], about["recipient_id"]
+            is_listed = (recipient == me and not about["read"] and peer in (None, sender) if unread_only else
+                         me in (sender, recipient) and peer in (None, sender, recipient))
+            if is_listed and not about["deleted"] and not (recipient == me and sender in self.server.blocked["person"]):
+                rows.append(row)
+        return sorted(rows, key=lambda row: (row["private_message"]["published"], row["private_message"]["id"]), reverse=True)
+
+    def get_user_replies(self, query, account):
+        if not account:
+            return 401, {"error": "not_logged_in"}
+        return 200, {"replies": self.page(self.notices("reply", account, query.get("unread_only") == "true"), query)}
+
+    def get_user_mention(self, query, account):
+        if not account:
+            return 401, {"error": "not_logged_in"}
+        return 200, {"mentions": self.page(self.notices("mention", account, query.get("unread_only") == "true"), query)}
+
+    def get_private_message_list(self, query, account):
+        if not account:
+            return 401, {"error": "not_logged_in"}
+        if int(query.get("limit", 10)) > 50:
+            return 400, {"error": "couldnt_get_private_messages"}
+        peer = int(query["creator_id"]) if "creator_id" in query else None
+        return 200, {"private_messages": self.page(self.messages(account, query.get("unread_only") == "true", peer), query)}
+
     def get_user_unread_count(self, query, account):
-        return (200, {"replies": 0, "mentions": 0, "private_messages": 0}) if account else (401, {"error": "not_logged_in"})
+        if not account:
+            return 401, {"error": "not_logged_in"}
+        return 200, {"replies": len(self.notices("reply", account, True)), "mentions": len(self.notices("mention", account, True)),
+                     "private_messages": len(self.messages(account, True))}
+
+    def mark_notice(self, kind, ident, account, is_read):
+        row = next(row for row in self.server.notices if row["kind"] == kind and row["id"] == ident)
+        if row["recipient_id"] != account["id"]:
+            return 400, {"error": "couldnt_update_comment"}
+        row["read"] = is_read
+        name = {"reply": "comment_reply", "mention": "person_mention"}[kind]
+        return 200, {f"{name}_view": next((view for view in self.notices(kind, account) if view[name]["id"] == ident), None)}
+
+    def post_comment_mark_as_read(self, data, account):
+        return self.mark_notice("reply", data["comment_reply_id"], account, data["read"])
+
+    def post_user_mention_mark_as_read(self, data, account):
+        return self.mark_notice("mention", data["person_mention_id"], account, data["read"])
+
+    def post_user_mark_all_as_read(self, data, account):
+        for row in self.server.notices + [row["private_message"] for row in self.server.messages]:
+            if row["recipient_id"] == account["id"]:
+                row["read"] = True
+        return 200, {"replies": []}
+
+    def change_message(self, ident, account, by, **values):
+        """Changes a private message. Lemmy lets only its author ("creator") or its "recipient" do so, depending on the change."""
+        row = next(row for row in self.server.messages if row["private_message"]["id"] == ident)
+        if row[by] is not account:
+            return 400, {"error": "edit_private_message_not_allowed" if by == "creator" else "couldnt_update_private_message"}
+        row["private_message"].update(values)
+        return 200, {"private_message_view": row}
+
+    def post_private_message(self, data, account):
+        """Creates a private message, or changes one."""
+        fx = self.server
+        if self.command == "PUT":
+            return self.change_message(data["private_message_id"], account, "creator", content=data["content"], updated=now())
+        return 200, {"private_message_view": fx.write(account, next(who for who in fx.people if who["id"] == data["recipient_id"]), data["content"])}
+
+    def post_private_message_delete(self, data, account):
+        return self.change_message(data["private_message_id"], account, "creator", deleted=data["deleted"])
+
+    def post_private_message_mark_as_read(self, data, account):
+        return self.change_message(data["private_message_id"], account, "recipient", read=data["read"])
+
+    def post_private_message_report(self, data, account):
+        status, body = self.change_message(data["private_message_id"], account, "recipient")
+        if status != 200:
+            return 400, {"error": "couldnt_create_report"}
+        return 200, {"private_message_report_view": {"private_message_report": {"id": 1, **data}, **body["private_message_view"]}}
 
     def mark(self, marks, account, idents, value):
         """Keeps what the account did with these posts, or forgets it. Voting and saving mark a post as read, too."""
@@ -468,15 +573,12 @@ class ForumHandler(Handler):
             comment["published"] = now()
             if parent := next((row for row in fx.comments if row["id"] == data.get("parent_id")), None):
                 comment["path"] = f"{parent['path']}.{comment['id']}"
+                for row in fx.notices:
+                    # Whoever answers a comment has read it.
+                    if row["comment_id"] == parent["id"] and row["recipient_id"] == account["id"]:
+                        row["read"] = True
             fx.comments.append(comment)
         return 200, {"comment_view": fx.comment_view(comment, account), "recipient_ids": []}
-
-    def post_private_message(self, data, account):
-        fx = self.server
-        recipient = next(who for who in fx.people if who["id"] == data["recipient_id"])
-        row = message(len(fx.messages) + 1, account, recipient, data["content"])
-        fx.messages.insert(0, row)
-        return 200, {"private_message_view": row}
 
     def post_post_delete(self, data, account):
         return self.change_own_post(data, account, deleted=data["deleted"])

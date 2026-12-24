@@ -76,7 +76,6 @@
     <string name="refresh_post_failed">Error al actualizar la publicación</string>
     <string name="load_messages_failed">Error al cargar los mensajes.
 \nToca para reintentar.</string>
-    <string name="no_messages">Vacío</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Perfil de usuario</string>
     <string name="subscriptions">Suscripciones</string>
@@ -113,7 +112,6 @@
     <string name="send_comment_success">Comentario enviado</string>
     <string name="send_message_username_hint">Usuario</string>
     <string name="send_message_content_hint">Mensaje</string>
-    <string name="reply_message_failed">Error al responder el mensaje</string>
     <string name="message_username_required">¿A quien quieres enviar este mensaje\?</string>
     <string name="message_content_required">Tu mensaje requiere contenido</string>
     <string name="send_message_success">Mensaje enviado</string>

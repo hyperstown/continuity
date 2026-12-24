@@ -17,9 +17,10 @@ import eu.toldi.infinityforlemmy.databinding.ItemFooterLoadingBinding;
 
 /** The rows of a list that is loaded page by page. The last row shows that the next page is loading, or why it failed. */
 public abstract class ListingAdapter<T, V extends RecyclerView.ViewHolder> extends PagedListAdapter<T, RecyclerView.ViewHolder> {
-    private static final int VIEW_TYPE_ITEM = 0;
-    private static final int VIEW_TYPE_ERROR = 1;
-    private static final int VIEW_TYPE_LOADING = 2;
+    private static final int VIEW_TYPE_ERROR = 0;
+    private static final int VIEW_TYPE_LOADING = 1;
+    /** The first of the types that the list itself has. */
+    private static final int VIEW_TYPE_ITEM = 2;
 
     protected final BaseActivity activity;
     protected final CustomThemeWrapper theme;
@@ -36,7 +37,13 @@ public abstract class ListingAdapter<T, V extends RecyclerView.ViewHolder> exten
         this.retryLoadingMore = retryLoadingMore;
     }
 
-    protected abstract V createItem(LayoutInflater inflater, ViewGroup parent);
+    /** Tells different kinds of rows apart, from 0 on. A row can only be used again for an item of the same type. */
+    protected int getItemType(T item) {
+        return 0;
+    }
+
+    /** @param type see {@link #getItemType} */
+    protected abstract V createItem(LayoutInflater inflater, ViewGroup parent, int type);
 
     protected abstract void bindItem(V holder, T item);
 
@@ -68,7 +75,9 @@ public abstract class ListingAdapter<T, V extends RecyclerView.ViewHolder> exten
     @Override
     public int getItemViewType(int position) {
         if (position < super.getItemCount()) {
-            return VIEW_TYPE_ITEM;
+            // Unlike getItem, this does not load the next page.
+            T item = getCurrentList().get(position);
+            return VIEW_TYPE_ITEM + (item == null ? 0 : getItemType(item));
         }
         return state.getStatus() == NetworkState.Status.LOADING ? VIEW_TYPE_LOADING : VIEW_TYPE_ERROR;
     }
@@ -77,8 +86,8 @@ public abstract class ListingAdapter<T, V extends RecyclerView.ViewHolder> exten
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(parent.getContext());
-        if (viewType == VIEW_TYPE_ITEM) {
-            return createItem(inflater, parent);
+        if (viewType >= VIEW_TYPE_ITEM) {
+            return createItem(inflater, parent, viewType - VIEW_TYPE_ITEM);
         } else if (viewType == VIEW_TYPE_ERROR) {
             return createFailure(inflater, parent);
         }
@@ -91,7 +100,7 @@ public abstract class ListingAdapter<T, V extends RecyclerView.ViewHolder> exten
     @SuppressWarnings("unchecked")
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder.getItemViewType() == VIEW_TYPE_ITEM) {
+        if (holder.getItemViewType() >= VIEW_TYPE_ITEM) {
             T item = getItem(position);
             if (item != null) {
                 bindItem((V) holder, item);
@@ -104,7 +113,7 @@ public abstract class ListingAdapter<T, V extends RecyclerView.ViewHolder> exten
     @SuppressWarnings("unchecked")
     @Override
     public void onViewRecycled(@NonNull RecyclerView.ViewHolder holder) {
-        if (holder.getItemViewType() == VIEW_TYPE_ITEM) {
+        if (holder.getItemViewType() >= VIEW_TYPE_ITEM) {
             recycleItem((V) holder);
         }
     }

@@ -74,7 +74,6 @@
     <string name="refresh_post_failed">Помилка оновлення допису</string>
     <string name="load_messages_failed">Помилка завантаження повідомлень.
 \nНатисніть, щоб повторити.</string>
-    <string name="no_messages">Порожньо</string>
     <string name="nsfw">НБДР</string>
     <string name="profile">Профіль</string>
     <string name="subscriptions">Підписки</string>
@@ -110,7 +109,6 @@
     <string name="send_comment_success">Коментар надіслано</string>
     <string name="send_message_username_hint">Користувач</string>
     <string name="send_message_content_hint">Повідомлення</string>
-    <string name="reply_message_failed">Не вдалося відповісти на це повідомлення</string>
     <string name="message_username_required">Кому ж Ви хочете надіслати це повідомлення\?</string>
     <string name="message_content_required">Отримувачу треба щось написати</string>
     <string name="send_message_success">Повідомлення надіслано</string>

@@ -19,7 +19,9 @@ def check_start(phone, fixture):
     phone.start("MainActivity")
     phone.await_text("Tea in the garden")
     time.sleep(6)
-    asked = collections.Counter(request["path"].removeprefix("/api/v3/") for request in fixture.asked)
+    # With a network, the background work may look for news now. It only asks for what is unread.
+    asked = collections.Counter(request["path"].removeprefix("/api/v3/") for request in fixture.asked
+                                if request["parameters"].get("unread_only") != "true")
     extra = {path: count for path, count in asked.items() if path not in ("post/list", "site", "user/unread_count")}
     assert not extra and asked["site"] <= 1 and asked["user/unread_count"] <= 1 and asked["post/list"] <= 2, f"Requests at the start: {dict(asked)}"
     print(f"A start sends {sum(asked.values())} requests: {dict(asked)}", flush=True)

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.AutoTransition
@@ -16,6 +17,7 @@ import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity
 import eu.toldi.infinityforlemmy.comment.Comment
 import eu.toldi.infinityforlemmy.comment.DiscussionLine
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Fold
+import eu.toldi.infinityforlemmy.comment.DiscussionLine.Mark
 import eu.toldi.infinityforlemmy.customviews.VoteButtons
 import eu.toldi.infinityforlemmy.databinding.ItemCommentBinding
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -39,6 +41,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
     private val votes = VoteButtons(views.commentUpvote, views.commentScore, views.commentDownvote, views.commentDownvotes, rows.votes, ::vote)
 
     init {
+        rows.applyLook(views.commentReason, theme.secondaryTextColor)
         rows.applyLook(views.commentCommunity, theme.subreddit)
         rows.applyLook(views.commentAuthor, theme.username)
         rows.applyLook(views.commentInfo, theme.secondaryTextColor)
@@ -51,7 +54,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
         }
         views.commentPin.setColorFilter(theme.moderator)
         views.commentDivider.setBackgroundColor(theme.dividerColor)
-        views.commentDivider.isVisible = settings.dividers
+        views.commentDivider.isVisible = settings.dividers && isInDiscussion
         views.commentIcon.isVisible = settings.hasAvatars && isInDiscussion
         views.commentCommunity.isVisible = !isInDiscussion
         views.commentAuthor.isVisible = rows.place != CommentRows.Place.PERSON
@@ -71,7 +74,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
         views.commentInfo.setOnClickListener {
             val edited = comment?.edited ?: 0
             if (edited > 0) {
-                Toast.makeText(activity, activity.getString(R.string.edited_time, rows.describeTime(edited)), Toast.LENGTH_SHORT).show()
+                Toast.makeText(activity, activity.getString(R.string.edited_time, rows.times.write(edited)), Toast.LENGTH_SHORT).show()
             } else {
                 itemView.performClick()
             }
@@ -103,7 +106,19 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
         true
     }
 
-    fun bind(comment: Comment) = bind(DiscussionLine.Shown(comment, 0, Fold.OPEN))
+    /**
+     * @param reason says why the comment is in the list, or 0
+     * @param isUnread in the inbox, whether the user has not read it yet
+     */
+    fun bind(comment: Comment, @StringRes reason: Int = 0, isUnread: Boolean = false) {
+        views.commentReason.isVisible = reason != 0
+        if (reason != 0) {
+            val text = activity.getString(reason)
+            views.commentReason.text = text
+            views.commentReason.contentDescription = if (isUnread) activity.getString(R.string.inbox_unread, text) else null
+        }
+        bind(DiscussionLine.Shown(comment, 0, Fold.OPEN, if (isUnread) Mark.UNREAD else Mark.NONE))
+    }
 
     fun bind(line: DiscussionLine.Shown) {
         val comment = line.comment
@@ -200,6 +215,6 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
 /** Leaves room before a thread, if the user wants that. */
 internal fun View.updateGap(rows: CommentRows, depth: Int) {
     val margins = layoutParams as ViewGroup.MarginLayoutParams
-    margins.topMargin = if (rows.settings.gaps && depth == 0) rows.pixels(16) else 0
+    margins.topMargin = if (rows.settings.gaps && rows.place == CommentRows.Place.DISCUSSION && depth == 0) rows.pixels(16) else 0
     layoutParams = margins
 }

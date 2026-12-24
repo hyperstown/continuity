@@ -71,7 +71,6 @@
     <string name="vote_failed">Voto non assegnato</string>
     <string name="refresh_post_failed">Errore durante il ricaricamento del post</string>
     <string name="load_messages_failed">Errore durante il caricamento messaggi. Tocca per riprovare.</string>
-    <string name="no_messages">Vuoto</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profilo</string>
     <string name="subscriptions">Iscrizioni</string>
@@ -107,7 +106,6 @@
     <string name="send_comment_success">Commento inviato</string>
     <string name="send_message_username_hint">Utente</string>
     <string name="send_message_content_hint">Messaggio</string>
-    <string name="reply_message_failed">Impossibile rispondere a questo messaggio</string>
     <string name="message_username_required">Ehi, a chi vuoi inviare questo messaggio\?</string>
     <string name="message_content_required">Devi scrivere qualcosa al destinatario</string>
     <string name="send_message_success">Messaggio inviato</string>

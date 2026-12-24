@@ -76,7 +76,6 @@
     <string name="refresh_post_failed">Pogreška pri osvježavanju objave</string>
     <string name="load_messages_failed">Pogreška pri učitavanju poruka.
 \nDodirnite za ponovni pokušaj.</string>
-    <string name="no_messages">Prazno</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Pretplate</string>
@@ -113,7 +112,6 @@
     <string name="send_comment_success">Komentar poslan</string>
     <string name="send_message_username_hint">Korisnik</string>
     <string name="send_message_content_hint">Poruka</string>
-    <string name="reply_message_failed">Odgovor na poruku nije uspio</string>
     <string name="message_username_required">Hej, kome želite poslati ovu poruku\?</string>
     <string name="message_content_required">Morate nešto reći primatelju</string>
     <string name="send_message_success">Poruka poslana</string>

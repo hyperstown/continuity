@@ -364,7 +364,7 @@ public class CustomThemeWrapper {
 
     public int getUnreadMessageBackgroundColor() {
         return getThemeSharedPreferences().getInt(CustomThemeSharedPreferencesUtils.UNREAD_MESSAGE_BACKGROUND_COLOR,
-                getDefaultColor("#B3E5F9", "#123E77", "#123E77"));
+                getDefaultColor("#B3E5F9", "#162F4A", "#162F4A"));
     }
 
     public int getDividerColor() {
@@ -699,7 +699,7 @@ public class CustomThemeWrapper {
         customTheme.moderator = Color.parseColor("#00BA81");
         customTheme.currentUser = Color.parseColor("#00D5EA");
         customTheme.singleCommentThreadBackgroundColor = Color.parseColor("#123E77");
-        customTheme.unreadMessageBackgroundColor = Color.parseColor("#123E77");
+        customTheme.unreadMessageBackgroundColor = Color.parseColor("#162F4A");
         customTheme.dividerColor = Color.parseColor("#69666C");
         customTheme.noPreviewPostTypeBackgroundColor = Color.parseColor("#424242");
         customTheme.voteAndReplyUnavailableButtonColor = Color.parseColor("#3C3C3C");
@@ -794,7 +794,7 @@ public class CustomThemeWrapper {
         customTheme.moderator = Color.parseColor("#00BA81");
         customTheme.currentUser = Color.parseColor("#00D5EA");
         customTheme.singleCommentThreadBackgroundColor = Color.parseColor("#123E77");
-        customTheme.unreadMessageBackgroundColor = Color.parseColor("#123E77");
+        customTheme.unreadMessageBackgroundColor = Color.parseColor("#162F4A");
         customTheme.dividerColor = Color.parseColor("#69666C");
         customTheme.noPreviewPostTypeBackgroundColor = Color.parseColor("#424242");
         customTheme.voteAndReplyUnavailableButtonColor = Color.parseColor("#3C3C3C");
@@ -984,7 +984,7 @@ public class CustomThemeWrapper {
         customTheme.moderator = Color.parseColor("#00BA81");
         customTheme.currentUser = Color.parseColor("#00D5EA");
         customTheme.singleCommentThreadBackgroundColor = Color.parseColor("#123E77");
-        customTheme.unreadMessageBackgroundColor = Color.parseColor("#123E77");
+        customTheme.unreadMessageBackgroundColor = Color.parseColor("#162F4A");
         customTheme.dividerColor = Color.parseColor("#69666C");
         customTheme.noPreviewPostTypeBackgroundColor = Color.parseColor("#000000");
         customTheme.voteAndReplyUnavailableButtonColor = Color.parseColor("#3C3C3C");
@@ -1079,7 +1079,7 @@ public class CustomThemeWrapper {
         customTheme.moderator = Color.parseColor("#00BA81");
         customTheme.currentUser = Color.parseColor("#00D5EA");
         customTheme.singleCommentThreadBackgroundColor = Color.parseColor("#123E77");
-        customTheme.unreadMessageBackgroundColor = Color.parseColor("#123E77");
+        customTheme.unreadMessageBackgroundColor = Color.parseColor("#162F4A");
         customTheme.dividerColor = Color.parseColor("#69666C");
         customTheme.noPreviewPostTypeBackgroundColor = Color.parseColor("#000000");
         customTheme.voteAndReplyUnavailableButtonColor = Color.parseColor("#3C3C3C");
@@ -1269,7 +1269,7 @@ public class CustomThemeWrapper {
         customTheme.moderator = Color.parseColor("#00BA81");
         customTheme.currentUser = Color.parseColor("#00D5EA");
         customTheme.singleCommentThreadBackgroundColor = Color.parseColor("#123E77");
-        customTheme.unreadMessageBackgroundColor = Color.parseColor("#123E77");
+        customTheme.unreadMessageBackgroundColor = Color.parseColor("#162F4A");
         customTheme.dividerColor = Color.parseColor("#69666C");
         customTheme.noPreviewPostTypeBackgroundColor = Color.parseColor("#424242");
         customTheme.voteAndReplyUnavailableButtonColor = Color.parseColor("#3C3C3C");
@@ -1364,7 +1364,7 @@ public class CustomThemeWrapper {
         customTheme.moderator = Color.parseColor("#00BA81");
         customTheme.currentUser = Color.parseColor("#00D5EA");
         customTheme.singleCommentThreadBackgroundColor = Color.parseColor("#123E77");
-        customTheme.unreadMessageBackgroundColor = Color.parseColor("#123E77");
+        customTheme.unreadMessageBackgroundColor = Color.parseColor("#162F4A");
         customTheme.dividerColor = Color.parseColor("#69666C");
         customTheme.noPreviewPostTypeBackgroundColor = Color.parseColor("#424242");
         customTheme.voteAndReplyUnavailableButtonColor = Color.parseColor("#3C3C3C");
@@ -1863,18 +1863,6 @@ public class CustomThemeWrapper {
         customTheme.isChangeStatusBarIconColorAfterToolbarCollapsedInImmersiveInterface = false;
 
         return customTheme;
-    }
-
-    public static int darkenColor(int color, float factor) {
-        int a = Color.alpha(color);
-        int r = Math.round(Color.red(color) * factor);
-        int g = Math.round(Color.green(color) * factor);
-        int b = Math.round(Color.blue(color) * factor);
-
-        return Color.argb(a,
-                Math.min(r, 255),
-                Math.min(g, 255),
-                Math.min(b, 255));
     }
 
 }

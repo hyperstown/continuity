@@ -17,6 +17,7 @@ import eu.toldi.infinityforlemmy.customviews.VoteButtons
 import eu.toldi.infinityforlemmy.markdown.RowMarkdown
 import eu.toldi.infinityforlemmy.user.NameWriter
 import eu.toldi.infinityforlemmy.user.Role
+import eu.toldi.infinityforlemmy.utils.TimeWriter
 import eu.toldi.infinityforlemmy.utils.Utils
 
 /**
@@ -57,6 +58,7 @@ class CommentRows(
     private val theme = activity.customThemeWrapper
     internal val names = NameWriter(activity, settings.displayNames, settings.hideInstances)
     internal val markdown = RowMarkdown(activity, glide, theme.commentColor, settings.picturesAsLinks)
+    internal val times = TimeWriter(activity, settings.elapsedTime, settings.timeFormat)
     internal val votes = VoteButtons.Look(
         plain = theme.commentIconAndInfoColor,
         upvoted = theme.upvoted,
@@ -82,6 +84,7 @@ class CommentRows(
         DiscussionLine.Mark.NEW -> ColorUtils.blendARGB(theme.commentBackgroundColor, theme.colorAccent, 0.15f)
         DiscussionLine.Mark.OPENED -> theme.singleCommentThreadBackgroundColor
         DiscussionLine.Mark.FOUND -> ColorUtils.blendARGB(theme.commentBackgroundColor, theme.colorAccent, 0.4f)
+        DiscussionLine.Mark.UNREAD -> theme.unreadMessageBackgroundColor
     }
 
     internal fun writeAuthor(view: TextView, comment: Comment) {
@@ -92,12 +95,6 @@ class CommentRows(
             Role.SELF.takeIf { actions.isOwn(comment) },
         )
         names.writeAuthor(view, comment.author.displayName, comment.author.qualifiedName, roles, comment.isByBot, comment.isAuthorBanned)
-    }
-
-    internal fun describeTime(millis: Long): String {
-        @Suppress("DEPRECATION")
-        val locale = activity.resources.configuration.locale
-        return if (settings.elapsedTime) Utils.getElapsedTime(activity, millis) else Utils.getFormattedTime(locale, millis, settings.timeFormat)
     }
 
     /** @param hasScore whether to say how others voted, unless the user does not want to know */
@@ -111,7 +108,7 @@ class CommentRows(
             }
             text.append(" · ")
         }
-        val written = describeTime(comment.published)
+        val written = times.write(comment.published)
         return text.append(if (comment.edited > 0) activity.getString(R.string.time_and_edited, written) else written)
     }
 }

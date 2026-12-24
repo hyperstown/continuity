@@ -26,12 +26,12 @@ public class UserListingFragment extends ListingFragment<UserData> {
     private UserListingRecyclerViewAdapter adapter;
 
     @Override
-    void inject(AppComponent component) {
+    protected void inject(AppComponent component) {
         component.inject(this);
     }
 
     @Override
-    ListingViewModel<UserData> createModel(SortType sortType) {
+    protected ListingViewModel<UserData> createModel(SortType sortType) {
         LemmyAPI api = retrofit.getRetrofit().create(LemmyAPI.class);
         String query = getArguments().getString(EXTRA_QUERY);
         String token = accessToken;
@@ -41,7 +41,7 @@ public class UserListingFragment extends ListingFragment<UserData> {
     }
 
     @Override
-    ListingAdapter<UserData, ?> createAdapter(Runnable retryLoadingMore) {
+    protected ListingAdapter<UserData, ?> createAdapter(Runnable retryLoadingMore) {
         adapter = new UserListingRecyclerViewAdapter(activity, theme, getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION), user -> {
             if (getArguments().getBoolean(EXTRA_IS_GETTING_USER_INFO)) {
                 ((SearchUsersResultActivity) activity).getSelectedUser(user.getName(), user.getIconUrl(), user.getFullName());
@@ -66,22 +66,22 @@ public class UserListingFragment extends ListingFragment<UserData> {
     }
 
     @Override
-    String getSortTypeKey() {
+    protected String getSortTypeKey() {
         return SharedPreferencesUtils.SORT_TYPE_SEARCH_USER;
     }
 
     @Override
-    SortType.Type getDefaultSortType() {
+    protected SortType.Type getDefaultSortType() {
         return SortType.Type.TOP_ALL;
     }
 
     @Override
-    int getEmptyText() {
+    protected int getEmptyText() {
         return R.string.no_users;
     }
 
     @Override
-    int getFailureText() {
+    protected int getFailureText() {
         return R.string.search_users_error;
     }
 }

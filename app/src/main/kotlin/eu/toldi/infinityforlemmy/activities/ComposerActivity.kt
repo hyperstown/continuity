@@ -389,6 +389,9 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
     /** Whether the draft may take the place of what the screen begins with. */
     protected open val isDraftWanted get() = isEmpty(original)
 
+    /** Whether the user goes on here with what they have just written elsewhere. The draft takes it there and back. */
+    protected open val isDraftExpected get() = false
+
     /** Shows the draft, if there is one. Returns its author. */
     private fun restoreDraft(): String? {
         val stored = Drafts.load(this, draftKey) ?: return null
@@ -398,10 +401,12 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         }
         draft = stored.content
         showContent(draft)
-        say(getString(R.string.comment_draft_restored), R.string.comment_draft_discard) {
-            Drafts.delete(this, draftKey)
-            draft = ""
-            showContent(original)
+        if (!isDraftExpected) {
+            say(getString(R.string.comment_draft_restored), R.string.comment_draft_discard) {
+                Drafts.delete(this, draftKey)
+                draft = ""
+                showContent(original)
+            }
         }
         return stored.author
     }
@@ -448,6 +453,9 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
             finish()
         } else if (content == original || isEmpty(content)) {
             discard()
+        } else if (isDraftExpected) {
+            keepDraft(content)
+            finish()
         } else {
             MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.comment_draft_save_title)

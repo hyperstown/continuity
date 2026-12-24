@@ -74,7 +74,6 @@
     <string name="refresh_post_failed">Chyba při obnovování příspěvku</string>
     <string name="load_messages_failed">Chyba při načítání zpráv.
 \nŤukněte pro opakování.</string>
-    <string name="no_messages">Prázdné</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Odběry</string>
@@ -110,7 +109,6 @@
     <string name="send_comment_success">Komentář odeslán</string>
     <string name="send_message_username_hint">Uživatel</string>
     <string name="send_message_content_hint">Zpríva</string>
-    <string name="reply_message_failed">Na tuto zprávu nelze odpovědět</string>
     <string name="message_username_required">Hej, komu chcete poslat tuhle zprávu\?</string>
     <string name="message_content_required">Musíte příjemci něco říct</string>
     <string name="send_message_success">Zpráva odeslána</string>

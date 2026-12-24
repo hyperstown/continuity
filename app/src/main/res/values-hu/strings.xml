@@ -68,7 +68,6 @@
     <string name="vote_failed">Szavazás sikertelen</string>
     <string name="refresh_post_failed">Hiba a poszt újratöltése közben</string>
     <string name="load_messages_failed">Hiba az üzenetek betöltése közben. Koppints az újraprbálkozáshoz.</string>
-    <string name="no_messages">Üres</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Feliratkozások</string>
@@ -104,7 +103,6 @@
     <string name="send_comment_success">Komment elküldve</string>
     <string name="send_message_username_hint">Felhasználó</string>
     <string name="send_message_content_hint">Üzenet</string>
-    <string name="reply_message_failed">Nem sikerült válaszolni erre az üzenetre</string>
     <string name="message_username_required">Hé, kinek akarod küldeni ezt az üzenetet\?</string>
     <string name="message_content_required">Mondanod kéne valamit a címzettnek</string>
     <string name="send_message_success">Üzenet elküldve</string>

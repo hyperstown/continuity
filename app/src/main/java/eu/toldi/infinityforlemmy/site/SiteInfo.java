@@ -10,7 +10,6 @@ import java.util.List;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.user.MyUserInfo;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
-import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 public class SiteInfo {
 
@@ -121,12 +120,7 @@ public class SiteInfo {
         if (siteInfo.has("admins")) {
             JSONArray adminsJson = siteInfo.getJSONArray("admins");
             for (int i = 0; i < adminsJson.length(); i++) {
-                JSONObject adminJson = adminsJson.getJSONObject(i).getJSONObject("person");
-                admins.add(new BasicUserInfo(adminJson.getInt("id"), adminJson.getString("name"),
-                        LemmyUtils.fullName(adminJson.getString("name"), adminJson.getString("actor_id")),
-                        JSONUtils.text(adminJson, "avatar"),
-                        JSONUtils.text(adminJson, "display_name", adminJson.getString("name")))
-                );
+                admins.add(BasicUserInfo.read(adminsJson.getJSONObject(i).getJSONObject("person")));
             }
         }
 

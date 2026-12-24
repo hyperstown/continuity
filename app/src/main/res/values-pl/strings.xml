@@ -74,7 +74,6 @@
     <string name="refresh_post_failed">Wstąpił błąd podczas odświeżania postu</string>
     <string name="load_messages_failed">Wystąpił błąd podczas ładowania wiadomości.
 \nNaciśnij, aby spróbować ponownie.</string>
-    <string name="no_messages">Pusto</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Subskrybcje</string>
@@ -110,7 +109,6 @@
     <string name="send_comment_success">Wysłano komentarz</string>
     <string name="send_message_username_hint">Użytkownik</string>
     <string name="send_message_content_hint">Wiadomość</string>
-    <string name="reply_message_failed">Nie można odpowiedzieć na tą wiadomość</string>
     <string name="message_username_required">Halo! Do kogo chcesz wysłać tą wiadomość\?</string>
     <string name="message_content_required">Musisz coś powiedzieć odbiorcy</string>
     <string name="send_message_success">Wiadomość wysłana</string>

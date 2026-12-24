@@ -68,7 +68,6 @@
     <string name="refresh_post_failed">"Σφάλμα κατα την ανανέωση της ανάρτησης"</string>
     <string name="load_messages_failed">Σφάλμα φόρτωσης μηνυμάτων.
 \nΠάτα για επανάληψη.</string>
-    <string name="no_messages">"Κενό"</string>
     <string name="nsfw">"NSFW"</string>
     <string name="profile">"Προφίλ"</string>
     <string name="subscriptions">"Εγγραφές"</string>
@@ -103,7 +102,6 @@
     <string name="send_comment_success">Το σχόλιο εστάλη</string>
     <string name="send_message_username_hint">"Χρήστης"</string>
     <string name="send_message_content_hint">"Μήνυμα"</string>
-    <string name="reply_message_failed">Αποτυχία απάντησης στο μήνυμα</string>
     <string name="message_username_required">Γεια, σε ποιον θες να στείλεις αυτό το μήνυμα;</string>
     <string name="message_content_required">"Πρέπει να πείς στο παραλήπτη κάτι"</string>
     <string name="send_message_success">Το μήνυμα εστάλη</string>

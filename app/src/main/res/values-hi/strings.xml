@@ -77,7 +77,6 @@
     <string name="refresh_post_failed">पोस्ट को ताजा करने में दिक्कत</string>
     <string name="load_messages_failed">संदेश दिखाने में दिक्कत।
 \nपुनः प्रयास के लिए यहां दबाएं।</string>
-    <string name="no_messages">रिक्त</string>
     <string name="nsfw">NSFW</string>
     <string name="profile">प्रोफाइल</string>
     <string name="subscriptions">सब्सक्रिप्शन्स</string>
@@ -113,7 +112,6 @@
     <string name="send_comment_success">टिप्पणी भेज दी गई</string>
     <string name="send_message_username_hint">उपयोगकर्ता</string>
     <string name="send_message_content_hint">संदेश</string>
-    <string name="reply_message_failed">इस संदेश का उत्तर नहीं दिया जा सका</string>
     <string name="message_username_required">नमस्ते, आप यह संदेश किसे भेजना चाहते हैं\?</string>
     <string name="message_content_required">आपको प्राप्तकर्ता को कुछ तो बताना चाहिए</string>
     <string name="send_message_success">संदेश भेज दिया</string>

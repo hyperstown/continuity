@@ -62,7 +62,7 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
     private SubredditListingRecyclerViewAdapter adapter;
 
     @Override
-    void inject(AppComponent component) {
+    protected void inject(AppComponent component) {
         component.inject(this);
     }
 
@@ -81,7 +81,7 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
     }
 
     @Override
-    ListingViewModel<SubredditData> createModel(SortType sortType) {
+    protected ListingViewModel<SubredditData> createModel(SortType sortType) {
         LemmyAPI api = retrofit.getRetrofit().create(LemmyAPI.class);
         String query = getArguments().getString(EXTRA_QUERY);
         String listing = getArguments().getString(EXTRA_LISTING);
@@ -100,7 +100,7 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
     }
 
     @Override
-    ListingAdapter<SubredditData, ?> createAdapter(Runnable retryLoadingMore) {
+    protected ListingAdapter<SubredditData, ?> createAdapter(Runnable retryLoadingMore) {
         adapter = new SubredditListingRecyclerViewAdapter(activity, theme, getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION),
                 new SubredditListingRecyclerViewAdapter.Callback() {
                     @Override
@@ -158,22 +158,22 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
 
     @Nullable
     @Override
-    String getSortTypeKey() {
+    protected String getSortTypeKey() {
         return isSearch() ? SharedPreferencesUtils.SORT_TYPE_SEARCH_SUBREDDIT : null;
     }
 
     @Override
-    SortType.Type getDefaultSortType() {
+    protected SortType.Type getDefaultSortType() {
         return SortType.Type.read(getArguments().getString(EXTRA_LISTING_SORT), SortType.Type.TOP_ALL);
     }
 
     @Override
-    int getEmptyText() {
+    protected int getEmptyText() {
         return R.string.no_communities;
     }
 
     @Override
-    int getFailureText() {
+    protected int getFailureText() {
         return isSearch() ? R.string.search_communities_error : R.string.load_communities_failed;
     }
 }

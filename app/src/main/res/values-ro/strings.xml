@@ -79,7 +79,6 @@
     <string name="refresh_post_failed">Eroare la reîmprospătarea postării</string>
     <string name="load_messages_failed">Eroare la încărcarea mesajelor.
 \nAtinge pentru a reîncerca.</string>
-    <string name="no_messages">Gol</string>
     <string name="nsfw">NSFW</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
@@ -119,7 +118,6 @@
     <string name="send_comment_success">Comentariu trimis</string>
     <string name="send_message_username_hint">Utilizator</string>
     <string name="send_message_content_hint">Mesaj</string>
-    <string name="reply_message_failed">Nu s-a putut răspunde la acest mesaj</string>
     <string name="message_username_required">Hei, cui vrei să trimiți acest mesaj\?</string>
     <string name="message_content_required">Trebuie să spui destinatarului ceva</string>
     <string name="send_message_success">Mesaj trimis</string>

@@ -112,9 +112,10 @@ def find_text(phone, part, scrolls=4, wait=10):
     raise AssertionError(f"No text contains {part!r}. Visible: {[t for t in texts(phone) if t]}")
 
 
-def tap_title(phone, title, hidden):
+def tap_title(phone, title, hidden, padding=0):
     """Taps the first line of the text that starts with title until hidden appears or disappears. A line is about
-    20 dp, and these offsets stay within the first two lines and any padding, so they can't open another spoiler."""
+    20 dp, and these offsets stay within the first two lines and any padding, so they can't open another spoiler.
+    If a tap next to the text does something else, padding has to be the space above it, in dp."""
     deadline = time.monotonic() + 10
     while True:
         node = next((n for n in phone.nodes() if n.get("text", "").startswith(title)), None)
@@ -125,7 +126,7 @@ def tap_title(phone, title, hidden):
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
     shown = hidden in "\n".join(texts(phone))
     scale = density(phone)
-    for offset in (round(dp * scale) for dp in (4, 10, 16, 22, 28, 34)):
+    for offset in (round((padding + dp) * scale) for dp in (4, 10, 16, 22, 28, 34)):
         if top + offset >= bottom:
             break
         phone.adb("shell", "input", "tap", str(left + round(30 * scale)), str(top + offset))
@@ -329,15 +330,16 @@ def check_table_screens(phone):
 
 
 def check_messages(phone):
-    phone.start("InboxActivity", "--ei", "inbox_tab", "2")
+    phone.start("InboxActivity", "--es", "kind", "MESSAGE")
     row = find_text(phone, "Message spoiler", scrolls=0).get("text")
     shot(phone, "inbox")
     require("Hidden in message" not in row, f"The conversation list shows a spoiler's content: {row!r}")
     phone.element("bob@remote.test", tap=True)
-    phone.await_activity("ViewPrivateMessagesActivity")
+    phone.await_activity("ConversationActivity")
     shown = "\n".join(texts(phone))
     require("▶ Message spoiler" in shown and "Hidden in message" not in shown, f"A message should hide its spoiler: {shown!r}")
-    tap_title(phone, "▶ Message spoiler", "Hidden in message")
+    # A tap on the edge of the message opens its menu.
+    tap_title(phone, "▶ Message spoiler", "Hidden in message", padding=8)
     shot(phone, "conversation")
 
 
