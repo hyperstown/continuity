@@ -3,11 +3,8 @@ package eu.toldi.infinityforlemmy.activities;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.Color;
 import android.graphics.PorterDuff;
-import android.net.Uri;
 import android.os.Bundle;
-import android.text.Spanned;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -17,7 +14,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.bumptech.glide.Glide;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.snackbar.Snackbar;
 
@@ -36,22 +32,16 @@ import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.blocks.Blocks;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.databinding.ActivityInstanceInfoBinding;
-import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
+import eu.toldi.infinityforlemmy.markdown.MarkdownBlocks;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteStatistics;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import io.noties.markwon.AbstractMarkwonPlugin;
-import io.noties.markwon.Markwon;
-import io.noties.markwon.MarkwonConfiguration;
-import io.noties.markwon.core.MarkwonTheme;
-import io.noties.markwon.recycler.MarkwonAdapter;
 import retrofit2.Retrofit;
 
 /** What an instance says about itself: its administrators, its size and its sidebar. */
@@ -78,8 +68,7 @@ public class InstanceInfoActivity extends BaseActivity {
     private ActivityInstanceInfoBinding binding;
     private LoadingViewModel<SiteInfo> siteViewModel;
     private ThingListAdapter<BasicUserInfo> adminAdapter;
-    private Markwon markwon;
-    private MarkwonAdapter sidebarAdapter;
+    private MarkdownBlocks sidebar;
     /** Null for the instance that the app uses. */
     @Nullable
     private String domain;
@@ -112,7 +101,8 @@ public class InstanceInfoActivity extends BaseActivity {
         adminAdapter = ThingListAdapter.people(this, mCustomThemeWrapper, mCustomThemeWrapper.getAdmin());
         binding.recyclerViewAdminsInstanceInfoActivity.setLayoutManager(new LinearLayoutManagerBugFixed(this));
         binding.recyclerViewAdminsInstanceInfoActivity.setAdapter(adminAdapter);
-        createSidebar();
+        sidebar = new MarkdownBlocks(this, binding.markdownRecyclerViewInstanceInfoActivity, mSharedPreferences,
+                mCustomThemeWrapper, mCustomThemeWrapper.getPostContentColor());
         observeBlock();
 
         Retrofit instance = domain == null ? mRetrofit.getRetrofit() : mRetrofit.forAccount("https://" + domain, null);
@@ -122,44 +112,11 @@ public class InstanceInfoActivity extends BaseActivity {
         binding.errorTextViewInstanceInfoActivity.setOnClickListener(view -> siteViewModel.refresh());
     }
 
-    private void createSidebar() {
-        int textColor = mCustomThemeWrapper.getPostContentColor();
-        markwon = MarkdownUtils.createTablesAdapterMarkwon(this, new AbstractMarkwonPlugin() {
-            @Override
-            public void beforeSetText(@NonNull TextView textView, @NonNull Spanned markdown) {
-                if (contentTypeface != null) {
-                    textView.setTypeface(contentTypeface);
-                }
-                textView.setTextColor(textColor);
-                textView.setHighlightColor(Color.TRANSPARENT);
-            }
-
-            @Override
-            public void configureConfiguration(@NonNull MarkwonConfiguration.Builder builder) {
-                builder.linkResolver((view, link) -> startActivity(new Intent(InstanceInfoActivity.this,
-                        LinkResolverActivity.class).setData(Uri.parse(link))));
-            }
-
-            @Override
-            public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
-                builder.linkColor(mCustomThemeWrapper.getLinkColor());
-            }
-        }, Glide.with(getApplication()), (textView, url) -> {
-            UrlMenuBottomSheetFragment.newInstance(url).show(getSupportFragmentManager(), null);
-            return true;
-        }, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
-        sidebarAdapter = MarkdownUtils.createTablesAdapter();
-        binding.markdownRecyclerViewInstanceInfoActivity.setLayoutManager(new LinearLayoutManagerBugFixed(this));
-        binding.markdownRecyclerViewInstanceInfoActivity.setAdapter(sidebarAdapter);
-    }
-
     private void showSite(SiteInfo site) {
         binding.loadingLayoutInstanceInfoActivity.setVisibility(View.GONE);
         setTitle(site.getName());
         if (site.getSidebar() != null) {
-            sidebarAdapter.setMarkdown(markwon, site.getSidebar());
-            // noinspection NotifyDataSetChanged
-            sidebarAdapter.notifyDataSetChanged();
+            sidebar.show(site.getSidebar());
             binding.descriptionCardInstanceInfoActivity.setVisibility(View.VISIBLE);
         }
         if (!site.getAdmins().isEmpty()) {

@@ -136,15 +136,14 @@
             android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
-            android:name=".activities.FullMarkdownActivity"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
-        <activity
-            android:name=".activities.SubmitCrosspostActivity"
-            android:label="@string/submit_crosspost_activity_label"
+            android:name=".activities.ComposePostActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".activities.MarkdownActivity"
+            android:parentActivityName=".activities.MainActivity"
+            android:theme="@style/AppTheme.Slidable" />
 
         <service
             android:name=".services.DownloadMediaService"
@@ -158,8 +157,7 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Draggable" />
         <activity
-            android:name=".activities.SendPrivateMessageActivity"
-            android:label="@string/send_private_message_activity_label"
+            android:name=".activities.ComposeMessageActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
@@ -210,7 +208,8 @@
             android:theme="@style/AppTheme.Slidable" />
         <activity
             android:name=".activities.ShareDataResolverActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
             <intent-filter android:label="@string/submit_post">
                 <action android:name="android.intent.action.SEND" />
 
@@ -248,18 +247,6 @@
             android:label="@string/view_message_activity_label"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
-        <activity
-            android:name=".activities.EditCommentActivity"
-            android:label="@string/edit_comment_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activities.EditPostActivity"
-            android:label="@string/edit_post_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.FilteredPostsActivity"
             android:parentActivityName=".activities.MainActivity"
@@ -362,23 +349,6 @@
             android:theme="@style/AppTheme.Slidable"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".activities.RulesActivity"
-            android:label="@string/rules_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
-        <activity
-            android:name=".activities.PostImageActivity"
-            android:label="@string/post_image_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activities.PostLinkActivity"
-            android:label="@string/post_link_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".activities.SubscribedThingListingActivity"
             android:label="@string/subscriptions"
             android:parentActivityName=".activities.MainActivity"
@@ -389,14 +359,7 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity
-            android:name=".activities.PostTextActivity"
-            android:label="@string/post_text_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activities.CommentActivity"
-            android:label="@string/comment_activity_label"
+            android:name=".activities.ComposeCommentActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
@@ -491,11 +454,6 @@
                 android:value="androidx.startup" />
         </provider>
 
-        <service
-            android:name=".services.SubmitPostService"
-            android:enabled="true"
-            android:foregroundServiceType="dataSync"
-            android:exported="false" />
         <receiver android:name=".broadcastreceivers.DownloadedMediaDeleteActionBroadcastReceiver" />
     </application>
 

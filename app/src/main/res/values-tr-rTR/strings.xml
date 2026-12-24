@@ -3,11 +3,7 @@
     <string name="login_activity_label">Giriş</string>
     <string name="comment_activity_label">Yorum Gönder</string>
     <string name="comment_activity_label_is_replying">Cevapla</string>
-    <string name="post_text_activity_label">Metin Gönderisi</string>
     <string name="community_selection_activity_label">Subreddit Seç</string>
-    <string name="post_link_activity_label">Bağlantı Gönderisi</string>
-    <string name="post_image_activity_label">Fotoğraf Gönderisi</string>
-    <string name="rules_activity_label">Kurallar</string>
     <string name="search_community_activity_label">Subredditler</string>
     <string name="edit_post_activity_label">Gönderiyi Düzenle</string>
     <string name="edit_comment_activity_label">Yorumu Düzenle</string>
@@ -115,32 +111,23 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="lazy_mode_stop">Uyuşuk Modu durdu</string>
     <string name="write_comment_hint">Buradaki ilginç düşünceleriniz</string>
     <string name="comment_content_required">İlginç düşünceniz nerede\?</string>
-    <string name="sending_comment">Gönderiliyor</string>
     <string name="send_comment_success">Yorum gönderildi</string>
-    <string name="send_comment_failed">Bu yorum gönderilemedi</string>
     <string name="send_message_username_hint">Kullanıcı</string>
     <string name="send_message_content_hint">Mesaj</string>
     <string name="reply_message_failed">Bu mesaja yanıt verilemedi</string>
     <string name="message_username_required">Hey, bu mesajı kime göndermek istiyorsunuz\?</string>
     <string name="message_content_required">Alıcıya bir şey söylemelisiniz</string>
     <string name="send_message_success">Mesaj gönderildi</string>
-    <string name="send_message_failed">Bu mesaj gönderilemedi</string>
     <string name="select_a_community">Lütfen önce bir subreddit seçin</string>
     <!-- Fuzzy -->
     <string name="title_required">Gönderinin iyi bir başlığa ihtiyacı var</string>
-    <string name="link_required">Hey, bağlantı nerede\?</string>
-    <string name="posting">Paylaşılıyor</string>
-    <string name="post_failed">Paylaşılamadı</string>
-    <string name="error_processing_image">Görüntü işlenirken hata oluştu</string>
     <string name="download_started">İndirme Başladı. Gelişme için bildirimi kontrol edin.</string>
     <string name="comment_load_more_comments">Daha fazla yorum yükle</string>
     <string name="comment_load_more_comments_failed">Yükleme başarısız. Tekrar denemek için tıklayın.</string>
     <string name="loading">Yükleniyor</string>
     <string name="post_title_hint">Başlık</string>
-    <string name="post_text_content_hint">İçerik</string>
     <string name="choose_a_communities">Bir subreddit seç</string>
     <string name="rules">Kurallar</string>
-    <string name="post_link_hint">Bağlantı Adresi</string>
     <string name="communities">Subredditler</string>
     <string name="users">Kullanıcılar</string>
     <string name="multi_reddits">MultiRedditlr</string>
@@ -148,15 +135,9 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="bottom_sheet_post_link">Bağlantı</string>
     <string name="bottom_sheet_post_image">Fotoğraf</string>
     <string name="bottom_sheet_post_video">Video</string>
-    <string name="select_from_gallery">Bir resim seç</string>
-    <string name="select_again">Tekrar seç</string>
-    <string name="error_getting_image">Görüntü alınırken hata oluştu</string>
     <string name="no_camera_available">Hiç kamera uygulaması yok</string>
     <string name="error_creating_temp_file">Geçici dosya oluşturulurken hata oluştu</string>
     <string name="spoiler">Spoiler</string>
-    <string name="no_rule">Hiç kural yok</string>
-    <string name="error_loading_rules">Kurallar yüklenirken hata oluştu.
-\nTekrar denemek için tıklayın.</string>
     <string name="search_in">Arama</string>
     <string name="all_communities">Tüm subredditler</string>
     <string name="sort_best">Aktif</string>
@@ -181,10 +162,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="gif">GIF</string>
     <string name="gallery">GALERİ</string>
     <string name="search">Arama</string>
-    <string name="posting_video">Video Paylaşılıyor</string>
-    <string name="posting_image">Fotoğraf Paylaşılıyor</string>
     <!-- Fuzzy -->
-    <string name="please_wait">Lütfen bekleyin</string>
     <!-- Fuzzy -->
     <string name="add_account">Hesap ekle</string>
     <string name="anonymous_account">Anonim</string>
@@ -330,18 +308,10 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_tab_username">Kullanıcı adı (u/ öneksiz)</string>
     <string name="no_developer_easter_egg">Burada geliştirici seçeneği yok</string>
     <string name="no_link_available">Bağlantı alınamıyor</string>
-    <string name="exit_when_submit">Ayrılacak mısınız\?</string>
-    <string name="exit_when_submit_post_detail">Buradan ayrılsanız bile gönderi gönderilecektir.</string>
-    <string name="exit_when_edit_post_detail">Buradan ayrılsanız bile gönderi gönderilebilir.</string>
-    <string name="exit_when_edit_comment_detail">Buradan ayrılsanız bile yorum gönderilebilir.</string>
     <string name="discard">Kaldırılsın mı\?</string>
-    <string name="discard_detail">Taslağın tümü kaydedilmeyecektir.</string>
     <string name="yes">Evet</string>
     <string name="no">Hayır</string>
     <string name="no_data_received">Hiç veri alınmadı</string>
-    <string name="no_image_path_received">Hiç görüntü yolu alınmadı</string>
-    <string name="no_video_path_received">Hiç video yolu alınmadı</string>
-    <string name="cannot_handle_intent">Paylaşım isteği yerine getirilemedi</string>
     <string name="share">Paylaş</string>
     <string name="no_app">Hiç kullanılabilir uygulama yok</string>
     <string name="comment_saved_success">Yorum kaydedildi</string>
@@ -663,7 +633,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">İndirme başarısız: hedef dizine erişilemiyor</string>
     <string name="downloading_media_failed_cannot_download_media">İndirme başarısız</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">İndirme başarısız: dosya hedef dizine kaydedilemiyor</string>
-    <string name="select_header_size">Başlık Boyutunu Seç</string>
     <string name="large">Büyük</string>
     <string name="small">Küçük</string>
     <string name="insert_link">Bağlantı Ekle</string>
@@ -770,7 +739,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="read_all_messages_success">Tüm mesajlar başarıyla okundu</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s, %2$s multireddit\'ine eklendi</string>
     <string name="add_community_or_user_to_multireddit_failed">%1$s, %2$s multireddit\'ine eklenemedi</string>
-    <string name="choose_a_user">Bir kullanıcı seç</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Medyayı Galeri Düzeninde Göstermek İçin Tıkla</string>
     <string name="settings_hide_post_type">Gönderi Türünü Gizle</string>
     <string name="settings_hide_the_number_of_votes">Oy Sayısını Gizle</string>
@@ -847,7 +815,6 @@ This translation does it work well in this kinda format. People use "since" in s
 \nYine de etkinleştirmek istiyor musunuz\?</string>
     <string name="reply">Yanıtla</string>
     <!-- What is RPAN? -->
-    <string name="receive_post_reply_notifications">Gönderi yanıtlanınca bildirimlerini al</string>
     <string name="posting_gallery">Galeri Paylaşma</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Varsayılan Bağlantı Gönderisi Düzeni</string>
@@ -867,13 +834,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_video_player_automatic_landscape_orientation">Video Oynatırken Otomatik Olarak Yatay Ekrana Geç</string>
     <string name="settings_remember_muting_option_in_post_feed">Gönderi Akışında Sessize Alma Seçeneğini Hatırla</string>
     <string name="link_post_layout_auto">Otomatik</string>
-    <string name="uploaded_images">Foroğraf Yüklemesi</string>
-    <string name="select_image">Bir Fotoğraf Seç</string>
-    <string name="capture">Bir Fotoğraf Çek</string>
-    <string name="uploading_image">Yükleniyor</string>
-    <string name="upload_image_success">Fotoğraf başarıyla yüklendi. Yüklenen fotoğrafları görmek için fotoğraf düğmesine tekrar tıklayın.</string>
-    <string name="get_image_bitmap_failed">Fotoğrafın bitmap\'i alınamıyor</string>
-    <string name="upload_image_failed">Fotoğraf yüklenemiyor</string>
     <string name="search_comments">Yorumları Ara</string>
     <string name="settings_post_details_title">Gönderi Ayrıntıları</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Portre Modunda Gönderi ve Yorumları Ayır</string>

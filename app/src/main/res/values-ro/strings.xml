@@ -3,11 +3,7 @@
     <string name="login_activity_label">Autentificare</string>
     <string name="comment_activity_label">Trimite Comentariu</string>
     <string name="comment_activity_label_is_replying">Răspunde</string>
-    <string name="post_text_activity_label">Postare Text</string>
     <string name="community_selection_activity_label">Alege un Subreddit</string>
-    <string name="post_link_activity_label">Postare Link</string>
-    <string name="post_image_activity_label">Postare Imagine</string>
-    <string name="rules_activity_label">Reguli</string>
     <string name="search_community_activity_label">Subreddit-uri</string>
     <string name="edit_post_activity_label">Editare Postare</string>
     <string name="edit_comment_activity_label">Editare Comentariu</string>
@@ -120,31 +116,22 @@
     <string name="lazy_mode_stop">Mod Leneș oprit</string>
     <string name="write_comment_hint">Împărtășește gânduri tale interesante aici</string>
     <string name="comment_content_required">Unde-ți sunt gândurile interesante\?</string>
-    <string name="sending_comment">Se trimite</string>
     <string name="send_comment_success">Comentariu trimis</string>
-    <string name="send_comment_failed">Nu s-a putut trimite comentariul</string>
     <string name="send_message_username_hint">Utilizator</string>
     <string name="send_message_content_hint">Mesaj</string>
     <string name="reply_message_failed">Nu s-a putut răspunde la acest mesaj</string>
     <string name="message_username_required">Hei, cui vrei să trimiți acest mesaj\?</string>
     <string name="message_content_required">Trebuie să spui destinatarului ceva</string>
     <string name="send_message_success">Mesaj trimis</string>
-    <string name="send_message_failed">Nu s-a putut trimite acest mesaj</string>
     <string name="select_a_community">Alege un subreddit mai întâi</string>
     <string name="title_required">Postarea are nevoie de un titlu bun</string>
-    <string name="link_required">Hei, unde-i linkul\?</string>
-    <string name="posting">Se postează</string>
-    <string name="post_failed">Nu s-a putut posta</string>
-    <string name="error_processing_image">Eroare de procesare a imaginii</string>
     <string name="download_started">Descărcarea a început. Verifică notificarea pentru progres.</string>
     <string name="comment_load_more_comments">Încarcă mai multe comentarii</string>
     <string name="comment_load_more_comments_failed">Încărcarea a eșuat. Atinge pentru a reîncerca.</string>
     <string name="loading">Se încarcă</string>
     <string name="post_title_hint">Titlu</string>
-    <string name="post_text_content_hint">Conținut</string>
     <string name="choose_a_communities">Selectează un subreddit</string>
     <string name="rules">Reguli</string>
-    <string name="post_link_hint">Adresă</string>
     <string name="communities">Subreddit-uri</string>
     <string name="users">Utilizatori</string>
     <string name="multi_reddits">MultiReddit-uri</string>
@@ -152,16 +139,10 @@
     <string name="bottom_sheet_post_link">Link</string>
     <string name="bottom_sheet_post_image">Imagine</string>
     <string name="bottom_sheet_post_video">Video</string>
-    <string name="select_from_gallery">Selectează o imagine</string>
-    <string name="select_again">Selectează din nou</string>
-    <string name="error_getting_image">Eroare la încărcarea imaginii</string>
     <string name="no_camera_available">Nu este disponibilă nicio aplicație de cameră foto</string>
     <string name="error_creating_temp_file">Eroare la crearea unui fișier temporar</string>
     <string name="spoiler">Spoiler</string>
     <!-- Fuzzy -->
-    <string name="no_rule">Nu sunt reguli</string>
-    <string name="error_loading_rules">Eroare la încărcarea regulilor.
-\nAtinge pentru a reîncerca.</string>
     <string name="search_in">Caută în</string>
     <string name="all_communities">Toate subreddit-urile</string>
     <string name="sort_best">Cel mai bun</string>
@@ -186,9 +167,6 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
     <string name="search">Căutare</string>
-    <string name="posting_video">Se postează videoclipul</string>
-    <string name="posting_image">Se postează imaginea</string>
-    <string name="please_wait">Așteptă te rog</string>
     <string name="add_account">Adaugă un cont</string>
     <string name="anonymous_account">Anonim</string>
     <string name="log_out">Deconectare</string>
@@ -331,18 +309,10 @@
     <string name="settings_tab_username">Nume de Utilizator (fără prefixul u/)</string>
     <string name="no_developer_easter_egg">Aici nu există opțiuni pentru dezvoltatori</string>
     <string name="no_link_available">Nu s-a putut obține link-ul</string>
-    <string name="exit_when_submit">Ieși\?</string>
-    <string name="exit_when_submit_post_detail">Postarea va fi trimisă chiar dacă ieși de aici.</string>
-    <string name="exit_when_edit_post_detail">Postarea ar putea fi trimisă chiar dacă ieși de aici.</string>
-    <string name="exit_when_edit_comment_detail">Comentariul ar putea fi trimis chiar dacă ieși de aici.</string>
     <string name="discard">Renunți\?</string>
-    <string name="discard_detail">Ciorna NU va fi salvată.</string>
     <string name="yes">Da</string>
     <string name="no">Nu</string>
     <string name="no_data_received">Nu a fost primit date</string>
-    <string name="no_image_path_received">Nu s-a primit nicio cale spre imagine</string>
-    <string name="no_video_path_received">Nu s-a primit nicio cale spre videoclip</string>
-    <string name="cannot_handle_intent">Nu s-a putut gestiona cererea de distribuire</string>
     <string name="share">Distribuire</string>
     <string name="no_app">Nicio aplicație disponibilă</string>
     <string name="comment_saved_success">Comentariu salvat</string>
@@ -668,7 +638,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Descărcarea a eșuat: nu s-a putut accesa directorul de destinație</string>
     <string name="downloading_media_failed_cannot_download_media">Descărcare eșuată</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Descărcare eșuată: nu s-a putut salva fișierul în directorul de destinație</string>
-    <string name="select_header_size">Selectează Dimensiunea Antetului</string>
     <string name="large">Mare</string>
     <string name="small">Mică</string>
     <string name="insert_link">Inserare link</string>
@@ -771,7 +740,6 @@
     <string name="read_all_messages_success">Toate mesajele au fost citite cu succes</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s a fost adăugat la multireddit-ul %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nu s-a putut adăuga %1$s la multireddit-ul %2$s</string>
-    <string name="choose_a_user">Alege un utilizator</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Apăsă pentru a Afișa Fișierele Media din Galerie</string>
     <string name="settings_hide_post_type">Ascunde Tipul de Postare</string>
     <string name="settings_hide_the_number_of_votes">Ascunde Numărul de Voturi</string>
@@ -846,7 +814,6 @@
 \n
 \nÎncă dorești să-l activezi\?</string>
     <string name="reply">Răspunde</string>
-    <string name="receive_post_reply_notifications">Primește notificări de răspuns la postări</string>
     <string name="posting_gallery">Galeria de Postări</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Aspect Implicit al Postărilor de Tip Link</string>
@@ -866,13 +833,6 @@
     <string name="settings_video_player_automatic_landscape_orientation">Treci Automat la Orientarea Peisaj în Player-ul Video</string>
     <string name="settings_remember_muting_option_in_post_feed">Ține Minte Opțiunea de Amuțire în Fluxul de Postări</string>
     <string name="link_post_layout_auto">Auto</string>
-    <string name="uploaded_images">Imagini Încărcate</string>
-    <string name="select_image">Selectează o Imagine</string>
-    <string name="capture">Capturează</string>
-    <string name="uploading_image">Încărcare</string>
-    <string name="upload_image_success">Imaginea a fost încărcată cu succes. Apasă din nou pe butonul de imagine pentru a vedea imaginile încărcate.</string>
-    <string name="get_image_bitmap_failed">Nu s-a putut obține bitmap-ul imaginii</string>
-    <string name="upload_image_failed">Nu s-a putut încărca imaginea</string>
     <string name="search_comments">Caută Comentariile</string>
     <string name="settings_post_details_title">Detalii Postare</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separă Postarea de Comentarii în Orientarea Portret</string>
@@ -987,7 +947,6 @@
     <string name="sort_time_12hours">12 Ore</string>
     <string name="settings_hide_community_and_user_instance">Ascundeți comunitate și instanță utilizator</string>
     <string name="invalid_response">Răspuns invalid de la server</string>
-    <string name="upload_image">Încărcați o imagine</string>
     <string name="invalid_regex">Model regex invalid</string>
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="could_not_resolve_link">URL nu a putut fi rezolvat :(</string>

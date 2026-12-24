@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.activities
 
-import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -33,7 +32,6 @@ import eu.toldi.infinityforlemmy.community.CommunityModerator
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityCommunityEditorBinding
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
-import eu.toldi.infinityforlemmy.utils.LemmyMediaUploader
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
@@ -56,7 +54,7 @@ class CommunityEditorActivity : BaseActivity() {
     private var pickingIcon = true
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) model.upload(uri, pickingIcon, contentResolver, executor)
+        if (uri != null) model.upload(applicationContext, uri, pickingIcon, executor)
     }
 
     companion object {
@@ -517,17 +515,8 @@ class CommunityEditorModel : LemmyFormModel() {
     fun isTopModerator() = moderators.firstOrNull()?.id == me
     fun canTransfer() = admin || isTopModerator()
 
-    fun upload(uri: Uri, isIcon: Boolean, resolver: ContentResolver, executor: Executor) {
-        if (!ready()) return
-        executor.execute {
-            val result = runCatching { LemmyMediaUploader.upload(retrofit, jwt, resolver, uri, false) }
-            main.post {
-                result.onSuccess { url -> (if (isIcon) icon else banner).value = url }
-                    .onFailure { message.value = Message(detail = it.message) }
-                state.value = State.READY
-            }
-        }
-    }
+    fun upload(context: Context, picture: Uri, isIcon: Boolean, executor: Executor) =
+        upload(context, retrofit, jwt, picture, executor, if (isIcon) icon else banner)
 
     fun create(form: CommunityForm) {
         if (!ready()) return

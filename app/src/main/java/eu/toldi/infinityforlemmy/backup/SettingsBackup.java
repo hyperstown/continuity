@@ -36,9 +36,9 @@ import java.util.Map;
 import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.account.Account;
-import eu.toldi.infinityforlemmy.comment.CommentDrafts;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
+import eu.toldi.infinityforlemmy.composer.Drafts;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
 import eu.toldi.infinityforlemmy.groups.CommunityGroup;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
@@ -98,7 +98,7 @@ public final class SettingsBackup {
                 SharedPreferencesUtils.POST_HISTORY_SHARED_PREFERENCES_FILE,
                 SharedPreferencesUtils.POST_DETAILS_SHARED_PREFERENCES_FILE,
                 UserTags.PREFERENCES_FILE,
-                CommentDrafts.PREFERENCES_FILE}) {
+                Drafts.PREFERENCES_FILE}) {
             settings.put(name, context.getSharedPreferences(name, Context.MODE_PRIVATE));
         }
         return settings;

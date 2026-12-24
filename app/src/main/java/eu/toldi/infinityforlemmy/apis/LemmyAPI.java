@@ -6,12 +6,9 @@ import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
 import eu.toldi.infinityforlemmy.dto.AuthDTO;
 import eu.toldi.infinityforlemmy.dto.BlockCommunityDTO;
 import eu.toldi.infinityforlemmy.dto.BlockInstanceDTO;
-import eu.toldi.infinityforlemmy.dto.CommentDTO;
 import eu.toldi.infinityforlemmy.dto.CommentVoteDTO;
 import eu.toldi.infinityforlemmy.dto.DeleteCommentDTO;
 import eu.toldi.infinityforlemmy.dto.DeletePostDTO;
-import eu.toldi.infinityforlemmy.dto.EditCommentDTO;
-import eu.toldi.infinityforlemmy.dto.EditPostDTO;
 import eu.toldi.infinityforlemmy.dto.FollowCommunityDTO;
 import eu.toldi.infinityforlemmy.dto.PostVoteDTO;
 import eu.toldi.infinityforlemmy.dto.PrivateMessageDTO;
@@ -26,7 +23,6 @@ import eu.toldi.infinityforlemmy.dto.ReportCommentDTO;
 import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
 import eu.toldi.infinityforlemmy.dto.SaveCommentDTO;
 import eu.toldi.infinityforlemmy.dto.SavePostDTO;
-import eu.toldi.infinityforlemmy.dto.SubmitPostDTO;
 import eu.toldi.infinityforlemmy.dto.UserBlockDTO;
 import eu.toldi.infinityforlemmy.message.MessageCount;
 import java.util.Map;
@@ -102,7 +98,7 @@ public interface LemmyAPI {
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/post")
-    Call<String> postCreate(@Body SubmitPostDTO params);
+    Call<String> postCreate(@Body Map<String, Object> request);
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/post/report")
@@ -110,7 +106,7 @@ public interface LemmyAPI {
 
     @Headers("Content-Type: application/json")
     @PUT("api/v3/post")
-    Call<String> postUpdate(@Body EditPostDTO params);
+    Call<String> postUpdate(@Body Map<String, Object> request);
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/post/delete")
@@ -215,7 +211,7 @@ public interface LemmyAPI {
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/comment")
-    Call<String> postComment(@Body CommentDTO params);
+    Call<String> postComment(@Body Map<String, Object> request);
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/comment/delete")
@@ -223,14 +219,7 @@ public interface LemmyAPI {
 
     @Headers("Content-Type: application/json")
     @PUT("api/v3/comment")
-    Call<String> commentEdit(@Body EditCommentDTO params);
-
-    @Multipart
-    @POST("/pictrs/image")
-    Call<String> uploadImage(
-            @Header("Cookie") String token,
-            @Part MultipartBody.Part filePart
-    );
+    Call<String> commentEdit(@Body Map<String, Object> request);
 
     @Multipart
     @POST("/pictrs/image")

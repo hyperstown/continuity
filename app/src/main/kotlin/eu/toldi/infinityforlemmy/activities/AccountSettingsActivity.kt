@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.activities
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
@@ -38,7 +39,6 @@ import eu.toldi.infinityforlemmy.asynctasks.SwitchToAnonymousMode
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityAccountSettingsBinding
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
-import eu.toldi.infinityforlemmy.utils.LemmyMediaUploader
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -62,7 +62,7 @@ class AccountSettingsActivity : BaseActivity() {
     private var pickingAvatar = true
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) model.upload(uri, pickingAvatar, contentResolver, executor)
+        if (uri != null) model.upload(applicationContext, uri, pickingAvatar, executor)
     }
     private val exportTo = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) model.exportSettings(uri, contentResolver, executor)
@@ -564,17 +564,8 @@ class AccountSettingsModel : LemmyFormModel() {
         })
     }
 
-    fun upload(uri: Uri, isAvatar: Boolean, resolver: android.content.ContentResolver, executor: Executor) {
-        if (!ready()) return
-        executor.execute {
-            val result = runCatching { LemmyMediaUploader.upload(retrofit, jwt, resolver, uri, false) }
-            main.post {
-                result.onSuccess { url -> (if (isAvatar) avatar else banner).value = url }
-                    .onFailure { message.value = Message(detail = it.message) }
-                state.value = State.READY
-            }
-        }
-    }
+    fun upload(context: Context, picture: Uri, isAvatar: Boolean, executor: Executor) =
+        upload(context, retrofit, jwt, picture, executor, if (isAvatar) avatar else banner)
 
     fun changePassword(old: String, new: String) {
         if (!ready()) return

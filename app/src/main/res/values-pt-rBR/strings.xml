@@ -3,11 +3,7 @@
     <string name="login_activity_label">Entrar</string>
     <string name="comment_activity_label">Enviar comentário</string>
     <string name="comment_activity_label_is_replying">Responder</string>
-    <string name="post_text_activity_label">Postar texto</string>
     <string name="community_selection_activity_label">Selecione uma comunidade</string>
-    <string name="post_link_activity_label">Postar Link</string>
-    <string name="post_image_activity_label">Postar Imagem</string>
-    <string name="rules_activity_label">Regras</string>
     <string name="search_community_activity_label">Comunidades</string>
     <string name="edit_post_activity_label">Editar publicação</string>
     <string name="edit_comment_activity_label">Editar comentário</string>
@@ -114,31 +110,22 @@
     <string name="lazy_mode_stop">Modo Preguiçoso parou</string>
     <string name="write_comment_hint">Escreva algo interessante</string>
     <string name="comment_content_required">Onde está seu comentário\?</string>
-    <string name="sending_comment">Enviando</string>
     <string name="send_comment_success">Comentário enviado</string>
-    <string name="send_comment_failed">Não foi possível enviar este comentário</string>
     <string name="send_message_username_hint">Usuário</string>
     <string name="send_message_content_hint">Mensagem</string>
     <string name="reply_message_failed">Não foi possível responder esta mensagem</string>
     <string name="message_username_required">Ei, para quem você quer enviar esta mensagem\?</string>
     <string name="message_content_required">Você precisa escrever o conteúdo da mensagem</string>
     <string name="send_message_success">Mensagem enviada</string>
-    <string name="send_message_failed">Não foi possível enviar esta mensagem</string>
     <string name="select_a_community">Por favor, selecione uma comunidade primeiro</string>
     <string name="title_required">O post precisa de um bom título</string>
-    <string name="link_required">Ei, onde está o link\?</string>
-    <string name="posting">Postando</string>
-    <string name="post_failed">Não foi possível postar</string>
-    <string name="error_processing_image">Erro ao processar a imagem</string>
     <string name="download_started">Download iniciado. Verifique a notificação para ver o progresso.</string>
     <string name="comment_load_more_comments">Carregar mais comentários</string>
     <string name="comment_load_more_comments_failed">Erro no carregamento. Toque para tentar novamente.</string>
     <string name="loading">Carregando</string>
     <string name="post_title_hint">Título</string>
-    <string name="post_text_content_hint">Conteúdo</string>
     <string name="choose_a_communities">Escolha uma comunidade</string>
     <string name="rules">Regras</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Comunidades</string>
     <string name="users">Usuários</string>
     <string name="multi_reddits">Multicomunidade</string>
@@ -146,15 +133,9 @@
     <string name="bottom_sheet_post_link">Link</string>
     <string name="bottom_sheet_post_image">Imagem</string>
     <string name="bottom_sheet_post_video">Vídeo</string>
-    <string name="select_from_gallery">Selecione uma imagem</string>
-    <string name="select_again">Selecione novamente</string>
-    <string name="error_getting_image">Erro ao obter imagem</string>
     <string name="no_camera_available">Nenhum aplicativo de câmera disponível</string>
     <string name="error_creating_temp_file">Erro ao criar arquivo temporário</string>
     <string name="spoiler">Spoiler</string>
-    <string name="no_rule">Nenhuma regra</string>
-    <string name="error_loading_rules">Erro ao carregar regras.
-\nToque para tentar novamente.</string>
     <string name="search_in">Buscar em</string>
     <string name="all_communities">Todas as comunidades</string>
     <string name="sort_best">Melhor</string>
@@ -179,9 +160,6 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIA</string>
     <string name="search">Buscar</string>
-    <string name="posting_video">Postando Vídeo</string>
-    <string name="posting_image">Postando Imagem</string>
-    <string name="please_wait">Favor esperar</string>
     <string name="add_account">Adicionar conta</string>
     <string name="anonymous_account">Anônimo</string>
     <string name="log_out">Desconectar</string>
@@ -321,18 +299,10 @@
     <string name="settings_tab_username">Usuário (sem o prefixo \'\'u/\'\')</string>
     <string name="no_developer_easter_egg">Não existem opções de desenvolvedor aqui</string>
     <string name="no_link_available">Link não disponível</string>
-    <string name="exit_when_submit">Sair\?</string>
-    <string name="exit_when_submit_post_detail">O post será publicado mesmo se você sair desta página.</string>
-    <string name="exit_when_edit_post_detail">O post ainda poderá ser publicado se você sair desta página.</string>
-    <string name="exit_when_edit_comment_detail">O comentário ainda poderá ser publicado se você sair desta página.</string>
     <string name="discard">Descartar\?</string>
-    <string name="discard_detail">Todo o rascunho NÃO será salvo.</string>
     <string name="yes">Sim</string>
     <string name="no">Não</string>
     <string name="no_data_received">Nenhum dado recebido</string>
-    <string name="no_image_path_received">Nenhum caminho de imagem recebido</string>
-    <string name="no_video_path_received">Nenhum caminho de vídeo recebido</string>
-    <string name="cannot_handle_intent">Não foi possível realizar a solicitação de compartilhamento</string>
     <string name="share">Compartilhar</string>
     <string name="no_app">Nenhum app disponível</string>
     <string name="comment_saved_success">Comentário salvo</string>
@@ -651,7 +621,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Erro ao baixar: não é possível acessar o diretório de destino</string>
     <string name="downloading_media_failed_cannot_download_media">Erro ao baixar</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Erro ao baixar: não é possível salvar o arquivo no diretório de destino</string>
-    <string name="select_header_size">Selecionar o tamanho do cabeçalho</string>
     <string name="large">Grande</string>
     <string name="small">Pequeno</string>
     <string name="insert_link">Inserir link</string>
@@ -753,7 +722,6 @@
     <string name="read_all_messages_success">Sucesso ao ler todas as mensagens</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s foi adicionado à multicomunidade %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Não foi possível adicionar %1$s à multicomunidade %2$s</string>
-    <string name="choose_a_user">Escolha um usuário</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Clicar para exibir mídia no Modo Galeria</string>
     <string name="settings_hide_post_type">Ocultar tipo de post</string>
     <string name="settings_hide_the_number_of_votes">Ocultar o número de votos</string>
@@ -825,7 +793,6 @@
 \n
 \nAinda deseja ativá-lo\?</string>
     <string name="reply">Responder</string>
-    <string name="receive_post_reply_notifications">Receber notificações de respostas nas postagens</string>
     <string name="posting_gallery">Postando galeria</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Aparência padrão de posts com link</string>
@@ -845,13 +812,6 @@
     <string name="settings_video_player_automatic_landscape_orientation">Mudar para a orientação paisagem automaticamente no player de vídeo</string>
     <string name="settings_remember_muting_option_in_post_feed">Lembrar opção de silenciar no feed de posts</string>
     <string name="link_post_layout_auto">Automático</string>
-    <string name="uploaded_images">Imagens Enviadas</string>
-    <string name="select_image">Selecione uma Imagem</string>
-    <string name="capture">captura</string>
-    <string name="uploading_image">Enviando</string>
-    <string name="upload_image_success">Imagem enviada com sucesso. Clique novamente no botão de imagem para ver as imagem enviadas.</string>
-    <string name="get_image_bitmap_failed">Erro ao receber o bitmap da imagem</string>
-    <string name="upload_image_failed">Erro ao enviar a imagem</string>
     <string name="search_comments">Procurar Comentários</string>
     <string name="settings_post_details_title">Detalhes do post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separar a postagem dos comentários no modo retrato</string>
@@ -968,7 +928,6 @@
     <string name="anonymous_account_instance">Instância de conta anônima</string>
     <string name="url_cannot_be_null_or_empty">O URL não pode ser nulo ou vazio</string>
     <string name="could_not_resolve_link">Não foi possível resolver o URL :(</string>
-    <string name="upload_image">Enviar uma imagem</string>
     <string name="mentions">Menções</string>
     <string name="replies">Respostas</string>
     <string name="block_community">Bloquear comunidade

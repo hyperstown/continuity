@@ -3,10 +3,6 @@
     <string name="login_activity_label">"로그인"</string>
     <string name="comment_activity_label">"댓글 전송"</string>
     <string name="comment_activity_label_is_replying">"답장"</string>
-    <string name="post_text_activity_label">"텍스트 글"</string>
-    <string name="post_link_activity_label">"링크 글"</string>
-    <string name="post_image_activity_label">"사진 글"</string>
-    <string name="rules_activity_label">"규칙"</string>
     <string name="edit_post_activity_label">"글 편집"</string>
     <string name="edit_comment_activity_label">"댓글 편집"</string>
     <string name="view_message_activity_label">"받은편지함"</string>
@@ -119,48 +115,33 @@
     <string name="lazy_mode_stop">"게으른 모드 중지됨"</string>
     <string name="write_comment_hint">"흥미로운 생각들 여기에 적기"</string>
     <string name="comment_content_required">"흥미로운 생각이 무엇인가요?"</string>
-    <string name="sending_comment">"전송 중"</string>
     <string name="send_comment_success">"댓글 전송됨"</string>
-    <string name="send_comment_failed">"이 댓글을 전송할 수 없습니다"</string>
     <string name="send_message_username_hint">"사용자"</string>
     <string name="send_message_content_hint">"메시지"</string>
     <string name="reply_message_failed">"이 메시지에 답변할 수 없습니다"</string>
     <string name="message_username_required">"누구에게 이 메시지를 전송할까요?"</string>
     <string name="message_content_required">"메시지는 내용을 필요로 합니다"</string>
     <string name="send_message_success">"메시지 전송됨"</string>
-    <string name="send_message_failed">"이 메시지를 전송할 수 없습니다"</string>
 
     <!-- Fuzzy -->
     <string name="title_required">"글은 좋은 제목이 필요합니다"</string>
-    <string name="link_required">"링크가 어디 있죠?"</string>
-    <string name="posting">"글 게시 중"</string>
-    <string name="post_failed">"게시에 실패했습니다"</string>
-    <string name="error_processing_image">"사진 처리에 오류가 발생했습니다"</string>
     <string name="download_started">"다운로드가 시작되었습니다. 알림창에서 진행 상태를 확인하세요."</string>
     <string name="comment_load_more_comments">"댓글들 더 불러오기"</string>
     <string name="comment_load_more_comments_failed">"불러오기에 실패했습니다. 재시도하려면 탭하세요."</string>
     <string name="loading">"로딩 중"</string>
     <string name="post_title_hint">"제목"</string>
-    <string name="post_text_content_hint">"내용"</string>
     <string name="rules">"규칙"</string>
-    <string name="post_link_hint">"URL"</string>
     <string name="users">"사용자들"</string>
     <string name="multi_reddits">"멀티레딧들"</string>
     <string name="bottom_sheet_post_text">"텍스트"</string>
     <string name="bottom_sheet_post_link">"링크"</string>
     <string name="bottom_sheet_post_image">"사진"</string>
     <string name="bottom_sheet_post_video">"둥영상"</string>
-    <string name="select_from_gallery">"사진을 선택하기"</string>
-    <string name="select_again">"다시 선택"</string>
-    <string name="error_getting_image">"사진을 불러오는데 오류가 발생했습니다"</string>
     <string name="no_camera_available">"사용 가능한 카메라 어플이 없습니다"</string>
     <string name="error_creating_temp_file">"임시 파일을 생성하는데 오류가 발생했습니다"</string>
     <string name="spoiler">"스포일러"</string>
 
     <!-- Fuzzy -->
-    <string name="no_rule">"규칙 없음"</string>
-    <string name="error_loading_rules">"규칙을 로드하는데 오류가 발생했습니다.
-재시도하려면 탭하세요."</string>
     <string name="search_in">"여기에서 검색"</string>
     <string name="sort_best">"최고"</string>
     <string name="sort_hot">"인기"</string>
@@ -184,9 +165,6 @@
     <string name="gif">"GIF"</string>
     <string name="gallery">"갤러리"</string>
     <string name="search">"검색"</string>
-    <string name="posting_video">"둥영상 올리는 중"</string>
-    <string name="posting_image">"사진 올리는 중"</string>
-    <string name="please_wait">"기다려 주세요"</string>
 
     <!-- Fuzzy -->
     <string name="add_account">"계정 추가"</string>

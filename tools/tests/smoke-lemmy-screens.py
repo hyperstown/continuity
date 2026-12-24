@@ -209,7 +209,7 @@ def main():
             screen(phone, args.shots, "community-edit", "CommunityEditorActivity",
                    f"tester@127.0.0.1:{GUEST_PORT} (top moderator)", "--ei", "community", "2")
             screen(phone, args.shots, "moderation", "ModerationActivity", "kind", resource_id=args.app + ":id/kind")
-            screen(phone, args.shots, "post-text", "PostTextActivity", "Language: Automatic")
+            screen(phone, args.shots, "post", "ComposePostActivity", "Language: Automatic")
             screen(phone, args.shots, "settings", "SettingsActivity", "Interface")
             phone.start("SearchActivity")
             phone.element("search_edit_text_search_activity", tap=True)

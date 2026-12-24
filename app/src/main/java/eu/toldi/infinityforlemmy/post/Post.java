@@ -80,6 +80,10 @@ public class Post implements Parcelable, Cloneable {
     boolean authorBanned;
     /** Whether the picture or the gallery comes from the text of the post. */
     boolean mediaInText;
+    /** The address of the picture that the instance keeps for the link, "" without one. */
+    String thumbnailUrl = "";
+    /** The instance's number for the language of the post, 0 if nobody said which it is. */
+    int languageId;
     private ArrayList<Preview> previews = new ArrayList<>();
     private ArrayList<Gallery> gallery = new ArrayList<>();
 
@@ -132,6 +136,8 @@ public class Post implements Parcelable, Cloneable {
         authorBot = in.readByte() != 0;
         authorBanned = in.readByte() != 0;
         mediaInText = in.readByte() != 0;
+        thumbnailUrl = in.readString();
+        languageId = in.readInt();
         in.readTypedList(previews, Preview.CREATOR);
         in.readTypedList(gallery, Gallery.CREATOR);
     }
@@ -382,6 +388,14 @@ public class Post implements Parcelable, Cloneable {
         return mediaInText;
     }
 
+    public String getThumbnailUrl() {
+        return thumbnailUrl;
+    }
+
+    public int getLanguageId() {
+        return languageId;
+    }
+
     public long getEditedTimeMillis() {
         return editedTimeMillis;
     }
@@ -463,6 +477,8 @@ public class Post implements Parcelable, Cloneable {
         }
         gallery = newer.gallery;
         mediaInText = newer.mediaInText;
+        thumbnailUrl = newer.thumbnailUrl;
+        languageId = newer.languageId;
         postType = newer.postType;
         redgifsId = newer.redgifsId;
         streamableShortCode = newer.streamableShortCode;
@@ -577,6 +593,8 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeByte((byte) (authorBot ? 1 : 0));
         parcel.writeByte((byte) (authorBanned ? 1 : 0));
         parcel.writeByte((byte) (mediaInText ? 1 : 0));
+        parcel.writeString(thumbnailUrl);
+        parcel.writeInt(languageId);
         parcel.writeTypedList(previews);
         parcel.writeTypedList(gallery);
     }

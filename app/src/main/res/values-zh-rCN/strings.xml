@@ -3,11 +3,7 @@
     <string name="login_activity_label">登录</string>
     <string name="comment_activity_label">发送评论</string>
     <string name="comment_activity_label_is_replying">回复</string>
-    <string name="post_text_activity_label">文字帖</string>
     <string name="community_selection_activity_label">选择版块</string>
-    <string name="post_link_activity_label">链接帖</string>
-    <string name="post_image_activity_label">图片帖</string>
-    <string name="rules_activity_label">规则</string>
     <string name="search_community_activity_label">版块</string>
     <string name="edit_post_activity_label">编辑帖子</string>
     <string name="edit_comment_activity_label">编辑评论</string>
@@ -107,32 +103,23 @@
     <string name="lazy_mode_stop">懒人模式已停用</string>
     <string name="write_comment_hint">在此写下您的想法</string>
     <string name="comment_content_required">在想些什么？</string>
-    <string name="sending_comment">发送中</string>
     <string name="send_comment_success">评论已发送</string>
-    <string name="send_comment_failed">无法发送此评论</string>
     <string name="send_message_username_hint">用户</string>
     <string name="send_message_content_hint">消息</string>
     <string name="reply_message_failed">无法回复此消息</string>
     <string name="message_username_required">嗨，您想给谁发消息？</string>
     <string name="message_content_required">您应该告诉对方具体的内容</string>
     <string name="send_message_success">消息已发送</string>
-    <string name="send_message_failed">无法发送此消息</string>
     <string name="select_a_community">请先选择一个版块</string>
     <!-- Fuzzy -->
     <string name="title_required">帖子需要有标题</string>
-    <string name="link_required">嘿！链接在哪呢？</string>
-    <string name="posting">发布中</string>
-    <string name="post_failed">无法发表</string>
-    <string name="error_processing_image">处理图片错误</string>
     <string name="download_started">已开始下载，可在通知栏查看进度。</string>
     <string name="comment_load_more_comments">加载更多评论</string>
     <string name="comment_load_more_comments_failed">加载失败，请点击重试。</string>
     <string name="loading">加载中</string>
     <string name="post_title_hint">标题</string>
-    <string name="post_text_content_hint">内容</string>
     <string name="choose_a_communities">选择一个版块</string>
     <string name="rules">规则</string>
-    <string name="post_link_hint">链接</string>
     <!-- reddit的“板块”和“子板块”是怎么翻译的，我分辨不了，reddit有“子板块”的概念吗？我全都翻译为“板块”了。 -->
     <string name="communities">版块</string>
     <string name="users">用户</string>
@@ -141,14 +128,9 @@
     <string name="bottom_sheet_post_link">链接</string>
     <string name="bottom_sheet_post_image">图片</string>
     <string name="bottom_sheet_post_video">视频</string>
-    <string name="select_from_gallery">选择一张图片</string>
-    <string name="select_again">再次选择</string>
-    <string name="error_getting_image">获取图片错误</string>
     <string name="no_camera_available">未找到可用相机应用</string>
     <string name="error_creating_temp_file">创建临时文件错误</string>
     <string name="spoiler">剧透</string>
-    <string name="no_rule">无规则</string>
-    <string name="error_loading_rules">规则加载错误，请点击重试。</string>
     <string name="search_in">搜索于</string>
     <string name="all_communities">所有版块</string>
     <string name="sort_best">精选</string>
@@ -173,10 +155,7 @@
     <string name="gif">动图</string>
     <string name="gallery">相册</string>
     <string name="search">搜索</string>
-    <string name="posting_video">视频发布中</string>
-    <string name="posting_image">图片发布中</string>
     <!-- Fuzzy -->
-    <string name="please_wait">请稍等。</string>
     <!-- Fuzzy -->
     <string name="add_account">添加账户</string>
     <string name="anonymous_account">匿名</string>
@@ -324,18 +303,10 @@
     <string name="settings_tab_username">用户名（不带 u/ 前缀）</string>
     <string name="no_developer_easter_egg">这里没有开发者选项</string>
     <string name="no_link_available">无法获取链接</string>
-    <string name="exit_when_submit">要离开吗？</string>
-    <string name="exit_when_submit_post_detail">即使您现在离开，此帖子仍会被提交。</string>
-    <string name="exit_when_edit_post_detail">如果您现在离开，此帖子或许仍会被提交。</string>
-    <string name="exit_when_edit_comment_detail">如果您现在离开，此评论或许仍会被提交。</string>
     <string name="discard">放弃编辑吗？</string>
-    <string name="discard_detail">所有草稿将不会被保存。</string>
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="no_data_received">未收到数据</string>
-    <string name="no_image_path_received">未收到图像路径</string>
-    <string name="no_video_path_received">未收到视频路径</string>
-    <string name="cannot_handle_intent">无法处理分享请求</string>
     <string name="share">分享</string>
     <string name="no_app">无可用的应用</string>
     <string name="comment_saved_success">评论已保存</string>
@@ -681,7 +652,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">下载失败：无法访问目标目录</string>
     <string name="downloading_media_failed_cannot_download_media">下载失败</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">下载失败：无法将文件保存至目标目录</string>
-    <string name="select_header_size">选择标题大小</string>
     <string name="large">大</string>
     <string name="small">小</string>
     <string name="insert_link">插入链接</string>
@@ -788,7 +758,6 @@
     <string name="read_all_messages_success">成功标记所有消息为已读</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s 已添加到聚合版块 %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">无法将 %1$s 添加到聚合版块 %2$s</string>
-    <string name="choose_a_user">选择一个用户</string>
     <string name="settings_click_to_show_media_in_gallery_layout">点击在相册布局中显示媒体</string>
     <string name="settings_hide_post_type">隐藏帖子类型</string>
     <string name="settings_hide_the_number_of_votes">隐藏投票数</string>
@@ -864,7 +833,6 @@
 \n
 \n仍然要继续吗？</string>
     <string name="reply">回复</string>
-    <string name="receive_post_reply_notifications">接收帖子回复提醒</string>
     <string name="posting_gallery">相册发布中</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">默认链接帖布局</string>
@@ -884,13 +852,6 @@
     <string name="settings_video_player_automatic_landscape_orientation">播放视频时自动切换到横屏</string>
     <string name="settings_remember_muting_option_in_post_feed">在帖子列表中记住静音</string>
     <string name="link_post_layout_auto">自动</string>
-    <string name="uploaded_images">已上传图片</string>
-    <string name="select_image">选择一张图片</string>
-    <string name="capture">拍摄</string>
-    <string name="uploading_image">正在上传</string>
-    <string name="upload_image_success">上传图片成功。再次点击图片按钮查看已上传的图片。</string>
-    <string name="get_image_bitmap_failed">无法获取图片位图</string>
-    <string name="upload_image_failed">无法上传图片</string>
     <string name="search_comments">搜索评论</string>
     <string name="settings_post_details_title">帖子详情</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">竖屏模式下分隔帖子与评论</string>
@@ -1043,7 +1004,6 @@
     <string name="block_community">屏蔽板块
 \n</string>
     <string name="replies">回复</string>
-    <string name="upload_image">上传图片</string>
     <string name="could_not_resolve_link">无法解析 URL :(</string>
     <string name="url_cannot_be_null_or_empty">URL 不能为空</string>
     <string name="sort_time_9months">9 个月</string>
@@ -1080,7 +1040,6 @@
     <string name="content_description_add_comment_filter_usage">将评论过滤器应用到某处</string>
     <string name="content_description_add_post_filter_usage">将帖子过滤器应用到某处</string>
     <string name="content_description_bottom_navigation_bar_button">底部导航栏按钮</string>
-    <string name="content_description_capture_photo">拍摄照片</string>
     <string name="content_description_close_search_panel">关闭搜索面板</string>
     <string name="content_description_comment_filter_add_user">向评论过滤器添加用户</string>
     <string name="content_description_compose_message">撰写消息</string>
@@ -1094,10 +1053,8 @@
     <string name="content_description_next_result">跳转至下一个结果</string>
     <string name="content_description_post_filter_add_user">向帖子过滤器添加用户</string>
     <string name="content_description_previous_result">跳转至上一个结果</string>
-    <string name="content_description_selected_image">已选择的图片</string>
     <string name="content_description_set_as_wallpaper">设置为壁纸</string>
     <string name="content_description_share">分享</string>
-    <string name="content_description_video_indicator">视频标识</string>
     <string name="i_understand">我已了解</string>
     <string name="moderation">管理</string>
     <string name="post_filter_usage_embedded_more_count">以及另外 %1$d 个</string>

@@ -4,11 +4,7 @@
     <string name="comment_activity_label">Kommentar senden</string>
     <string name="comment_activity_label_is_replying">Antworten</string>
     <!-- Ja wür ich auch sagen -->
-    <string name="post_text_activity_label">Text-Beitrag</string>
     <string name="community_selection_activity_label">Wähle eine Community</string>
-    <string name="post_link_activity_label">Link-Beitrag</string>
-    <string name="post_image_activity_label">Bild-Beitrag</string>
-    <string name="rules_activity_label">Regeln</string>
     <string name="search_community_activity_label">Communities</string>
     <string name="edit_post_activity_label">Beitrag bearbeiten</string>
     <string name="edit_comment_activity_label">Kommentar bearbeiten</string>
@@ -112,32 +108,23 @@
     <string name="lazy_mode_stop">Faulheitsmodus gestoppt</string>
     <string name="write_comment_hint">Deine interessanten Gedanken hier</string>
     <string name="comment_content_required">Wo bleibt dein interessanter Gedanke\?</string>
-    <string name="sending_comment">Sende</string>
     <string name="send_comment_success">Kommentar gesendet</string>
-    <string name="send_comment_failed">Konnte diesen Kommentar nicht senden</string>
     <string name="send_message_username_hint">Benutzer</string>
     <string name="send_message_content_hint">Nachricht</string>
     <string name="reply_message_failed">Konnte nicht auf diese Nachricht antworten</string>
     <string name="message_username_required">Hey, an wen möchtest du diese Nachricht senden\?</string>
     <string name="message_content_required">Du musst dem Empfänger auch was schreiben</string>
     <string name="send_message_success">Nachricht gesendet</string>
-    <string name="send_message_failed">Nachricht konnte nicht gesendet werden</string>
     <string name="select_a_community">Bitte wähle zuerst eine Community aus</string>
     <!-- Fuzzy -->
     <string name="title_required">Der Beitrag braucht einen guten Titel</string>
-    <string name="link_required">Hey, wo ist der Link\?</string>
-    <string name="posting">Poste</string>
-    <string name="post_failed">Konnte es nicht posten</string>
-    <string name="error_processing_image">Fehler beim Verarbeiten des Bildes</string>
     <string name="download_started">Herunterladen gestartet. Prüfe die Benachrichtigung bezüglich des Fortschritts.</string>
     <string name="comment_load_more_comments">Lade mehr Kommentare</string>
     <string name="comment_load_more_comments_failed">Laden fehlgeschlagen. Tippen für Neuversuch.</string>
     <string name="loading">Lade</string>
     <string name="post_title_hint">Titel</string>
-    <string name="post_text_content_hint">Inhalt</string>
     <string name="choose_a_communities">Wähle ein Subreddit</string>
     <string name="rules">Regeln</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Communities</string>
     <string name="users">Benutzer</string>
     <string name="multi_reddits">MultiCommunity</string>
@@ -145,15 +132,9 @@
     <string name="bottom_sheet_post_link">Link</string>
     <string name="bottom_sheet_post_image">Bild</string>
     <string name="bottom_sheet_post_video">Video</string>
-    <string name="select_from_gallery">Wähle ein Bild</string>
-    <string name="select_again">Erneut auswählen</string>
-    <string name="error_getting_image">Fehler beim Abruf des Bildes</string>
     <string name="no_camera_available">Keine Kamera-App verfügbar</string>
     <string name="error_creating_temp_file">Fehler beim Erstellen der temporären Datei</string>
     <string name="spoiler">Spoiler</string>
-    <string name="no_rule">Keine Regel</string>
-    <string name="error_loading_rules">Fehler beim Laden der Regeln.
-\nTippen für Neuversuch.</string>
     <string name="search_in">Suchen in</string>
     <string name="all_communities">Alle Subreddits</string>
     <string name="sort_best">Aktiv</string>
@@ -179,9 +160,6 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
     <string name="search">Suchen</string>
-    <string name="posting_video">Poste Video</string>
-    <string name="posting_image">Poste Bild</string>
-    <string name="please_wait">Bitte warten</string>
     <!-- Fuzzy -->
     <string name="add_account">Konto hinzufügen</string>
     <string name="anonymous_account">Anonym</string>
@@ -336,18 +314,10 @@
     <string name="settings_tab_username">Benutzername (ohne u/ Präfix)</string>
     <string name="no_developer_easter_egg">Es gibt hier keine Entwickleroptionen</string>
     <string name="no_link_available">Konnte den Link nicht abrufen</string>
-    <string name="exit_when_submit">Verlassen\?</string>
-    <string name="exit_when_submit_post_detail">Der Beitrag wird übermittelt, auch wenn du diese Seite verlässt.</string>
-    <string name="exit_when_edit_post_detail">Der Beitrag kann noch übermittelt werden, auch wenn du diese Seite verlässt.</string>
-    <string name="exit_when_edit_comment_detail">Der Kommentar kann noch übermittelt werden, auch wenn du diese Seite verlässt.</string>
     <string name="discard">Verwerfen\?</string>
-    <string name="discard_detail">Der gesamte Entwurf wird NICHT gespeichert.</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
     <string name="no_data_received">Keine Daten empfangen</string>
-    <string name="no_image_path_received">Kein Bildpfad empfangen</string>
-    <string name="no_video_path_received">Kein Videopfad empfangen</string>
-    <string name="cannot_handle_intent">Konnte Anforderung zum Teilen nicht verarbeiten</string>
     <string name="share">Teilen</string>
     <string name="no_app">Keine App verfügbar</string>
     <string name="comment_saved_success">Kommentar gespeichert</string>
@@ -683,7 +653,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Herunterladen fehlgeschlagen: Kann nicht auf Downloadpfad zugreifen</string>
     <string name="downloading_media_failed_cannot_download_media">Herunterladen fehlgeschlagen</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Herunterladen fehlgeschlagen: Kann die Datei nicht im Zielverzeichnis speichern</string>
-    <string name="select_header_size">Größe für den Header auswählen</string>
     <string name="large">Groß</string>
     <string name="small">Klein</string>
     <string name="insert_link">Link einfügen</string>
@@ -791,7 +760,6 @@
     <string name="read_all_messages_success">Alle Nachrichten erfolgreich als gelesen markiert</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s wurde zu Multicommunity %2$s hinzugefügt</string>
     <string name="add_community_or_user_to_multireddit_failed">Konnte %1$s nicht zu Multicommunity %2$s hinzufügen</string>
-    <string name="choose_a_user">Wähle einen Benutzer</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Antippen, um die Medien in der Galerie-Ansicht anzuzeigen</string>
     <string name="settings_hide_post_type">Beitragsart verstecken</string>
     <string name="settings_hide_the_number_of_votes">Anzahl der Abstimmungen verstecken</string>
@@ -867,7 +835,6 @@
 \n
 \nMöchtest du trotzdem fortfahren\?</string>
     <string name="reply">Antworten</string>
-    <string name="receive_post_reply_notifications">Benachrichtigungen für Antworten auf Beiträge empfangen</string>
     <string name="posting_gallery">Posts Galerie</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Standard Link Beitragslayout</string>
@@ -888,13 +855,6 @@
     <string name="settings_video_player_automatic_landscape_orientation">Automatisch zum Querformat im Videospieler wechseln</string>
     <string name="settings_remember_muting_option_in_post_feed">Stummschalt-Option im Beitragsfeed merken</string>
     <string name="link_post_layout_auto">Automatisch</string>
-    <string name="uploaded_images">Hochgeladene Bilder</string>
-    <string name="select_image">Ein Bild auswählen</string>
-    <string name="capture">Aufnehmen</string>
-    <string name="uploading_image">Wird hochgeladen</string>
-    <string name="upload_image_success">Bild erfolgreich hochgeladen. Klicken Sie nochmal auf Bilder um hochgeladene Bilder zu sehen.</string>
-    <string name="get_image_bitmap_failed">Konnte das Bitmap des Bildes nicht herunterladen</string>
-    <string name="upload_image_failed">Das Bild konnte nicht hochgeladen werden</string>
     <string name="search_comments">Kommentare durchsuchen</string>
     <!-- Fuzzy -->
     <string name="settings_post_details_title">Post Informationen</string>
@@ -1015,7 +975,6 @@
     <string name="sort_time_6months">6 Monate</string>
     <string name="sort_time_9months">9 Monate</string>
     <string name="could_not_resolve_link">URL konnte nicht aufgelöst werden :(</string>
-    <string name="upload_image">Bild hochladen</string>
     <string name="mentions">Erwähnungen</string>
     <string name="replies">Antworten</string>
     <string name="block_community">Community Blockieren

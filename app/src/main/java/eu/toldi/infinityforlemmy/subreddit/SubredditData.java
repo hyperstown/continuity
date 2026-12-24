@@ -85,6 +85,9 @@ public class SubredditData implements Parcelable {
     private List<BasicUserInfo> moderators = new ArrayList<>();
 
     @Ignore
+    private final List<Integer> languages = new ArrayList<>();
+
+    @Ignore
     private CommunitySubscription.State subscription;
 
     protected SubredditData(Parcel in) {
@@ -109,6 +112,7 @@ public class SubredditData implements Parcelable {
         isSelected = in.readByte() != 0;
         communityStats = in.readParcelable(CommunityStats.class.getClassLoader());
         in.readTypedList(moderators, BasicUserInfo.CREATOR);
+        in.readList(languages, Integer.class.getClassLoader());
         subscription = (CommunitySubscription.State) in.readSerializable();
     }
 
@@ -135,6 +139,7 @@ public class SubredditData implements Parcelable {
         dest.writeByte((byte) (isSelected ? 1 : 0));
         dest.writeParcelable(communityStats, flags);
         dest.writeTypedList(moderators);
+        dest.writeList(languages);
         dest.writeSerializable(subscription);
     }
 
@@ -402,5 +407,10 @@ public class SubredditData implements Parcelable {
 
     public void addModerator(BasicUserInfo moderator) {
         moderators.add(moderator);
+    }
+
+    /** The instance's numbers for the languages that posts can have there. Empty if the instance did not say. */
+    public List<Integer> getLanguages() {
+        return languages;
     }
 }

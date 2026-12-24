@@ -136,6 +136,16 @@ def tap_title(phone, title, hidden):
 
 
 def tap_button(phone, name):
+    """Taps a button of the formatting bar, which is wider than the screen."""
+    for _ in range(4):
+        found = phone.nodes()
+        if any(node.get("content-desc") == name for node in found):
+            break
+        bar = next(node for node in found if node.get("resource-id") == phone.app + ":id/formatting_scroller")
+        left, top, right, bottom = bounds(bar)
+        y = str((top + bottom) // 2)
+        phone.adb("shell", "input", "swipe", str(right - 40), y, str(left + 40), y, "400")
+        time.sleep(1)
     # A view's click runs after the tap's events, so text typed straight away could arrive first.
     phone.element(name, tap=True)
     time.sleep(1)
@@ -171,7 +181,7 @@ def hide_keyboard(phone):
 
 
 def edit_text(phone):
-    node = next(n for n in phone.nodes() if n.get("resource-id") == phone.app + ":id/comment_comment_edit_text")
+    node = next(n for n in phone.nodes() if n.get("resource-id") == phone.app + ":id/text")
     return node.get("text", "")
 
 
@@ -214,8 +224,9 @@ def check_toolbar(phone):
     for attempt in range(3):
         swipe(phone, up=False)
     phone.element("action_comment_view_post_detail_fragment", tap=True)
-    phone.await_activity("CommentActivity")
-    tap_button(phone, "comment_comment_edit_text")
+    phone.await_activity("ComposeCommentActivity")
+    phone.element("text", tap=True)
+    time.sleep(1)
     hide_keyboard(phone)
     tap_button(phone, "Superscript")
     phone.adb("shell", "input", "text", "2")
@@ -226,10 +237,9 @@ def check_toolbar(phone):
     phone.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
     time.sleep(1)
     require(edit_text(phone) == "^2^~x~", f"Superscript and subscript should use Lemmy's markers: {edit_text(phone)!r}")
-    bar = next(n for n in phone.nodes() if n.get("resource-id") == phone.app + ":id/comment_markdown_bottom_bar_recycler_view")
-    left, top, right, bottom = map(int, re.findall(r"\d+", bar.get("bounds")))
-    phone.adb("shell", "input", "swipe", str(right - 40), str((top + bottom) // 2), str(left + 40), str((top + bottom) // 2), "400")
-    time.sleep(1)
+    phone.element("text", tap=True)
+    phone.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+    hide_keyboard(phone)
     tap_button(phone, "Spoiler")
     phone.adb("shell", "input", "text", "secret")
     time.sleep(1)
@@ -237,12 +247,12 @@ def check_toolbar(phone):
     require(edit_text(phone) == expected, f"The spoiler button should write a Lemmy spoiler block: {edit_text(phone)!r}")
     if SHOTS:
         # With the keyboard up, the toolbar and the text must stay above it.
-        phone.element("comment_comment_edit_text", tap=True)
+        phone.element("text", tap=True)
         time.sleep(2)
         shot(phone, "composer-keyboard")
         hide_keyboard(phone)
-    tap_button(phone, "action_preview_comment_activity")
-    phone.await_activity("FullMarkdownActivity")
+    phone.element("action_preview", tap=True)
+    phone.await_activity("MarkdownActivity")
     shown = "\n".join(texts(phone))
     require("▶ Spoiler" in shown and "secret" not in shown, f"The preview should hide the spoiler: {shown!r}")
     tap_title(phone, "▶ Spoiler", "secret")
@@ -290,7 +300,7 @@ def check_table_screens(phone):
     phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(TABLE_POST))
     find_text(phone, "All episodes")
     phone.element("action_comment_view_post_detail_fragment", tap=True)
-    phone.await_activity("CommentActivity")
+    phone.await_activity("ComposeCommentActivity")
     time.sleep(2)
     table_cell(phone, "Episode")
     shot(phone, "table-reply")
@@ -302,14 +312,14 @@ def check_table_screens(phone):
     find_text(phone, "Sidebar table")
     table_cell(phone, "Episode")
     shot(phone, "table-sidebar")
-    phone.start("PostTextActivity")
-    phone.element("post_text_content_edit_text_post_text_activity", tap=True)
+    phone.start("ComposePostActivity")
+    phone.element("text", tap=True)
     for line in ("A1|B1", "-|-", "C1|D1"):
         phone.adb("shell", "input", "text", f"'{line}'")
         phone.adb("shell", "input", "keyevent", "66")
     hide_keyboard(phone)
-    phone.element("action_preview_post_text_activity", tap=True)
-    phone.await_activity("FullMarkdownActivity")
+    phone.element("action_preview", tap=True)
+    phone.await_activity("MarkdownActivity")
     table_cell(phone, "C1")
     shot(phone, "table-preview")
 

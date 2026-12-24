@@ -251,9 +251,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
             editProfile.launch(new Intent(this, AccountSettingsActivity.class));
         } else if (itemId == R.id.action_send_private_message) {
             if (requireAccount()) {
-                startActivity(new Intent(this, SendPrivateMessageActivity.class)
-                        .putExtra(SendPrivateMessageActivity.EXTRA_RECIPIENT_HANDLE, fullName)
-                        .putExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, mAccountName));
+                startActivity(ComposeMessageActivity.create(this, fullName));
             }
         } else if (itemId == R.id.action_block_user) {
             if (requireAccount()) {

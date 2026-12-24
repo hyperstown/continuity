@@ -3,11 +3,7 @@
     <string name="login_activity_label">Войти</string>
     <string name="comment_activity_label">Отправить комментарий</string>
     <string name="comment_activity_label_is_replying">Ответить</string>
-    <string name="post_text_activity_label">Текстовый пост</string>
     <string name="community_selection_activity_label">Выберите сообщество</string>
-    <string name="post_link_activity_label">Пост со ссылкой</string>
-    <string name="post_image_activity_label">Пост с изображением</string>
-    <string name="rules_activity_label">Правила</string>
     <string name="search_community_activity_label">Сообщества</string>
     <string name="edit_post_activity_label">Изменить пост</string>
     <string name="edit_comment_activity_label">Изменить комментарий</string>
@@ -114,32 +110,23 @@
     <string name="lazy_mode_stop">Ленивый режим остановлен</string>
     <string name="write_comment_hint">Ваши интересные мысли здесь</string>
     <string name="comment_content_required">А где ваши интересные размышления\?</string>
-    <string name="sending_comment">Отправка</string>
     <string name="send_comment_success">Комментарий отправлен</string>
-    <string name="send_comment_failed">Невозможно отправить данный комментарий</string>
     <string name="send_message_username_hint">Пользователь</string>
     <string name="send_message_content_hint">Сообщение</string>
     <string name="reply_message_failed">Невозможно ответить на это сообщение</string>
     <string name="message_username_required">А кому вы хотите отправить это сообщение\?</string>
     <string name="message_content_required">Вам нужно что-то сказать получателю</string>
     <string name="send_message_success">Сообщение отправлено</string>
-    <string name="send_message_failed">Невозможно отправить это сообщение</string>
     <string name="select_a_community">Пожалуйста, сначала выберите сообщество</string>
     <!-- Fuzzy -->
     <string name="title_required">Требуется заголовок поста</string>
-    <string name="link_required">А где ссылка\?</string>
-    <string name="posting">Публикация</string>
-    <string name="post_failed">Невозможно опубликовать пост</string>
-    <string name="error_processing_image">Ошибка при обработке изображения</string>
     <string name="download_started">Загрузка началась. Проверьте уведомления для отслеживания прогресса.</string>
     <string name="comment_load_more_comments">Загрузить больше комментариев</string>
     <string name="comment_load_more_comments_failed">Загрузка не удалась. Нажмите для повторной загрузки.</string>
     <string name="loading">Загрузка</string>
     <string name="post_title_hint">Заголовок</string>
-    <string name="post_text_content_hint">Контент</string>
     <string name="choose_a_communities">Выбрать сообщество</string>
     <string name="rules">Правила</string>
-    <string name="post_link_hint">Ссылка</string>
     <string name="communities">Сообщества</string>
     <string name="users">Пользователи</string>
     <string name="multi_reddits">МультиСообщества</string>
@@ -147,15 +134,9 @@
     <string name="bottom_sheet_post_link">Ссылка</string>
     <string name="bottom_sheet_post_image">Изображение</string>
     <string name="bottom_sheet_post_video">Видео</string>
-    <string name="select_from_gallery">Выберите изображение</string>
-    <string name="select_again">Выбрать снова</string>
-    <string name="error_getting_image">Невозможно получить изображение</string>
     <string name="no_camera_available">Нет доступных приложений камеры</string>
     <string name="error_creating_temp_file">Невозможно создать временный файл</string>
     <string name="spoiler">Спойлер</string>
-    <string name="no_rule">Правил нет</string>
-    <string name="error_loading_rules">Ошибка загрузки правил.
-\nНажмите, чтобы перезагрузить.</string>
     <string name="search_in">Искать в</string>
     <string name="all_communities">Все сообщества</string>
     <string name="sort_best">Активное</string>
@@ -180,10 +161,7 @@
     <string name="gif">GIF</string>
     <string name="gallery">ГАЛЕРЕЯ</string>
     <string name="search">Поиск</string>
-    <string name="posting_video">Видео публикуется</string>
-    <string name="posting_image">Изображение публикуется</string>
     <!-- Fuzzy -->
-    <string name="please_wait">Пожалуйста, подождите</string>
     <!-- Fuzzy -->
     <string name="add_account">Добавить аккаунт</string>
     <string name="anonymous_account">Аноним</string>
@@ -326,18 +304,10 @@
     <string name="settings_tab_username">Имя пользователя (без префикса u/)</string>
     <string name="no_developer_easter_egg">Здесь нет настроек для разработчика</string>
     <string name="no_link_available">Не могу получить ссылку</string>
-    <string name="exit_when_submit">Выйти\?</string>
-    <string name="exit_when_submit_post_detail">Пост всё равно будет отправлен, даже если вы уйдёте отсюда.</string>
-    <string name="exit_when_edit_post_detail">Пост может быть отправлен, даже если вы уйдёте отсюда.</string>
-    <string name="exit_when_edit_comment_detail">Комментарий всё ещё может быть отправлен, даже если вы уйдёте отсюда.</string>
     <string name="discard">Удалить\?</string>
-    <string name="discard_detail">Все черновики НЕ будут сохранены.</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
     <string name="no_data_received">Данные не получены</string>
-    <string name="no_image_path_received">Путь к изображению не получен</string>
-    <string name="no_video_path_received">Путь к видео не получен</string>
-    <string name="cannot_handle_intent">Невозможно обработать запрос «Поделиться»</string>
     <string name="share">Поделиться</string>
     <string name="no_app">Приложение недоступно</string>
     <string name="comment_saved_success">Комментарий сохранён</string>
@@ -656,7 +626,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Ошибка при скачивании: невозможно получить доступ к папке</string>
     <string name="downloading_media_failed_cannot_download_media">Ошибка при скачивании</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Ошибка при скачивании: невозможно сохранить файл в целевую папку</string>
-    <string name="select_header_size">Выбрать размер заголовка</string>
     <string name="large">Крупный</string>
     <string name="small">Мелкий</string>
     <string name="insert_link">Вставить ссылку</string>
@@ -758,7 +727,6 @@
     <string name="read_all_messages_success">Все сообщения успешно прочтены</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s добавлен в мультисообщество %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Невозможно добавить %1$s в мультисообщество %2$s</string>
-    <string name="choose_a_user">Выберите пользователя</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Открывать мультимедиа нажатием в режиме галереи</string>
     <string name="settings_hide_post_type">Скрыть тип поста</string>
     <string name="settings_hide_the_number_of_votes">Скрыть количество голосов</string>
@@ -832,7 +800,6 @@
 \n
 \nВсё ещё хотите включить его\?</string>
     <string name="reply">Ответ</string>
-    <string name="receive_post_reply_notifications">Получать уведомления об ответах на пост</string>
     <string name="posting_gallery">Галерея постов</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Вид поста со ссылками по умолчанию</string>
@@ -852,13 +819,6 @@
     <string name="settings_video_player_automatic_landscape_orientation">Автоматически переключаться на альбомную ориентацию в видеопроигрывателе</string>
     <string name="settings_remember_muting_option_in_post_feed">Запоминать отключение звука в ленте постов</string>
     <string name="link_post_layout_auto">Автовыбор</string>
-    <string name="uploaded_images">Загруженные изображения</string>
-    <string name="select_image">Выберите изображение</string>
-    <string name="capture">Захват</string>
-    <string name="uploading_image">Загрузка</string>
-    <string name="upload_image_success">Изображение успешно загружено. Нажмите кнопку «Изображение» ещё раз, чтобы просмотреть загруженные изображения.</string>
-    <string name="get_image_bitmap_failed">Невозможно получить растровое изображение</string>
-    <string name="upload_image_failed">Невозможно загрузить изображение</string>
     <string name="search_comments">Поиск комментариев</string>
     <string name="settings_post_details_title">Детали поста</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Разделять пост и комментарии в портретном режиме</string>
@@ -972,7 +932,6 @@
     <string name="sort_time_9months">9 месяцев</string>
     <string name="anonymous_account_instance">Сервер для анонимного аккаунта</string>
     <string name="could_not_resolve_link">Не удалось подключиться к серверу :(</string>
-    <string name="upload_image">Загрузить излбражение</string>
     <string name="mentions">Упоминания</string>
     <string name="replies">Ответы</string>
     <string name="username_cannot_be_empty">Поле логина не может быть пустым.</string>

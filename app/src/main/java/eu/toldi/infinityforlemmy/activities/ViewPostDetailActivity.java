@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.activities;
 
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -71,7 +70,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
     /** The number of the list that the post was opened from. */
     public static final String EXTRA_POST_FRAGMENT_ID = "EPFI";
-    public static final int EDIT_COMMENT_REQUEST_CODE = 3;
 
     /** With so few posts left, the next ones are loaded. */
     private static final int LOAD_MORE_BEFORE_END = 5;
@@ -456,21 +454,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
             new SaveComment().saveThing(mRetrofit.getRetrofit(), accessToken, comment.getId(), listener);
         } else {
             new SaveComment().unsaveThing(mRetrofit.getRetrofit(), accessToken, comment.getId(), listener);
-        }
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        ViewPostDetailFragment page = getPage();
-        if (page == null || data == null || resultCode != RESULT_OK) {
-            return;
-        }
-        if (requestCode == EDIT_COMMENT_REQUEST_CODE) {
-            page.editComment(data.getStringExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_CONTENT),
-                    data.getIntExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_POSITION, 0));
-        } else if (requestCode == CommentActivity.WRITE_COMMENT_REQUEST_CODE) {
-            page.onActivityResult(requestCode, resultCode, data);
         }
     }
 

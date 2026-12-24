@@ -24,7 +24,7 @@ public final class FakePreferences implements SharedPreferences, SharedPreferenc
         return this;
     }
 
-    @Override public Map<String, ?> getAll() { return values; }
+    @Override public Map<String, ?> getAll() { return new HashMap<>(values); }
     @Override public String getString(String key, String otherwise) { return get(key, otherwise); }
     @Override public Set<String> getStringSet(String key, Set<String> otherwise) { return get(key, otherwise); }
     @Override public int getInt(String key, int otherwise) { return get(key, otherwise); }

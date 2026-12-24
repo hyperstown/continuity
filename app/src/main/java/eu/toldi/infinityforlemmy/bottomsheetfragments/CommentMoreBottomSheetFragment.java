@@ -27,9 +27,8 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
-import eu.toldi.infinityforlemmy.activities.CommentActivity;
 import eu.toldi.infinityforlemmy.activities.CommentFilterPreferenceActivity;
-import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
+import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.comment.Comment;
@@ -126,15 +125,7 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
             } else {
                 editTextView.setVisibility(View.VISIBLE);
                 editTextView.setOnClickListener(view -> {
-                    Intent intent = new Intent(activity, EditCommentActivity.class);
-                    intent.putExtra(EditCommentActivity.EXTRA_FULLNAME, comment.getId());
-                    intent.putExtra(EditCommentActivity.EXTRA_CONTENT, comment.getCommentMarkdown());
-                    intent.putExtra(EditCommentActivity.EXTRA_POSITION, bundle.getInt(EXTRA_POSITION));
-                    if (activity instanceof ViewPostDetailActivity) {
-                        activity.startActivityForResult(intent, ViewPostDetailActivity.EDIT_COMMENT_REQUEST_CODE);
-                    } else {
-                        activity.startActivity(intent);
-                    }
+                    activity.startActivity(ComposeCommentActivity.edit(activity, comment));
                     dismiss();
                 });
                 deleteTextView.setOnClickListener(view -> {
@@ -159,18 +150,7 @@ public class CommentMoreBottomSheetFragment extends LandscapeExpandedRoundedBott
                 saveTextView.setText(R.string.save_comment);
             }
             replyTextView.setOnClickListener(view -> {
-                Intent intent = new Intent(activity, CommentActivity.class);
-                intent.putExtra(CommentActivity.EXTRA_PARENT_DEPTH_KEY, comment.getDepth() + 1);
-                intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY, comment.getCommentMarkdown());
-                intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_KEY, comment.getCommentRawText());
-                intent.putExtra(CommentActivity.EXTRA_TARGET_PERMALINK, comment.getPermalink());
-                intent.putExtra(CommentActivity.EXTRA_POST_ID_KEY, comment.getPostId());
-                intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_ID_KEY, comment.getId());
-                intent.putExtra(CommentActivity.EXTRA_IS_REPLYING_KEY, true);
-
-                intent.putExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, bundle.getInt(EXTRA_POSITION));
-                activity.startActivityForResult(intent, CommentActivity.WRITE_COMMENT_REQUEST_CODE);
-
+                activity.startActivity(ComposeCommentActivity.reply(activity, comment));
                 dismiss();
             });
 

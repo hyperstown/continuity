@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exercise the Android media composer, Markdown attachment picker and theme settings."""
+"""Check that videos and pictures can be chosen with the device's own file picker, and the theme settings."""
 
 from email.parser import BytesParser
 from email.policy import default
@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import struct
 import tempfile
+import time
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 import zlib
@@ -94,7 +95,9 @@ def check_theme(phone):
         return entry.text if entry is not None else "2"
 
     start = selection()
-    labels = {"0": "Light Theme", "1": "Dark Theme", "2": "Set by Battery Saver"}
+    # Android has a dark theme of its own since version 10.
+    has_dark_theme = int(phone.adb("shell", "getprop", "ro.build.version.sdk")) >= 29
+    labels = {"0": "Light Theme", "1": "Dark Theme", "2": "Device Default" if has_dark_theme else "Set by Battery Saver"}
     for mode in ("1", "0", start):
         phone.element("Theme", tap=True, resource_id="android:id/title")
         phone.element(labels[mode], tap=True)
@@ -106,33 +109,33 @@ def check_theme(phone):
     print("Light and dark theme changes passed.", flush=True)
 
 
-def check_composers(phone, fixture, video, image):
-    folder = f"Android/data/{phone.app}/files/continuity-test"
-    phone.adb("shell", "mkdir", "-p", "/sdcard/" + folder)
-    phone.adb("push", str(video), f"/sdcard/{folder}/sample.webm")
-    uri = f"content://{phone.app}.provider/external_app_storage/{folder}/sample.webm"
-    phone.start("PostImageActivity", "-d", uri, "--es", "ESN", "sample")
-    phone.element("sample")
-    phone.enter("post_title_edit_text_post_image_activity", "SampleVideo")
-    phone.element("action_send_post_image_activity", tap=True)
-    phone.await_activity("ViewPostDetailActivity")
-    phone.element("SampleVideo")
-    if ("upload", "video/webm") not in fixture.events or ("publish", "video") not in fixture.events:
-        raise AssertionError("The uploaded bytes and created video post must both match")
-    print("Video upload and publication passed.", flush=True)
+def add_file(phone, path, name):
+    """Puts a file onto the device, as its newest one."""
+    phone.adb("push", str(path), f"/sdcard/Download/{name}")
+    phone.adb("shell", "touch", f"/sdcard/Download/{name}")
+    phone.adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", f"file:///sdcard/Download/{name}")
 
-    device_path = "/sdcard/Download/" + IMAGE_NAME
-    phone.adb("push", str(image), device_path)
-    phone.adb("shell", "am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", "file://" + device_path)
-    phone.start("CommentActivity", "--ei", "EPIK", "21")
-    phone.element("Upload an image", tap=True)
-    phone.element("upload_button_uploaded_images_bottom_sheet_fragment", tap=True)
-    # With a single provider Android can briefly show the chooser, then open Documents itself.
-    try:
-        phone.await_activity("DocumentsActivity", timeout=5)
-    except AssertionError:
-        phone.element("Documents", tap=True)
-        phone.await_activity("DocumentsActivity")
+
+def pick_file(phone, name, kind):
+    """Chooses the newest file of a kind, "Photo" or "Video", with whatever this version of Android opens for that."""
+    deadline = time.monotonic() + 60
+    while True:
+        found = phone.nodes()
+        packages = {node.get("package") for node in found}
+        # Newer versions have a picker for photos and videos, the others show all documents.
+        if photos := [node for node in found if node.get("content-desc", "").startswith(kind + " taken")]:
+            phone.tap(photos[0])
+            if kind == "Photo":
+                phone.element("Add (1)", tap=True)
+            return
+        if "com.android.documentsui" in packages or "com.google.android.documentsui" in packages:
+            break
+        # With a single provider Android can briefly show the chooser, then open Documents itself.
+        if documents := [node for node in found if node.get("text") == "Documents"]:
+            phone.tap(documents[0])
+        if time.monotonic() > deadline:
+            raise AssertionError(f"No file picker opened: {packages} {phone.texts()}")
+        time.sleep(1)
     # Android 6 omits image filenames from the accessibility tree in grid mode.
     phone.element("More options", tap=True)
     try:
@@ -140,13 +143,40 @@ def check_composers(phone, fixture, video, image):
     except AssertionError:
         phone.element("Grid view")
         phone.adb("shell", "input", "keyevent", "4")
-    phone.element(IMAGE_NAME, tap=True)
-    markdown = f"![{Path(IMAGE_NAME).stem}](<{fixture.origin}/pictrs/image/attachment.png>)"
+    phone.element(name, tap=True)
+
+
+def check_composers(phone, fixture, video, image):
+    add_file(phone, video, "Continuity-clip.webm")
+    form = json.dumps({"community": f"sample@127.0.0.1:{GUEST_PORT}"})
+    phone.start("ComposePostActivity", "--es", "form", f"'{form}'")
+    phone.element("Add a picture or video", tap=True)
+    phone.element("Choose a Picture or Video", tap=True)
+    pick_file(phone, "Continuity-clip.webm", "Video")
+    phone.element(fixture.origin + "/pictrs/image/sample.webm")
+    phone.enter("title", "SampleVideo")
+    phone.element("action_send", tap=True)
+    phone.await_activity("ViewPostDetailActivity")
+    phone.element("SampleVideo")
+    if ("upload", "video/webm") not in fixture.events or ("publish", "video") not in fixture.events:
+        raise AssertionError("The uploaded bytes and created video post must both match")
+    print("Video upload and publication passed.", flush=True)
+
+    add_file(phone, image, IMAGE_NAME)
+    phone.start("ComposeCommentActivity", "--ei", "post", "21", "--es", "permalink", f"{fixture.origin}/post/21")
+    phone.element("Picture", tap=True)
+    phone.element("Choose Pictures", tap=True)
+    pick_file(phone, IMAGE_NAME, "Photo")
+    markdown = f"![]({fixture.origin}/pictrs/image/attachment.png)"
     phone.element(markdown)
-    phone.element("action_send_comment_activity", tap=True)
-    phone.await_activity("CommentActivity", active=False)
-    if ("upload", "image/png") not in fixture.events or ("publish", "comment", markdown) not in fixture.events:
-        raise AssertionError("The selected image and its Markdown comment must both reach the instance")
+    # The same picture again does not need another upload.
+    phone.element("Picture", tap=True)
+    phone.element("Uploaded Picture 1", tap=True)
+    phone.element(f"{markdown}\n{markdown}")
+    phone.element("action_send", tap=True)
+    phone.await_activity("ComposeCommentActivity", active=False)
+    if fixture.events.count(("upload", "image/png")) != 1 or ("publish", "comment", f"{markdown}\n{markdown}") not in fixture.events:
+        raise AssertionError(f"The selected image and its Markdown comment must both reach the instance: {fixture.events}")
     print("Comment image attachment and submission passed.", flush=True)
 
 
@@ -162,6 +192,7 @@ def main():
             image.write_bytes(png_sample())
             with serve_fixture(phone, InboxFixture(GUEST_PORT, MediaHandler), GUEST_PORT) as fixture:
                 fixture.assets = {"video/webm": args.video.read_bytes(), "image/png": image.read_bytes()}
+                phone.clear_data()
                 phone.sign_in("tester", fixture.origin)
                 check_theme(phone)
                 check_composers(phone, fixture, args.video, image)

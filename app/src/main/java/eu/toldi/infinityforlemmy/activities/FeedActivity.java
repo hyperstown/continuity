@@ -36,7 +36,6 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.PostTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.GoToDialog;
@@ -57,7 +56,7 @@ import eu.toldi.infinityforlemmy.utils.Utils;
  * bar with more buttons. This class knows what the buttons do, its subclasses know which lists there are.
  */
 public abstract class FeedActivity extends BaseActivity implements ActivityToolbarInterface, FeedActionListener,
-        PostTypeBottomSheetFragment.PostTypeSelectionCallback, RecyclerViewContentScrollingInterface {
+        RecyclerViewContentScrollingInterface {
 
     /** Makes the page at a position. */
     protected interface PageFactory {
@@ -377,7 +376,7 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
                 startActivity(AccountListActivity.intent(this, PostFeed.HIDDEN));
                 break;
             case SUBMIT:
-                new PostTypeBottomSheetFragment().show(getSupportFragmentManager(), null);
+                startActivity(ComposePostActivity.create(this, getCommunityForNewPosts()));
                 break;
             case SEARCH:
                 startActivity(getSearchIntent());
@@ -420,17 +419,6 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
                 }
                 break;
         }
-    }
-
-    @Override
-    public void postTypeSelected(int postType) {
-        Intent intent = new Intent(this, postType == PostTypeBottomSheetFragment.TYPE_TEXT ? PostTextActivity.class
-                : postType == PostTypeBottomSheetFragment.TYPE_LINK ? PostLinkActivity.class : PostImageActivity.class);
-        String community = getCommunityForNewPosts();
-        if (community != null) {
-            intent.putExtra(PostTextActivity.EXTRA_SUBREDDIT_NAME, community);
-        }
-        startActivity(intent);
     }
 
     // Events

@@ -1,14 +1,10 @@
 package eu.toldi.infinityforlemmy.fragments;
 
-import static eu.toldi.infinityforlemmy.activities.CommentActivity.RETURN_EXTRA_COMMENT_DATA_KEY;
-import static eu.toldi.infinityforlemmy.activities.CommentActivity.WRITE_COMMENT_REQUEST_CODE;
 import static eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo.INDEX_UNSET;
 import static eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo.TIME_UNSET;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -66,7 +62,7 @@ import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
-import eu.toldi.infinityforlemmy.activities.CommentActivity;
+import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.CommentsRecyclerViewAdapter;
@@ -85,6 +81,8 @@ import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
+import eu.toldi.infinityforlemmy.events.CommentChangedEvent;
+import eu.toldi.infinityforlemmy.events.CommentSentEvent;
 import eu.toldi.infinityforlemmy.events.PostChangedEvent;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
 import eu.toldi.infinityforlemmy.post.FetchPost;
@@ -588,8 +586,10 @@ public class ViewPostDetailFragment extends Fragment implements SortTypeSelectio
         return icon;
     }
 
-    public void onCommentSubmitted(@Nullable Comment comment, int parentPosition) {
-        if (comment == null) {
+    @Subscribe
+    public void onCommentSent(CommentSentEvent event) {
+        Comment comment = event.comment;
+        if (mPost == null || mPost.getId() != comment.getPostId()) {
             return;
         }
         if (mCommentsAdapter != null) {
@@ -597,15 +597,19 @@ public class ViewPostDetailFragment extends Fragment implements SortTypeSelectio
             if (parentId == null || parentId == 0) {
                 mCommentsAdapter.addComment(comment);
             } else {
-                mCommentsAdapter.addChildComment(comment, parentId, parentPosition);
+                mCommentsAdapter.addChildComment(comment, parentId, -1);
             }
         }
-        mActions.countComment(mPost);
+        if (!event.isCounted) {
+            event.isCounted = true;
+            mActions.countComment(mPost);
+        }
     }
 
-    public void editComment(String commentContentMarkdown, int position) {
+    @Subscribe
+    public void onCommentChanged(CommentChangedEvent event) {
         if (mCommentsAdapter != null) {
-            mCommentsAdapter.editComment(commentContentMarkdown, position);
+            mCommentsAdapter.updateComment(event.comment);
         }
     }
 
@@ -767,40 +771,14 @@ public class ViewPostDetailFragment extends Fragment implements SortTypeSelectio
         return false;
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        if (requestCode == WRITE_COMMENT_REQUEST_CODE) {
-            if (data != null && resultCode == Activity.RESULT_OK) {
-                if (data.getBooleanExtra(CommentActivity.RETURN_REFRESH_THREAD, false)) {
-                    refresh(true, true);
-                } else if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
-                    Comment comment = data.getParcelableExtra(RETURN_EXTRA_COMMENT_DATA_KEY);
-                    onCommentSubmitted(comment, data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1));
-                } else {
-                    Toast.makeText(activity, R.string.send_comment_failed, Toast.LENGTH_SHORT).show();
-                }
-            }
-        }
-    }
-
     private void writeComment() {
         if (mPost == null) {
             return;
         }
         if (mPost.isLocked()) {
             showMessage(R.string.locked_post_comment_unavailable);
-        } else if (mAccessToken == null) {
-            showMessage(R.string.login_first);
         } else {
-            Intent intent = new Intent(activity, CommentActivity.class);
-            intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_TITLE_KEY, mPost.getTitle());
-            intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY, mPost.getSelfText());
-            intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_KEY, mPost.getSelfTextPlain());
-            intent.putExtra(CommentActivity.EXTRA_TARGET_PERMALINK, mPost.getPermalink());
-            intent.putExtra(CommentActivity.EXTRA_POST_ID_KEY, mPost.getId());
-            intent.putExtra(CommentActivity.EXTRA_PARENT_DEPTH_KEY, 0);
-            intent.putExtra(CommentActivity.EXTRA_IS_REPLYING_KEY, false);
-            startActivityForResult(intent, WRITE_COMMENT_REQUEST_CODE);
+            startActivity(ComposeCommentActivity.comment(activity, mPost));
         }
     }
 
@@ -987,10 +965,10 @@ public class ViewPostDetailFragment extends Fragment implements SortTypeSelectio
 
     /**
      * With sensitive content turned off, an NSFW post opened directly, from a link or a notification, shows a warning
-     * instead of its content, and leaving is the only choice.
+     * instead of its content, and leaving is the only choice. Its own author knows what is in it.
      */
     private boolean showSensitiveWarning() {
-        if (mPost != null && mPost.isNSFW()
+        if (mPost != null && mPost.isNSFW() && !mActions.isOwn(mPost)
                 && !SharedPreferencesUtils.isNsfwAllowed(mSharedPreferences, mNsfwAndSpoilerSharedPreferences, mAccountName)) {
             new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
                     .setTitle(R.string.warning)
@@ -1238,7 +1216,8 @@ public class ViewPostDetailFragment extends Fragment implements SortTypeSelectio
         if (mPost == null || mPost.getId() != event.post.getId()) {
             return;
         }
-        int newComments = mPost.getNewComments();
+        // The screen goes on telling how many were new when it was opened. In a post that never was before, all are.
+        int newComments = mPost.getNewComments() == mPost.getNComments() ? event.post.getNComments() : mPost.getNewComments();
         mPost.update(event.post);
         mPost.setNewComments(newComments);
         if (mPostAdapter != null) {

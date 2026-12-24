@@ -53,7 +53,7 @@ def check_profile(phone, fixture):
 
 def check_picking(phone, fixture):
     """The post has to go to the picked community, though a local one has a similar name."""
-    phone.start("PostTextActivity")
+    phone.start("ComposePostActivity")
     phone.element("Choose a community", tap=True)
     phone.await_text("Linux lovers")
     phone.element("Linux lovers", tap=True)

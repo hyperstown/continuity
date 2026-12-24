@@ -3,11 +3,7 @@
     <string name="login_activity_label">Se connecter</string>
     <string name="comment_activity_label">Envoyer le commentaire</string>
     <string name="comment_activity_label_is_replying">Répondre</string>
-    <string name="post_text_activity_label">Publier du texte</string>
     <string name="community_selection_activity_label">Sélectionner une communauté</string>
-    <string name="post_link_activity_label">Publier un lien</string>
-    <string name="post_image_activity_label">Publier une image</string>
-    <string name="rules_activity_label">Règles</string>
     <!-- Everyone in france uses the english word for subreddits -->
     <string name="search_community_activity_label">Communautés</string>
     <string name="edit_post_activity_label">Modifier la publication</string>
@@ -119,32 +115,23 @@
     <string name="lazy_mode_stop">Mode automatique interrompu</string>
     <string name="write_comment_hint">Partagez vos réflexions intéressantes</string>
     <string name="comment_content_required">Où se trouvent vos idées intéressantes \?</string>
-    <string name="sending_comment">Envoi</string>
     <string name="send_comment_success">Commentaire envoyé</string>
-    <string name="send_comment_failed">Échec de l\'envoi de ce commentaire</string>
     <string name="send_message_username_hint">Compte</string>
     <string name="send_message_content_hint">Message</string>
     <string name="reply_message_failed">Échec de réponse à ce message</string>
     <string name="message_username_required">À qui voulez-vous envoyer ce message \?</string>
     <string name="message_content_required">Vous devez dire quelque chose au destinataire</string>
     <string name="send_message_success">Message envoyé</string>
-    <string name="send_message_failed">Échec de l\'envoi de ce message</string>
     <string name="select_a_community">Veuillez d\'abord sélectionner un communauté</string>
     <!-- Fuzzy -->
     <string name="title_required">Cette post a besoin d\'un bon titre</string>
-    <string name="link_required">Hé, où est le lien \?</string>
-    <string name="posting">post en cours</string>
-    <string name="post_failed">Impossible de publier</string>
-    <string name="error_processing_image">Erreur de traitement d\'image</string>
     <string name="download_started">Le téléchargement a commencé. Vérifiez l\'état de progression sur la notification.</string>
     <string name="comment_load_more_comments">Charger plus de commentaires</string>
     <string name="comment_load_more_comments_failed">Le chargement a échoué. Appuyez pour réessayer.</string>
     <string name="loading">Chargement</string>
     <string name="post_title_hint">Titre</string>
-    <string name="post_text_content_hint">Contenu</string>
     <string name="choose_a_communities">Choisir une communauté</string>
     <string name="rules">Règles</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Communautés</string>
     <string name="users">Comptes</string>
     <string name="multi_reddits">Multi-communautés</string>
@@ -152,15 +139,9 @@
     <string name="bottom_sheet_post_link">Lien</string>
     <string name="bottom_sheet_post_image">Image</string>
     <string name="bottom_sheet_post_video">Vidéo</string>
-    <string name="select_from_gallery">Sélectionner une image</string>
-    <string name="select_again">Sélectionner à nouveau</string>
-    <string name="error_getting_image">Erreur dans l\'obtention de l\'image</string>
     <string name="no_camera_available">Aucune application d’appareil photo disponible</string>
     <string name="error_creating_temp_file">Erreur de création d\'un fichier temporaire</string>
     <string name="spoiler">Spoiler</string>
-    <string name="no_rule">Aucune règle</string>
-    <string name="error_loading_rules">Erreur de chargement des règles.
-\nAppuyez pour réessayer.</string>
     <string name="search_in">Rechercher dans</string>
     <string name="all_communities">toutes les communautés</string>
     <string name="sort_best">À la Une</string>
@@ -188,10 +169,7 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
     <string name="search">Rechercher</string>
-    <string name="posting_video">post de la vidéo</string>
-    <string name="posting_image">post de l\'image</string>
     <!-- Fuzzy -->
-    <string name="please_wait">Veuillez patienter</string>
     <!-- Fuzzy -->
     <string name="add_account">Ajouter un compte</string>
     <string name="anonymous_account">Anonyme</string>
@@ -355,19 +333,11 @@
     <string name="no_developer_easter_egg">Il n\'y a pas d\'options pour développeur ici</string>
     <!-- When is this shown ? -->
     <string name="no_link_available">Lien indisponible</string>
-    <string name="exit_when_submit">Quitter \?</string>
     <!-- What exactly is "here" ? -->
-    <string name="exit_when_submit_post_detail">Ce sera publié même si vous quittez cette page.</string>
-    <string name="exit_when_edit_post_detail">Ce sera peut-être publié même si vous quittez cette page.</string>
-    <string name="exit_when_edit_comment_detail">Ce commentaire pourra être envoyé même si vous quittez cette page.</string>
     <string name="discard">Abandonner \?</string>
-    <string name="discard_detail">Le brouillon ne sera PAS enregistré.</string>
     <string name="yes">Oui</string>
     <string name="no">Non</string>
     <string name="no_data_received">Aucune donnée reçue</string>
-    <string name="no_image_path_received">Aucun chemin d\'image reçu</string>
-    <string name="no_video_path_received">Aucun chemin vidéo reçu</string>
-    <string name="cannot_handle_intent">Échec du traitement de la requête de partage</string>
     <string name="share">Partager</string>
     <string name="no_app">Aucune application disponible</string>
     <string name="comment_saved_success">Commentaire sauvegardé</string>
@@ -705,7 +675,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Échec du téléchargement : impossible d’accéder au répertoire de destination</string>
     <string name="downloading_media_failed_cannot_download_media">Échec du téléchargement</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Échec du téléchargement : impossible d’enregistrer le fichier dans le répertoire de destination</string>
-    <string name="select_header_size">Sélectionner la taille de l\'en-tête</string>
     <string name="large">Grand</string>
     <string name="small">Petit</string>
     <string name="insert_link">Insérer un lien</string>
@@ -797,7 +766,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="read_all_messages_success">Lecture de tous les messages avec succès</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s est ajouté à la multi-communauté %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Impossible d\'ajouter %1$s à la multi-communauté %2$s</string>
-    <string name="choose_a_user">Choisir un compte</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Cliquez pour afficher les médias dans la disposition de la galerie</string>
     <string name="settings_hide_post_type">Masquer le type de post</string>
     <string name="settings_hide_the_number_of_votes">Cacher le nombre de votes</string>
@@ -864,7 +832,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
 \n
 \nVoulez-vous toujours l\'activer \?</string>
     <string name="reply">Répondre</string>
-    <string name="receive_post_reply_notifications">Recevoir des notifications de réponse de post</string>
     <string name="posting_gallery">Galerie de post</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Disposition de post de lien par défaut</string>
@@ -883,13 +850,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_video_player_automatic_landscape_orientation">Basculer automatiquement vers l\'orientation paysage dans le lecteur vidéo</string>
     <string name="settings_remember_muting_option_in_post_feed">N\'oubliez pas l\'option de mise en sourdine dans le flux de post</string>
     <string name="link_post_layout_auto">Auto</string>
-    <string name="uploaded_images">Image téléversée</string>
-    <string name="select_image">Sélectionner une image</string>
-    <string name="capture">Capturer</string>
-    <string name="uploading_image">En train de téléverser</string>
-    <string name="upload_image_success">Image téléversée avec succès. Clique sur le bouton image de nouveau pour voir les images téléversées.</string>
-    <string name="get_image_bitmap_failed">Impossible d\'obtenir le bitmap de l\'image</string>
-    <string name="upload_image_failed">Impossible de téléverser l\'image</string>
     <string name="search_comments">Chercher des commentaires</string>
     <string name="settings_post_details_title">Détails du post</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Séparez le post et les commentaires en mode portrait</string>
@@ -1024,7 +984,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="anonymous_account_instance">Instance de compte anonyme</string>
     <string name="url_cannot_be_null_or_empty">L’URL ne peut pas être nulle ou vide</string>
     <string name="could_not_resolve_link">Impossible de résoudre l’URL :(</string>
-    <string name="upload_image">Téléverser une image</string>
     <string name="mentions">Mentions</string>
     <string name="replies">Réponses</string>
     <string name="use_circular_fab">Utiliser un FAB circulaire</string>

@@ -3,11 +3,7 @@
     <string name="login_activity_label">Prijava</string>
     <string name="comment_activity_label">Komentiraj</string>
     <string name="comment_activity_label_is_replying">Odgovori</string>
-    <string name="post_text_activity_label">Tekst</string>
     <string name="community_selection_activity_label">Odaberi podreddit</string>
-    <string name="post_link_activity_label">Poveznica</string>
-    <string name="post_image_activity_label">Slika</string>
-    <string name="rules_activity_label">Pravila</string>
     <string name="search_community_activity_label">Podredditi</string>
     <string name="edit_post_activity_label">Uredi objavu</string>
     <string name="edit_comment_activity_label">Uredi komentar</string>
@@ -114,32 +110,23 @@
     <string name="lazy_mode_stop">Mod za lijenčine zaustavljen</string>
     <string name="write_comment_hint">Vaše interesantne misli ovdje</string>
     <string name="comment_content_required">Gdje je Vaša interesantna misao\?</string>
-    <string name="sending_comment">Slanje</string>
     <string name="send_comment_success">Komentar poslan</string>
-    <string name="send_comment_failed">Komentar nije poslan</string>
     <string name="send_message_username_hint">Korisnik</string>
     <string name="send_message_content_hint">Poruka</string>
     <string name="reply_message_failed">Odgovor na poruku nije uspio</string>
     <string name="message_username_required">Hej, kome želite poslati ovu poruku\?</string>
     <string name="message_content_required">Morate nešto reći primatelju</string>
     <string name="send_message_success">Poruka poslana</string>
-    <string name="send_message_failed">Slanje nije uspjelo</string>
     <string name="select_a_community">Molim prvo odaberite podreddit</string>
     <!-- Fuzzy -->
     <string name="title_required">Objava treba dobar naslov</string>
-    <string name="link_required">Hej, gdje je poveznica\?</string>
-    <string name="posting">Objavljivanje</string>
-    <string name="post_failed">Objavljivanje nije uspjelo</string>
-    <string name="error_processing_image">Pogreška pri obradi slike</string>
     <string name="download_started">Preuzimanje započelo. Porovjerite obavijesti za napredak.</string>
     <string name="comment_load_more_comments">Učitaj više komentara</string>
     <string name="comment_load_more_comments_failed">Učitavanje nije uspjelo. Dodirnite za ponovni pokušaj.</string>
     <string name="loading">Učitavanje</string>
     <string name="post_title_hint">Naslov</string>
-    <string name="post_text_content_hint">Sadržaj</string>
     <string name="choose_a_communities">Odaberite podreddit</string>
     <string name="rules">Pravila</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Podredditi</string>
     <string name="users">Korisnici</string>
     <string name="multi_reddits">MultiRedditi</string>
@@ -147,15 +134,9 @@
     <string name="bottom_sheet_post_link">Poveznica</string>
     <string name="bottom_sheet_post_image">Slika</string>
     <string name="bottom_sheet_post_video">Videozapis</string>
-    <string name="select_from_gallery">Odaberite sliku</string>
-    <string name="select_again">Odaberite ponovo</string>
-    <string name="error_getting_image">Pogreška pri dohvaćanju slike</string>
     <string name="no_camera_available">Nema dostupne aplikacije kamere</string>
     <string name="error_creating_temp_file">Pogreška pri stvaranju temp datoteke</string>
     <string name="spoiler">Spojler</string>
-    <string name="no_rule">Nema pravila</string>
-    <string name="error_loading_rules">Pogreška pri učitavanju pravila.
-\nDodirnite za ponovni pokušaj.</string>
     <string name="search_in">Pretraži u</string>
     <string name="all_communities">Svi podredditi</string>
     <string name="sort_best">Najbolje</string>
@@ -180,10 +161,7 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIJA</string>
     <string name="search">Pretraživanje</string>
-    <string name="posting_video">Objavljivanje videozapisa</string>
-    <string name="posting_image">Objavljivanje slike</string>
     <!-- Fuzzy -->
-    <string name="please_wait">Molim pričekajte</string>
     <!-- Fuzzy -->
     <string name="add_account">Dodajte račun</string>
     <string name="anonymous_account">Anonimno</string>
@@ -335,18 +313,10 @@
     <string name="settings_tab_username">Korisničko ime (bez u/ prefiksa)</string>
     <string name="no_developer_easter_egg">Ovdje nema razvijačkih postavki</string>
     <string name="no_link_available">Poveznica nije dostupna</string>
-    <string name="exit_when_submit">Napustiti\?</string>
-    <string name="exit_when_submit_post_detail">Objava će biti objavljena i ako napustite stranicu.</string>
-    <string name="exit_when_edit_post_detail">Objava može biti objavljena i ako napustite stranicu.</string>
-    <string name="exit_when_edit_comment_detail">Komentar može biti objavljen i ako napustite stranicu.</string>
     <string name="discard">Odbaciti\?</string>
-    <string name="discard_detail">Skica NEĆE biti spremljena.</string>
     <string name="yes">Da</string>
     <string name="no">Ne</string>
     <string name="no_data_received">Nema podataka</string>
-    <string name="no_image_path_received">Nema staze slike</string>
-    <string name="no_video_path_received">Nema staze videozapisa</string>
-    <string name="cannot_handle_intent">Zahtjev za dijeljenjem nije mogao biti obrađen</string>
     <string name="share">Dijeli</string>
     <string name="no_app">Nema dostupne aplikacije</string>
     <string name="comment_saved_success">Komentar je spremljen</string>
@@ -674,7 +644,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Preuzimanje neuspješno:nije moguće pristupiti odredišnom direktoriju</string>
     <string name="downloading_media_failed_cannot_download_media">Preuzimanje neuspješno</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Preuzimanje neuspješno: nije moguće spremiti datoteku u odredišni direktorij</string>
-    <string name="select_header_size">Odaberi veličinu zaglavlja</string>
     <string name="large">Veliko</string>
     <string name="small">Malo</string>
     <string name="insert_link">Umetni poveznicu</string>
@@ -769,7 +738,6 @@
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="community">Subreddit</string>
     <string name="user">Korisnik</string>
-    <string name="choose_a_user">Odaberi korisnika</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klikni da prikažeš medij u obliku galerije</string>
     <string name="settings_hide_post_type">Sakrij vrstu objave</string>
     <string name="settings_hide_the_number_of_votes">Sakrij broj glasanja</string>

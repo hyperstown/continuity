@@ -205,9 +205,9 @@ def main():
                 raise AssertionError("Jumping to a parent already in the thread unexpectedly reopened it")
 
             tap_comment_action(phone, "Immediate parent", "reply_button_item_post_comment")
-            phone.enter("comment_comment_edit_text", "ReplyFromContinuity")
-            phone.element("action_send_comment_activity", tap=True)
-            phone.await_activity("CommentActivity", active=False)
+            phone.enter("text", "ReplyFromContinuity")
+            phone.element("action_send", tap=True)
+            phone.await_activity("ComposeCommentActivity", active=False)
             phone.element("ReplyFromContinuity")
             if ("reply", PARENT, "ReplyFromContinuity") not in fixture.events:
                 raise AssertionError("The nested reply did not reach the selected parent")

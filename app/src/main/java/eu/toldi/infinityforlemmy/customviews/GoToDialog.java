@@ -16,6 +16,7 @@ import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.composer.NameSearch;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.DialogGoToThingEditTextBinding;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -41,8 +42,8 @@ public final class GoToDialog {
                     opener.open(community.getFullName());
                 });
         binding.recyclerViewGoToThingEditText.setAdapter(suggestions);
-        CommunitySuggestions.attach(binding.textInputEditTextGoToThingEditText, retrofit, accessToken, nsfw,
-                suggestions::setSubreddits);
+        NameSearch.communities(nsfw, suggestions::setSubreddits)
+                .attach(binding.textInputEditTextGoToThingEditText, retrofit, accessToken);
     }
 
     public static void user(BaseActivity activity) {

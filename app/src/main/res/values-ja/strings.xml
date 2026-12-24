@@ -3,11 +3,7 @@
     <string name="login_activity_label">ログイン</string>
     <string name="comment_activity_label">コメントを送信</string>
     <string name="comment_activity_label_is_replying">返信</string>
-    <string name="post_text_activity_label">テキストを投稿</string>
     <string name="community_selection_activity_label">コミュニティーを選択</string>
-    <string name="post_link_activity_label">リンク</string>
-    <string name="post_image_activity_label">画像</string>
-    <string name="rules_activity_label">ルール</string>
     <string name="search_community_activity_label">コミュニティー</string>
     <string name="edit_post_activity_label">投稿を編集</string>
     <string name="edit_comment_activity_label">コメントを編集</string>
@@ -119,32 +115,23 @@
     <string name="lazy_mode_stop">自動スクロールを停止しました</string>
     <string name="write_comment_hint">面白いコメントを書いてみましょう</string>
     <string name="comment_content_required">コメント内容が必要です</string>
-    <string name="sending_comment">送信中</string>
     <string name="send_comment_success">送信しました</string>
-    <string name="send_comment_failed">コメントが送信できませんでした</string>
     <string name="send_message_username_hint">ユーザー</string>
     <string name="send_message_content_hint">メッセージ</string>
     <string name="reply_message_failed">返信できませんでした</string>
     <string name="message_username_required">宛先が必要です</string>
     <string name="message_content_required">メッセージ内容が必要です</string>
     <string name="send_message_success">送信しました</string>
-    <string name="send_message_failed">送信できませんでした</string>
     <string name="select_a_community">Subredditを選択してください</string>
     <!-- Fuzzy -->
     <string name="title_required">タイトルが必要です</string>
-    <string name="link_required">リンクが必要です</string>
-    <string name="posting">投稿中</string>
-    <string name="post_failed">投稿できませんでした</string>
-    <string name="error_processing_image">画像の処理中にエラーが発生しました</string>
     <string name="download_started">ダウンロードを開始しました。進捗は通知で確認してください。</string>
     <string name="comment_load_more_comments">コメントをさらにロードする</string>
     <string name="comment_load_more_comments_failed">ロードに失敗しました。タップでリトライします。</string>
     <string name="loading">ロード中</string>
     <string name="post_title_hint">タイトル</string>
-    <string name="post_text_content_hint">内容</string>
     <string name="choose_a_communities">Subredditを選択</string>
     <string name="rules">ルール</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Subreddit</string>
     <string name="users">ユーザー</string>
     <string name="multi_reddits">カスタムフィード</string>
@@ -152,15 +139,9 @@
     <string name="bottom_sheet_post_link">リンク</string>
     <string name="bottom_sheet_post_image">画像</string>
     <string name="bottom_sheet_post_video">動画</string>
-    <string name="select_from_gallery">画像を選択</string>
-    <string name="select_again">追加選択</string>
-    <string name="error_getting_image">画像を取得中にエラーが発生しました</string>
     <string name="no_camera_available">カメラアプリがありません</string>
     <string name="error_creating_temp_file">一時ファイル作成中にエラーが発生しました</string>
     <string name="spoiler">ネタバレ</string>
-    <string name="no_rule">ルールなし</string>
-    <string name="error_loading_rules">ルールをロード中にエラーが発生しました。
-\nタップでリトライします。</string>
     <string name="search_in">検索範囲</string>
     <string name="all_communities">全てのSubreddit</string>
     <string name="sort_best">ベスト</string>
@@ -190,10 +171,7 @@
     <string name="gif">GIF</string>
     <string name="gallery">ギャラリー</string>
     <string name="search">検索</string>
-    <string name="posting_video">動画を投稿中</string>
-    <string name="posting_image">画像を投稿中</string>
     <!-- Fuzzy -->
-    <string name="please_wait">少々お待ちください</string>
     <!-- Fuzzy -->
     <string name="add_account">アカウントを追加</string>
     <string name="anonymous_account">匿名</string>
@@ -349,19 +327,11 @@
     <string name="settings_tab_username">ユーザー名 (「u/」は不要)</string>
     <string name="no_developer_easter_egg">開発者オプションはありません</string>
     <string name="no_link_available">リンクを取得できませんでした</string>
-    <string name="exit_when_submit">戻ってよろしいですか？</string>
-    <string name="exit_when_submit_post_detail">ここを離れてもこの内容は投稿されます。</string>
-    <string name="exit_when_edit_post_detail">ここを離れてもこの内容は投稿される可能性があります。</string>
-    <string name="exit_when_edit_comment_detail">ここを離れてもこのコメントは投稿される可能性があります。</string>
     <string name="discard">キャンセルしますか？</string>
-    <string name="discard_detail">ドラフトは削除されます。</string>
     <string name="yes">はい</string>
     <string name="no">いいえ</string>
     <string name="no_data_received">データを受信できませんでした</string>
-    <string name="no_image_path_received">画像のパスが見つかりませんでした</string>
-    <string name="no_video_path_received">動画のパスが見つかりませんでした</string>
     <!-- Fuzzy -->
-    <string name="cannot_handle_intent">共有できませんでした</string>
     <string name="share">共有</string>
     <string name="no_app">対応するアプリがありませんでした</string>
     <string name="comment_saved_success">コメントを保存しました</string>
@@ -696,7 +666,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">ダウンロードに失敗しました (保存先のフォルダーにアクセスできません)</string>
     <string name="downloading_media_failed_cannot_download_media">ダウンロードに失敗しました</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">ダウンロードに失敗しました (保存先のフォルダーに保存できません)</string>
-    <string name="select_header_size">ヘッダーサイズを選択</string>
     <string name="large">大</string>
     <string name="small">小</string>
     <string name="insert_link">リンクを挿入</string>
@@ -780,7 +749,6 @@
     <string name="read_all_messages_success">全てのメッセージを正常に既読にしました</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s は Multireddit「%2$s」に追加されました</string>
     <string name="add_community_or_user_to_multireddit_failed">%1$s を Multireddit「%2$s」に追加できません</string>
-    <string name="choose_a_user">ユーザーを選択</string>
     <string name="settings_hide_post_type">投稿の種類を非表示にする</string>
     <string name="settings_hide_the_number_of_comments">コメント数を非表示にする</string>
     <string name="post_layout_card_2">カードレイアウト2</string>
@@ -842,10 +810,6 @@
     <string name="settings_collapse_reddit_section_title">「Reddit」セクションを折り畳む</string>
     <string name="settings_video_player_automatic_landscape_orientation">ビデオプレーヤーで自動で横画面に切り替える</string>
     <string name="link_post_layout_auto">自動</string>
-    <string name="uploaded_images">アップロードされた画像</string>
-    <string name="select_image">画像を選択</string>
-    <string name="uploading_image">アップロード中</string>
-    <string name="upload_image_failed">画像をアップロードできません</string>
     <string name="search_comments">コメントを検索</string>
     <string name="settings_post_details_title">投稿の詳細</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">縦画面で投稿とコメントを分割する</string>
@@ -892,7 +856,6 @@
     <string name="action_block_user">ユーザーをブロック</string>
     <string name="action_contact_mods">"モデレーターに連絡"</string>
     <string name="apply_to">"適用"</string>
-    <string name="capture">"キャプチャ"</string>
     <string name="continue_suicide_prevention_activity">"続ける"</string>
     <string name="do_not_show_this_again">"再度表示しない"</string>
     <string name="go_to_settings">"設定"</string>

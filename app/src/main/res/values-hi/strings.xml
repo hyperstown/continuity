@@ -3,11 +3,7 @@
     <string name="login_activity_label">लाॅग इन करें</string>
     <string name="comment_activity_label">टिप्पणी करें</string>
     <string name="comment_activity_label_is_replying">उत्तर दें</string>
-    <string name="post_text_activity_label">लेख पोस्ट</string>
     <string name="community_selection_activity_label">एक सबरैडिट चुनें</string>
-    <string name="post_link_activity_label">पोस्ट लिंक करें</string>
-    <string name="post_image_activity_label">चित्र पोस्ट</string>
-    <string name="rules_activity_label">नियम</string>
     <string name="search_community_activity_label">सबरैडिट</string>
     <string name="edit_post_activity_label">पोस्ट सम्पादित करें</string>
     <string name="edit_comment_activity_label">टिप्पणी सम्पादित करें</string>
@@ -114,32 +110,23 @@
     <string name="lazy_mode_stop">औटो मोड रुक गयी</string>
     <string name="write_comment_hint">यहां आपके रुचिकर विचार</string>
     <string name="comment_content_required">आपका रूचिकर विचार कहाँ है\?</string>
-    <string name="sending_comment">जा रहा है</string>
     <string name="send_comment_success">टिप्पणी भेज दी गई</string>
-    <string name="send_comment_failed">टिप्पणी भेजी नहीं जा सकी</string>
     <string name="send_message_username_hint">उपयोगकर्ता</string>
     <string name="send_message_content_hint">संदेश</string>
     <string name="reply_message_failed">इस संदेश का उत्तर नहीं दिया जा सका</string>
     <string name="message_username_required">नमस्ते, आप यह संदेश किसे भेजना चाहते हैं\?</string>
     <string name="message_content_required">आपको प्राप्तकर्ता को कुछ तो बताना चाहिए</string>
     <string name="send_message_success">संदेश भेज दिया</string>
-    <string name="send_message_failed">संदेश नहीं भेज जा सका</string>
     <string name="select_a_community">कृपया पहले एक सबरैडिट चुनिए</string>
     <!-- Fuzzy -->
     <string name="title_required">पोस्ट कि अच्छा शीर्षक चाहिए</string>
-    <string name="link_required">जी, लिंक दीजिए\?</string>
-    <string name="posting">पोस्ट किया जा रहा है</string>
-    <string name="post_failed">पोस्ट नहीं कर सका</string>
-    <string name="error_processing_image">चित्र प्रसंस्करण में दिक्कत</string>
     <string name="download_started">डाउनलोड शुरू हो गया है। प्रगति देखने के लिए नोटिफिकेशन देखें।</string>
     <string name="comment_load_more_comments">और टिप्पणियां देखें</string>
     <string name="comment_load_more_comments_failed">लोड असफल। पुनः प्रयास के लिए यहां दबाएं।</string>
     <string name="loading">लोड हो रहा है</string>
     <string name="post_title_hint">शीर्षक</string>
-    <string name="post_text_content_hint">अंतःवस्तु</string>
     <string name="choose_a_communities">एक सबरैडिट चुनें</string>
     <string name="rules">नियम</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">सबरैडिट्स</string>
     <string name="users">उपयोगकर्ताओं</string>
     <string name="multi_reddits">मल्टीरैडिट्स</string>
@@ -147,18 +134,12 @@
     <string name="bottom_sheet_post_link">लिंक</string>
     <string name="bottom_sheet_post_image">चित्र</string>
     <string name="bottom_sheet_post_video">वीडियो</string>
-    <string name="select_from_gallery">एक तस्वीर चुनें</string>
-    <string name="select_again">पुनः चुनें</string>
-    <string name="error_getting_image">चित्र प्राप्ति में दिक्कत</string>
     <string name="no_camera_available">कोई भी कैमरा एप्प उपलब्ध नहीं</string>
     <string name="error_creating_temp_file">अस्थाई फाइल बनाने में दिक्कत</string>
     <!-- Using For??
 Actually It Means स्वभाव In Hindi
 Behavior -->
     <string name="spoiler">स्पॉइलर</string>
-    <string name="no_rule">कोई नियम उप्लब्ध नहीं</string>
-    <string name="error_loading_rules">नियम लोड होने में दिक्कत।
-\nयहां दबाएं।</string>
     <string name="search_in">खोजें</string>
     <string name="all_communities">सभी सबरैडिट्स</string>
     <string name="sort_best">श्रेष्ठ</string>
@@ -185,10 +166,7 @@ Behavior -->
     <string name="gif">जिफ</string>
     <string name="gallery">गैलेरी</string>
     <string name="search">खोज</string>
-    <string name="posting_video">वीडियो पोस्ट हो रही है</string>
-    <string name="posting_image">चित्र पोस्ट हो रहा है</string>
     <!-- Fuzzy -->
-    <string name="please_wait">कृपया इंतजार करें</string>
     <!-- Fuzzy -->
     <string name="add_account">खाता जोड़ें</string>
     <string name="anonymous_account">अज्ञात</string>
@@ -343,18 +321,10 @@ Behavior -->
     <string name="settings_tab_username">यूजर का नाम (u/ उपसर्ग के बिना)</string>
     <string name="no_developer_easter_egg">यहां डिवेलपर के लिए कोई विकल्प नहीं है</string>
     <string name="no_link_available">लिंक प्रात नहीं किया जा सका</string>
-    <string name="exit_when_submit">छोड़े\?</string>
-    <string name="exit_when_submit_post_detail">यदि आप अभी छोड़ के चले जाते हैं तो भी पोस्ट जमा हो जाएगी।</string>
-    <string name="exit_when_edit_post_detail">यदि आप अभी छोड़ के चले जाते हैं तो भी पोस्ट जमा की जा सकती है।</string>
-    <string name="exit_when_edit_comment_detail">यदि आप अभी छोड़ के चले जाते हैं तो भी टिप्पणी जमा की जा सकती है।</string>
     <string name="discard">खारिज करे\?</string>
-    <string name="discard_detail">पूरी ड्राफ्ट नहीं सहेजी जाएगी।</string>
     <string name="yes">हाँ</string>
     <string name="no">नहीं</string>
     <string name="no_data_received">कोई डेटा प्राप्त नहीं हुआ</string>
-    <string name="no_image_path_received">इमेज पाथ प्राप्त नहीं हुआ</string>
-    <string name="no_video_path_received">वीडियो पाथ प्राप्त नहीं हुआ</string>
-    <string name="cannot_handle_intent">साझा करने के आवेदन का प्रबंध नहीं कर सका</string>
     <string name="share">साझा करें</string>
     <string name="no_app">कोई एप्प उपलब्ध नहीं</string>
     <string name="comment_saved_success">टिप्पणी सहेजी गई</string>
@@ -682,7 +652,6 @@ Behavior -->
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">डाउनलोड असफल: गंतव्य डायरेक्टरी तक अभिगम असफल</string>
     <string name="downloading_media_failed_cannot_download_media">डाउनलोड असफल</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">डाउनलोड असफल: गंतव्य डायरेक्टरी में फाइल का संरक्षण असफल</string>
-    <string name="select_header_size">हेडर माप चुनें</string>
     <string name="large">बड़ा</string>
     <string name="small">छोटा</string>
     <string name="insert_link">लिंक जोड़ें</string>

@@ -52,7 +52,7 @@ import eu.toldi.infinityforlemmy.SaveThing;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.VoteThing;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
-import eu.toldi.infinityforlemmy.activities.CommentActivity;
+import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
@@ -999,13 +999,33 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
         }
     }
 
-    public void editComment(String commentContentMarkdown, int position) {
-        mVisibleComments.get(position).setCommentMarkdown(commentContentMarkdown);
-        if (mIsSingleCommentThreadMode) {
-            notifyItemChanged(position + 1);
-        } else {
-            notifyItemChanged(position);
+    /** Takes over the newer state of a comment, wherever in the discussion it is. */
+    public void updateComment(Comment newer) {
+        Comment shown = find(mVisibleComments, newer.getId());
+        if (shown != null && !shown.isUpToDate(newer)) {
+            shown.update(newer);
+            int position = getCommentAdapterPosition(newer.getId());
+            if (position != RecyclerView.NO_POSITION) {
+                notifyItemChanged(position);
+            }
         }
+    }
+
+    @Nullable
+    private static Comment find(@Nullable List<Comment> comments, int id) {
+        if (comments == null) {
+            return null;
+        }
+        for (Comment comment : comments) {
+            if (comment.getId() == id && comment.getPlaceholderType() == Comment.NOT_PLACEHOLDER) {
+                return comment;
+            }
+            Comment child = comment.isExpanded() ? null : find(comment.getChildren(), id);
+            if (child != null) {
+                return child;
+            }
+        }
+        return null;
     }
 
     public void editComment(Comment fetchedComment, Comment originalComment, int position) {
@@ -1359,11 +1379,6 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
             });
 
             replyButton.setOnClickListener(view -> {
-                if (mAccessToken == null) {
-                    Toast.makeText(mActivity, R.string.login_first, Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
                 if (mPost.isLocked()) {
                     Toast.makeText(mActivity, R.string.locked_post_reply_unavailable, Toast.LENGTH_SHORT).show();
                     return;
@@ -1371,18 +1386,7 @@ public class CommentsRecyclerViewAdapter extends RecyclerView.Adapter<RecyclerVi
 
                 Comment comment = getCurrentComment(this);
                 if (comment != null) {
-                    Intent intent = new Intent(mActivity, CommentActivity.class);
-                    intent.putExtra(CommentActivity.EXTRA_PARENT_DEPTH_KEY, comment.getDepth() + 1);
-                    intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_MARKDOWN_KEY, comment.getCommentMarkdown());
-                    intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_BODY_KEY, comment.getCommentRawText());
-                    intent.putExtra(CommentActivity.EXTRA_TARGET_PERMALINK, comment.getPermalink());
-                    intent.putExtra(CommentActivity.EXTRA_POST_ID_KEY, mPost.getId());
-                    intent.putExtra(CommentActivity.EXTRA_COMMENT_PARENT_ID_KEY, comment.getId());
-                    intent.putExtra(CommentActivity.EXTRA_IS_REPLYING_KEY, true);
-
-                    int parentPosition = mIsSingleCommentThreadMode ? getBindingAdapterPosition() - 1 : getBindingAdapterPosition();
-                    intent.putExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, parentPosition);
-                    mFragment.startActivityForResult(intent, CommentActivity.WRITE_COMMENT_REQUEST_CODE);
+                    mActivity.startActivity(ComposeCommentActivity.reply(mActivity, comment));
                 }
             });
 

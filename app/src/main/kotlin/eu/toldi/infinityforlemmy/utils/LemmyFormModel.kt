@@ -1,15 +1,20 @@
 package eu.toldi.infinityforlemmy.utils
 
 import android.content.Context
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.apis.LoadFailure
+import eu.toldi.infinityforlemmy.composer.MediaUpload
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import retrofit2.Retrofit
+import java.util.concurrent.Executor
 
 /** State and request handling shared by screens that edit data on a Lemmy instance. */
 open class LemmyFormModel : ViewModel() {
@@ -51,6 +56,19 @@ open class LemmyFormModel : ViewModel() {
             }
         }
 
+    /** Sends a picture to the instance and puts its new address into [target]. */
+    protected fun upload(context: Context, client: Retrofit, token: String, picture: Uri, executor: Executor, target: MutableLiveData<String?>) {
+        if (!ready()) return
+        executor.execute {
+            val result = runCatching { MediaUpload(context, client, token).send(picture) }
+            main.post {
+                result.onSuccess { target.value = it.address }
+                    .onFailure { message.value = Message(detail = (it as? LoadFailure)?.describe(context) ?: it.message) }
+                state.value = State.READY
+            }
+        }
+    }
+
     companion object {
         /** The error code in a Lemmy error body, such as "incorrect_login". */
         @JvmStatic
@@ -77,6 +95,22 @@ open class LemmyFormModel : ViewModel() {
             "banned_from_community" to R.string.community_editor_banned,
             "cant_block_admin" to R.string.cannot_block_admin,
             "cant_block_local_instance" to R.string.cannot_block_own_instance,
+            "language_not_allowed" to R.string.error_language_not_allowed,
+            "locked" to R.string.error_locked,
+            "deleted" to R.string.error_deleted,
+            "site_ban" to R.string.error_site_ban,
+            "only_mods_can_post_in_community" to R.string.post_community_restricted,
+            "person_is_blocked" to R.string.error_person_blocked,
+            "blocked_url" to R.string.error_link_not_allowed,
+            "slurs" to R.string.error_words_not_allowed,
+            "invalid_url" to R.string.error_link_invalid,
+            "invalid_url_scheme" to R.string.error_link_invalid,
+            "url_length_overflow" to R.string.error_link_invalid,
+            "invalid_body_field" to R.string.error_text_too_long,
+            "alt_text_length_overflow" to R.string.error_text_too_long,
+            "max_comment_depth_reached" to R.string.error_too_many_levels,
+            "couldnt_find_post" to R.string.error_post_not_found,
+            "couldnt_find_comment" to R.string.error_comment_not_found,
         )
 
         /** Text for [message] in the user's language. */

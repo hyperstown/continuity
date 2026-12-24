@@ -16,6 +16,7 @@ import com.google.android.material.snackbar.Snackbar;
 import org.greenrobot.eventbus.EventBus;
 
 import java.util.Collections;
+import java.util.Map;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -25,10 +26,9 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
-import eu.toldi.infinityforlemmy.activities.EditPostActivity;
+import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
-import eu.toldi.infinityforlemmy.activities.SubmitCrosspostActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.Changes;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
@@ -40,7 +40,6 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.ShareLinkBottomSheetFragme
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.ReportDialog;
 import eu.toldi.infinityforlemmy.dto.DeletePostDTO;
-import eu.toldi.infinityforlemmy.dto.EditPostDTO;
 import eu.toldi.infinityforlemmy.dto.PostVoteDTO;
 import eu.toldi.infinityforlemmy.dto.ReadPostDTO;
 import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
@@ -128,9 +127,12 @@ public final class PostActions {
         CHANGES.renew(post);
     }
 
-    /** Counts a comment that the user has just written. */
+    /** Counts a comment that the user has just written. Lemmy takes it that they have read the others before. */
     public void countComment(Post post) {
-        CHANGES.make(post, copy -> copy.setNComments(copy.getNComments() + 1), listener -> listener.onSuccess(null), new Report(0, 0, null));
+        CHANGES.make(post, copy -> {
+            copy.setNComments(copy.getNComments() + 1);
+            copy.setNewComments(0);
+        }, listener -> listener.onSuccess(null), new Report(0, 0, null));
     }
 
     // Changes
@@ -202,7 +204,7 @@ public final class PostActions {
             return;
         }
         // What is left out stays as it is.
-        change(post, copy -> copy.setNSFW(nsfw), getApi().postUpdate(new EditPostDTO(post.getId(), null, null, null, nsfw, null, accessToken)),
+        change(post, copy -> copy.setNSFW(nsfw), getApi().postUpdate(Map.of("post_id", post.getId(), "nsfw", nsfw, "auth", accessToken)),
                 ParsePost::readAnswer, nsfw ? R.string.mark_nsfw_success : R.string.unmark_nsfw_success,
                 nsfw ? R.string.mark_nsfw_failed : R.string.unmark_nsfw_failed);
     }
@@ -348,13 +350,11 @@ public final class PostActions {
     }
 
     public void crosspost(Post post) {
-        if (checkSignedIn()) {
-            activity.startActivity(new Intent(activity, SubmitCrosspostActivity.class).putExtra(SubmitCrosspostActivity.EXTRA_POST, post));
-        }
+        activity.startActivity(ComposePostActivity.crosspost(activity, post));
     }
 
     public void edit(Post post) {
-        activity.startActivity(new Intent(activity, EditPostActivity.class).putExtra(EditPostActivity.EXTRA_DATA, post));
+        activity.startActivity(ComposePostActivity.edit(activity, post));
     }
 
     public void addToFilter(Post post) {

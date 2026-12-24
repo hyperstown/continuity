@@ -196,9 +196,7 @@ public class InboxActivity extends BaseActivity implements ActivityToolbarInterf
 
         fab.setOnClickListener(view -> {
             if (mAccessToken == null || sectionsPagerAdapter == null) return;
-            Intent compose = new Intent(this, SendPrivateMessageActivity.class);
-            compose.putExtra(ViewPrivateMessagesActivity.EXTRA_ACCOUNT, mAccountName);
-            startActivity(compose);
+            startActivity(ComposeMessageActivity.create(this, null));
         });
     }
 

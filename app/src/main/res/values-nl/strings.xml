@@ -3,11 +3,7 @@
     <string name="login_activity_label">Inloggen</string>
     <string name="comment_activity_label">Reactie plaatsen</string>
     <string name="comment_activity_label_is_replying">Antwoord</string>
-    <string name="post_text_activity_label">Tekst plaatsen</string>
     <string name="community_selection_activity_label">Kies een gemeenschap</string>
-    <string name="post_link_activity_label">Link plaatsen</string>
-    <string name="post_image_activity_label">Afbeelding plaatsen</string>
-    <string name="rules_activity_label">Regels</string>
     <string name="search_community_activity_label">Gemeenschappen</string>
     <string name="edit_post_activity_label">Bericht aanpassen</string>
     <string name="edit_comment_activity_label">Reactie aanpassen</string>
@@ -108,32 +104,23 @@
     <string name="lazy_mode_stop">De luie modus is gestopt</string>
     <string name="write_comment_hint">Zeg waar je aan denkt</string>
     <string name="comment_content_required">Waar denk je aan\?</string>
-    <string name="sending_comment">Bezig met versturen…</string>
     <string name="send_comment_success">Je reactie is geplaatst</string>
-    <string name="send_comment_failed">Je reactie kan niet worden geplaatst</string>
     <string name="send_message_username_hint">Gebruiker</string>
     <string name="send_message_content_hint">Bericht</string>
     <string name="reply_message_failed">Dit bericht kan niet worden beantwoord</string>
     <string name="message_username_required">Hé, naar wie wil je dit bericht sturen\?</string>
     <string name="message_content_required">Vertel iets aan de ontvanger</string>
     <string name="send_message_success">Het bericht is verstuurd</string>
-    <string name="send_message_failed">Dit bericht kan niet worden verstuurd</string>
     <string name="select_a_community">Kies eerst een gemeenschap</string>
     <!-- Fuzzy -->
     <string name="title_required">Dit bericht heeft een goede titel nodig</string>
-    <string name="link_required">Hé, waar is de link\?</string>
-    <string name="posting">Bezig met plaatsen…</string>
-    <string name="post_failed">Het bericht kan niet worden geplaatst</string>
-    <string name="error_processing_image">De afbeelding kan niet worden verwerkt</string>
     <string name="download_started">Het downloaden is gestart - de voortgang wordt in een melding getoond.</string>
     <string name="comment_load_more_comments">Meer reacties laden</string>
     <string name="comment_load_more_comments_failed">Het laden is mislukt - druk om opnieuw te proberen.</string>
     <string name="loading">Bezig met laden…</string>
     <string name="post_title_hint">Titel</string>
-    <string name="post_text_content_hint">Inhoud</string>
     <string name="choose_a_communities">Kies een gemeenschap</string>
     <string name="rules">Regels</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Communities</string>
     <string name="users">Gebruikers</string>
     <string name="multi_reddits">MultiCommunity</string>
@@ -141,15 +128,9 @@
     <string name="bottom_sheet_post_link">Link</string>
     <string name="bottom_sheet_post_image">Afbeelding</string>
     <string name="bottom_sheet_post_video">Video</string>
-    <string name="select_from_gallery">Kies een foto</string>
-    <string name="select_again">Opnieuw kiezen</string>
-    <string name="error_getting_image">De afbeelding kan niet worden opgehaald</string>
     <string name="no_camera_available">Er is geen camera-app beschikbaar</string>
     <string name="error_creating_temp_file">Het tijdelijke bestand kan niet worden aangemaakt</string>
     <string name="spoiler">Leeswaarschuwing</string>
-    <string name="no_rule">Geen regel</string>
-    <string name="error_loading_rules">De regels kunnen niet worden geladen.
-\nDruk om opnieuw te proberen.</string>
     <string name="search_in">Doorzoeken:</string>
     <string name="all_communities">Alle gemeenschappen</string>
     <string name="sort_best">Beste</string>
@@ -174,9 +155,6 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIJ</string>
     <string name="search">Zoeken</string>
-    <string name="posting_video">Bezig met plaatsen van video…</string>
-    <string name="posting_image">Bezig met plaatsen van afbeelding…</string>
-    <string name="please_wait">Even geduld…</string>
     <!-- Fuzzy -->
     <string name="add_account">Account toevoegen</string>
     <string name="anonymous_account">Anoniem</string>
@@ -321,18 +299,10 @@
     <string name="settings_tab_username">Gebruikersnaam (zonder u/-voorvoegsel)</string>
     <string name="no_developer_easter_egg">Er zijn hier geen ontwikkelaarsopties</string>
     <string name="no_link_available">De link kan niet worden opgehaald</string>
-    <string name="exit_when_submit">Verlaten\?</string>
-    <string name="exit_when_submit_post_detail">Het bericht wordt geplaatst, zelfs als je hier weggaat.</string>
-    <string name="exit_when_edit_post_detail">Het bericht kan worden geplaatst, zelfs als je hier weggaat.</string>
-    <string name="exit_when_edit_comment_detail">De reactie kan worden geplaatst, zelfs als je hier weggaat.</string>
     <string name="discard">Verwerpen\?</string>
-    <string name="discard_detail">Het concept wordt NIET opgeslagen.</string>
     <string name="yes">Ja</string>
     <string name="no">Nee</string>
     <string name="no_data_received">Geen gegevens ontvangen</string>
-    <string name="no_image_path_received">Geen afbeeldingslocatie ontvangen</string>
-    <string name="no_video_path_received">Geen videolocatie ontvangen</string>
-    <string name="cannot_handle_intent">Het deelverzoek kan niet worden verwerkt</string>
     <string name="share">Delen</string>
     <string name="no_app">Geen app beschikbaar</string>
     <string name="comment_saved_success">De reactie is opgeslagen</string>
@@ -659,7 +629,6 @@ not: "5 uren" -->
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Download mislukt: geen toegang tot de bestemmingsmap</string>
     <string name="downloading_media_failed_cannot_download_media">Download mislukt</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Downloaden mislukt: kan het bestand niet opslaan in de bestemmingsmap</string>
-    <string name="select_header_size">Selecteer Koptekstgrootte</string>
     <string name="large">Groot</string>
     <string name="small">Klein</string>
     <string name="insert_link">Link Invoegen</string>
@@ -753,7 +722,6 @@ not: "5 uren" -->
     <string name="read_all_messages_success">Alle berichten succesvol gelezen</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s is toegevoegd aan multireddit %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Niet in staat %1$s toe te voegen aan multireddit %2$s</string>
-    <string name="choose_a_user">Kies een gebruiker</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klik om Media in Gallerij Lay-Out te Tonen</string>
     <string name="settings_hide_post_type">Verberg Post Type</string>
     <string name="settings_hide_the_number_of_votes">Verberg het Aantal Stemmen</string>
@@ -817,7 +785,6 @@ not: "5 uren" -->
 \n
 \nWil je het nog steeds activeren\?</string>
     <string name="reply">Antwoord</string>
-    <string name="receive_post_reply_notifications">Ontvang Post Reactie Notificaties</string>
     <string name="posting_gallery">Post gallerij</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Standaard link post layout</string>
@@ -833,12 +800,6 @@ not: "5 uren" -->
     <string name="settings_more_tabs_show_favorite_multireddits_title">Laat Favoriete Multireddits zien</string>
     <string name="settings_more_tabs_show_multireddits_title">Laat Multireddits zien</string>
     <string name="link_post_layout_auto">Auto</string>
-    <string name="uploaded_images">Geüploade afbeeldingen</string>
-    <string name="select_image">Selecteer een Afbeelding</string>
-    <string name="capture">Neem op</string>
-    <string name="uploading_image">Uploaden</string>
-    <string name="upload_image_success">Afbeelding succesvol geüpload. Klik de afbeelding knop nogmaals om de geüploade afbeeldingen te zien.</string>
-    <string name="upload_image_failed">Niet in staat de afbeelding te uploaden</string>
     <string name="search_comments">Zoek reacties</string>
     <string name="settings_post_details_title">Post Details</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Scheid post en reacties in portretmodus</string>
@@ -864,7 +825,6 @@ not: "5 uren" -->
     <string name="exclude_users_hint">Sluit gebruikers uit (bijv. Hostilenemy,random)</string>
     <string name="contain_domain">Bevat dit domein</string>
     <string name="invalid_username_or_password">Ongeldige gebruikersnaam of wachtwoord</string>
-    <string name="upload_image">Upload een afbeelding</string>
     <string name="select_a_ttf_font">Selecteer een ttf lettertype bestand</string>
     <string name="title_contains_regex_hint">Titel: bevat regex</string>
     <string name="no_activity_found_for_external_browser">Er is geen applicatie beschikbaar om deze actie in uit te voeren</string>

@@ -3,11 +3,7 @@
     <string name="login_activity_label">Přihlásit se</string>
     <string name="comment_activity_label">Poslat komentář</string>
     <string name="comment_activity_label_is_replying">Odpovědět</string>
-    <string name="post_text_activity_label">Text</string>
     <string name="community_selection_activity_label">Vybrat subreddit</string>
-    <string name="post_link_activity_label">Odkaz</string>
-    <string name="post_image_activity_label">Obrázek</string>
-    <string name="rules_activity_label">Pravidla</string>
     <string name="search_community_activity_label">Subreddity</string>
     <string name="edit_post_activity_label">Upravit příspěvek</string>
     <string name="edit_comment_activity_label">Upravit komentář</string>
@@ -111,32 +107,23 @@
     <string name="lazy_mode_stop">Líný režim zastaven</string>
     <string name="write_comment_hint">Vaše zajímavé myšlenky patří sem</string>
     <string name="comment_content_required">Kde je vaše zajímavá myšlenka\?</string>
-    <string name="sending_comment">Odesílání</string>
     <string name="send_comment_success">Komentář odeslán</string>
-    <string name="send_comment_failed">Nepodařilo se odeslat komentář</string>
     <string name="send_message_username_hint">Uživatel</string>
     <string name="send_message_content_hint">Zpríva</string>
     <string name="reply_message_failed">Na tuto zprávu nelze odpovědět</string>
     <string name="message_username_required">Hej, komu chcete poslat tuhle zprávu\?</string>
     <string name="message_content_required">Musíte příjemci něco říct</string>
     <string name="send_message_success">Zpráva odeslána</string>
-    <string name="send_message_failed">Nepodařilo se odeslat zprávu</string>
     <string name="select_a_community">Nejprve prosím vyberte subreddit</string>
     <!-- Fuzzy -->
     <string name="title_required">Příspěvek potřebuje dobrý název</string>
-    <string name="link_required">Hej, kde je odkaz\?</string>
-    <string name="posting">Odesílání</string>
-    <string name="post_failed">Nepodařilo se zveřejnit příspěvek</string>
-    <string name="error_processing_image">Chyba při zpracování obrázku</string>
     <string name="download_started">Stahování začalo. Pro postup sledujte oznámení.</string>
     <string name="comment_load_more_comments">Načíst další komentáře</string>
     <string name="comment_load_more_comments_failed">Načtení selhalo. Ťukněte pro opakování.</string>
     <string name="loading">Načítání</string>
     <string name="post_title_hint">Název</string>
-    <string name="post_text_content_hint">Obsah</string>
     <string name="choose_a_communities">Vyberte subreddit</string>
     <string name="rules">Pravidla</string>
-    <string name="post_link_hint">URL</string>
     <string name="communities">Subreddity</string>
     <string name="users">Uživatelé</string>
     <string name="multi_reddits">Multireddity</string>
@@ -144,15 +131,9 @@
     <string name="bottom_sheet_post_link">Odkaz</string>
     <string name="bottom_sheet_post_image">Obrázek</string>
     <string name="bottom_sheet_post_video">Video</string>
-    <string name="select_from_gallery">Vyberte obrázek</string>
-    <string name="select_again">Vybrat znovu</string>
-    <string name="error_getting_image">Chyba při získávání obrázku</string>
     <string name="no_camera_available">Není dostupná aplikace na focení</string>
     <string name="error_creating_temp_file">Chyba při vytváření dočasného souboru</string>
     <string name="spoiler">Spoiler</string>
-    <string name="no_rule">Žádná pravidla</string>
-    <string name="error_loading_rules">Chyba při načítání pravidel.
-\nŤukněte pro opakování.</string>
     <string name="search_in">Hledat v</string>
     <string name="all_communities">Všechny subreddity</string>
     <string name="sort_best">Aktivní</string>
@@ -177,9 +158,6 @@
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
     <string name="search">Hledat</string>
-    <string name="posting_video">Posílání videa</string>
-    <string name="posting_image">Posílání obrázku</string>
-    <string name="please_wait">Čekejte prosím</string>
     <!-- Fuzzy -->
     <string name="add_account">Přidat účet</string>
     <string name="anonymous_account">Anonymní</string>
@@ -321,18 +299,10 @@
     <string name="settings_tab_username">Uživatelské jméno (bez předpony u/)</string>
     <string name="no_developer_easter_egg">Tady nejsou žádné vývojářské možnosti</string>
     <string name="no_link_available">Nelze získat odkaz</string>
-    <string name="exit_when_submit">Opustit\?</string>
-    <string name="exit_when_submit_post_detail">Příspěvek bude odeslán, i když opustíte tuto obrazovku.</string>
-    <string name="exit_when_edit_post_detail">Příspěvek může být odeslán, i když opustíte tuto obrazovku.</string>
-    <string name="exit_when_edit_comment_detail">Komentář může být odeslán, i když opustíte tuto obrazovku.</string>
     <string name="discard">Zrušit\?</string>
-    <string name="discard_detail">Vše rozepsané NEBUDE uloženo.</string>
     <string name="yes">Ano</string>
     <string name="no">Ne</string>
     <string name="no_data_received">Neobdržena žádná data</string>
-    <string name="no_image_path_received">Neobdržena žádná cesta obrázku</string>
-    <string name="no_video_path_received">Neobdržena žádná cesta videa</string>
-    <string name="cannot_handle_intent">Nelze zpracovat požadavek na sdílení</string>
     <string name="share">Sdílet</string>
     <string name="no_app">Není dostupná žádná aplikace</string>
     <string name="comment_saved_success">Komentář uložen</string>
@@ -650,7 +620,6 @@
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Stahování selhalo: nelze přistupovat k cílovému adresáři</string>
     <string name="downloading_media_failed_cannot_download_media">Stahování selhalo</string>
     <string name="downloading_media_failed_cannot_save_to_destination_directory">Stahování selhalo: nelze uložit soubor do cílového adresáře</string>
-    <string name="select_header_size">Vybrat velikost záhlaví</string>
     <string name="large">Velká</string>
     <string name="small">Malá</string>
     <string name="insert_link">Vložte odkaz</string>
@@ -752,7 +721,6 @@
     <string name="read_all_messages_success">Všechny zprávy úspěšně přečteny</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s byl přidán do multiredditu %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nepodařilo se přidat %1$s do multiredditu %2$s</string>
-    <string name="choose_a_user">Vybrat uživatele</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klikněte pro zobrazení médií v rozložení galerie</string>
     <string name="settings_hide_post_type">Skrýt typ příspěvků</string>
     <string name="settings_hide_the_number_of_votes">Skrýt počet hlasů</string>
@@ -825,7 +793,6 @@
 \n
 \nStále chcete tuto možnost povolit\?</string>
     <string name="reply">Odpovědět</string>
-    <string name="receive_post_reply_notifications">Získávat oznámení o odpovědích na příspěvek</string>
     <string name="posting_gallery">Galerie příspěvků</string>
     <string name="label_reddit">Reddit</string>
     <string name="settings_default_link_post_layout">Výchozí rozložení příspěvků</string>
@@ -845,13 +812,6 @@
     <string name="settings_video_player_automatic_landscape_orientation">Automaticky přepnout na režim na šířku ve video přehrávači</string>
     <string name="settings_remember_muting_option_in_post_feed">Zapamatovat stav ztlumení v příspěvcích</string>
     <string name="link_post_layout_auto">Automaticky</string>
-    <string name="uploaded_images">Nahrané obrázky</string>
-    <string name="select_image">Vybrat obrázek</string>
-    <string name="capture">Zachytit</string>
-    <string name="uploading_image">Nahrávání</string>
-    <string name="upload_image_success">Obrázek úspěšně nahrán. Klikněte znovu na tlačítko obrázku pro zobrazení nahraných obrázků.</string>
-    <string name="get_image_bitmap_failed">Nepodařilo se získat bitmapu obrázku</string>
-    <string name="upload_image_failed">Nepodařilo se nahrát obrázek</string>
     <string name="search_comments">Hledat komentáře</string>
     <string name="settings_post_details_title">Podrobnosti o příspěvku</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Oddělit příspěvek a komentáře v režimu na výšku</string>
@@ -990,7 +950,6 @@
     <string name="anonymous_account_instance">Instance s anonymním účtem</string>
     <string name="url_cannot_be_null_or_empty">Adresa URL nesmí být nulová nebo prázdná</string>
     <string name="could_not_resolve_link">Nepodařilo se rozpoznat URL :(</string>
-    <string name="upload_image">Nahrát obrázek</string>
     <string name="mentions">Zmínky</string>
     <string name="replies">Odpovědi</string>
     <string name="use_circular_fab">Použít kulaté akční tlačítko</string>

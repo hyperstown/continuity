@@ -3,10 +3,6 @@
     <string name="login_activity_label">"உள்நுழை"</string>
     <string name="comment_activity_label">"கருத்தனுப்பு"</string>
     <string name="comment_activity_label_is_replying">"பதிலளி"</string>
-    <string name="post_text_activity_label">"உரை இடுகை"</string>
-    <string name="post_link_activity_label">"இணைப்பு இடுகை"</string>
-    <string name="post_image_activity_label">"பட இடுகை"</string>
-    <string name="rules_activity_label">"விதிகள்"</string>
     <string name="edit_post_activity_label">"இடுகையைத் திருத்து"</string>
     <string name="edit_comment_activity_label">"கருத்தைத் திருத்து"</string>
     <string name="view_message_activity_label">"உட்பெட்டி"</string>
@@ -115,48 +111,33 @@
     <string name="lazy_mode_stop">"சோம்பல் பயன்முறை நின்றது"</string>
     <string name="write_comment_hint">"எண்ணங்களை இங்கே பதிவு செய்க"</string>
     <string name="comment_content_required">"உம் ஆர்வமிகு எண்ணம் எங்கே?"</string>
-    <string name="sending_comment">"அனுப்புகிறது"</string>
     <string name="send_comment_success">"கருத்து அனுப்பப்பட்டது"</string>
-    <string name="send_comment_failed">"இக்கருத்தை அனுப்ப முடியவில்லை"</string>
     <string name="send_message_username_hint">"பயனர்"</string>
     <string name="send_message_content_hint">"தகவல்"</string>
     <string name="reply_message_failed">"இத்தகவலுக்கு பதிலளிக்க முடியவில்லை"</string>
     <string name="message_username_required">"யாருக்கு இத்தகவலை நீங்கள் அனுப்ப வேண்டும்?"</string>
     <string name="message_content_required">"பெருநருக்கு நீங்கள் ஏதாவது சொல்ல வேண்டும்"</string>
     <string name="send_message_success">"தகவல் அனுப்பப்பட்டது"</string>
-    <string name="send_message_failed">"இத்தகவலை அனுப்ப முடியவில்லை"</string>
 
     <!-- Fuzzy -->
     <string name="title_required">"இந்த இடுகைக்கு தலைப்பு தேவை"</string>
-    <string name="link_required">"ஏய் இணைப்பு எங்கே?"</string>
-    <string name="posting">"இடுகையிடுகிறது"</string>
-    <string name="post_failed">"இடுகையிட முடியவில்லை"</string>
-    <string name="error_processing_image">"படத்தைச் செயலாக்குவதில் பிழை"</string>
     <string name="download_started">"பதிவிறக்கம் துவங்கியது. முன்னேற்றத்திற்கு அறிவிப்பைச் சரிபார்."</string>
     <string name="comment_load_more_comments">"கூடுதல் கருத்துகளை ஏற்று"</string>
     <string name="comment_load_more_comments_failed">"ஏற்றம் தோல்வி. மீண்டும் முயல தட்டுக."</string>
     <string name="loading">"ஏற்றுகிறது"</string>
     <string name="post_title_hint">"தலைப்பு"</string>
-    <string name="post_text_content_hint">"உள்ளடக்கம்"</string>
     <string name="rules">"விதிகள்"</string>
-    <string name="post_link_hint">"உரலி"</string>
     <string name="users">"பயனர்கள்"</string>
     <string name="multi_reddits">"பல்ரெட்டிட்டுகள்"</string>
     <string name="bottom_sheet_post_text">"சொற்சரம்"</string>
     <string name="bottom_sheet_post_link">"தொடுப்பு"</string>
     <string name="bottom_sheet_post_image">"படம்"</string>
     <string name="bottom_sheet_post_video">"காணொளி"</string>
-    <string name="select_from_gallery">"படத்தைத் தேர்ந்தெடு"</string>
-    <string name="select_again">"மீண்டும் தேர்ந்தெடு"</string>
-    <string name="error_getting_image">"படத்தைப் பெறுவதில் பிழை"</string>
     <string name="no_camera_available">"படக்கருவி செயலி ஏதுமில்லை"</string>
     <string name="error_creating_temp_file">"தற்காலிக கோப்பை உருவாக்குவதில் பிழை"</string>
     <string name="spoiler">"கெடுப்பி"</string>
 
     <!-- Fuzzy -->
-    <string name="no_rule">"விதி இல்லை"</string>
-    <string name="error_loading_rules">"விதிகளை ஏற்றுவதில் பிழை.
-மீண்டும் முயல தட்டுக."</string>
     <string name="search_in">"இதில் தேடு"</string>
     <string name="sort_best">"சிறந்த"</string>
     <string name="sort_hot">"சூடான"</string>
@@ -179,9 +160,6 @@
     <string name="video">"காணொளி"</string>
     <string name="gallery">"காட்சியகம்"</string>
     <string name="search">"தேடு"</string>
-    <string name="posting_video">"காணொளியை இடுகையிடுகிறது"</string>
-    <string name="posting_image">"படத்தை இடுகையிடுகிறது"</string>
-    <string name="please_wait">"காத்திருக்கவும்"</string>
 
     <!-- Fuzzy -->
     <string name="add_account">"கணக்கைச் சேர்"</string>
@@ -294,7 +272,6 @@
     <string name="settings_tab_title">"தலைப்பு"</string>
     <string name="settings_tab_post_type">"வகை"</string>
     <string name="no_link_available">"தொடுப்பைப் பெற முடியவில்லை"</string>
-    <string name="exit_when_submit">"விலகவா?"</string>
     <string name="discard">"கைவிடவா?"</string>
     <string name="yes">"ஆம்"</string>
     <string name="no">"இல்லை"</string>
@@ -530,7 +507,6 @@
     <string name="post_filter_usage_search">"தேடு"</string>
     <string name="user">"பயனர்"</string>
     <string name="read_all_messages_success">"எல்லா தகவல்களையும் வெற்றிகரமாக வாசித்தாச்சு"</string>
-    <string name="choose_a_user">"பயனரைத் தெரிவுசெய்"</string>
     <string name="settings_hide_post_type">"இடுகை வகையை மறை"</string>
     <string name="settings_hide_the_number_of_votes">"வாக்கெண்ணிக்கையை மறை"</string>
     <string name="settings_hide_the_number_of_comments">"கருத்தெண்ணிக்கையை மறை"</string>
@@ -572,12 +548,6 @@
     <string name="label_reddit">"ரெட்டிட்"</string>
     <string name="settings_more_tabs_show_multireddits_title">"பல்ரெட்டிட்டைக் காட்டு"</string>
     <string name="link_post_layout_auto">"தானாக"</string>
-    <string name="uploaded_images">"பதிவேற்றிய படங்கள்"</string>
-    <string name="select_image">"படத்தைத் தேர்ந்தெடு"</string>
-    <string name="capture">"கைப்பற்று"</string>
-    <string name="uploading_image">"பதிவேற்றுகிறது"</string>
-    <string name="upload_image_success">"படம்  பதிவேற்றம் வெற்றி. பதிவேற்றிய படங்களைப் பார்க்க படம் பொத்தானை மீண்டும் சொடுக்கு."</string>
-    <string name="upload_image_failed">"படத்தைப் பதிவேற்றவியலா"</string>
     <string name="search_comments">"கருத்துகளைத் தேடு"</string>
     <string name="settings_post_details_title">"இடுகை விவரங்கள்"</string>
     <string name="settings_secure_mode_title">"பாதுகாப்பான பயன்முறை"</string>

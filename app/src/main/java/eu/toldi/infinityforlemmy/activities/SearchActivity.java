@@ -52,8 +52,8 @@ import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.adapters.SearchActivityRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.composer.NameSearch;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.CommunitySuggestions;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQuery;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQueryViewModel;
@@ -215,7 +215,7 @@ public class SearchActivity extends BaseActivity {
 
         mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        boolean nsfw = mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false);
+        boolean nsfw = SharedPreferencesUtils.isNsfwAllowed(mSharedPreferences, mNsfwAndSpoilerSharedPreferences, mAccountName);
 
         subredditAutocompleteRecyclerViewAdapter = new SubredditAutocompleteRecyclerViewAdapter(this,
                 mCustomThemeWrapper, subredditData -> {
@@ -256,12 +256,12 @@ public class SearchActivity extends BaseActivity {
             }
         });
         if (!searchOnlyUsers) {
-            CommunitySuggestions.attach(searchEditText, mRetrofit, mAccessToken, nsfw, communities -> {
+            NameSearch.communities(nsfw, communities -> {
                 subredditAutocompleteRecyclerViewAdapter.setSubreddits(communities);
                 // Without text: the recent searches of the account, or nothing.
                 boolean showRecentSearches = searchEditText.getText().toString().trim().isEmpty() && adapter != null;
                 recyclerView.setAdapter(showRecentSearches ? adapter : subredditAutocompleteRecyclerViewAdapter);
-            });
+            }).attach(searchEditText, mRetrofit, mAccessToken);
         }
 
         searchEditText.setOnEditorActionListener((v, actionId, event) -> {

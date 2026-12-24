@@ -153,7 +153,7 @@ public class MarkdownUtils {
      */
     @NonNull
     public static MarkwonAdapter createTablesAdapter() {
-        return MarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.text)
+        return MarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.markdown_text)
                 .include(TableBlock.class, TableEntry.create(builder -> builder
                         .tableLayout(R.layout.adapter_table_block, R.id.table_layout)
                         .textLayoutIsRoot(R.layout.view_table_entry_cell)))
@@ -162,7 +162,7 @@ public class MarkdownUtils {
 
     @NonNull
     public static MarkwonAdapter createTablesAndImagesAdapter(@NonNull Context context) {
-        return MarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.text)
+        return MarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.markdown_text)
                 .include(TableBlock.class, TableEntry.create(builder -> builder
                         .tableLayout(R.layout.adapter_table_block, R.id.table_layout)
                         .textLayoutIsRoot(R.layout.view_table_entry_cell)))
@@ -174,7 +174,7 @@ public class MarkdownUtils {
      */
     @NonNull
     public static CustomMarkwonAdapter createCustomTablesAdapter() {
-        return CustomMarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.text)
+        return CustomMarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.markdown_text)
                 .include(TableBlock.class, TableEntry.create(builder -> builder
                         .tableLayout(R.layout.adapter_table_block, R.id.table_layout)
                         .textLayoutIsRoot(R.layout.view_table_entry_cell)))

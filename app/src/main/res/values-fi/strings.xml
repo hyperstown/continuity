@@ -38,7 +38,6 @@
     <string name="search_only_users_hint">Etsi käyttäjiä</string>
     <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Älä sumenna NSFW-kuvia NSFW-yhteisöissä</string>
     <string name="elapsed_time_an_hour_ago">1 tunti</string>
-    <string name="select_image">Valitse kuva</string>
     <string name="only_on_wifi">Vain WiFi:llä</string>
     <string name="warning">Varoitus</string>
     <string name="settings_autoplay_nsfw_videos_title">Toista NSFW-videot automaattisesti</string>
@@ -84,7 +83,6 @@
     <string name="settings_tab_username">Käyttäjätunnus (ilman u/-etuliitettä)</string>
     <string name="post_filter_usage_multireddit_all">Moniyhteisö</string>
     <string name="subscribed_feed">Tilattu</string>
-    <string name="post_text_activity_label">Tekstiä sisältävä viesti</string>
     <string name="duplicate_post_filter_dialog_message">Korvataanko se\?</string>
     <string name="elapsed_time_months_ago">%1$d kuukautta</string>
     <string name="sort_old">Vanhat</string>
@@ -106,7 +104,6 @@
     <string name="no">Ei</string>
     <string name="mentions">Maininnat</string>
     <string name="settings_sort_type_title">Lajittelun tyyppi</string>
-    <string name="send_message_failed">Viestiä ei voitu lähettää</string>
     <string name="search_community_activity_label">Yhteisöt</string>
     <string name="normal">Normaali</string>
     <string name="settings_volume_keys_navigate_posts_title">Käytä äänenvoimakkuuspainikkeita viestien välillä liikkumiseen</string>
@@ -149,7 +146,6 @@
     <string name="copy_success">Kopioitu</string>
     <string name="unfollow">Lopeta seuraaminen</string>
     <string name="gif">GIF</string>
-    <string name="post_link_activity_label">Linkin sisältävä viesti</string>
     <string name="inbox">Saapuneet</string>
     <string name="settings_tab_2_summary">Välilehti 2</string>
     <string name="action_delete_logs">Poista lokit</string>
@@ -169,7 +165,6 @@
     <string name="post_filter_name_hint">Viestisuodattimen nimi</string>
     <string name="post_filter_usage_user_all">Käyttäjä</string>
     <string name="label_account">Tili</string>
-    <string name="post_text_content_hint">Sisältö</string>
     <string name="sort_time_12hours">12 tuntia</string>
     <string name="theme_preview_activity_label">Teeman esikatselu</string>
     <string name="no_theme_name">Mikä on tämän teeman nimi\?</string>
@@ -180,7 +175,6 @@
     <string name="post_hide_success">Viesti piilotettu</string>
     <string name="comment_load_more_comments">Lataa lisää kommentteja</string>
     <string name="cannot_save_gif">Gif-kuvaa ei voi tallentaa</string>
-    <string name="upload_image">Lähetä kuva</string>
     <string name="settings_open_source_summary">Lisää tähti GitHubissa jos tykkäät tästä sovelluksesta</string>
     <string name="app_lock_timeout_5_hours">5 tuntia</string>
     <string name="community_multiselection_activity_label">Valitse yhteisöt</string>
@@ -258,7 +252,6 @@
     <string name="app_lock_timeout_5_mins">5 minuuttia</string>
     <string name="theme_item_is_amoled_theme">Aseta Amoled-teemaksi</string>
     <string name="rules">Säännöt</string>
-    <string name="send_comment_failed">Kommenttia ei voitu lähettää</string>
     <string name="copy_raw_text">Kopioi raakatekstinä</string>
     <string name="settings_show_statistics">Näytä tilastot</string>
     <string name="settings_app_lock_title">Sovelluksen lukitus</string>
@@ -277,8 +270,6 @@
     <string name="only_nsfw">Vain NSFW</string>
     <string name="settings_link_handler_value_external_browser">Ulkoinen sovellus</string>
     <string name="theme_item_spoiler_text_color">Paljastustekstin väri</string>
-    <string name="no_rule">Ei sääntöjä</string>
-    <string name="error_getting_image">Virhe kuvaa noutaessa</string>
     <string name="always_on">Aina päällä</string>
     <string name="delete_post_success">Poisto onnistui</string>
     <string name="settings_gestures_and_buttons_title">Eleet ja painikkeet</string>
@@ -299,7 +290,6 @@
     <string name="error_loading_image_tap_to_retry">Virhe ladatessa kuvaa. Napauta yrittääksesi uudelleen.</string>
     <string name="message_content_required">Kerro jotain vastaanottajalle</string>
     <string name="unfollow_failed">Seuraamisen lopettaminen epäonnistui</string>
-    <string name="choose_a_user">Valitse käyttäjä</string>
     <string name="no_more_posts">Ei enempää viestejä</string>
     <string name="user_themes">Omat teemat</string>
     <string name="sort_time_6months">6 kuukautta</string>
@@ -336,12 +326,10 @@
     <string name="cancel">Peruuta</string>
     <string name="settings_about_master_title">Tietoja</string>
     <string name="block_community_success">Yhteisö estetty!</string>
-    <string name="uploaded_images">Lähetetyt kuvat</string>
     <string name="settings_category_customization_title">Mukautus</string>
     <string name="theme_item_post_title_color">Viestin otsikon väri</string>
     <string name="action_hide_post">Piilota viesti</string>
     <string name="post_saved_failed">Viestin tallennus ei onnistu</string>
-    <string name="please_wait">Odota hetki</string>
     <string name="settings_share_title">Jaa</string>
     <string name="refresh">Päivitä</string>
     <string name="action_unmark_nsfw">Poista NSFW-merkintä</string>
@@ -426,7 +414,6 @@
     <string name="theme_item_spoiler_background_color">Paljastuksen taustaväri</string>
     <string name="never">Ei koskaan</string>
     <string name="refresh_post_failed">Viestin päivittäminen epäonnistui</string>
-    <string name="post_image_activity_label">Kuvan sisältävä viesti</string>
     <string name="edited">Muokattu</string>
     <string name="settings_nsfw_and_spoiler_dangerous_group_title">Vaaralliset</string>
     <string name="settings_preview_font_title">Fontin esikatselu</string>
@@ -457,7 +444,6 @@
     <string name="message_username_required">Kenelle haluat lähettää tämän viestin\?</string>
     <string name="display_name_text">Näyttönimi</string>
     <string name="copy_all_markdown">Kopioi kaikki Markdownina</string>
-    <string name="post_link_hint">URL-osoite</string>
     <string name="random_nsfw_community">Satunnainen NSFW-yhteisö</string>
     <string name="post_layout_card_2">Korttiasettelu 2</string>
     <string name="subscribe_failed">Tilaus epäonnistui</string>
@@ -492,7 +478,6 @@
     <string name="go_to_thing_hint">Nimi</string>
     <string name="comments">Kommentit</string>
     <string name="unsubscribe">Lopeta tilaus</string>
-    <string name="select_again">Valitse uudelleen</string>
     <string name="follow">Seuraa</string>
     <string name="elapsed_time_a_month_ago">1 kuukausi</string>
     <string name="text_hint">Teksti</string>
@@ -501,10 +486,8 @@
     <string name="settings_font_family_title">Fonttiperhe</string>
     <string name="instance_info">Instanssin tiedot</string>
     <string name="user_password">Salasana</string>
-    <string name="rules_activity_label">Säännöt</string>
     <string name="unblock_user_success">Estäminen lopetettu</string>
     <string name="comment_count_detail">%1$,d kommenttia</string>
-    <string name="select_from_gallery">Valitse kuva</string>
     <string name="settings_custom_font_family_title">Mukautettu fonttiperhe</string>
     <string name="settings_video_autoplay_title">Videon automaattitoisto</string>
     <string name="post_layout_gallery">Galleria-asettelu</string>
@@ -528,9 +511,6 @@
     <string name="settings_swipe_to_go_back_title">Pyyhkäise oikealle siirtyäksesi takaisin</string>
     <string name="load_comments_failed">Virhe ladatessa kommentteja.
 \nNapauta yrittääksesi uudelleen.</string>
-    <string name="error_processing_image">Virhe kuvaa käsiteltäessä</string>
-    <string name="error_loading_rules">Virhe ladatessa sääntöjä.
-\nNapauta yrittääksesi uudelleen.</string>
     <string name="locked_post_comment_unavailable">Lukittu viesti. Kommentointi ei saatavilla.</string>
     <string name="locked_post_reply_unavailable">Lukittu viesti. Vastaus ei saatavilla.</string>
     <string name="load_messages_failed">Virhe ladatessa viestejä.
@@ -543,14 +523,9 @@
     <string name="comment_filter_preference_activity_label">Kommenttisuodatin</string>
     <string name="write_comment_hint">Kiinnostavat ajatuksesi tähän</string>
     <string name="comment_content_required">Missä on kiinnostava ajatuksesi?</string>
-    <string name="sending_comment">Lähetetään</string>
     <string name="title_required">Viesti tarvitsee hyvän otsikon</string>
-    <string name="link_required">Hei, missä linkki?</string>
-    <string name="posting">Lähetetään</string>
-    <string name="post_failed">Ei pystytty lähettämään</string>
     <string name="download_started">Lataus aloitettu. Katso ilmoitus edistyksestä.</string>
     <string name="no_activity_found_for_share">Ei ole olemassa sovellusta, joka pystyisi käsittelemään tämän jakotoiminnon</string>
-    <string name="posting_image">Lähetetään kuvaa</string>
     <string name="posting_gallery">Lähetetään galleriaa</string>
     <string name="mark_nsfw_failed">NSFW:ksi merkitseminen epäonnistui</string>
     <string name="unmark_nsfw_success">Poistettiin NSFW-merkintä onnistuneesti</string>
@@ -566,14 +541,12 @@
     <string name="confirm_delete_all_recent_searches">Oletko varma, että haluat poistaa kaikki viimeaikaiset haut?</string>
     <string name="action_add_to_home_screen">Lisää kotinäyttöön</string>
     <string name="no_activity_found_for_external_browser">Ei ole olemassa sovellusta, joka pystyisi käsittelemään tämän avaustoiminnon</string>
-    <string name="posting_video">Lähetetään videota</string>
     <string name="post_hide_failed">Ei pysty piilottamaan viestiä</string>
     <string name="account_switched">Tili vaihdettu, joten kaikki muut sivut ovat kadonneet.</string>
     <string name="duplicate_comment_filter_dialog_title">\'%1$s\' on jo olemassa</string>
     <string name="downloading">Ladataan</string>
     <string name="instances">Instanssit</string>
     <string name="separate_down_and_up_votes">Erottele ylä- ja alaäänet</string>
-    <string name="uploading_image">Lähetetään</string>
     <string name="downvote">Alaääni</string>
     <string name="comment_filter_name_hint">Kommenttisuodattimen nimi</string>
     <string name="theme_item_community_color">Yhteisön väri</string>
@@ -599,7 +572,6 @@
     <string name="settings_hide_favorite_communities_sections_title">Piilota suosikkiyhteisöjen osio</string>
     <string name="settings_hide_subscribed_communities_sections_title">Piilota tilattujen yhteisöjen osio</string>
     <string name="discard">Hylätäänkö?</string>
-    <string name="exit_when_submit">Poistutaanko?</string>
     <string name="share_this_app">Tsekkaa Continuity, erinomainen Lemmy-asiakasohjelmisto!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="copy_video_link">Kopioi videon linkki</string>

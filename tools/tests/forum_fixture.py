@@ -1,20 +1,41 @@
 """A small Lemmy 0.19 instance in memory: communities, people, posts and comments. It remembers what the accounts do with
-them: subscriptions, blocks, votes, changes of their own posts, and which posts are saved, read or hidden.
+them: subscriptions, blocks, votes, what they write and upload, and which posts are saved, read or hidden.
 
 It keeps every request, so that a check can tell what the app asked for, and for whom.
 """
 
 from datetime import datetime, timedelta, timezone
+from email.parser import BytesParser
+from email.policy import default
 import io
 import json
 import re
+import struct
 import time
 from urllib.parse import parse_qsl, urlsplit
 
-from inbox_fixture import Handler, InboxFixture, person
+from inbox_fixture import Handler, InboxFixture, message, person
 
 OTHER = "https://other.test"
 PUBLISHED = "2026-01-01T10:00:00Z"
+LANGUAGES = {0: ("und", "Undetermined"), 32: ("de", "Deutsch"), 37: ("en", "English"), 47: ("fr", "Français")}
+
+
+def now():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def picture_size(data):
+    """Width and height of a PNG or JPEG, or None."""
+    if data.startswith(b"\x89PNG"):
+        return struct.unpack(">II", data[16:24])
+    place = 2
+    while data.startswith(b"\xff\xd8") and place < len(data):
+        _, marker, size = struct.unpack(">BBH", data[place:place + 4])
+        if 0xC0 <= marker <= 0xC2:
+            return struct.unpack(">HH", data[place + 5:place + 9])[::-1]
+        place += 2 + size
+    return None
 
 
 class ForumFixture(InboxFixture):
@@ -43,8 +64,13 @@ class ForumFixture(InboxFixture):
         self.read, self.saved, self.hidden, self.votes = {}, {}, {}, {}
         self.seen = {}                                 # how many comments a post had when the account last opened it
         self.failures = 0                              # how many of the next requests for lists of posts fail
-        self.refused = set()                           # the changes that fail, such as "post/like"
+        self.refused = {}                              # the changes that fail, such as "post/like", and Lemmy's name for the reason
         self.asked = []
+        self.languages = {3: [0, 37]}                  # the languages of the communities that do not allow all of them
+        self.pages = {"https://www.example.org/page": "An example page"}  # the titles of pages that this instance can read
+        self.files = {}                                # what was uploaded: the name with its type, its bytes and the account
+        self.longest_side = 8000                       # of a picture that can be uploaded
+        self.upload_seconds = 0                        # how long the instance looks through a file before it answers
 
     @staticmethod
     def community(ident, name, title, origin, **values):
@@ -144,6 +170,12 @@ class ForumHandler(Handler):
         query, account = dict(parse_qsl(uri.query)), self.account()
         if picture := re.fullmatch(r"/pictrs/image/(\d+)x(\d+).*", uri.path):
             return self.send_png(int(picture[1]), int(picture[2]))
+        if uri.path.startswith("/pictrs/image/delete/"):
+            token, name = uri.path.split("/")[-2:]
+            if account and token == f"delete-{name}" and fx.files.get(name, {}).get("account") == account["name"]:
+                del fx.files[name]
+            self.send_response(204)
+            return self.end_headers()
         fx.asked.append({"method": "GET", "path": uri.path, "parameters": query, "account": account and account["name"]})
         answer = getattr(self, "get_" + uri.path.removeprefix("/api/v3/").replace("/", "_"), None)
         if answer is None:
@@ -154,10 +186,13 @@ class ForumHandler(Handler):
     def do_POST(self):
         fx = self.server
         body = self.rfile.read(int(self.headers["Content-Length"]))
-        data, account, path = json.loads(body), self.account(), urlsplit(self.path).path
+        account, path = self.account(), urlsplit(self.path).path
+        if path == "/pictrs/image":
+            return self.send_json(*self.keep_file(body, account))
+        data = json.loads(body)
         fx.asked.append({"method": self.command, "path": path, "parameters": data, "account": account and account["name"]})
-        if path.removeprefix("/api/v3/") in fx.refused:
-            return self.send_json(400, {"error": "fixture"})
+        if reason := fx.refused.get(path.removeprefix("/api/v3/")):
+            return self.send_json(400, {"error": reason})
         answer = getattr(self, "post_" + path.removeprefix("/api/v3/").replace("/", "_"), None)
         if answer is None:
             self.rfile = io.BytesIO(body)
@@ -167,6 +202,22 @@ class ForumHandler(Handler):
 
     do_PUT = do_POST
 
+    def keep_file(self, body, account):
+        """Answers like pict-rs, which keeps the files behind Lemmy."""
+        fx = self.server
+        head = b"Content-Type: " + self.headers["Content-Type"].encode() + b"\r\n\r\n"
+        parts = list(BytesParser(policy=default).parsebytes(head + body).iter_parts())
+        if not account or len(parts) != 1 or parts[0].get_param("name", header="content-disposition") != "images[]":
+            return 400, {"error": "incorrect_login"}
+        time.sleep(fx.upload_seconds)
+        data, kind = parts[0].get_payload(decode=True), parts[0].get_content_type()
+        width, height = picture_size(data) or (320, 180)
+        if max(width, height) > fx.longest_side:
+            return 400, {"msg": "Error in upload: Too wide", "code": "validate-width"}
+        name = f"{width}x{height}-{len(fx.files) + 1}.{kind.split('/')[1]}"
+        fx.files[name] = {"type": kind, "data": data, "account": account["name"]}
+        return 201, {"msg": "ok", "files": [{"file": name, "delete_token": f"delete-{name}"}]}
+
     def page(self, rows, query):
         """One page of a list, as large as the app asks for."""
         size, first = int(query.get("limit", 10)), int(query.get("page", 1)) - 1
@@ -175,7 +226,8 @@ class ForumHandler(Handler):
     def get_site(self, query, account):
         fx = self.server
         account = account or fx.accounts.get(query.get("auth"))
-        site = {"version": "0.19.21", "admins": [fx.person_view(fx.second)], "all_languages": [{"id": 0, "code": "und", "name": "Undetermined"}],
+        site = {"version": "0.19.21", "admins": [fx.person_view(fx.second)],
+                "all_languages": [{"id": ident, "code": code, "name": name} for ident, (code, name) in LANGUAGES.items()],
                 "site_view": {"site": {"id": 1, "name": "Forum fixture", "sidebar": "About this instance"},
                               "local_site": {"enable_nsfw": True, "enable_downvotes": True, "community_creation_admin_only": False},
                               "counts": {"users": 4, "posts": 2, "comments": 60, "communities": 4, "users_active_month": 2}}}
@@ -195,7 +247,7 @@ class ForumHandler(Handler):
         for ident, community in fx.communities.items():
             full = f"{community['name']}@{urlsplit(community['actor_id']).netloc}"
             if query.get("id") == str(ident) or name == full or (name == community["name"] and community["local"]):
-                return 200, {"community_view": fx.community_view(ident, account), "discussion_languages": [],
+                return 200, {"community_view": fx.community_view(ident, account), "discussion_languages": fx.languages.get(ident, []),
                              "moderators": [{"community": community, "moderator": fx.fan}]}
         return 404, {"error": "couldnt_find_community"}
 
@@ -247,6 +299,10 @@ class ForumHandler(Handler):
             fx.read[key], fx.seen[key] = True, len(fx.comments)
         return 200, {"post_view": view, "moderators": [], "cross_posts": []}
 
+    def get_post_site_metadata(self, query, account):
+        title = self.server.pages.get(query.get("url"))
+        return 200, {"metadata": {"title": title, "content_type": "text/html"} if title else {}}
+
     def get_comment(self, query, account):
         fx = self.server
         found = [comment for comment in fx.comments if str(comment["id"]) == query.get("id")]
@@ -261,9 +317,10 @@ class ForumHandler(Handler):
         fx, address = self.server, query.get("q", "")
         if "slow" in address:
             time.sleep(6)
-        if address not in fx.elsewhere:
+        own = {row["ap_id"]: (kind, row["id"]) for kind, rows in (("post", fx.posts), ("comment", fx.comments)) for row in rows}
+        if address not in fx.elsewhere | own:
             return 400, {"error": "couldnt_find_object"}
-        kind, ident = fx.elsewhere[address]
+        kind, ident = (fx.elsewhere | own)[address]
         if kind == "post":
             return 200, {"post": fx.post_view(next(post for post in fx.posts if post["id"] == ident))}
         return 200, {"comment": fx.comment_view(next(comment for comment in fx.comments if comment["id"] == ident))}
@@ -319,9 +376,42 @@ class ForumHandler(Handler):
         return 200, {"post_view": fx.post_view(post, account)}
 
     def post_post(self, data, account):
-        """Edits a post. What the app leaves out stays as it is."""
-        changed = {name: data[name] for name in ("name", "url", "body", "nsfw") if data.get(name) is not None}
-        return self.change_own_post(data, account, updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **changed)
+        """Creates a post, or changes one: what the app leaves out stays as it is, and what it sends empty goes."""
+        fx = self.server
+        names = {"name": "name", "url": "url", "body": "body", "alt_text": "alt_text", "nsfw": "nsfw", "language_id": "language_id",
+                 "custom_thumbnail": "thumbnail_url"}
+        values = {names[name]: None if value == "" else value for name, value in data.items() if name in names}
+        if "url" in values:
+            values["url_content_type"] = "image/png" if "/pictrs/image/" in (values["url"] or "") else None
+        if self.command == "PUT":
+            return self.change_own_post(data, account, updated=now(), **values)
+        post = fx.post(max(post["id"] for post in fx.posts) + 1, values.pop("name"), account, data["community_id"], published=now(), **values)
+        fx.posts.insert(0, post)
+        fx.votes[account["id"], post["id"]], fx.read[account["id"], post["id"]] = 1, True
+        return 200, {"post_view": fx.post_view(post, account)}
+
+    def post_comment(self, data, account):
+        """Creates a comment, or changes one."""
+        fx = self.server
+        if self.command == "PUT":
+            comment = next(row for row in fx.comments if row["id"] == data["comment_id"])
+            if comment["creator"] is not account:
+                return 400, {"error": "no_comment_edit_allowed"}
+            comment.update(content=data["content"], updated=now())
+        else:
+            comment = fx.comment(max(row["id"] for row in fx.comments) + 1, data["content"], account, data["post_id"])
+            comment["published"] = now()
+            if parent := next((row for row in fx.comments if row["id"] == data.get("parent_id")), None):
+                comment["path"] = f"{parent['path']}.{comment['id']}"
+            fx.comments.append(comment)
+        return 200, {"comment_view": fx.comment_view(comment, account), "recipient_ids": []}
+
+    def post_private_message(self, data, account):
+        fx = self.server
+        recipient = next(who for who in fx.people if who["id"] == data["recipient_id"])
+        row = message(len(fx.messages) + 1, account, recipient, data["content"])
+        fx.messages.insert(0, row)
+        return 200, {"private_message_view": row}
 
     def post_post_delete(self, data, account):
         return self.change_own_post(data, account, deleted=data["deleted"])

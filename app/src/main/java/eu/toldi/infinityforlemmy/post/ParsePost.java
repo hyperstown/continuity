@@ -1,23 +1,18 @@
 package eu.toldi.infinityforlemmy.post;
 
-import android.os.Handler;
-
 import androidx.annotation.Nullable;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
 import eu.toldi.infinityforlemmy.markdown.LemmyMarkdown;
-import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
@@ -30,20 +25,6 @@ public final class ParsePost {
     private static final Pattern STREAMABLE_PATH = Pattern.compile("/(?:s/)?([A-Za-z0-9_]+)/?");
 
     private ParsePost() {
-    }
-
-    public static void parsePost(Executor executor, Handler handler, PostEnricher postEnricher,
-                                 String response, ParsePostListener parsePostListener) {
-        executor.execute(() -> {
-            try {
-                Post post = readAnswer(response);
-                postEnricher.enrich(Collections.singletonList(post));
-                handler.post(() -> parsePostListener.onParsePostSuccess(post));
-            } catch (JSONException e) {
-                e.printStackTrace();
-                handler.post(parsePostListener::onParsePostFail);
-            }
-        });
     }
 
     /** Reads Lemmy's answer to a change of a post. */
@@ -72,6 +53,8 @@ public final class ParsePost {
         result.url = JSONUtils.text(post, "url", "");
         result.altText = JSONUtils.text(post, "alt_text", null);
         result.permalink = post.getString("ap_id");
+        result.thumbnailUrl = JSONUtils.text(post, "thumbnail_url", "");
+        result.languageId = post.optInt("language_id");
         result.postTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "published", null));
         result.editedTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "updated", null));
         result.selfText = body;
@@ -115,7 +98,7 @@ public final class ParsePost {
      */
     private static void readMedia(Post result, JSONObject post, String body, @Nullable JSONObject details) {
         String url = result.url;
-        String thumbnail = JSONUtils.text(post, "thumbnail_url", "");
+        String thumbnail = result.thumbnailUrl;
         if (url.isEmpty()) {
             result.postType = Post.TEXT_TYPE;
             List<LemmyMarkdown.Picture> pictures = LemmyMarkdown.getPictures(body);
@@ -193,11 +176,5 @@ public final class ParsePost {
         if (url == null || !url.host().equals("streamable.com")) return null;
         Matcher match = STREAMABLE_PATH.matcher(url.encodedPath());
         return match.matches() ? match.group(1) : null;
-    }
-
-    public interface ParsePostListener {
-        void onParsePostSuccess(Post post);
-
-        void onParsePostFail();
     }
 }

@@ -154,12 +154,12 @@ def check_own_post(phone, fixture):
     for title, field in (("My own post", "bold"), ("My cat", "Look")):
         fixture.asked.clear()
         choose(phone, title, "Edit Post")
-        phone.await_activity("EditPostActivity")
+        phone.await_activity("ComposePostActivity")
         phone.await_text(field)
-        phone.element("post_title_text_view_edit_post_activity", tap=True)
+        phone.element("title", tap=True)
         phone.adb("shell", "input", "keyevent", "123")
         phone.adb("shell", "input", "text", "X")
-        phone.element("action_send_edit_post_activity", tap=True)
+        phone.element("action_send", tap=True)
         request = fixture.await_request("Editing", "post", name=title + "X")[0]
         assert not request["parameters"].get("url"), f"Editing gave the post a link: {request}"
         phone.await_activity("MainActivity")
@@ -184,7 +184,7 @@ def check_other_posts(phone, fixture):
     phone.element("android:id/button1", tap=True)
     fixture.await_request("Reporting", "post/report", post_id=33, reason="Fixture")
 
-    fixture.refused.add("post/like")
+    fixture.refused["post/like"] = "fixture"
     phone.bring_up("A page")
     phone.tap(phone.below("A page", "post_upvote"))
     fixture.await_request("Voting", "post/like", post_id=33, score=1)

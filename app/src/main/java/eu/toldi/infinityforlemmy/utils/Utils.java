@@ -2,17 +2,14 @@ package eu.toldi.infinityforlemmy.utils;
 
 import android.app.Activity;
 import android.content.Context;
-import android.database.Cursor;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
 import android.net.NetworkInfo;
-import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
-import android.provider.OpenableColumns;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.style.TypefaceSpan;
@@ -21,15 +18,12 @@ import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.Toolbar;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.text.HtmlCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.WindowInsetsCompat;
@@ -37,7 +31,6 @@ import androidx.core.view.WindowInsetsCompat;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.RequestBuilder;
 import com.bumptech.glide.request.RequestOptions;
-import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -46,19 +39,14 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
-import java.io.IOException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Locale;
-import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.UploadedImage;
 import io.noties.markwon.core.spans.CustomTypefaceSpan;
 
 public final class Utils {
@@ -369,69 +357,6 @@ public final class Utils {
             drawable.setTint(color);
         }
         return drawable;
-    }
-
-    public static void uploadLemmyImage(Context context, Executor executor, RetrofitHolder retrofit,
-                                        String accessToken, EditText editText, CoordinatorLayout coordinatorLayout,
-                                        Uri uri, ArrayList<UploadedImage> uploadedImages) {
-        uploadLemmyImage(context, executor, retrofit.getRetrofit(), accessToken, editText, coordinatorLayout,
-                uri, uploadedImages);
-    }
-
-    public static void uploadLemmyImage(Context context, Executor executor, retrofit2.Retrofit retrofit,
-                                        String accessToken, EditText editText, CoordinatorLayout coordinatorLayout,
-                                        Uri uri, ArrayList<UploadedImage> uploadedImages) {
-        if (accessToken == null || uri == null) {
-            Toast.makeText(context, R.string.upload_image_failed, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        Toast.makeText(context, R.string.uploading_image, Toast.LENGTH_SHORT).show();
-        Handler handler = new Handler(android.os.Looper.getMainLooper());
-        executor.execute(() -> {
-            try {
-                String url = LemmyMediaUploader.upload(retrofit, accessToken, context.getContentResolver(), uri, false);
-                String filename = getFileName(context, uri);
-                String alt = filename == null ? context.getString(R.string.image) : filename;
-                handler.post(() -> {
-                    if (context instanceof Activity && (((Activity) context).isFinishing() || ((Activity) context).isDestroyed())) {
-                        return;
-                    }
-                    UploadedImage image = new UploadedImage(alt, url);
-                    uploadedImages.add(image);
-                    insertUploadedImage(editText, image);
-                    Snackbar.make(coordinatorLayout, R.string.upload_image_success, Snackbar.LENGTH_LONG).show();
-                });
-            } catch (IOException | JSONException | SecurityException error) {
-                handler.post(() -> Toast.makeText(context, R.string.upload_image_failed, Toast.LENGTH_LONG).show());
-            }
-        });
-    }
-
-    public static void insertUploadedImage(EditText editor, UploadedImage image) {
-        int start = Math.max(editor.getSelectionStart(), 0);
-        int end = Math.max(editor.getSelectionEnd(), 0);
-        String alt = image.imageName.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]");
-        editor.getText().replace(Math.min(start, end), Math.max(start, end),
-                "![" + alt + "](<" + image.imageUrl + ">)");
-    }
-
-    @Nullable
-    public static String getFileName(Context context, Uri uri) {
-        try (Cursor cursor = context.getContentResolver().query(uri,
-                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                int column = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
-                if (column >= 0) {
-                    String name = cursor.getString(column);
-                    int extension = name == null ? -1 : name.lastIndexOf('.');
-                    return extension > 0 ? name.substring(0, extension) : name;
-                }
-            }
-        } catch (RuntimeException e) {
-            // A document provider can refuse the query or disappear while it runs.
-            e.printStackTrace();
-        }
-        return null;
     }
 
     /** The external cache directory, or internal storage when external storage is unavailable. */

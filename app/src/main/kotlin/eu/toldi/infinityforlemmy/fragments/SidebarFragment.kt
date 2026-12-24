@@ -1,35 +1,24 @@
 package eu.toldi.infinityforlemmy.fragments
 
-import android.content.Intent
 import android.content.SharedPreferences
-import android.net.Uri
 import android.os.Bundle
-import android.text.Spanned
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
-import com.bumptech.glide.Glide
 import eu.toldi.infinityforlemmy.Infinity
-import eu.toldi.infinityforlemmy.activities.LinkResolverActivity
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity
 import eu.toldi.infinityforlemmy.adapters.ThingListAdapter
-import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment
-import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment
 import eu.toldi.infinityforlemmy.community.CommunityStatistics
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed
 import eu.toldi.infinityforlemmy.databinding.FragmentSidebarBinding
-import eu.toldi.infinityforlemmy.markdown.MarkdownUtils
+import eu.toldi.infinityforlemmy.markdown.MarkdownBlocks
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
-import io.noties.markwon.AbstractMarkwonPlugin
-import io.noties.markwon.MarkwonConfiguration
-import io.noties.markwon.core.MarkwonTheme
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -39,7 +28,6 @@ class SidebarFragment : Fragment(), ListPage {
     @Inject lateinit var theme: CustomThemeWrapper
 
     private var binding: FragmentSidebarBinding? = null
-    private var description = ""
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val activity = requireActivity() as ViewSubredditDetailActivity
@@ -71,23 +59,14 @@ class SidebarFragment : Fragment(), ListPage {
         val moderators = ThingListAdapter.people(activity, theme, theme.moderator)
         views.moderators.layoutManager = LinearLayoutManagerBugFixed(activity)
         views.moderators.adapter = moderators
-        val markwon = MarkdownUtils.createTablesAdapterMarkwon(activity, DescriptionPlugin(activity),
-            Glide.with(activity.application), { _, url ->
-                UrlMenuBottomSheetFragment.newInstance(url).show(childFragmentManager, null)
-                true
-            }, SharedPreferencesUtils.showsPicturesAsLinks(requireContext(), settings))
-        val paragraphs = MarkdownUtils.createTablesAdapter()
-        views.description.layoutManager = LinearLayoutManagerBugFixed(activity)
-        views.description.adapter = paragraphs
+        val description = MarkdownBlocks(activity, views.description, settings, theme)
 
         val community = activity.communityViewModel
         community.data.observe(viewLifecycleOwner) { shown ->
             moderators.show(shown.moderators)
             views.moderatorsCard.visibility = if (shown.moderators.isEmpty()) View.GONE else View.VISIBLE
-            description = shown.sidebarDescription.orEmpty()
-            paragraphs.setMarkdown(markwon, description)
-            paragraphs.notifyDataSetChanged()
-            views.descriptionCard.visibility = if (description.isEmpty()) View.GONE else View.VISIBLE
+            description.show(shown.sidebarDescription.orEmpty())
+            views.descriptionCard.visibility = if (shown.sidebarDescription.isNullOrEmpty()) View.GONE else View.VISIBLE
             shown.communityStats?.let { statistics ->
                 CommunityStatistics.show(statistics, views.statistics)
                 val isInHeader = settings.getBoolean(SharedPreferencesUtils.SHOW_STATISTICS, true)
@@ -108,28 +87,5 @@ class SidebarFragment : Fragment(), ListPage {
 
     override fun goBackToTop() {
         binding?.scrollView?.smoothScrollTo(0, 0)
-    }
-
-    private inner class DescriptionPlugin(private val activity: ViewSubredditDetailActivity) : AbstractMarkwonPlugin() {
-        override fun beforeSetText(textView: TextView, markdown: Spanned) {
-            activity.contentTypeface?.let { textView.typeface = it }
-            textView.setTextColor(theme.primaryTextColor)
-            textView.setOnLongClickListener {
-                if (!textView.hasSelection()) {
-                    CopyTextBottomSheetFragment.show(childFragmentManager, null, description)
-                }
-                true
-            }
-        }
-
-        override fun configureTheme(builder: MarkwonTheme.Builder) {
-            builder.linkColor(theme.linkColor)
-        }
-
-        override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
-            builder.linkResolver { _, link ->
-                startActivity(Intent(activity, LinkResolverActivity::class.java).setData(Uri.parse(link)))
-            }
-        }
     }
 }

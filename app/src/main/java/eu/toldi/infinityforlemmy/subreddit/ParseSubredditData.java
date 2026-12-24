@@ -16,7 +16,7 @@ import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 public class ParseSubredditData {
 
-    /** Reads the answer of GET /community: the community with its moderators. */
+    /** Reads the answer of GET /community: the community with its moderators and languages. */
     public static SubredditData readCommunity(String body) throws JSONException {
         JSONObject response = new JSONObject(body);
         SubredditData community = parseSubredditData(response.getJSONObject("community_view"), true);
@@ -27,6 +27,10 @@ public class ParseSubredditData {
             community.addModerator(new BasicUserInfo(moderator.getInt("id"), name,
                     LemmyUtils.fullName(name, moderator.getString("actor_id")), JSONUtils.text(moderator, "avatar"),
                     JSONUtils.text(moderator, "display_name", name)));
+        }
+        JSONArray languages = response.optJSONArray("discussion_languages");
+        for (int i = 0; languages != null && i < languages.length(); i++) {
+            community.getLanguages().add(languages.getInt(i));
         }
         return community;
     }
