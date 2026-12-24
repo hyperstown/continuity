@@ -3,7 +3,9 @@ package eu.toldi.infinityforlemmy.utils;
 import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.Nullable;
+import eu.toldi.infinityforlemmy.user.MyUserInfo;
 
+import java.util.Collections;
 import java.util.Objects;
 
 /**
@@ -289,7 +291,22 @@ public class SharedPreferencesUtils {
     }
     public static final String ACCOUNT_IMAGE_URL = "account_image_url";
     public static final String INBOX_COUNT = "inbox_count";
+    /** Whether the current account administers its instance. */
     public static final String ACCOUNT_IS_ADMIN = "account_is_admin";
+    /** The full names of the communities that the current account moderates. */
+    private static final String MODERATED_COMMUNITIES = "moderated_communities";
+
+    /** Stores what the current account may do beyond others; null stands for nothing. */
+    public static SharedPreferences.Editor putRoles(SharedPreferences.Editor editor, @Nullable MyUserInfo user) {
+        return editor.putBoolean(ACCOUNT_IS_ADMIN, user != null && user.isAdmin())
+                .putStringSet(MODERATED_COMMUNITIES, user == null ? Collections.emptySet() : user.getModeratedCommunities());
+    }
+
+    /** Whether the current account can moderate the community with this full name, which administrators always can. */
+    public static boolean isModerator(SharedPreferences currentAccount, String community) {
+        return currentAccount.getBoolean(ACCOUNT_IS_ADMIN, false)
+                || currentAccount.getStringSet(MODERATED_COMMUNITIES, Collections.emptySet()).contains(community);
+    }
     public static final String INBOX_COUNT_ACCOUNT = "inbox_count_account";
 
     /** The last unread inbox count fetched for the current account, so every screen's Inbox button can show it. */

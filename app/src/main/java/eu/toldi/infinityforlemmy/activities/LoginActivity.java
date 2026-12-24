@@ -320,13 +320,12 @@ public class LoginActivity extends BaseActivity {
                 mAccountSync.signIn(new Account(user.getQualifiedName(), user.getDisplayName(), token, null,
                         user.getProfileImageUrl(), user.getBannerImageUrl(), true, instance, canDownvote), siteInfo, () -> {
                     mRetrofit.setAccount(instance, bearerAuth ? token : null);
-                    mCurrentAccountSharedPreferences.edit()
+                    SharedPreferencesUtils.putRoles(mCurrentAccountSharedPreferences.edit(), user)
                             .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
                             .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, user.getQualifiedName())
                             .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
                             .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, user.getProfileImageUrl())
                             .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, canDownvote)
-                            .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, user.isAdmin())
                             .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearerAuth)
                             .putBoolean(SharedPreferencesUtils.instanceBearerAuthKey(instance), bearerAuth)
                             .apply();

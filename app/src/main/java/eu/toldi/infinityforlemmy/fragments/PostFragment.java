@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.fragments;
 
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -694,9 +693,7 @@ public class PostFragment extends Fragment
     private final class RowListener implements PostRows.Listener {
         @Override
         public void openPost(@NonNull Post post) {
-            rows.open(new Intent(activity, ViewPostDetailActivity.class)
-                    .putExtra(ViewPostDetailActivity.EXTRA_POST_DATA, post)
-                    .putExtra(ViewPostDetailActivity.EXTRA_POST_FRAGMENT_ID, id));
+            rows.open(ViewPostDetailActivity.intent(activity, post).putExtra(ViewPostDetailActivity.EXTRA_POST_FRAGMENT_ID, id));
         }
 
         @Override

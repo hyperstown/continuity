@@ -118,7 +118,6 @@
     <!-- Fuzzy -->
     <string name="title_required">A publicação precisa de um bom título</string>
     <string name="download_started">Transferência Iniciada. Consultar a notificação para ver o progresso.</string>
-    <string name="comment_load_more_comments">Carregar mais comentários</string>
     <string name="comment_load_more_comments_failed">Erro ao carregar. Toque para tentar novamente.</string>
     <string name="loading">A carregar</string>
     <string name="post_title_hint">Título</string>
@@ -179,7 +178,6 @@
     <string name="are_you_sure">Tem a certeza\?</string>
     <string name="edit">Editar</string>
     <string name="delete">Eliminar</string>
-    <string name="show_removed_comment_failed">Comentário removido não encontrado</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -190,7 +188,6 @@
     <string name="mark_nsfw_failed">Falhou ao marcar como 18+</string>
     <string name="unmark_nsfw_success">Desmarcado como 18+ com sucesso</string>
     <string name="unmark_nsfw_failed">Falhou ao desmarcar como 18+</string>
-    <string name="view_all_comments">Clique aqui para explorar todos os comentários</string>
     <string name="notification_new_messages">%1$d Mensagens Novas</string>
     <string name="label_account">Conta</string>
     <string name="label_preferences">Preferências</string>
@@ -548,7 +545,6 @@
 \nEla não está doente nem nada, mas certamente poderá melhorar.</string>
     <string name="edit_multi_reddit">Editar Multi-comunidade</string>
     <string name="delete_multi_reddit">Eliminar Multi-comunidade</string>
-    <string name="report">Denunciar</string>
     <string name="report_successful">Denunciado</string>
     <string name="report_failed">Falhou ao denunciar</string>
     <string name="subscribed_feed">Subscrito</string>
@@ -879,7 +875,6 @@
     <string name="action_create_github_issue">Reportar problema no GitHub</string>
     <string name="block_user">Bloquear Utilizador</string>
     <string name="settings_secure_mode_summary">Não é permitida a captura de ecrã e a gravação de vídeo. Não há pré-visualização no ecrã de aplicações recentes.</string>
-    <string name="edited">Editado</string>
     <string name="settings_app_lock_timeout_title">Tempo limite de bloqueio da aplicação</string>
     <string name="settings_fixed_height_preview_in_card_title">Altura fixa em cartão</string>
     <string name="go_to_settings">Definições</string>

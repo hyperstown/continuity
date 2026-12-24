@@ -5,7 +5,6 @@ import android.graphics.Typeface
 import android.widget.TextView
 import eu.toldi.infinityforlemmy.CustomTextView
 import eu.toldi.infinityforlemmy.activities.BaseActivity
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 
 /** The colours and fonts of posts. */
 internal class PostLook(activity: BaseActivity) {
@@ -21,11 +20,9 @@ internal class PostLook(activity: BaseActivity) {
     val content = theme.postContentColor
     val readContent = theme.readPostContentColor
     val secondary = theme.secondaryTextColor
-    val link = theme.linkColor
     val community = theme.subreddit
     val author = theme.username
     val moderator = theme.moderator
-    val admin = theme.admin
     val pin = theme.stickiedPostIconTint
     val lock = theme.lockedIconTint
     val ratio = theme.upvoteRatioIconTint
@@ -61,8 +58,5 @@ internal class PostLook(activity: BaseActivity) {
 
     companion object {
         fun tint(color: Int): ColorStateList = ColorStateList.valueOf(color)
-
-        /** For what belongs to a name, but matters less. */
-        fun darker(color: Int): Int = CustomThemeWrapper.darkenColor(color, 0.7f)
     }
 }

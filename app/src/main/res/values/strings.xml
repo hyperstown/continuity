@@ -167,7 +167,15 @@
     <string name="title_required">The post needs a good title</string>
     <string name="view_media_alt_text">View media description</string>
     <string name="download_started">Download Started. Check the notification for progress.</string>
-    <string name="comment_load_more_comments">Load more comments</string>
+    <plurals name="more_replies">
+        <item quantity="one">%1$d more reply</item>
+        <item quantity="other">%1$d more replies</item>
+    </plurals>
+    <string name="comment_unavailable">This comment is not available.</string>
+    <string name="comment_distinguished">Speaks as a moderator</string>
+    <string name="fold_replies">Collapse</string>
+    <string name="unfold_replies">Expand</string>
+    <string name="fold_thread">Collapse thread</string>
     <string name="comment_load_more_comments_failed">Load failed. Tap to retry.</string>
     <string name="comment_continue_thread">Continue thread</string>
     <string name="loading">Loading</string>
@@ -238,7 +246,6 @@
     <string name="are_you_sure">Are you sure?</string>
     <string name="edit">Edit</string>
     <string name="delete">Delete</string>
-    <string name="show_removed_comment_failed">Could not find the removed comment</string>
     <string name="cancel">Cancel</string>
     <string name="ok">OK</string>
     <string name="edit_success">Edit successfully</string>
@@ -255,7 +262,6 @@
     <string name="mark_nsfw_failed">Mark NSFW failed</string>
     <string name="unmark_nsfw_success">Unmark NSFW successfully</string>
     <string name="unmark_nsfw_failed">Unmark NSFW failed</string>
-    <string name="view_all_comments">Click here to browse all comments</string>
     <string name="notification_new_messages">%1$d New Messages</string>
     <string name="label_account">Account</string>
     <string name="label_reddit">Lemmy</string>
@@ -809,7 +815,6 @@
     <string name="comment_content_preview">I got my girlfriend a “Get better soon” card.\nShe\'s not ill or anything, but she could definitely get better.</string>
     <string name="edit_multi_reddit">Edit Multicommunity</string>
     <string name="delete_multi_reddit">Delete Multicommunity</string>
-    <string name="report">Report</string>
     <string name="report_successful">Reported</string>
     <string name="report_failed">Report failed</string>
     <string name="subscribed_feed">Subscribed</string>
@@ -846,7 +851,6 @@
     <string name="refresh">Refresh</string>
     <string name="change_sort_type">Change Sort Type</string>
     <string name="change_post_layout">Change Post Layout</string>
-    <string name="edited">Edited</string>
     <string name="edited_time">Edited on %s</string>
     <string name="warning">Warning</string>
     <string name="this_is_a_nsfw_community">This is a NSFW community.</string>

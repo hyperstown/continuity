@@ -264,8 +264,8 @@ def bounds(node):
 
 
 def tap_drawn_table_link(phone, text):
-    """Opens the link in the last row of a table at the end of a text. The rows are drawn by the text, not views of
-    their own, so this taps upwards from the end of the right column until the link opens its community."""
+    """Opens the link in the last row of a table at the end of a text, and tells where it is. The rows are drawn by the
+    text, not views of their own, so this taps upwards from the end of the right column until the link opens its community."""
     left, top, right, bottom = bounds(find_text(phone, text))
     step = max(4, int(8 * density(phone)))
     for y in range(bottom - step, top, -step):
@@ -279,6 +279,7 @@ def tap_drawn_table_link(phone, text):
         raise AssertionError(f"No link in the table after {text!r} opened")
     phone.adb("shell", "input", "keyevent", "4")
     phone.await_activity("ViewPostDetailActivity")
+    return left + (right - left) * 3 // 4, y
 
 
 def table_cell(phone, text):
@@ -291,8 +292,11 @@ def check_table_links(phone):
     find_text(phone, "All episodes")
     shot(phone, "table-post")
     tap_drawn_table_link(phone, "All episodes")
-    tap_drawn_table_link(phone, "Also here")
+    x, y = tap_drawn_table_link(phone, "Also here")
     require(any("Also here" in t for t in texts(phone)), "Opening a link in a comment's table must not collapse the comment")
+    phone.adb("shell", "input", "swipe", str(x), str(y), str(x), str(y), "900")
+    phone.element("Copy Link")
+    phone.adb("shell", "input", "keyevent", "4")
 
 
 def check_table_screens(phone):

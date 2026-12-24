@@ -44,7 +44,6 @@ import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.comment.Comment;
-import eu.toldi.infinityforlemmy.comment.ParseComment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.post.ParsePost;
 import eu.toldi.infinityforlemmy.utils.DownloadFileName;
@@ -150,11 +149,11 @@ public class LinkResolverActivity extends BaseActivity {
         } else if (!link.host.equals(LemmyUtils.host(mRetrofit.getBaseURL()))) {
             resolve(link.address, () -> askItsInstance(link));
         } else if (link.kind == LemmyLink.Kind.POST) {
-            leaveFor(postIntent(link.id));
+            leaveFor(ViewPostDetailActivity.intent(this, link.id, 0));
         } else {
             // The screen needs the post that the comment belongs to.
             ask(mRetrofit.getRetrofit().create(LemmyAPI.class).getComment(link.id, accessToken),
-                    body -> commentIntent(new JSONObject(body).getJSONObject("comment_view")), this::leaveFor,
+                    body -> ViewPostDetailActivity.intent(this, Comment.readAnswer(body)), this::leaveFor,
                     this::openUnresolved);
         }
     }
@@ -186,9 +185,9 @@ public class LinkResolverActivity extends BaseActivity {
             JSONObject comment = found.optJSONObject("comment");
             JSONObject community = found.optJSONObject("community");
             if (post != null) {
-                return postIntent(post.getJSONObject("post").getInt("id"));
+                return ViewPostDetailActivity.intent(this, post.getJSONObject("post").getInt("id"), 0);
             } else if (comment != null) {
-                return commentIntent(comment);
+                return ViewPostDetailActivity.intent(this, Comment.read(comment));
             } else if (community != null) {
                 return nameIntent(true, fullName(community.getJSONObject("community")));
             }
@@ -253,17 +252,6 @@ public class LinkResolverActivity extends BaseActivity {
                 .setNegativeButton(R.string.cancel, (view, which) -> finish())
                 .setOnCancelListener(view -> finish())
                 .show();
-    }
-
-    private Intent postIntent(int id) {
-        return new Intent(this, ViewPostDetailActivity.class).putExtra(ViewPostDetailActivity.EXTRA_POST_ID, id);
-    }
-
-    private Intent commentIntent(JSONObject commentView) throws JSONException {
-        Comment comment = ParseComment.parseSingleComment(commentView);
-        return postIntent(comment.getPostId())
-                .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
-                .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId());
     }
 
     private Intent nameIntent(boolean isCommunity, String fullName) {

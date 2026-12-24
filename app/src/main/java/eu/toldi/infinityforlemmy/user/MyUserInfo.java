@@ -7,7 +7,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
@@ -77,6 +79,14 @@ public class MyUserInfo {
                     LemmyUtils.fullName(communityName, community.getString("actor_id")), JSONUtils.text(community, "icon"),
                     accountName, false);
         });
+    }
+
+    /** The full names of the communities that the account moderates. */
+    public Set<String> getModeratedCommunities() {
+        return new HashSet<>(readList("moderates", item -> {
+            JSONObject community = item.getJSONObject("community");
+            return LemmyUtils.fullName(community.getString("name"), community.getString("actor_id"));
+        }));
     }
 
     /** Everything that the account does not want to see, as rows of the given account. */

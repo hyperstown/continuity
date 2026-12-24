@@ -112,7 +112,6 @@
     <!-- Fuzzy -->
     <string name="title_required">A posztnak szüksége van egy jó címre</string>
     <string name="download_started">Letöltés elkezdődött. Tekintsd meg az értesítést az folyamat értékéhez.</string>
-    <string name="comment_load_more_comments">Tölts be több kommentet</string>
     <string name="comment_load_more_comments_failed">Betöltés sikertelen. Koppints az újraprbálkozáshoz.</string>
     <string name="loading">Betöltés</string>
     <string name="post_title_hint">Cím</string>
@@ -172,7 +171,6 @@
     <string name="are_you_sure">Biztos vagy benne\?</string>
     <string name="edit">Szerkesztés</string>
     <string name="delete">Törlés</string>
-    <string name="show_removed_comment_failed">Az eltávolított komment nem található</string>
     <string name="cancel">Mégse</string>
     <string name="ok">OK</string>
     <string name="edit_success">Szerkesztés sikeres</string>
@@ -182,7 +180,6 @@
     <string name="mark_nsfw_failed">NSFW-nek jelölése sikertelen</string>
     <string name="unmark_nsfw_success">NSFW-nek jelölés visszavonása sikeres</string>
     <string name="unmark_nsfw_failed">NSFW-nek jelölésének visszavonása sikeretelen</string>
-    <string name="view_all_comments">Koppints ide az összes komment böngészéséhez</string>
     <string name="notification_new_messages">%1$d Új üzenet</string>
     <string name="label_account">Fiók</string>
     <string name="label_preferences">Preferenciák</string>
@@ -558,7 +555,6 @@
 \nŐ nem beteg vagy valami, de azért jobban lehetne már.</string>
     <string name="edit_multi_reddit">Multireddit szerkeztése</string>
     <string name="delete_multi_reddit">Multireddit törlése</string>
-    <string name="report">Jelent</string>
     <string name="report_successful">Jelentve</string>
     <string name="report_failed">Jelentés nem sikerült</string>
     <string name="subscribed_feed">Home</string>

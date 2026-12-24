@@ -45,12 +45,12 @@ class ComposeCommentActivity : ComposerActivity() {
 
         @JvmStatic
         fun reply(context: Context, comment: Comment): Intent = Intent(context, ComposeCommentActivity::class.java)
-            .putExtra(EXTRA_POST, comment.postId).putExtra(EXTRA_COMMENT, comment.id).putExtra(EXTRA_PERMALINK, comment.permalink)
-            .putExtra(EXTRA_HEADING, comment.authorQualifiedName).putExtra(EXTRA_TEXT, comment.commentMarkdown)
+            .putExtra(EXTRA_POST, comment.postId).putExtra(EXTRA_COMMENT, comment.id).putExtra(EXTRA_PERMALINK, comment.link)
+            .putExtra(EXTRA_HEADING, comment.author.qualifiedName).putExtra(EXTRA_TEXT, comment.text)
 
         @JvmStatic
         fun edit(context: Context, comment: Comment): Intent = Intent(context, ComposeCommentActivity::class.java)
-            .putExtra(EXTRA_COMMENT, comment.id).putExtra(EXTRA_IS_CHANGE, true).putExtra(EXTRA_TEXT, comment.commentMarkdown)
+            .putExtra(EXTRA_COMMENT, comment.id).putExtra(EXTRA_IS_CHANGE, true).putExtra(EXTRA_TEXT, comment.text)
     }
 
     override fun inject() = (application as Infinity).appComponent.inject(this)

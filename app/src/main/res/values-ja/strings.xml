@@ -126,7 +126,6 @@
     <!-- Fuzzy -->
     <string name="title_required">タイトルが必要です</string>
     <string name="download_started">ダウンロードを開始しました。進捗は通知で確認してください。</string>
-    <string name="comment_load_more_comments">コメントをさらにロードする</string>
     <string name="comment_load_more_comments_failed">ロードに失敗しました。タップでリトライします。</string>
     <string name="loading">ロード中</string>
     <string name="post_title_hint">タイトル</string>
@@ -191,7 +190,6 @@
     <string name="are_you_sure">よろしいですか？</string>
     <string name="edit">編集</string>
     <string name="delete">削除</string>
-    <string name="show_removed_comment_failed">削除済みのコメントを取得できませんでした</string>
     <string name="cancel">キャンセル</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -207,7 +205,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="view_all_comments">タップして全てのコメントを表示</string>
     <string name="notification_new_messages">%1$d個の新しいメッセージ</string>
     <string name="label_account">アカウント</string>
     <string name="label_preferences">環境設定</string>
@@ -595,7 +592,6 @@
     <string name="comment_content_preview">オチがないのがオチなんですね。</string>
     <string name="edit_multi_reddit">カスタムフィードを編集</string>
     <string name="delete_multi_reddit">カスタムフィードを削除</string>
-    <string name="report">通報</string>
     <string name="report_successful">通報しました</string>
     <string name="report_failed">通報できませんでした</string>
     <string name="subscribed_feed">ホーム</string>

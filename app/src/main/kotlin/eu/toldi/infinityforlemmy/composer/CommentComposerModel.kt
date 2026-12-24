@@ -7,8 +7,6 @@ import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.apis.LoadFailure
 import eu.toldi.infinityforlemmy.comment.Comment
 import eu.toldi.infinityforlemmy.comment.CommentActions
-import eu.toldi.infinityforlemmy.comment.ParseComment
-import eu.toldi.infinityforlemmy.events.CommentChangedEvent
 import eu.toldi.infinityforlemmy.events.CommentSentEvent
 import org.greenrobot.eventbus.EventBus
 import org.json.JSONObject
@@ -46,7 +44,7 @@ class CommentComposerModel(application: Application) : ComposerModel(application
         if (parent != 0) {
             request["parent_id"] = parent
         }
-        send(api()!!.postComment(request), CommentActions::readAnswer) { comment ->
+        send(api()!!.postComment(request), Comment::readAnswer) { comment ->
             if (account.accountName == target.reader && account.instance_url.trimEnd('/') == target.origin) {
                 EventBus.getDefault().post(CommentSentEvent(comment))
             } else {
@@ -59,8 +57,8 @@ class CommentComposerModel(application: Application) : ComposerModel(application
     /** Looks the comment up as the account that the app shows: another instance needs to be told of it. */
     private fun showToReader(comment: Comment, target: Target) {
         val call = clients.forAccount(target.origin, target.readerToken).create(LemmyAPI::class.java)
-            .resolveObject(comment.permalink, target.readerToken)
-        ApiCall.start(call, { body -> ParseComment.parseSingleComment(JSONObject(body).getJSONObject("comment")) },
+            .resolveObject(comment.link, target.readerToken)
+        ApiCall.start(call, { body -> Comment.read(JSONObject(body).getJSONObject("comment")) },
             object : ApiCall.Listener<Comment> {
                 override fun onSuccess(result: Comment) = EventBus.getDefault().post(CommentSentEvent(result))
 
@@ -71,8 +69,8 @@ class CommentComposerModel(application: Application) : ComposerModel(application
 
     fun change(comment: Int, text: String, draft: String?) {
         val token = author.value?.accessToken ?: return
-        send(api()!!.commentEdit(mapOf("comment_id" to comment, "content" to text, "auth" to token)), CommentActions::readAnswer) { changed ->
-            EventBus.getDefault().post(CommentChangedEvent(changed))
+        send(api()!!.commentEdit(mapOf("comment_id" to comment, "content" to text, "auth" to token)), Comment::readAnswer) { changed ->
+            CommentActions.renew(changed)
             conclude(text, draft)
         }
     }

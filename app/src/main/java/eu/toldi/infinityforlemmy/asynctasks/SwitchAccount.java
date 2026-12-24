@@ -45,14 +45,13 @@ public class SwitchAccount {
         // Existing installations learn the instance mode on their first switch after upgrading.
         boolean bearer = prefs.getBoolean(modeKey, true);
         holder.setAccount(instance, bearer ? token : null);
-        prefs.edit()
+        // The home screen restores the roles after it fetches the new account's site.
+        SharedPreferencesUtils.putRoles(prefs.edit(), null)
                 .putString(SharedPreferencesUtils.ACCESS_TOKEN, token)
                 .putString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, account.getAccountName())
                 .putString(SharedPreferencesUtils.ACCOUNT_INSTANCE, instance)
                 .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearer)
                 .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, account.canDownvote())
-                // The home screen restores the role after it fetches the new account's site.
-                .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, false)
                 .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, account.getProfileImageUrl()).apply();
         if (knownMode) {
             listener.switched(account);
@@ -65,10 +64,9 @@ public class SwitchAccount {
                 if (!SharedPreferencesUtils.isCurrentAccount(prefs, account.getAccountName(), instance, token)) return;
                 boolean useBearer = site.supportsBearerAuth();
                 holder.setAccount(instance, useBearer ? token : null);
-                prefs.edit().putBoolean(modeKey, useBearer)
+                SharedPreferencesUtils.putRoles(prefs.edit(), site.getUser()).putBoolean(modeKey, useBearer)
                         .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, useBearer)
-                        .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes())
-                        .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, site.getUser() != null && site.getUser().isAdmin()).apply();
+                        .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes()).apply();
                 listener.switched(account);
             }
 

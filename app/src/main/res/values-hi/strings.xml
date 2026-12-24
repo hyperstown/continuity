@@ -121,7 +121,6 @@
     <!-- Fuzzy -->
     <string name="title_required">पोस्ट कि अच्छा शीर्षक चाहिए</string>
     <string name="download_started">डाउनलोड शुरू हो गया है। प्रगति देखने के लिए नोटिफिकेशन देखें।</string>
-    <string name="comment_load_more_comments">और टिप्पणियां देखें</string>
     <string name="comment_load_more_comments_failed">लोड असफल। पुनः प्रयास के लिए यहां दबाएं।</string>
     <string name="loading">लोड हो रहा है</string>
     <string name="post_title_hint">शीर्षक</string>
@@ -186,7 +185,6 @@ Behavior -->
     <string name="are_you_sure">क्या आपको यकीन है\?</string>
     <string name="edit">संपादन करें</string>
     <string name="delete">हटाएं</string>
-    <string name="show_removed_comment_failed">हटाई हुई टिप्पणी नहीं खोज सका</string>
     <string name="cancel">निरस्त करें</string>
     <string name="ok">ठीक है</string>
     <!-- Fuzzy -->
@@ -203,7 +201,6 @@ Behavior -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="view_all_comments">सभी टिप्पणियां देखने के लिए यहां दबाएं</string>
     <string name="notification_new_messages">%1$d नया संदेश</string>
     <string name="label_account">खाता</string>
     <string name="label_preferences">प्राथमिकताएं</string>
@@ -585,7 +582,6 @@ Behavior -->
 \nवह बीमार नहीं है, लेकिन वह निश्चित रूप से अच्छी हो जाएगी।</string>
     <string name="edit_multi_reddit">मल्टीरैडिट्स संपादित करें</string>
     <string name="delete_multi_reddit">मल्टीरैडिट्स मिटा दें</string>
-    <string name="report">रिपोर्ट</string>
     <string name="report_successful">रिपोर्ट कर दी गई</string>
     <string name="report_failed">रिपोर्ट असफल</string>
     <string name="subscribed_feed">होम</string>

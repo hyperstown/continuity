@@ -290,10 +290,9 @@ class ComposePostActivity : ComposerActivity() {
             val author = model.author.value!!
             startActivity(when {
                 author.accountName == currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null) ->
-                    Intent(this, ViewPostDetailActivity::class.java).putExtra(ViewPostDetailActivity.EXTRA_POST_DATA, post)
+                    ViewPostDetailActivity.intent(this, post)
                 // The app goes on as the account that is signed in, or as none.
-                author.instance_url.trimEnd('/') == clients.baseURL ->
-                    Intent(this, ViewPostDetailActivity::class.java).putExtra(ViewPostDetailActivity.EXTRA_POST_ID, post.id)
+                author.instance_url.trimEnd('/') == clients.baseURL -> ViewPostDetailActivity.intent(this, post.id, 0)
                 else -> Intent(this, LinkResolverActivity::class.java).setData(Uri.parse(post.permalink))
             })
         } else {

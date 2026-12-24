@@ -117,7 +117,6 @@
     <string name="select_a_community">Wybierz najpierw subreddit</string>
     <string name="title_required">Post wymaga dobrego tytułu</string>
     <string name="download_started">Rozpoczęto pobieranie. Sprawdź postęp w powiadomieniu.</string>
-    <string name="comment_load_more_comments">Załaduj więcej komentarzy</string>
     <string name="comment_load_more_comments_failed">Nie udało się załadować. Naciśnij, aby spróbować ponownie.</string>
     <string name="loading">Ładowanie</string>
     <string name="post_title_hint">Tytuł</string>
@@ -175,7 +174,6 @@
     <string name="are_you_sure">Jesteś pewien\?</string>
     <string name="edit">Edytuj</string>
     <string name="delete">Usuń</string>
-    <string name="show_removed_comment_failed">Nie można znaleźć usuniętego komentarza</string>
     <string name="cancel">Anuluj</string>
     <string name="ok">OK</string>
     <string name="edit_success">Zedytowano pomyślnie</string>
@@ -185,7 +183,6 @@
     <string name="mark_nsfw_failed">Nie udało się oznaczyć jako NSFW</string>
     <string name="unmark_nsfw_success">Odznaczono NSFW pomyślnie</string>
     <string name="unmark_nsfw_failed">Nie udało się odznaczyć NSFW</string>
-    <string name="view_all_comments">Naciśnij tutaj aby przeglądać wszystkie komentarze</string>
     <string name="notification_new_messages">%1$d nowych wiadomości</string>
     <string name="label_account">Konto</string>
     <string name="label_preferences">Preferencje</string>
@@ -559,7 +556,6 @@
 \nNie jest chora ani nic, ale na pewno może stać się lepsza.</string>
     <string name="edit_multi_reddit">Edytuj multireddit</string>
     <string name="delete_multi_reddit">Usuń Multireddit</string>
-    <string name="report">Zgłoś</string>
     <string name="report_successful">Zgłoszono</string>
     <string name="report_failed">Zgłaszanie nie powiodło się</string>
     <string name="subscribed_feed">Strona główna</string>
@@ -852,7 +848,6 @@
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Poziom %1$d</string>
     <string name="block_user">Zablokuj użytkownika</string>
     <string name="block_user_success">Zablokowane</string>
-    <string name="edited">Edytowano</string>
     <string name="post_filter_usage_community">Społeczność: %1$s</string>
     <string name="extra_small">Bardzo małe</string>
     <string name="display_name_text">Wyświetlana nazwa</string>

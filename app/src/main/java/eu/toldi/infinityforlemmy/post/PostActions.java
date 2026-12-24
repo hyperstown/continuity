@@ -30,11 +30,12 @@ import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.ChangeReport;
 import eu.toldi.infinityforlemmy.apis.Changes;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.blocks.Block;
-import eu.toldi.infinityforlemmy.blocks.Blocks;
+import eu.toldi.infinityforlemmy.blocks.BlockDialog;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.ShareLinkBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
@@ -63,15 +64,21 @@ public final class PostActions {
         }
 
         @Override
-        public Post copyOf(Post post) {
-            return post.copy();
-        }
-
-        @Override
         public void show(Post post) {
             EventBus.getDefault().post(new PostChangedEvent(post));
         }
     });
+
+    /** For what the user does not need to know. */
+    private static final ApiCall.Listener<Post> NOBODY = new ApiCall.Listener<>() {
+        @Override
+        public void onSuccess(@Nullable Post answer) {
+        }
+
+        @Override
+        public void onFailure(LoadFailure failure) {
+        }
+    };
 
     @Inject
     @Named("no_oauth")
@@ -122,20 +129,34 @@ public final class PostActions {
         return currentAccount.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true);
     }
 
+    /** Whether the user can do with the post what moderators can, such as commenting on it when it is locked. */
+    public boolean canModerate(Post post) {
+        return SharedPreferencesUtils.isModerator(currentAccount, post.getSubredditNamePrefixed());
+    }
+
     /** Tells every screen what the instance has just sent about a post. */
     public static void renew(Post post) {
-        CHANGES.renew(post);
+        CHANGES.renew(post.copy());
     }
 
     /** Counts a comment that the user has just written. Lemmy takes it that they have read the others before. */
-    public void countComment(Post post) {
-        CHANGES.make(post, copy -> {
+    public static void countComment(Post post) {
+        make(post, copy -> {
             copy.setNComments(copy.getNComments() + 1);
             copy.setNewComments(0);
-        }, listener -> listener.onSuccess(null), new Report(0, 0, null));
+        }, listener -> listener.onSuccess(null), NOBODY);
     }
 
     // Changes
+
+    /** @param effect makes the change to a copy of the post */
+    private static void make(Post post, Consumer<Post> effect, Changes.Request<Post> request, ApiCall.Listener<Post> listener) {
+        CHANGES.make(post.copy(), before -> {
+            Post copy = before.copy();
+            effect.accept(copy);
+            return copy;
+        }, request, listener);
+    }
 
     /** Casts the vote, or takes it back if it was cast before. */
     public void vote(Post post, int vote) {
@@ -169,11 +190,22 @@ public final class PostActions {
     }
 
     private void setHidden(Post post, boolean hidden, boolean offersUndo) {
-        CHANGES.make(post, copy -> copy.setHidden(hidden),
+        int successText = hidden ? R.string.post_hide_success : R.string.post_unhide_success;
+        int failureText = hidden ? R.string.post_hide_failed : R.string.post_unhide_failed;
+        make(post, copy -> copy.setHidden(hidden),
                 listener -> HidePost.setHidden(retrofit.getRetrofit(), settings, account, accessToken, post.getId(), hidden, listener),
-                new Report(hidden ? R.string.post_hide_success : R.string.post_unhide_success,
-                        hidden ? R.string.post_hide_failed : R.string.post_unhide_failed,
-                        offersUndo ? () -> setHidden(post, !hidden, false) : null));
+                !offersUndo ? new ChangeReport<>(activity, successText, failureText) : new ChangeReport<>(activity, successText, failureText) {
+                    @Override
+                    public void onSuccess(@Nullable Post answer) {
+                        View view = page.get();
+                        if (view == null) {
+                            super.onSuccess(answer);
+                        } else {
+                            Snackbar.make(view, successText, Snackbar.LENGTH_LONG)
+                                    .setAction(R.string.undo, button -> setHidden(post, !hidden, false)).show();
+                        }
+                    }
+                });
     }
 
     /** Deletes the post once the user has confirmed it. */
@@ -229,52 +261,21 @@ public final class PostActions {
         if (post.isRead() || !remembersReadPosts()) {
             return;
         }
-        CHANGES.make(post, copy -> copy.setRead(true), listener -> {
+        make(post, copy -> copy.setRead(true), listener -> {
             markPostAsRead.mark(post);
             listener.onSuccess(null);
-        }, new Report(0, 0, null));
+        }, NOBODY);
     }
 
     private void change(Post post, Consumer<Post> effect, Call<String> call, ApiCall.Reader<Post> reader, int successText, int failureText) {
-        CHANGES.make(post, effect, listener -> ApiCall.start(call, body -> {
+        make(post, effect, listener -> ApiCall.start(call, body -> {
             Post answer = reader.read(body);
             if (answer != null && post.isRead()) {
                 // The instance may not have been told yet.
                 answer.setRead(true);
             }
             return answer;
-        }, listener), new Report(successText, failureText, null));
-    }
-
-    /** Tells the user how a change went. */
-    private final class Report implements ApiCall.Listener<Post> {
-        private final int successText;
-        private final int failureText;
-        @Nullable
-        private final Runnable undo;
-
-        /** @param successText 0 if the user sees that it worked */
-        Report(int successText, int failureText, @Nullable Runnable undo) {
-            this.successText = successText;
-            this.failureText = failureText;
-            this.undo = undo;
-        }
-
-        @Override
-        public void onSuccess(@Nullable Post answer) {
-            View view = undo == null ? null : page.get();
-            if (view != null) {
-                Snackbar.make(view, successText, Snackbar.LENGTH_LONG).setAction(R.string.undo, button -> undo.run()).show();
-            } else if (successText != 0) {
-                Toast.makeText(activity.getApplicationContext(), successText, Toast.LENGTH_SHORT).show();
-            }
-        }
-
-        @Override
-        public void onFailure(LoadFailure failure) {
-            Toast.makeText(activity.getApplicationContext(), activity.getString(failureText) + "\n" + failure.describe(activity),
-                    Toast.LENGTH_LONG).show();
-        }
+        }, listener), new ChangeReport<>(activity, successText, failureText));
     }
 
     // Everything else
@@ -288,36 +289,18 @@ public final class PostActions {
 
     public void blockAuthor(Post post) {
         if (checkSignedIn()) {
-            block(R.string.block_user, Block.of(account, post.getAuthorInfo()));
+            block(Block.of(account, post.getAuthorInfo()));
         }
     }
 
     public void blockCommunity(Post post) {
         if (checkSignedIn()) {
-            block(R.string.block_community, Block.of(account, post.getCommunityInfo()));
+            block(Block.of(account, post.getCommunityInfo()));
         }
     }
 
-    private void block(int title, Block block) {
-        new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                .setTitle(title)
-                .setMessage(block.fullName + "\n" + activity.getString(R.string.are_you_sure))
-                .setPositiveButton(R.string.yes, (dialog, which) -> Blocks.change(database, retrofit.getRetrofit(), accessToken, block, true,
-                        new ApiCall.Listener<>() {
-                            @Override
-                            public void onSuccess(Boolean isBlocked) {
-                                Toast.makeText(activity.getApplicationContext(), Blocks.describe(activity, block.kind, isBlocked, null),
-                                        Toast.LENGTH_SHORT).show();
-                            }
-
-                            @Override
-                            public void onFailure(LoadFailure failure) {
-                                Toast.makeText(activity.getApplicationContext(), Blocks.describe(activity, block.kind, true, failure),
-                                        Toast.LENGTH_LONG).show();
-                            }
-                        }))
-                .setNegativeButton(R.string.no, null)
-                .show();
+    private void block(Block block) {
+        BlockDialog.show(activity, database, retrofit.getRetrofit(), accessToken, block);
     }
 
     private String getLink(Post post) {

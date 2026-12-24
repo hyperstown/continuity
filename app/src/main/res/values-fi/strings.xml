@@ -173,7 +173,6 @@
     <string name="action_share_link">Jaa linkki</string>
     <string name="yes">Kyllä</string>
     <string name="post_hide_success">Viesti piilotettu</string>
-    <string name="comment_load_more_comments">Lataa lisää kommentteja</string>
     <string name="cannot_save_gif">Gif-kuvaa ei voi tallentaa</string>
     <string name="settings_open_source_summary">Lisää tähti GitHubissa jos tykkäät tästä sovelluksesta</string>
     <string name="app_lock_timeout_5_hours">5 tuntia</string>
@@ -414,7 +413,6 @@
     <string name="theme_item_spoiler_background_color">Paljastuksen taustaväri</string>
     <string name="never">Ei koskaan</string>
     <string name="refresh_post_failed">Viestin päivittäminen epäonnistui</string>
-    <string name="edited">Muokattu</string>
     <string name="settings_nsfw_and_spoiler_dangerous_group_title">Vaaralliset</string>
     <string name="settings_preview_font_title">Fontin esikatselu</string>
     <string name="settings">Asetukset</string>
@@ -495,7 +493,6 @@
     <string name="set_to_both">Aseta molempiin</string>
     <string name="multireddit_selection_activity_label">Valitse moniyhteisö</string>
     <string name="sort_time_3months">3 kuukautta</string>
-    <string name="view_all_comments">Napsauta tästä selataksesi kaikkia kommentteja</string>
     <string name="settings_enable_bottom_app_bar_title">Käytä alaosan navigaatiota</string>
     <string name="settings_category_post_and_comment_title">Viesti ja kommentti</string>
     <string name="settings_vote_buttons_on_the_right_title">Äänestyspainikkeet oikealla</string>

@@ -122,7 +122,6 @@
     <!-- Fuzzy -->
     <string name="title_required">"இந்த இடுகைக்கு தலைப்பு தேவை"</string>
     <string name="download_started">"பதிவிறக்கம் துவங்கியது. முன்னேற்றத்திற்கு அறிவிப்பைச் சரிபார்."</string>
-    <string name="comment_load_more_comments">"கூடுதல் கருத்துகளை ஏற்று"</string>
     <string name="comment_load_more_comments_failed">"ஏற்றம் தோல்வி. மீண்டும் முயல தட்டுக."</string>
     <string name="loading">"ஏற்றுகிறது"</string>
     <string name="post_title_hint">"தலைப்பு"</string>
@@ -180,7 +179,6 @@
     <string name="are_you_sure">"நீங்கள் உறுதியா?"</string>
     <string name="edit">"திருத்து"</string>
     <string name="delete">"அழி"</string>
-    <string name="show_removed_comment_failed">"நீக்கப்பட்ட கருத்தைக் கண்டறிய முடியவில்லை"</string>
     <string name="cancel">"ரத்துசெய்"</string>
     <string name="ok">"சரி"</string>
     <string name="edit_success">"திருத்தம் வெற்றி"</string>
@@ -190,7 +188,6 @@
     <string name="mark_nsfw_failed">"NSFW குறித்தல் தோல்வி"</string>
     <string name="unmark_nsfw_success">"NSFW குறிநீக்கல் வெற்றி"</string>
     <string name="unmark_nsfw_failed">"NSFW குறிநீக்கல் தோல்வி"</string>
-    <string name="view_all_comments">"எல்லா கருத்துகளையும் உலாவ இங்குச் சொடுக்கு"</string>
 
     <!-- Fuzzy -->
     <string name="notification_new_messages">"%1$d புதிய தகவல்கள்"</string>
@@ -411,7 +408,6 @@
     <string name="delete_multi_reddit">"பல்ரெட்டிட்டை அழி"</string>
 
     <!-- Fuzzy -->
-    <string name="report">"புகாரளி"</string>
     <string name="report_successful">"புகாரளிக்கப்பட்டது"</string>
     <string name="report_failed">"புகார் தோல்வி"</string>
     <string name="messages">"தகவல்கள்"</string>

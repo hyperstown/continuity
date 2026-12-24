@@ -39,7 +39,7 @@ public class MessageRecyclerViewAdapter extends ListingAdapter<CommentInteractio
 
         @Override
         public boolean areContentsTheSame(@NonNull CommentInteraction interaction, @NonNull CommentInteraction newer) {
-            return interaction.isRead() == newer.isRead() && interaction.getComment().isUpToDate(newer.getComment());
+            return interaction.isRead() == newer.isRead() && interaction.getComment().equals(newer.getComment());
         }
     };
 
@@ -100,22 +100,19 @@ public class MessageRecyclerViewAdapter extends ListingAdapter<CommentInteractio
         Comment comment = interaction.getComment();
         holder.itemView.setBackgroundColor(interaction.isRead() ? theme.getCardViewBackgroundColor()
                 : theme.getUnreadMessageBackgroundColor());
-        binding.authorTextViewItemMessage.setText(comment.getAuthorQualifiedName());
+        binding.authorTextViewItemMessage.setText(comment.getAuthor().getQualifiedName());
         binding.subjectTextViewItemMessage.setText(activity.getString(R.string.inbox_community_and_time,
-                comment.getCommunityQualifiedName(), Utils.getElapsedTime(activity, comment.getCommentTimeMillis())));
+                comment.getCommunity(), Utils.getElapsedTime(activity, comment.getPublished())));
         binding.titleTextViewItemMessage.setText(comment.getPostTitle());
-        markwon.setMarkdown(binding.contentCustomMarkwonViewItemMessage, comment.getCommentMarkdown());
+        markwon.setMarkdown(binding.contentCustomMarkwonViewItemMessage, comment.getText());
         // Links still work, but a tap next to them belongs to the whole row.
         binding.contentCustomMarkwonViewItemMessage.setClickable(false);
         binding.contentCustomMarkwonViewItemMessage.setLongClickable(false);
 
         binding.authorTextViewItemMessage.setOnClickListener(view ->
-                activity.startActivity(ViewUserDetailActivity.intent(activity, comment.getAuthorQualifiedName())));
+                activity.startActivity(ViewUserDetailActivity.intent(activity, comment.getAuthor().getQualifiedName())));
         holder.itemView.setOnClickListener(view -> {
-            activity.startActivity(new Intent(activity, ViewPostDetailActivity.class)
-                    .putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId())
-                    .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
-                    .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId()));
+            activity.startActivity(ViewPostDetailActivity.intent(activity, comment));
             if (!interaction.isRead()) {
                 callback.onRead(interaction);
             }

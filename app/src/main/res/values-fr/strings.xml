@@ -126,7 +126,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Cette post a besoin d\'un bon titre</string>
     <string name="download_started">Le téléchargement a commencé. Vérifiez l\'état de progression sur la notification.</string>
-    <string name="comment_load_more_comments">Charger plus de commentaires</string>
     <string name="comment_load_more_comments_failed">Le chargement a échoué. Appuyez pour réessayer.</string>
     <string name="loading">Chargement</string>
     <string name="post_title_hint">Titre</string>
@@ -192,7 +191,6 @@
     <string name="edit">Éditer</string>
     <string name="delete">Supprimer</string>
     <!-- Fuzzy -->
-    <string name="show_removed_comment_failed">Impossible de trouver le commentaire supprimé</string>
     <string name="cancel">Annuler</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -208,7 +206,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="view_all_comments">Appuyez ici pour parcourir tous les commentaires</string>
     <string name="notification_new_messages">%1$d nouveau(x) message(s)</string>
     <string name="label_account">Compte</string>
     <string name="label_preferences">Préférence</string>
@@ -606,7 +603,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
 \nUne d’elles se fait écraser et l’autre s’écrie « Oh purée ! »</string>
     <string name="edit_multi_reddit">Éditer la multi-communauté</string>
     <string name="delete_multi_reddit">Supprimer la multi-communauté</string>
-    <string name="report">Signaler</string>
     <!-- Not sure about the tense.. -->
     <string name="report_successful">Signalé</string>
     <string name="report_failed">Signalement échoué</string>
@@ -891,7 +887,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="app_lock_timeout_6_hours">6 heures</string>
     <string name="settings_credits_lock_screen_animation_title">Animation de verrouillage de l\'écran</string>
     <string name="edited_time">Édité le %s</string>
-    <string name="edited">Édité</string>
     <string name="action_block_user">Bloquer l’utilisateur</string>
     <string name="action_open_external_browser">Ouvrir dans le navigateur</string>
     <string name="action_playback_speed">Vitesse de lecture</string>

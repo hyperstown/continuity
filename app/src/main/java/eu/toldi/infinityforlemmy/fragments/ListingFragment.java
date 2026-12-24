@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.fragments;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -145,9 +146,21 @@ public abstract class ListingFragment<T> extends Fragment implements ListPage, S
                 hideInfo();
             }
         });
-        model.getPaginationState().observe(getViewLifecycleOwner(), adapter::setState);
+        model.getPaginationState().observe(getViewLifecycleOwner(), state -> adapter.setState(state));
         showSortTypeInToolbar();
         return binding.getRoot();
+    }
+
+    /** Makes all rows again, for when the settings that shape them have changed. */
+    void rebuildRows() {
+        Parcelable position = layoutManager.onSaveInstanceState();
+        adapter = createAdapter(model::retryLoadingMore);
+        adapter.submitList(model.getItems().getValue());
+        if (model.getPaginationState().getValue() != null) {
+            adapter.setState(model.getPaginationState().getValue());
+        }
+        binding.recyclerViewListingFragment.setAdapter(adapter);
+        layoutManager.onRestoreInstanceState(position);
     }
 
     private void showSortTypeInToolbar() {

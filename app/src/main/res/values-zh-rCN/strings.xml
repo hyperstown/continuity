@@ -114,7 +114,6 @@
     <!-- Fuzzy -->
     <string name="title_required">帖子需要有标题</string>
     <string name="download_started">已开始下载，可在通知栏查看进度。</string>
-    <string name="comment_load_more_comments">加载更多评论</string>
     <string name="comment_load_more_comments_failed">加载失败，请点击重试。</string>
     <string name="loading">加载中</string>
     <string name="post_title_hint">标题</string>
@@ -175,7 +174,6 @@
     <string name="are_you_sure">确定吗？</string>
     <string name="edit">编辑</string>
     <string name="delete">删除</string>
-    <string name="show_removed_comment_failed">无法找到已删除的评论</string>
     <string name="cancel">取消</string>
     <string name="ok">确定</string>
     <string name="edit_success">编辑成功</string>
@@ -185,7 +183,6 @@
     <string name="mark_nsfw_failed">标记 NSFW 失败</string>
     <string name="unmark_nsfw_success">已取消标记 NSFW</string>
     <string name="unmark_nsfw_failed">取消标记 NSFW 失败</string>
-    <string name="view_all_comments">点此查看所有评论</string>
     <string name="notification_new_messages">%1$d 条新消息</string>
     <string name="label_account">账户</string>
     <string name="label_preferences">偏好设置</string>
@@ -578,7 +575,6 @@
 \n她没有生病或遇到任何问题，但是她肯定会好起来的。</string>
     <string name="edit_multi_reddit">编辑聚合版块</string>
     <string name="delete_multi_reddit">删除聚合版块</string>
-    <string name="report">举报</string>
     <string name="report_successful">已举报</string>
     <string name="report_failed">举报失败</string>
     <string name="subscribed_feed">主页</string>
@@ -973,7 +969,6 @@
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="theme_name_carbonfox">Carbonfox</string>
     <string name="edited_time">编辑于 %s</string>
-    <string name="edited">已编辑</string>
     <string name="post_filter_usage_embedded_user_all">所有用户</string>
     <string name="comment_filter_name_hint">评论过滤器名称</string>
     <string name="post_filter_usage_embedded_multireddit_all">所有聚合板块</string>

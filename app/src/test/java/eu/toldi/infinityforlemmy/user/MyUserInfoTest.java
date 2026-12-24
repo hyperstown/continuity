@@ -9,6 +9,7 @@ import org.json.JSONObject;
 import org.junit.Test;
 
 import java.util.List;
+import java.util.Set;
 
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
@@ -48,6 +49,15 @@ public class MyUserInfoTest {
         assertEquals("", communities.get(0).getIconUrl());
         assertEquals(ME, communities.get(0).getUsername());
         assertEquals("tea", communities.get(1).getName());
+    }
+
+    @Test
+    public void readsTheModeratedCommunities() throws Exception {
+        assertEquals(Set.of("linux@other.test", "tea@home.test"), user("{}", ",\"moderates\":["
+                + "{\"community\":{\"id\":3,\"name\":\"linux\",\"actor_id\":\"https://other.test/c/linux\"},\"moderator\":{\"id\":1}},"
+                + "{\"community\":{\"id\":5,\"name\":\"tea\",\"actor_id\":\"https://home.test/c/tea\"},\"moderator\":{\"id\":1}}]")
+                .getModeratedCommunities());
+        assertEquals(Set.of(), user("{}", "").getModeratedCommunities());
     }
 
     @Test

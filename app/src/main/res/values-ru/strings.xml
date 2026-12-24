@@ -121,7 +121,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Требуется заголовок поста</string>
     <string name="download_started">Загрузка началась. Проверьте уведомления для отслеживания прогресса.</string>
-    <string name="comment_load_more_comments">Загрузить больше комментариев</string>
     <string name="comment_load_more_comments_failed">Загрузка не удалась. Нажмите для повторной загрузки.</string>
     <string name="loading">Загрузка</string>
     <string name="post_title_hint">Заголовок</string>
@@ -181,7 +180,6 @@
     <string name="are_you_sure">Вы уверены\?</string>
     <string name="edit">Изменить</string>
     <string name="delete">Удалить</string>
-    <string name="show_removed_comment_failed">Невозможно найти удалённый комментарий</string>
     <string name="cancel">Отмена</string>
     <string name="ok">ОК</string>
     <string name="edit_success">Редактирование успешно</string>
@@ -191,7 +189,6 @@
     <string name="mark_nsfw_failed">Невозможно отметить как NSFW</string>
     <string name="unmark_nsfw_success">Отметка NSFW снята успешно</string>
     <string name="unmark_nsfw_failed">Невозможно снять отметку NSFW</string>
-    <string name="view_all_comments">Нажмите здесь, чтобы посмотреть все комментарии</string>
     <string name="notification_new_messages">%1$d новых сообщений</string>
     <string name="label_account">Аккаунт</string>
     <string name="label_preferences">Настройки</string>
@@ -562,7 +559,6 @@
 \nОна не больна или что-то вроде того, но определённо может поправиться.</string>
     <string name="edit_multi_reddit">Изменить мультисообщество</string>
     <string name="delete_multi_reddit">Удалить мультисообщество</string>
-    <string name="report">Пожаловаться</string>
     <string name="report_successful">Жалоба отправлена</string>
     <string name="report_failed">Не удалось отправить жалобу</string>
     <string name="subscribed_feed">Подписки</string>
@@ -913,7 +909,6 @@
     <string name="block_user">Заблокировать пользователя</string>
     <string name="block_user_success">Заблокирован</string>
     <string name="block_user_failed">Не удалось заблокировать пользователя</string>
-    <string name="edited">Отредактирован</string>
     <string name="edited_time">Отредактирован в %s</string>
     <string name="error_unsupported_audio">Медиафайл содержит аудиодорожку, но она не поддерживается на этом устройстве</string>
     <string name="invalid_regex">Неверное регулярное выражение</string>

@@ -122,7 +122,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <!-- Fuzzy -->
     <string name="title_required">Gönderinin iyi bir başlığa ihtiyacı var</string>
     <string name="download_started">İndirme Başladı. Gelişme için bildirimi kontrol edin.</string>
-    <string name="comment_load_more_comments">Daha fazla yorum yükle</string>
     <string name="comment_load_more_comments_failed">Yükleme başarısız. Tekrar denemek için tıklayın.</string>
     <string name="loading">Yükleniyor</string>
     <string name="post_title_hint">Başlık</string>
@@ -182,7 +181,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="are_you_sure">Emin misiniz\?</string>
     <string name="edit">Düzenle</string>
     <string name="delete">Sil</string>
-    <string name="show_removed_comment_failed">Kaldırılan yorum bulunamadı</string>
     <string name="cancel">İptal</string>
     <string name="ok">Tamam</string>
     <string name="edit_success">Başarıyla düzenlendi</string>
@@ -192,7 +190,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="mark_nsfw_failed">NSFW işaretlenemedi</string>
     <string name="unmark_nsfw_success">NSFW işareti başarıyla kaldırıldı</string>
     <string name="unmark_nsfw_failed">NSFW işareti kaldırılamadı</string>
-    <string name="view_all_comments">Tüm yorumlara göz atmak için burayı tıklayın</string>
     <string name="notification_new_messages">%1$d Yeni Mesaj</string>
     <string name="label_account">Hesap</string>
     <string name="label_preferences">Tercihler</string>
@@ -565,7 +562,6 @@ This translation does it work well in this kinda format. People use "since" in s
 \nHasta falan değildi, ama kesinlikle iyileşmeliydi.</string>
     <string name="edit_multi_reddit">Multireddit\'i Düzenle</string>
     <string name="delete_multi_reddit">Multireddit\'i Sil</string>
-    <string name="report">Bildir</string>
     <string name="report_successful">Bildirildi</string>
     <string name="report_failed">Bildirme başarısız oldu</string>
     <string name="subscribed_feed">Ana Sayfa</string>
@@ -915,7 +911,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="block_user_failed">"Kullanıcı engellenemedi"</string>
     <string name="block_user_success">"Engellendi"</string>
     <string name="denied_notification_permission">"Bildirim izni verilmemiştir"</string>
-    <string name="edited">"Düzenlendi"</string>
     <string name="edited_time">"%s tarihinde düzenlendi"</string>
     <string name="error_unsupported_audio">"Medya ses içeriyor, ama hiçbiri bu cihazda çalınamaz"</string>
     <string name="error_unsupported_video">"Medya video içeriyor, ama hiçbiri bu cihazda çalınamaz"</string>

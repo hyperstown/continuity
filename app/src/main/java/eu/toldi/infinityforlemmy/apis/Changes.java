@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.apis;
 
 import androidx.annotation.Nullable;
-import androidx.core.util.Consumer;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -20,10 +19,13 @@ public final class Changes<T> {
     public interface Kind<T> {
         int idOf(T thing);
 
-        T copyOf(T thing);
-
         /** Makes every screen show the thing like this. */
         void show(T thing);
+    }
+
+    public interface Effect<T> {
+        /** The thing with the change. The given one has to stay as it is. */
+        T applyTo(T thing);
     }
 
     public interface Request<T> {
@@ -32,11 +34,11 @@ public final class Changes<T> {
     }
 
     private static final class Change<T> {
-        final Consumer<T> effect;
+        final Effect<T> effect;
         final Request<T> request;
         final ApiCall.Listener<T> listener;
 
-        Change(Consumer<T> effect, Request<T> request, ApiCall.Listener<T> listener) {
+        Change(Effect<T> effect, Request<T> request, ApiCall.Listener<T> listener) {
             this.effect = effect;
             this.request = request;
             this.listener = listener;
@@ -62,16 +64,15 @@ public final class Changes<T> {
     }
 
     /**
-     * @param thing    as it is shown now
-     * @param effect   makes the change to a copy of the thing
+     * @param thing    as it is shown now; it must not change any more
      * @param listener is told how it went, after every screen shows it
      */
-    public void make(T thing, Consumer<T> effect, Request<T> request, ApiCall.Listener<T> listener) {
+    public void make(T thing, Effect<T> effect, Request<T> request, ApiCall.Listener<T> listener) {
         int id = kind.idOf(thing);
         State<T> state = states.get(id);
         boolean isIdle = state == null;
         if (isIdle) {
-            state = new State<>(kind.copyOf(thing));
+            state = new State<>(thing);
             states.put(id, state);
         }
         state.changes.add(new Change<>(effect, request, listener));
@@ -87,15 +88,15 @@ public final class Changes<T> {
         if (state == null) {
             kind.show(thing);
         } else {
-            state.confirmed = kind.copyOf(thing);
+            state.confirmed = thing;
             show(state);
         }
     }
 
     private void show(State<T> state) {
-        T thing = kind.copyOf(state.confirmed);
+        T thing = state.confirmed;
         for (Change<T> change : state.changes) {
-            change.effect.accept(thing);
+            thing = change.effect.applyTo(thing);
         }
         kind.show(thing);
     }
@@ -109,11 +110,7 @@ public final class Changes<T> {
         change.request.send(new ApiCall.Listener<>() {
             @Override
             public void onSuccess(@Nullable T answer) {
-                if (answer == null) {
-                    change.effect.accept(state.confirmed);
-                } else {
-                    state.confirmed = answer;
-                }
+                state.confirmed = answer == null ? change.effect.applyTo(state.confirmed) : answer;
                 goOn();
                 change.listener.onSuccess(answer);
             }

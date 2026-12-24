@@ -23,7 +23,7 @@ import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.adapters.MessageRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.ListingViewModel;
-import eu.toldi.infinityforlemmy.comment.ParseComment;
+import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent;
 import eu.toldi.infinityforlemmy.message.CommentInteraction;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
@@ -66,7 +66,7 @@ public class InboxFragment extends ListingFragment<CommentInteraction> {
             return mentions ? api.userMentions(sort, page, 25, unreadOnly, token) : api.userReplies(sort, page, 25, unreadOnly, token);
         }, mentions ? "mentions" : "replies", view -> {
             JSONObject interaction = view.getJSONObject(mentions ? "person_mention" : "comment_reply");
-            return new CommentInteraction(interaction.getInt("id"), ParseComment.parseSingleComment(view), interaction.getBoolean("read"));
+            return new CommentInteraction(interaction.getInt("id"), Comment.read(view), interaction.getBoolean("read"));
         }, sortType);
     }
 

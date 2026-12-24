@@ -74,9 +74,7 @@ public class FetchRandomSubredditOrPostActivity extends BaseActivity {
             @Override
             public void post(int id) {
                 if (!isCanceled) {
-                    Intent intent = new Intent(FetchRandomSubredditOrPostActivity.this, ViewPostDetailActivity.class);
-                    intent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, id);
-                    startActivity(intent);
+                    startActivity(ViewPostDetailActivity.intent(FetchRandomSubredditOrPostActivity.this, id, 0));
                     finish();
                 }
             }

@@ -121,7 +121,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Objava treba dobar naslov</string>
     <string name="download_started">Preuzimanje započelo. Porovjerite obavijesti za napredak.</string>
-    <string name="comment_load_more_comments">Učitaj više komentara</string>
     <string name="comment_load_more_comments_failed">Učitavanje nije uspjelo. Dodirnite za ponovni pokušaj.</string>
     <string name="loading">Učitavanje</string>
     <string name="post_title_hint">Naslov</string>
@@ -181,7 +180,6 @@
     <string name="are_you_sure">Jeste li sigurni\?</string>
     <string name="edit">Uredi</string>
     <string name="delete">Obriši</string>
-    <string name="show_removed_comment_failed">Nismo uspjeli pronaći uklonjeni komentar</string>
     <string name="cancel">Otkaži</string>
     <string name="ok">U redu</string>
     <!-- Fuzzy -->
@@ -197,7 +195,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="view_all_comments">Dodirnite ovdje da biste vidjeli sve komentare</string>
     <string name="notification_new_messages">%1$d Nove/ih poruke/a</string>
     <string name="label_account">Račun</string>
     <string name="label_preferences">Preference</string>
@@ -576,7 +573,6 @@
 \nNije mi jasno kako to misli.</string>
     <string name="edit_multi_reddit">Uredi Multireddit</string>
     <string name="delete_multi_reddit">Obriši Multireddit</string>
-    <string name="report">Prijavi</string>
     <string name="report_successful">Prijavljeno</string>
     <string name="report_failed">Prijava nije uspjela</string>
     <string name="subscribed_feed">Naslovnica</string>

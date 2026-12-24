@@ -118,7 +118,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Příspěvek potřebuje dobrý název</string>
     <string name="download_started">Stahování začalo. Pro postup sledujte oznámení.</string>
-    <string name="comment_load_more_comments">Načíst další komentáře</string>
     <string name="comment_load_more_comments_failed">Načtení selhalo. Ťukněte pro opakování.</string>
     <string name="loading">Načítání</string>
     <string name="post_title_hint">Název</string>
@@ -177,7 +176,6 @@
     <string name="are_you_sure">Opravdu\?</string>
     <string name="edit">Upravit</string>
     <string name="delete">Odstranit</string>
-    <string name="show_removed_comment_failed">Nepodařilo se nalézt odstraněný komentář</string>
     <string name="cancel">Zrušit</string>
     <string name="ok">OK</string>
     <string name="edit_success">Úspěšně upraveno</string>
@@ -187,7 +185,6 @@
     <string name="mark_nsfw_failed">Označení jako NSFW selhalo</string>
     <string name="unmark_nsfw_success">Úspěšně zrušeno označení NSFW</string>
     <string name="unmark_nsfw_failed">Zrušení označení NSFW selhalo</string>
-    <string name="view_all_comments">Klikněte sem pro prohlížení všech komentářů</string>
     <string name="notification_new_messages">%1$d nových zpráv</string>
     <string name="label_account">Účet</string>
     <string name="label_preferences">Možnosti</string>
@@ -556,7 +553,6 @@
 \nChodí popředu.</string>
     <string name="edit_multi_reddit">Upravit multireddit</string>
     <string name="delete_multi_reddit">Odstranit multireddit</string>
-    <string name="report">Nahlásit</string>
     <string name="report_successful">Nahlášeno</string>
     <string name="report_failed">Nahlašování selhalo</string>
     <string name="subscribed_feed">Odebíráno</string>
@@ -921,7 +917,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Nebezpečné</string>
     <string name="settings_post_feed_max_resolution_title">Maximální rozlišení náhledu příspěvků v kanálu (šířka * výška)</string>
     <string name="settings_comment_divider_type">Typ oddělovače komentářů</string>
-    <string name="edited">Upraveno</string>
     <string name="edited_time">Upraveno %s</string>
     <string name="unable_to_get_font_file">Nepodařilo se načíst vaše písmo</string>
     <string name="unable_to_copy_font_file">Nepodařilo se zkopírovat vaše písmo</string>

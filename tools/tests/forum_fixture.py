@@ -57,11 +57,14 @@ class ForumFixture(InboxFixture):
         self.instances = {5: "loud.test", 11: "other.test"}
         self.posts = [self.post(21, "Tea in the garden", self.fan, 2), self.post(23, "Sensitive tea", self.fan, 2, nsfw=True)]
         self.comments = [self.comment(100 + n, f"Tea comment {n}", self.owner if n == 1 else self.fan, 21) for n in range(1, 61)]
+        self.discussions = set()                       # the posts that have comments of their own, instead of these
+        self.longest_tree = 300                        # so many comments come at once when the app asks for a tree
         # What this instance finds under the addresses of others, and the original address of a post of which another has a copy.
         self.elsewhere = {f"{OTHER}/post/77": ("post", 21), f"{OTHER}/comment/88": ("comment", 105), "https://third.test/post/5": ("post", 21)}
         self.copies = {"900": "https://third.test/post/5"}
         # What the accounts did with posts, the oldest first. The keys are the ids of the account and of the post.
         self.read, self.saved, self.hidden, self.votes = {}, {}, {}, {}
+        self.saved_comments, self.comment_votes = {}, {}
         self.seen = {}                                 # how many comments a post had when the account last opened it
         self.failures = 0                              # how many of the next requests for lists of posts fail
         self.refused = {}                              # the changes that fail, such as "post/like", and Lemmy's name for the reason
@@ -95,6 +98,19 @@ class ForumFixture(InboxFixture):
                 "published": PUBLISHED, "ap_id": f"{self.origin}/comment/{ident}", "deleted": False, "removed": False,
                 "distinguished": False, "local": True, "language_id": 0, "creator": creator}
 
+    def discuss(self, post_id, *rows):
+        """Gives a post comments of its own: for each the path, such as "1.2" for comment 2 that answers comment 1, the text,
+        the author and, if there is more to say, a dictionary."""
+        self.discussions.add(post_id)
+        for path, content, creator, *values in rows:
+            comment = self.comment(int(path.split(".")[-1]), content, creator, post_id)
+            comment.update(path=f"0.{path}", **(values[0] if values else {}))
+            self.comments.append(comment)
+
+    def comments_on(self, post_id):
+        own = post_id in self.discussions
+        return [row for row in self.comments if (row["post_id"] == post_id if own else row["post_id"] not in self.discussions)]
+
     def asked_for(self, path, **parameters):
         """The requests for a path of the API that had these parameters; None stands for one that must be missing."""
         return [request for request in self.asked if request["path"] == "/api/v3/" + path
@@ -123,12 +139,12 @@ class ForumFixture(InboxFixture):
     def post_view(self, post, account=None):
         key = (account and account["id"], post["id"])
         vote = self.votes.get(key, 0)
-        ups, downs = 3 + (vote > 0), 1 + (vote < 0)
+        ups, downs, comments = 3 + (vote > 0), 1 + (vote < 0), len(self.comments_on(post["id"]))
         view = {"post": {name: value for name, value in post.items() if name != "creator"}, "creator": post["creator"],
                 "community": self.communities[post["community_id"]], "creator_is_moderator": False, "creator_is_admin": False,
                 "saved": key in self.saved, "read": key in self.read, "hidden": key in self.hidden, "subscribed": "Subscribed",
-                "creator_blocked": False, "unread_comments": len(self.comments) - self.seen.get(key, 0),
-                "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs, "comments": len(self.comments), "child_count": 0,
+                "creator_blocked": False, "unread_comments": comments - self.seen.get(key, 0),
+                "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs, "comments": comments, "child_count": 0,
                            "published": post["published"], "newest_comment_time": post["published"]}}
         if vote:
             view["my_vote"] = vote
@@ -156,11 +172,21 @@ class ForumFixture(InboxFixture):
 
     def comment_view(self, comment, account=None):
         post = next(post for post in self.posts if post["id"] == comment["post_id"])
-        view = self.post_view(post, account)
+        key, ident = (account and account["id"], comment["id"]), str(comment["id"])
+        vote, community = self.comment_votes.get(key, 0), post["community_id"]
+        ups, downs = 3 + (vote > 0), 1 + (vote < 0)
+        view = {**self.post_view(post, account), "creator": comment["creator"], "saved": key in self.saved_comments,
+                "comment": {name: value for name, value in comment.items() if name != "creator"},
+                "creator_is_admin": comment["creator"] is self.second,
+                "creator_is_moderator": community in self.moderated.get(comment["creator_id"], []),
+                # The replies on all levels, also those that the account does not get to see
+                "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs,
+                           "child_count": sum(ident in row["path"].split(".")[:-1] for row in self.comments)}}
+        if comment["deleted"] or comment["removed"]:
+            view["comment"]["content"] = ""
         view.pop("my_vote", None)
-        view["comment"] = {key: value for key, value in comment.items() if key != "creator"}
-        view["creator"] = comment["creator"]
-        view["counts"] = {"upvotes": 3, "downvotes": 1, "score": 2, "child_count": 0}
+        if vote:
+            view["my_vote"] = vote
         return view
 
 
@@ -262,7 +288,7 @@ class ForumHandler(Handler):
             if name == f"{who['name']}@{host}" or (name == who["name"] and host == fx.host) or query.get("person_id") == str(who["id"]):
                 view = fx.person_view(who)
                 view["person"].update(bio="Likes **tea**", bot_account=who is fx.fan)
-                own = [fx.comment_view(comment) for comment in fx.comments if comment["creator"] is who]
+                own = [fx.comment_view(comment, account) for comment in fx.comments if comment["creator"] is who]
                 return 200, {"person_view": view, "moderates": [], "comments": self.page(own, query),
                              "posts": self.page([fx.post_view(post, account) for post in fx.posts if post["creator"] is who], query)}
         return 404, {"error": "couldnt_find_person"}
@@ -296,7 +322,7 @@ class ForumHandler(Handler):
         view = fx.post_view(found[0], account)
         if account:
             key = account["id"], found[0]["id"]
-            fx.read[key], fx.seen[key] = True, len(fx.comments)
+            fx.read[key], fx.seen[key] = True, len(fx.comments_on(found[0]["id"]))
         return 200, {"post_view": view, "moderators": [], "cross_posts": []}
 
     def get_post_site_metadata(self, query, account):
@@ -306,12 +332,35 @@ class ForumHandler(Handler):
     def get_comment(self, query, account):
         fx = self.server
         found = [comment for comment in fx.comments if str(comment["id"]) == query.get("id")]
-        return (200, {"comment_view": fx.comment_view(found[0]), "recipient_ids": []}) if found else (404, {"error": "couldnt_find_comment"})
+        return (200, {"comment_view": fx.comment_view(found[0], account), "recipient_ids": []}) if found else (404, {"error": "couldnt_find_comment"})
 
     def get_comment_list(self, query, account):
-        fx, parent = self.server, query.get("parent_id")
-        rows = [comment for comment in fx.comments if parent is None or parent in comment["path"].split(".")]
-        return 200, {"comments": self.page([fx.comment_view(comment) for comment in rows], query)}
+        """A tree if the app says how deep it may be, and one page of a plain list otherwise. See CommentQuery in
+        crates/db_views/src/comment_view.rs."""
+        fx, parent, who = self.server, query.get("parent_id"), account and account["id"]
+        if fx.failures > 0:
+            fx.failures -= 1
+            return 500, {"error": "fixture"}
+        if int(query.get("limit", 10)) > 50:
+            return 400, {"error": "couldnt_get_comments"}
+        rows = fx.comments_on(int(query["post_id"])) if "post_id" in query else list(fx.comments)
+        if "post_id" in query and query.get("type_") != "All":
+            rows = []  # What comes then depends on the account's settings.
+        rows = [row for row in rows if (parent is None or parent in row["path"].split("."))
+                and not (who and row["creator_id"] in fx.blocked["person"])
+                and (query.get("saved_only") != "true" or (who, row["id"]) in fx.saved_comments)
+                and (query.get("liked_only") != "true" or fx.comment_votes.get((who, row["id"]), 0) > 0)
+                and (query.get("disliked_only") != "true" or fx.comment_votes.get((who, row["id"]), 0) < 0)]
+        # The hottest ones are those that are listed first.
+        if query.get("sort") in ("New", "Old"):
+            rows.sort(key=lambda row: (row["published"], row["id"]), reverse=query["sort"] == "New")
+        rows.sort(key=lambda row: not row["distinguished"])
+        if "max_depth" not in query:
+            return 200, {"comments": self.page([fx.comment_view(row, account) for row in rows], query)}
+        above = next((row["path"].count(".") for row in fx.comments if str(row["id"]) == parent), 0)
+        rows = [row for row in rows if row["path"].count(".") <= above + int(query["max_depth"])]
+        rows.sort(key=lambda row: row["path"].split(".")[:-1])
+        return 200, {"comments": [fx.comment_view(row, account) for row in rows[:fx.longest_tree]]}
 
     def get_resolve_object(self, query, account):
         fx, address = self.server, query.get("q", "")
@@ -323,7 +372,7 @@ class ForumHandler(Handler):
         kind, ident = (fx.elsewhere | own)[address]
         if kind == "post":
             return 200, {"post": fx.post_view(next(post for post in fx.posts if post["id"] == ident))}
-        return 200, {"comment": fx.comment_view(next(comment for comment in fx.comments if comment["id"] == ident))}
+        return 200, {"comment": fx.comment_view(next(comment for comment in fx.comments if comment["id"] == ident), account)}
 
     def get_search(self, query, account):
         fx, words, kind = self.server, query.get("q", "").lower(), query.get("type_", "All")
@@ -331,7 +380,7 @@ class ForumHandler(Handler):
         if kind in ("All", "Posts"):
             found["posts"] = self.page([fx.post_view(post, account) for post in fx.posts if words in post["name"].lower()], query)
         if kind in ("All", "Comments"):
-            found["comments"] = self.page([fx.comment_view(row) for row in fx.comments if words in row["content"].lower()], query)
+            found["comments"] = self.page([fx.comment_view(row, account) for row in fx.comments if words in row["content"].lower()], query)
         if kind in ("All", "Communities"):
             found["communities"] = self.page([fx.community_view(ident, account) for ident, row in fx.communities.items()
                                               if words in row["name"] or words in row["title"].lower()], query)
@@ -358,6 +407,19 @@ class ForumHandler(Handler):
 
     def post_post_save(self, data, account):
         return self.mark(self.server.saved, account, [data["post_id"]], data["save"])
+
+    def mark_comment(self, marks, account, ident, value):
+        fx = self.server
+        marks.pop((account["id"], ident), None)
+        if value:
+            marks[account["id"], ident] = value
+        return 200, {"comment_view": fx.comment_view(next(row for row in fx.comments if row["id"] == ident), account), "recipient_ids": []}
+
+    def post_comment_like(self, data, account):
+        return self.mark_comment(self.server.comment_votes, account, data["comment_id"], data["score"])
+
+    def post_comment_save(self, data, account):
+        return self.mark_comment(self.server.saved_comments, account, data["comment_id"], data["save"])
 
     def post_post_mark_as_read(self, data, account):
         self.mark(self.server.read, account, data["post_ids"], data["read"])
@@ -399,6 +461,9 @@ class ForumHandler(Handler):
                 return 400, {"error": "no_comment_edit_allowed"}
             comment.update(content=data["content"], updated=now())
         else:
+            post = next(post for post in fx.posts if post["id"] == data["post_id"])
+            if post["locked"] and post["community_id"] not in fx.moderated.get(account["id"], []):
+                return 400, {"error": "locked"}
             comment = fx.comment(max(row["id"] for row in fx.comments) + 1, data["content"], account, data["post_id"])
             comment["published"] = now()
             if parent := next((row for row in fx.comments if row["id"] == data.get("parent_id")), None):
@@ -450,4 +515,4 @@ class ForumHandler(Handler):
         if comment["creator"] is not account:
             return 400, {"error": "no_comment_edit_allowed"}
         comment["deleted"] = data["deleted"]
-        return 200, {"comment_view": fx.comment_view(comment), "recipient_ids": []}
+        return 200, {"comment_view": fx.comment_view(comment, account), "recipient_ids": []}

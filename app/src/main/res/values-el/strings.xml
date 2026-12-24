@@ -109,7 +109,6 @@
     <string name="send_message_success">Το μήνυμα εστάλη</string>
     <string name="title_required">"Η ανάρτηση χρειάζεται έναν καλό τίτλο"</string>
     <string name="download_started">Η λήψη ξεκίνησε. Έλεγξε την ειδοποίηση για την πρόοδο.</string>
-    <string name="comment_load_more_comments">"Λήψη περισσότερων σχολίων"</string>
     <string name="comment_load_more_comments_failed">Η λήψη απέτυχε. Πάτα για επανάληψη.</string>
     <string name="loading">Φόρτωση</string>
     <string name="post_title_hint">"Τίτλος"</string>
@@ -164,7 +163,6 @@
     <string name="are_you_sure">Σίγουρα;</string>
     <string name="edit">"Επεξεργασία"</string>
     <string name="delete">"Διαγραφή"</string>
-    <string name="show_removed_comment_failed">"Δεν μπόρεσε να βρεθεί το διαγραμμένο σχόλιο"</string>
     <string name="cancel">"Άκυρο"</string>
     <string name="ok">"ΟΚ"</string>
     <string name="edit_success">"Επιτυχής επεξεργασία"</string>
@@ -174,7 +172,6 @@
     <string name="mark_nsfw_failed">"Η επισήμανση ως NSFW απέτυχε"</string>
     <string name="unmark_nsfw_success">"Αφαίρεση επισήμανσης NSFW επιτυχώς"</string>
     <string name="unmark_nsfw_failed">"Η αφαίρεση επισήμανσης NSFW απέτυχε"</string>
-    <string name="view_all_comments">Κάνε κλικ εδώ για να περιηγηθείς σε όλα τα σχόλια</string>
     <string name="notification_new_messages">"%1$d Νέα Μηνύματα"</string>
     <string name="label_account">"Λογαριασμός"</string>
     <string name="label_preferences">"Προτιμήσεις"</string>
@@ -536,7 +533,6 @@
 Δεν είναι άρρωστη ή κάτι, αλλά σίγουρα θα μπορούσε να γίνει καλύτερα."</string>
     <string name="edit_multi_reddit">Επεξεργασία Πολυκοινότητας</string>
     <string name="delete_multi_reddit">Διαγραφή Πολυκοινότητας</string>
-    <string name="report">"Αναφορά"</string>
     <string name="report_successful">"Αναφέρθηκε"</string>
     <string name="report_failed">"Η αναφορά απέτυχε"</string>
     <string name="messages">"Μηνύματα"</string>
@@ -875,7 +871,6 @@
     <string name="image_index_in_gallery">"%1$d/%2$d"</string>
     <string name="denied_notification_permission">"Δεν χορηγήθηκε άδεια για ειδοποιήσεις"</string>
     <string name="go_to_settings">"Ρυθμίσεις"</string>
-    <string name="edited">"Επεξεργάστηκε"</string>
     <string name="edited_time">"Επεξεργάστηκε στις %s"</string>
     <!-- Fuzzy -->
     <string name="community_selection_activity_label">Επέλεξε μια Κοινότητα</string>

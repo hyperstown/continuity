@@ -121,7 +121,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Se requiere un título</string>
     <string name="download_started">Descarga iniciada. Verifica el progreso en la notificación.</string>
-    <string name="comment_load_more_comments">Cargar más comentarios</string>
     <string name="comment_load_more_comments_failed">Error al cargar. Toca para reintentar.</string>
     <string name="loading">Cargando</string>
     <string name="post_title_hint">Título</string>
@@ -181,7 +180,6 @@
     <string name="are_you_sure">¿Estás seguro\?</string>
     <string name="edit">Editar</string>
     <string name="delete">Borrar</string>
-    <string name="show_removed_comment_failed">No se encontró el comentario eliminado</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -194,7 +192,6 @@
     <string name="unmark_nsfw_success">Se desmarcó como NSFW correctamente</string>
     <string name="unmark_nsfw_failed">No fue posible desmarcar como NSFW</string>
     <!-- Fuzzy -->
-    <string name="view_all_comments">Toca aquí para ver todos los comentarios</string>
     <!-- Galardón means award
 Premio means prize, so it's better suited the first word instead of the second one -->
     <string name="notification_new_messages">%1$d Nuevos mensajes</string>
@@ -576,7 +573,6 @@ Premio means prize, so it's better suited the first word instead of the second o
 \nNo está enferma ni nada, pero definitivamente podría mejorar.</string>
     <string name="edit_multi_reddit">Editar multireddit</string>
     <string name="delete_multi_reddit">Borrar multireddit</string>
-    <string name="report">Reportar</string>
     <string name="report_successful">Reportado</string>
     <string name="report_failed">No fue posible reportar</string>
     <string name="subscribed_feed">Inicio</string>

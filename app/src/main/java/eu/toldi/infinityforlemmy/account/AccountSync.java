@@ -191,9 +191,9 @@ public class AccountSync {
             if (bearer != currentAccount.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true)) {
                 retrofit.setAccount(instance, bearer ? token : null);
             }
-            editor.putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearer)
+            SharedPreferencesUtils.putRoles(editor, site.getUser())
+                    .putBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, bearer)
                     .putBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, site.isEnable_downvotes())
-                    .putBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, site.getUser().isAdmin())
                     .putString(SharedPreferencesUtils.ACCOUNT_IMAGE_URL, site.getUser().getProfileImageUrl());
         }
         editor.apply();

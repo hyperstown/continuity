@@ -229,7 +229,6 @@ dependencies {
     annotationProcessor "com.github.bumptech.glide:compiler:$glideVersion"
     implementation "com.github.bumptech.glide:okhttp-integration:$glideVersion"
     implementation 'jp.wasabeef:glide-transformations:4.3.0'
-    implementation 'com.github.santalu:aspect-ratio-imageview:1.0.9'
     implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.29'
     def bivVersion = "1.8.1"
     implementation "com.github.piasy:BigImageViewer:$bivVersion"
@@ -249,10 +248,6 @@ dependencies {
 
     // Animations
     implementation 'com.airbnb.android:lottie:4.2.2'
-
-    // Loading ProgressBar
-    implementation 'com.lsjwzh:materialloadingprogressbar:0.5.8-RELEASE'
-
 
     // Dismiss gesturing
     implementation 'app.futured.hauler:hauler:5.0.0'

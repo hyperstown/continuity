@@ -12,8 +12,8 @@ import java.util.List;
 public class ChangesTest {
     private static final class Thing {
         final int id;
-        int vote;
-        boolean saved;
+        final int vote;
+        final boolean saved;
 
         Thing(int id, int vote, boolean saved) {
             this.id = id;
@@ -39,28 +39,17 @@ public class ChangesTest {
         }
 
         @Override
-        public Thing copyOf(Thing thing) {
-            return new Thing(thing.id, thing.vote, thing.saved);
-        }
-
-        @Override
         public void show(Thing thing) {
             shown.add(thing.toString());
         }
     });
 
     private void vote(Thing thing, int vote) {
-        change(thing, "vote " + vote, () -> changes.make(thing, copy -> copy.vote = vote, request("vote " + vote), listener("vote " + vote)));
+        changes.make(thing, now -> new Thing(now.id, vote, now.saved), request("vote " + vote), listener("vote " + vote));
     }
 
     private void save(Thing thing) {
-        change(thing, "save", () -> changes.make(thing, copy -> copy.saved = true, request("save"), listener("save")));
-    }
-
-    private void change(Thing thing, String name, Runnable make) {
-        String before = thing.toString();
-        make.run();
-        assertEquals("The caller's own object is left to the screens", before, thing.toString());
+        changes.make(thing, now -> new Thing(now.id, now.vote, true), request("save"), listener("save"));
     }
 
     private Changes.Request<Thing> request(String name) {
@@ -166,7 +155,7 @@ public class ChangesTest {
 
     @Test
     public void aRequestCanBeAnsweredAtOnce() {
-        changes.make(new Thing(1, 0, false), copy -> copy.saved = true, listener -> listener.onSuccess(null), listener("save"));
+        changes.make(new Thing(1, 0, false), now -> new Thing(now.id, now.vote, true), listener -> listener.onSuccess(null), listener("save"));
         assertShown("1:0 saved", "1:0 saved");
         vote(new Thing(1, 0, true), 1);
         assertShown("1:1 saved");

@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy.activities;
 
+import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -12,7 +14,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
@@ -20,7 +21,6 @@ import androidx.viewpager2.adapter.FragmentStateAdapter;
 import com.evernote.android.state.State;
 import com.github.piasy.biv.BigImageViewer;
 import com.github.piasy.biv.loader.glide.GlideImageLoader;
-import com.google.android.material.snackbar.Snackbar;
 import com.livefront.bridge.Bridge;
 
 import org.greenrobot.eventbus.EventBus;
@@ -38,8 +38,6 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
-import eu.toldi.infinityforlemmy.SaveComment;
-import eu.toldi.infinityforlemmy.SaveThing;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.asynctasks.SwitchAccount;
 import eu.toldi.infinityforlemmy.comment.Comment;
@@ -48,7 +46,7 @@ import eu.toldi.infinityforlemmy.databinding.ActivityViewPostDetailBinding;
 import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.MorePostsFragment;
-import eu.toldi.infinityforlemmy.fragments.ViewPostDetailFragment;
+import eu.toldi.infinityforlemmy.fragments.PostPageFragment;
 import eu.toldi.infinityforlemmy.post.FeedLoaders;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.PostFeed;
@@ -64,8 +62,9 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     public static final String EXTRA_POST_DATA = "EPD";
     /** The id of the post, if {@link #EXTRA_POST_DATA} is missing. */
     public static final String EXTRA_POST_ID = "EPI";
+    /** The comment to show with everything below it, instead of the whole discussion. */
     public static final String EXTRA_SINGLE_COMMENT_ID = "ESCI";
-    public static final String EXTRA_SINGLE_COMMENT_PARENT_ID = "ESCPI";
+    /** The entry in the inbox that led here. It counts as read then. */
     public static final String EXTRA_COMMENT_REPLY_ID = "comment_reply_id";
     public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
     /** The number of the list that the post was opened from. */
@@ -73,6 +72,20 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
 
     /** With so few posts left, the next ones are loaded. */
     private static final int LOAD_MORE_BEFORE_END = 5;
+
+    public static Intent intent(Context context, Post post) {
+        return new Intent(context, ViewPostDetailActivity.class).putExtra(EXTRA_POST_DATA, post);
+    }
+
+    /** Shows a comment with everything below it, and the post that it belongs to. */
+    public static Intent intent(Context context, Comment comment) {
+        return intent(context, comment.getPostId(), comment.getId());
+    }
+
+    /** Shows a post that has to be loaded first. @param commentId the comment to show, or 0 for the whole discussion */
+    public static Intent intent(Context context, int postId, int commentId) {
+        return new Intent(context, ViewPostDetailActivity.class).putExtra(EXTRA_POST_ID, postId).putExtra(EXTRA_SINGLE_COMMENT_ID, commentId);
+    }
 
     @Inject
     @Named("no_oauth")
@@ -165,9 +178,9 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         setToolbarGoToTop(binding.toolbar);
         setTitle("");
 
-        binding.fab.setOnClickListener(view -> scrollToTopLevelComment(true));
+        binding.fab.setOnClickListener(view -> goToNextThread(true));
         binding.fab.setOnLongClickListener(view -> {
-            scrollToTopLevelComment(false);
+            goToNextThread(false);
             return true;
         });
         binding.previousResult.setOnClickListener(view -> searchComment(false));
@@ -292,9 +305,9 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         @Override
         public Fragment createFragment(int position) {
             if (posts.isEmpty() || position < posts.size() && posts.get(position).equals(post)) {
-                return ViewPostDetailFragment.newInstance(getIntent().getExtras());
+                return PostPageFragment.newInstance(getIntent().getExtras());
             }
-            return position < posts.size() ? ViewPostDetailFragment.newInstance(posts.get(position)) : new MorePostsFragment();
+            return position < posts.size() ? PostPageFragment.newInstance(posts.get(position)) : new MorePostsFragment();
         }
     }
 
@@ -315,11 +328,11 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
 
     /** The post in front. Null while the screen has not made its page, and on the page that waits for more posts. */
     @Nullable
-    private ViewPostDetailFragment getPage() {
+    private PostPageFragment getPage() {
         PageAdapter adapter = (PageAdapter) pages.getAdapter();
         Fragment page = adapter == null ? null
                 : getSupportFragmentManager().findFragmentByTag("f" + adapter.getItemId(pages.getCurrentItem()));
-        return page instanceof ViewPostDetailFragment ? (ViewPostDetailFragment) page : null;
+        return page instanceof PostPageFragment ? (PostPageFragment) page : null;
     }
 
     @Override
@@ -339,13 +352,13 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     /** The title says how the comments in front are sorted. */
     @Override
     public void displaySortType() {
-        ViewPostDetailFragment page = getPage();
+        PostPageFragment page = getPage();
         setTitle(page == null || page.getSortType() == null ? "" : page.getSortType().describe(this));
     }
 
     @Override
     public void onLongPress() {
-        ViewPostDetailFragment page = getPage();
+        PostPageFragment page = getPage();
         if (page != null) {
             page.goToTop();
         }
@@ -355,7 +368,7 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
                 && mSharedPreferences.getBoolean(SharedPreferencesUtils.VOLUME_KEYS_NAVIGATE_COMMENTS, false) && getPage() != null) {
-            scrollToTopLevelComment(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN);
+            goToNextThread(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN);
             return true;
         }
         return super.onKeyDown(keyCode, event);
@@ -380,10 +393,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         binding.fab.hide();
     }
 
-    public void showSnackBar(@StringRes int message) {
-        Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_SHORT).show();
-    }
-
     public void toggleSearchPanel() {
         if (binding.searchPanel.getVisibility() == View.VISIBLE) {
             closeSearchPanel();
@@ -395,65 +404,24 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     private void closeSearchPanel() {
         binding.searchPanel.setVisibility(View.GONE);
         binding.searchText.setText("");
-        ViewPostDetailFragment page = getPage();
+        PostPageFragment page = getPage();
         if (page != null) {
-            page.resetSearchCommentIndex();
+            page.endSearch();
         }
     }
 
     private void searchComment(boolean next) {
-        ViewPostDetailFragment page = getPage();
+        PostPageFragment page = getPage();
         String query = binding.searchText.getText().toString();
         if (page != null && !query.isEmpty()) {
-            page.searchComment(query, next);
+            page.search(query, next);
         }
     }
 
-    private void scrollToTopLevelComment(boolean next) {
-        ViewPostDetailFragment page = getPage();
+    private void goToNextThread(boolean isForward) {
+        PostPageFragment page = getPage();
         if (page != null) {
-            page.scrollToAdjacentTopLevelComment(next);
-        }
-    }
-
-    public boolean scrollToComment(int commentId) {
-        ViewPostDetailFragment page = getPage();
-        return page != null && page.scrollToComment(commentId);
-    }
-
-    public void deleteComment(int commentId, int position) {
-        ViewPostDetailFragment page = getPage();
-        if (page != null) {
-            page.deleteComment(commentId, position);
-        }
-    }
-
-    public void saveComment(@NonNull Comment comment, int position) {
-        boolean save = !comment.isSaved();
-        comment.setSaved(save);
-        SaveThing.SaveThingListener listener = new SaveThing.SaveThingListener() {
-            @Override
-            public void success() {
-                onSaved(save, save ? R.string.comment_saved_success : R.string.comment_unsaved_success);
-            }
-
-            @Override
-            public void failed() {
-                onSaved(!save, save ? R.string.comment_saved_failed : R.string.comment_unsaved_failed);
-            }
-
-            private void onSaved(boolean isSaved, @StringRes int message) {
-                ViewPostDetailFragment page = isDestroyed() ? null : getPage();
-                if (page != null) {
-                    page.saveComment(position, isSaved);
-                }
-                Toast.makeText(ViewPostDetailActivity.this, message, Toast.LENGTH_SHORT).show();
-            }
-        };
-        if (save) {
-            new SaveComment().saveThing(mRetrofit.getRetrofit(), accessToken, comment.getId(), listener);
-        } else {
-            new SaveComment().unsaveThing(mRetrofit.getRetrofit(), accessToken, comment.getId(), listener);
+            page.goToNextThread(isForward);
         }
     }
 

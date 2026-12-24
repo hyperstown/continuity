@@ -126,7 +126,6 @@
     <string name="select_a_community">Alege un subreddit mai întâi</string>
     <string name="title_required">Postarea are nevoie de un titlu bun</string>
     <string name="download_started">Descărcarea a început. Verifică notificarea pentru progres.</string>
-    <string name="comment_load_more_comments">Încarcă mai multe comentarii</string>
     <string name="comment_load_more_comments_failed">Încărcarea a eșuat. Atinge pentru a reîncerca.</string>
     <string name="loading">Se încarcă</string>
     <string name="post_title_hint">Titlu</string>
@@ -185,7 +184,6 @@
     <string name="are_you_sure">Ești sigur(ă)\?</string>
     <string name="edit">Editează</string>
     <string name="delete">Șterge</string>
-    <string name="show_removed_comment_failed">Nu s-a găsit comentariul șters</string>
     <string name="cancel">Anulează</string>
     <string name="ok">OK</string>
     <string name="edit_success">Editare reușită</string>
@@ -195,7 +193,6 @@
     <string name="mark_nsfw_failed">Marcare NSFW eșuată</string>
     <string name="unmark_nsfw_success">Anulare marcaj NSFW reușită</string>
     <string name="unmark_nsfw_failed">Anulare marcaj NSFW eșuată</string>
-    <string name="view_all_comments">Apasă aici pentru a citi toate comentariile</string>
     <!-- Fuzzy -->
     <string name="notification_new_messages">%1$d Mesaje Noi</string>
     <string name="label_account">Cont</string>
@@ -574,7 +571,6 @@
     <string name="edit_multi_reddit">Editează Multireddit</string>
     <string name="delete_multi_reddit">Șterge Multireddit</string>
     <!-- Fuzzy -->
-    <string name="report">Raportează</string>
     <string name="report_successful">Raportat</string>
     <string name="report_failed">Raport eșuat</string>
     <string name="subscribed_feed">Acasă</string>
@@ -982,7 +978,6 @@
     <string name="blocks">Blocuri</string>
     <string name="error_unsupported_audio">Media include piste audio, dar niciuna nu poate fi redată de acest dispozitiv</string>
     <string name="settings_hide_user_instance">Ascundeți instanță utilizator</string>
-    <string name="edited">Editat</string>
     <string name="settings_backup_settings_summary">Parola de backup pentru fișier este \"123321\".</string>
     <string name="unblock_community_success">Comunitate deblocată!</string>
     <string name="go_to_settings">Setări</string>

@@ -57,14 +57,15 @@ import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewVideoActivity;
 import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMoreBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
+import eu.toldi.infinityforlemmy.comment.CommentActions;
 import eu.toldi.infinityforlemmy.fragments.BlockListFragment;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
 import eu.toldi.infinityforlemmy.fragments.GroupListingFragment;
 import eu.toldi.infinityforlemmy.fragments.CommunityPickerFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
+import eu.toldi.infinityforlemmy.fragments.PostPageFragment;
 import eu.toldi.infinityforlemmy.fragments.PrivateMessageFragment;
 import eu.toldi.infinityforlemmy.fragments.SidebarFragment;
 import eu.toldi.infinityforlemmy.fragments.SubredditListingFragment;
@@ -72,10 +73,10 @@ import eu.toldi.infinityforlemmy.fragments.SubscribedSubredditsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.UserListingFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewImgurImageFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewImgurVideoFragment;
-import eu.toldi.infinityforlemmy.fragments.ViewPostDetailFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryImageOrGifFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryVideoFragment;
 import eu.toldi.infinityforlemmy.post.PostActions;
+import eu.toldi.infinityforlemmy.post.PostPageModel;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
 import eu.toldi.infinityforlemmy.settings.AdvancedPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.CommentPreferenceFragment;
@@ -224,7 +225,11 @@ public interface AppComponent {
 
     void inject(ViewRedditGalleryImageOrGifFragment viewRedditGalleryImageOrGifFragment);
 
-    void inject(ViewPostDetailFragment viewPostDetailFragment);
+    void inject(PostPageFragment postPageFragment);
+
+    void inject(PostPageModel postPageModel);
+
+    void inject(CommentActions commentActions);
 
     void inject(SuicidePreventionActivity suicidePreventionActivity);
 
@@ -254,8 +259,6 @@ public interface AppComponent {
     void inject(BlockedThingListingActivity blockedThingListingActivity);
 
     void inject(BlockListFragment blockListFragment);
-
-    void inject(CommentMoreBottomSheetFragment commentMoreBottomSheetFragment);
 
     void inject(PrivateMessageFragment privateMessageFragment);
 

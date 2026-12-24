@@ -234,7 +234,7 @@ def check_comments(phone, fixture):
     phone.element("61", resource_id=f"{phone.app}:id/post_comments")
 
     phone.bring_up("Tea comment 1")
-    phone.tap_beside("Tea comment 1", "reply_button_item_post_comment")
+    phone.tap_beside("Tea comment 1", "comment_reply")
     phone.await_activity("ComposeCommentActivity")
     phone.element("Quote", tap=True, resource_id=f"{phone.app}:id/quote")
     write(phone, "text", "Yes")
@@ -245,7 +245,7 @@ def check_comments(phone, fixture):
     phone.await_text("Yes")
 
     phone.bring_up("Tea comment 1")
-    phone.tap_beside("Tea comment 1", "more_button_item_post_comment")
+    phone.tap_beside("Tea comment 1", "comment_more")
     choose(phone, "Edit")
     phone.await_activity("ComposeCommentActivity")
     phone.element("Tea comment 1")

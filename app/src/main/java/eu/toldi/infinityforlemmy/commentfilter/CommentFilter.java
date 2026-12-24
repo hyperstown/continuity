@@ -7,11 +7,9 @@ import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-
-import java.util.List;
-
 import eu.toldi.infinityforlemmy.comment.Comment;
 
+import java.util.List;
 
 @Entity(tableName = "comment_filter")
 public class CommentFilter implements Parcelable {
@@ -52,7 +50,7 @@ public class CommentFilter implements Parcelable {
     };
 
     public static boolean isCommentAllowed(Comment comment, CommentFilter commentFilter) {
-        int score = comment.getScore() + comment.getVoteType();
+        int score = comment.getScore();
         if (commentFilter.maxVote >= 0 && score > commentFilter.maxVote) {
             return false;
         }
@@ -62,7 +60,7 @@ public class CommentFilter implements Parcelable {
         if (commentFilter.excludeStrings != null && !commentFilter.excludeStrings.equals("")) {
             String[] titles = commentFilter.excludeStrings.split(",", 0);
             for (String t : titles) {
-                if (!t.trim().equals("") && comment.getCommentRawText().toLowerCase().contains(t.toLowerCase().trim())) {
+                if (!t.trim().equals("") && comment.getText().toLowerCase().contains(t.toLowerCase().trim())) {
                     return false;
                 }
             }

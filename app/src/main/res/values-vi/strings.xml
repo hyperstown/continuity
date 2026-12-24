@@ -113,7 +113,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Bài đăng cần một tiêu đề hay</string>
     <string name="download_started">Đã bắt đầu tải về. Hãy kiểm tra thông báo để xem tiến trình :)</string>
-    <string name="comment_load_more_comments">Tải thêm bình luận</string>
     <string name="comment_load_more_comments_failed">Tải thất bại. Chạm để thử lại.</string>
     <string name="loading">Đang tải</string>
     <string name="post_title_hint">Tiêu đề</string>
@@ -173,7 +172,6 @@
     <string name="are_you_sure">Bạn có chắc không\?</string>
     <string name="edit">Sửa</string>
     <string name="delete">Xóa</string>
-    <string name="show_removed_comment_failed">Không thể tìm được bình luận bị xóa</string>
     <string name="cancel">Hủy</string>
     <string name="ok">OK</string>
     <!-- Fuzzy -->
@@ -188,7 +186,6 @@
     <string name="unmark_nsfw_failed">Bỏ đánh dấu NSFW thất bại</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="view_all_comments">Nhấn vào đây để xem tất cả các bình luận</string>
     <string name="notification_new_messages">%1$d Tin nhắn mới</string>
     <string name="label_account">Tài khoản</string>
     <string name="label_preferences">Cài đặt</string>
@@ -556,7 +553,6 @@
 \nCô ta không ốm hay gì cả, nhưng cô ấy chắc chắn có thể khá hơn.</string>
     <string name="edit_multi_reddit">Sửa Multireddit</string>
     <string name="delete_multi_reddit">Xoá Multireddit</string>
-    <string name="report">Báo cáo</string>
     <string name="report_successful">Đã báo cáo</string>
     <string name="report_failed">Báo cáo thất bại</string>
     <string name="subscribed_feed">Trang chủ</string>

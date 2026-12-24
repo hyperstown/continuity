@@ -35,7 +35,6 @@ import eu.toldi.infinityforlemmy.activities.InboxActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.comment.Comment;
-import eu.toldi.infinityforlemmy.comment.ParseComment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.NotificationUtils;
@@ -160,14 +159,11 @@ public class PullNotificationWorker extends Worker {
             Intent intent = inboxIntent(accountName, box.tab);
             String detail = accountName;
             if (box == Mailbox.REPLIES) {
-                Comment comment = ParseComment.parseSingleComment(item);
-                intent = new Intent(getApplicationContext(), ViewPostDetailActivity.class)
+                Comment comment = Comment.read(item);
+                intent = ViewPostDetailActivity.intent(getApplicationContext(), comment)
                         .putExtra(ViewPostDetailActivity.EXTRA_NEW_ACCOUNT_NAME, accountName)
-                        .putExtra(ViewPostDetailActivity.EXTRA_POST_ID, comment.getPostId())
-                        .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, comment.getId())
-                        .putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, comment.getParentId())
                         .putExtra(ViewPostDetailActivity.EXTRA_COMMENT_REPLY_ID, id);
-                detail = comment.getCommunityQualifiedName();
+                detail = comment.getCommunity();
             }
             String tag = accountName + ":" + box.resultKey;
             intent.setAction(BuildConfig.APPLICATION_ID + ".inbox." + tag + "." + id);

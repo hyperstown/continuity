@@ -10,8 +10,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
+
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
+
+import java.util.HashSet;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -19,21 +23,28 @@ import javax.inject.Named;
 import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.adapters.CommentsListingRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.CommentActions;
-import eu.toldi.infinityforlemmy.comment.ParseComment;
+import eu.toldi.infinityforlemmy.comment.CommentSettings;
+import eu.toldi.infinityforlemmy.comment.row.CommentListAdapter;
+import eu.toldi.infinityforlemmy.comment.row.CommentRow;
+import eu.toldi.infinityforlemmy.comment.row.CommentRows;
+import eu.toldi.infinityforlemmy.comment.row.ListedComment;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent;
 import eu.toldi.infinityforlemmy.post.PostFeed;
+import eu.toldi.infinityforlemmy.post.PostPageModel;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 /** Comments outside their posts: somebody's, the account's saved or voted ones, or the results of a search. */
-public class CommentsListingFragment extends ListingFragment<Comment> {
+public class CommentsListingFragment extends ListingFragment<ListedComment>
+        implements CommentRows.Listener, CommentMenuBottomSheetFragment.Host {
     /** The full name of the person whose comments to show. */
     public static final String EXTRA_USERNAME = "EN";
     public static final String EXTRA_SEARCH_QUERY = "ESQ";
@@ -49,7 +60,9 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
     @Inject
     @Named("default")
     SharedPreferences preferences;
-    private CommentsListingRecyclerViewAdapter adapter;
+    private CommentActions actions;
+    private CommentListAdapter adapter;
+    private SwipeActions swipeActions;
 
     @Override
     void inject(AppComponent component) {
@@ -58,20 +71,35 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        actions = new CommentActions(activity);
         View view = super.onCreateView(inflater, container, savedInstanceState);
-        new SwipeActions(binding.recyclerViewListingFragment, preferences, theme, false, new SwipeActions.Target() {
+        swipeActions = new SwipeActions(binding.recyclerViewListingFragment, preferences, theme, false, new SwipeActions.Target() {
             @Override
             public boolean canSwipe(RecyclerView.ViewHolder holder) {
-                return holder instanceof CommentsListingRecyclerViewAdapter.CommentViewHolder;
+                return holder instanceof CommentRow;
             }
 
             @Override
             public void run(RecyclerView.ViewHolder holder, int action) {
-                adapter.runSwipeAction(holder, action);
+                ((CommentRow) holder).runSwipeAction(action);
             }
-        }).setEnabled(preferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false));
+        });
         EventBus.getDefault().register(this);
         return view;
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        swipeActions.readSettings(preferences);
+        swipeActions.setEnabled(preferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false));
+        if (!readSettings().equals(adapter.getRows().getSettings())) {
+            rebuildRows();
+        }
+    }
+
+    private CommentSettings readSettings() {
+        return CommentSettings.read(activity, preferences, currentAccount);
     }
 
     @Override
@@ -82,7 +110,7 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
 
     @Subscribe
     public void onCommentChanged(CommentChangedEvent event) {
-        adapter.update(event.comment);
+        adapter.show(event.comment);
     }
 
     private boolean isSearch() {
@@ -94,9 +122,9 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
     }
 
     @Override
-    ListingViewModel<Comment> createModel(SortType sortType) {
+    ListingViewModel<ListedComment> createModel(SortType sortType) {
         return ListingViewModel.of(this, request(retrofit.getRetrofit().create(LemmyAPI.class), getArguments(), accessToken),
-                "comments", ParseComment::parseSingleComment, sortType);
+                "comments", view -> new ListedComment(Comment.read(view)), sortType);
     }
 
     private static ListingViewModel.Request request(LemmyAPI api, Bundle arguments, @Nullable String accessToken) {
@@ -117,12 +145,46 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
     }
 
     @Override
-    ListingAdapter<Comment, ?> createAdapter(Runnable retryLoadingMore) {
-        adapter = new CommentsListingRecyclerViewAdapter(activity, theme, preferences,
-                new CommentActions(activity, retrofit.getRetrofit(), accessToken), accessToken, accountName,
-                currentAccount.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true), isSearch() || isAccountList(),
-                retryLoadingMore);
+    ListingAdapter<ListedComment, ?> createAdapter(Runnable retryLoadingMore) {
+        CommentRows.Place place = isSearch() || isAccountList() ? CommentRows.Place.LIST : CommentRows.Place.PERSON;
+        adapter = new CommentListAdapter(
+                new CommentRows(activity, Glide.with(this), actions, place, readSettings(), new HashSet<>(), this), retryLoadingMore);
         return adapter;
+    }
+
+    // What the rows and the menu ask for
+
+    @Override
+    public void open(@NonNull Comment comment) {
+        startActivity(ViewPostDetailActivity.intent(activity, comment));
+    }
+
+    @Override
+    public void openMenu(@NonNull Comment comment) {
+        CommentMenuBottomSheetFragment.show(this, comment);
+    }
+
+    @Override
+    public void toggle(@NonNull Comment comment) {
+        // There is nothing below a comment in a list.
+    }
+
+    @NonNull
+    @Override
+    public CommentActions getCommentActions() {
+        return actions;
+    }
+
+    @Nullable
+    @Override
+    public PostPageModel getDiscussion() {
+        return null;
+    }
+
+    @Nullable
+    @Override
+    public Comment findComment(int id) {
+        return adapter.find(id);
     }
 
     /** Saved and voted comments are always sorted by time: their screens offer no choice. */

@@ -115,7 +115,6 @@
     <!-- Fuzzy -->
     <string name="title_required">Dit bericht heeft een goede titel nodig</string>
     <string name="download_started">Het downloaden is gestart - de voortgang wordt in een melding getoond.</string>
-    <string name="comment_load_more_comments">Meer reacties laden</string>
     <string name="comment_load_more_comments_failed">Het laden is mislukt - druk om opnieuw te proberen.</string>
     <string name="loading">Bezig met laden…</string>
     <string name="post_title_hint">Titel</string>
@@ -174,7 +173,6 @@
     <string name="are_you_sure">Weet je het zeker\?</string>
     <string name="edit">Bewerken</string>
     <string name="delete">Verwijderen</string>
-    <string name="show_removed_comment_failed">De verwijderde reactie ontbreekt</string>
     <string name="cancel">Annuleren</string>
     <string name="ok">Oké</string>
     <string name="edit_success">Het bericht is bewerkt</string>
@@ -184,7 +182,6 @@
     <string name="mark_nsfw_failed">Het markeren als NSFW is mislukt</string>
     <string name="unmark_nsfw_success">Het bericht is gedemarkeerd als NSFW</string>
     <string name="unmark_nsfw_failed">Het demarkeren als NSFW is mislukt</string>
-    <string name="view_all_comments">Druk hier om alle reacties te tonen</string>
     <string name="notification_new_messages">%1$d nieuwe berichten</string>
     <string name="label_account">Account</string>
     <string name="label_preferences">Instellingen</string>
@@ -559,7 +556,6 @@ not: "5 uren" -->
 \nZe is niet ziek of zo, maar ze kan zeker beter worden.</string>
     <string name="edit_multi_reddit">Wijzig Multireddit</string>
     <string name="delete_multi_reddit">Verwijder Multireddit</string>
-    <string name="report">Meld</string>
     <string name="report_successful">Gemeld</string>
     <string name="report_failed">Melden mislukt</string>
     <string name="subscribed_feed">Thuis</string>

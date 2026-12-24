@@ -491,7 +491,7 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     }
 
     @SuppressLint("RestrictedApi")
-    protected boolean applyMenuItemTheme(Menu menu) {
+    public boolean applyMenuItemTheme(Menu menu) {
         if (customThemeWrapper != null) {
             for (int i = 0; i < menu.size(); i++) {
                 MenuItem item = menu.getItem(i);

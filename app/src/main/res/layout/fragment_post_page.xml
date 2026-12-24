@@ -1,41 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A post with its comments, below each other or side by side. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".fragments.ViewPostDetailFragment">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-        android:id="@+id/swipe_refresh_layout_view_post_detail_fragment"
+        android:id="@+id/refresh"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:layout_height="match_parent">
 
-        <!-- To align baselines, the lists would first be measured without a limit, and lay out all of their rows. -->
+        <!-- Without nested scrolling here, a list could not keep a swipe on a comment for itself, and the screen would close. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:baselineAligned="false"
-            android:clickable="true"
-            android:focusable="true">
+            android:nestedScrollingEnabled="true"
+            android:orientation="horizontal">
 
+            <!-- Below the last row, there is room for the button that leads to the next comment. -->
             <eu.toldi.infinityforlemmy.customviews.CustomToroContainer
-                android:id="@+id/post_detail_recycler_view_view_post_detail_fragment"
+                android:id="@+id/post_list"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:paddingBottom="144dp"
                 android:clipToPadding="false"
+                android:paddingBottom="144dp"
                 app:layoutManager="eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed" />
 
+            <!-- Only there if the comments are beside the post. -->
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/comments_recycler_view_view_post_detail_fragment"
+                android:id="@+id/comment_list"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
-                android:paddingBottom="144dp"
                 android:clipToPadding="false"
+                android:paddingBottom="144dp"
+                android:visibility="gone"
                 app:layoutManager="eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed" />
 
         </LinearLayout>
@@ -43,26 +44,29 @@
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <LinearLayout
-        android:id="@+id/fetch_post_info_linear_layout_view_post_detail_fragment"
+        android:id="@+id/failure"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
         android:gravity="center"
         android:orientation="vertical"
+        android:padding="16dp"
         android:visibility="gone">
 
         <ImageView
-            android:id="@+id/fetch_post_info_image_view_view_post_detail_fragment"
             android:layout_width="150dp"
-            android:layout_height="wrap_content" />
+            android:layout_height="150dp"
+            android:importantForAccessibility="no"
+            android:src="@mipmap/ic_launcher_round" />
 
         <TextView
-            android:id="@+id/fetch_post_info_text_view_view_post_detail_fragment"
+            android:id="@+id/failure_text"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
+            android:fontFamily="?attr/font_family"
             android:gravity="center"
-            android:textSize="?attr/font_default"
-            android:fontFamily="?attr/font_family" />
+            android:textSize="?attr/font_default" />
 
     </LinearLayout>
 

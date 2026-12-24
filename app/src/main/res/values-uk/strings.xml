@@ -117,7 +117,6 @@
     <string name="select_a_community">Спочатку оберіть спільноту</string>
     <string name="title_required">Допису треба дати хороший заголовок</string>
     <string name="download_started">Завантаження розпочато. Перевіряйте прогрес у сповіщеннях.</string>
-    <string name="comment_load_more_comments">Завантажити більше коментарів</string>
     <string name="comment_load_more_comments_failed">Не вдалося завантажити. Натисніть, щоб повторити.</string>
     <string name="loading">Завантаження</string>
     <string name="post_title_hint">Заголовок</string>
@@ -175,7 +174,6 @@
     <string name="are_you_sure">Ви впевнені\?</string>
     <string name="edit">Змінити</string>
     <string name="delete">Видалити</string>
-    <string name="show_removed_comment_failed">Не вдалося знайти вилучений коментар</string>
     <string name="cancel">Скасувати</string>
     <string name="ok">Гаразд</string>
     <string name="edit_success">Успішно змінено</string>
@@ -185,7 +183,6 @@
     <string name="mark_nsfw_failed">Не вдалося позначити як НБДР</string>
     <string name="unmark_nsfw_success">Успішно забрано позначку НБДР</string>
     <string name="unmark_nsfw_failed">Не вдалося забрати позначку НБДР</string>
-    <string name="view_all_comments">Клацніть тут, щоб переглянути всі коментарі</string>
     <string name="notification_new_messages">%1$d нових повідомлень</string>
     <string name="label_account">Обліковий запис</string>
     <string name="label_preferences">Властивості</string>
@@ -553,7 +550,6 @@
 \nВона не хвора чи щось таке, але їй точно стане краще.</string>
     <string name="edit_multi_reddit">Змінити мультиспільноту</string>
     <string name="delete_multi_reddit">Видалити мультиспільноту</string>
-    <string name="report">Поскаржитися</string>
     <string name="report_successful">Скаргу надіслано</string>
     <string name="report_failed">Не вдалося надіслати скаргу</string>
     <string name="subscribed_feed">Домівка</string>
@@ -925,7 +921,6 @@
     <string name="block_user_success">Заблоковано</string>
     <string name="block_user_failed">Не вдалося заблокувати користувача</string>
     <string name="edited_time">Змінено о %s</string>
-    <string name="edited">Змінено</string>
     <string name="extra_small">Дуже малий</string>
     <string name="error_unsupported_audio">Медіа містить звукову доріжку, проте її неможливо відтворити на цьому пристрої</string>
     <string name="invalid_link">Неправильне посилання</string>

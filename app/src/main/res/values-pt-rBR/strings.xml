@@ -120,7 +120,6 @@
     <string name="select_a_community">Por favor, selecione uma comunidade primeiro</string>
     <string name="title_required">O post precisa de um bom título</string>
     <string name="download_started">Download iniciado. Verifique a notificação para ver o progresso.</string>
-    <string name="comment_load_more_comments">Carregar mais comentários</string>
     <string name="comment_load_more_comments_failed">Erro no carregamento. Toque para tentar novamente.</string>
     <string name="loading">Carregando</string>
     <string name="post_title_hint">Título</string>
@@ -178,7 +177,6 @@
     <string name="are_you_sure">Tem certeza\?</string>
     <string name="edit">Editar</string>
     <string name="delete">Excluir</string>
-    <string name="show_removed_comment_failed">Não foi possível encontrar o comentário removido</string>
     <string name="cancel">Cancelar</string>
     <string name="ok">OK</string>
     <string name="edit_success">Editado com sucesso</string>
@@ -188,7 +186,6 @@
     <string name="mark_nsfw_failed">Falha ao marcar como NSFW</string>
     <string name="unmark_nsfw_success">Desmarcado como NSFW com sucesso</string>
     <string name="unmark_nsfw_failed">Falha ao desmarcar como NSFW</string>
-    <string name="view_all_comments">Clique aqui para navegar por todos os comentários</string>
     <string name="notification_new_messages">%1$d Novas mensagens</string>
     <string name="label_account">Conta</string>
     <string name="label_preferences">Preferências</string>
@@ -556,7 +553,6 @@
 \nEla não está doente nem nada, mas definitivamente poderia melhorar.</string>
     <string name="edit_multi_reddit">Editar Multicomunidade</string>
     <string name="delete_multi_reddit">Excluir Multicomunidade</string>
-    <string name="report">Reportar</string>
     <string name="report_successful">Reportado</string>
     <string name="report_failed">Falha ao reportar</string>
     <string name="subscribed_feed">Tela inicial</string>
@@ -941,7 +937,6 @@
     <string name="action_unblock_user">Desbloquear usuário</string>
     <string name="share_links_on_your_local_instance">Compartilhe links em sua instância local</string>
     <string name="block_user">Bloquear Usuário</string>
-    <string name="edited">Editado</string>
     <string name="user_number_detail">%1$,d Usuários</string>
     <string name="block_user_failed">Falha ao bloquear usuário</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Compartilhe links em sua instância local em vez da instância de criação original.</string>

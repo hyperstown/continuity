@@ -201,10 +201,7 @@ class ModerationActivity : BaseActivity() {
                 }
                 item.post?.let { post ->
                     dialog.setNeutralButton(R.string.open_reported_post) { _, _ ->
-                        startActivity(Intent(this, ViewPostDetailActivity::class.java).apply {
-                            putExtra(ViewPostDetailActivity.EXTRA_POST_ID, post)
-                            item.comment?.let { putExtra(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, it) }
-                        })
+                        startActivity(ViewPostDetailActivity.intent(this, post, item.comment ?: 0))
                     }
                 }
                 dialog.show()

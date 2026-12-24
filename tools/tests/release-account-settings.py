@@ -39,15 +39,15 @@ def check_sensitive_content(phone, fixture):
 def check_own_comment(phone, fixture):
     phone.start("ViewPostDetailActivity", "--ei", "EPI", "21")
     phone.scroll_to("Tea comment 1")
-    phone.tap_beside("Tea comment 1", "more_button_item_post_comment")
+    phone.tap_beside("Tea comment 1", "comment_more")
     phone.await_text("Share")
     found = phone.texts()
     assert "Edit" in found and "Delete" in found, f"The own comment cannot be changed: {found}"
     phone.adb("shell", "input", "keyevent", "4")
-    phone.tap_beside("Tea comment 2", "more_button_item_post_comment")
+    phone.tap_beside("Tea comment 2", "comment_more")
     phone.await_text("Share")
     found = phone.texts()
-    assert "Edit" not in found and "Report" in found, f"The menu of someone else's comment: {found}"
+    assert "Edit" not in found and "Report Comment" in found, f"The menu of someone else's comment: {found}"
     phone.adb("shell", "input", "keyevent", "4")
     print("Only the own comment can be edited and deleted.", flush=True)
 

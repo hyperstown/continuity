@@ -114,7 +114,6 @@
     <string name="select_a_community">Seleziona un subreddit</string>
     <string name="title_required">Al post manca un bel titolo</string>
     <string name="download_started">Download avviato. Ulteriori dettagli nella notifica.</string>
-    <string name="comment_load_more_comments">Carica altri commenti</string>
     <string name="comment_load_more_comments_failed">Caricamento fallito. Tocca per riprovare.</string>
     <string name="loading">Caricamento...</string>
     <string name="post_title_hint">Titolo</string>
@@ -173,7 +172,6 @@
     <string name="are_you_sure">Sei sicuro\?</string>
     <string name="edit">Modifica</string>
     <string name="delete">Elimina</string>
-    <string name="show_removed_comment_failed">Impossibile trovare il commento rimosso</string>
     <string name="cancel">Cancella</string>
     <string name="ok">OK</string>
     <string name="edit_success">Modifica eseguita correttamente</string>
@@ -183,7 +181,6 @@
     <string name="mark_nsfw_failed">Contrassegnazione come NSFW non riuscita</string>
     <string name="unmark_nsfw_success">Non più contrassegnato come NSFW</string>
     <string name="unmark_nsfw_failed">Deseleziona NSFW non riuscito</string>
-    <string name="view_all_comments">Clicca qui per sfogliare tutti i commenti</string>
     <string name="notification_new_messages">%1$d Nuovi Messaggi</string>
     <string name="label_account">Account</string>
     <string name="label_preferences">Preferenze</string>
@@ -546,7 +543,6 @@
     <string name="comment_content_preview">Non mi fido molto delle statistiche, perché un uomo con la testa nel forno acceso e i piedi nel congelatore statisticamente ha una temperatura media.</string>
     <string name="edit_multi_reddit">Modifica multireddit</string>
     <string name="delete_multi_reddit">Cancella Multireddit</string>
-    <string name="report">Segnala</string>
     <string name="report_successful">Segnalato</string>
     <string name="report_failed">Segnalazione fallita</string>
     <string name="subscribed_feed">Home</string>
@@ -902,7 +898,6 @@
     <string name="comment_filter_preference_activity_label">Filtro Commenti</string>
     <string name="comment_filter_applied_to_all_subreddits">Applicato a tutte le comunità</string>
     <string name="block_user_success">Bloccato</string>
-    <string name="edited">Modificato</string>
     <string name="post_filter_usage_embedded_user_all">Tutti gli Utenti</string>
     <string name="unable_to_copy_font_file">Impossibile copiare il font</string>
     <string name="not_a_valid_number">Numero non valido</string>

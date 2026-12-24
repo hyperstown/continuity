@@ -178,32 +178,31 @@ class Emulator:
             return None  # A list made while System UI is not responding can be cut off.
 
     def element(self, name, tap=False, resource_id=None, timeout=40):
+        """Waits for a view with this text, description or id, and taps it if wanted."""
         deadline = time.monotonic() + timeout
-        labels = []
+        nodes, place = [], None
         while time.monotonic() < deadline:
-            nodes = self.dump()
-            if nodes is None:
-                time.sleep(0.5)
-                continue
-            labels = []
+            nodes = self.dump() or []
             for node in nodes:
                 resource = node.get("resource-id", "")
-                label = node.get("text", "")
-                labels.append(label or resource)
-                if resource_id is not None and resource != resource_id:
+                if resource_id not in (None, resource) or tap and node.get("enabled") != "true":
                     continue
-                if name not in (resource, resource.removeprefix(self.app + ":id/"), label, node.get("content-desc")):
-                    continue
-                if tap:
-                    if node.get("enabled") != "true":
-                        continue
-                    left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
-                    self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-                return
-            if self.dismiss_not_responding(nodes):
+                if name in (resource, resource.removeprefix(self.app + ":id/"), node.get("text"), node.get("content-desc")):
+                    break
+            else:
+                if not nodes or not self.dismiss_not_responding(nodes):
+                    time.sleep(0.5)
                 continue
-            time.sleep(0.5)
-        raise AssertionError(f"Missing UI element {name}. Visible elements: {[label for label in labels if label]}")
+            if not tap:
+                return
+            if node.get("bounds") == place:
+                self.tap(node)
+                return
+            # A sheet that is still sliding in would take the tap for the start of a drag.
+            place = node.get("bounds")
+            time.sleep(0.1)
+        found = [node.get("text") or node.get("resource-id") for node in nodes]
+        raise AssertionError(f"Missing UI element {name}. Visible elements: {[label for label in found if label]}")
 
     def nodes(self):
         """The views on the screen. It has to come to rest first, which one with a playing video never does."""
@@ -286,8 +285,8 @@ class Emulator:
         self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
     def swipe(self, start, end, millis=400):
-        """Swipes between two points, given in parts of the screen's width and height."""
-        width, height = map(int, re.findall(r"(\d+)x(\d+)", self.adb("shell", "wm", "size"))[-1])
+        """Swipes between two points, given in parts of the screen's width and height as it is turned now."""
+        width, height = map(int, re.search(r"\bcur=(\d+)x(\d+)", self.adb("shell", "dumpsys", "window", "displays")).groups())
         self.adb("shell", "input", "swipe", *(str(int(part * size)) for part, size in zip(start + end, (width, height) * 2)), str(millis))
 
     def read_list(self, is_wanted, screens=40):
