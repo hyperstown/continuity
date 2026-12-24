@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search_thing_list_activity"
+        android:icon="@drawable/ic_search_toolbar_24dp"
+        android:orderInCategory="1"
+        android:title="@string/action_search"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_find_others_community_picker_activity"
+        android:icon="@drawable/ic_add_24dp"
+        android:orderInCategory="2"
+        android:title="@string/find_other_communities"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_save_community_picker_activity"
+        android:icon="@drawable/ic_check_circle_toolbar_24dp"
+        android:orderInCategory="3"
+        android:title="@string/action_save"
+        app:showAsAction="always" />
+</menu>

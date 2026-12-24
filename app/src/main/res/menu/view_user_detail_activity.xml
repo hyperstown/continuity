@@ -1,71 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:application="eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity">
-    <item
-        android:id="@+id/action_search_view_user_detail_activity"
-        android:orderInCategory="1"
-        android:title="@string/action_search"
-        android:icon="@drawable/ic_search_toolbar_24dp"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_sort_view_user_detail_activity"
-        android:orderInCategory="2"
-        android:title="@string/action_sort"
-        android:icon="@drawable/ic_sort_toolbar_24dp"
-        app:showAsAction="ifRoom" />
-    <item
-        android:id="@+id/action_refresh_view_user_detail_activity"
-        android:orderInCategory="3"
-        android:title="@string/action_refresh"
-        app:showAsAction="never" />
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/action_change_post_layout_view_user_detail_activity"
-        android:orderInCategory="4"
-        android:title="@string/action_change_post_layout"
-        app:showAsAction="never" />
-
-    <item
-        android:id="@+id/action_send_private_message_view_user_detail_activity"
+        android:id="@+id/account_settings"
         android:orderInCategory="5"
+        android:title="@string/account_settings"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_send_private_message"
+        android:orderInCategory="6"
         android:title="@string/action_send_private_message"
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/action_share_view_user_detail_activity"
-        android:orderInCategory="6"
+        android:id="@+id/action_block_user"
+        android:orderInCategory="7"
+        android:title="@string/action_block_user"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_unblock_user"
+        android:orderInCategory="7"
+        android:title="@string/action_unblock_user"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/edit_user_tag"
+        android:orderInCategory="8"
+        android:title="@string/edit_user_tag"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_add_to_post_filter"
+        android:orderInCategory="9"
+        android:title="@string/action_add_to_post_filter"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_share"
+        android:orderInCategory="10"
         android:title="@string/action_share"
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/action_add_to_post_filter_view_user_detail_activity"
-        android:orderInCategory="8"
-        android:title="@string/action_add_to_post_filter"
+        android:id="@+id/open_original_profile"
+        android:orderInCategory="11"
+        android:title="@string/open_original_profile"
         app:showAsAction="never" />
 
-
     <item
-        android:id="@+id/action_block_user_view_user_detail_activity"
-        android:orderInCategory="10"
-        android:title="@string/action_block_user" />
-
-    <item
-        android:id="@+id/action_unblock_user_view_user_detail_activity"
-        android:visible="false"
-        android:orderInCategory="10"
-        android:title="@string/action_unblock_user" />
-
-    <item
-        android:id="@+id/action_edit_profile_view_user_detail_activity"
-        android:orderInCategory="11"
-        android:title="@string/account_settings" />
-
-    <item
-        android:id="@+id/action_view_instance_view_user_detail_activity"
+        android:id="@+id/view_instance"
         android:orderInCategory="12"
-        android:title="@string/view_instance" />
-    <item android:id="@+id/edit_user_tag" android:title="@string/edit_user_tag" app:showAsAction="never" />
-    <item android:id="@+id/open_original_profile" android:title="@string/open_original_profile" app:showAsAction="never" />
-    <item android:id="@+id/administer_user" android:title="@string/admin_administer_user" android:visible="false" app:showAsAction="never" />
+        android:title="@string/view_instance"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/administer_user"
+        android:orderInCategory="13"
+        android:title="@string/admin_administer_user"
+        app:showAsAction="never" />
+
 </menu>

@@ -10,22 +10,14 @@ import android.view.ViewParent;
 import android.widget.HorizontalScrollView;
 
 import androidx.annotation.Nullable;
-import androidx.viewpager2.widget.ViewPager2;
-
-import eu.toldi.infinityforlemmy.customviews.slidr.widget.SliderPanel;
+import eu.toldi.infinityforlemmy.activities.BaseActivity;
 
 public class TableHorizontalScrollView extends HorizontalScrollView {
     @Nullable
     private CustomToroContainer toroContainer;
-    @Nullable
-    private ViewPager2 viewPager2;
-    @Nullable
-    private SliderPanel sliderPanel;
-
     private float lastX = 0.0f;
     private float lastY = 0.0f;
     private boolean allowScroll;
-    private boolean isViewPager2Enabled;
     private int touchSlop;
 
     public TableHorizontalScrollView(Context context) {
@@ -54,11 +46,6 @@ public class TableHorizontalScrollView extends HorizontalScrollView {
             while (parent != null) {
                 if (parent instanceof CustomToroContainer) {
                     toroContainer = (CustomToroContainer) parent;
-                } else if (parent instanceof ViewPager2) {
-                    viewPager2 = (ViewPager2) parent;
-                    isViewPager2Enabled = viewPager2.isUserInputEnabled();
-                } else if (parent instanceof SliderPanel) {
-                    sliderPanel = (SliderPanel) parent;
                 }
 
                 parent = parent.getParent();
@@ -81,6 +68,10 @@ public class TableHorizontalScrollView extends HorizontalScrollView {
     }
 
     private void processMotionEvent(MotionEvent ev) {
+        BaseActivity activity = BaseActivity.of(getContext());
+        if (activity != null) {
+            activity.holdStillDuring(ev);
+        }
         switch (ev.getActionMasked()) {
             case MotionEvent.ACTION_DOWN:
                 lastX = ev.getX();
@@ -89,12 +80,6 @@ public class TableHorizontalScrollView extends HorizontalScrollView {
                 if (toroContainer != null) {
                     toroContainer.requestDisallowInterceptTouchEvent(true);
                 }
-                if (viewPager2 != null && isViewPager2Enabled) {
-                    viewPager2.setUserInputEnabled(false);
-                }
-                if (sliderPanel != null) {
-                    sliderPanel.lock();
-                }
                 break;
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
@@ -102,12 +87,6 @@ public class TableHorizontalScrollView extends HorizontalScrollView {
 
                 if (toroContainer != null) {
                     toroContainer.requestDisallowInterceptTouchEvent(false);
-                }
-                if (viewPager2 != null && isViewPager2Enabled) {
-                    viewPager2.setUserInputEnabled(true);
-                }
-                if (sliderPanel != null) {
-                    sliderPanel.unlock();
                 }
                 break;
             case MotionEvent.ACTION_MOVE:
@@ -120,12 +99,6 @@ public class TableHorizontalScrollView extends HorizontalScrollView {
 
                 if (toroContainer != null) {
                     toroContainer.requestDisallowInterceptTouchEvent(allowScroll);
-                }
-                if (viewPager2 != null && isViewPager2Enabled) {
-                    viewPager2.setUserInputEnabled(false);
-                }
-                if (sliderPanel != null) {
-                    sliderPanel.lock();
                 }
                 break;
         }

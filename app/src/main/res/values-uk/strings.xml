@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Змінити коментар</string>
     <string name="view_message_activity_label">Вхідні</string>
     <string name="settings_activity_label">Налаштування</string>
-    <string name="account_saved_thing_activity_label">Збережене</string>
     <string name="create_multi_reddit_activity_label">Створити мультиспільноту</string>
     <string name="community_multiselection_activity_label">Вибрати спільноти</string>
     <string name="custom_theme_listing_activity_label">Власні теми</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Створити тему</string>
     <string name="theme_preview_activity_label">Перегляд теми</string>
     <string name="edit_multi_reddit_activity_label">Змінити мультиспільноту</string>
-    <string name="selected_subeddits_activity_label">Вибрані спільноти</string>
     <string name="view_imgur_media_activity_image_label">Зображення %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Відеозапис %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Надіслати ПП</string>
@@ -34,7 +32,6 @@
     <string name="action_refresh">Оновити</string>
     <string name="action_add_comment">Додати коментар</string>
     <string name="action_save_post">Зберегти допис</string>
-    <string name="action_view_crosspost_parent">Переглянути батьківський передопис</string>
     <string name="action_search">Пошук</string>
     <string name="action_start_lazy_mode">Розпочати лінивий режим</string>
     <string name="action_stop_lazy_mode">Зупинити лінивий режим</string>
@@ -60,7 +57,6 @@
     <string name="error_loading_image_tap_to_retry">Помилка завантаження зображення. Натисніть, щоб повторити.</string>
     <string name="load_posts_error">Помилка завантаження дописів.
 \nНатисніть, щоб повторити.</string>
-    <string name="load_more_posts_error">Помилка завантаження дописів.</string>
     <string name="load_post_error">Помилка завантаження цього допису.
 \nНатисніть, щоб повторити.</string>
     <string name="search_communities_error">Помилка пошуку спільнот.
@@ -92,7 +88,6 @@
     <string name="downvoted">Голоси вниз</string>
     <string name="hidden">Приховане</string>
     <string name="saved">Збережені</string>
-    <string name="gilded">Позолочене</string>
     <string name="settings">Налаштування</string>
     <string name="subscribers_number_detail">%1$,d підписників</string>
     <string name="cannot_fetch_community_info">Не вдалося отримати інформацію про спільноту</string>
@@ -183,7 +178,6 @@
     <string name="video">ВІДЕО</string>
     <string name="gif">GIF</string>
     <string name="gallery">ГАЛЕРЕЯ</string>
-    <string name="best">Найкраще</string>
     <string name="search">Пошук</string>
     <string name="posting_video">Публікування відеозапису</string>
     <string name="posting_image">Публікування зображення</string>
@@ -229,8 +223,6 @@
     <string name="settings_amoled_dark_title">Темна Amoled</string>
     <string name="settings_interface_title">Інтерфейс</string>
     <string name="settings_gestures_and_buttons_title">Жести і кнопки</string>
-    <string name="settings_save_front_page_scrolled_position_title">Зберігати позицію гортання в ДОМІВЦІ</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Оглядати нові дописи після оновлення ДОМІВКИ (Перша сторінка, тип сортування: Найкращі)</string>
     <string name="settigns_video_title">Відео</string>
     <string name="settings_video_autoplay_title">Самовідтворення відео</string>
     <string name="settings_mute_autoplaying_videos_title">Глушити самовідтворювані відео</string>
@@ -285,7 +277,6 @@
     <string name="settings_content_font_size_title">Розмір шрифту вмісту</string>
     <string name="settings_enable_nsfw_title">Дозволити НБДР</string>
     <string name="settings_blur_nsfw_title">Розмивати зображення НБДР</string>
-    <string name="settings_blur_spoiler_title">Розмивати зображення спойлерів</string>
     <string name="settings_about_master_title">Про застосунок</string>
     <string name="settings_acknowledgement_master_title">Вдячність</string>
     <string name="settings_credits_master_title">Подяка</string>
@@ -320,7 +311,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Видалити всі типи сортування з бази даних</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Видалити всі вигляди дописів із бази даних</string>
     <string name="settings_delete_all_themes_in_database_title">Видалити всі теми з бази даних</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Видалити з бази даних всі позиції гортання на першій сторінці</string>
     <string name="settings_reset_all_settings_title">Скинути всі налаштування</string>
     <string name="settings_tab_1_summary">Вкладка 1</string>
     <string name="settings_tab_2_summary">Вкладка 2</string>
@@ -364,7 +354,6 @@
     <string name="elapsed_time_months_ago">%1$d місяців</string>
     <string name="elapsed_time_a_year_ago">1 рік</string>
     <string name="elapsed_time_years_ago">%1$d років</string>
-    <string name="error_getting_multi_reddit_data">Помилка отримання даних мультиспільноти</string>
     <string name="share_this_app">Спробуйте Continuity — чудовий клієнт для Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Помилка отримання назви спільноти</string>
@@ -391,7 +380,6 @@
     <string name="dark_theme">Темна тема</string>
     <string name="multi_reddit_name_hint">Назва (не більше 50 знаків)</string>
     <string name="multi_reddit_description_hint">Опис</string>
-    <string name="private_multi_reddit">Приватний</string>
     <string name="no_multi_reddit_name">Де назва\?</string>
     <string name="delete_multi_reddit_success">Вдало видалено</string>
     <string name="delete_multi_reddit_dialog_message">Ви впевнені\?</string>
@@ -589,7 +577,6 @@
     <string name="delete_all_sort_types_success">Усі типи сортування вдало видалено</string>
     <string name="delete_all_post_layouts_success">Усі вигляди дописів вдало видалено</string>
     <string name="delete_all_themes_success">Усі теми вдало видалено</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Усі позиції гортання на першій сторінці вдало видалено</string>
     <string name="reset_all_settings_success">Усі налаштування вдало скинуто</string>
     <string name="primary_text_preview">Основний текст</string>
     <string name="secondary_text_preview">Додатковий текст</string>
@@ -636,8 +623,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Кількість стовпців у стрічці дописів</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Портретна</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Альбомна</string>
-    <string name="settings_nsfw_and_spoiler_title">НБДР і спойлери</string>
-    <string name="settings_delete_all_legacy_settings_title">Видалити всі успадковані налаштування</string>
     <string name="restart_app_see_changes">Перезапустіть застосунок, щоб побачити зміни</string>
     <string name="settings_tab_count">Кількість вкладок</string>
     <string name="settings_show_tab_names">Показувати назви вкладок</string>
@@ -673,7 +658,6 @@
     <string name="settings_translation_title">Переклад</string>
     <string name="settings_credits_national_flags">Міжнародні прапори</string>
     <string name="settings_credits_national_flags_summary">Автор значка Freepik із www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Усі успадковані налаштування видалено успішно</string>
     <string name="downloading_media_finished">Завантажено</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Не вдалося завантажити: нема доступу до призначеного каталогу</string>
     <string name="downloading_media_failed_cannot_download_media">Не вдалося завантажити</string>
@@ -731,7 +715,6 @@
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Галерея</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Вимкнути заглиблений інтерфейс в альбомному режимі</string>
-    <string name="settings_delete_read_posts_in_database_title">Видалити всі прочитані дописи з бази даних</string>
     <string name="settings_post_filter_title">Фільтр дописів</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Вимкнути передперегляд лише для відео і дописів GIF</string>
     <string name="settings_enable_search_history_title">Увімкнути історію пошуку</string>
@@ -747,14 +730,12 @@
     <string name="settings_user_default_sort_type_title">Користувацький типовий тип сортування</string>
     <string name="settings_user_default_sort_time_title">Користувацький типовий час сортування</string>
     <string name="open_link">Відкрити посилання</string>
-    <string name="select_communities_and_users">Вибрати спільноти і користувачів</string>
     <string name="theme_item_read_post_title_color">Колір заголовка прочитаного допису</string>
     <string name="theme_item_read_post_title_color_detail">Задіяно до: Заголовок прочитаного допису</string>
     <string name="theme_item_read_post_content_color">Колір вмісту прочитаного допису</string>
     <string name="theme_item_read_post_content_color_detail">Задіяно до: Вміст прочитаного допису</string>
     <string name="theme_item_read_post_card_view_background_color">Колір тла прочитаних дописів вигляду картки</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Задіяно до: Тло прочитаних дописів</string>
-    <string name="delete_all_read_posts_success">Усі прочитані дописи вдало видалено</string>
     <string name="hide_read_posts">Сховати прочитані дописи</string>
     <string name="filter_posts">Фільтр дописів</string>
     <string name="only_nsfw">Лише НБДР</string>
@@ -771,7 +752,7 @@
     <string name="post_filter_requires_a_name">Яка назва для цього фільтру дописів\?</string>
     <string name="duplicate_post_filter_dialog_title">«%1$s» вже існує</string>
     <string name="duplicate_post_filter_dialog_message">Перезаписати його\?</string>
-    <string name="post_filter_usage_home">Домівка</string>
+    <string name="home">Домівка</string>
     <string name="post_filter_usage_community">Спільнота: %1$s</string>
     <string name="post_filter_usage_community_all">Спільнота</string>
     <string name="post_filter_usage_user">Користувач: %1$s</string>
@@ -804,7 +785,6 @@
     <string name="settings_swipe_between_posts_title">Ковзати між дописами</string>
     <string name="settings_navigation_drawer_title">Шторка переходів</string>
     <string name="settings_collapse_account_section_title">Згорнути розділ «Обліковий запис»</string>
-    <string name="settings_collapse_post_section_title">Згорнути розділ «Допис»</string>
     <string name="settings_collapse_preferences_section_title">Згорнути розділ «Властивості»</string>
     <string name="settings_collapse_favorite_communities_section_title">Згорнути розділ вибраних спільнот</string>
     <string name="settings_collapse_subscribed_communities_section_title">Згорнути розділ підписаних спільнот</string>
@@ -820,11 +800,9 @@
     <string name="exclude_domains_hint">Виключати домени</string>
     <string name="backup_settings_success">Налаштування вдало експортовано в призначений каталог.</string>
     <string name="create_zip_in_destination_directory_failed">Не вдалося створити резервну zip-копію в призначеному каталозі</string>
-    <string name="backup_some_settings_failed">Не вдалося зарезервувати деякі налаштування, але інші вдало експортовано в призначений каталог</string>
     <string name="restore_settings_success">Налаштування успішно відновлено. Перезапустіть застосунок, щоб побачити зміни.</string>
     <string name="restore_settings_partially_failed">Деякі налаштування можливо не відновляться успішно. Перезапустіть застосунок, щоб побачити зміни.</string>
     <string name="restore_settings_failed_file_corrupted">Неможливо відновити налаштування. Ймовірно, файл пошкоджений.</string>
-    <string name="restore_settings_failed_cannot_get_file">Нема доступу до файлу</string>
     <string name="suicide_prevention_quote">Якщо Ви шукаєте знак не вбивати себе, то ось він і є.❤</string>
     <string name="do_not_show_this_again">Не показувати це знову</string>
     <string name="continue_suicide_prevention_activity">Продовжити</string>
@@ -858,8 +836,6 @@
     <string name="settings_show_only_one_comment_level_indicator">Показувати лише один показник рівня коментарів</string>
     <string name="save_comment">Зберегти</string>
     <string name="unsave_comment">Не зберігати</string>
-    <string name="copy_multi_reddit_path">Копіювати шлях мультиспільноти</string>
-    <string name="copy_multi_reddit_path_failed">Неможливо скопіювати шлях мультиспільноти</string>
     <string name="crash_reports_deleted">Звіти про збої видалено</string>
     <string name="disable_nsfw_forever_message">Увімкнувши тут, Ви назавжди вимкнете НБДР, незалежно від того, ввімкнено параметр НБДР чи ні. Ця опція незворотна, єдиний спосіб знову ввімкнути НБДР — очистити дані програми.
 \n
@@ -988,7 +964,6 @@
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="settings_hide_fab_in_post_feed">Ховати плаваючу кнопку дії в стрічці дописів</string>
     <string name="go_to_settings">Налаштування</string>
-    <string name="mark_post_as_read_failed">Не вдалося позначати допис прочитаним</string>
     <string name="password_cannot_be_empty">Пароль не може бути порожнім.</string>
     <string name="settings_comment_divider_type">Роздільник коментарів</string>
     <string name="url_cannot_be_null_or_empty">URL не може бути порожнім</string>
@@ -1031,8 +1006,6 @@
     <string name="no_more_posts">Більше немає дописів</string>
     <string name="use_circular_fab">Кругла плаваюча кнопка дії</string>
     <string name="user_login">Вхід</string>
-    <string name="load_more_posts_failed">Не вдалося завантажити більше дописів.
-\nНатисніть, щоб повторити.</string>
     <string name="blocks">Заблоковане</string>
     <string name="username_cannot_be_empty">Ім\'я користувача не може бути порожнім.</string>
     <string name="instance_cannot_be_empty">Сервер не може бути порожнім.</string>

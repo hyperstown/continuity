@@ -21,16 +21,12 @@ import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
 import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsageDao;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeDao;
-import eu.toldi.infinityforlemmy.multireddit.AnonymousMultiredditSubreddit;
-import eu.toldi.infinityforlemmy.multireddit.AnonymousMultiredditSubredditDao;
-import eu.toldi.infinityforlemmy.multireddit.MultiReddit;
-import eu.toldi.infinityforlemmy.multireddit.MultiRedditDao;
+import eu.toldi.infinityforlemmy.groups.CommunityGroup;
+import eu.toldi.infinityforlemmy.groups.CommunityGroupDao;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterDao;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsageDao;
-import eu.toldi.infinityforlemmy.readpost.ReadPost;
-import eu.toldi.infinityforlemmy.readpost.ReadPostDao;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQuery;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQueryDao;
 import eu.toldi.infinityforlemmy.subreddit.SubredditDao;
@@ -41,9 +37,8 @@ import eu.toldi.infinityforlemmy.user.UserDao;
 import eu.toldi.infinityforlemmy.user.UserData;
 
 @Database(entities = {Account.class, SubredditData.class, SubscribedSubredditData.class, UserData.class,
-        MultiReddit.class, CustomTheme.class, RecentSearchQuery.class,
-        ReadPost.class, PostFilter.class, PostFilterUsage.class, AnonymousMultiredditSubreddit.class,
-        Block.class, CommentFilter.class, CommentFilterUsage.class}, version = 31)
+        CommunityGroup.class, CustomTheme.class, RecentSearchQuery.class,
+        PostFilter.class, PostFilterUsage.class, Block.class, CommentFilter.class, CommentFilterUsage.class}, version = 31)
 public abstract class RedditDataRoomDatabase extends RoomDatabase {
 
     public static RedditDataRoomDatabase create(final Context context) {
@@ -70,19 +65,15 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
 
     public abstract UserDao userDao();
 
-    public abstract MultiRedditDao multiRedditDao();
+    public abstract CommunityGroupDao communityGroupDao();
 
     public abstract CustomThemeDao customThemeDao();
 
     public abstract RecentSearchQueryDao recentSearchQueryDao();
 
-    public abstract ReadPostDao readPostDao();
-
     public abstract PostFilterDao postFilterDao();
 
     public abstract PostFilterUsageDao postFilterUsageDao();
-
-    public abstract AnonymousMultiredditSubredditDao anonymousMultiredditSubredditDao();
 
     public abstract CommentFilterDao commentFilterDao();
 
@@ -470,6 +461,19 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
             moveBlocks(database, "blocked_users", "'USER'", "name", "qualified_name", "avatar");
             moveBlocks(database, "blocked_instances", "'INSTANCE'", "instance_name", "domain", "icon");
             database.execSQL("DROP TABLE subscribed_users");
+            // The instance knows which posts an account has read.
+            database.execSQL("DROP TABLE read_posts");
+
+            database.execSQL("CREATE TABLE community_groups (owner TEXT NOT NULL, id TEXT NOT NULL, name TEXT NOT NULL, "
+                    + "description TEXT NOT NULL, is_favorite INTEGER NOT NULL, communities TEXT NOT NULL, "
+                    + "PRIMARY KEY(owner, id))");
+            // The path was the list of the communities. It stays the id, as the settings of the group are stored under it.
+            database.execSQL("INSERT INTO community_groups SELECT username, path, display_name, COALESCE(description, ''), "
+                    + "is_favorite, COALESCE((SELECT group_concat(subreddit_name) FROM anonymous_multireddit_subreddits members "
+                    + "WHERE members.path = multi_reddits.path AND members.username = multi_reddits.username), path) "
+                    + "FROM multi_reddits");
+            database.execSQL("DROP TABLE anonymous_multireddit_subreddits");
+            database.execSQL("DROP TABLE multi_reddits");
         }
 
         private void moveBlocks(SupportSQLiteDatabase database, String table, String kind, String name, String fullName, String icon) {

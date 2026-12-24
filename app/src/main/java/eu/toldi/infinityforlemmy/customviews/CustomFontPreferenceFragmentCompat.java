@@ -25,22 +25,7 @@ public abstract class CustomFontPreferenceFragmentCompat extends PreferenceFragm
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        PreferenceScreen preferenceScreen = getPreferenceScreen();
-        if (preferenceScreen == null)
-            return;
-
-        int preferenceCount = preferenceScreen.getPreferenceCount();
-        for (int i = 0; i < preferenceCount; i++) {
-            Preference preference = preferenceScreen.getPreference(i);
-            if (preference instanceof CustomThemeWrapperReceiver) {
-                ((CustomThemeWrapperReceiver) preference).setCustomThemeWrapper(activity.customThemeWrapper);
-            }
-            if (preference instanceof CustomFontReceiver) {
-                ((CustomFontReceiver) preference).setCustomFont(activity.typeface, null, null);
-            }
-        }
-
+        themePreferences();
         view.setBackgroundColor(activity.customThemeWrapper.getBackgroundColor());
 
         if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
@@ -53,6 +38,20 @@ public abstract class CustomFontPreferenceFragmentCompat extends PreferenceFragm
                     return WindowInsetsCompat.CONSUMED;
                 }
             });
+        }
+    }
+
+    /** Gives the preferences the colors and the font of the user. To be called again if some are added later. */
+    protected void themePreferences() {
+        PreferenceScreen screen = getPreferenceScreen();
+        for (int i = 0; screen != null && i < screen.getPreferenceCount(); i++) {
+            Preference preference = screen.getPreference(i);
+            if (preference instanceof CustomThemeWrapperReceiver) {
+                ((CustomThemeWrapperReceiver) preference).setCustomThemeWrapper(activity.customThemeWrapper);
+            }
+            if (preference instanceof CustomFontReceiver) {
+                ((CustomFontReceiver) preference).setCustomFont(activity.typeface, null, null);
+            }
         }
     }
 

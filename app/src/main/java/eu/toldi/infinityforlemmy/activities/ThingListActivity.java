@@ -1,19 +1,15 @@
 package eu.toldi.infinityforlemmy.activities;
 
 import android.content.SharedPreferences;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.WindowManager;
 import android.widget.EditText;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -31,9 +27,7 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.ToolbarSearch;
-import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.databinding.ActivitySubscribedThingListingBinding;
-import eu.toldi.infinityforlemmy.events.GoBackToMainPageEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.ThingListFragment;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -81,15 +75,18 @@ public abstract class ThingListActivity extends BaseActivity implements Activity
         EventBus.getDefault().register(this);
         applyCustomTheme();
 
-        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-            mSliderPanel = Slidr.attach(this);
-        }
+        enableSwipeRightToGoBack();
         if (isChangeStatusBarIconColor()) {
             addOnOffsetChangedListener(binding.appbarLayoutSubscribedThingListingActivity);
         }
-        if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-            drawBehindSystemBars();
-        }
+        int margin = (int) Utils.convertDpToPixel(16, this);
+        drawBehindSystemBars(binding.getRoot(), true, insets -> {
+            setMargins(binding.toolbarSubscribedThingListingActivity, insets.left, insets.top, insets.right, IGNORE_MARGIN);
+            setMargins(binding.tabLayoutSubscribedThingListingActivity, insets.left, IGNORE_MARGIN, insets.right, IGNORE_MARGIN);
+            setMargins(binding.fabSubscribedThingListingActivity, IGNORE_MARGIN, IGNORE_MARGIN, margin + insets.right,
+                    margin + insets.bottom);
+            binding.viewPagerSubscribedThingListingActivity.setPadding(insets.left, 0, insets.right, 0);
+        });
 
         setSupportActionBar(binding.toolbarSubscribedThingListingActivity);
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
@@ -103,24 +100,6 @@ public abstract class ThingListActivity extends BaseActivity implements Activity
         showLists();
     }
 
-    private void drawBehindSystemBars() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(false);
-        } else {
-            getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-        }
-        int margin = (int) Utils.convertDpToPixel(16, this);
-        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
-            Insets allInsets = Utils.getInsets(insets, true, isForcedImmersiveInterface());
-            setMargins(binding.toolbarSubscribedThingListingActivity, allInsets.left, allInsets.top, allInsets.right, IGNORE_MARGIN);
-            setMargins(binding.tabLayoutSubscribedThingListingActivity, allInsets.left, IGNORE_MARGIN, allInsets.right, IGNORE_MARGIN);
-            setMargins(binding.fabSubscribedThingListingActivity, IGNORE_MARGIN, IGNORE_MARGIN, margin + allInsets.right,
-                    margin + allInsets.bottom);
-            binding.viewPagerSubscribedThingListingActivity.setPadding(allInsets.left, 0, allInsets.right, 0);
-            return insets;
-        });
-    }
-
     private void showLists() {
         lists = new Lists();
         ViewPager pager = binding.viewPagerSubscribedThingListingActivity;
@@ -129,22 +108,18 @@ public abstract class ThingListActivity extends BaseActivity implements Activity
         pager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
             @Override
             public void onPageSelected(int position) {
-                selectList(position);
+                ThingListActivity.this.onPageSelected(position);
             }
         });
         binding.tabLayoutSubscribedThingListingActivity.setupWithViewPager(pager);
         binding.tabLayoutSubscribedThingListingActivity.setVisibility(lists.getCount() > 1 ? View.VISIBLE : View.GONE);
         binding.fabSubscribedThingListingActivity.setVisibility(View.GONE);
-        selectList(pager.getCurrentItem());
+        onPageSelected(pager.getCurrentItem());
     }
 
-    /** A swipe to the right closes the screen only from the first list. From the others it leads to the list before. */
-    private void selectList(int position) {
-        if (position == 0) {
-            unlockSwipeRightToGoBack();
-        } else {
-            lockSwipeRightToGoBack();
-        }
+    @Override
+    protected void onPageSelected(int position) {
+        super.onPageSelected(position);
         onListSelected(position);
     }
 
@@ -202,29 +177,10 @@ public abstract class ThingListActivity extends BaseActivity implements Activity
         finish();
     }
 
-    @Subscribe
-    public void goBackToMainPageEvent(GoBackToMainPageEvent event) {
-        finish();
-    }
-
     @Override
     public void onLongPress() {
         if (lists != null && lists.current != null) {
             lists.current.goBackToTop();
-        }
-    }
-
-    @Override
-    public void lockSwipeRightToGoBack() {
-        if (mSliderPanel != null) {
-            mSliderPanel.lock();
-        }
-    }
-
-    @Override
-    public void unlockSwipeRightToGoBack() {
-        if (mSliderPanel != null) {
-            mSliderPanel.unlock();
         }
     }
 

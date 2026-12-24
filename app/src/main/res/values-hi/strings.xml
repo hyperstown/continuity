@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">टिप्पणी सम्पादित करें</string>
     <string name="view_message_activity_label">इनबाॅक्स</string>
     <string name="settings_activity_label">सैटिंग्स</string>
-    <string name="account_saved_thing_activity_label">सहेजी हुई</string>
     <string name="create_multi_reddit_activity_label">मल्टीरैडिट बनाएँ</string>
     <string name="community_multiselection_activity_label">सबरैडिट चुनें</string>
     <string name="custom_theme_listing_activity_label">कस्टम थीम</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">थीम बनाएँ</string>
     <string name="theme_preview_activity_label">थीम पूर्वदर्शन करें</string>
     <string name="edit_multi_reddit_activity_label">मल्टीरैडिट सम्पादित करें</string>
-    <string name="selected_subeddits_activity_label">चुनी हुई सबरैडिट्स</string>
     <string name="view_imgur_media_activity_image_label">चित्र %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">वीडियो %1$d/%2$d</string>
     <!-- Or one can use as is form in Devnagari script ' पी एम भेजें' -->
@@ -36,7 +34,6 @@
     <string name="action_add_comment">टिप्पणी जोडें</string>
     <string name="action_save_post">पोस्ट जमा करे</string>
     <!-- Fuzzy -->
-    <string name="action_view_crosspost_parent">क्रॉसपोस्ट पैरेंट देखें</string>
     <string name="action_search">खोजें</string>
     <string name="action_start_lazy_mode">औटो मोड शुरू करे</string>
     <string name="action_stop_lazy_mode">औटो मोड बन्द करें</string>
@@ -63,7 +60,6 @@
     <string name="error_loading_image_tap_to_retry">चित्र खुलने में दिक्कत। पुनः प्रयास के लिए यहां दबाएं।</string>
     <string name="load_posts_error">पोस्ट खुलने में दिक्कत।
 \nपुनः प्रयास के लिए यहां दबाएं।</string>
-    <string name="load_more_posts_error">पोस्ट खुलने में दिक्कत।</string>
     <string name="load_post_error">इस पोस्ट के खुलने में दिक्कत।
 \nपुनः प्रयास के लिए यहां दबाएं।</string>
     <string name="search_communities_error">समुदायों खोजने में दिक्कत।
@@ -95,7 +91,6 @@
     <string name="downvoted">पतित</string>
     <string name="hidden">छिपी हुई</string>
     <string name="saved">सहेजी हुई</string>
-    <string name="gilded">पदक प्राप्त</string>
     <string name="settings">सैटिंग्स</string>
     <string name="subscribers_number_detail">सब्सक्राइबर्स: %1$,d</string>
     <string name="cannot_fetch_community_info">सबरैडिट की जानकारी प्राप्त नहीं हो सकी</string>
@@ -192,7 +187,6 @@ Behavior -->
     <string name="video">वीडियो</string>
     <string name="gif">जिफ</string>
     <string name="gallery">गैलेरी</string>
-    <string name="best">श्रेष्ठ</string>
     <string name="search">खोज</string>
     <string name="posting_video">वीडियो पोस्ट हो रही है</string>
     <string name="posting_image">चित्र पोस्ट हो रहा है</string>
@@ -247,8 +241,6 @@ Behavior -->
     <string name="settings_amoled_dark_title">अमोलेड गहरी</string>
     <string name="settings_interface_title">इंटरफेस</string>
     <string name="settings_gestures_and_buttons_title">जैस्चर्स एवं बटन्स</string>
-    <string name="settings_save_front_page_scrolled_position_title">होम पर स्क्रौल की स्थिति स्थिर करें</string>
-    <string name="settings_save_front_page_scrolled_position_summary">होम में ताजा करने पर नई पोस्ट्स देखें (मुख पृष्ट, क्रम: श्रेष्ठ)</string>
     <string name="settigns_video_title">वीडियो</string>
     <string name="settings_video_autoplay_title">वीडियो स्वचालन</string>
     <string name="settings_mute_autoplaying_videos_title">स्वचालित वीडियोज को मौन करें</string>
@@ -309,7 +301,6 @@ Behavior -->
     <string name="settings_content_font_size_title">अंतःवस्तु फॉन्ट का आकार</string>
     <string name="settings_enable_nsfw_title">NSFW शुरू करें</string>
     <string name="settings_blur_nsfw_title">धुंधले NSFW चित्र</string>
-    <string name="settings_blur_spoiler_title">धुंधले Spoiler चित्र</string>
     <string name="settings_about_master_title">एप के बारे में</string>
     <string name="settings_acknowledgement_master_title">स्वीकृति</string>
     <string name="settings_credits_master_title">आभार</string>
@@ -344,7 +335,6 @@ Behavior -->
     <string name="settings_delete_all_sort_type_data_in_database_title">डेटाबेस से सभी क्रम प्रकार मिटा दें</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">डेटाबेस से सभी पोस्ट विन्यास मिटा दें</string>
     <string name="settings_delete_all_themes_in_database_title">डेटाबेस से सभी थीम्स मिटा दें</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">डेटाबेस से सभी मुख पृष्ट की स्क्रोल्ड स्थितियां मिटा दें</string>
     <string name="settings_reset_all_settings_title">सभी सेटिंग्स रीसेट कर दें</string>
     <string name="settings_tab_1_summary">टैब 1</string>
     <string name="settings_tab_2_summary">टैब 2</string>
@@ -389,7 +379,6 @@ Behavior -->
     <string name="elapsed_time_months_ago">%1$d महीने</string>
     <string name="elapsed_time_a_year_ago">1 वर्ष</string>
     <string name="elapsed_time_years_ago">%1$d वर्ष</string>
-    <string name="error_getting_multi_reddit_data">मल्टीसमुदायों डेटा प्राप्ति में दिक्कत</string>
     <string name="error_getting_community_name">समुदायों का नाम प्राप्त करने में दिक्कत</string>
     <string name="share_post_link">पोस्ट का लिंक साझा करें</string>
     <string name="share_image_link">चित्र का लिंक साझा करें</string>
@@ -415,7 +404,6 @@ Behavior -->
     <string name="dark_theme">गहरी थीम</string>
     <string name="multi_reddit_name_hint">नाम (अधिकतम 50 वर्ण)</string>
     <string name="multi_reddit_description_hint">विवरण</string>
-    <string name="private_multi_reddit">गुप्त</string>
     <string name="no_multi_reddit_name">नाम कहाँ है\?</string>
     <string name="delete_multi_reddit_success">सफलतापूर्वक मिटाई गई</string>
     <string name="delete_multi_reddit_dialog_message">क्या आप निश्चित हैं\?</string>
@@ -620,7 +608,6 @@ Behavior -->
     <!-- Fuzzy -->
     <string name="delete_all_themes_success">सभी थीम्स सफलतापूर्वक मिटा दी गई</string>
     <!-- Fuzzy -->
-    <string name="delete_all_front_page_scrolled_positions_success">मुख पृष्ट में सभी स्क्रोल्ड स्थितियां सफलतापूर्वक मिटा दी गई</string>
     <!-- Fuzzy -->
     <string name="reset_all_settings_success">सभी सेटिंग्स सफलतापूर्वक रीसेट कर दी गई</string>
     <string name="primary_text_preview">प्राथमिक टेक्स्ट</string>
@@ -669,8 +656,6 @@ Behavior -->
     <string name="settings_number_of_columns_in_post_feed_title">पोस्ट फीड में स्तम्भों की संख्या</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">ऊर्ध्वाधर</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">लैंडस्केप</string>
-    <string name="settings_nsfw_and_spoiler_title">समाचारपत्र एवं स्प्वाॅइलर</string>
-    <string name="settings_delete_all_legacy_settings_title">सभी पुरानी सैटिंग्स को मिटाएं</string>
     <string name="restart_app_see_changes">परिवर्तन देखने के लिए एप्प को पुनः शुरू करें</string>
     <string name="settings_tab_count">टैब संख्या</string>
     <string name="settings_show_tab_names">टैब के नाम दिखाएं</string>
@@ -708,7 +693,6 @@ Behavior -->
     <string name="settings_translation_title">अनुवाद</string>
     <string name="settings_credits_national_flags">राष्ट्रीय ध्वज</string>
     <string name="settings_credits_national_flags_summary">आइकन www.flaticon.com से Freepik द्वारा बनाया गया है</string>
-    <string name="delete_all_legacy_settings_success">सभी पुरानी सैटिंग्स को मिटाना सफल</string>
     <string name="downloading_media_finished">डाउनलोडेड</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">डाउनलोड असफल: गंतव्य डायरेक्टरी तक अभिगम असफल</string>
     <string name="downloading_media_failed_cannot_download_media">डाउनलोड असफल</string>
@@ -769,7 +753,6 @@ Behavior -->
     <string name="post_type_gif">जीआईएफ</string>
     <string name="post_type_gallery">गेलरी</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">लैंडस्केप मोड में इमर्सिव इंटरफ़ेस अक्षम करें</string>
-    <string name="settings_delete_read_posts_in_database_title">डेटाबेस में सभी पढ़े गए पोस्ट हटाएं</string>
     <string name="settings_post_filter_title">पोस्ट फ़िल्टर</string>
     <string name="settings_enable_search_history_title">सुरक्षा इतिहास सक्षम करें</string>
     <string name="settings_post_history_title">इतिहास के बाद</string>
@@ -799,7 +782,6 @@ Behavior -->
     <string name="error_unsupported_video">मीडिया में वीडियो ट्रैक शामिल हैं, लेकिन कोई भी इस डिवाइस द्वारा चलाने योग्य नहीं है</string>
     <string name="error_unsupported_audio">मीडिया में ऑडियो ट्रैक शामिल हैं, लेकिन कोई भी इस डिवाइस द्वारा चलाने योग्य नहीं है</string>
     <string name="apply_to">"लागू करें"</string>
-    <string name="delete_all_read_posts_success">"पढ़े हुए सारे पोस्टों को पूर्णतः डिलीट करें"</string>
     <string name="duplicate_post_filter_dialog_title">"'%1$s' पहले से ही है"</string>
     <string name="exclude_users_hint">"उपयोगकर्ताओं को शामिल न करें (e.g. Hostilenemy,random)"</string>
     <string name="filter_posts">"पोस्ट को छानें"</string>

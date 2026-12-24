@@ -34,9 +34,6 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockInterface;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockLinearLayoutManager;
-import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -93,9 +90,7 @@ public class FullMarkdownActivity extends BaseActivity {
 
         setTitle(" ");
 
-        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-            mSliderPanel = Slidr.attach(this);
-        }
+        enableSwipeRightToGoBack();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             Window window = getWindow();
@@ -168,22 +163,7 @@ public class FullMarkdownActivity extends BaseActivity {
                 null, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
 
         MarkwonAdapter markwonAdapter = MarkdownUtils.createTablesAdapter();
-        LinearLayoutManagerBugFixed linearLayoutManager = new SwipeLockLinearLayoutManager(this, new SwipeLockInterface() {
-            @Override
-            public void lockSwipe() {
-                if (mSliderPanel != null) {
-                    mSliderPanel.lock();
-                }
-            }
-
-            @Override
-            public void unlockSwipe() {
-                if (mSliderPanel != null) {
-                    mSliderPanel.unlock();
-                }
-            }
-        });
-        markdownRecyclerView.setLayoutManager(linearLayoutManager);
+        markdownRecyclerView.setLayoutManager(new LinearLayoutManagerBugFixed(this));
         markdownRecyclerView.setAdapter(markwonAdapter);
         markwonAdapter.setMarkdown(markwon, commentMarkdown);
         // noinspection NotifyDataSetChanged

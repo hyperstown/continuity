@@ -1,26 +1,16 @@
 package eu.toldi.infinityforlemmy.post;
 
-import static java.lang.Integer.max;
-
-import android.graphics.BitmapFactory;
 import android.os.Handler;
-import android.util.Log;
 
-import org.json.JSONArray;
+import androidx.annotation.Nullable;
+
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
-
-import okhttp3.HttpUrl;
 import java.util.concurrent.Executor;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -28,78 +18,26 @@ import java.util.regex.Pattern;
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
 import eu.toldi.infinityforlemmy.markdown.LemmyMarkdown;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.MediaKind;
+import okhttp3.HttpUrl;
 
-/**
- * Created by alex on 3/21/18.
- */
-
-public class ParsePost {
+/** Reads the posts in Lemmy's answers. */
+public final class ParsePost {
     private static final Pattern STREAMABLE_PATH = Pattern.compile("/(?:s/)?([A-Za-z0-9_]+)/?");
 
-    public static LinkedHashSet<Post> parsePostsSync(String response, int nPosts, PostFilter postFilter,
-                                                     List<String> readPostList, PostEnricher postEnricher) {
-        LinkedHashSet<Post> newPosts = new LinkedHashSet<>();
-        try {
-            JSONObject jsonResponse = new JSONObject(response);
-            JSONArray allPosts = jsonResponse.getJSONArray("posts");
-
-            //Posts listing
-            int size;
-            if (nPosts < 0 || nPosts > allPosts.length()) {
-                size = allPosts.length();
-            } else {
-                size = nPosts;
-            }
-
-            HashSet<String> readPostHashSet = null;
-            if (readPostList != null) {
-                readPostHashSet = new HashSet<>(readPostList);
-            }
-            for (int i = 0; i < size; i++) {
-                try {
-
-                    JSONObject data = allPosts.getJSONObject(i);
-                    Post post = parseBasicData(data);
-                    if (readPostHashSet != null && readPostHashSet.contains(String.valueOf(post.getId()))) {
-                        post.markAsRead();
-                    }
-                    if (PostFilter.isPostAllowed(post, postFilter)) {
-                        newPosts.add(post);
-                    }
-
-                } catch (JSONException e) {
-                    e.printStackTrace();
-                }
-            }
-
-            postEnricher.enrich(newPosts);
-
-            return newPosts;
-        } catch (JSONException e) {
-            e.printStackTrace();
-            return null;
-        }
+    private ParsePost() {
     }
-
 
     public static void parsePost(Executor executor, Handler handler, PostEnricher postEnricher,
                                  String response, ParsePostListener parsePostListener) {
         executor.execute(() -> {
             try {
-                JSONObject allData = new JSONObject(response).getJSONObject("post_view");
-                if (allData.length() == 0) {
-                    handler.post(parsePostListener::onParsePostFail);
-                    return;
-                }
-
-                Post post = parseBasicData(allData);
-                postEnricher.enrich(List.of(post));
+                Post post = parseBasicData(new JSONObject(response).getJSONObject("post_view"));
+                postEnricher.enrich(Collections.singletonList(post));
                 handler.post(() -> parsePostListener.onParsePostSuccess(post));
             } catch (JSONException e) {
                 e.printStackTrace();
@@ -108,140 +46,124 @@ public class ParsePost {
         });
     }
 
-    public static void parseRandomPost(Executor executor, Handler handler, String response, boolean isNSFW,
-                                       ParseRandomPostListener parseRandomPostListener) {
-        executor.execute(() -> {
-            try {
-                JSONArray postsArray = new JSONObject(response).getJSONObject(JSONUtils.DATA_KEY).getJSONArray(JSONUtils.CHILDREN_KEY);
-                if (postsArray.length() == 0) {
-                    handler.post(parseRandomPostListener::onParseRandomPostFailed);
-                } else {
-                    JSONObject post = postsArray.getJSONObject(0).getJSONObject(JSONUtils.DATA_KEY);
-                    String subredditName = post.getString(JSONUtils.SUBREDDIT_KEY);
-                    String postId;
-                    if (isNSFW) {
-                        postId = post.getString(JSONUtils.ID_KEY);
-                    } else {
-                        postId = post.getString(JSONUtils.LINK_ID_KEY).substring("t3_".length());
-                    }
-                    handler.post(() -> parseRandomPostListener.onParseRandomPostSuccess(postId, subredditName));
-                }
-            } catch (JSONException e) {
-                e.printStackTrace();
-                handler.post(parseRandomPostListener::onParseRandomPostFailed);
-            }
-        });
-    }
+    /** Reads a post as it is in Lemmy's lists of posts. */
+    public static Post parseBasicData(JSONObject view) throws JSONException {
+        JSONObject post = view.getJSONObject("post");
+        JSONObject creator = view.getJSONObject("creator");
+        JSONObject community = view.getJSONObject("community");
+        JSONObject counts = view.getJSONObject("counts");
 
-    public static Post parseBasicData(JSONObject data) throws JSONException {
-        JSONObject post = data.getJSONObject("post");
-        JSONObject creator = data.getJSONObject("creator");
-        JSONObject community = data.getJSONObject("community");
-        JSONObject counts = data.getJSONObject("counts");
-        boolean isModerator = data.optBoolean("creator_is_moderator");
-        boolean isAdmin = creator.optBoolean("admin") || data.optBoolean("creator_is_admin");
-
-        int id = post.getInt("id");
-        String subredditName = community.getString("name");
-        String subredditNamePrefixed = LemmyUtils.actorID2FullName(community.getString("actor_id"));
         String author = creator.getString("name");
-        String authorFull = LemmyUtils.actorID2FullName(creator.getString("actor_id"));
-        long postTimeMillis = LemmyUtils.dateStringToMills(post.optString("published"));
-        String title = post.getString("name").replace("&amp;", "&");
-        String permalink = post.getString("ap_id");
-        int upvotes = counts.getInt("upvotes");
-        int downvotes = counts.getInt("downvotes");
-        int voteType = 0;
-        int nComments = counts.getInt("comments");
-        int upvoteRatio = 100 * counts.getInt("upvotes") / max(counts.getInt("upvotes") + counts.getInt("downvotes"), 1);
-        boolean nsfw = post.getBoolean("nsfw");
-        boolean locked = post.getBoolean("locked");
-        boolean saved = data.getBoolean("saved");
-        boolean deleted = post.getBoolean("deleted");
+        String communityName = community.getString("name");
+        Post result = new Post(post.getInt("id"),
+                new BasicCommunityInfo(community.getInt("id"), communityName,
+                        LemmyUtils.fullName(communityName, community.getString("actor_id")),
+                        JSONUtils.text(community, "icon", ""), JSONUtils.text(community, "title", communityName)),
+                new BasicUserInfo(creator.getInt("id"), author, LemmyUtils.fullName(author, creator.getString("actor_id")),
+                        JSONUtils.text(creator, "avatar", ""), JSONUtils.text(creator, "display_name", author)));
 
-        BasicUserInfo authorInfo = new BasicUserInfo(creator.getInt("id"), author, authorFull,
-                creator.optString("avatar", ""), creator.optString("display_name", author));
-        BasicCommunityInfo communityInfo = new BasicCommunityInfo(community.getInt("id"), subredditName,
-                subredditNamePrefixed, community.optString("icon", ""), community.optString("title", subredditName));
-
-        String url = post.isNull("url") ? "" : post.getString("url");
-        HttpUrl media = HttpUrl.parse(url);
-        MediaKind kind = MediaKind.of(post.optString("url_content_type"), url);
-        String body = post.isNull("body") ? "" : post.getString("body");
-        String thumbnail = post.isNull("thumbnail_url") ? "" : post.getString("thumbnail_url");
-        String streamCode = streamableCode(media);
-        String host = media == null ? "" : media.host();
-        String lastSegment = media == null ? "" : media.pathSegments().get(media.pathSize() - 1);
-        boolean redGifs = (host.equals("redgifs.com") || host.endsWith(".redgifs.com")) && !lastSegment.isEmpty();
-        int type;
-        if (url.isEmpty()) {
-            type = Post.TEXT_TYPE;
-        } else if (streamCode != null || redGifs || kind == MediaKind.VIDEO) {
-            type = Post.VIDEO_TYPE;
-        } else if (kind == MediaKind.GIF) {
-            type = Post.GIF_TYPE;
-        } else if (kind == MediaKind.IMAGE) {
-            type = Post.IMAGE_TYPE;
-        } else {
-            type = thumbnail.isEmpty() ? Post.NO_PREVIEW_LINK_TYPE : Post.LINK_TYPE;
-        }
-
-        Post result = new Post(id, communityInfo, authorInfo, postTimeMillis, title, url, permalink,
-                downvotes, upvotes, type, voteType, nComments, upvoteRatio, nsfw, locked, saved, deleted,
-                isModerator, isAdmin, "");
-        result.setSelfText(body);
+        String body = JSONUtils.text(post, "body", "");
+        result.title = post.getString("name");
+        result.url = JSONUtils.text(post, "url", "");
+        result.altText = JSONUtils.text(post, "alt_text", null);
+        result.permalink = post.getString("ap_id");
+        result.postTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "published", null));
+        result.editedTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "updated", null));
+        result.selfText = body;
         result.setSelfTextPlain(body);
         // Feeds show this as plain text, so drop the Markdown syntax and anything a spoiler hides.
         result.setSelfTextPlainTrimmed(LemmyMarkdown.toPreviewText(body));
 
-        if (type == Post.VIDEO_TYPE) {
-            String videoUrl = url;
-            if (host.equals("imgur.com") || host.endsWith(".imgur.com")) {
-                videoUrl = imgurVideo(media).toString();
-                result.setIsImgur(true);
-            }
-            result.setVideoUrl(videoUrl);
-            result.setVideoDownloadUrl(videoUrl);
-            if (streamCode != null) {
-                result.setIsStreamable(true);
-                result.setStreamableShortCode(streamCode);
-            } else if (redGifs) {
-                result.setIsRedgifs(true);
-                result.setRedgifsId(lastSegment.split("-", 2)[0].toLowerCase(Locale.ROOT));
-            }
-        } else if (type == Post.GIF_TYPE) {
-            result.setVideoUrl(url);
-        } else if (type == Post.TEXT_TYPE) {
-            List<ImageInfo> images = extractImages(body);
-            if (images.size() == 1) {
-                result.setPostType(Post.IMAGE_TYPE);
-                result.setUrl(images.get(0).imageUrl);
-            } else if (images.size() > 1) {
-                result.setPostType(Post.GALLERY_TYPE);
+        result.nsfw = post.optBoolean("nsfw");
+        result.communityNsfw = community.optBoolean("nsfw");
+        result.locked = post.optBoolean("locked");
+        result.deleted = post.optBoolean("deleted");
+        result.removed = post.optBoolean("removed");
+        result.featuredInCommunity = post.optBoolean("featured_community");
+        result.featuredOnInstance = post.optBoolean("featured_local");
+        result.saved = view.optBoolean("saved");
+        result.hidden = view.optBoolean("hidden");
+        if (view.optBoolean("read")) {
+            result.markAsRead();
+        }
+
+        result.moderator = view.optBoolean("creator_is_moderator");
+        result.admin = view.optBoolean("creator_is_admin") || creator.optBoolean("admin");
+        result.authorBot = creator.optBoolean("bot_account");
+        result.authorBanned = view.optBoolean("creator_banned_from_community") || creator.optBoolean("banned");
+
+        int upvotes = counts.getInt("upvotes");
+        int downvotes = counts.getInt("downvotes");
+        result.nComments = counts.getInt("comments");
+        result.upvoteRatio = 100 * upvotes / Math.max(upvotes + downvotes, 1);
+        result.voteType = view.optInt("my_vote", 0);
+        result.upvotes = result.voteType == 1 ? upvotes - 1 : upvotes;
+        result.downvotes = result.voteType == -1 ? downvotes - 1 : downvotes;
+
+        readMedia(result, post, body);
+        return result;
+    }
+
+    /** Finds out what the post shows: a picture, a video, a page, or only its text. */
+    private static void readMedia(Post result, JSONObject post, String body) {
+        String url = result.url;
+        String thumbnail = JSONUtils.text(post, "thumbnail_url", "");
+        if (url.isEmpty()) {
+            result.postType = Post.TEXT_TYPE;
+            List<LemmyMarkdown.Picture> pictures = LemmyMarkdown.getPictures(body);
+            if (pictures.size() == 1) {
+                result.postType = Post.IMAGE_TYPE;
+                result.url = pictures.get(0).url;
+                result.altText = pictures.get(0).altText;
+            } else if (pictures.size() > 1) {
+                result.postType = Post.GALLERY_TYPE;
                 ArrayList<Post.Gallery> gallery = new ArrayList<>();
-                for (ImageInfo image : images) {
-                    String fileName = DownloadFileName.fromUrl(image.imageUrl, "image.jpg");
-                    gallery.add(new Post.Gallery("image/jpeg", image.imageUrl, "", fileName, image.caption, ""));
+                for (LemmyMarkdown.Picture picture : pictures) {
+                    gallery.add(new Post.Gallery(MediaKind.of(null, picture.url) == MediaKind.GIF ? "image/gif" : "image/jpeg",
+                            picture.url, "", DownloadFileName.fromUrl(picture.url, "image.jpg"), picture.altText, ""));
                 }
                 result.setGallery(gallery);
             }
-            if (thumbnail.isEmpty() && !images.isEmpty()) thumbnail = images.get(0).imageUrl;
+            if (thumbnail.isEmpty() && !pictures.isEmpty()) {
+                thumbnail = pictures.get(0).url;
+            }
+        } else {
+            HttpUrl address = HttpUrl.parse(url);
+            MediaKind kind = MediaKind.of(JSONUtils.text(post, "url_content_type", null), url);
+            String streamable = streamableCode(address);
+            String host = address == null ? "" : address.host();
+            String lastSegment = address == null ? "" : address.pathSegments().get(address.pathSize() - 1);
+            boolean isRedgifs = (host.equals("redgifs.com") || host.endsWith(".redgifs.com")) && !lastSegment.isEmpty();
+            if (streamable != null || isRedgifs || kind == MediaKind.VIDEO) {
+                result.postType = Post.VIDEO_TYPE;
+                String video = url;
+                if (host.equals("imgur.com") || host.endsWith(".imgur.com")) {
+                    video = imgurVideo(address).toString();
+                    result.setIsImgur(true);
+                } else if (streamable != null) {
+                    result.setIsStreamable(true);
+                    result.setStreamableShortCode(streamable);
+                } else if (isRedgifs) {
+                    result.setIsRedgifs(true);
+                    result.setRedgifsId(lastSegment.split("-", 2)[0].toLowerCase(Locale.ROOT));
+                }
+                result.setVideoUrl(video);
+                result.setVideoDownloadUrl(video);
+            } else if (kind == MediaKind.GIF) {
+                result.postType = Post.GIF_TYPE;
+                result.setVideoUrl(url);
+            } else if (kind == MediaKind.IMAGE) {
+                result.postType = Post.IMAGE_TYPE;
+            } else {
+                result.postType = thumbnail.isEmpty() ? Post.NO_PREVIEW_LINK_TYPE : Post.LINK_TYPE;
+            }
+            if (thumbnail.isEmpty() && (kind != MediaKind.NONE || result.postType == Post.VIDEO_TYPE)) {
+                thumbnail = url;
+            }
         }
-
-        if (thumbnail.isEmpty() && (type == Post.IMAGE_TYPE || type == Post.GIF_TYPE || type == Post.VIDEO_TYPE)) {
-            thumbnail = url;
+        if (!thumbnail.isEmpty()) {
+            result.getPreviews().add(new Post.Preview(thumbnail, 0, 0, "", ""));
         }
-        if (!thumbnail.isEmpty()) result.getPreviews().add(new Post.Preview(thumbnail, 0, 0, "", ""));
-        if (data.optBoolean("read")) result.markAsRead();
-        int myVote = data.optInt("my_vote", 0);
-        result.setVoteType(myVote);
-        if (myVote == 1) result.setUpvotes(upvotes - 1);
-        if (myVote == -1) result.setDownvotes(downvotes - 1);
-        result.setFeaturedInCommunity(post.optBoolean("featured_community"));
-        result.setFeaturedOnInstance(post.optBoolean("featured_local"));
-        result.setAltText(post.isNull("alt_text") ? null : post.getString("alt_text"));
-        result.setHidden(data.optBoolean("hidden"));
-        return result;
     }
 
     /** Imgur shows a page at its .gifv addresses. The video itself has the same address with .mp4. */
@@ -250,102 +172,16 @@ public class ParsePost {
         return url.newBuilder().setPathSegment(last, url.pathSegments().get(last).replaceFirst("(?i)\\.gifv$", ".mp4")).build();
     }
 
-    public static String streamableCode(HttpUrl url) {
+    @Nullable
+    public static String streamableCode(@Nullable HttpUrl url) {
         if (url == null || !url.host().equals("streamable.com")) return null;
         Matcher match = STREAMABLE_PATH.matcher(url.encodedPath());
         return match.matches() ? match.group(1) : null;
-    }
-
-    private boolean isModerator(JSONArray moderators, String username) {
-        for (int i = 0; i < moderators.length(); i++) {
-            try {
-                if (moderators.getJSONObject(i).getString("name").equals(username)) {
-                    return true;
-                }
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
-        }
-        return false;
-    }
-
-    public interface ParsePostsListingListener {
-        void onParsePostsListingSuccess(LinkedHashSet<Post> newPostData, String lastItem);
-        void onParsePostsListingFail();
     }
 
     public interface ParsePostListener {
         void onParsePostSuccess(Post post);
 
         void onParsePostFail();
-    }
-
-    public interface ParseRandomPostListener {
-        void onParseRandomPostSuccess(String postId, String subredditName);
-
-        void onParseRandomPostFailed();
-    }
-
-    public static int[] getImageDimension(String imageUrl) {
-
-
-        HttpURLConnection urlConnection = null;
-        try {
-            URL url = new URL(imageUrl);
-            urlConnection = (HttpURLConnection) url.openConnection();
-            urlConnection.setDoInput(true);
-            urlConnection.connect();
-            InputStream input = urlConnection.getInputStream();
-
-            //Just decode image size, not the image itself
-            BitmapFactory.Options options = new BitmapFactory.Options();
-            options.inJustDecodeBounds = true;
-            BitmapFactory.decodeStream(input, null, options);
-
-            return new int[]{options.outWidth, options.outHeight};
-        } catch (IOException e) {
-            Log.e("getImageDimension", "Error reading image dimensions", e);
-            return new int[]{0, 0};
-        } finally {
-            if (urlConnection != null) {
-                urlConnection.disconnect();
-            }
-        }
-    }
-
-    static class ImageInfo {
-        private String caption;
-        private String imageUrl;
-
-        public ImageInfo(String caption, String imageUrl) {
-            this.caption = caption;
-            this.imageUrl = imageUrl;
-        }
-
-        public String getCaption() {
-            return caption;
-        }
-
-        public String getImageUrl() {
-            return imageUrl;
-        }
-    }
-
-
-    public static List<ImageInfo> extractImages(String markdown) {
-        List<ImageInfo> images = new ArrayList<>();
-
-        // Regular expression to match markdown image syntax ![alt text](image URL)
-        Pattern pattern = Pattern.compile("!\\[(.*?)\\]\\((.*?)\\)");
-        Matcher matcher = pattern.matcher(markdown);
-
-        // Find all matches and extract image URLs and captions
-        while (matcher.find()) {
-            String caption = matcher.group(1);
-            String imageUrl = matcher.group(2);
-            images.add(new ImageInfo(caption, imageUrl));
-        }
-
-        return images;
     }
 }

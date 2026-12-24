@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Modifica commento</string>
     <string name="view_message_activity_label">Posta</string>
     <string name="settings_activity_label">Impostazioni</string>
-    <string name="account_saved_thing_activity_label">Post salvati</string>
     <string name="create_multi_reddit_activity_label">Crea Multireddit</string>
     <string name="community_multiselection_activity_label">Seleziona Subreddit</string>
     <string name="custom_theme_listing_activity_label">Temi personalizzati</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Crea tema</string>
     <string name="theme_preview_activity_label">Anteprima tema</string>
     <string name="edit_multi_reddit_activity_label">Modifica Multireddit</string>
-    <string name="selected_subeddits_activity_label">Seleziona Subreddit</string>
     <string name="view_imgur_media_activity_image_label">Immagine %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Invia messaggio privato</string>
@@ -34,7 +32,6 @@
     <string name="action_refresh">Ricarica</string>
     <string name="action_add_comment">Aggiungi un commento</string>
     <string name="action_save_post">Salva post</string>
-    <string name="action_view_crosspost_parent">Mostra origine del crosspost</string>
     <string name="action_search">Cerca</string>
     <string name="action_start_lazy_mode">Attiva la modalità di scorrimento automatico</string>
     <string name="action_stop_lazy_mode">Disattiva la modalità di scorrimento automatico</string>
@@ -59,7 +56,6 @@
     <string name="no_system_webview_error">Errore apertura del System WebView</string>
     <string name="error_loading_image_tap_to_retry">Errore durante il caricamento dell\'immagine. Tocca per riprovare.</string>
     <string name="load_posts_error">Errore durante il caricamento dei post. Tocca per riprovare.</string>
-    <string name="load_more_posts_error">Errore durante il caricamento dei post.</string>
     <string name="load_post_error">Errore durante il caricamento di questo post. Clicca per riprovare.</string>
     <string name="search_communities_error">Errore durante la ricerca dei subreddit.
 \nTocca per riprovare.</string>
@@ -89,7 +85,6 @@
     <string name="downvoted">Downvotato</string>
     <string name="hidden">Nascosto</string>
     <string name="saved">Salvato</string>
-    <string name="gilded">Premiati</string>
     <string name="settings">Impostazioni</string>
     <string name="subscribers_number_detail">Iscritti: %1$d</string>
     <string name="cannot_fetch_community_info">Impossibile recuperare le informazioni del subreddit</string>
@@ -180,7 +175,6 @@
     <string name="video">VIDEO</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALLERIA</string>
-    <string name="best">Migliori</string>
     <string name="search">Cerca</string>
     <string name="posting_video">Pubblicazione del video</string>
     <string name="posting_image">Pubblicazione dell\'immagine</string>
@@ -226,8 +220,6 @@
     <string name="settings_amoled_dark_title">Amoled (Scuro)</string>
     <string name="settings_interface_title">Interfaccia</string>
     <string name="settings_gestures_and_buttons_title">Gesti e pulsanti</string>
-    <string name="settings_save_front_page_scrolled_position_title">Salva posizione di scorrimento nella HOME</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Sfoglia i nuovi post dopo l\'aggiornamento in HOME (pagina iniziale, tipo di ordinamento: migliori)</string>
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Autoriproduzione video</string>
     <string name="settings_mute_autoplaying_videos_title">Muta video autoriprodotti</string>
@@ -282,7 +274,6 @@
     <string name="settings_content_font_size_title">Dimensione carattere del contenuto</string>
     <string name="settings_enable_nsfw_title">Attiva NSFW</string>
     <string name="settings_blur_nsfw_title">Sfoca Immagini NSFW</string>
-    <string name="settings_blur_spoiler_title">Sfoca Immagini Spoiler</string>
     <string name="settings_about_master_title">Informazioni</string>
     <string name="settings_acknowledgement_master_title">Riconoscimenti</string>
     <string name="settings_credits_master_title">Crediti</string>
@@ -317,7 +308,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Elimina Tutti i Tipi di Ordinamento nel Database</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Elimina tutti i layout dei post nel database</string>
     <string name="settings_delete_all_themes_in_database_title">Elimina tutti i Temi nel Database</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Elimina Tutte le Posizioni di Scorrimento della Prima Pagina nel Database</string>
     <string name="settings_reset_all_settings_title">Resetta tutte le impostazioni</string>
     <string name="settings_tab_1_summary">Scheda 1</string>
     <string name="settings_tab_2_summary">Scheda 2</string>
@@ -361,7 +351,6 @@
     <string name="elapsed_time_months_ago">%1$d mesi</string>
     <string name="elapsed_time_a_year_ago">1 anno</string>
     <string name="elapsed_time_years_ago">%1$d anni</string>
-    <string name="error_getting_multi_reddit_data">Errore durante il recupero dei dati multireddit</string>
     <string name="error_getting_community_name">Errore durante il recupero dei nomi subreddit</string>
     <string name="share_post_link">Condividi il link al post</string>
     <string name="share_image_link">Condividi il link all\'immagine</string>
@@ -386,7 +375,6 @@
     <string name="dark_theme">Tema scuro</string>
     <string name="multi_reddit_name_hint">Nome (massimo 50 caratteri)</string>
     <string name="multi_reddit_description_hint">Descrizione</string>
-    <string name="private_multi_reddit">Privato</string>
     <string name="no_multi_reddit_name">Dov\'è il nome\?</string>
     <string name="delete_multi_reddit_success">Cancellazione riuscita</string>
     <string name="delete_multi_reddit_dialog_message">Sei sicuro\?</string>
@@ -582,7 +570,6 @@
     <string name="delete_all_sort_types_success">Tutti i tipi di ordinamento eliminati con successo</string>
     <string name="delete_all_post_layouts_success">Tutti i layout dei post eliminati con successo</string>
     <string name="delete_all_themes_success">Tutti i temi eliminati con successo</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Tutte le posizioni fatte scorrere in prima pagina eliminate con successo</string>
     <string name="reset_all_settings_success">Reset delle impostazioni avvenuto con successo</string>
     <string name="primary_text_preview">Testo Principale</string>
     <string name="secondary_text_preview">Testo Secondario</string>
@@ -629,8 +616,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Il numero di colonne nel Feed dei post</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Vista verticale</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Vista orizzontale</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW &amp; Spoiler</string>
-    <string name="settings_delete_all_legacy_settings_title">Elimina tutte le impostazioni precedenti</string>
     <string name="restart_app_see_changes">Riavvia la app per vedere i cambiamenti</string>
     <string name="settings_tab_count">Numero di schede</string>
     <string name="settings_show_tab_names">Mostra il nome delle schede</string>
@@ -669,7 +654,6 @@
     <string name="settings_translation_title">Traduzione</string>
     <string name="settings_credits_national_flags">Bandiere nazionali</string>
     <string name="settings_credits_national_flags_summary">Icone create da Freepik su www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Eliminate correttamente tutte le impostazioni precedenti</string>
     <string name="downloading_media_finished">Scaricato</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Download fallito: impossibile accedere alla destinazione</string>
     <string name="downloading_media_failed_cannot_download_media">Download fallito</string>
@@ -727,7 +711,6 @@
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Galleria</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Disabilita l\'interfaccia immersiva quando il dispositivo è orizzontale</string>
-    <string name="settings_delete_read_posts_in_database_title">Cancella tutti i post letti dal database</string>
     <string name="settings_post_filter_title">Filtro post</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Disabilita anteprima solo nei post con video o GIF</string>
     <string name="settings_enable_search_history_title">Abilita cronologia di ricerca</string>
@@ -743,14 +726,12 @@
     <string name="settings_user_default_sort_type_title">Tipo di ordinamento predefinito Utente</string>
     <string name="settings_user_default_sort_time_title">Tempo di ordinamento predefinito Utente</string>
     <string name="open_link">Apri il collegamento</string>
-    <string name="select_communities_and_users">Seleziona subreddit e utenti</string>
     <string name="theme_item_read_post_title_color">Colore titolo dei post letti</string>
     <string name="theme_item_read_post_title_color_detail">Applicato a: Titolo dei post letti</string>
     <string name="theme_item_read_post_content_color">Colore contenuto dei post letti</string>
     <string name="theme_item_read_post_content_color_detail">Applicato a: Contenuto dei post letti</string>
     <string name="theme_item_read_post_card_view_background_color">Colore sfondo dei post letti</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Applicato a: Sfondo dei post letti</string>
-    <string name="delete_all_read_posts_success">Cancellazione dei post letti avvenuta con successo</string>
     <string name="hide_read_posts">Nascondi post letti</string>
     <string name="filter_posts">Filtra post</string>
     <string name="only_nsfw">Solo NSFW</string>
@@ -767,7 +748,7 @@
     <string name="post_filter_requires_a_name">Come vuoi chiamare questo filtro post\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' esiste già</string>
     <string name="duplicate_post_filter_dialog_message">Vuoi sovrascriverlo\?</string>
-    <string name="post_filter_usage_home">Home</string>
+    <string name="home">Home</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Utente: %1$s</string>
@@ -801,7 +782,6 @@
     <!-- I don't know how to translate this term, being a technical term I suppose it can be left as is -->
     <string name="settings_navigation_drawer_title">Drawer Navigazione</string>
     <string name="settings_collapse_account_section_title">Comprimi sezione Account</string>
-    <string name="settings_collapse_post_section_title">Comprimi sezione Post</string>
     <string name="settings_collapse_preferences_section_title">Comprimi la sezione Preferenze</string>
     <string name="settings_collapse_favorite_communities_section_title">Comprimi la sezione Subreddit preferiti</string>
     <string name="settings_collapse_subscribed_communities_section_title">Comprimi la sezione Subreddit sottoscritti</string>
@@ -817,11 +797,9 @@
     <string name="exclude_domains_hint">Escludi domini</string>
     <string name="backup_settings_success">Impostazioni esportate con successo nella directory di destinazione. La password del file zip generato è 123321. Non modificare il file zip.</string>
     <string name="create_zip_in_destination_directory_failed">Non è stato possibile creare un backup zip nella directory destinazione</string>
-    <string name="backup_some_settings_failed">Impossibile eseguire il backup di alcune impostazioni ma altre sono state esportate correttamente nella directory di destinazione</string>
     <string name="restore_settings_success">Impostazioni resettate con successo. Riavvia l\'app per vedere i cambiamenti</string>
     <string name="restore_settings_partially_failed">Alcune impostazioni non sono state ripristinate correttamente. Riavvia l\'app per vedere i cambiamenti.</string>
     <string name="restore_settings_failed_file_corrupted">Impossibile ripristinare le impostazioni. Potrebbero essere corrotte.</string>
-    <string name="restore_settings_failed_cannot_get_file">Impossibile accedere al file</string>
     <string name="suicide_prevention_quote">Se stai cercando un segnale per non ucciderti, eccolo.❤</string>
     <string name="do_not_show_this_again">Non mostrare di nuovo</string>
     <string name="continue_suicide_prevention_activity">Continua</string>
@@ -855,8 +833,6 @@
     <string name="settings_show_only_one_comment_level_indicator">Mastra indicatori di un solo livello di commenti</string>
     <string name="save_comment">Salva</string>
     <string name="unsave_comment">Non salvare</string>
-    <string name="copy_multi_reddit_path">Copia il percorso del Multireddit</string>
-    <string name="copy_multi_reddit_path_failed">Impossibile copiare il percorso del Multireddit</string>
     <string name="crash_reports_deleted">Rapporti sui crash cancellati</string>
     <string name="disable_nsfw_forever_message">Una volta abilitata l\'opzione, i contenuti NSFW saranno permanentemente disabilitati, indipendentemente dal fatto che l\'impostazione NSFW sia abilitata o meno. Questa opzione è irreversibile, l\'unico modo per riabilitare i contenuti NSFW è cancellare i dati dell\'app.
 \n
@@ -1015,8 +991,6 @@
     <string name="handle_link">"Gestisci link"</string>
     <string name="image_index_in_gallery">"%1$d/%2$d"</string>
     <string name="invalid_regex">"Schema regex non valido"</string>
-    <string name="load_more_posts_failed">"Caricamento di altri post fallito.
-Tocca per riprovare."</string>
     <string name="no_more_posts">"Non ci sono altri post"</string>
     <string name="select_a_ttf_font">"Seleziona un file di font ttf"</string>
     <string name="settings_show_fewer_toolbar_options_threshold_title">"Mostra meno opzioni della barra degli strumenti a partire da"</string>

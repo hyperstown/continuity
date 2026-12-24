@@ -16,7 +16,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
@@ -34,7 +33,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.graphics.Insets;
 
-public class PrivateMessageFragment extends Fragment implements FragmentCommunicator {
+public class PrivateMessageFragment extends Fragment implements ListPage {
 
     private PrivateMessageViewModel mMessageViewModel;
     private FragmentListingBinding binding;
@@ -128,8 +127,7 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
         return rootView;
     }
 
-    @Override
-    public void applyTheme() {
+    private void applyTheme() {
         binding.swipeRefreshLayoutListingFragment.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutListingFragment.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         binding.infoTextViewListingFragment.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
@@ -138,6 +136,7 @@ public class PrivateMessageFragment extends Fragment implements FragmentCommunic
         }
     }
 
+    @Override
     public void goBackToTop() {
         if (mLinearLayoutManager != null) {
             mLinearLayoutManager.scrollToPositionWithOffset(0, 0);

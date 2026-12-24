@@ -8,22 +8,22 @@
     tools:openDrawer="start">
 
     <include
-        layout="@layout/app_bar_main"
+        layout="@layout/activity_feed"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
     <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigation_view"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
-        android:layout_gravity="start"
-        android:id="@+id/navigation_view_main_activity">
+        android:layout_gravity="start">
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/nav_drawer_recycler_view_main_activity"
+            android:id="@+id/nav_drawer_recycler_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scrollbars="vertical"
-            android:clipToPadding="false" />
+            android:clipToPadding="false"
+            android:scrollbars="vertical" />
 
     </com.google.android.material.navigation.NavigationView>
 

@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        app:icon="@drawable/ic_info_preference_24dp"
-        app:summary="@string/restart_app_see_changes"
-        app:enabled="false" />
-
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="show_avatar_on_the_right"
@@ -20,11 +15,6 @@
         app:defaultValue="false"
         app:key="collapse_reddit_section"
         app:title="@string/settings_collapse_reddit_section_title" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="false"
-        app:key="collapse_post_section"
-        app:title="@string/settings_collapse_post_section_title" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
@@ -50,7 +40,5 @@
         app:defaultValue="false"
         app:key="hide_subscribed_subreddits_sections"
         app:title="@string/settings_hide_subscribed_communities_sections_title" />
-
-
 
 </PreferenceScreen>

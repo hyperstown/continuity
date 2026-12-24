@@ -11,14 +11,12 @@
     <string name="edit_comment_activity_label">"댓글 편집"</string>
     <string name="view_message_activity_label">"받은편지함"</string>
     <string name="settings_activity_label">"설정"</string>
-    <string name="account_saved_thing_activity_label">"저장함"</string>
     <string name="create_multi_reddit_activity_label">"멀티레딧 생성"</string>
     <string name="custom_theme_listing_activity_label">"커스텀 테마"</string>
     <string name="customize_theme_activity_label">"테마 편집하기"</string>
     <string name="customize_theme_activity_create_theme_label">"테마 만들기"</string>
     <string name="theme_preview_activity_label">"테마 미리보기"</string>
     <string name="edit_multi_reddit_activity_label">"멀티레딧 편집"</string>
-    <string name="selected_subeddits_activity_label">"선택된 서브레딧"</string>
 
     <!-- Fuzzy -->
     <string name="view_imgur_media_activity_image_label">"사진 %1$d/%2$d"</string>
@@ -41,7 +39,6 @@
     <string name="action_refresh">"새로 고침"</string>
     <string name="action_add_comment">"댓글 추가"</string>
     <string name="action_save_post">"글 저장"</string>
-    <string name="action_view_crosspost_parent">"글 원본 보기"</string>
     <string name="action_search">"검색"</string>
     <string name="action_start_lazy_mode">"게으른 모드 시작"</string>
     <string name="action_stop_lazy_mode">"게으른 모드 중지"</string>
@@ -67,7 +64,6 @@
     <string name="error_loading_image_tap_to_retry">"사진을 로드하는데 오류가 발생했습니다. 재시도하려면 탭하세요."</string>
     <string name="load_posts_error">"글들을 불러오는데 오류가 발생했습니다.
 재시도하려면 탭하세요."</string>
-    <string name="load_more_posts_error">"글들을 불러오는데 오류가 발생했습니다."</string>
     <string name="load_post_error">"이 글을 로드하는데 오류가 발생했습니다.
 재시도하려면 탭하세요."</string>
 
@@ -97,7 +93,6 @@
     <string name="downvoted">"-1 투표함"</string>
     <string name="hidden">"숨김"</string>
     <string name="saved">"저장됨"</string>
-    <string name="gilded">"선물 단 글"</string>
     <string name="settings">"설정"</string>
 
     <!-- Fuzzy -->
@@ -191,7 +186,6 @@
     <string name="video">"비디오"</string>
     <string name="gif">"GIF"</string>
     <string name="gallery">"갤러리"</string>
-    <string name="best">"최고"</string>
     <string name="search">"검색"</string>
     <string name="posting_video">"둥영상 올리는 중"</string>
     <string name="posting_image">"사진 올리는 중"</string>
@@ -241,8 +235,6 @@
     <string name="settings_amoled_dark_title">"아몰레드 다크"</string>
     <string name="settings_interface_title">"인터페이스"</string>
     <string name="settings_gestures_and_buttons_title">"제스처와 버튼"</string>
-    <string name="settings_save_front_page_scrolled_position_title">"홈에서 스크롤 위치 저장"</string>
-    <string name="settings_save_front_page_scrolled_position_summary">"홈에서 새로고침후 새게시글 둘러보기(프론트 페이지, 정렬기준:최고)"</string>
     <string name="settigns_video_title">"둥영상"</string>
     <string name="settings_video_autoplay_title">"둥영상 자동 재생"</string>
     <string name="settings_mute_autoplaying_videos_title">"자동 재생된 둥영상 음소거"</string>
@@ -285,7 +277,6 @@
     <string name="settings_content_font_summary">"콘텐츠"</string>
     <string name="settings_enable_nsfw_title">"NSFW 활성화"</string>
     <string name="settings_blur_nsfw_title">"NSFW 사진 흐리게 하기"</string>
-    <string name="settings_blur_spoiler_title">"스포일러 사진 흐리게 하기"</string>
     <string name="settings_about_master_title">"정보"</string>
     <string name="settings_credits_master_title">"크레딧"</string>
     <string name="settings_credits_best_rocket_icon_title">"로켓 아이콘"</string>
@@ -329,7 +320,6 @@
 
     <!-- Fuzzy -->
     <string name="elapsed_time_years_ago">"%1$d년"</string>
-    <string name="error_getting_multi_reddit_data">"멀티레딧 데이터를 가져오는데 오류가 발생했습니다"</string>
     <string name="share_post_link">"글 링크 공유"</string>
     <string name="share_image_link">"사진 링크 공유"</string>
     <string name="share_gif_link">"Gif 링크 공유"</string>
@@ -406,7 +396,6 @@
     <string name="theme_item_subscribed_color_detail">"적용 대상: 구독 해제 버튼"</string>
     <string name="theme_item_unsubscribed_color">"구독 해제됨"</string>
     <string name="theme_item_unsubscribed_color_detail">"적용 대상: 구독 버튼"</string>
-    <string name="settings_nsfw_and_spoiler_title">"NSFW와 스포일러"</string>
     <string name="only_spoiler">"스포일러만"</string>
     <string name="settings_nsfw_and_spoiler_dangerous_group_title">"위험"</string>
     <string name="about">"정보"</string>
@@ -420,7 +409,6 @@
     <string name="block_user">"유저 차단"</string>
     <string name="block_user_success">"차단됨"</string>
     <string name="block_user_failed">"유저 차단 실패"</string>
-    <string name="load_more_posts_failed">"게시글 불러오는데 실패했습니다. 다시 눌러 시도하세요."</string>
     <string name="no_more_posts">"게시글 없음"</string>
     <string name="denied_notification_permission">"알림 권한이 허용되지 않았습니다"</string>
     <string name="go_to_settings">"설정"</string>

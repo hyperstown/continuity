@@ -1,14 +1,10 @@
 package eu.toldi.infinityforlemmy.settings;
 
-
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
-import androidx.preference.Preference;
 import androidx.preference.SwitchPreference;
-
-import org.greenrobot.eventbus.EventBus;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -16,8 +12,6 @@ import javax.inject.Named;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
-import eu.toldi.infinityforlemmy.events.ChangeLockBottomAppBarEvent;
-import eu.toldi.infinityforlemmy.events.ChangePullToRefreshEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 /**
@@ -39,7 +33,6 @@ public class GesturesAndButtonsPreferenceFragment extends CustomFontPreferenceFr
         SwitchPreference lockBottomAppBarSwitch = findPreference(SharedPreferencesUtils.LOCK_BOTTOM_APP_BAR);
         SwitchPreference swipeUpToHideJumpToNextTopLevelCommentButtonSwitch =
                 findPreference(SharedPreferencesUtils.SWIPE_UP_TO_HIDE_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON);
-        SwitchPreference pullToRefreshSwitch = findPreference(SharedPreferencesUtils.PULL_TO_REFRESH);
 
         if (lockJumpToNextTopLevelCommentButtonSwitch != null && lockBottomAppBarSwitch != null &&
                 swipeUpToHideJumpToNextTopLevelCommentButtonSwitch != null) {
@@ -50,25 +43,11 @@ public class GesturesAndButtonsPreferenceFragment extends CustomFontPreferenceFr
 
             if (sharedPreferences.getBoolean(SharedPreferencesUtils.BOTTOM_APP_BAR_KEY, false)) {
                 lockBottomAppBarSwitch.setVisible(true);
-                lockBottomAppBarSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                    EventBus.getDefault().post(new ChangeLockBottomAppBarEvent((Boolean) newValue));
-                    return true;
-                });
             }
 
             if (!sharedPreferences.getBoolean(SharedPreferencesUtils.LOCK_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON, false)) {
                 swipeUpToHideJumpToNextTopLevelCommentButtonSwitch.setVisible(true);
             }
-        }
-
-        if (pullToRefreshSwitch != null) {
-            pullToRefreshSwitch.setOnPreferenceChangeListener(new Preference.OnPreferenceChangeListener() {
-                @Override
-                public boolean onPreferenceChange(Preference preference, Object newValue) {
-                    EventBus.getDefault().post(new ChangePullToRefreshEvent((Boolean) newValue));
-                    return true;
-                }
-            });
         }
     }
 }

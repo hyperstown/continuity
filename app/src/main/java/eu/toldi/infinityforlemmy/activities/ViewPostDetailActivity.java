@@ -1,148 +1,85 @@
 package eu.toldi.infinityforlemmy.activities;
 
-import static eu.toldi.infinityforlemmy.activities.CommentActivity.RETURN_EXTRA_COMMENT_DATA_KEY;
-
-import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.Toolbar;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
+import androidx.annotation.StringRes;
 import androidx.core.view.inputmethod.EditorInfoCompat;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentActivity;
-import androidx.fragment.app.FragmentManager;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
-import androidx.viewpager2.widget.ViewPager2;
 
 import com.evernote.android.state.State;
 import com.github.piasy.biv.BigImageViewer;
 import com.github.piasy.biv.loader.glide.GlideImageLoader;
-import com.google.android.material.appbar.AppBarLayout;
-import com.google.android.material.appbar.CollapsingToolbarLayout;
-import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
-import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.textfield.TextInputLayout;
 import com.livefront.bridge.Bridge;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
+import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
 import eu.toldi.infinityforlemmy.Infinity;
-import eu.toldi.infinityforlemmy.LoadingMorePostsStatus;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SaveComment;
 import eu.toldi.infinityforlemmy.SaveThing;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
-import eu.toldi.infinityforlemmy.apis.LemmyAPI;
-import eu.toldi.infinityforlemmy.apis.RedditAPI;
 import eu.toldi.infinityforlemmy.asynctasks.SwitchAccount;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
-import eu.toldi.infinityforlemmy.events.NeedForPostListFromPostFragmentEvent;
-import eu.toldi.infinityforlemmy.events.ProvidePostListToViewPostDetailActivityEvent;
+import eu.toldi.infinityforlemmy.databinding.ActivityViewPostDetailBinding;
+import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
-import eu.toldi.infinityforlemmy.fragments.MorePostsInfoFragment;
+import eu.toldi.infinityforlemmy.fragments.MorePostsFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewPostDetailFragment;
-import eu.toldi.infinityforlemmy.post.HistoryPostPagingSource;
-import eu.toldi.infinityforlemmy.post.ParsePost;
+import eu.toldi.infinityforlemmy.post.FeedLoaders;
 import eu.toldi.infinityforlemmy.post.Post;
-import eu.toldi.infinityforlemmy.post.PostPagingSource;
-import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
+import eu.toldi.infinityforlemmy.post.PostFeed;
+import eu.toldi.infinityforlemmy.post.PostPagerViewModel;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
-import eu.toldi.infinityforlemmy.readpost.ReadPost;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import okhttp3.OkHttpClient;
-import retrofit2.Call;
-import retrofit2.Response;
-import retrofit2.Retrofit;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
+import okhttp3.OkHttpClient;
 
-public class ViewPostDetailActivity extends BaseActivity implements SortTypeSelectionCallback, ActivityToolbarInterface {
+/** A post with its comments. If the user wants it, a swipe leads to the next post of the list that it was opened from. */
+public class ViewPostDetailActivity extends BaseActivity implements ActivityToolbarInterface {
 
     public static final String EXTRA_POST_DATA = "EPD";
+    /** The id of the post, if {@link #EXTRA_POST_DATA} is missing. */
     public static final String EXTRA_POST_ID = "EPI";
-    public static final String EXTRA_POST_LIST_POSITION = "EPLP";
     public static final String EXTRA_SINGLE_COMMENT_ID = "ESCI";
     public static final String EXTRA_SINGLE_COMMENT_PARENT_ID = "ESCPI";
-    public static final String EXTRA_CONTEXT_NUMBER = "ECN";
-    public static final String EXTRA_MESSAGE_FULLNAME = "ENI";
     public static final String EXTRA_COMMENT_REPLY_ID = "comment_reply_id";
     public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
+    /** The number of the list that the post was opened from. */
     public static final String EXTRA_POST_FRAGMENT_ID = "EPFI";
     public static final String EXTRA_IS_NSFW_SUBREDDIT = "EINS";
     public static final int EDIT_COMMENT_REQUEST_CODE = 3;
-    public static final int GIVE_AWARD_REQUEST_CODE = 100;
-    @State
-    String mNewAccountName;
-    @BindView(R.id.coordinator_layout_view_post_detail)
-    CoordinatorLayout mCoordinatorLayout;
-    @BindView(R.id.appbar_layout_view_post_detail_activity)
-    AppBarLayout mAppBarLayout;
-    @BindView(R.id.collapsing_toolbar_layout_view_post_detail_activity)
-    CollapsingToolbarLayout mCollapsingToolbarLayout;
-    @BindView(R.id.toolbar_view_post_detail_activity)
-    Toolbar mToolbar;
-    @BindView(R.id.view_pager_2_view_post_detail_activity)
-    ViewPager2 viewPager2;
-    @BindView(R.id.fab_view_post_detail_activity)
-    FloatingActionButton fab;
-    @BindView(R.id.search_panel_material_card_view_view_post_detail_activity)
-    MaterialCardView searchPanelMaterialCardView;
-    @BindView(R.id.search_text_input_layout_view_post_detail_activity)
-    TextInputLayout searchTextInputLayout;
-    @BindView(R.id.search_text_input_edit_text_view_post_detail_activity)
-    TextInputEditText searchTextInputEditText;
-    @BindView(R.id.previous_result_image_view_view_post_detail_activity)
-    ImageView previousResultImageView;
-    @BindView(R.id.next_result_image_view_view_post_detail_activity)
-    ImageView nextResultImageView;
-    @BindView(R.id.close_search_panel_image_view_view_post_detail_activity)
-    ImageView closeSearchPanelImageView;
+
+    /** With so few posts left, the next ones are loaded. */
+    private static final int LOAD_MORE_BEFORE_END = 5;
+
     @Inject
     @Named("no_oauth")
     RetrofitHolder mRetrofit;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
     @Inject
     RedditDataRoomDatabase mRedditDataRoomDatabase;
     @Inject
@@ -154,199 +91,132 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
     @Inject
-    Executor mExecutor;
-    @Inject
     @Named("glide")
     OkHttpClient okHttpClient;
     @Inject
-    PostEnricher postEnricher;
+    FeedLoaders feedLoaders;
+
+    /** The account to change to first; a notification may be for another one than the current. */
+    @State
+    String newAccountName;
+    // The list that the post was opened from. This is only needed if Android ends the app in the background.
     @State
     ArrayList<Post> posts;
     @State
-    int postType;
+    PostFeed feed;
     @State
-    String subredditName;
-    @State
-    String username;
-    @State
-    String userWhere;
-    @State
-    String multiPath;
-    @State
-    String query;
-    @State
-    int creatorId;
-    @State
-    PostFilter postFilter;
+    PostFilter filter;
     @State
     SortType.Type sortType;
-    @State
-    SortType.Time sortTime;
-    @State
-    ArrayList<String> readPostList;
-    @State
-    Post post;
-    @State
-    @LoadingMorePostsStatus
-    int loadingMorePostsStatus = LoadingMorePostsStatus.NOT_LOADING;
-    private FragmentManager fragmentManager;
-    private SectionsPagerAdapter sectionsPagerAdapter;
-    private String mAccessToken;
 
-    private String mAccountName;
-    private long postFragmentId;
-    private int postListPosition;
-    private int orientation;
-    private boolean mVolumeKeysNavigateComments;
-    private boolean isNsfwSubreddit;
+    private ActivityViewPostDetailBinding binding;
+    private PostPagerViewModel pager;
+    /** The post that the user opened; null if it has to be loaded first. */
+    @Nullable
+    private Post post;
+    private String accessToken;
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         ((Infinity) getApplication()).getAppComponent().inject(this);
-
         super.onCreate(savedInstanceState);
-
-        getOnBackPressedDispatcher().addCallback(this, backCallback);
-
-        BigImageViewer.initialize(GlideImageLoader.with(this.getApplicationContext(), okHttpClient));
-
-        setContentView(R.layout.activity_view_post_detail);
-
+        BigImageViewer.initialize(GlideImageLoader.with(getApplicationContext(), okHttpClient));
         Bridge.restoreInstanceState(this, savedInstanceState);
-
-        ButterKnife.bind(this);
-
         EventBus.getDefault().register(this);
 
-        applyCustomTheme();
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            Window window = getWindow();
-
-            if (isChangeStatusBarIconColor()) {
-                addOnOffsetChangedListener(mAppBarLayout);
+        accessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
+        post = getIntent().getParcelableExtra(EXTRA_POST_DATA);
+        pager = PostPagerViewModel.of(this, feedLoaders);
+        if (savedInstanceState == null) {
+            newAccountName = getIntent().getStringExtra(EXTRA_NEW_ACCOUNT_NAME);
+            if (canSwipeBetweenPages()) {
+                // The list answers right away, if it is still there.
+                EventBus.getDefault().post(new PostListRequestEvent(getIntent().getLongExtra(EXTRA_POST_FRAGMENT_ID, -1), pager));
             }
-
-            if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    window.setDecorFitsSystemWindows(false);
-                } else {
-                    window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
-                }
-                ViewCompat.setOnApplyWindowInsetsListener(mCoordinatorLayout, new OnApplyWindowInsetsListener() {
-                    @NonNull
-                    @Override
-                    public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                        Insets allInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
-
-                        setMargins(mToolbar,
-                                allInsets.left,
-                                allInsets.top,
-                                allInsets.right,
-                                BaseActivity.IGNORE_MARGIN);
-
-                        viewPager2.setPadding(allInsets.left, 0, allInsets.right, 0);
-
-                        searchPanelMaterialCardView.setContentPadding(0, 0, 0, allInsets.bottom);
-
-                        setMargins(fab,
-                                BaseActivity.IGNORE_MARGIN,
-                                BaseActivity.IGNORE_MARGIN,
-                                (int) Utils.convertDpToPixel(16, ViewPostDetailActivity.this) + allInsets.right,
-                                (int) Utils.convertDpToPixel(16, ViewPostDetailActivity.this) + allInsets.bottom);
-
-                        return insets;
-                    }
-                });
-            }
+        } else if (feed != null && pager.getFeed() == null) {
+            pager.start(posts, feed, filter, new SortType(sortType), null);
         }
 
-        boolean swipeBetweenPosts = mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS, false);
-        if (!swipeBetweenPosts) {
-            if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-                mSliderPanel = Slidr.attach(this);
-            }
-            viewPager2.setUserInputEnabled(false);
+        showScreen();
+        String accountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        if (newAccountName == null || newAccountName.equals(accountName)) {
+            showPages(savedInstanceState == null);
         } else {
-            super.mViewPager2 = viewPager2;
+            changeAccount();
         }
-        postFragmentId = getIntent().getLongExtra(EXTRA_POST_FRAGMENT_ID, -1);
-        if (swipeBetweenPosts && posts == null && postFragmentId > 0) {
-            EventBus.getDefault().post(new NeedForPostListFromPostFragmentEvent(postFragmentId));
+    }
+
+    private void showScreen() {
+        binding = ActivityViewPostDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
+        applyCustomTheme();
+        if (!isInList()) {
+            enableSwipeRightToGoBack();
         }
-
-        postListPosition = getIntent().getIntExtra(EXTRA_POST_LIST_POSITION, -1);
-        isNsfwSubreddit = getIntent().getBooleanExtra(EXTRA_IS_NSFW_SUBREDDIT, false);
-
-        fragmentManager = getSupportFragmentManager();
-
-        if (savedInstanceState == null) {
-            post = getIntent().getParcelableExtra(EXTRA_POST_DATA);
+        setPages(binding.pageContainer);
+        if (isChangeStatusBarIconColor()) {
+            addOnOffsetChangedListener(binding.appbarLayout);
         }
-
-        orientation = getResources().getConfiguration().orientation;
-
-        mToolbar.setTitle("");
-        setSupportActionBar(mToolbar);
-        setToolbarGoToTop(mToolbar);
-
-        if (savedInstanceState == null) {
-            mNewAccountName = getIntent().getStringExtra(EXTRA_NEW_ACCOUNT_NAME);
-        }
-
-        mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
-
-        mVolumeKeysNavigateComments = mSharedPreferences.getBoolean(SharedPreferencesUtils.VOLUME_KEYS_NAVIGATE_COMMENTS, false);
-
-        fab.setOnClickListener(view -> {
-            if (sectionsPagerAdapter != null) {
-                ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                if (fragment != null) {
-                    fragment.scrollToAdjacentTopLevelComment(true);
-                }
-            }
+        drawBehindSystemBars(binding.getRoot(), false, insets -> {
+            setMargins(binding.toolbar, insets.left, insets.top, insets.right, IGNORE_MARGIN);
+            binding.pageContainer.setPadding(insets.left, 0, insets.right, 0);
+            binding.searchPanel.setContentPadding(0, 0, 0, insets.bottom);
+            int margin = (int) Utils.convertDpToPixel(16, this);
+            setMargins(binding.fab, IGNORE_MARGIN, IGNORE_MARGIN, margin + insets.right, margin + insets.bottom);
         });
+        setSupportActionBar(binding.toolbar);
+        setToolbarGoToTop(binding.toolbar);
+        setTitle("");
 
-        fab.setOnLongClickListener(view -> {
-            if (sectionsPagerAdapter != null) {
-                ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                if (fragment != null) {
-                    fragment.scrollToAdjacentTopLevelComment(false);
-                    return true;
-                }
-            }
-            return false;
+        binding.fab.setOnClickListener(view -> scrollToTopLevelComment(true));
+        binding.fab.setOnLongClickListener(view -> {
+            scrollToTopLevelComment(false);
+            return true;
         });
-
-        if (mAccessToken == null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            searchTextInputEditText.setImeOptions(searchTextInputEditText.getImeOptions() | EditorInfoCompat.IME_FLAG_NO_PERSONALIZED_LEARNING);
-        }
-
-        if (loadingMorePostsStatus == LoadingMorePostsStatus.LOADING) {
-            loadingMorePostsStatus = LoadingMorePostsStatus.NOT_LOADING;
-            fetchMorePosts(false);
-        }
-
-        checkNewAccountAndBindView(savedInstanceState);
-    }
-
-    public void setTitle(String title) {
-        if (mToolbar != null) {
-            mToolbar.setTitle(title);
+        binding.previousResult.setOnClickListener(view -> searchComment(false));
+        binding.nextResult.setOnClickListener(view -> searchComment(true));
+        binding.closeSearchPanel.setOnClickListener(view -> closeSearchPanel());
+        if (accessToken == null) {
+            binding.searchText.setImeOptions(binding.searchText.getImeOptions() | EditorInfoCompat.IME_FLAG_NO_PERSONALIZED_LEARNING);
         }
     }
 
-    public void showFab() {
-        fab.show();
+    private void changeAccount() {
+        SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences, new Handler(), newAccountName,
+                account -> {
+                    if (isDestroyed()) {
+                        return;
+                    }
+                    if (account == null) {
+                        Toast.makeText(this, R.string.notification_account_removed, Toast.LENGTH_SHORT).show();
+                        finish();
+                        return;
+                    }
+                    EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
+                    Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
+                    newAccountName = null;
+                    accessToken = account.getAccessToken();
+                    showPages(true);
+                });
     }
 
-    public void hideFab() {
-        fab.hide();
-    }
-
-    public void showSnackBar(int resId) {
-        Snackbar.make(mCoordinatorLayout, resId, Snackbar.LENGTH_SHORT).show();
+    @Override
+    protected void applyCustomTheme() {
+        binding.getRoot().setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
+        applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbarLayout, binding.collapsingToolbarLayout, binding.toolbar);
+        applyFABTheme(binding.fab, mSharedPreferences.getBoolean(SharedPreferencesUtils.USE_CIRCULAR_FAB, false));
+        binding.searchPanel.setBackgroundTintList(ColorStateList.valueOf(mCustomThemeWrapper.getColorPrimary()));
+        int color = mCustomThemeWrapper.getToolbarPrimaryTextAndIconColor();
+        binding.searchTextLayout.setBoxStrokeColor(color);
+        binding.searchTextLayout.setDefaultHintTextColor(ColorStateList.valueOf(color));
+        binding.searchText.setTextColor(color);
+        for (ImageView button : new ImageView[]{binding.previousResult, binding.nextResult, binding.closeSearchPanel}) {
+            button.setImageTintList(ColorStateList.valueOf(color));
+        }
+        if (typeface != null) {
+            binding.searchTextLayout.setTypeface(typeface);
+            binding.searchText.setTypeface(typeface);
+        }
     }
 
     @Override
@@ -360,462 +230,15 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
     }
 
     @Override
-    protected void applyCustomTheme() {
-        mCoordinatorLayout.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
-        applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(mAppBarLayout, mCollapsingToolbarLayout, mToolbar);
-        applyFABTheme(fab, mSharedPreferences.getBoolean(SharedPreferencesUtils.USE_CIRCULAR_FAB, false));
-        searchPanelMaterialCardView.setBackgroundTintList(ColorStateList.valueOf(mCustomThemeWrapper.getColorPrimary()));
-        int searchPanelTextAndIconColor = mCustomThemeWrapper.getToolbarPrimaryTextAndIconColor();
-        searchTextInputLayout.setBoxStrokeColor(searchPanelTextAndIconColor);
-        searchTextInputLayout.setDefaultHintTextColor(ColorStateList.valueOf(searchPanelTextAndIconColor));
-        searchTextInputEditText.setTextColor(searchPanelTextAndIconColor);
-        previousResultImageView.setColorFilter(searchPanelTextAndIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        nextResultImageView.setColorFilter(searchPanelTextAndIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        closeSearchPanelImageView.setColorFilter(searchPanelTextAndIconColor, android.graphics.PorterDuff.Mode.SRC_IN);
-        if (typeface != null) {
-            searchTextInputLayout.setTypeface(typeface);
-            searchTextInputEditText.setTypeface(typeface);
-        }
-    }
-
-    private void checkNewAccountAndBindView(Bundle savedInstanceState) {
-        if (mNewAccountName != null) {
-            if (!mNewAccountName.equals(mAccountName)) {
-                SwitchAccount.switchAccount(mRedditDataRoomDatabase, mRetrofit, mCurrentAccountSharedPreferences,
-                        new Handler(), mNewAccountName, newAccount -> {
-                            if (newAccount == null) {
-                                Toast.makeText(this, R.string.notification_account_removed, Toast.LENGTH_SHORT).show();
-                                finish();
-                                return;
-                            }
-                            EventBus.getDefault().post(new SwitchAccountEvent(getClass().getName()));
-                            Toast.makeText(this, R.string.account_switched, Toast.LENGTH_SHORT).show();
-
-                            mNewAccountName = null;
-                            mAccountName = newAccount.getAccountName();
-                            mAccessToken = newAccount.getAccessToken();
-
-                            bindView(savedInstanceState);
-                        });
-            } else {
-                bindView(savedInstanceState);
-            }
-        } else {
-            bindView(savedInstanceState);
-        }
-    }
-
-    private void bindView(Bundle savedInstanceState) {
-        sectionsPagerAdapter = new SectionsPagerAdapter(this);
-        viewPager2.setAdapter(sectionsPagerAdapter);
-        if (savedInstanceState == null) {
-            viewPager2.setCurrentItem(getIntent().getIntExtra(EXTRA_POST_LIST_POSITION, 0), false);
-        }
-        viewPager2.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-            @Override
-            public void onPageSelected(int position) {
-                if (posts != null && position > posts.size() - 5) {
-                    fetchMorePosts(false);
-                }
-            }
-        });
-
-        searchPanelMaterialCardView.setOnClickListener(null);
-
-        nextResultImageView.setOnClickListener(view -> {
-            ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-            if (fragment != null) {
-                searchComment(fragment, true);
-            }
-        });
-
-        previousResultImageView.setOnClickListener(view -> {
-            ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-            if (fragment != null) {
-                searchComment(fragment, false);
-            }
-        });
-
-        closeSearchPanelImageView.setOnClickListener(view -> {
-            ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-            if (fragment != null) {
-                fragment.resetSearchCommentIndex();
-            }
-
-            searchPanelMaterialCardView.setVisibility(View.GONE);
-        });
-    }
-
-    public boolean scrollToComment(int commentId) {
-        ViewPostDetailFragment fragment = sectionsPagerAdapter == null ? null : sectionsPagerAdapter.getCurrentFragment();
-        return fragment != null && fragment.scrollToComment(commentId);
-    }
-
-    public boolean isNsfwSubreddit() {
-        return isNsfwSubreddit;
-    }
-
-    private void editComment(String commentContentMarkdown, int position) {
-        if (sectionsPagerAdapter != null) {
-            ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-            if (fragment != null) {
-                fragment.editComment(commentContentMarkdown, position);
-            }
-        }
-    }
-
-
-    public void deleteComment(int comment_id, int position) {
-        if (sectionsPagerAdapter != null) {
-            ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-            if (fragment != null) {
-                fragment.deleteComment(comment_id, position);
-            }
-        }
-    }
-
-    public void saveComment(@NonNull Comment comment, int position) {
-        SaveComment saveComment = new SaveComment();
-        if (comment.isSaved()) {
-            comment.setSaved(false);
-            saveComment.unsaveThing(mRetrofit.getRetrofit(), mAccessToken, comment.getId(), new SaveThing.SaveThingListener() {
-                @Override
-                public void success() {
-                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment != null) {
-                        fragment.saveComment(position, false);
-                    }
-                    Toast.makeText(ViewPostDetailActivity.this, R.string.comment_unsaved_success, Toast.LENGTH_SHORT).show();
-                }
-
-                @Override
-                public void failed() {
-                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment != null) {
-                        fragment.saveComment(position, true);
-                    }
-                    Toast.makeText(ViewPostDetailActivity.this, R.string.comment_unsaved_failed, Toast.LENGTH_SHORT).show();
-                }
-            });
-        } else {
-            comment.setSaved(true);
-            saveComment.saveThing(mRetrofit.getRetrofit(), mAccessToken, comment.getId(), new SaveThing.SaveThingListener() {
-                @Override
-                public void success() {
-                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment != null) {
-                        fragment.saveComment(position, true);
-                    }
-                    Toast.makeText(ViewPostDetailActivity.this, R.string.comment_saved_success, Toast.LENGTH_SHORT).show();
-                }
-
-                @Override
-                public void failed() {
-                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment != null) {
-                        fragment.saveComment(position, false);
-                    }
-                    Toast.makeText(ViewPostDetailActivity.this, R.string.comment_saved_failed, Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-    }
-
-    public boolean toggleSearchPanelVisibility() {
-        if (searchPanelMaterialCardView.getVisibility() == View.GONE) {
-            searchPanelMaterialCardView.setVisibility(View.VISIBLE);
-            return false;
-        } else {
-            searchPanelMaterialCardView.setVisibility(View.GONE);
-            searchTextInputEditText.setText("");
-            return true;
-        }
-    }
-
-    public void searchComment(ViewPostDetailFragment fragment, boolean searchNextComment) {
-        if (!searchTextInputEditText.getText().toString().isEmpty()) {
-            fragment.searchComment(searchTextInputEditText.getText().toString(), searchNextComment);
-        }
-    }
-
-    public void fetchMorePosts(boolean changePage) {
-        if (loadingMorePostsStatus == LoadingMorePostsStatus.LOADING || loadingMorePostsStatus == LoadingMorePostsStatus.NO_MORE_POSTS) {
-            return;
-        }
-
-        loadingMorePostsStatus = LoadingMorePostsStatus.LOADING;
-
-        MorePostsInfoFragment morePostsFragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-        if (morePostsFragment != null) {
-            morePostsFragment.setStatus(LoadingMorePostsStatus.LOADING);
-        }
-
-        Handler handler = new Handler(Looper.getMainLooper());
-
-        if (postType != HistoryPostPagingSource.TYPE_READ_POSTS) {
-            int nextPage = posts.size() / 25 + 1;
-
-            mExecutor.execute(() -> {
-                LemmyAPI api = mRetrofit.getRetrofit().create(LemmyAPI.class);
-                Call<String> call;
-
-                switch (postType) {
-                    case PostPagingSource.TYPE_SUBREDDIT:
-                        call = api.getPosts(null, sortType.value, nextPage, 25, null, post.getSubredditNamePrefixed(), false, mAccessToken);
-                        break;
-                    case PostPagingSource.TYPE_USER:
-                        call = api.getUserPosts(username, sortType.value, nextPage, 25, false, mAccessToken);
-                        break;
-                    case PostPagingSource.TYPE_SEARCH:
-                        call = api.search(query, null, subredditName, creatorId == 0 ? null : creatorId, "Posts", sortType.value, "All", nextPage, 25, mAccessToken);
-                        break;
-                    case PostPagingSource.TYPE_MULTI_REDDIT:
-                        // TODO: Implement multi community
-
-                    case PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE:
-                        // TODO: Implement anonymous front page
-
-                    default:
-                        String type = (subredditName == null) ? "Subscribed" : (subredditName.equals("all")) ? "All" : "Local";
-                        call = api.getPosts(type, sortType.value, nextPage, 25, null, null, false, mAccessToken);
-                }
-
-                try {
-                    Response<String> response = call.execute();
-                    if (response.isSuccessful()) {
-                        String responseString = response.body();
-                        LinkedHashSet<Post> newPosts = ParsePost.parsePostsSync(responseString, -1, postFilter, readPostList, postEnricher);
-                        if (newPosts == null) {
-                            handler.post(() -> {
-                                loadingMorePostsStatus = LoadingMorePostsStatus.NO_MORE_POSTS;
-                                MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                                if (fragment != null) {
-                                    fragment.setStatus(LoadingMorePostsStatus.NO_MORE_POSTS);
-                                }
-                            });
-                        } else {
-                            LinkedHashSet<Post> postLinkedHashSet = new LinkedHashSet<>(posts);
-                            int currentPostsSize = postLinkedHashSet.size();
-                            postLinkedHashSet.addAll(newPosts);
-                            if (currentPostsSize == postLinkedHashSet.size()) {
-                                handler.post(() -> {
-                                    loadingMorePostsStatus = LoadingMorePostsStatus.NO_MORE_POSTS;
-                                    MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                                    if (fragment != null) {
-                                        fragment.setStatus(LoadingMorePostsStatus.NO_MORE_POSTS);
-                                    }
-                                });
-                            } else {
-                                posts = new ArrayList<>(postLinkedHashSet);
-                                handler.post(() -> {
-                                    if (changePage) {
-                                        viewPager2.setCurrentItem(currentPostsSize - 1, false);
-                                    }
-                                    sectionsPagerAdapter.notifyItemRangeInserted(currentPostsSize, postLinkedHashSet.size() - currentPostsSize);
-                                    loadingMorePostsStatus = LoadingMorePostsStatus.NOT_LOADING;
-                                    MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                                    if (fragment != null) {
-                                        fragment.setStatus(LoadingMorePostsStatus.NOT_LOADING);
-                                    }
-                                });
-                            }
-                        }
-                    } else {
-                        handler.post(() -> {
-                            loadingMorePostsStatus = LoadingMorePostsStatus.FAILED;
-                            MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                            if (fragment != null) {
-                                fragment.setStatus(LoadingMorePostsStatus.FAILED);
-                            }
-                        });
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    handler.post(() -> {
-                        loadingMorePostsStatus = LoadingMorePostsStatus.FAILED;
-                        MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                        if (fragment != null) {
-                            fragment.setStatus(LoadingMorePostsStatus.FAILED);
-                        }
-                    });
-                }
-            });
-        } else {
-            mExecutor.execute((Runnable) () -> {
-                long lastItem = 0;
-                if (!posts.isEmpty()) {
-                    lastItem = mRedditDataRoomDatabase.readPostDao().getReadPost(String.valueOf(posts.get(posts.size() - 1).getId())).getTime();
-                }
-                List<ReadPost> readPosts = mRedditDataRoomDatabase.readPostDao().getAllReadPosts(mAccountName, lastItem);
-                StringBuilder ids = new StringBuilder();
-                for (ReadPost readPost : readPosts) {
-                    ids.append("t3_").append(readPost.getId()).append(",");
-                }
-                if (ids.length() > 0) {
-                    ids.deleteCharAt(ids.length() - 1);
-                }
-
-                Call<String> historyPosts;
-                if (mAccessToken != null && !mAccessToken.isEmpty()) {
-                    historyPosts = mOauthRetrofit.create(RedditAPI.class).getInfoOauth(ids.toString(), APIUtils.getOAuthHeader(mAccessToken));
-                } else {
-                    historyPosts = mRetrofit.getRetrofit().create(RedditAPI.class).getInfo(ids.toString());
-                }
-
-                try {
-                    Response<String> response = historyPosts.execute();
-                    if (response.isSuccessful()) {
-                        String responseString = response.body();
-                        LinkedHashSet<Post> newPosts = ParsePost.parsePostsSync(responseString, -1, postFilter, null, postEnricher);
-                        if (newPosts == null || newPosts.isEmpty()) {
-                            handler.post(() -> {
-                                loadingMorePostsStatus = LoadingMorePostsStatus.NO_MORE_POSTS;
-                                MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                                if (fragment != null) {
-                                    fragment.setStatus(LoadingMorePostsStatus.NO_MORE_POSTS);
-                                }
-                            });
-                        } else {
-                            LinkedHashSet<Post> postLinkedHashSet = new LinkedHashSet<>(posts);
-                            int currentPostsSize = postLinkedHashSet.size();
-                            postLinkedHashSet.addAll(newPosts);
-                            if (currentPostsSize == postLinkedHashSet.size()) {
-                                handler.post(() -> {
-                                    loadingMorePostsStatus = LoadingMorePostsStatus.NO_MORE_POSTS;
-                                    MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                                    if (fragment != null) {
-                                        fragment.setStatus(LoadingMorePostsStatus.NO_MORE_POSTS);
-                                    }
-                                });
-                            } else {
-                                posts = new ArrayList<>(postLinkedHashSet);
-                                handler.post(() -> {
-                                    if (changePage) {
-                                        viewPager2.setCurrentItem(currentPostsSize - 1, false);
-                                    }
-                                    sectionsPagerAdapter.notifyItemRangeInserted(currentPostsSize, postLinkedHashSet.size() - currentPostsSize);
-                                    loadingMorePostsStatus = LoadingMorePostsStatus.NOT_LOADING;
-                                    MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                                    if (fragment != null) {
-                                        fragment.setStatus(LoadingMorePostsStatus.NOT_LOADING);
-                                    }
-                                });
-                            }
-                        }
-                    } else {
-                        handler.post(() -> {
-                            loadingMorePostsStatus = LoadingMorePostsStatus.FAILED;
-                            MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                            if (fragment != null) {
-                                fragment.setStatus(LoadingMorePostsStatus.FAILED);
-                            }
-                        });
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    handler.post(() -> {
-                        loadingMorePostsStatus = LoadingMorePostsStatus.FAILED;
-                        MorePostsInfoFragment fragment = sectionsPagerAdapter.getMorePostsInfoFragment();
-                        if (fragment != null) {
-                            fragment.setStatus(LoadingMorePostsStatus.FAILED);
-                        }
-                    });
-                }
-            });
-        }
-    }
-
-    @Subscribe
-    public void onAccountSwitchEvent(SwitchAccountEvent event) {
-        if (!getClass().getName().equals(event.excludeActivityClassName)) {
-            finish();
-        }
-    }
-
-    @Subscribe
-    public void onProvidePostListToViewPostDetailActivityEvent(ProvidePostListToViewPostDetailActivityEvent event) {
-        if (event.postFragmentId == postFragmentId && posts == null) {
-            this.posts = event.posts;
-            this.postType = event.postType;
-            this.subredditName = event.subredditName;
-            this.username = event.username;
-            this.userWhere = event.userWhere;
-            this.multiPath = event.multiPath;
-            this.query = event.query;
-            this.creatorId = event.creatorId;
-            this.postFilter = event.postFilter;
-            this.sortType = event.sortType.getType();
-            this.sortTime = event.sortType.getTime();
-            this.readPostList = event.readPostList;
-
-            if (sectionsPagerAdapter != null) {
-                if (postListPosition > 0)
-                    sectionsPagerAdapter.notifyDataSetChanged();
-            }
-        }
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            onBackPressed();
-            return true;
-        }
-        return false;
-    }
-
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == EDIT_COMMENT_REQUEST_CODE) {
-            if (data != null && resultCode == Activity.RESULT_OK) {
-                editComment(data.getStringExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_CONTENT),
-                        data.getExtras().getInt(EditCommentActivity.EXTRA_EDITED_COMMENT_POSITION));
-            }
-        } else if (requestCode == CommentActivity.WRITE_COMMENT_REQUEST_CODE) {
-            if (data != null && resultCode == Activity.RESULT_OK) {
-                if (data.getBooleanExtra(CommentActivity.RETURN_REFRESH_THREAD, false)) {
-                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment != null) fragment.refresh(true, true);
-                } else if (data.hasExtra(RETURN_EXTRA_COMMENT_DATA_KEY)) {
-                    ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-                    if (fragment != null) {
-                        Comment comment = data.getParcelableExtra(RETURN_EXTRA_COMMENT_DATA_KEY);
-                        fragment.onCommentSubmitted(comment, data.getIntExtra(CommentActivity.EXTRA_PARENT_POSITION_KEY, -1));
-                    }
-                } else {
-                    Toast.makeText(this, R.string.send_comment_failed, Toast.LENGTH_SHORT).show();
-                }
-            }
-        }
-    }
-
-    @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
+        feed = pager.getFeed();
+        if (feed != null) {
+            posts = new ArrayList<>(pager.getPosts().getValue());
+            filter = pager.getFilter();
+            sortType = pager.getSortType().getType();
+        }
         Bridge.saveInstanceState(this, outState);
-    }
-
-    private final OnBackPressedCallback backCallback = new OnBackPressedCallback(true) {
-        @Override
-        public void handleOnBackPressed() {
-            handleBack();
-        }
-    };
-
-    private void handleBack() {
-        if (orientation == getResources().getConfiguration().orientation) {
-            defaultBack();
-        } else {
-            finish();
-        }
-    }
-
-    /** Runs the default back handling, normally finishing the activity, without re-entering handleBack(). */
-    private void defaultBack() {
-        backCallback.setEnabled(false);
-        getOnBackPressedDispatcher().onBackPressed();
-        backCallback.setEnabled(true);
     }
 
     @Override
@@ -826,114 +249,240 @@ public class ViewPostDetailActivity extends BaseActivity implements SortTypeSele
         BigImageViewer.imageLoader().cancelAll();
     }
 
-    @Override
-    public boolean onKeyDown(int keyCode, KeyEvent event) {
-        if (mVolumeKeysNavigateComments) {
-            ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-            if (fragment != null) {
-                switch (keyCode) {
-                    case KeyEvent.KEYCODE_VOLUME_UP:
-                        fragment.scrollToAdjacentTopLevelComment(false);
-                        return true;
-                    case KeyEvent.KEYCODE_VOLUME_DOWN:
-                        fragment.scrollToAdjacentTopLevelComment(true);
-                        return true;
-                }
+    // Pages
+
+    /** The page of the post, or one for each post of the list and a last one that waits for more posts. */
+    private final class PageAdapter extends FragmentStateAdapter {
+        /** Empty if there is no list. */
+        private List<Post> posts;
+
+        PageAdapter(List<Post> posts) {
+            super(ViewPostDetailActivity.this);
+            this.posts = posts;
+        }
+
+        void show(List<Post> newPosts) {
+            int before = posts.size();
+            posts = newPosts;
+            if (newPosts.size() > before) {
+                // The page that waited for them becomes the first of the new posts.
+                notifyItemChanged(before);
+                notifyItemRangeInserted(before + 1, newPosts.size() - before);
             }
         }
-        return super.onKeyDown(keyCode, event);
-    }
 
-    @Override
-    public void sortTypeSelected(SortType sortType) {
-        ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-        if (fragment != null) {
-            fragment.changeSortType(sortType);
-            mToolbar.setTitle(sortType.getType().fullName);
+        @Override
+        public int getItemCount() {
+            return posts.isEmpty() ? 1 : posts.size() + 1;
         }
-    }
 
-    @Override
-    public void onLongPress() {
-        ViewPostDetailFragment fragment = sectionsPagerAdapter.getCurrentFragment();
-        if (fragment != null) {
-            fragment.goToTop();
+        @Override
+        public long getItemId(int position) {
+            return position < posts.size() ? posts.get(position).getId() : posts.isEmpty() ? 0 : -1 - posts.size();
         }
-    }
 
-    private class SectionsPagerAdapter extends FragmentStateAdapter {
-
-        public SectionsPagerAdapter(@NonNull FragmentActivity fragmentActivity) {
-            super(fragmentActivity);
+        @Override
+        public boolean containsItem(long itemId) {
+            for (Post post : posts) {
+                if (post.getId() == itemId) {
+                    return true;
+                }
+            }
+            return itemId == getItemId(posts.size());
         }
 
         @NonNull
         @Override
         public Fragment createFragment(int position) {
-            ViewPostDetailFragment fragment = new ViewPostDetailFragment();
-            Bundle bundle = new Bundle();
-            if (posts != null) {
-                if (postListPosition == position && post != null) {
-                    bundle.putParcelable(ViewPostDetailFragment.EXTRA_POST_DATA, post);
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_POST_LIST_POSITION, position);
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_SINGLE_COMMENT_ID, getIntent().getIntExtra(EXTRA_SINGLE_COMMENT_ID, 0));
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_SINGLE_COMMENT_PARENT_ID, getIntent().getIntExtra(EXTRA_SINGLE_COMMENT_PARENT_ID, 0));
-                    bundle.putString(ViewPostDetailFragment.EXTRA_CONTEXT_NUMBER, getIntent().getStringExtra(EXTRA_CONTEXT_NUMBER));
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_MESSAGE_FULLNAME, getIntent().getIntExtra(EXTRA_COMMENT_REPLY_ID, 0));
-                } else {
-                    if (position >= posts.size()) {
-                        MorePostsInfoFragment morePostsInfoFragment = new MorePostsInfoFragment();
-                        Bundle moreBundle = new Bundle();
-                        moreBundle.putInt(MorePostsInfoFragment.EXTRA_STATUS, loadingMorePostsStatus);
-                        morePostsInfoFragment.setArguments(moreBundle);
-                        return morePostsInfoFragment;
-                    }
-                    bundle.putParcelable(ViewPostDetailFragment.EXTRA_POST_DATA, posts.get(position));
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_POST_LIST_POSITION, position);
+            if (posts.isEmpty() || position < posts.size() && posts.get(position).equals(post)) {
+                return ViewPostDetailFragment.newInstance(getIntent().getExtras());
+            }
+            return position < posts.size() ? ViewPostDetailFragment.newInstance(posts.get(position)) : new MorePostsFragment();
+        }
+    }
+
+    private boolean isInList() {
+        return pager.getPosts().getValue().contains(post);
+    }
+
+    private void showPages(boolean isNew) {
+        PageAdapter adapter = new PageAdapter(isInList() ? pager.getPosts().getValue() : Collections.emptyList());
+        pages.setAdapter(adapter);
+        if (isInList()) {
+            if (isNew) {
+                pages.setCurrentItem(pager.getPosts().getValue().indexOf(post), false);
+            }
+            pager.getPosts().observe(this, adapter::show);
+        }
+    }
+
+    /** The post in front. Null while the screen has not made its page, and on the page that waits for more posts. */
+    @Nullable
+    private ViewPostDetailFragment getPage() {
+        PageAdapter adapter = (PageAdapter) pages.getAdapter();
+        Fragment page = adapter == null ? null
+                : getSupportFragmentManager().findFragmentByTag("f" + adapter.getItemId(pages.getCurrentItem()));
+        return page instanceof ViewPostDetailFragment ? (ViewPostDetailFragment) page : null;
+    }
+
+    @Override
+    protected boolean canSwipeBetweenPages() {
+        return mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_BETWEEN_POSTS, false);
+    }
+
+    @Override
+    protected void onPageSelected(int position) {
+        super.onPageSelected(position);
+        displaySortType();
+        if (position > pager.getPosts().getValue().size() - LOAD_MORE_BEFORE_END) {
+            pager.loadMore();
+        }
+    }
+
+    /** The title says how the comments in front are sorted. */
+    @Override
+    public void displaySortType() {
+        ViewPostDetailFragment page = getPage();
+        setTitle(page == null || page.getSortType() == null ? "" : page.getSortType().describe(this));
+    }
+
+    @Override
+    public void onLongPress() {
+        ViewPostDetailFragment page = getPage();
+        if (page != null) {
+            page.goToTop();
+        }
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if ((keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
+                && mSharedPreferences.getBoolean(SharedPreferencesUtils.VOLUME_KEYS_NAVIGATE_COMMENTS, false) && getPage() != null) {
+            scrollToTopLevelComment(keyCode == KeyEvent.KEYCODE_VOLUME_DOWN);
+            return true;
+        }
+        return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    // For the pages and what they show
+
+    public boolean isNsfwSubreddit() {
+        return getIntent().getBooleanExtra(EXTRA_IS_NSFW_SUBREDDIT, false);
+    }
+
+    public void showFab() {
+        binding.fab.show();
+    }
+
+    public void hideFab() {
+        binding.fab.hide();
+    }
+
+    public void showSnackBar(@StringRes int message) {
+        Snackbar.make(binding.getRoot(), message, Snackbar.LENGTH_SHORT).show();
+    }
+
+    public void toggleSearchPanel() {
+        if (binding.searchPanel.getVisibility() == View.VISIBLE) {
+            closeSearchPanel();
+        } else {
+            binding.searchPanel.setVisibility(View.VISIBLE);
+        }
+    }
+
+    private void closeSearchPanel() {
+        binding.searchPanel.setVisibility(View.GONE);
+        binding.searchText.setText("");
+        ViewPostDetailFragment page = getPage();
+        if (page != null) {
+            page.resetSearchCommentIndex();
+        }
+    }
+
+    private void searchComment(boolean next) {
+        ViewPostDetailFragment page = getPage();
+        String query = binding.searchText.getText().toString();
+        if (page != null && !query.isEmpty()) {
+            page.searchComment(query, next);
+        }
+    }
+
+    private void scrollToTopLevelComment(boolean next) {
+        ViewPostDetailFragment page = getPage();
+        if (page != null) {
+            page.scrollToAdjacentTopLevelComment(next);
+        }
+    }
+
+    public boolean scrollToComment(int commentId) {
+        ViewPostDetailFragment page = getPage();
+        return page != null && page.scrollToComment(commentId);
+    }
+
+    public void deleteComment(int commentId, int position) {
+        ViewPostDetailFragment page = getPage();
+        if (page != null) {
+            page.deleteComment(commentId, position);
+        }
+    }
+
+    public void saveComment(@NonNull Comment comment, int position) {
+        boolean save = !comment.isSaved();
+        comment.setSaved(save);
+        SaveThing.SaveThingListener listener = new SaveThing.SaveThingListener() {
+            @Override
+            public void success() {
+                onSaved(save, save ? R.string.comment_saved_success : R.string.comment_unsaved_success);
+            }
+
+            @Override
+            public void failed() {
+                onSaved(!save, save ? R.string.comment_saved_failed : R.string.comment_unsaved_failed);
+            }
+
+            private void onSaved(boolean isSaved, @StringRes int message) {
+                ViewPostDetailFragment page = isDestroyed() ? null : getPage();
+                if (page != null) {
+                    page.saveComment(position, isSaved);
                 }
-            } else {
-                if (post == null) {
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_POST_ID, getIntent().getIntExtra(EXTRA_POST_ID, 0));
-                } else {
-                    bundle.putParcelable(ViewPostDetailFragment.EXTRA_POST_DATA, post);
-                    bundle.putInt(ViewPostDetailFragment.EXTRA_POST_LIST_POSITION, postListPosition);
-                }
-                bundle.putInt(ViewPostDetailFragment.EXTRA_SINGLE_COMMENT_ID, getIntent().getIntExtra(EXTRA_SINGLE_COMMENT_ID, 0));
-                bundle.putInt(ViewPostDetailFragment.EXTRA_SINGLE_COMMENT_PARENT_ID, getIntent().getIntExtra(EXTRA_SINGLE_COMMENT_PARENT_ID, 0));
-                bundle.putString(ViewPostDetailFragment.EXTRA_CONTEXT_NUMBER, getIntent().getStringExtra(EXTRA_CONTEXT_NUMBER));
-                bundle.putInt(ViewPostDetailFragment.EXTRA_MESSAGE_FULLNAME, getIntent().getIntExtra(EXTRA_COMMENT_REPLY_ID, 0));
+                Toast.makeText(ViewPostDetailActivity.this, message, Toast.LENGTH_SHORT).show();
             }
-            fragment.setArguments(bundle);
-            return fragment;
+        };
+        if (save) {
+            new SaveComment().saveThing(mRetrofit.getRetrofit(), accessToken, comment.getId(), listener);
+        } else {
+            new SaveComment().unsaveThing(mRetrofit.getRetrofit(), accessToken, comment.getId(), listener);
         }
+    }
 
-        @Override
-        public int getItemCount() {
-            return posts == null ? 1 : posts.size() + 1;
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        ViewPostDetailFragment page = getPage();
+        if (page == null || data == null || resultCode != RESULT_OK) {
+            return;
         }
-
-        @Nullable
-        ViewPostDetailFragment getCurrentFragment() {
-            if (viewPager2 == null || fragmentManager == null) {
-                return null;
-            }
-            Fragment fragment = fragmentManager.findFragmentByTag("f" + viewPager2.getCurrentItem());
-            if (fragment instanceof ViewPostDetailFragment) {
-                return (ViewPostDetailFragment) fragment;
-            }
-            return null;
+        if (requestCode == EDIT_COMMENT_REQUEST_CODE) {
+            page.editComment(data.getStringExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_CONTENT),
+                    data.getIntExtra(EditCommentActivity.EXTRA_EDITED_COMMENT_POSITION, 0));
+        } else if (requestCode == CommentActivity.WRITE_COMMENT_REQUEST_CODE) {
+            page.onActivityResult(requestCode, resultCode, data);
         }
+    }
 
-        @Nullable
-        MorePostsInfoFragment getMorePostsInfoFragment() {
-            if (posts == null || fragmentManager == null) {
-                return null;
-            }
-            Fragment fragment = fragmentManager.findFragmentByTag("f" + posts.size());
-            if (fragment instanceof MorePostsInfoFragment) {
-                return (MorePostsInfoFragment) fragment;
-            }
-            return null;
+    @Subscribe
+    public void onAccountSwitchEvent(SwitchAccountEvent event) {
+        if (!getClass().getName().equals(event.excludeActivityClassName)) {
+            finish();
         }
     }
 }

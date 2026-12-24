@@ -3,77 +3,70 @@ package eu.toldi.infinityforlemmy.adapters;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ProgressBar;
-import android.widget.RelativeLayout;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.paging.LoadState;
 import androidx.paging.LoadStateAdapter;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.google.android.material.button.MaterialButton;
+import androidx.recyclerview.widget.StaggeredGridLayoutManager;
 
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.databinding.ItemPaging3LoadStateBinding;
+import eu.toldi.infinityforlemmy.post.FilteredOut;
 
+/** The row below a list that shows that more is loading, or why nothing more was loaded. */
 public class Paging3LoadingStateAdapter extends LoadStateAdapter<Paging3LoadingStateAdapter.LoadStateViewHolder> {
-    private BaseActivity activity;
-    private CustomThemeWrapper mCustomThemeWrapper;
-    private int mErrorStringId;
-    private View.OnClickListener mRetryCallback;
 
-    public Paging3LoadingStateAdapter(BaseActivity activity, CustomThemeWrapper customThemeWrapper, int errorStringId, View.OnClickListener retryCallback) {
-        this.activity = activity;
-        this.mCustomThemeWrapper = customThemeWrapper;
-        this.mErrorStringId = errorStringId;
-        this.mRetryCallback = retryCallback;
+    static final class LoadStateViewHolder extends RecyclerView.ViewHolder {
+        private final ItemPaging3LoadStateBinding binding;
+
+        private LoadStateViewHolder(ItemPaging3LoadStateBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
+        }
     }
 
-    @Override
-    public void onBindViewHolder(@NonNull LoadStateViewHolder loadStateViewHolder, @NonNull LoadState loadState) {
-        loadStateViewHolder.bind(loadState);
+    private final BaseActivity activity;
+    private final CustomThemeWrapper theme;
+    private final View.OnClickListener retry;
+
+    public Paging3LoadingStateAdapter(BaseActivity activity, CustomThemeWrapper theme, View.OnClickListener retry) {
+        this.activity = activity;
+        this.theme = theme;
+        this.retry = retry;
     }
 
     @NonNull
     @Override
-    public LoadStateViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, @NonNull LoadState loadState) {
-        return new LoadStateViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.item_paging_3_load_state, viewGroup, false), mRetryCallback);
+    public LoadStateViewHolder onCreateViewHolder(@NonNull ViewGroup parent, @NonNull LoadState loadState) {
+        ItemPaging3LoadStateBinding binding = ItemPaging3LoadStateBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
+        if (binding.getRoot().getLayoutParams() instanceof StaggeredGridLayoutManager.LayoutParams) {
+            ((StaggeredGridLayoutManager.LayoutParams) binding.getRoot().getLayoutParams()).setFullSpan(true);
+        }
+        binding.errorTextViewItemPaging3LoadState.setTextColor(theme.getPrimaryTextColor());
+        binding.retryButtonItemPaging3LoadState.setBackgroundColor(theme.getColorPrimaryLightTheme());
+        binding.retryButtonItemPaging3LoadState.setTextColor(theme.getButtonTextColor());
+        binding.retryButtonItemPaging3LoadState.setOnClickListener(retry);
+        binding.errorViewRelativeLayoutItemPaging3LoadState.setOnClickListener(retry);
+        if (activity.typeface != null) {
+            binding.errorTextViewItemPaging3LoadState.setTypeface(activity.typeface);
+            binding.retryButtonItemPaging3LoadState.setTypeface(activity.typeface);
+        }
+        return new LoadStateViewHolder(binding);
     }
 
-    class LoadStateViewHolder extends RecyclerView.ViewHolder {
-        private ProgressBar mProgressBar;
-        private RelativeLayout mErrorView;
-        private TextView mErrorMsg;
-        private MaterialButton mRetry;
-
-        LoadStateViewHolder(@NonNull View itemView, @NonNull View.OnClickListener retryCallback) {
-            super(itemView);
-
-            mProgressBar = itemView.findViewById(R.id.progress_bar_item_paging_3_load_state);
-            mErrorView = itemView.findViewById(R.id.error_view_relative_layout_item_paging_3_load_state);
-            mErrorMsg = itemView.findViewById(R.id.error_text_view_item_paging_3_load_state);
-            mRetry = itemView.findViewById(R.id.retry_button_item_paging_3_load_state);
-
-            mErrorMsg.setText(mErrorStringId);
-            mErrorMsg.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-            mRetry.setBackgroundColor(mCustomThemeWrapper.getColorPrimaryLightTheme());
-            mRetry.setTextColor(mCustomThemeWrapper.getButtonTextColor());
-            mRetry.setOnClickListener(retryCallback);
-            mErrorView.setOnClickListener(retryCallback);
-
-            if (activity.typeface != null) {
-                mErrorMsg.setTypeface(activity.typeface);
-                mRetry.setTypeface(activity.typeface);
-            }
-        }
-
-        public void bind(LoadState loadState) {
-            mProgressBar.setVisibility(loadState instanceof LoadState.Loading
-                    ? View.VISIBLE : View.GONE);
-            mErrorView.setVisibility(loadState instanceof LoadState.Error
-                    ? View.VISIBLE : View.GONE);
+    @Override
+    public void onBindViewHolder(@NonNull LoadStateViewHolder holder, @NonNull LoadState loadState) {
+        ItemPaging3LoadStateBinding binding = holder.binding;
+        binding.progressBarItemPaging3LoadState.setVisibility(loadState instanceof LoadState.Loading ? View.VISIBLE : View.GONE);
+        binding.errorViewRelativeLayoutItemPaging3LoadState.setVisibility(loadState instanceof LoadState.Error ? View.VISIBLE : View.GONE);
+        if (loadState instanceof LoadState.Error) {
+            LoadFailure failure = (LoadFailure) ((LoadState.Error) loadState).getError();
+            binding.errorTextViewItemPaging3LoadState.setText(failure.describe(activity));
+            binding.retryButtonItemPaging3LoadState.setText(failure instanceof FilteredOut ? R.string.load_posts_after_filtered : R.string.retry);
         }
     }
 }

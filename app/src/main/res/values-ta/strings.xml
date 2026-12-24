@@ -11,14 +11,12 @@
     <string name="edit_comment_activity_label">"கருத்தைத் திருத்து"</string>
     <string name="view_message_activity_label">"உட்பெட்டி"</string>
     <string name="settings_activity_label">"அமைவுகள்"</string>
-    <string name="account_saved_thing_activity_label">"சேமித்தவை"</string>
     <string name="create_multi_reddit_activity_label">"பல்ரெட்டிட்டை உருவாக்கு"</string>
     <string name="custom_theme_listing_activity_label">"தனிப்பயன் தோற்றங்கள்"</string>
     <string name="customize_theme_activity_label">"தோற்றத்தைத் தனிப்பயனாக்கு"</string>
     <string name="customize_theme_activity_create_theme_label">"தோற்றம் உருவாக்கு"</string>
     <string name="theme_preview_activity_label">"தோற்றம் முன்னோட்டம்"</string>
     <string name="edit_multi_reddit_activity_label">"பல்ரெட்டிட்டைத் திருத்து"</string>
-    <string name="selected_subeddits_activity_label">"தேர்ந்த துணைரெட்டிட்கள்"</string>
 
     <!-- Fuzzy -->
     <string name="view_imgur_media_activity_image_label">"படம் %1$d/%2$d"</string>
@@ -38,7 +36,6 @@
     <string name="action_refresh">"புத்துணர்வூட்டு"</string>
     <string name="action_add_comment">"கருத்தைச் சேர்"</string>
     <string name="action_save_post">"இடுகையைச் சேமி"</string>
-    <string name="action_view_crosspost_parent">"குறுக்கிடுகையின் பெற்றோரைப் பார்"</string>
     <string name="action_search">"தேடு"</string>
     <string name="action_start_lazy_mode">"சோம்பல் பயன்முறையைத் துவக்கு"</string>
     <string name="action_stop_lazy_mode">"சோம்பல் பயன்முறையை நிறுத்து"</string>
@@ -64,7 +61,6 @@
     <string name="error_loading_image_tap_to_retry">"படத்தை ஏற்றுவதில் பிழை. மறுமுயல தட்டுக."</string>
     <string name="load_posts_error">"இடுகைகளை ஏற்றுவதில் பிழை.
 மறுமுயல தட்டுக."</string>
-    <string name="load_more_posts_error">"இடுகைகளை ஏற்றுவதில் பிழை."</string>
     <string name="load_post_error">"இவ்விடுகையை ஏற்றுவதில் பிழை.
 மறுமுயல தட்டுக."</string>
 
@@ -185,7 +181,6 @@
     <string name="image">"படம்"</string>
     <string name="video">"காணொளி"</string>
     <string name="gallery">"காட்சியகம்"</string>
-    <string name="best">"சிறந்த"</string>
     <string name="search">"தேடு"</string>
     <string name="posting_video">"காணொளியை இடுகையிடுகிறது"</string>
     <string name="posting_image">"படத்தை இடுகையிடுகிறது"</string>
@@ -273,7 +268,6 @@
     <string name="settings_content_font_size_title">"உள்ளடக்கம் எழுத்துரு அளவு"</string>
     <string name="settings_enable_nsfw_title">"NSFWஐ இயக்கு"</string>
     <string name="settings_blur_nsfw_title">"NSFW படங்களை மங்கலாக்கு"</string>
-    <string name="settings_blur_spoiler_title">"கெட்டுப்பி படங்களை மங்காக்கு"</string>
     <string name="settings_about_master_title">"இதுபற்றி"</string>
     <string name="settings_acknowledgement_master_title">"ஒப்புகை"</string>
     <string name="settings_credits_icon_foreground_title">"உருவடி முன்புலம்"</string>
@@ -338,7 +332,6 @@
 
     <!-- Fuzzy -->
     <string name="elapsed_time_years_ago">"%1$d வருடங்கள்"</string>
-    <string name="error_getting_multi_reddit_data">"பல்ரெட்டிட் தரவைப் பெருவதில் பிழை"</string>
     <string name="share_post_link">"இடுகை தொடுப்பைப் பகிர்"</string>
     <string name="share_image_link">"பட தொடுப்பைப் பகிர்"</string>
     <string name="share_video_link">"காணொளி தொடுப்பைப் பகிர்"</string>
@@ -356,7 +349,6 @@
     <string name="dark_theme">"இருண்ட தோற்றம்"</string>
     <string name="multi_reddit_name_hint">"பெயர் (அதிகபட்சம் 50 வரியுருக்கள்)"</string>
     <string name="multi_reddit_description_hint">"விவரிப்பு"</string>
-    <string name="private_multi_reddit">"தனிப்பட்ட"</string>
     <string name="no_multi_reddit_name">"பெயர் எங்கே?"</string>
 
     <!-- Fuzzy -->
@@ -526,7 +518,6 @@
     <string name="action_read_all_messages">"எல்லா தகவல்களையும் வாசி"</string>
     <string name="search_only_users_hint">"பயனர்களைத் தேடு"</string>
     <string name="post_type_gallery">"காட்சியகம்"</string>
-    <string name="settings_delete_read_posts_in_database_title">"தரவுத்தளத்தில் எல்லா வாசித்த இடுகைகளையும் அழி"</string>
     <string name="settings_post_filter_title">"இடுகை வடிகட்டி"</string>
     <string name="settings_enable_search_history_title">"தேடல் வரலாற்றை இயக்கு"</string>
     <string name="settings_post_history_title">"இடுகை வரலாறு"</string>
@@ -540,7 +531,7 @@
     <string name="filter_posts">"இடுகைகளை வடிகட்டு"</string>
     <string name="only_nsfw">"NSFW மட்டும்"</string>
     <string name="only_spoiler">"கெடுப்பி மட்டும்"</string>
-    <string name="post_filter_usage_home">"முகப்பு"</string>
+    <string name="home">"முகப்பு"</string>
     <string name="post_filter_usage_user">"பயனர்: %1$s"</string>
     <string name="post_filter_usage_user_all">"பயனர்"</string>
     <string name="post_filter_usage_multireddit">"பல்ரெட்டிட்: %1$s"</string>
@@ -564,7 +555,6 @@
     <string name="device_default">"சாதன இயல்புநிலை"</string>
     <string name="set_by_battery_saver">"மின்கல சேமிப்பானால் அமைப்பட்டது"</string>
     <string name="theme_item_current_user_color">"தற்போதய பயனர்"</string>
-    <string name="restore_settings_failed_cannot_get_file">"கோப்பை அணுக முடியவில்லை"</string>
     <string name="do_not_show_this_again">"இதை மீண்டும் காட்டாதே"</string>
     <string name="continue_suicide_prevention_activity">"தொடரவும்"</string>
     <string name="never">"ஒருபோதுமில்லை"</string>

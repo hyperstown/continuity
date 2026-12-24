@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="feed_pages" type="layout">@layout/feed_pages_wide</item>
+</resources>

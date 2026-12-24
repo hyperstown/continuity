@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Editare Comentariu</string>
     <string name="view_message_activity_label">Mesaje</string>
     <string name="settings_activity_label">Setări</string>
-    <string name="account_saved_thing_activity_label">Salvate</string>
     <string name="create_multi_reddit_activity_label">Creează Multireddit</string>
     <string name="community_multiselection_activity_label">Selectează Subreddit-uri</string>
     <string name="custom_theme_listing_activity_label">Teme Personalizate</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Creează Temă</string>
     <string name="theme_preview_activity_label">Previzulizează Tema</string>
     <string name="edit_multi_reddit_activity_label">Editează Multireddit</string>
-    <string name="selected_subeddits_activity_label">Subreddit-uri Selectate</string>
     <!-- Fuzzy -->
     <string name="view_imgur_media_activity_image_label">Imagine %1$d/%2$d</string>
     <!-- Fuzzy -->
@@ -39,7 +37,6 @@
     <string name="action_refresh">Reîmprospătare</string>
     <string name="action_add_comment">Adaugă comentariu</string>
     <string name="action_save_post">Salvează postarea</string>
-    <string name="action_view_crosspost_parent">Vezi crosspost-ul principal</string>
     <string name="action_search">Caută</string>
     <string name="action_start_lazy_mode">Pornește Mod Leneș</string>
     <string name="action_stop_lazy_mode">Oprește Mod Leneș</string>
@@ -65,7 +62,6 @@
     <string name="error_loading_image_tap_to_retry">Eroare la încărcarea imaginii. Atinge pentru a reîncerca.</string>
     <string name="load_posts_error">Eroare la încărcarea postărilor.
 \nAtinge pentru a reîncerca.</string>
-    <string name="load_more_posts_error">Eroare la încărcarea postărilor.</string>
     <string name="load_post_error">Eroare la încărcarea postării.
 \nAtinge pentru a reîncerca.</string>
     <string name="search_communities_error">Eroare la căutarea subreddit-urilor.
@@ -99,7 +95,6 @@
     <string name="downvoted">Josvotat</string>
     <string name="hidden">Ascuns</string>
     <string name="saved">Salvat</string>
-    <string name="gilded">Premiat</string>
     <string name="settings">Setări</string>
     <!-- Fuzzy -->
     <string name="subscribers_number_detail">%1$,d Abonați</string>
@@ -193,7 +188,6 @@
     <string name="video">VIDEO</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
-    <string name="best">Cel mai bun</string>
     <string name="search">Căutare</string>
     <string name="posting_video">Se postează videoclipul</string>
     <string name="posting_image">Se postează imaginea</string>
@@ -240,8 +234,6 @@
     <string name="settings_amoled_dark_title">Amoled Întunecat</string>
     <string name="settings_interface_title">Interfață</string>
     <string name="settings_gestures_and_buttons_title">Gesturi și Butoane</string>
-    <string name="settings_save_front_page_scrolled_position_title">Salvează Poziția Derulată în Pagina Principală</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Parcurge postările noi după reîmprospătarea Paginii Principale (Prima pagină, tip de sortare: Cel mai bun)</string>
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Redare Video Automată</string>
     <string name="settings_mute_autoplaying_videos_title">Amuțirea Videoclipurilor Redate Automat</string>
@@ -298,7 +290,6 @@
     <string name="settings_content_font_size_title">Dimensiunea Fontului de Conținut</string>
     <string name="settings_enable_nsfw_title">Activează NSFW</string>
     <string name="settings_blur_nsfw_title">Estompare imagini NSFW</string>
-    <string name="settings_blur_spoiler_title">Estompare imagini spoiler</string>
     <string name="settings_about_master_title">Despre</string>
     <string name="settings_acknowledgement_master_title">Recunoștință</string>
     <string name="settings_credits_master_title">Generic</string>
@@ -333,7 +324,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Șterge Toate Tipurile de Sortare din Baza de Date</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Șterge Toate Aspectele de Postare din Baza de Date</string>
     <string name="settings_delete_all_themes_in_database_title">Șterge Toate Temele din Baza de Date</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Șterge Toate Pozițiile de Derulare a Paginii Principale din Baza de Date</string>
     <string name="settings_reset_all_settings_title">Resetarea Tuturor Setărilor</string>
     <string name="settings_tab_1_summary">Fila 1</string>
     <string name="settings_tab_2_summary">Fila 2</string>
@@ -382,7 +372,6 @@
     <string name="elapsed_time_a_year_ago">1 An</string>
     <!-- Fuzzy -->
     <string name="elapsed_time_years_ago">%1$d Ani</string>
-    <string name="error_getting_multi_reddit_data">Eroare la obținerea datelor multireddit</string>
     <string name="share_this_app">Aruncați o privire la Continuity, un client Lemmy grozav!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Eroare la obținerea numelui subreddit-ului</string>
@@ -409,7 +398,6 @@
     <string name="dark_theme">Tema Întunecată</string>
     <string name="multi_reddit_name_hint">Nume (maxim 50 de caractere)</string>
     <string name="multi_reddit_description_hint">Descriere</string>
-    <string name="private_multi_reddit">Privat</string>
     <string name="no_multi_reddit_name">Unde e numele\?</string>
     <!-- Fuzzy -->
     <string name="delete_multi_reddit_success">Șters cu succes</string>
@@ -609,7 +597,6 @@
     <string name="delete_all_sort_types_success">Toate tipurile de sortare au fost șterse cu succes</string>
     <string name="delete_all_post_layouts_success">Toate aspectele de postare au fost șterse cu succes</string>
     <string name="delete_all_themes_success">Toate temele au fost șterse cu succes</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Toate pozițiile de derulare în pagina principală au fost șterse cu succes</string>
     <string name="reset_all_settings_success">Au fost resetate cu succes toate setările</string>
     <string name="primary_text_preview">Text Primar</string>
     <string name="secondary_text_preview">Text Secundar</string>
@@ -657,8 +644,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Numărul de Coloane în Fluxul de Postări</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Portret</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Peisaj</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW și Spoiler</string>
-    <string name="settings_delete_all_legacy_settings_title">Șterge Toate Setările Vechi</string>
     <string name="restart_app_see_changes">Repornește aplicația pentru a vedea modificările</string>
     <string name="settings_tab_count">Număr de File</string>
     <string name="settings_show_tab_names">Afișează Numele Filelor</string>
@@ -694,7 +679,6 @@
     <string name="settings_translation_title">Traducere</string>
     <string name="settings_credits_national_flags">Steaguri Naționale</string>
     <string name="settings_credits_national_flags_summary">Pictogramă realizată de Freepik din www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Setările vechi au fost șterse cu succes</string>
     <string name="downloading_media_finished">Descărcat</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Descărcarea a eșuat: nu s-a putut accesa directorul de destinație</string>
     <string name="downloading_media_failed_cannot_download_media">Descărcare eșuată</string>
@@ -753,7 +737,6 @@
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galerie</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Dezactivează Interfața Imersivă în Orientarea Peisaj</string>
-    <string name="settings_delete_read_posts_in_database_title">Șterge Toate Postările Citite din Baza de Date</string>
     <string name="settings_post_filter_title">Filtru de Postări</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Dezactivează Previzualizarea doar pentru Postările Video și Gif</string>
     <string name="settings_enable_search_history_title">Activează Istoricul Căutărilor</string>
@@ -769,14 +752,12 @@
     <string name="settings_user_default_sort_type_title">Tip de Sortare Implicit pentru Utilizator</string>
     <string name="settings_user_default_sort_time_title">Timp de Sortare Implicit pentru utilizator</string>
     <string name="open_link">Deschide Link</string>
-    <string name="select_communities_and_users">Selectează Subreddit-urile și Utilizatorii</string>
     <string name="theme_item_read_post_title_color">Culoarea Titlului Postărilor Citite</string>
     <string name="theme_item_read_post_title_color_detail">Aplicat pe: Titlul Postărilor Citite</string>
     <string name="theme_item_read_post_content_color">Culoarea Conținutului Postării Citite</string>
     <string name="theme_item_read_post_content_color_detail">Aplicat pe: Conținutul Postării Citite</string>
     <string name="theme_item_read_post_card_view_background_color">Culoarea Fundalului a Postării Citite în Aspectul Card</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Aplicat pe: Fundalul Postării Citite</string>
-    <string name="delete_all_read_posts_success">Toate postările citite au fost șters cu succes</string>
     <string name="hide_read_posts">Ascunde Postările Citite</string>
     <string name="filter_posts">Filtrează Postările</string>
     <string name="only_nsfw">Doar NSFW</string>
@@ -793,7 +774,7 @@
     <string name="post_filter_requires_a_name">Care este numele acestui filtru de post\?</string>
     <string name="duplicate_post_filter_dialog_title">%1$s\' Există Deja</string>
     <string name="duplicate_post_filter_dialog_message">Îl înlocuiești\?</string>
-    <string name="post_filter_usage_home">Acasă</string>
+    <string name="home">Acasă</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Utilizator: %1$s</string>
@@ -826,7 +807,6 @@
     <string name="settings_swipe_between_posts_title">Glisează între Postări</string>
     <string name="settings_navigation_drawer_title">Panou de Navigare</string>
     <string name="settings_collapse_account_section_title">Restrânge Secția de Cont</string>
-    <string name="settings_collapse_post_section_title">Restrânge Secția de Postare</string>
     <string name="settings_collapse_preferences_section_title">Restrânge Secția de Preferințe</string>
     <string name="settings_collapse_favorite_communities_section_title">Restrânge Secția Subreddit-urilor Favorite</string>
     <string name="settings_collapse_subscribed_communities_section_title">Restrânge Secția Subreddit-urilor Abonate</string>
@@ -842,11 +822,9 @@
     <string name="exclude_domains_hint">Exclude domeniile</string>
     <string name="backup_settings_success">Au fost exportate cu succes setările în directorul de destinație.</string>
     <string name="create_zip_in_destination_directory_failed">Nu s-a putut crea fișierul zip de rezervă în directorul de destinație</string>
-    <string name="backup_some_settings_failed">Nu s-a putut include în copia de rezervă unele setări, dar celelalte au fost exportate cu succes în directorul de destinație</string>
     <string name="restore_settings_success">Setările au fost restaurate cu succes. Repornește aplicația pentru a vedea modificările.</string>
     <string name="restore_settings_partially_failed">Este posibil ca unele setări să nu se fi restaurat cu succes. Repornește aplicația pentru a vedea modificările.</string>
     <string name="restore_settings_failed_file_corrupted">Nu s-a putut restaura setările. E posibil că fișierul e corupt.</string>
-    <string name="restore_settings_failed_cannot_get_file">Nu s-a putut accesa fișierul</string>
     <string name="suicide_prevention_quote">Dacă ești în căutarea unui semn pentru a nu te sinucide, acesta e.❤</string>
     <string name="do_not_show_this_again">Nu mai afișa asta din nou</string>
     <string name="continue_suicide_prevention_activity">Continuă</string>
@@ -881,8 +859,6 @@
     <string name="settings_show_only_one_comment_level_indicator">Afișează doar un Singur Indicator de Nivel al Comentariilor</string>
     <string name="save_comment">Salvează</string>
     <string name="unsave_comment">Scoate</string>
-    <string name="copy_multi_reddit_path">Copie calea spre Multireddit</string>
-    <string name="copy_multi_reddit_path_failed">Nu s-a putut copia calea multireddit-ului</string>
     <!-- Fuzzy -->
     <string name="crash_reports_deleted">Rapoartele de eroare au fost șterse</string>
     <!-- Fuzzy -->
@@ -1012,7 +988,6 @@
     <string name="action_block_user">Blochează Utilizator</string>
     <string name="user_2fa_token">Jeton 2FA (dacă e necesar)</string>
     <string name="username_cannot_be_empty">Câmpul numelui de utilizator nu poate fi lăsat liber.</string>
-    <string name="mark_post_as_read_failed">Eșec la marcarea postării ca citită</string>
     <string name="handle_link">Gestionare Link</string>
     <string name="invalid_username_or_password">Nume de utilizator sau parolă incorectă</string>
     <string name="block_user_success">Blocat</string>
@@ -1034,8 +1009,6 @@
     <string name="unblock_community_failed">Eșec la deblocarea comunității</string>
     <string name="sort_time_12hours">12 Ore</string>
     <string name="settings_hide_community_and_user_instance">Ascundeți comunitate și instanță utilizator</string>
-    <string name="load_more_posts_failed">Eșec la încărcarea a mai multor postări.
-\nApăsați pentru a reîncerca.</string>
     <string name="invalid_response">Răspuns invalid de la server</string>
     <string name="upload_image">Încărcați o imagine</string>
     <string name="invalid_regex">Model regex invalid</string>

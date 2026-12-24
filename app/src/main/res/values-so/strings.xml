@@ -13,14 +13,12 @@
     <string name="edit_comment_activity_label">Tifatir Faallada</string>
     <string name="view_message_activity_label">Fariimaha</string>
     <string name="settings_activity_label">Fadhiga</string>
-    <string name="account_saved_thing_activity_label">Lakaydiyay</string>
     <string name="create_multi_reddit_activity_label">Samee Reddit-badane</string>
     <string name="community_multiselection_activity_label">Dooro Qaybaha</string>
     <string name="custom_theme_listing_activity_label">Nashqado Gaar ah</string>
     <string name="customize_theme_activity_label">Nashqadee</string>
     <string name="customize_theme_activity_create_theme_label">Samee Nashqad</string>
     <string name="edit_multi_reddit_activity_label">Tifatir Reddit-badane</string>
-    <string name="selected_subeddits_activity_label">Qaybaha Ladoortay</string>
     <string name="view_imgur_media_activity_image_label">Sawirka %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Muuqaalka %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Dir farriin gaar ah</string>

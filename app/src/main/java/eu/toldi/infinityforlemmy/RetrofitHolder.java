@@ -1,7 +1,9 @@
 package eu.toldi.infinityforlemmy;
 
+import android.content.SharedPreferences;
 import eu.toldi.infinityforlemmy.network.SortTypeConverterFactory;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.OkHttpClient;
 import retrofit2.Retrofit;
 import retrofit2.adapter.guava.GuavaCallAdapterFactory;
@@ -11,7 +13,6 @@ import retrofit2.converter.scalars.ScalarsConverterFactory;
 public class RetrofitHolder {
 
     private volatile Retrofit retrofit;
-    private OkHttpClient okHttpClient;
 
     private final OkHttpClient okHttpClientBase;
     private volatile String baseURL = APIUtils.API_BASE_URI;
@@ -27,14 +28,18 @@ public class RetrofitHolder {
     public synchronized void setAccount(String instanceUrl, String token) {
         OkHttpClient client = clientForToken(instanceUrl, token);
         Retrofit accountRetrofit = createRetrofit(client, instanceUrl);
-        okHttpClient = client;
         baseURL = instanceUrl;
         retrofit = accountRetrofit;
     }
 
-    public synchronized void setBaseURL(String baseURL) {
-        retrofit = createRetrofit(okHttpClient, baseURL);
-        this.baseURL = baseURL;
+    /** From now on, asks the instance of the current account, or the one that the user chose for reading without one. */
+    public void useCurrentAccount(SharedPreferences settings, SharedPreferences currentAccount) {
+        String token = currentAccount.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
+        String instance = token == null
+                ? settings.getString(SharedPreferencesUtils.ANONYMOUS_ACCOUNT_INSTANCE, APIUtils.API_BASE_URI)
+                : currentAccount.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, APIUtils.API_BASE_URI);
+        boolean bearer = currentAccount.getBoolean(SharedPreferencesUtils.BEARER_TOKEN_AUTH, true);
+        setAccount(instance, bearer ? token : null);
     }
 
     public String getBaseURL() {
@@ -46,7 +51,6 @@ public class RetrofitHolder {
     }
 
     public RetrofitHolder(OkHttpClient okHttpClient) {
-        this.okHttpClient = okHttpClient;
         this.okHttpClientBase = okHttpClient;
         this.retrofit = createRetrofit(okHttpClient, APIUtils.API_BASE_URI);
     }
@@ -60,10 +64,6 @@ public class RetrofitHolder {
                 .addCallAdapterFactory(GuavaCallAdapterFactory.create())
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
-    }
-
-    public synchronized void setAccessToken(String accessToken) {
-        setAccount(baseURL, accessToken);
     }
 
     private OkHttpClient clientForToken(String instanceUrl, String accessToken) {

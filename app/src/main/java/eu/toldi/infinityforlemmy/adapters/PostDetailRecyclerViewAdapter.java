@@ -75,7 +75,6 @@ import eu.toldi.infinityforlemmy.activities.CommentActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.ViewImageOrGifActivity;
-import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
@@ -101,7 +100,8 @@ import eu.toldi.infinityforlemmy.databinding.ItemPostDetailVideoAutoplayLegacyCo
 import eu.toldi.infinityforlemmy.fragments.ViewPostDetailFragment;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 import eu.toldi.infinityforlemmy.post.Post;
-import eu.toldi.infinityforlemmy.post.PostPagingSource;
+import eu.toldi.infinityforlemmy.post.PostFeed;
+import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.ImageLoadError;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -155,7 +155,6 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
     private Locale mLocale;
     private boolean mNeedBlurNsfw;
     private boolean mDoNotBlurNsfwInNsfwSubreddits;
-    private boolean mNeedBlurSpoiler;
     private boolean mVoteButtonsOnTheRight;
     private final boolean mUpvoteOnSave;
     private final boolean mRememberMute;
@@ -311,7 +310,6 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
 
         mNeedBlurNsfw = nsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.BLUR_NSFW_BASE, true);
         mDoNotBlurNsfwInNsfwSubreddits = nsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS, false);
-        mNeedBlurSpoiler = nsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.BLUR_SPOILER_BASE, false);
         mVoteButtonsOnTheRight = sharedPreferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
         mUpvoteOnSave = sharedPreferences.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false);
         mRememberMute = sharedPreferences.getBoolean(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED, false);
@@ -1099,10 +1097,6 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
         mDoNotBlurNsfwInNsfwSubreddits = doNotBlurNsfwInNsfwSubreddits;
     }
 
-    public void setBlurSpoiler(boolean needBlurSpoiler) {
-        mNeedBlurSpoiler = needBlurSpoiler;
-    }
-
     /** Returns whether autoplay changed, so callers redraw only when it did. */
     public boolean setAutoplay(boolean autoplay) {
         if (mAutoplay == autoplay) {
@@ -1187,6 +1181,11 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
 
     public interface PostDetailRecyclerViewAdapterCallback {
         void updatePost(Post post);
+    }
+
+    /** Opens the posts of this community that pass a filter. */
+    private void openFilteredPosts(PostFilter filter) {
+        mActivity.startActivity(FilteredPostsActivity.intent(mActivity, PostFeed.community(mPost.getSubredditNamePrefixed()), filter));
     }
 
     public class PostDetailBaseViewHolder extends RecyclerView.ViewHolder {
@@ -1298,19 +1297,11 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
 
             authorFlairTextView.setOnClickListener(view -> userTextView.performClick());
 
-            crosspostImageView.setOnClickListener(view -> {
-                Intent crosspostIntent = new Intent(mActivity, ViewPostDetailActivity.class);
-                crosspostIntent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, mPost.getCrosspostParentId());
-                mActivity.startActivity(crosspostIntent);
-            });
-
             if (!mHidePostType) {
                 typeTextView.setOnClickListener(view -> {
-                    Intent intent = new Intent(mActivity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, mSubredditNamePrefixed.substring(2));
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, PostPagingSource.TYPE_SUBREDDIT);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, mPost.getPostType());
-                    mActivity.startActivity(intent);
+                    PostFilter filter = new PostFilter();
+                    filter.allowOnlyType(mPost.getPostType());
+                    openFilteredPosts(filter);
                 });
             } else {
                 typeTextView.setVisibility(View.GONE);
@@ -1320,24 +1311,10 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
 
 
             nSFWTextView.setOnClickListener(view -> {
-                Intent intent = new Intent(mActivity, FilteredPostsActivity.class);
-                intent.putExtra(FilteredPostsActivity.EXTRA_NAME, mSubredditNamePrefixed.substring(2));
-                intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, PostPagingSource.TYPE_SUBREDDIT);
-                intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                mActivity.startActivity(intent);
+                PostFilter filter = new PostFilter();
+                filter.onlyNSFW = true;
+                openFilteredPosts(filter);
             });
-
-            /*contentMarkdownView.setLayoutManager(new SwipeLockLinearLayoutManager(mActivity, new SwipeLockInterface() {
-                @Override
-                public void lockSwipe() {
-                    ((ViewPostDetailActivity) mActivity).lockSwipeRightToGoBack();
-                }
-
-                @Override
-                public void unlockSwipe() {
-                    ((ViewPostDetailActivity) mActivity).unlockSwipeRightToGoBack();
-                }
-            }));*/
 
             upvoteButton.setOnClickListener(view -> {
                 if (mPost.isArchived()) {
@@ -2424,24 +2401,7 @@ public class PostDetailRecyclerViewAdapter extends RecyclerView.Adapter<Recycler
             binding.galleryRecyclerViewItemPostDetailGallery.setAdapter(adapter);
             new PagerSnapHelper().attachToRecyclerView(binding.galleryRecyclerViewItemPostDetailGallery);
             binding.galleryRecyclerViewItemPostDetailGallery.setOnTouchListener((v, motionEvent) -> {
-                if (motionEvent.getActionMasked() == MotionEvent.ACTION_UP || motionEvent.getActionMasked() == MotionEvent.ACTION_CANCEL) {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(false);
-                    }
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(true);
-                    }
-                    mActivity.unlockSwipeRightToGoBack();
-                } else {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(true);
-                    }
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(false);
-                    }
-                    mActivity.lockSwipeRightToGoBack();
-                }
-
+                mActivity.holdStillDuring(motionEvent);
                 return false;
             });
             LinearLayoutManagerBugFixed layoutManager = new LinearLayoutManagerBugFixed(mActivity, RecyclerView.HORIZONTAL, false);

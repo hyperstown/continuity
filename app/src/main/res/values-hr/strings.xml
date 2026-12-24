@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Uredi komentar</string>
     <string name="view_message_activity_label">Inbox</string>
     <string name="settings_activity_label">Postavke</string>
-    <string name="account_saved_thing_activity_label">Spremljeno</string>
     <string name="create_multi_reddit_activity_label">Stvori multireddit</string>
     <string name="community_multiselection_activity_label">Odaberi podreddit</string>
     <string name="custom_theme_listing_activity_label">Teme</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Stvori temu</string>
     <string name="theme_preview_activity_label">Pregled teme</string>
     <string name="edit_multi_reddit_activity_label">Uredi multireddit</string>
-    <string name="selected_subeddits_activity_label">Odaberi podreddite</string>
     <string name="view_imgur_media_activity_image_label">Slika %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Videozapis %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Pošalji poruku</string>
@@ -35,7 +33,6 @@
     <string name="action_add_comment">Komentiraj</string>
     <string name="action_save_post">Spremi objavu</string>
     <!-- Fuzzy -->
-    <string name="action_view_crosspost_parent">Roditeljska objava crossposta</string>
     <string name="action_search">Pretraži</string>
     <!-- Would you like Lazy mode to be translated or should it be kept in English to emphasize it is a special feature? -->
     <string name="action_start_lazy_mode">Pokreni Mod za lijenčine</string>
@@ -62,7 +59,6 @@
     <string name="error_loading_image_tap_to_retry">Pogreška pri učitavanju slike. Dodirnite za ponovni pokušaj.</string>
     <string name="load_posts_error">Pogreška pri učitavanju objava.
 \nDodirnite za ponovni pokušaj.</string>
-    <string name="load_more_posts_error">Pogreška pri učitavanju objava.</string>
     <string name="load_post_error">Pogreška pri učitavanju objave.
 \nDodirnite za ponovni pokušaj.</string>
     <string name="search_communities_error">Pogreška pri pretraživanju podreddita.
@@ -95,7 +91,6 @@
     <string name="downvoted">Označeno glasom dolje</string>
     <string name="hidden">Skriveno</string>
     <string name="saved">Spremljeno</string>
-    <string name="gilded">Pozlaćeno</string>
     <string name="settings">Postavke</string>
     <string name="subscribers_number_detail">Pretplatnika: %1$,d</string>
     <string name="cannot_fetch_community_info">Nije moguće dohvatiti informacije o podredditu</string>
@@ -187,7 +182,6 @@
     <string name="video">VIDEOZAPIS</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALERIJA</string>
-    <string name="best">Najbolje</string>
     <string name="search">Pretraživanje</string>
     <string name="posting_video">Objavljivanje videozapisa</string>
     <string name="posting_image">Objavljivanje slike</string>
@@ -241,8 +235,6 @@
     <string name="settings_amoled_dark_title">Amoled tamno</string>
     <string name="settings_interface_title">Sučelje</string>
     <string name="settings_gestures_and_buttons_title">Geste i tipke</string>
-    <string name="settings_save_front_page_scrolled_position_title">Spremi poziciju na NASLOVNICA</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Pregledavaj nove objave nakon osvježivanja u NASLOVNICA (Početna stranica, vrsta sortiranja: Najbolje)</string>
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Automatsko pokretanje videozapisa</string>
     <string name="settings_mute_autoplaying_videos_title">Automatski pokrenuti videozapisi bez zvuka</string>
@@ -301,7 +293,6 @@
     <string name="settings_content_font_size_title">Veličina fonta sadržaja</string>
     <string name="settings_enable_nsfw_title">Omoguči NSFW</string>
     <string name="settings_blur_nsfw_title">Zamagli NSFW slike</string>
-    <string name="settings_blur_spoiler_title">Zamagli spojler slike</string>
     <string name="settings_about_master_title">O aplikaciji</string>
     <string name="settings_acknowledgement_master_title">Priznanja</string>
     <string name="settings_credits_master_title">Zasluge</string>
@@ -336,7 +327,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Obriši sve vrste sortiranja u bazi podataka</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Obriši sve rasporede objava u bazi podataka</string>
     <string name="settings_delete_all_themes_in_database_title">Obriši sve teme u bazi podataka</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Obriši sve pozicije naslovne stranice u bazi podataka</string>
     <string name="settings_reset_all_settings_title">Resertiraj sve postavke</string>
     <string name="settings_tab_1_summary">Kartica 1</string>
     <string name="settings_tab_2_summary">Kartica 2</string>
@@ -381,7 +371,6 @@
     <string name="elapsed_time_months_ago">Prije %1$d mjeseca/i</string>
     <string name="elapsed_time_a_year_ago">Prije godinu dana</string>
     <string name="elapsed_time_years_ago">Prije %1$d godine/a</string>
-    <string name="error_getting_multi_reddit_data">Pogreška pri dohvaćanju podataka multireddita</string>
     <string name="error_getting_community_name">Pogreška pri dohvaćanju imena podreddita</string>
     <string name="share_post_link">Podijeli poveznicu objave</string>
     <string name="share_image_link">Podijeli poveznicu slike</string>
@@ -406,7 +395,6 @@
     <string name="dark_theme">Tamna tema</string>
     <string name="multi_reddit_name_hint">Ime (max. 50 znakova)</string>
     <string name="multi_reddit_description_hint">Opis</string>
-    <string name="private_multi_reddit">Privatno</string>
     <string name="no_multi_reddit_name">Gdje je ime\?</string>
     <string name="delete_multi_reddit_success">Brisanje uspješno</string>
     <string name="delete_multi_reddit_dialog_message">Jeste li sigurni\?</string>
@@ -611,7 +599,6 @@
     <!-- Fuzzy -->
     <string name="delete_all_themes_success">Brisanje svih tema uspješno</string>
     <!-- Fuzzy -->
-    <string name="delete_all_front_page_scrolled_positions_success">Brisanje svih pozicija na početnoj strani uspješno</string>
     <!-- Fuzzy -->
     <string name="reset_all_settings_success">Resertiranje svih postavki uspješno</string>
     <string name="primary_text_preview">Primarni tekst</string>
@@ -660,8 +647,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Broj stupaca u feed-u objava</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Portret</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Pejzaž</string>
-    <string name="settings_nsfw_and_spoiler_title">NSWF i Spojler</string>
-    <string name="settings_delete_all_legacy_settings_title">Izbriši sve nasljeđene postavke</string>
     <string name="restart_app_see_changes">Ponovno pokrenite aplikaciju kako biste vidjeli promjene</string>
     <string name="settings_tab_count">Broj kartica</string>
     <string name="settings_show_tab_names">Prikaži imena kartica</string>
@@ -700,7 +685,6 @@
     <string name="settings_translation_title">Prijevod</string>
     <string name="settings_credits_national_flags">Zastave država</string>
     <string name="settings_credits_national_flags_summary">Ikonu napravio Freepik na www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Brisanje svih nasljeđenih postavki uspješno</string>
     <string name="downloading_media_finished">Preuzeto</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Preuzimanje neuspješno:nije moguće pristupiti odredišnom direktoriju</string>
     <string name="downloading_media_failed_cannot_download_media">Preuzimanje neuspješno</string>
@@ -762,7 +746,6 @@
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galerija</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Onemogućite imerzivno sučelje u pejzažnom načinu</string>
-    <string name="settings_delete_read_posts_in_database_title">Obriši sve isčitane objave u bazi podataka</string>
     <string name="settings_post_filter_title">Filter objava</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Iskljuci pregled u videima i GIF objavama</string>
     <string name="settings_enable_search_history_title">Uključi povijest pretraživanja</string>
@@ -779,14 +762,12 @@
     <string name="settings_user_default_sort_type_title">Zadana tip sortiranja korisnika</string>
     <string name="settings_user_default_sort_time_title">Zadano vrijeme sortiranja korisnika</string>
     <string name="open_link">Otvori link</string>
-    <string name="select_communities_and_users">Označi Podreddite i Korisnike</string>
     <string name="theme_item_read_post_title_color">Boja naslova pročitane objave</string>
     <string name="theme_item_read_post_title_color_detail">Primijenjeno na: Naslov pročitane objave</string>
     <string name="theme_item_read_post_content_color">Boja sadržaja pročitane objave</string>
     <string name="theme_item_read_post_content_color_detail">Primijenjeno na: Sadržaj pročitane objave</string>
     <string name="theme_item_read_post_card_view_background_color">Boja pozadine pročitane objave u Kartičnom pregledu</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Primijenjeno na: Pozadinu pročitane objave</string>
-    <string name="delete_all_read_posts_success">Brisanje svih pročitanih objava uspješno</string>
     <string name="hide_read_posts">Sakrij pročitane objave</string>
     <string name="filter_posts">Filtriraj objave</string>
     <string name="only_nsfw">Samo NSFW</string>
@@ -801,7 +782,7 @@
     <string name="max_comments_hint">Max. komentara (-1: bez zabrane)</string>
     <string name="post_filter_requires_a_name">Koje je ime filtera objave\?</string>
     <string name="duplicate_post_filter_dialog_message">Poništi\?</string>
-    <string name="post_filter_usage_home">Home</string>
+    <string name="home">Home</string>
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="community">Subreddit</string>
     <string name="user">Korisnik</string>

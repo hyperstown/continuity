@@ -22,7 +22,6 @@ import org.greenrobot.eventbus.ThreadMode;
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
@@ -30,16 +29,11 @@ import eu.toldi.infinityforlemmy.databinding.ActivitySettingsBinding;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
 import eu.toldi.infinityforlemmy.settings.AboutPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.AdvancedPreferenceFragment;
-import eu.toldi.infinityforlemmy.settings.CustomizeBottomAppBarFragment;
-import eu.toldi.infinityforlemmy.settings.CustomizeMainPageTabsFragment;
 import eu.toldi.infinityforlemmy.settings.FontPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.GesturesAndButtonsPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.InterfacePreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.MainPreferenceFragment;
-import eu.toldi.infinityforlemmy.settings.NsfwAndSpoilerFragment;
-import eu.toldi.infinityforlemmy.settings.PostHistoryFragment;
 import eu.toldi.infinityforlemmy.settings.PostPreferenceFragment;
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -52,14 +46,10 @@ public class SettingsActivity extends BaseActivity implements
     private static final String TITLE_STATE = "TS";
 
     private ActivitySettingsBinding binding;
-    private String mAccountName;
 
     @Inject
     @Named("default")
     SharedPreferences mSharedPreferences;
-    @Inject
-    @Named("current_account")
-    SharedPreferences mCurrentAccountSharedPreferences;
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
 
@@ -73,8 +63,6 @@ public class SettingsActivity extends BaseActivity implements
 
         binding = ActivitySettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-
-        ButterKnife.bind(this);
 
         EventBus.getDefault().register(this);
 
@@ -103,8 +91,6 @@ public class SettingsActivity extends BaseActivity implements
         }
 
         setSupportActionBar(binding.toolbarSettingsActivity);
-
-        mAccountName = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
 
         if (savedInstanceState == null) {
             getSupportFragmentManager()
@@ -183,15 +169,6 @@ public class SettingsActivity extends BaseActivity implements
         final Fragment fragment = getSupportFragmentManager().getFragmentFactory().instantiate(
                 getClassLoader(),
                 pref.getFragment());
-        if (fragment instanceof CustomizeMainPageTabsFragment) {
-            args.putString(CustomizeMainPageTabsFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-        } else if (fragment instanceof NsfwAndSpoilerFragment) {
-            args.putString(NsfwAndSpoilerFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-        } else if (fragment instanceof CustomizeBottomAppBarFragment) {
-            args.putString(CustomizeBottomAppBarFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-        } else if (fragment instanceof PostHistoryFragment) {
-            args.putString(PostHistoryFragment.EXTRA_ACCOUNT_NAME, mAccountName);
-        }
         fragment.setArguments(args);
         fragment.setTargetFragment(caller, 0);
 

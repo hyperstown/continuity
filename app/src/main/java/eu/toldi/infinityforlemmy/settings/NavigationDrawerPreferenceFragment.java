@@ -3,13 +3,9 @@ package eu.toldi.infinityforlemmy.settings;
 import android.os.Bundle;
 
 import androidx.preference.PreferenceManager;
-import androidx.preference.SwitchPreference;
-
-import org.greenrobot.eventbus.EventBus;
 
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
-import eu.toldi.infinityforlemmy.events.ChangeShowAvatarOnTheRightInTheNavigationDrawerEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class NavigationDrawerPreferenceFragment extends CustomFontPreferenceFragmentCompat {
@@ -20,13 +16,5 @@ public class NavigationDrawerPreferenceFragment extends CustomFontPreferenceFrag
         preferenceManager.setSharedPreferencesName(SharedPreferencesUtils.NAVIGATION_DRAWER_SHARED_PREFERENCES_FILE);
         setPreferencesFromResource(R.xml.navigation_drawer_preferences, rootKey);
 
-        SwitchPreference showAvatarOnTheRightSwitch = findPreference(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT);
-
-        if (showAvatarOnTheRightSwitch != null) {
-            showAvatarOnTheRightSwitch.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeShowAvatarOnTheRightInTheNavigationDrawerEvent((Boolean) newValue));
-                return true;
-            });
-        }
     }
 }

@@ -1,4 +1,4 @@
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -28,9 +28,10 @@
         android:visibility="gone">
 
         <ImageView
-            android:id="@+id/fetch_post_info_image_view_post_fragment"
             android:layout_width="150dp"
-            android:layout_height="wrap_content" />
+            android:layout_height="150dp"
+            android:importantForAccessibility="no"
+            android:src="@mipmap/ic_launcher_round" />
 
         <TextView
             android:id="@+id/fetch_post_info_text_view_post_fragment"
@@ -43,4 +44,4 @@
 
     </LinearLayout>
 
-</androidx.coordinatorlayout.widget.CoordinatorLayout>
+</FrameLayout>

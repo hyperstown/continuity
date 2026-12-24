@@ -1,23 +1,24 @@
 package eu.toldi.infinityforlemmy.settings;
 
-import static android.app.Activity.RESULT_OK;
-import static android.content.Intent.ACTION_OPEN_DOCUMENT_TREE;
-
-import android.content.Intent;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
-import androidx.fragment.app.Fragment;
-import androidx.preference.Preference;
+import androidx.annotation.StringRes;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.greenrobot.eventbus.EventBus;
 
+import java.io.IOException;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -26,312 +27,163 @@ import javax.inject.Named;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
-import eu.toldi.infinityforlemmy.asynctasks.BackupSettings;
-import eu.toldi.infinityforlemmy.asynctasks.DeleteAllPostLayouts;
-import eu.toldi.infinityforlemmy.asynctasks.DeleteAllReadPosts;
-import eu.toldi.infinityforlemmy.asynctasks.DeleteAllSortTypes;
-import eu.toldi.infinityforlemmy.asynctasks.DeleteAllSubreddits;
-import eu.toldi.infinityforlemmy.asynctasks.DeleteAllThemes;
-import eu.toldi.infinityforlemmy.asynctasks.DeleteAllUsers;
-import eu.toldi.infinityforlemmy.asynctasks.RestoreSettings;
+import eu.toldi.infinityforlemmy.backup.SettingsBackup;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
-/**
- * A simple {@link Fragment} subclass.
- */
+/** Deletes what the app has stored, and resets, saves and restores its settings. */
 public class AdvancedPreferenceFragment extends CustomFontPreferenceFragmentCompat {
 
-    private static final int SELECT_BACKUP_SETTINGS_DIRECTORY_REQUEST_CODE = 1;
-    private static final int SELECT_RESTORE_SETTINGS_DIRECTORY_REQUEST_CODE = 2;
     @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
+    RedditDataRoomDatabase database;
     @Inject
     @Named("default")
-    SharedPreferences mSharedPreferences;
+    SharedPreferences settings;
     @Inject
     @Named("sort_type")
-    SharedPreferences mSortTypeSharedPreferences;
+    SharedPreferences sortTypes;
     @Inject
     @Named("post_layout")
-    SharedPreferences mPostLayoutSharedPreferences;
+    SharedPreferences layouts;
     @Inject
     @Named("light_theme")
-    SharedPreferences lightThemeSharedPreferences;
+    SharedPreferences lightTheme;
     @Inject
     @Named("dark_theme")
-    SharedPreferences darkThemeSharedPreferences;
-    @Inject
-    @Named("post_feed_scrolled_position_cache")
-    SharedPreferences postFeedScrolledPositionSharedPreferences;
+    SharedPreferences darkTheme;
     @Inject
     @Named("amoled_theme")
-    SharedPreferences amoledThemeSharedPreferences;
+    SharedPreferences amoledTheme;
     @Inject
     @Named("main_activity_tabs")
-    SharedPreferences mainActivityTabsSharedPreferences;
+    SharedPreferences tabs;
     @Inject
     @Named("nsfw_and_spoiler")
-    SharedPreferences nsfwAndBlurringSharedPreferences;
+    SharedPreferences nsfwSettings;
     @Inject
     @Named("bottom_app_bar")
-    SharedPreferences bottomAppBarSharedPreferences;
+    SharedPreferences bottomBar;
+    @Inject
+    @Named("navigation_drawer")
+    SharedPreferences navigationDrawer;
     @Inject
     @Named("post_history")
-    SharedPreferences postHistorySharedPreferences;
+    SharedPreferences history;
+    @Inject
+    @Named("post_details")
+    SharedPreferences postDetails;
     @Inject
     Executor executor;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+
+    private final ActivityResultLauncher<Uri> backUp = registerForActivityResult(
+            new ActivityResultContracts.OpenDocumentTree(), folder -> {
+                if (folder != null) {
+                    backUp(folder);
+                }
+            });
+    private final ActivityResultLauncher<String> restore = registerForActivityResult(
+            new ActivityResultContracts.GetContent(), file -> {
+                if (file != null) {
+                    restore(file);
+                }
+            });
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.advanced_preferences, rootKey);
-
         ((Infinity) activity.getApplication()).getAppComponent().inject(this);
 
-        Preference deleteSubredditsPreference = findPreference(SharedPreferencesUtils.DELETE_ALL_SUBREDDITS_DATA_IN_DATABASE);
-        Preference deleteUsersPreference = findPreference(SharedPreferencesUtils.DELETE_ALL_USERS_DATA_IN_DATABASE);
-        Preference deleteSortTypePreference = findPreference(SharedPreferencesUtils.DELETE_ALL_SORT_TYPE_DATA_IN_DATABASE);
-        Preference deletePostLaoutPreference = findPreference(SharedPreferencesUtils.DELETE_ALL_POST_LAYOUT_DATA_IN_DATABASE);
-        Preference deleteAllThemesPreference = findPreference(SharedPreferencesUtils.DELETE_ALL_THEMES_IN_DATABASE);
-        Preference deletePostFeedScrolledPositionsPreference = findPreference(SharedPreferencesUtils.DELETE_FRONT_PAGE_SCROLLED_POSITIONS_IN_DATABASE);
-        Preference deleteReadPostsPreference = findPreference(SharedPreferencesUtils.DELETE_READ_POSTS_IN_DATABASE);
-        Preference deleteAllLegacySettingsPreference = findPreference(SharedPreferencesUtils.DELETE_ALL_LEGACY_SETTINGS);
-        Preference resetAllSettingsPreference = findPreference(SharedPreferencesUtils.RESET_ALL_SETTINGS);
-        Preference backupSettingsPreference = findPreference(SharedPreferencesUtils.BACKUP_SETTINGS);
-        Preference restoreSettingsPreference = findPreference(SharedPreferencesUtils.RESTORE_SETTINGS);
+        confirm(SharedPreferencesUtils.DELETE_ALL_SUBREDDITS_DATA_IN_DATABASE, R.string.delete_all_communities_success, false,
+                () -> database.subredditDao().deleteAllSubreddits());
+        confirm(SharedPreferencesUtils.DELETE_ALL_USERS_DATA_IN_DATABASE, R.string.delete_all_users_success, false,
+                () -> database.userDao().deleteAllUsers());
+        confirm(SharedPreferencesUtils.DELETE_ALL_SORT_TYPE_DATA_IN_DATABASE, R.string.delete_all_sort_types_success, true,
+                () -> clear(sortTypes));
+        confirm(SharedPreferencesUtils.DELETE_ALL_POST_LAYOUT_DATA_IN_DATABASE, R.string.delete_all_post_layouts_success, true,
+                () -> clear(layouts));
+        confirm(SharedPreferencesUtils.DELETE_ALL_THEMES_IN_DATABASE, R.string.delete_all_themes_success, true, () -> {
+            database.customThemeDao().deleteAllCustomThemes();
+            clear(lightTheme, darkTheme, amoledTheme);
+        });
+        confirm(SharedPreferencesUtils.RESET_ALL_SETTINGS, R.string.reset_all_settings_success, true, () -> {
+            boolean disableNsfwForever = settings.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false);
+            clear(settings, tabs, nsfwSettings, bottomBar, navigationDrawer, history, postDetails);
+            if (disableNsfwForever) {
+                settings.edit().putBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, true).apply();
+            }
+        });
+        findPreference(SharedPreferencesUtils.BACKUP_SETTINGS).setOnPreferenceClickListener(preference -> pick(backUp, null));
+        findPreference(SharedPreferencesUtils.RESTORE_SETTINGS).setOnPreferenceClickListener(
+                preference -> pick(restore, "application/zip"));
+    }
 
-        if (deleteSubredditsPreference != null) {
-            deleteSubredditsPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> DeleteAllSubreddits.deleteAllSubreddits(executor, new Handler(), mRedditDataRoomDatabase,
-                                () -> Toast.makeText(activity, R.string.delete_all_communities_success, Toast.LENGTH_SHORT).show()))
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
+    private <T> boolean pick(ActivityResultLauncher<T> picker, @Nullable T input) {
+        try {
+            picker.launch(input);
+        } catch (ActivityNotFoundException e) {
+            show(activity.getApplicationContext(), R.string.no_app);
         }
+        return true;
+    }
 
-        if (deleteUsersPreference != null) {
-            deleteUsersPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> DeleteAllUsers.deleteAllUsers(executor, new Handler(), mRedditDataRoomDatabase,
-                                        () -> Toast.makeText(activity, R.string.delete_all_users_success, Toast.LENGTH_SHORT).show()))
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (deleteSortTypePreference != null) {
-            deleteSortTypePreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> DeleteAllSortTypes.deleteAllSortTypes(executor, new Handler(),
-                                mSharedPreferences, mSortTypeSharedPreferences, () -> {
-                                    Toast.makeText(activity, R.string.delete_all_sort_types_success, Toast.LENGTH_SHORT).show();
-                                    EventBus.getDefault().post(new RecreateActivityEvent());
-                                }))
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (deletePostLaoutPreference != null) {
-            deletePostLaoutPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> DeleteAllPostLayouts.deleteAllPostLayouts(executor, new Handler(),
-                                mSharedPreferences, mPostLayoutSharedPreferences, () -> {
-                                    Toast.makeText(activity, R.string.delete_all_post_layouts_success, Toast.LENGTH_SHORT).show();
-                                    EventBus.getDefault().post(new RecreateActivityEvent());
-                                }))
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (deleteAllThemesPreference != null) {
-            deleteAllThemesPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> DeleteAllThemes.deleteAllThemes(executor, new Handler(),
-                                mRedditDataRoomDatabase, lightThemeSharedPreferences,
-                                        darkThemeSharedPreferences, amoledThemeSharedPreferences, () -> {
-                                    Toast.makeText(activity, R.string.delete_all_themes_success, Toast.LENGTH_SHORT).show();
-                                    EventBus.getDefault().post(new RecreateActivityEvent());
-                                }))
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (deletePostFeedScrolledPositionsPreference != null) {
-            deletePostFeedScrolledPositionsPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> {
-                            postFeedScrolledPositionSharedPreferences.edit().clear().apply();
-                            Toast.makeText(activity, R.string.delete_all_front_page_scrolled_positions_success, Toast.LENGTH_SHORT).show();
-                        })
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (deleteReadPostsPreference != null) {
-            deleteReadPostsPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> DeleteAllReadPosts.deleteAllReadPosts(executor, new Handler(),
-                                mRedditDataRoomDatabase, () -> {
-                            Toast.makeText(activity, R.string.delete_all_read_posts_success, Toast.LENGTH_SHORT).show();
-                        }))
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (deleteAllLegacySettingsPreference != null) {
-            deleteAllLegacySettingsPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> {
-                            SharedPreferences.Editor editor = mSharedPreferences.edit();
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_1_TITLE_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_2_TITLE_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_3_TITLE_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_1_POST_TYPE_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_2_POST_TYPE_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_3_POST_TYPE_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_1_NAME_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_2_NAME_LEGACY);
-                            editor.remove(SharedPreferencesUtils.MAIN_PAGE_TAB_3_NAME_LEGACY);
-                            editor.remove(SharedPreferencesUtils.NSFW_KEY_LEGACY);
-                            editor.remove(SharedPreferencesUtils.BLUR_NSFW_KEY_LEGACY);
-                            editor.remove(SharedPreferencesUtils.BLUR_SPOILER_KEY_LEGACY);
-                            editor.remove(SharedPreferencesUtils.CONFIRM_TO_EXIT_LEGACY);
-                            editor.remove(SharedPreferencesUtils.OPEN_LINK_IN_APP_LEGACY);
-
-                            SharedPreferences.Editor sortTypeEditor = mSortTypeSharedPreferences.edit();
-                            sortTypeEditor.remove(SharedPreferencesUtils.SORT_TYPE_ALL_POST_LEGACY);
-                            sortTypeEditor.remove(SharedPreferencesUtils.SORT_TIME_ALL_POST_LEGACY);
-                            sortTypeEditor.remove(SharedPreferencesUtils.SORT_TYPE_POPULAR_POST_LEGACY);
-                            sortTypeEditor.remove(SharedPreferencesUtils.SORT_TIME_POPULAR_POST_LEGACY);
-
-                            SharedPreferences.Editor postLayoutEditor = mPostLayoutSharedPreferences.edit();
-                            postLayoutEditor.remove(SharedPreferencesUtils.POST_LAYOUT_ALL_POST_LEGACY);
-                            postLayoutEditor.remove(SharedPreferencesUtils.POST_LAYOUT_POPULAR_POST_LEGACY);
-
-                            editor.apply();
-                            sortTypeEditor.apply();
-                            postLayoutEditor.apply();
-                            Toast.makeText(activity, R.string.delete_all_legacy_settings_success, Toast.LENGTH_SHORT).show();
-                        })
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (resetAllSettingsPreference != null) {
-            resetAllSettingsPreference.setOnPreferenceClickListener(preference -> {
-                new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
-                        .setTitle(R.string.are_you_sure)
-                        .setPositiveButton(R.string.yes, (dialogInterface, i)
-                                -> {
-                            boolean disableNsfwForever = mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false);
-                            mSharedPreferences.edit().clear().apply();
-                            mainActivityTabsSharedPreferences.edit().clear().apply();
-                            nsfwAndBlurringSharedPreferences.edit().clear().apply();
-
-                            if (disableNsfwForever) {
-                                mSharedPreferences.edit().putBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, true).apply();
+    /** Asks before it does something, and then does it in the background. */
+    private void confirm(String key, @StringRes int done, boolean changesScreens, Runnable action) {
+        findPreference(key).setOnPreferenceClickListener(preference -> {
+            new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
+                    .setTitle(preference.getTitle())
+                    .setMessage(R.string.are_you_sure)
+                    .setPositiveButton(R.string.yes, (dialog, which) -> {
+                        Context context = activity.getApplicationContext();
+                        executor.execute(() -> {
+                            action.run();
+                            show(context, done);
+                            if (changesScreens) {
+                                handler.post(() -> EventBus.getDefault().post(new RecreateActivityEvent()));
                             }
+                        });
+                    })
+                    .setNegativeButton(R.string.no, null)
+                    .show();
+            return true;
+        });
+    }
 
-                            Toast.makeText(activity, R.string.reset_all_settings_success, Toast.LENGTH_SHORT).show();
-                            EventBus.getDefault().post(new RecreateActivityEvent());
-                        })
-                        .setNegativeButton(R.string.no, null)
-                        .show();
-                return true;
-            });
-        }
-
-        if (backupSettingsPreference != null) {
-            backupSettingsPreference.setOnPreferenceClickListener(preference -> {
-                Intent intent = new Intent(ACTION_OPEN_DOCUMENT_TREE);
-                startActivityForResult(intent, SELECT_BACKUP_SETTINGS_DIRECTORY_REQUEST_CODE);
-                return true;
-            });
-        }
-
-        if (restoreSettingsPreference != null) {
-            restoreSettingsPreference.setOnPreferenceClickListener(preference -> {
-                Intent chooseFile = new Intent(Intent.ACTION_GET_CONTENT);
-                chooseFile.setType("application/zip");
-                chooseFile = Intent.createChooser(chooseFile, "Choose a backup file");
-                startActivityForResult(chooseFile, SELECT_RESTORE_SETTINGS_DIRECTORY_REQUEST_CODE);
-                return true;
-            });
+    private static void clear(SharedPreferences... files) {
+        for (SharedPreferences file : files) {
+            file.edit().clear().apply();
         }
     }
 
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-        if (resultCode == RESULT_OK) {
-            if (requestCode == SELECT_BACKUP_SETTINGS_DIRECTORY_REQUEST_CODE) {
-                Uri uri = data.getData();
-                BackupSettings.backupSettings(activity, executor, new Handler(), activity.getContentResolver(), uri,
-                        mRedditDataRoomDatabase, mSharedPreferences, lightThemeSharedPreferences, darkThemeSharedPreferences,
-                        amoledThemeSharedPreferences, mSortTypeSharedPreferences, mPostLayoutSharedPreferences,
-                        postFeedScrolledPositionSharedPreferences, mainActivityTabsSharedPreferences,
-                        nsfwAndBlurringSharedPreferences, bottomAppBarSharedPreferences, postHistorySharedPreferences,
-                        new BackupSettings.BackupSettingsListener() {
-                            @Override
-                            public void success() {
-                                Toast.makeText(activity, R.string.backup_settings_success, Toast.LENGTH_LONG).show();
-                            }
-
-                            @Override
-                            public void failed(String errorMessage) {
-                                Toast.makeText(activity, errorMessage, Toast.LENGTH_LONG).show();
-                            }
-                        });
-            } else if (requestCode == SELECT_RESTORE_SETTINGS_DIRECTORY_REQUEST_CODE) {
-                Uri uri = data.getData();
-                RestoreSettings.restoreSettings(activity, executor, new Handler(), activity.getContentResolver(), uri,
-                        mRedditDataRoomDatabase, mSharedPreferences, lightThemeSharedPreferences, darkThemeSharedPreferences,
-                        amoledThemeSharedPreferences, mSortTypeSharedPreferences, mPostLayoutSharedPreferences,
-                        postFeedScrolledPositionSharedPreferences, mainActivityTabsSharedPreferences,
-                        nsfwAndBlurringSharedPreferences, bottomAppBarSharedPreferences, postHistorySharedPreferences,
-                        new RestoreSettings.RestoreSettingsListener() {
-                            @Override
-                            public void success() {
-                                Toast.makeText(activity, R.string.restore_settings_success, Toast.LENGTH_LONG).show();
-                            }
-
-                            @Override
-                            public void failed(String errorMessage) {
-                                Toast.makeText(activity, errorMessage, Toast.LENGTH_LONG).show();
-                            }
-                        });
+    private void backUp(Uri folder) {
+        Context context = activity.getApplicationContext();
+        executor.execute(() -> {
+            try {
+                new SettingsBackup(context, database).save(folder);
+                show(context, R.string.backup_settings_success);
+            } catch (IOException e) {
+                e.printStackTrace();
+                show(context, R.string.create_zip_in_destination_directory_failed);
             }
-        }
+        });
+    }
+
+    private void restore(Uri file) {
+        Context context = activity.getApplicationContext();
+        executor.execute(() -> {
+            try {
+                show(context, new SettingsBackup(context, database).restore(file) ? R.string.restore_settings_success
+                        : R.string.restore_settings_partially_failed);
+            } catch (IOException e) {
+                e.printStackTrace();
+                show(context, R.string.restore_settings_failed_file_corrupted);
+            }
+        });
+    }
+
+    private void show(Context context, @StringRes int message) {
+        handler.post(() -> Toast.makeText(context, message, Toast.LENGTH_LONG).show());
     }
 }

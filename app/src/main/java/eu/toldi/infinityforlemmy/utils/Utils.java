@@ -60,7 +60,6 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import io.noties.markwon.core.spans.CustomTypefaceSpan;
-import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 
 public final class Utils {
     public static final int NETWORK_TYPE_OTHER = -1;
@@ -327,7 +326,7 @@ public final class Utils {
 
     /** Shows the round icon of a community or a person, or the default icon if there is none. */
     public static void showIcon(ImageView view, @Nullable String url) {
-        RequestOptions round = RequestOptions.bitmapTransform(new RoundedCornersTransformation(72, 0));
+        RequestOptions round = RequestOptions.circleCropTransform();
         RequestBuilder<Drawable> defaultIcon = Glide.with(view).load(R.drawable.subreddit_default_icon).apply(round);
         if (url == null || url.isEmpty()) {
             defaultIcon.into(view);
@@ -336,14 +335,8 @@ public final class Utils {
         }
     }
 
-    public static void displaySortTypeInToolbar(SortType sortType, Toolbar toolbar) {
-        if (sortType != null) {
-            if (sortType.getTime() != null) {
-                toolbar.setSubtitle(sortType.getType().fullName + ": " + sortType.getTime().fullName);
-            } else {
-                toolbar.setSubtitle(sortType.getType().fullName);
-            }
-        }
+    public static void displaySortTypeInToolbar(@Nullable SortType sortType, Toolbar toolbar) {
+        toolbar.setSubtitle(sortType == null ? null : sortType.getType().describe(toolbar.getContext()));
     }
 
     public static void showKeyboard(Context context, Handler handler, View view) {

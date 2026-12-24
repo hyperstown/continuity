@@ -106,7 +106,7 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.MultiredditSelectionActivity"
+            android:name=".activities.GroupSelectionActivity"
             android:label="@string/multireddit_selection_activity_label"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
@@ -181,15 +181,11 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Draggable" />
         <activity
-            android:name=".activities.SelectedSubredditsAndUsersActivity"
-            android:label="@string/selected_subeddits_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
-        <activity
-            android:name=".activities.EditMultiRedditActivity"
+            android:name=".activities.EditGroupActivity"
             android:label="@string/edit_multi_reddit_activity_label"
             android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.CustomThemePreviewActivity"
             android:label="@string/theme_preview_activity_label"
@@ -206,23 +202,16 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.SubredditMultiselectionActivity"
+            android:name=".activities.CommunityPickerActivity"
             android:label="@string/community_multiselection_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.NoActionBar" />
-        <activity
-            android:name=".activities.CreateMultiRedditActivity"
-            android:label="@string/create_multi_reddit_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activities.ViewMultiRedditDetailActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity
-            android:name=".activities.AccountSavedThingActivity"
-            android:label="@string/account_saved_thing_activity_label"
+            android:name=".activities.GroupActivity"
+            android:parentActivityName=".activities.MainActivity"
+            android:theme="@style/AppTheme.Slidable" />
+        <activity
+            android:name=".activities.AccountListActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity
@@ -263,10 +252,6 @@
         <activity
             android:name=".activities.InboxActivity"
             android:label="@string/view_message_activity_label"
-            android:parentActivityName=".activities.MainActivity"
-            android:theme="@style/AppTheme.Slidable" />
-        <activity
-            android:name=".activities.AccountPostsActivity"
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity

@@ -22,18 +22,6 @@
         app:title="@string/settings_delete_all_themes_in_database_title" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        app:key="delete_front_page_scrolled_positions_in_database"
-        app:title="@string/settings_delete_front_page_scrolled_positions_in_database_title" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        app:key="delete_read_posts_in_database"
-        app:title="@string/settings_delete_read_posts_in_database_title" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
-        app:key="delete_all_legacy_settings"
-        app:title="@string/settings_delete_all_legacy_settings_title" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:key="reset_all_settings"
         app:title="@string/settings_reset_all_settings_title" />
 

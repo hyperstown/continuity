@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.post;
 
-import android.graphics.Bitmap;
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -16,7 +15,6 @@ import eu.toldi.infinityforlemmy.user.BasicUserInfo;
  */
 
 public class Post implements Parcelable {
-    public static final int NSFW_TYPE = -1;
     public static final int TEXT_TYPE = 0;
     public static final int IMAGE_TYPE = 1;
     public static final int LINK_TYPE = 2;
@@ -35,15 +33,15 @@ public class Post implements Parcelable {
             return new Post[size];
         }
     };
-    private int id;
-    private BasicCommunityInfo communityInfo;
-    private BasicUserInfo author;
-    private String title;
-    private String altText;
-    private String selfText;
+    private final int id;
+    private final BasicCommunityInfo communityInfo;
+    private final BasicUserInfo author;
+    String title;
+    String altText;
+    String selfText;
     private String selfTextPlain;
     private String selfTextPlainTrimmed;
-    private String url;
+    String url;
     private String videoUrl;
     private String videoDownloadUrl;
     private String redgifsId;
@@ -52,95 +50,42 @@ public class Post implements Parcelable {
     private boolean isRedgifs;
     private boolean isStreamable;
     private boolean loadVideoSuccess;
-    private String permalink;
-    private long postTimeMillis;
-
-    private int downvotes;
-
-    private int upvotes;
-    private int postType;
-    private int voteType;
-    private int nComments;
-    private int upvoteRatio;
-    private boolean hidden;
-    private boolean nsfw;
-    private boolean featuredInCommunity;
-
-    private boolean featuredOnInstance;
-    private boolean archived;
-    private boolean locked;
-    private boolean saved;
-    private boolean isCrosspost;
+    String permalink;
+    long postTimeMillis;
+    /** When the author last changed the post, 0 if never. */
+    long editedTimeMillis;
+    /** The votes of others: the own vote is only in voteType. */
+    int downvotes;
+    int upvotes;
+    int postType;
+    int voteType;
+    int nComments;
+    int upvoteRatio;
+    boolean hidden;
+    /** Whether the post itself is marked as NSFW. */
+    boolean nsfw;
+    /** Whether everything in the community counts as NSFW. */
+    boolean communityNsfw;
+    boolean featuredInCommunity;
+    boolean featuredOnInstance;
+    boolean locked;
+    boolean saved;
     private boolean isRead;
-
-    private boolean deleted;
-    private boolean moderator;
-    private boolean admin;
-    private String crosspostParentId;
-    private String suggestedSort;
+    boolean deleted;
+    /** Whether a moderator or administrator removed the post. */
+    boolean removed;
+    boolean moderator;
+    boolean admin;
+    boolean authorBot;
+    /** Whether the author is banned from the community or the whole instance. */
+    boolean authorBanned;
     private ArrayList<Preview> previews = new ArrayList<>();
     private ArrayList<Gallery> gallery = new ArrayList<>();
 
-    public Post(int id, BasicCommunityInfo communityInfo,
-                BasicUserInfo userInfo, long postTimeMillis,
-                String title, String permalink, int downvotes, int upvotes, int postType, int voteType, int nComments,
-                int upvoteRatio,
-                boolean nsfw, boolean locked, boolean saved, boolean deleted,
-                boolean moderator, boolean admin, String suggestedSort) {
-        this.id = id;
-        this.communityInfo = communityInfo;
-        this.author = userInfo;
-        this.postTimeMillis = postTimeMillis;
-        this.title = title;
-        this.permalink = permalink;
-        this.upvotes = upvotes;
-        this.downvotes = downvotes;
-        this.postType = postType;
-        this.voteType = voteType;
-        this.nComments = nComments;
-        this.upvoteRatio = upvoteRatio;
-        this.hidden = hidden;
-        this.nsfw = nsfw;
-        this.archived = archived;
-        this.deleted = deleted;
-        this.locked = locked;
-        this.saved = saved;
-        this.isCrosspost = isCrosspost;
-        this.moderator = moderator;
-        this.admin = admin;
-        this.suggestedSort = suggestedSort;
-        isRead = false;
-    }
-
-    public Post(int id, BasicCommunityInfo communityInfo,
-                BasicUserInfo author, long postTimeMillis, String title,
-                String url, String permalink, int downvotes, int upvotes, int postType, int voteType, int nComments,
-                int upvoteRatio,
-                boolean nsfw, boolean locked, boolean saved, boolean deleted, boolean moderator, boolean admin, String suggestedSort) {
+    Post(int id, BasicCommunityInfo communityInfo, BasicUserInfo author) {
         this.id = id;
         this.communityInfo = communityInfo;
         this.author = author;
-        this.postTimeMillis = postTimeMillis;
-        this.title = title;
-        this.url = url;
-        this.permalink = permalink;
-        this.downvotes = downvotes;
-        this.upvotes = upvotes;
-        this.postType = postType;
-        this.voteType = voteType;
-        this.nComments = nComments;
-        this.upvoteRatio = upvoteRatio;
-        this.hidden = hidden;
-        this.nsfw = nsfw;
-        this.archived = archived;
-        this.locked = locked;
-        this.saved = saved;
-        this.deleted = deleted;
-        this.isCrosspost = isCrosspost;
-        this.moderator = moderator;
-        this.admin = admin;
-        this.suggestedSort = suggestedSort;
-        isRead = false;
     }
 
     protected Post(Parcel in) {
@@ -148,6 +93,7 @@ public class Post implements Parcelable {
         communityInfo = in.readParcelable(BasicCommunityInfo.class.getClassLoader());
         author = in.readParcelable(BasicUserInfo.class.getClassLoader());
         postTimeMillis = in.readLong();
+        editedTimeMillis = in.readLong();
         title = in.readString();
         altText = in.readString();
         selfText = in.readString();
@@ -171,27 +117,24 @@ public class Post implements Parcelable {
         upvoteRatio = in.readInt();
         hidden = in.readByte() != 0;
         nsfw = in.readByte() != 0;
+        communityNsfw = in.readByte() != 0;
         featuredInCommunity = in.readByte() != 0;
-        archived = in.readByte() != 0;
+        featuredOnInstance = in.readByte() != 0;
         locked = in.readByte() != 0;
         saved = in.readByte() != 0;
         deleted = in.readByte() != 0;
-        isCrosspost = in.readByte() != 0;
+        removed = in.readByte() != 0;
         isRead = in.readByte() != 0;
-        crosspostParentId = in.readString();
         moderator = in.readByte() != 0;
         admin = in.readByte() != 0;
-        suggestedSort = in.readString();
+        authorBot = in.readByte() != 0;
+        authorBanned = in.readByte() != 0;
         in.readTypedList(previews, Preview.CREATOR);
         in.readTypedList(gallery, Gallery.CREATOR);
     }
 
     public int getId() {
         return id;
-    }
-
-    public String getFullName() {
-        return communityInfo.getQualifiedName();
     }
 
     public String getSubredditName() {
@@ -206,17 +149,8 @@ public class Post implements Parcelable {
         return communityInfo.getIcon();
     }
 
-
     public String getAuthor() {
         return author.getDisplayName();
-    }
-
-    public boolean isAuthorDeleted() {
-        return author != null && author.equals("[deleted]");
-    }
-
-    public void setAuthor(String author) {
-
     }
 
     public String getAuthorNamePrefixed() {
@@ -225,10 +159,6 @@ public class Post implements Parcelable {
 
     public String getAuthorIconUrl() {
         return (author.getAvatar() == null) ? "" : author.getAvatar();
-    }
-
-    public void setAuthorIconUrl(String authorIconUrl) {
-
     }
 
     public long getPostTimeMillis() {
@@ -375,12 +305,8 @@ public class Post implements Parcelable {
         return admin;
     }
 
-    public String getSuggestedSort() {
-        return suggestedSort;
-    }
-
     public int getScore() {
-        return upvotes- downvotes;
+        return upvotes - downvotes;
     }
 
     public int getPostType() {
@@ -423,8 +349,29 @@ public class Post implements Parcelable {
         this.hidden = hidden;
     }
 
+    /** Whether to treat the post as NSFW, for its own sake or for its community's. */
     public boolean isNSFW() {
+        return nsfw || communityNsfw;
+    }
+
+    public boolean isMarkedAsNSFW() {
         return nsfw;
+    }
+
+    public long getEditedTimeMillis() {
+        return editedTimeMillis;
+    }
+
+    public boolean isAuthorBot() {
+        return authorBot;
+    }
+
+    public boolean isAuthorBanned() {
+        return authorBanned;
+    }
+
+    public boolean isRemoved() {
+        return removed;
     }
 
     public void setNSFW(boolean nsfw) {
@@ -452,10 +399,6 @@ public class Post implements Parcelable {
         this.featuredOnInstance = featuredOnInstance;
     }
 
-    public boolean isArchived() {
-        return archived;
-    }
-
     public boolean isLocked() {
         return locked;
     }
@@ -468,10 +411,6 @@ public class Post implements Parcelable {
         this.saved = saved;
     }
 
-    public boolean isCrosspost() {
-        return isCrosspost;
-    }
-
     public void markAsRead() {
         isRead = true;
     }
@@ -480,12 +419,59 @@ public class Post implements Parcelable {
         return isRead;
     }
 
-    public String getCrosspostParentId() {
-        return crosspostParentId;
+    /** Takes over what another screen loaded or changed since. A post that was read stays read. */
+    public void update(Post newer) {
+        title = newer.title;
+        altText = newer.altText;
+        selfText = newer.selfText;
+        selfTextPlain = newer.selfTextPlain;
+        selfTextPlainTrimmed = newer.selfTextPlainTrimmed;
+        url = newer.url;
+        videoUrl = newer.videoUrl;
+        videoDownloadUrl = newer.videoDownloadUrl;
+        redgifsId = newer.redgifsId;
+        streamableShortCode = newer.streamableShortCode;
+        isImgur = newer.isImgur;
+        isRedgifs = newer.isRedgifs;
+        isStreamable = newer.isStreamable;
+        loadVideoSuccess = newer.loadVideoSuccess;
+        editedTimeMillis = newer.editedTimeMillis;
+        downvotes = newer.downvotes;
+        upvotes = newer.upvotes;
+        postType = newer.postType;
+        voteType = newer.voteType;
+        nComments = newer.nComments;
+        upvoteRatio = newer.upvoteRatio;
+        hidden = newer.hidden;
+        nsfw = newer.nsfw;
+        communityNsfw = newer.communityNsfw;
+        featuredInCommunity = newer.featuredInCommunity;
+        featuredOnInstance = newer.featuredOnInstance;
+        locked = newer.locked;
+        saved = newer.saved;
+        isRead |= newer.isRead;
+        deleted = newer.deleted;
+        removed = newer.removed;
+        authorBanned = newer.authorBanned;
+        previews = newer.previews;
+        gallery = newer.gallery;
     }
 
-    public void setCrosspostParentId(String crosspostParentId) {
-        this.crosspostParentId = crosspostParentId;
+    // TODO: Lemmy has none of these. They go with the old code of the rows.
+
+    public boolean isArchived() {
+        return false;
+    }
+
+    public boolean isCrosspost() {
+        return false;
+    }
+
+    public boolean isAuthorDeleted() {
+        return false;
+    }
+
+    public void setAuthorIconUrl(String url) {
     }
 
     public ArrayList<Preview> getPreviews() {
@@ -522,6 +508,7 @@ public class Post implements Parcelable {
         parcel.writeParcelable(communityInfo, i);
         parcel.writeParcelable(author, i);
         parcel.writeLong(postTimeMillis);
+        parcel.writeLong(editedTimeMillis);
         parcel.writeString(title);
         parcel.writeString(altText);
         parcel.writeString(selfText);
@@ -545,17 +532,18 @@ public class Post implements Parcelable {
         parcel.writeInt(upvoteRatio);
         parcel.writeByte((byte) (hidden ? 1 : 0));
         parcel.writeByte((byte) (nsfw ? 1 : 0));
+        parcel.writeByte((byte) (communityNsfw ? 1 : 0));
         parcel.writeByte((byte) (featuredInCommunity ? 1 : 0));
-        parcel.writeByte((byte) (archived ? 1 : 0));
+        parcel.writeByte((byte) (featuredOnInstance ? 1 : 0));
         parcel.writeByte((byte) (locked ? 1 : 0));
         parcel.writeByte((byte) (saved ? 1 : 0));
         parcel.writeByte((byte) (deleted ? 1 : 0));
-        parcel.writeByte((byte) (isCrosspost ? 1 : 0));
+        parcel.writeByte((byte) (removed ? 1 : 0));
         parcel.writeByte((byte) (isRead ? 1 : 0));
-        parcel.writeString(crosspostParentId);
         parcel.writeByte((byte) (moderator ? 1 : 0));
         parcel.writeByte((byte) (admin ? 1 : 0));
-        parcel.writeString(suggestedSort);
+        parcel.writeByte((byte) (authorBot ? 1 : 0));
+        parcel.writeByte((byte) (authorBanned ? 1 : 0));
         parcel.writeTypedList(previews);
         parcel.writeTypedList(gallery);
     }
@@ -657,8 +645,6 @@ public class Post implements Parcelable {
         private String previewCaption;
         private String previewCaptionUrl;
 
-        private Bitmap previewBitmap;
-
         public Preview(String previewUrl, int previewWidth, int previewHeight, String previewCaption, String previewCaptionUrl) {
             this.previewUrl = previewUrl;
             this.previewWidth = previewWidth;
@@ -673,7 +659,6 @@ public class Post implements Parcelable {
             previewHeight = in.readInt();
             previewCaption = in.readString();
             previewCaptionUrl = in.readString();
-            previewBitmap = in.readParcelable(Bitmap.class.getClassLoader());
         }
 
         public static final Creator<Preview> CREATOR = new Creator<Preview>() {
@@ -731,14 +716,6 @@ public class Post implements Parcelable {
             return 0;
         }
 
-        public Bitmap getPreviewBitmap() {
-            return previewBitmap;
-        }
-
-        public void setPreviewBitmap(Bitmap previewBitmap) {
-            this.previewBitmap = previewBitmap;
-        }
-
         @Override
         public void writeToParcel(Parcel parcel, int i) {
             parcel.writeString(previewUrl);
@@ -746,7 +723,6 @@ public class Post implements Parcelable {
             parcel.writeInt(previewHeight);
             parcel.writeString(previewCaption);
             parcel.writeString(previewCaptionUrl);
-            parcel.writeParcelable(previewBitmap, i);
         }
     }
 }

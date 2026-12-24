@@ -21,16 +21,17 @@ import javax.inject.Named;
 
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
 import eu.toldi.infinityforlemmy.AppComponent;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.NetworkState;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
+import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.databinding.FragmentListingBinding;
@@ -38,7 +39,7 @@ import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 /** A screen with a list that the instance hands out page by page: comments, communities, people or replies. */
-public abstract class ListingFragment<T> extends Fragment implements FragmentCommunicator {
+public abstract class ListingFragment<T> extends Fragment implements ListPage, SortTypeSelectionCallback {
     @Inject
     @Named("no_oauth")
     RetrofitHolder retrofit;
@@ -82,6 +83,10 @@ public abstract class ListingFragment<T> extends Fragment implements FragmentCom
 
     SortType.Type getDefaultSortType() {
         return SortType.Type.NEW;
+    }
+
+    SortTypeBottomSheetFragment.Choice getSortTypeChoice() {
+        return SortTypeBottomSheetFragment.Choice.FEED;
     }
 
     @Override
@@ -141,10 +146,14 @@ public abstract class ListingFragment<T> extends Fragment implements FragmentCom
             }
         });
         model.getPaginationState().observe(getViewLifecycleOwner(), adapter::setState);
+        showSortTypeInToolbar();
+        return binding.getRoot();
+    }
+
+    private void showSortTypeInToolbar() {
         if (activity instanceof ActivityToolbarInterface) {
             ((ActivityToolbarInterface) activity).displaySortType();
         }
-        return binding.getRoot();
     }
 
     private void showInitialLoadingState(NetworkState state) {
@@ -182,23 +191,27 @@ public abstract class ListingFragment<T> extends Fragment implements FragmentCom
     }
 
     @Nullable
+    @Override
     public SortType getSortType() {
-        return model == null ? null : model.getSortType();
-    }
-
-    public void changeSortType(SortType sortType) {
-        if (model == null) {
-            return;
-        }
-        if (getSortTypeKey() != null) {
-            sortTypes.edit().putString(getSortTypeKey(), sortType.getType().value).apply();
-        }
-        adapter.submitList(null);
-        model.changeSortType(sortType);
+        return model == null || getSortTypeKey() == null ? null : model.getSortType();
     }
 
     @Override
-    public void applyTheme() {
+    public void chooseSortType() {
+        if (getSortType() != null) {
+            SortTypeBottomSheetFragment.show(this, getSortTypeChoice(), getSortType().getType());
+        }
+    }
+
+    @Override
+    public void sortTypeSelected(SortType sortType) {
+        sortTypes.edit().putString(getSortTypeKey(), sortType.getType().value).apply();
+        adapter.submitList(null);
+        model.changeSortType(sortType);
+        showSortTypeInToolbar();
+    }
+
+    private void applyTheme() {
         binding.swipeRefreshLayoutListingFragment.setProgressBackgroundColorSchemeColor(theme.getCircularProgressBarBackground());
         binding.swipeRefreshLayoutListingFragment.setColorSchemeColors(theme.getColorAccent());
         binding.infoTextViewListingFragment.setTextColor(theme.getSecondaryTextColor());
@@ -207,6 +220,7 @@ public abstract class ListingFragment<T> extends Fragment implements FragmentCom
         }
     }
 
+    @Override
     public void goBackToTop() {
         if (layoutManager != null) {
             layoutManager.scrollToPositionWithOffset(0, 0);

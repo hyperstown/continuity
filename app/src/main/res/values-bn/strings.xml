@@ -10,7 +10,6 @@
     <string name="edit_post_activity_label">পোস্ট সম্পাদনা করুন</string>
     <string name="edit_comment_activity_label">মন্তব্য সম্পাদনা করুন</string>
     <string name="view_message_activity_label">ইনবক্স</string>
-    <string name="account_saved_thing_activity_label">সংরক্ষণ</string>
     <string name="post_text_activity_label">লিখিত পোস্ট</string>
     <string name="search_community_activity_label">কম্যুনিটিসমূহ</string>
     <string name="settings_activity_label">পছন্দসমূহ</string>
@@ -26,6 +25,5 @@
     <string name="view_reddit_gallery_activity_image_label">ছবি %1$d/%2$d</string>
     <string name="view_reddit_gallery_activity_gif_label">গিফ %1$d/%2$d</string>
     <string name="customize_theme_activity_create_theme_label">সজ্জা তৈরী করুন</string>
-    <string name="selected_subeddits_activity_label">বেছে নেওয়া কম্যুনিটিসমূহ</string>
     <string name="view_reddit_gallery_activity_video_label">ভিডিও %1$d/%2$d</string>
 </resources>

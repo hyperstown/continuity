@@ -1,17 +1,10 @@
 package eu.toldi.infinityforlemmy.fragments;
 
-import static eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo.INDEX_UNSET;
-import static eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo.TIME_UNSET;
-
 import android.content.Context;
-import android.content.Intent;
 import android.content.SharedPreferences;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.Rect;
 import android.os.Bundle;
-import android.os.CountDownTimer;
-import android.os.Handler;
+import android.os.Parcelable;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -19,39 +12,27 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.DimenRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.paging.CombinedLoadStates;
-import androidx.paging.ItemSnapshotList;
 import androidx.paging.LoadState;
-import androidx.recyclerview.widget.LinearSmoothScroller;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import androidx.transition.AutoTransition;
 import androidx.transition.TransitionManager;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.RequestManager;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.util.List;
 import java.util.Random;
 import java.util.concurrent.Executor;
 
@@ -59,998 +40,229 @@ import javax.inject.Inject;
 import javax.inject.Named;
 import javax.inject.Provider;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
-import eu.toldi.infinityforlemmy.FetchPostFilterReadPostsAndConcatenatedSubredditNames;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
-import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.activities.AccountPostsActivity;
-import eu.toldi.infinityforlemmy.activities.AccountSavedThingActivity;
+import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.activities.FeedActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
-import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.Paging3LoadingStateAdapter;
 import eu.toldi.infinityforlemmy.adapters.PostRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.apis.StreamableAPI;
-import eu.toldi.infinityforlemmy.asynctasks.LoadSubredditIcon;
-import eu.toldi.infinityforlemmy.asynctasks.LoadUserData;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.FABMoreOptionsBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.FeedActionsBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.PostLayoutBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.CustomToroContainer;
+import eu.toldi.infinityforlemmy.customviews.LazyMode;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
-import eu.toldi.infinityforlemmy.events.ChangeAutoplayNsfwVideosEvent;
-import eu.toldi.infinityforlemmy.events.ChangeCompactLayoutToolbarHiddenByDefaultEvent;
-import eu.toldi.infinityforlemmy.events.ChangeDataSavingModeEvent;
-import eu.toldi.infinityforlemmy.events.ChangeDefaultLinkPostLayoutEvent;
-import eu.toldi.infinityforlemmy.events.ChangeDefaultPostLayoutEvent;
-import eu.toldi.infinityforlemmy.events.ChangeDisableImagePreviewEvent;
-import eu.toldi.infinityforlemmy.events.ChangeEasierToWatchInFullScreenEvent;
-import eu.toldi.infinityforlemmy.events.ChangeEnableSwipeActionSwitchEvent;
-import eu.toldi.infinityforlemmy.events.ChangeFixedHeightPreviewInCardEvent;
-import eu.toldi.infinityforlemmy.events.ChangeHidePostFlairEvent;
-import eu.toldi.infinityforlemmy.events.ChangeHidePostTypeEvent;
-import eu.toldi.infinityforlemmy.events.ChangeHideSubredditAndUserPrefixEvent;
-import eu.toldi.infinityforlemmy.events.ChangeHideTextPostContent;
-import eu.toldi.infinityforlemmy.events.ChangeHideTheNumberOfAwardsEvent;
-import eu.toldi.infinityforlemmy.events.ChangeHideTheNumberOfCommentsEvent;
-import eu.toldi.infinityforlemmy.events.ChangeHideTheNumberOfVotesEvent;
-import eu.toldi.infinityforlemmy.events.ChangeLongPressToHideToolbarInCompactLayoutEvent;
-import eu.toldi.infinityforlemmy.events.ChangeMuteAutoplayingVideosEvent;
-import eu.toldi.infinityforlemmy.events.ChangeMuteNSFWVideoEvent;
-import eu.toldi.infinityforlemmy.events.ChangeNSFWBlurEvent;
+import eu.toldi.infinityforlemmy.databinding.FragmentPostBinding;
+import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
-import eu.toldi.infinityforlemmy.events.ChangeOnlyDisablePreviewInVideoAndGifPostsEvent;
-import eu.toldi.infinityforlemmy.events.ChangePostFeedMaxResolutionEvent;
-import eu.toldi.infinityforlemmy.events.ChangePostLayoutEvent;
-import eu.toldi.infinityforlemmy.events.ChangePullToRefreshEvent;
-import eu.toldi.infinityforlemmy.events.ChangeRememberMutingOptionInPostFeedEvent;
-import eu.toldi.infinityforlemmy.events.ChangeSavePostFeedScrolledPositionEvent;
-import eu.toldi.infinityforlemmy.events.ChangeShowAbsoluteNumberOfVotesEvent;
-import eu.toldi.infinityforlemmy.events.ChangeShowElapsedTimeEvent;
-import eu.toldi.infinityforlemmy.events.ChangeSpoilerBlurEvent;
-import eu.toldi.infinityforlemmy.events.ChangeStartAutoplayVisibleAreaOffsetEvent;
-import eu.toldi.infinityforlemmy.events.ChangeSwipeActionEvent;
-import eu.toldi.infinityforlemmy.events.ChangeSwipeActionThresholdEvent;
-import eu.toldi.infinityforlemmy.events.ChangeTimeFormatEvent;
-import eu.toldi.infinityforlemmy.events.ChangeVibrateWhenActionTriggeredEvent;
-import eu.toldi.infinityforlemmy.events.ChangeVideoAutoplayEvent;
-import eu.toldi.infinityforlemmy.events.ChangeVoteButtonsPositionEvent;
-import eu.toldi.infinityforlemmy.events.NeedForPostListFromPostFragmentEvent;
+import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
 import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostList;
 import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
-import eu.toldi.infinityforlemmy.events.ProvidePostListToViewPostDetailActivityEvent;
-import eu.toldi.infinityforlemmy.events.ShowDividerInCompactLayoutPreferenceEvent;
-import eu.toldi.infinityforlemmy.events.ShowThumbnailOnTheRightInCompactLayoutEvent;
+import eu.toldi.infinityforlemmy.navigation.NavigationSettings;
+import eu.toldi.infinityforlemmy.post.FeedLoaders;
+import eu.toldi.infinityforlemmy.post.FilteredOut;
 import eu.toldi.infinityforlemmy.post.HidePost;
-import eu.toldi.infinityforlemmy.apis.LoadFailure;
+import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
-import eu.toldi.infinityforlemmy.post.PostPagingSource;
+import eu.toldi.infinityforlemmy.post.PostFeed;
+import eu.toldi.infinityforlemmy.post.PostListSettings;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
-import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
-import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
 import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
 import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
 import eu.toldi.infinityforlemmy.videoautoplay.media.VolumeInfo;
-import retrofit2.Retrofit;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
-import kotlin.jvm.functions.Function1;
 import kotlin.Unit;
+import retrofit2.Retrofit;
 
-/**
- * A simple {@link Fragment} subclass.
- */
-public class PostFragment extends Fragment implements FragmentCommunicator {
+/** The posts of a feed. */
+public class PostFragment extends Fragment
+        implements ListPage, SortTypeSelectionCallback, PostLayoutBottomSheetFragment.Listener {
 
-    public static final String EXTRA_NAME = "EN";
-    public static final String EXTRA_USER_NAME = "EUN";
-    public static final String EXTRA_USER_WHERE = "EUW";
-    public static final String EXTRA_QUERY = "EQ";
-    /** In a search: the id of the person whose posts to search. */
-    public static final String EXTRA_CREATOR_ID = "ECI";
-    public static final String EXTRA_POST_TYPE = "EPT";
-    public static final String EXTRA_FILTER = "EF";
-    public static final String EXTRA_ACCESS_TOKEN = "EAT";
-    public static final String EXTRA_ACCOUNT_NAME = "EAN";
-    public static final String EXTRA_DISABLE_READ_POSTS = "EDRP";
+    public interface LoadIconListener {
+        void loadIconSuccess(String name, @Nullable String iconUrl);
+    }
 
-    private static final String IS_IN_LAZY_MODE_STATE = "IILMS";
-    private static final String RECYCLER_VIEW_POSITION_STATE = "RVPS";
-    private static final String READ_POST_LIST_STATE = "RPLS";
-    private static final String POST_FILTER_STATE = "PFS";
-    private static final String CONCATENATED_SUBREDDIT_NAMES_STATE = "CSNS";
-    private static final String POST_FRAGMENT_ID_STATE = "PFIS";
+    private static final String EXTRA_FEED = "EFE";
+    private static final String EXTRA_FILTER = "EFI";
 
-    @BindView(R.id.swipe_refresh_layout_post_fragment)
-    SwipeRefreshLayout mSwipeRefreshLayout;
-    @BindView(R.id.recycler_view_post_fragment)
-    CustomToroContainer mPostRecyclerView;
-    @BindView(R.id.fetch_post_info_linear_layout_post_fragment)
-    LinearLayout mFetchPostInfoLinearLayout;
-    @BindView(R.id.fetch_post_info_image_view_post_fragment)
-    ImageView mFetchPostInfoImageView;
-    @BindView(R.id.fetch_post_info_text_view_post_fragment)
-    TextView mFetchPostInfoTextView;
-    PostViewModel mPostViewModel;
+    private static final String ID_STATE = "IS";
+    private static final String SORT_TYPE_STATE = "STS";
+    private static final String FILTER_STATE = "FS";
+    private static final String LAZY_MODE_STATE = "LMS";
+    private static final String COLUMNS_STATE = "CS";
+    private static final String POSITION_STATE = "PS";
+
     @Inject
     @Named("no_oauth")
-    RetrofitHolder mRetrofit;
-    @Inject
-    @Named("oauth")
-    Retrofit mOauthRetrofit;
+    RetrofitHolder retrofit;
     @Inject
     @Named("redgifs")
-    Retrofit mRedgifsRetrofit;
+    Retrofit redgifsRetrofit;
     @Inject
-    Provider<StreamableAPI> mStreamableApiProvider;
-    @Inject
-    RedditDataRoomDatabase mRedditDataRoomDatabase;
+    Provider<StreamableAPI> streamableApiProvider;
     @Inject
     @Named("default")
-    SharedPreferences mSharedPreferences;
+    SharedPreferences settings;
     @Inject
     @Named("current_account")
-    SharedPreferences mCurrentAccountSharedPreferences;
+    SharedPreferences currentAccount;
     @Inject
     @Named("sort_type")
-    SharedPreferences mSortTypeSharedPreferences;
+    SharedPreferences sortTypes;
     @Inject
     @Named("post_layout")
-    SharedPreferences mPostLayoutSharedPreferences;
+    SharedPreferences layouts;
     @Inject
     @Named("nsfw_and_spoiler")
-    SharedPreferences mNsfwAndSpoilerSharedPreferences;
+    SharedPreferences nsfwSettings;
     @Inject
     @Named("post_history")
-    SharedPreferences mPostHistorySharedPreferences;
+    SharedPreferences history;
     @Inject
-    @Named("post_feed_scrolled_position_cache")
-    SharedPreferences mPostFeedScrolledPositionSharedPreferences;
+    FeedLoaders loaders;
     @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
+    MarkPostAsRead markPostAsRead;
     @Inject
-    ExoCreator mExoCreator;
+    CustomThemeWrapper theme;
     @Inject
-    Executor mExecutor;
+    ExoCreator exoCreator;
     @Inject
-    PostEnricher postEnricher;
-    private RequestManager mGlide;
+    Executor executor;
+
     private BaseActivity activity;
-    private LinearLayoutManagerBugFixed mLinearLayoutManager;
-    private StaggeredGridLayoutManager mStaggeredGridLayoutManager;
-    private MenuItem lazyModeItem;
-    private long postFragmentId;
-    private int postType;
-    private boolean isInLazyMode = false;
-    private boolean isLazyModePaused = false;
-    private boolean hasPost = false;
-    private boolean savePostFeedScrolledPosition;
-    private boolean rememberMutingOptionInPostFeed;
-    private boolean swipeActionEnabled;
-    private PostRecyclerViewAdapter mAdapter;
-    private RecyclerView.SmoothScroller smoothScroller;
-    private Window window;
-    private Handler lazyModeHandler;
-    private LazyModeRunnable lazyModeRunnable;
-    private CountDownTimer resumeLazyModeCountDownTimer;
-    private float lazyModeInterval;
-    private String accountName;
-    private String subredditName;
-    private String username;
-    private String query;
-    private int creatorId;
-    private String where;
-    private String multiRedditPath;
-    private String concatenatedSubredditNames;
-    private int maxPosition = -1;
-    private int postLayout;
-    private SortType sortType;
-    private PostFilter postFilter;
-    private SwipeActions swipeActions;
-    private ArrayList<String> readPosts;
-    private Unbinder unbinder;
-    private Map<String, String> subredditOrUserIcons = new HashMap<>();
+    @Nullable
+    private String account;
+    @Nullable
     private String accessToken;
+    private PostFeed feed;
+    /** Tells the post screen which list it was opened from. */
+    private long id;
+    private PostViewModel model;
 
-    public PostFragment() {
-        // Required empty public constructor
+    // There as long as there is a view.
+    @Nullable
+    private FragmentPostBinding binding;
+    private CustomToroContainer list;
+    private PostRecyclerViewAdapter adapter;
+    /** The posts and the row below them that shows whether more are loading. */
+    private RecyclerView.Adapter<?> listAdapter;
+    private PostListSettings listSettings;
+    private int columns;
+    @Nullable
+    private RecyclerView.ItemDecoration columnMargins;
+    private SwipeActions swipeActions;
+    private LazyMode lazyMode;
+    @Nullable
+    private MenuItem lazyModeItem;
+    @Nullable
+    private CombinedLoadStates loadStates;
+    private boolean goToTopWhenLoaded;
+    /** Where to scroll as soon as there are posts, because the list itself only finds its place with the same columns. */
+    private int positionToRestore = RecyclerView.NO_POSITION;
+
+    public static PostFragment newInstance(PostFeed feed) {
+        return newInstance(feed, null);
+    }
+
+    /** @param filter applies besides the filters that the user saved for this feed */
+    public static PostFragment newInstance(PostFeed feed, @Nullable PostFilter filter) {
+        Bundle arguments = new Bundle();
+        arguments.putParcelable(EXTRA_FEED, feed);
+        arguments.putParcelable(EXTRA_FILTER, filter);
+        PostFragment fragment = new PostFragment();
+        fragment.setArguments(arguments);
+        return fragment;
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        if (mAdapter != null) {
-            mAdapter.setCanStartActivity(true);
-        }
-        if (isInLazyMode) {
-            resumeLazyMode(false);
-        }
-        if (mAdapter != null && mPostRecyclerView != null) {
-            mPostRecyclerView.onWindowVisibilityChanged(View.VISIBLE);
-        }
-    }
-
-    private boolean scrollPostsByCount(int count) {
-        if (mLinearLayoutManager != null) {
-            int pos = mLinearLayoutManager.findFirstVisibleItemPosition();
-            int targetPosition = pos + count;
-            mLinearLayoutManager.scrollToPositionWithOffset(targetPosition, 0);
-            return true;
-        } else {
-            return false;
-        }
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        activity = (BaseActivity) context;
     }
 
     @Override
-    public boolean handleKeyDown(int keyCode) {
-        boolean volumeKeysNavigatePosts = mSharedPreferences.getBoolean(SharedPreferencesUtils.VOLUME_KEYS_NAVIGATE_POSTS, false);
-        if (volumeKeysNavigatePosts) {
-            switch (keyCode) {
-                case KeyEvent.KEYCODE_VOLUME_UP:
-                    return scrollPostsByCount(-1);
-                case KeyEvent.KEYCODE_VOLUME_DOWN:
-                    return scrollPostsByCount(1);
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        View rootView = inflater.inflate(R.layout.fragment_post, container, false);
-
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         ((Infinity) activity.getApplication()).getAppComponent().inject(this);
-
-        unbinder = ButterKnife.bind(this, rootView);
-
         setHasOptionsMenu(true);
+        account = currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        accessToken = currentAccount.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
 
-        EventBus.getDefault().register(this);
-
-        applyTheme();
-
-        mPostRecyclerView.addOnWindowFocusChangedListener(this::onWindowFocusChanged);
-
-        lazyModeHandler = new Handler();
-
-        lazyModeInterval = Float.parseFloat(mSharedPreferences.getString(SharedPreferencesUtils.LAZY_MODE_INTERVAL_KEY, "2.5"));
-
-        smoothScroller = new LinearSmoothScroller(activity) {
-            @Override
-            protected int getVerticalSnapPreference() {
-                return LinearSmoothScroller.SNAP_TO_START;
-            }
-        };
-
-        window = activity.getWindow();
-
-        Resources resources = getResources();
-
-        if ((activity != null && activity.isImmersiveInterfaceRespectForcedEdgeToEdge())) {
-            ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, activity.isForcedImmersiveInterface());
-                    mPostRecyclerView.setPadding(0, 0, 0, allInsets.bottom);
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
-
-        mGlide = Glide.with(activity);
-
-        lazyModeRunnable = new LazyModeRunnable() {
-
-            @Override
-            public void run() {
-                if (isInLazyMode && !isLazyModePaused && mAdapter != null) {
-                    int nPosts = mAdapter.getItemCount();
-                    if (getCurrentPosition() == -1) {
-                        if (mLinearLayoutManager != null) {
-                            setCurrentPosition(mLinearLayoutManager.findFirstVisibleItemPosition());
-                        } else {
-                            int[] into = new int[mStaggeredGridLayoutManager.getSpanCount()];
-                            setCurrentPosition(mStaggeredGridLayoutManager.findFirstVisibleItemPositions(into)[into.length - 1]);
-                        }
-                    }
-
-                    if (getCurrentPosition() != RecyclerView.NO_POSITION && nPosts > getCurrentPosition()) {
-                        incrementCurrentPosition();
-                        smoothScroller.setTargetPosition(getCurrentPosition());
-                        if (mLinearLayoutManager != null) {
-                            mLinearLayoutManager.startSmoothScroll(smoothScroller);
-                        } else {
-                            mStaggeredGridLayoutManager.startSmoothScroll(smoothScroller);
-                        }
-                    }
-                }
-                lazyModeHandler.postDelayed(this, (long) (lazyModeInterval * 1000));
-            }
-        };
-
-        resumeLazyModeCountDownTimer = new CountDownTimer((long) (lazyModeInterval * 1000), (long) (lazyModeInterval * 1000)) {
-            @Override
-            public void onTick(long l) {
-
-            }
-
-            @Override
-            public void onFinish() {
-                resumeLazyMode(true);
-            }
-        };
-
-
-        int recyclerViewPosition = 0;
-        if (savedInstanceState != null) {
-            recyclerViewPosition = savedInstanceState.getInt(RECYCLER_VIEW_POSITION_STATE);
-
-            isInLazyMode = savedInstanceState.getBoolean(IS_IN_LAZY_MODE_STATE);
-            readPosts = savedInstanceState.getStringArrayList(READ_POST_LIST_STATE);
-            postFilter = savedInstanceState.getParcelable(POST_FILTER_STATE);
-            concatenatedSubredditNames = savedInstanceState.getString(CONCATENATED_SUBREDDIT_NAMES_STATE);
-            postFragmentId = savedInstanceState.getLong(POST_FRAGMENT_ID_STATE);
+        feed = requireArguments().getParcelable(EXTRA_FEED);
+        SortType sortType = feed.readSortType(sortTypes, settings);
+        PostFilter filter = requireArguments().getParcelable(EXTRA_FILTER);
+        if (savedInstanceState == null) {
+            id = new Random().nextLong();
         } else {
-            postFilter = getArguments().getParcelable(EXTRA_FILTER);
-            postFragmentId = System.currentTimeMillis() + new Random().nextInt(1000);
+            id = savedInstanceState.getLong(ID_STATE);
+            sortType = new SortType(SortType.Type.read(savedInstanceState.getString(SORT_TYPE_STATE), sortType.getType()));
+            filter = savedInstanceState.getParcelable(FILTER_STATE);
+        }
+        model = PostViewModel.of(this, loaders, feed, sortType, filter);
+    }
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentPostBinding.inflate(inflater, container, false);
+        list = binding.recyclerViewPostFragment;
+        lazyMode = new LazyMode(list, activity.getWindow());
+        if (savedInstanceState != null && savedInstanceState.getBoolean(LAZY_MODE_STATE)) {
+            lazyMode.start(readLazyModeInterval());
         }
 
-        mPostRecyclerView.setOnTouchListener((view, motionEvent) -> {
-            if (isInLazyMode) {
-                pauseLazyMode(true);
+        listSettings = readListSettings();
+        adapter = new PostRecyclerViewAdapter(activity, this, executor, retrofit, redgifsRetrofit, streamableApiProvider, theme,
+                getResources().getConfiguration().locale, accessToken, feed.kind != PostFeed.Kind.COMMUNITY, listSettings,
+                exoCreator, new PostRecyclerViewAdapter.Callback() {
+            @Override
+            public void typeChipClicked(int type) {
+                PostFilter filter = PostFilter.copyOf(model.getFilter());
+                filter.allowOnlyType(type);
+                startActivity(FilteredPostsActivity.intent(activity, feed, filter));
             }
-            return false;
+
+            @Override
+            public void nsfwChipClicked() {
+                PostFilter filter = PostFilter.copyOf(model.getFilter());
+                filter.onlyNSFW = true;
+                startActivity(FilteredPostsActivity.intent(activity, feed, filter));
+            }
+
+            @Override
+            public void delayTransition() {
+                TransitionManager.beginDelayedTransition(list, new AutoTransition());
+            }
         });
+        adapter.addLoadStateListener(states -> {
+            showLoadStates(states);
+            return Unit.INSTANCE;
+        });
+        listAdapter = adapter.withLoadStateFooter(new Paging3LoadingStateAdapter(activity, theme, view -> adapter.retry()));
 
-        if (activity instanceof RecyclerViewContentScrollingInterface) {
-            mPostRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    if (dy > 0) {
-                        ((RecyclerViewContentScrollingInterface) activity).contentScrollDown();
-                    } else if (dy < 0) {
-                        ((RecyclerViewContentScrollingInterface) activity).contentScrollUp();
-                    }
-                }
-            });
+        columns = 0;
+        arrangeInColumns(listSettings.getColumns());
+        if (savedInstanceState != null && savedInstanceState.getInt(COLUMNS_STATE) != columns) {
+            positionToRestore = savedInstanceState.getInt(POSITION_STATE, RecyclerView.NO_POSITION);
         }
-
-        postType = getArguments().getInt(EXTRA_POST_TYPE);
-
-        mSwipeRefreshLayout.setEnabled(mSharedPreferences.getBoolean(SharedPreferencesUtils.PULL_TO_REFRESH, true));
-        mSwipeRefreshLayout.setOnRefreshListener(this::refresh);
-
-        accessToken = getArguments().getString(EXTRA_ACCESS_TOKEN);
-        accountName = getArguments().getString(EXTRA_ACCOUNT_NAME);
-        int defaultPostLayout = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0"));
-        savePostFeedScrolledPosition = mSharedPreferences.getBoolean(SharedPreferencesUtils.SAVE_FRONT_PAGE_SCROLLED_POSITION, false);
-        rememberMutingOptionInPostFeed = mSharedPreferences.getBoolean(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED, false);
-        Locale locale = getResources().getConfiguration().locale;
-
-        int usage;
-        String nameOfUsage;
-
-        if (postType == PostPagingSource.TYPE_SEARCH) {
-            subredditName = getArguments().getString(EXTRA_NAME);
-            query = getArguments().getString(EXTRA_QUERY);
-            creatorId = getArguments().getInt(EXTRA_CREATOR_ID);
-            if (savedInstanceState == null) {
-                postFragmentId += query.hashCode();
-            }
-
-            usage = PostFilterUsage.SEARCH_TYPE;
-            nameOfUsage = PostFilterUsage.NO_USAGE;
-
-            String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_SEARCH_POST, SortType.Type.TOP_ALL.value);
-            String sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_SEARCH_POST, sort.equalsIgnoreCase(SortType.Type.TOP.value) ? SortType.Time.ALL.name() : null);
-            SortType.Type st = SortType.Type.fromValue(sort);
-            sortType = new SortType(st == null ? SortType.Type.TOP_ALL : st,sortTime != null ? SortType.Time.valueOf(sortTime) : null);
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_SEARCH_POST, defaultPostLayout);
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, true,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
-            subredditName = getArguments().getString(EXTRA_NAME);
-            if (savedInstanceState == null) {
-                postFragmentId += subredditName.hashCode();
-            }
-
-            usage = PostFilterUsage.SUBREDDIT_TYPE;
-            nameOfUsage = subredditName;
-
-            String sort;
-            String sortTime = null;
-
-            sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_SUBREDDIT_POST_BASE + subredditName,
-                    mSharedPreferences.getString(SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TYPE, SortType.Type.HOT.name()));
-            if (sort.equalsIgnoreCase(SortType.Type.TOP.value)) {
-                sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_SUBREDDIT_POST_BASE + subredditName,
-                        mSharedPreferences.getString(SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TIME, SortType.Time.ALL.name()));
-            }
-
-            sortType = newSortType(sort, sortTime);
-
-            boolean displaySubredditName = subredditName != null && (subredditName.equals("local") || subredditName.equals("all"));
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_SUBREDDIT_POST_BASE + subredditName, defaultPostLayout);
-
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, displaySubredditName,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        } else if (postType == PostPagingSource.TYPE_MULTI_REDDIT) {
-            multiRedditPath = getArguments().getString(EXTRA_NAME);
-            if (savedInstanceState == null) {
-                postFragmentId += multiRedditPath.hashCode();
-            }
-
-            usage = PostFilterUsage.MULTIREDDIT_TYPE;
-            nameOfUsage = multiRedditPath;
-
-            String sort;
-            String sortTime = null;
-
-            sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_MULTI_REDDIT_POST_BASE + multiRedditPath,
-                    SortType.Type.NEW.name());
-            if (sort.equals(SortType.Type.TOP.name())) {
-                sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_MULTI_REDDIT_POST_BASE + multiRedditPath,
-                        SortType.Time.ALL.name());
-            }
-
-            sortType = newSortType(sort, sortTime);
-
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_MULTI_REDDIT_POST_BASE + multiRedditPath,
-                    defaultPostLayout);
-
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, true,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        } else if (postType == PostPagingSource.TYPE_USER) {
-            username = getArguments().getString(EXTRA_USER_NAME);
-            where = getArguments().getString(EXTRA_USER_WHERE);
-            if (savedInstanceState == null) {
-                postFragmentId += username.hashCode();
-            }
-
-            usage = PostFilterUsage.USER_TYPE;
-            nameOfUsage = username;
-
-            String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_USER_POST_BASE + username,
-                    mSharedPreferences.getString(SharedPreferencesUtils.USER_DEFAULT_SORT_TYPE, SortType.Type.NEW.name()));
-            String sortTime = null;
-            if (sort.equalsIgnoreCase(SortType.Type.TOP.value)) {
-                sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_USER_POST_BASE + username,
-                        mSharedPreferences.getString(SharedPreferencesUtils.USER_DEFAULT_SORT_TIME, SortType.Time.ALL.name()));
-            }
-
-            sortType = newSortType(sort, sortTime);
-
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_USER_POST_BASE + username, defaultPostLayout);
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, true,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, username);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_USER_WHERE, where);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, username);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_USER_WHERE, where);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, username);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_USER_WHERE, where);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        } else if (postType == PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE) {
-            subredditName = getArguments().getString(EXTRA_NAME);
-            usage = PostFilterUsage.HOME_TYPE;
-            nameOfUsage = PostFilterUsage.NO_USAGE;
-            subredditName = getArguments().getString(EXTRA_NAME);
-
-            String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_SUBREDDIT_POST_BASE + "-", SortType.Type.NEW.name());
-            String sortTime = null;
-            if (sort.equals(SortType.Type.TOP.name())) {
-                sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_SUBREDDIT_POST_BASE + "-", SortType.Time.ALL.name());
-            }
-            sortType = newSortType(sort, sortTime);
-
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_FRONT_PAGE_POST, defaultPostLayout);
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, true,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        } else if (postType == PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT) {
-            multiRedditPath = getArguments().getString(EXTRA_NAME);
-            if (savedInstanceState == null) {
-                postFragmentId += multiRedditPath.hashCode();
-            }
-
-            usage = PostFilterUsage.MULTIREDDIT_TYPE;
-            nameOfUsage = multiRedditPath;
-
-            String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_MULTI_REDDIT_POST_BASE + multiRedditPath, SortType.Type.HOT.name());
-            String sortTime = null;
-            if (sort.equals(SortType.Type.TOP.name())) {
-                sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_MULTI_REDDIT_POST_BASE + multiRedditPath, SortType.Time.ALL.name());
-            }
-            sortType = newSortType(sort, sortTime);
-
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_MULTI_REDDIT_POST_BASE + multiRedditPath, defaultPostLayout);
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, true,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        } else {
-            usage = PostFilterUsage.HOME_TYPE;
-            nameOfUsage = PostFilterUsage.NO_USAGE;
-            subredditName = getArguments().getString(EXTRA_NAME);
-            String sort = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TYPE_BEST_POST, SortType.Type.ACTIVE.name());
-            String sortTime = null;
-            if (sort.equals(SortType.Type.TOP.name())) {
-                sortTime = mSortTypeSharedPreferences.getString(SharedPreferencesUtils.SORT_TIME_BEST_POST, SortType.Time.ALL.name());
-            }
-            sortType = newSortType(sort, sortTime);
-            postLayout = mPostLayoutSharedPreferences.getInt(SharedPreferencesUtils.POST_LAYOUT_FRONT_PAGE_POST, defaultPostLayout);
-
-            mAdapter = new PostRecyclerViewAdapter(activity, this, mExecutor, mRetrofit,
-                    mRedgifsRetrofit, mStreamableApiProvider, mCustomThemeWrapper, locale,
-                    accessToken, accountName, postType, postLayout, true,
-                    mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostHistorySharedPreferences,
-                    mExoCreator, new PostRecyclerViewAdapter.Callback() {
-                @Override
-                public void typeChipClicked(int filter) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, filter);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void flairChipClicked(String flair) {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_CONTAIN_FLAIR, flair);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void nsfwChipClicked() {
-                    Intent intent = new Intent(activity, FilteredPostsActivity.class);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-                    intent.putExtra(FilteredPostsActivity.EXTRA_FILTER, Post.NSFW_TYPE);
-                    startActivity(intent);
-                }
-
-                @Override
-                public void currentlyBindItem(int position) {
-                    if (maxPosition < position) {
-                        maxPosition = position;
-                    }
-                }
-
-                @Override
-                public void delayTransition() {
-                    TransitionManager.beginDelayedTransition(mPostRecyclerView, new AutoTransition());
-                }
-            });
-        }
-
-        int nColumns = getNColumns(resources);
-        if (nColumns == 1) {
-            mLinearLayoutManager = new LinearLayoutManagerBugFixed(activity);
-            mPostRecyclerView.setLayoutManager(mLinearLayoutManager);
-        } else {
-            mStaggeredGridLayoutManager = new StaggeredGridLayoutManager(nColumns, StaggeredGridLayoutManager.VERTICAL);
-            mPostRecyclerView.setLayoutManager(mStaggeredGridLayoutManager);
-            StaggeredGridLayoutManagerItemOffsetDecoration itemDecoration =
-                    new StaggeredGridLayoutManagerItemOffsetDecoration(activity, R.dimen.staggeredLayoutManagerItemOffset, nColumns);
-            mPostRecyclerView.addItemDecoration(itemDecoration);
-        }
-
-        if (recyclerViewPosition > 0 && mAdapter != null) {
-            // After rotation the posts reload; scroll once they are there, or the position is lost.
-            final int restoredPosition = recyclerViewPosition;
-            mAdapter.addLoadStateListener(new Function1<CombinedLoadStates, Unit>() {
-                @Override
-                public Unit invoke(CombinedLoadStates combinedLoadStates) {
-                    if (combinedLoadStates.getRefresh() instanceof LoadState.NotLoading && mAdapter.getItemCount() > 0) {
-                        mPostRecyclerView.scrollToPosition(restoredPosition);
-                        mAdapter.removeLoadStateListener(this);
-                    }
-                    return Unit.INSTANCE;
-                }
-            });
-        }
-
-        if (activity instanceof ActivityToolbarInterface) {
-            ((ActivityToolbarInterface) activity).displaySortType();
-        }
-
-        if (accessToken != null && !accessToken.equals("")) {
-            if (mPostHistorySharedPreferences.getBoolean(accountName + SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE, false) && readPosts == null) {
-                if (getArguments().getBoolean(EXTRA_DISABLE_READ_POSTS, false)) {
-                    if (postFilter == null) {
-                        FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndReadPosts(mRedditDataRoomDatabase, mExecutor,
-                                new Handler(), null, usage, nameOfUsage, (postFilter, readPostList) -> {
-                                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                        this.postFilter = postFilter;
-                                        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(accountName + SharedPreferencesUtils.NSFW_BASE, false);
-                                        initializeAndBindPostViewModel(accessToken);
-                                    }
-                                });
-                    } else {
-                        initializeAndBindPostViewModel(accessToken);
-                    }
-                } else {
-                    FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndReadPosts(mRedditDataRoomDatabase, mExecutor,
-                            new Handler(), accountName, usage, nameOfUsage, (postFilter, readPostList) -> {
-                                if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                    if (this.postFilter == null) {
-                                        this.postFilter = postFilter;
-                                        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(accountName + SharedPreferencesUtils.NSFW_BASE, false);
-                                    }
-                                    this.readPosts = readPostList;
-                                    initializeAndBindPostViewModel(accessToken);
-                                }
-                            });
-                }
-            } else {
-                if (postFilter == null) {
-                    FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndReadPosts(mRedditDataRoomDatabase, mExecutor,
-                            new Handler(), null, usage, nameOfUsage, (postFilter, readPostList) -> {
-                                if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                    this.postFilter = postFilter;
-                                    postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(accountName + SharedPreferencesUtils.NSFW_BASE, false);
-                                    initializeAndBindPostViewModel(accessToken);
-                                }
-                            });
-                } else {
-                    initializeAndBindPostViewModel(accessToken);
-                }
-            }
-        } else {
-            if (postFilter == null) {
-                if (postType == PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE) {
-                    if (concatenatedSubredditNames == null) {
-                        FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndConcatenatedSubredditNames(mRedditDataRoomDatabase, mExecutor, new Handler(), usage, nameOfUsage,
-                                (postFilter, concatenatedSubredditNames) -> {
-                                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                        this.postFilter = postFilter;
-                                        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(SharedPreferencesUtils.NSFW_BASE, false);
-                                        this.concatenatedSubredditNames = concatenatedSubredditNames;
-                                        //showErrorView(R.string.anonymous_homepage_not_implemented);
-                                        initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                                    }
-                                });
-                    } else {
-                        initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                    }
-                } else if (postType == PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT) {
-                    if (concatenatedSubredditNames == null) {
-                        FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndConcatenatedSubredditNames(mRedditDataRoomDatabase, mExecutor, new Handler(), multiRedditPath, usage, nameOfUsage,
-                                (postFilter, concatenatedSubredditNames) -> {
-                                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                        this.postFilter = postFilter;
-                                        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(SharedPreferencesUtils.NSFW_BASE, false);
-                                        this.concatenatedSubredditNames = concatenatedSubredditNames;
-                                        if (concatenatedSubredditNames == null) {
-                                            showErrorView(R.string.anonymous_multireddit_no_community);
-                                        } else {
-                                            initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                                        }
-                                    }
-                                });
-                    } else {
-                        initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                    }
-                } else {
-                    FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndReadPosts(mRedditDataRoomDatabase, mExecutor,
-                            new Handler(), null, usage, nameOfUsage, (postFilter, readPostList) -> {
-                                if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                    this.postFilter = postFilter;
-                                    postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(SharedPreferencesUtils.NSFW_BASE, false);
-                                    initializeAndBindPostViewModelForAnonymous(null);
-                                }
-                            });
-                }
-            } else {
-                if (postType == PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE) {
-                    if (concatenatedSubredditNames == null) {
-                        FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndConcatenatedSubredditNames(mRedditDataRoomDatabase, mExecutor, new Handler(), usage, nameOfUsage,
-                                (postFilter, concatenatedSubredditNames) -> {
-                                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(SharedPreferencesUtils.NSFW_BASE, false);
-                                        this.concatenatedSubredditNames = concatenatedSubredditNames;
-                                        //showErrorView(R.string.anonymous_homepage_not_implemented);
-                                        initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                                    }
-                                });
-                    } else {
-                        initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                    }
-                } else if (postType == PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT) {
-                    if (concatenatedSubredditNames == null) {
-                        FetchPostFilterReadPostsAndConcatenatedSubredditNames.fetchPostFilterAndConcatenatedSubredditNames(mRedditDataRoomDatabase, mExecutor, new Handler(), multiRedditPath, usage, nameOfUsage,
-                                (postFilter, concatenatedSubredditNames) -> {
-                                    if (activity != null && !activity.isFinishing() && !activity.isDestroyed() && !isDetached()) {
-                                        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && mNsfwAndSpoilerSharedPreferences.getBoolean(SharedPreferencesUtils.NSFW_BASE, false);
-                                        this.concatenatedSubredditNames = concatenatedSubredditNames;
-                                        if (concatenatedSubredditNames == null) {
-                                            showErrorView(R.string.anonymous_multireddit_no_community);
-                                        } else {
-                                            initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                                        }
-                                    }
-                                });
-                    } else {
-                        initializeAndBindPostViewModelForAnonymous(concatenatedSubredditNames);
-                    }
-                } else {
-                    initializeAndBindPostViewModelForAnonymous(null);
-                }
-            }
-        }
-
-        swipeActions = new SwipeActions(mPostRecyclerView, mSharedPreferences, mCustomThemeWrapper, true, new SwipeActions.Target() {
+        list.setAdapter(listAdapter);
+        list.setCacheManager(adapter);
+        list.setPlayerInitializer(order ->
+                new PlaybackInfo(PlaybackInfo.INDEX_UNSET, PlaybackInfo.TIME_UNSET, new VolumeInfo(true, 0f)));
+        list.addOnWindowFocusChangedListener(adapter::setCanPlayVideo);
+        swipeActions = new SwipeActions(list, settings, theme, true, new SwipeActions.Target() {
             @Override
             public boolean canSwipe(RecyclerView.ViewHolder holder) {
                 if (holder instanceof PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) {
@@ -1062,1232 +274,531 @@ public class PostFragment extends Fragment implements FragmentCommunicator {
 
             @Override
             public void run(RecyclerView.ViewHolder holder, int action) {
+                int position = holder.getBindingAdapterPosition();
+                Post post = position >= 0 && position < adapter.getItemCount() ? adapter.peek(position) : null;
+                if (post == null) {
+                    return;
+                }
                 if (action == SharedPreferencesUtils.SWIPE_ACITON_HIDE) {
-                    hideSwipedPost(holder.getBindingAdapterPosition());
+                    setHidden(post, !post.isHidden(), true);
                 } else {
-                    mAdapter.onItemSwipe(holder, action);
+                    adapter.onItemSwipe(holder, action);
                 }
             }
         });
-        swipeActionEnabled = nColumns == 1 && mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false);
-        swipeActions.setEnabled(swipeActionEnabled);
-        mPostRecyclerView.setAdapter(mAdapter);
-        mPostRecyclerView.setCacheManager(mAdapter);
-        mPostRecyclerView.setPlayerInitializer(order -> {
-            VolumeInfo volumeInfo = new VolumeInfo(true, 0f);
-            return new PlaybackInfo(INDEX_UNSET, TIME_UNSET, volumeInfo);
-        });
-
-        return rootView;
-    }
-
-    private int getNColumns(Resources resources) {
-        final boolean foldEnabled = mSharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false);
-        if (resources.getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT) {
-            switch (postLayout) {
-                case SharedPreferencesUtils.POST_LAYOUT_CARD_2:
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_CARD_LAYOUT_2, "1"));
-                case SharedPreferencesUtils.POST_LAYOUT_COMPACT:
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_COMPACT_LAYOUT, "1"));
-                case SharedPreferencesUtils.POST_LAYOUT_GALLERY:
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_GALLERY_LAYOUT, "2"));
-                default:
-                    if (getResources().getBoolean(R.bool.isTablet)) {
-                        if (foldEnabled) {
-                            return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_UNFOLDED, "2"));
-                        } else {
-                            return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT, "2"));
-                        }
+        binding.swipeRefreshLayoutPostFragment.setOnRefreshListener(this::refresh);
+        if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
+                list.setPadding(0, 0, 0, Utils.getInsets(insets, false, activity.isForcedImmersiveInterface()).bottom);
+                return WindowInsetsCompat.CONSUMED;
+            });
+        }
+        if (activity instanceof RecyclerViewContentScrollingInterface) {
+            list.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                    if (dy > 0) {
+                        ((RecyclerViewContentScrollingInterface) activity).contentScrollDown();
+                    } else if (dy < 0) {
+                        ((RecyclerViewContentScrollingInterface) activity).contentScrollUp();
                     }
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT, "1"));
-            }
-        } else {
-            switch (postLayout) {
-                case SharedPreferencesUtils.POST_LAYOUT_CARD_2:
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_CARD_LAYOUT_2, "2"));
-                case SharedPreferencesUtils.POST_LAYOUT_COMPACT:
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_COMPACT_LAYOUT, "2"));
-                case SharedPreferencesUtils.POST_LAYOUT_GALLERY:
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_GALLERY_LAYOUT, "2"));
-                default:
-                    if (getResources().getBoolean(R.bool.isTablet) && foldEnabled) {
-                        return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_UNFOLDED, "2"));
-                    }
-                    return Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE, "2"));
-            }
-        }
-    }
-
-    private void initializeAndBindPostViewModel(String accessToken) {
-        if (postType == PostPagingSource.TYPE_SEARCH) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, accessToken,
-                    accountName, mSharedPreferences,
-                    mPostFeedScrolledPositionSharedPreferences, mPostHistorySharedPreferences, subredditName,
-                    query, creatorId, postType, sortType, postFilter, readPosts, postEnricher))
-                    .get(PostViewModel.class);
-        } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, accessToken,
-                    accountName, mSharedPreferences, mPostFeedScrolledPositionSharedPreferences,
-                    mPostHistorySharedPreferences, subredditName, postType, sortType, postFilter, readPosts,
-                    postEnricher))
-                    .get(PostViewModel.class);
-        } else if (postType == PostPagingSource.TYPE_MULTI_REDDIT) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, accessToken,
-                    accountName, mSharedPreferences, mPostFeedScrolledPositionSharedPreferences,
-                    mPostHistorySharedPreferences, multiRedditPath, postType, sortType, postFilter, readPosts,
-                    postEnricher))
-                    .get(PostViewModel.class);
-        } else if (postType == PostPagingSource.TYPE_USER) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, accessToken,
-                    accountName, mSharedPreferences, mPostFeedScrolledPositionSharedPreferences,
-                    mPostHistorySharedPreferences, username, postType, sortType, postFilter, where, readPosts,
-                    postEnricher))
-                    .get(PostViewModel.class);
-        } else {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, accessToken,
-                    accountName, mSharedPreferences, mPostFeedScrolledPositionSharedPreferences,
-                    mPostHistorySharedPreferences, postType, sortType, postFilter, readPosts, subredditName,
-                    postEnricher))
-                    .get(PostViewModel.class);
-        }
-
-        bindPostViewModel();
-    }
-
-    private void initializeAndBindPostViewModelForAnonymous(String concatenatedSubredditNames) {
-        //For anonymous user
-        if (postType == PostPagingSource.TYPE_SEARCH) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, null, accountName, mSharedPreferences,
-                    mPostFeedScrolledPositionSharedPreferences, null, subredditName, query, creatorId,
-                    postType, sortType, postFilter, readPosts, postEnricher)).get(PostViewModel.class);
-        } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
-            mPostViewModel = new ViewModelProvider(this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, null, accountName, mSharedPreferences,
-                    mPostFeedScrolledPositionSharedPreferences, null, subredditName, postType, sortType,
-                    postFilter, readPosts, postEnricher)).get(PostViewModel.class);
-        } else if (postType == PostPagingSource.TYPE_MULTI_REDDIT) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, null, accountName, mSharedPreferences,
-                    mPostFeedScrolledPositionSharedPreferences, null, multiRedditPath,
-                    postType, sortType, postFilter, readPosts, postEnricher)).get(PostViewModel.class);
-        } else if (postType == PostPagingSource.TYPE_USER) {
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, null, accountName, mSharedPreferences,
-                    mPostFeedScrolledPositionSharedPreferences, null, username, postType, sortType, postFilter,
-                    where, readPosts, postEnricher)).get(PostViewModel.class);
-        } else {
-            //Anonymous Front Page
-            mPostViewModel = new ViewModelProvider(PostFragment.this, new PostViewModel.Factory(mExecutor,
-                    mRetrofit, mSharedPreferences, concatenatedSubredditNames, postType, sortType, postFilter, subredditName,
-                    postEnricher))
-                    .get(PostViewModel.class);
-        }
-
-        bindPostViewModel();
-    }
-
-    private void bindPostViewModel() {
-        mPostViewModel.getPosts().observe(getViewLifecycleOwner(), posts -> mAdapter.submitData(getViewLifecycleOwner().getLifecycle(), posts));
-
-        mAdapter.addLoadStateListener(combinedLoadStates -> {
-            LoadState refreshLoadState = combinedLoadStates.getRefresh();
-            LoadState appendLoadState = combinedLoadStates.getAppend();
-
-            mSwipeRefreshLayout.setRefreshing(refreshLoadState instanceof LoadState.Loading);
-            if (refreshLoadState instanceof LoadState.NotLoading) {
-                if (refreshLoadState.getEndOfPaginationReached() && mAdapter.getItemCount() < 1) {
-                    noPostFound();
-                } else {
-                    hasPost = true;
                 }
-            } else if (refreshLoadState instanceof LoadState.Error) {
-                mFetchPostInfoLinearLayout.setOnClickListener(view -> refresh());
-                showErrorView(loadErrorMessage(((LoadState.Error) refreshLoadState).getError()));
-            }
-            if (!(refreshLoadState instanceof LoadState.Loading) && appendLoadState instanceof LoadState.NotLoading) {
-                if (appendLoadState.getEndOfPaginationReached() && mAdapter.getItemCount() < 1) {
-                    noPostFound();
-                }
-            }
-            return null;
-        });
+            });
+        }
+        applyTheme();
 
-        mPostRecyclerView.setAdapter(mAdapter.withLoadStateFooter(new Paging3LoadingStateAdapter(activity, mCustomThemeWrapper, R.string.load_more_posts_error,
-                view -> mAdapter.retry())));
+        model.getPosts().observe(getViewLifecycleOwner(),
+                posts -> adapter.submitData(getViewLifecycleOwner().getLifecycle(), posts));
+        EventBus.getDefault().register(this);
+        showSortTypeInToolbar();
+        return binding.getRoot();
     }
 
-    @Override
-    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
-        inflater.inflate(R.menu.post_fragment, menu);
-        for (int i = 0; i < menu.size(); i++) {
-            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, menu.getItem(i), null);
-        }
-        lazyModeItem = menu.findItem(R.id.action_lazy_mode_post_fragment);
-
-        if (isInLazyMode) {
-            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, lazyModeItem, getString(R.string.action_stop_lazy_mode));
-        } else {
-            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, lazyModeItem, getString(R.string.action_start_lazy_mode));
-        }
-
-        if (activity instanceof FilteredPostsActivity) {
-            menu.findItem(R.id.action_filter_posts_post_fragment).setVisible(false);
-        }
-
-        if (activity instanceof FilteredPostsActivity || activity instanceof AccountPostsActivity
-                || activity instanceof AccountSavedThingActivity) {
-            menu.findItem(R.id.action_more_options_post_fragment).setVisible(false);
+    private void showSortTypeInToolbar() {
+        if (activity instanceof ActivityToolbarInterface) {
+            ((ActivityToolbarInterface) activity).displaySortType();
         }
     }
 
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.action_lazy_mode_post_fragment) {
-            if (isInLazyMode) {
-                stopLazyMode();
-            } else {
-                startLazyMode();
-            }
-            return true;
-        } else if (item.getItemId() == R.id.action_filter_posts_post_fragment) {
-            filterPosts();
-            return true;
-        } else if (item.getItemId() == R.id.action_more_options_post_fragment) {
-            FABMoreOptionsBottomSheetFragment fabMoreOptionsBottomSheetFragment= new FABMoreOptionsBottomSheetFragment();
-            Bundle bundle = new Bundle();
-            bundle.putBoolean(FABMoreOptionsBottomSheetFragment.EXTRA_ANONYMOUS_MODE, accessToken == null);
-            fabMoreOptionsBottomSheetFragment.setArguments(bundle);
-            fabMoreOptionsBottomSheetFragment.show(activity.getSupportFragmentManager(), fabMoreOptionsBottomSheetFragment.getTag());
-            return true;
-        }
-        return false;
-    }
-
-    private void noPostFound() {
-        hasPost = false;
-        if (isInLazyMode) {
-            stopLazyMode();
-        }
-
-        mFetchPostInfoLinearLayout.setOnClickListener(null);
-
-        showErrorView(R.string.no_posts);
-    }
-
-    public void changeSortType(SortType sortType) {
-        if (mPostViewModel != null) {
-            if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SAVE_SORT_TYPE, true)) {
-                switch (postType) {
-                    case PostPagingSource.TYPE_FRONT_PAGE:
-                        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_BEST_POST, sortType.getType().value).apply();
-                        if (sortType.getTime() != null) {
-                            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TIME_BEST_POST, sortType.getTime().name()).apply();
-                        }
-                        break;
-                    case PostPagingSource.TYPE_SUBREDDIT:
-                        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_SUBREDDIT_POST_BASE + subredditName, sortType.getType().value).apply();
-                        if (sortType.getTime() != null) {
-                            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TIME_SUBREDDIT_POST_BASE + subredditName, sortType.getTime().name()).apply();
-                        }
-                        break;
-                    case PostPagingSource.TYPE_USER:
-                        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_USER_POST_BASE + username, sortType.getType().value).apply();
-                        if (sortType.getTime() != null) {
-                            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TIME_USER_POST_BASE + username, sortType.getTime().name()).apply();
-                        }
-                        break;
-                    case PostPagingSource.TYPE_SEARCH:
-                        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_SEARCH_POST, sortType.getType().value).apply();
-                        if (sortType.getTime() != null) {
-                            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TIME_SEARCH_POST, sortType.getTime().name()).apply();
-                        }else {
-                            mSortTypeSharedPreferences.edit().remove(SharedPreferencesUtils.SORT_TIME_SEARCH_POST).apply();
-                        }
-                        break;
-                    case PostPagingSource.TYPE_MULTI_REDDIT:
-                    case PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT:
-                        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_MULTI_REDDIT_POST_BASE + multiRedditPath,
-                                sortType.getType().value).apply();
-                        if (sortType.getTime() != null) {
-                            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TIME_MULTI_REDDIT_POST_BASE + multiRedditPath,
-                                    sortType.getTime().name()).apply();
-                        }
-                        break;
-                    case PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE:
-                        mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TYPE_SUBREDDIT_POST_BASE + "-", sortType.getType().value).apply();
-                        if (sortType.getTime() != null) {
-                            mSortTypeSharedPreferences.edit().putString(SharedPreferencesUtils.SORT_TIME_SUBREDDIT_POST_BASE + "-", sortType.getTime().name()).apply();
-                        }
-                        break;
-                }
-            }
-            if (mFetchPostInfoLinearLayout.getVisibility() != View.GONE) {
-                mFetchPostInfoLinearLayout.setVisibility(View.GONE);
-                mGlide.clear(mFetchPostInfoImageView);
-            }
-            hasPost = false;
-            if (isInLazyMode) {
-                stopLazyMode();
-            }
-            this.sortType = sortType;
-            mPostViewModel.changeSortType(sortType);
-            goBackToTop();
-        }
-    }
-
-    /** Hides a post on the instance (or locally for guests) and drops it from this feed, offering Undo. */
-    private void hideSwipedPost(int position) {
-        if (mAdapter == null || mPostViewModel == null || position < 0 || position >= mAdapter.getItemCount()) return;
-        Post post = mAdapter.peek(position);
-        if (post == null) return;
-        int postId = post.getId();
-        mPostViewModel.setHiddenFromFeed(postId, true);
-        changeSwipedPostVisibility(postId, true);
-    }
-
-    private void changeSwipedPostVisibility(int postId, boolean hidden) {
-        View view = getView();
-        retrofit2.Retrofit api = mRetrofit.getRetrofit();
-        HidePost.setHidden(api, mSharedPreferences, accountName, accessToken, postId, hidden, new HidePost.HidePostListener() {
-            @Override
-            public void success() {
-                if (!isAdded() || getView() != view || view == null) return;
-                if (hidden) {
-                    Snackbar.make(view, R.string.post_hide_success, Snackbar.LENGTH_LONG).setAction(R.string.undo, v -> {
-                        if (getView() == view && mPostViewModel != null) {
-                            mPostViewModel.setHiddenFromFeed(postId, false);
-                            changeSwipedPostVisibility(postId, false);
-                        }
-                    }).show();
-                }
-            }
-
-            @Override
-            public void failed() {
-                if (!isAdded() || mPostViewModel == null) return;
-                mPostViewModel.setHiddenFromFeed(postId, !hidden);
-                Toast.makeText(activity, hidden ? R.string.post_hide_failed : R.string.post_unhide_failed, Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
-
-    public long getPostFragmentId() {
-        return postFragmentId;
-    }
-
-    @Override
-    public void onAttach(@NonNull Context context) {
-        super.onAttach(context);
-        this.activity = (BaseActivity) context;
-    }
-
-    @Override
-    public void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        outState.putBoolean(IS_IN_LAZY_MODE_STATE, isInLazyMode);
-        outState.putStringArrayList(READ_POST_LIST_STATE, readPosts);
-        if (mLinearLayoutManager != null) {
-            outState.putInt(RECYCLER_VIEW_POSITION_STATE, mLinearLayoutManager.findFirstVisibleItemPosition());
-        } else if (mStaggeredGridLayoutManager != null) {
-            int[] into = new int[mStaggeredGridLayoutManager.getSpanCount()];
-            outState.putInt(RECYCLER_VIEW_POSITION_STATE,
-                    mStaggeredGridLayoutManager.findFirstVisibleItemPositions(into)[0]);
-        }
-        outState.putParcelable(POST_FILTER_STATE, postFilter);
-        outState.putString(CONCATENATED_SUBREDDIT_NAMES_STATE, concatenatedSubredditNames);
-        outState.putLong(POST_FRAGMENT_ID_STATE, postFragmentId);
-    }
-
-    @Override
-    public void onStop() {
-        super.onStop();
-        saveCache();
-    }
-
-    private void saveCache() {
-        if (savePostFeedScrolledPosition && postType == PostPagingSource.TYPE_FRONT_PAGE && sortType != null && sortType.getType() == SortType.Type.ACTIVE && mAdapter != null) {
-            Post currentPost = mAdapter.getItemByPosition(maxPosition);
-            if (currentPost != null) {
-                String accountNameForCache = accountName == null ? SharedPreferencesUtils.FRONT_PAGE_SCROLLED_POSITION_ANONYMOUS : accountName;
-                String key = accountNameForCache + SharedPreferencesUtils.FRONT_PAGE_SCROLLED_POSITION_FRONT_PAGE_BASE;
-                String value = currentPost.getFullName();
-                mPostFeedScrolledPositionSharedPreferences.edit().putString(key, value).apply();
-            }
-        }
-    }
-
-    @Override
-    public void refresh() {
-        mFetchPostInfoLinearLayout.setVisibility(View.GONE);
-        hasPost = false;
-        if (isInLazyMode) {
-            stopLazyMode();
-        }
-        saveCache();
-        mAdapter.refresh();
-        goBackToTop();
-    }
-
-    /** Explains a failed feed load with the instance's error code or a network problem. */
-    private String loadErrorMessage(Throwable error) {
-        if (error instanceof LoadFailure) {
-            LoadFailure failure = (LoadFailure) error;
-            return getString(R.string.load_posts_error_with_reason,
-                    failure.getReason() != null ? failure.getReason() : "HTTP " + failure.getStatus());
-        }
-        if (error instanceof java.io.IOException) {
-            return getString(R.string.load_posts_error_with_reason, getString(R.string.load_posts_error_network));
-        }
-        return getString(R.string.load_posts_error);
-    }
-
-    private void showErrorView(String message) {
-        if (activity != null && isAdded()) {
-            mSwipeRefreshLayout.setRefreshing(false);
-            mFetchPostInfoLinearLayout.setVisibility(View.VISIBLE);
-            mFetchPostInfoTextView.setText(message);
-            mGlide.load(R.mipmap.ic_launcher_round).into(mFetchPostInfoImageView);
-        }
-    }
-
-    private void showErrorView(int stringResId) {
-        if (activity != null && isAdded()) {
-            mSwipeRefreshLayout.setRefreshing(false);
-            mFetchPostInfoLinearLayout.setVisibility(View.VISIBLE);
-            mFetchPostInfoTextView.setText(stringResId);
-            mGlide.load(R.mipmap.ic_launcher_round).into(mFetchPostInfoImageView);
-        }
-    }
-
-    @Override
-    public void changeNSFW(boolean nsfw) {
-        postFilter.allowNSFW = !mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false) && nsfw;
-        if (mPostViewModel != null) {
-            mPostViewModel.changePostFilter(postFilter);
-        }
-    }
-
-    @Override
-    public boolean startLazyMode() {
-        if (!hasPost) {
-            Toast.makeText(activity, R.string.no_posts_no_lazy_mode, Toast.LENGTH_SHORT).show();
-            return false;
-        }
-
-        Utils.setTitleWithCustomFontToMenuItem(activity.typeface, lazyModeItem, getString(R.string.action_stop_lazy_mode));
-
-        if (mAdapter != null && mAdapter.isAutoplay()) {
-            mAdapter.setAutoplay(false);
-            refreshAdapter();
-        }
-
-        isInLazyMode = true;
-        isLazyModePaused = false;
-
-        lazyModeInterval = Float.parseFloat(mSharedPreferences.getString(SharedPreferencesUtils.LAZY_MODE_INTERVAL_KEY, "2.5"));
-        lazyModeHandler.postDelayed(lazyModeRunnable, (long) (lazyModeInterval * 1000));
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        Toast.makeText(activity, getString(R.string.lazy_mode_start, lazyModeInterval),
-                Toast.LENGTH_SHORT).show();
-
-        return true;
-    }
-
-    @Override
-    public void stopLazyMode() {
-        Utils.setTitleWithCustomFontToMenuItem(activity.typeface, lazyModeItem, getString(R.string.action_start_lazy_mode));
-        if (mAdapter != null) {
-            String autoplayString = mSharedPreferences.getString(SharedPreferencesUtils.VIDEO_AUTOPLAY, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_NEVER);
-            if (autoplayString.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ALWAYS_ON) ||
-                    (autoplayString.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI) && Utils.isConnectedToWifi(activity))) {
-                mAdapter.setAutoplay(true);
-                refreshAdapter();
-            }
-        }
-        isInLazyMode = false;
-        isLazyModePaused = false;
-        lazyModeRunnable.resetOldPosition();
-        lazyModeHandler.removeCallbacks(lazyModeRunnable);
-        resumeLazyModeCountDownTimer.cancel();
-        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        Toast.makeText(activity, getString(R.string.lazy_mode_stop), Toast.LENGTH_SHORT).show();
-    }
-
-    @Override
-    public void resumeLazyMode(boolean resumeNow) {
-        if (isInLazyMode) {
-            if (mAdapter != null && mAdapter.isAutoplay()) {
-                mAdapter.setAutoplay(false);
-                refreshAdapter();
-            }
-            isLazyModePaused = false;
-            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-
-            lazyModeRunnable.resetOldPosition();
-
-            if (resumeNow) {
-                lazyModeHandler.post(lazyModeRunnable);
-            } else {
-                lazyModeHandler.postDelayed(lazyModeRunnable, (long) (lazyModeInterval * 1000));
-            }
-        }
-    }
-
-    @Override
-    public void pauseLazyMode(boolean startTimer) {
-        resumeLazyModeCountDownTimer.cancel();
-        isInLazyMode = true;
-        isLazyModePaused = true;
-        lazyModeHandler.removeCallbacks(lazyModeRunnable);
-        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-
-        if (startTimer) {
-            resumeLazyModeCountDownTimer.start();
-        }
-    }
-
-    @Override
-    public boolean isInLazyMode() {
-        return isInLazyMode;
-    }
-
-    @Override
-    public void changePostLayout(int postLayout) {
-        changePostLayout(postLayout, false);
-    }
-
-    public void changePostLayout(int postLayout, boolean temporary) {
-        this.postLayout = postLayout;
-        if (!temporary) {
-            switch (postType) {
-                case PostPagingSource.TYPE_FRONT_PAGE:
-                case PostPagingSource.TYPE_ANONYMOUS_FRONT_PAGE:
-                    mPostLayoutSharedPreferences.edit().putInt(SharedPreferencesUtils.POST_LAYOUT_FRONT_PAGE_POST, postLayout).apply();
-                    break;
-                case PostPagingSource.TYPE_SUBREDDIT:
-                    mPostLayoutSharedPreferences.edit().putInt(SharedPreferencesUtils.POST_LAYOUT_SUBREDDIT_POST_BASE + subredditName, postLayout).apply();
-                    break;
-                case PostPagingSource.TYPE_USER:
-                    mPostLayoutSharedPreferences.edit().putInt(SharedPreferencesUtils.POST_LAYOUT_USER_POST_BASE + username, postLayout).apply();
-                    break;
-                case PostPagingSource.TYPE_SEARCH:
-                    mPostLayoutSharedPreferences.edit().putInt(SharedPreferencesUtils.POST_LAYOUT_SEARCH_POST, postLayout).apply();
-                    break;
-                case PostPagingSource.TYPE_MULTI_REDDIT:
-                case PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT:
-                    mPostLayoutSharedPreferences.edit().putInt(SharedPreferencesUtils.POST_LAYOUT_MULTI_REDDIT_POST_BASE + multiRedditPath, postLayout).apply();
-                    break;
-            }
-        }
-
-        int previousPosition = -1;
-        if (mLinearLayoutManager != null) {
-            previousPosition = mLinearLayoutManager.findFirstVisibleItemPosition();
-        } else if (mStaggeredGridLayoutManager != null) {
-            int[] into = new int[mStaggeredGridLayoutManager.getSpanCount()];
-            previousPosition = mStaggeredGridLayoutManager.findFirstVisibleItemPositions(into)[0];
-        }
-        int nColumns = getNColumns(getResources());
-        if (nColumns == 1) {
-            mLinearLayoutManager = new LinearLayoutManagerBugFixed(activity);
-            if (mPostRecyclerView.getItemDecorationCount() > 0) {
-                mPostRecyclerView.removeItemDecorationAt(0);
-            }
-            mPostRecyclerView.setLayoutManager(mLinearLayoutManager);
-            mStaggeredGridLayoutManager = null;
-        } else {
-            mStaggeredGridLayoutManager = new StaggeredGridLayoutManager(nColumns, StaggeredGridLayoutManager.VERTICAL);
-            if (mPostRecyclerView.getItemDecorationCount() > 0) {
-                mPostRecyclerView.removeItemDecorationAt(0);
-            }
-            mPostRecyclerView.setLayoutManager(mStaggeredGridLayoutManager);
-            StaggeredGridLayoutManagerItemOffsetDecoration itemDecoration =
-                    new StaggeredGridLayoutManagerItemOffsetDecoration(activity, R.dimen.staggeredLayoutManagerItemOffset, nColumns);
-            mPostRecyclerView.addItemDecoration(itemDecoration);
-            mLinearLayoutManager = null;
-        }
-
-        if (previousPosition > 0) {
-            mPostRecyclerView.scrollToPosition(previousPosition);
-        }
-
-        if (mAdapter != null) {
-            mAdapter.setPostLayout(postLayout);
-            refreshAdapter();
-        }
-    }
-
-    @Override
-    public void applyTheme() {
-        mSwipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
-        mSwipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
-        mFetchPostInfoTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
+    private void applyTheme() {
+        binding.swipeRefreshLayoutPostFragment.setProgressBackgroundColorSchemeColor(theme.getCircularProgressBarBackground());
+        binding.swipeRefreshLayoutPostFragment.setColorSchemeColors(theme.getColorAccent());
+        binding.fetchPostInfoTextViewPostFragment.setTextColor(theme.getSecondaryTextColor());
         if (activity.typeface != null) {
-            mFetchPostInfoTextView.setTypeface(activity.typeface);
+            binding.fetchPostInfoTextViewPostFragment.setTypeface(activity.typeface);
         }
     }
 
     @Override
-    public void hideReadPosts() {
-        mPostViewModel.hideReadPosts();
+    public void onStart() {
+        super.onStart();
+        // The user may come back from the settings.
+        updateSettings();
     }
 
     @Override
-    public void changePostFilter(PostFilter postFilter) {
-        this.postFilter = postFilter;
-        if (mPostViewModel != null) {
-            mPostViewModel.changePostFilter(postFilter);
-        }
-    }
-
-    @Override
-    public PostFilter getPostFilter() {
-        return postFilter;
-    }
-
-    @Override
-    public void filterPosts() {
-        if (postType == PostPagingSource.TYPE_SEARCH) {
-            Intent intent = new Intent(activity, FilteredPostsActivity.class);
-            intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-            intent.putExtra(FilteredPostsActivity.EXTRA_QUERY, query);
-            intent.putExtra(FilteredPostsActivity.EXTRA_CREATOR_ID, creatorId);
-            intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-            startActivity(intent);
-        } else if (postType == PostPagingSource.TYPE_SUBREDDIT) {
-            Intent intent = new Intent(activity, FilteredPostsActivity.class);
-            intent.putExtra(FilteredPostsActivity.EXTRA_NAME, subredditName);
-            intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-            startActivity(intent);
-        } else if (postType == PostPagingSource.TYPE_MULTI_REDDIT || postType == PostPagingSource.TYPE_ANONYMOUS_MULTIREDDIT) {
-            Intent intent = new Intent(activity, FilteredPostsActivity.class);
-            intent.putExtra(FilteredPostsActivity.EXTRA_NAME, multiRedditPath);
-            intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-            startActivity(intent);
-        } else if (postType == PostPagingSource.TYPE_USER) {
-            Intent intent = new Intent(activity, FilteredPostsActivity.class);
-            intent.putExtra(FilteredPostsActivity.EXTRA_NAME, username);
-            intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-            intent.putExtra(FilteredPostsActivity.EXTRA_USER_WHERE, where);
-            startActivity(intent);
-        } else {
-            Intent intent = new Intent(activity, FilteredPostsActivity.class);
-            intent.putExtra(FilteredPostsActivity.EXTRA_NAME, activity.getString(R.string.best));
-            intent.putExtra(FilteredPostsActivity.EXTRA_POST_TYPE, postType);
-            startActivity(intent);
-        }
-    }
-
-    public boolean getIsNsfwSubreddit() {
-        if (activity instanceof ViewSubredditDetailActivity) {
-            return ((ViewSubredditDetailActivity) activity).isNsfwSubreddit();
-        } else if (activity instanceof FilteredPostsActivity) {
-            return ((FilteredPostsActivity) activity).isNsfwSubreddit();
-        } else {
-            return false;
-        }
-    }
-
-    @Nullable
-    public Boolean getMasterMutingOption() {
-        return rememberMutingOptionInPostFeed ? VideoMuteState.get() : null;
-    }
-
-    public void videoAutoplayChangeMutingOption(boolean isMute) {
-        if (rememberMutingOptionInPostFeed) {
-            VideoMuteState.set(isMute);
-        }
-    }
-
-    public void loadIcon(String subredditOrUserName, boolean isSubreddit, LoadIconListener loadIconListener) {
-        if (subredditOrUserIcons.containsKey(subredditOrUserName)) {
-            loadIconListener.loadIconSuccess(subredditOrUserName, subredditOrUserIcons.get(subredditOrUserName));
-        } else {
-            if (isSubreddit) {
-                LoadSubredditIcon.loadSubredditIcon(mExecutor, new Handler(), mRedditDataRoomDatabase,
-                        subredditOrUserName, accessToken, mRetrofit.getRetrofit(),
-                        iconImageUrl -> {
-                            subredditOrUserIcons.put(subredditOrUserName, iconImageUrl);
-                            loadIconListener.loadIconSuccess(subredditOrUserName, iconImageUrl);
-                        });
-            } else {
-                LoadUserData.loadUserData(mExecutor, new Handler(), mRedditDataRoomDatabase, subredditOrUserName,
-                        mRetrofit.getRetrofit(), iconImageUrl -> {
-                            subredditOrUserIcons.put(subredditOrUserName, iconImageUrl);
-                            loadIconListener.loadIconSuccess(subredditOrUserName, iconImageUrl);
-                        });
-            }
-        }
-    }
-
-    public void markPostAsRead(Post post) {
-        if (readPosts == null) {
-            readPosts = new ArrayList<>();
-        }
-        readPosts.add(String.valueOf(post.getId()));
-    }
-
-    @Subscribe
-    public void onPostVisibilityChanged(PostVisibilityChangedEvent event) {
-        if (mAdapter != null) mAdapter.refresh();
-    }
-
-    @Subscribe
-    public void onPostUpdateEvent(PostUpdateEventToPostList event) {
-        ItemSnapshotList<Post> posts = mAdapter.snapshot();
-        if (event.positionInList >= 0 && event.positionInList < posts.size()) {
-            Post post = posts.get(event.positionInList);
-            if (post != null && post.getFullName().equals(event.post.getFullName())) {
-                post.setTitle(event.post.getTitle());
-                // An edited post comes back with its new body; the feed shows its preview.
-                post.setSelfText(event.post.getSelfText());
-                post.setSelfTextPlain(event.post.getSelfTextPlain());
-                post.setSelfTextPlainTrimmed(event.post.getSelfTextPlainTrimmed());
-                post.setVoteType(event.post.getVoteType());
-                post.setDownvotes(event.post.getDownvotes());
-                post.setUpvotes(event.post.getUpvotes());
-                post.setNComments(event.post.getNComments());
-                post.setNSFW(event.post.isNSFW());
-                post.setHidden(event.post.isHidden());
-                post.setSaved(event.post.isSaved());
-                if (event.post.isRead()) {
-                    post.markAsRead();
-                }
-                mAdapter.notifyItemChanged(event.positionInList);
-            }
-        }
-    }
-
-    @Subscribe
-    public void onChangeShowElapsedTimeEvent(ChangeShowElapsedTimeEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setShowElapsedTime(event.showElapsedTime);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeTimeFormatEvent(ChangeTimeFormatEvent changeTimeFormatEvent) {
-        if (mAdapter != null) {
-            mAdapter.setTimeFormat(changeTimeFormatEvent.timeFormat);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeVoteButtonsPositionEvent(ChangeVoteButtonsPositionEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setVoteButtonsPosition(event.voteButtonsOnTheRight);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeNSFWBlurEvent(ChangeNSFWBlurEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setBlurNsfwAndDoNotBlurNsfwInNsfwSubreddits(event.needBlurNSFW, event.doNotBlurNsfwInNsfwSubreddits);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeSpoilerBlurEvent(ChangeSpoilerBlurEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setBlurSpoiler(event.needBlurSpoiler);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangePostLayoutEvent(ChangePostLayoutEvent event) {
-        changePostLayout(event.postLayout);
-    }
-
-    @Subscribe
-    public void onShowDividerInCompactLayoutPreferenceEvent(ShowDividerInCompactLayoutPreferenceEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setShowDividerInCompactLayout(event.showDividerInCompactLayout);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeDefaultPostLayoutEvent(ChangeDefaultPostLayoutEvent changeDefaultPostLayoutEvent) {
-        Bundle bundle = getArguments();
-        if (bundle != null) {
-            switch (postType) {
-                case PostPagingSource.TYPE_SUBREDDIT:
-                    if (!mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.POST_LAYOUT_SUBREDDIT_POST_BASE + bundle.getString(EXTRA_NAME))) {
-                        changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
-                    }
-                    break;
-                case PostPagingSource.TYPE_USER:
-                    if (!mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.POST_LAYOUT_USER_POST_BASE + bundle.getString(EXTRA_USER_NAME))) {
-                        changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
-                    }
-                    break;
-                case PostPagingSource.TYPE_MULTI_REDDIT:
-                    if (!mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.POST_LAYOUT_MULTI_REDDIT_POST_BASE + bundle.getString(EXTRA_NAME))) {
-                        changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
-                    }
-                    break;
-                case PostPagingSource.TYPE_SEARCH:
-                    if (!mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.POST_LAYOUT_SEARCH_POST)) {
-                        changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
-                    }
-                    break;
-                case PostPagingSource.TYPE_FRONT_PAGE:
-                    if (!mPostLayoutSharedPreferences.contains(SharedPreferencesUtils.POST_LAYOUT_FRONT_PAGE_POST)) {
-                        changePostLayout(changeDefaultPostLayoutEvent.defaultPostLayout, true);
-                    }
-                    break;
-            }
-        }
-    }
-
-    @Subscribe
-    public void onChangeDefaultLinkPostLayoutEvent(ChangeDefaultLinkPostLayoutEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setDefaultLinkPostLayout(event.defaultLinkPostLayout);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeShowAbsoluteNumberOfVotesEvent(ChangeShowAbsoluteNumberOfVotesEvent changeShowAbsoluteNumberOfVotesEvent) {
-        if (mAdapter != null) {
-            mAdapter.setShowAbsoluteNumberOfVotes(changeShowAbsoluteNumberOfVotesEvent.showAbsoluteNumberOfVotes);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeVideoAutoplayEvent(ChangeVideoAutoplayEvent changeVideoAutoplayEvent) {
-        if (mAdapter != null) {
-            boolean autoplay = false;
-            if (changeVideoAutoplayEvent.autoplay.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ALWAYS_ON)) {
-                autoplay = true;
-            } else if (changeVideoAutoplayEvent.autoplay.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI)) {
-                autoplay = Utils.isConnectedToWifi(activity);
-            }
-            mAdapter.setAutoplay(autoplay);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeAutoplayNsfwVideosEvent(ChangeAutoplayNsfwVideosEvent changeAutoplayNsfwVideosEvent) {
-        if (mAdapter != null) {
-            mAdapter.setAutoplayNsfwVideos(changeAutoplayNsfwVideosEvent.autoplayNsfwVideos);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeMuteAutoplayingVideosEvent(ChangeMuteAutoplayingVideosEvent changeMuteAutoplayingVideosEvent) {
-        if (mAdapter != null) {
-            mAdapter.setMuteAutoplayingVideos(changeMuteAutoplayingVideosEvent.muteAutoplayingVideos);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeNetworkStatusEvent(ChangeNetworkStatusEvent changeNetworkStatusEvent) {
-        if (mAdapter != null) {
-            String autoplay = mSharedPreferences.getString(SharedPreferencesUtils.VIDEO_AUTOPLAY, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_NEVER);
-            String dataSavingMode = mSharedPreferences.getString(SharedPreferencesUtils.DATA_SAVING_MODE, SharedPreferencesUtils.DATA_SAVING_MODE_OFF);
-            boolean stateChanged = false;
-            if (autoplay.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI)) {
-                stateChanged = mAdapter.setAutoplay(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_WIFI);
-            }
-            if (dataSavingMode.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA)) {
-                stateChanged |= mAdapter.setDataSavingMode(changeNetworkStatusEvent.connectedNetwork == Utils.NETWORK_TYPE_CELLULAR);
-            }
-
-            if (stateChanged) {
-                refreshAdapter();
-            }
-        }
-    }
-
-    @Subscribe
-    public void onShowThumbnailOnTheRightInCompactLayoutEvent(ShowThumbnailOnTheRightInCompactLayoutEvent showThumbnailOnTheRightInCompactLayoutEvent) {
-        if (mAdapter != null) {
-            mAdapter.setShowThumbnailOnTheRightInCompactLayout(showThumbnailOnTheRightInCompactLayoutEvent.showThumbnailOnTheRightInCompactLayout);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeStartAutoplayVisibleAreaOffsetEvent(ChangeStartAutoplayVisibleAreaOffsetEvent changeStartAutoplayVisibleAreaOffsetEvent) {
-        if (mAdapter != null) {
-            mAdapter.setStartAutoplayVisibleAreaOffset(changeStartAutoplayVisibleAreaOffsetEvent.startAutoplayVisibleAreaOffset);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeMuteNSFWVideoEvent(ChangeMuteNSFWVideoEvent changeMuteNSFWVideoEvent) {
-        if (mAdapter != null) {
-            mAdapter.setMuteNSFWVideo(changeMuteNSFWVideoEvent.muteNSFWVideo);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeSavePostFeedScrolledPositionEvent(ChangeSavePostFeedScrolledPositionEvent changeSavePostFeedScrolledPositionEvent) {
-        savePostFeedScrolledPosition = changeSavePostFeedScrolledPositionEvent.savePostFeedScrolledPosition;
-    }
-
-    @Subscribe
-    public void onChangeVibrateWhenActionTriggeredEvent(ChangeVibrateWhenActionTriggeredEvent changeVibrateWhenActionTriggeredEvent) {
-        if (swipeActions != null) {
-            swipeActions.setVibrate(changeVibrateWhenActionTriggeredEvent.vibrateWhenActionTriggered);
-        }
-    }
-
-    @Subscribe
-    public void onChangeEnableSwipeActionSwitchEvent(ChangeEnableSwipeActionSwitchEvent changeEnableSwipeActionSwitchEvent) {
-        if (getNColumns(getResources()) == 1 && swipeActions != null) {
-            swipeActionEnabled = changeEnableSwipeActionSwitchEvent.enableSwipeAction;
-            swipeActions.setEnabled(swipeActionEnabled);
-        }
-    }
-
-    @Subscribe
-    public void onChangePullToRefreshEvent(ChangePullToRefreshEvent changePullToRefreshEvent) {
-        mSwipeRefreshLayout.setEnabled(changePullToRefreshEvent.pullToRefresh);
-    }
-
-    @Subscribe
-    public void onChangeLongPressToHideToolbarInCompactLayoutEvent(ChangeLongPressToHideToolbarInCompactLayoutEvent changeLongPressToHideToolbarInCompactLayoutEvent) {
-        if (mAdapter != null) {
-            mAdapter.setLongPressToHideToolbarInCompactLayout(changeLongPressToHideToolbarInCompactLayoutEvent.longPressToHideToolbarInCompactLayout);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeCompactLayoutToolbarHiddenByDefaultEvent(ChangeCompactLayoutToolbarHiddenByDefaultEvent changeCompactLayoutToolbarHiddenByDefaultEvent) {
-        if (mAdapter != null) {
-            mAdapter.setCompactLayoutToolbarHiddenByDefault(changeCompactLayoutToolbarHiddenByDefaultEvent.compactLayoutToolbarHiddenByDefault);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeSwipeActionThresholdEvent(ChangeSwipeActionThresholdEvent changeSwipeActionThresholdEvent) {
-        if (swipeActions != null) {
-            swipeActions.setThreshold(changeSwipeActionThresholdEvent.swipeActionThreshold);
-        }
-    }
-
-    @Subscribe
-    public void onChangeDataSavingModeEvent(ChangeDataSavingModeEvent changeDataSavingModeEvent) {
-        if (mAdapter != null) {
-            boolean dataSavingMode = false;
-            if (changeDataSavingModeEvent.dataSavingMode.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA)) {
-                dataSavingMode = Utils.isConnectedToCellularData(activity);
-            } else if (changeDataSavingModeEvent.dataSavingMode.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ALWAYS)) {
-                dataSavingMode = true;
-            }
-            mAdapter.setDataSavingMode(dataSavingMode);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeDisableImagePreviewEvent(ChangeDisableImagePreviewEvent changeDisableImagePreviewEvent) {
-        if (mAdapter != null) {
-            mAdapter.setDisableImagePreview(changeDisableImagePreviewEvent.disableImagePreview);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeOnlyDisablePreviewInVideoAndGifPostsEvent(ChangeOnlyDisablePreviewInVideoAndGifPostsEvent changeOnlyDisablePreviewInVideoAndGifPostsEvent) {
-        if (mAdapter != null) {
-            mAdapter.setOnlyDisablePreviewInVideoPosts(changeOnlyDisablePreviewInVideoAndGifPostsEvent.onlyDisablePreviewInVideoAndGifPosts);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeSwipeActionEvent(ChangeSwipeActionEvent changeSwipeActionEvent) {
-        if (swipeActions != null) {
-            swipeActions.setActions(changeSwipeActionEvent.swipeLeftAction, changeSwipeActionEvent.swipeRightAction);
-        }
-    }
-
-    @Subscribe
-    public void onNeedForPostListFromPostRecyclerViewAdapterEvent(NeedForPostListFromPostFragmentEvent event) {
-        if (postFragmentId == event.postFragmentTimeId && mAdapter != null) {
-            EventBus.getDefault().post(new ProvidePostListToViewPostDetailActivityEvent(postFragmentId,
-                    new ArrayList<>(mAdapter.snapshot()), postType, subredditName, username, where,
-                    multiRedditPath, query, creatorId, postFilter, sortType, readPosts));
-        }
-    }
-
-    @Subscribe
-    public void onChangeHidePostTypeEvent(ChangeHidePostTypeEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setHidePostType(event.hidePostType);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeHidePostFlairEvent(ChangeHidePostFlairEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setHidePostFlair(event.hidePostFlair);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeHideTheNumberOfAwardsEvent(ChangeHideTheNumberOfAwardsEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setHideTheNumberOfAwards(event.hideTheNumberOfAwards);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeHideSubredditAndUserEvent(ChangeHideSubredditAndUserPrefixEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setHideSubredditAndUserPrefix(event.hideSubredditAndUserPrefix);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeHideTheNumberOfVotesEvent(ChangeHideTheNumberOfVotesEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setHideTheNumberOfVotes(event.hideTheNumberOfVotes);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeHideTheNumberOfCommentsEvent(ChangeHideTheNumberOfCommentsEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setHideTheNumberOfComments(event.hideTheNumberOfComments);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeRememberMutingOptionInPostFeedEvent(ChangeRememberMutingOptionInPostFeedEvent event) {
-        rememberMutingOptionInPostFeed = event.rememberMutingOptionInPostFeedEvent;
-        if (!event.rememberMutingOptionInPostFeedEvent) {
-            VideoMuteState.clear();
-        }
-    }
-
-    @Subscribe
-    public void onChangeFixedHeightPreviewCardEvent(ChangeFixedHeightPreviewInCardEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setFixedHeightPreviewInCard(event.fixedHeightPreviewInCard);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeHideTextPostContentEvent(ChangeHideTextPostContent event) {
-        if (mAdapter != null) {
-            mAdapter.setHideTextPostContent(event.hideTextPostContent);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangePostFeedMaxResolutionEvent(ChangePostFeedMaxResolutionEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setPostFeedMaxResolution(event.postFeedMaxResolution);
-            refreshAdapter();
-        }
-    }
-
-    @Subscribe
-    public void onChangeEasierToWatchInFullScreenEvent(ChangeEasierToWatchInFullScreenEvent event) {
-        if (mAdapter != null) {
-            mAdapter.setEasierToWatchInFullScreen(event.easierToWatchInFullScreen);
-        }
-    }
-
-    private void refreshAdapter() {
-        int previousPosition = -1;
-        if (mLinearLayoutManager != null) {
-            previousPosition = mLinearLayoutManager.findFirstVisibleItemPosition();
-        } else if (mStaggeredGridLayoutManager != null) {
-            int[] into = new int[mStaggeredGridLayoutManager.getSpanCount()];
-            previousPosition = mStaggeredGridLayoutManager.findFirstVisibleItemPositions(into)[0];
-        }
-
-        RecyclerView.LayoutManager layoutManager = mPostRecyclerView.getLayoutManager();
-        mPostRecyclerView.setAdapter(null);
-        mPostRecyclerView.setLayoutManager(null);
-        mPostRecyclerView.setAdapter(mAdapter);
-        mPostRecyclerView.setLayoutManager(layoutManager);
-        if (previousPosition > 0) {
-            mPostRecyclerView.scrollToPosition(previousPosition);
-        }
-    }
-
-    public void goBackToTop() {
-        if (mLinearLayoutManager != null) {
-            mLinearLayoutManager.scrollToPositionWithOffset(0, 0);
-            if (isInLazyMode) {
-                lazyModeRunnable.resetOldPosition();
-            }
-        } else if (mStaggeredGridLayoutManager != null) {
-            mStaggeredGridLayoutManager.scrollToPositionWithOffset(0, 0);
-            if (isInLazyMode) {
-                lazyModeRunnable.resetOldPosition();
-            }
-        }
-    }
-
-    public SortType getSortType() {
-        return sortType;
-    }
-
-    public int getPostType() {
-        return postType;
+    public void onResume() {
+        super.onResume();
+        adapter.setCanStartActivity(true);
+        list.onWindowVisibilityChanged(View.VISIBLE);
+        lazyMode.resume();
     }
 
     @Override
     public void onPause() {
         super.onPause();
-        if (isInLazyMode) {
-            pauseLazyMode(false);
-        }
-        if (mAdapter != null && mPostRecyclerView != null) {
-            mPostRecyclerView.onWindowVisibilityChanged(View.GONE);
+        lazyMode.pause();
+        list.onWindowVisibilityChanged(View.GONE);
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putLong(ID_STATE, id);
+        outState.putString(SORT_TYPE_STATE, model.getSortType().getType().value);
+        outState.putParcelable(FILTER_STATE, model.getFilter());
+        if (binding != null) {
+            outState.putBoolean(LAZY_MODE_STATE, lazyMode.isOn());
+            outState.putInt(COLUMNS_STATE, columns);
+            outState.putInt(POSITION_STATE, LazyMode.firstVisiblePosition(list));
         }
     }
 
     @Override
     public void onDestroyView() {
+        EventBus.getDefault().unregister(this);
+        binding = null;
+        lazyModeItem = null;
+        loadStates = null;
         super.onDestroyView();
-        unbinder.unbind();
+    }
+
+    // How the list looks
+
+    private PostListSettings readListSettings() {
+        PostListSettings read = PostListSettings.read(activity, feed, account, settings, layouts, nsfwSettings, history, currentAccount);
+        // The list does not wait for videos while it moves on by itself.
+        return lazyMode.isOn() ? read.withoutAutoplay() : read;
+    }
+
+    private void updateSettings() {
+        binding.swipeRefreshLayoutPostFragment.setEnabled(settings.getBoolean(SharedPreferencesUtils.PULL_TO_REFRESH, true));
+        PostListSettings newSettings = readListSettings();
+        if (!newSettings.equals(listSettings)) {
+            listSettings = newSettings;
+            adapter.setSettings(newSettings);
+            makeRowsAgain();
+        }
+        swipeActions.readSettings(settings);
+        swipeActions.setEnabled(columns == 1 && settings.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false));
+    }
+
+    private void makeRowsAgain() {
+        int position = LazyMode.firstVisiblePosition(list);
+        Parcelable place = list.getLayoutManager().onSaveInstanceState();
+        int oldColumns = columns;
+        list.setAdapter(null);
+        arrangeInColumns(listSettings.getColumns());
+        list.setAdapter(listAdapter);
+        if (columns == oldColumns) {
+            list.getLayoutManager().onRestoreInstanceState(place);
+        } else if (position != RecyclerView.NO_POSITION) {
+            list.scrollToPosition(position);
+        }
+    }
+
+    private void arrangeInColumns(int count) {
+        if (count == columns) {
+            return;
+        }
+        columns = count;
+        if (columnMargins != null) {
+            list.removeItemDecoration(columnMargins);
+            columnMargins = null;
+        }
+        if (count == 1) {
+            list.setLayoutManager(new LinearLayoutManagerBugFixed(activity));
+        } else {
+            columnMargins = new ColumnMargins(getResources().getDimensionPixelSize(R.dimen.staggeredLayoutManagerItemOffset), count);
+            list.addItemDecoration(columnMargins);
+            list.setLayoutManager(new StaggeredGridLayoutManager(count, StaggeredGridLayoutManager.VERTICAL));
+        }
+    }
+
+    public void choosePostLayout() {
+        if (listSettings != null) {
+            PostLayoutBottomSheetFragment.show(this, listSettings.getLayout());
+        }
     }
 
     @Override
-    public void onDestroy() {
-        EventBus.getDefault().unregister(this);
-        if (mPostRecyclerView != null) {
-            mPostRecyclerView.addOnWindowFocusChangedListener(null);
-        }
-        super.onDestroy();
-    }
-
-    private void onWindowFocusChanged(boolean hasWindowsFocus) {
-        if (mAdapter != null) {
-            mAdapter.setCanPlayVideo(hasWindowsFocus);
+    public void postLayoutSelected(int layout) {
+        layouts.edit().putInt(feed.layoutKey(), layout).apply();
+        if (binding != null) {
+            updateSettings();
         }
     }
 
-    public boolean isRecyclerViewItemSwipeable(RecyclerView.ViewHolder viewHolder) {
-        if (swipeActionEnabled) {
-            if (viewHolder instanceof PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) {
-                return !((PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) viewHolder).isSwipeLocked();
+    // What the list shows
+
+    private void showLoadStates(CombinedLoadStates states) {
+        if (binding == null) {
+            return;
+        }
+        LoadState refresh = states.getRefresh();
+        boolean isNews = loadStates == null || !refresh.equals(loadStates.getRefresh());
+        loadStates = states;
+        boolean isEmpty = adapter.getItemCount() == 0;
+        binding.swipeRefreshLayoutPostFragment.setRefreshing(refresh instanceof LoadState.Loading);
+        if (refresh instanceof LoadState.Error) {
+            LoadFailure failure = (LoadFailure) ((LoadState.Error) refresh).getError();
+            boolean isFilteredOut = failure instanceof FilteredOut;
+            if (isEmpty) {
+                showInfo(failure.describe(activity) + "\n"
+                        + getString(isFilteredOut ? R.string.load_posts_after_filtered : R.string.load_posts_error), view -> adapter.retry());
+            } else {
+                hideInfo();
+                if (isNews) {
+                    Snackbar.make(binding.getRoot(), failure.describe(activity), Snackbar.LENGTH_LONG)
+                            .setAction(isFilteredOut ? R.string.load_posts_after_filtered : R.string.retry, view -> adapter.retry()).show();
+                }
+            }
+        } else if (refresh instanceof LoadState.NotLoading) {
+            if (isEmpty && states.getAppend().getEndOfPaginationReached()) {
+                stopLazyMode();
+                showInfo(getEmptyText(), null);
+            } else {
+                hideInfo();
+            }
+            if (goToTopWhenLoaded && isNews) {
+                goToTopWhenLoaded = false;
+                goBackToTop();
+            } else if (positionToRestore != RecyclerView.NO_POSITION && !isEmpty) {
+                list.scrollToPosition(positionToRestore);
+            }
+            positionToRestore = RecyclerView.NO_POSITION;
+        } else {
+            hideInfo();
+        }
+    }
+
+    private String getEmptyText() {
+        if (model.getLoader() != null && model.getLoader().isWithoutCommunities()) {
+            return getString(feed.kind == PostFeed.Kind.GROUP ? R.string.anonymous_multireddit_no_community : R.string.no_followed_communities);
+        }
+        return getString(getIsNsfwSubreddit() && !SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account)
+                ? R.string.nsfw_community_hidden : R.string.no_posts);
+    }
+
+    private void showInfo(String text, @Nullable View.OnClickListener listener) {
+        binding.fetchPostInfoTextViewPostFragment.setText(text);
+        binding.fetchPostInfoLinearLayoutPostFragment.setOnClickListener(listener);
+        // Without anything to tap, the list below can still be pulled down.
+        binding.fetchPostInfoLinearLayoutPostFragment.setClickable(listener != null);
+        binding.fetchPostInfoLinearLayoutPostFragment.setVisibility(View.VISIBLE);
+    }
+
+    private void hideInfo() {
+        binding.fetchPostInfoLinearLayoutPostFragment.setVisibility(View.GONE);
+    }
+
+    /** To be called by the activity when it learns something about the community that explains an empty list. */
+    public void updateInfo() {
+        if (loadStates != null) {
+            showLoadStates(loadStates);
+        }
+    }
+
+    @Override
+    public void refresh() {
+        if (binding != null) {
+            stopLazyMode();
+            goToTopWhenLoaded = true;
+            adapter.refresh();
+        }
+    }
+
+    @Nullable
+    @Override
+    public SortType getSortType() {
+        return model == null || !feed.isSortable() ? null : model.getSortType();
+    }
+
+    @Override
+    public void chooseSortType() {
+        if (model == null || !feed.isSortable()) {
+            return;
+        }
+        SortTypeBottomSheetFragment.Choice choice = SortTypeBottomSheetFragment.Choice.FEED;
+        if (feed.kind == PostFeed.Kind.PERSON) {
+            choice = SortTypeBottomSheetFragment.Choice.PERSON;
+        } else if (feed.kind == PostFeed.Kind.GROUP || accessToken == null && feed.isHome(PostFeed.SUBSCRIBED)) {
+            choice = SortTypeBottomSheetFragment.Choice.MIXED_FEED;
+        }
+        SortTypeBottomSheetFragment.show(this, choice, model.getSortType().getType());
+    }
+
+    @Override
+    public void sortTypeSelected(SortType sortType) {
+        if (binding == null) {
+            return;
+        }
+        if (settings.getBoolean(SharedPreferencesUtils.SAVE_SORT_TYPE, true)) {
+            feed.saveSortType(sortTypes, sortType);
+        }
+        stopLazyMode();
+        goToTopWhenLoaded = true;
+        model.changeSortType(sortType);
+        showSortTypeInToolbar();
+    }
+
+    public void filterPosts() {
+        startActivity(FilteredPostsActivity.intent(activity, feed, null));
+    }
+
+    @Nullable
+    public PostFilter getPostFilter() {
+        return model == null ? null : model.getFilter();
+    }
+
+    /** Can also be called before the list is on the screen, for example when the screen was made again behind the form. */
+    public void changePostFilter(PostFilter filter) {
+        if (binding != null) {
+            stopLazyMode();
+        }
+        goToTopWhenLoaded = true;
+        model.changeFilter(filter);
+    }
+
+    public void hideReadPosts() {
+        if (model != null) {
+            model.leaveOutReadPosts();
+        }
+    }
+
+    /** Whether this list shows posts that the user has hidden, or those that the user has not hidden. */
+    private boolean belongsHere(boolean hidden) {
+        return feed.isList(PostFeed.HIDDEN) ? hidden : !hidden || feed.kind == PostFeed.Kind.PERSON;
+    }
+
+    private void setHidden(Post post, boolean hidden, boolean offerUndo) {
+        model.setLeftOut(post.getId(), !belongsHere(hidden));
+        HidePost.setHidden(retrofit.getRetrofit(), settings, account, accessToken, post.getId(), hidden, new HidePost.HidePostListener() {
+            @Override
+            public void success() {
+                post.setHidden(hidden);
+                EventBus.getDefault().post(new PostVisibilityChangedEvent(post.getId(), hidden));
+                if (offerUndo && binding != null) {
+                    Snackbar.make(binding.getRoot(), hidden ? R.string.post_hide_success : R.string.post_unhide_success, Snackbar.LENGTH_LONG)
+                            .setAction(R.string.undo, view -> setHidden(post, !hidden, false)).show();
+                }
             }
 
+            @Override
+            public void failed() {
+                model.setLeftOut(post.getId(), !belongsHere(!hidden));
+                Toast.makeText(activity, hidden ? R.string.post_hide_failed : R.string.post_unhide_failed, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private int findPost(int postId) {
+        List<Post> posts = adapter.snapshot();
+        for (int i = 0; i < posts.size(); i++) {
+            if (posts.get(i) != null && posts.get(i).getId() == postId) {
+                return i;
+            }
+        }
+        return RecyclerView.NO_POSITION;
+    }
+
+    @Subscribe
+    public void onPostVisibilityChanged(PostVisibilityChangedEvent event) {
+        int position = findPost(event.postId);
+        if (position != RecyclerView.NO_POSITION) {
+            adapter.peek(position).setHidden(event.hidden);
+        }
+        model.setLeftOut(event.postId, !belongsHere(event.hidden));
+    }
+
+    @Subscribe
+    public void onPostUpdateEvent(PostUpdateEventToPostList event) {
+        int position = findPost(event.post.getId());
+        if (position != RecyclerView.NO_POSITION) {
+            adapter.peek(position).update(event.post);
+            adapter.notifyItemChanged(position);
+        }
+    }
+
+    @Subscribe
+    public void onChangeNSFWEvent(ChangeNSFWEvent event) {
+        adapter.refresh();
+    }
+
+    @Subscribe
+    public void onChangeNetworkStatusEvent(ChangeNetworkStatusEvent event) {
+        updateSettings();
+    }
+
+    @Subscribe
+    public void onPostListRequested(PostListRequestEvent event) {
+        if (event.listId == id && model.getLoader() != null) {
+            event.receiver.start(adapter.snapshot().getItems(), feed, model.getFilter(), model.getSortType(), model.getLoader());
+        }
+    }
+
+    // Moving through the list
+
+    @Override
+    public void goBackToTop() {
+        if (binding == null) {
+            return;
+        }
+        scrollToTopOf(0);
+        lazyMode.startOver();
+    }
+
+    private void scrollToTopOf(int position) {
+        RecyclerView.LayoutManager layoutManager = list.getLayoutManager();
+        if (layoutManager instanceof LinearLayoutManager) {
+            ((LinearLayoutManager) layoutManager).scrollToPositionWithOffset(position, 0);
+        } else {
+            ((StaggeredGridLayoutManager) layoutManager).scrollToPositionWithOffset(position, 0);
+        }
+    }
+
+    @Override
+    public boolean handleKeyDown(int keyCode) {
+        boolean isUp = keyCode == KeyEvent.KEYCODE_VOLUME_UP;
+        if (binding == null || columns != 1 || !isUp && keyCode != KeyEvent.KEYCODE_VOLUME_DOWN
+                || !settings.getBoolean(SharedPreferencesUtils.VOLUME_KEYS_NAVIGATE_POSTS, false)) {
+            return false;
+        }
+        int position = LazyMode.firstVisiblePosition(list);
+        if (position != RecyclerView.NO_POSITION) {
+            scrollToTopOf(Math.max(0, isUp ? position - 1 : position + 1));
+        }
+        return true;
+    }
+
+    private float readLazyModeInterval() {
+        return Float.parseFloat(settings.getString(SharedPreferencesUtils.LAZY_MODE_INTERVAL_KEY, "2.5"));
+    }
+
+    private void startLazyMode() {
+        if (adapter.getItemCount() == 0) {
+            Toast.makeText(activity, R.string.no_posts_no_lazy_mode, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        float seconds = readLazyModeInterval();
+        lazyMode.start(seconds);
+        updateSettings();
+        showLazyModeItem();
+        Toast.makeText(activity, getString(R.string.lazy_mode_start, seconds), Toast.LENGTH_SHORT).show();
+    }
+
+    private void stopLazyMode() {
+        if (lazyMode.isOn()) {
+            lazyMode.stop();
+            updateSettings();
+            showLazyModeItem();
+            Toast.makeText(activity, R.string.lazy_mode_stop, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // Menu
+
+    private void showLazyModeItem() {
+        if (lazyModeItem != null) {
+            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, lazyModeItem,
+                    getString(lazyMode.isOn() ? R.string.action_stop_lazy_mode : R.string.action_start_lazy_mode));
+        }
+    }
+
+    @Override
+    public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
+        if (binding == null) {
+            return;
+        }
+        inflater.inflate(R.menu.post_fragment, menu);
+        for (int i = 0; i < menu.size(); i++) {
+            Utils.setTitleWithCustomFontToMenuItem(activity.typeface, menu.getItem(i), null);
+        }
+        lazyModeItem = menu.findItem(R.id.action_lazy_mode_post_fragment);
+        showLazyModeItem();
+        boolean isFiltered = activity instanceof FilteredPostsActivity;
+        menu.findItem(R.id.action_filter_posts_post_fragment).setVisible(!isFiltered);
+        menu.findItem(R.id.action_more_options_post_fragment).setVisible(!isFiltered);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        int itemId = item.getItemId();
+        if (itemId == R.id.action_lazy_mode_post_fragment) {
+            if (lazyMode.isOn()) {
+                stopLazyMode();
+            } else {
+                startLazyMode();
+            }
+            return true;
+        } else if (itemId == R.id.action_filter_posts_post_fragment) {
+            filterPosts();
+            return true;
+        } else if (itemId == R.id.action_more_options_post_fragment) {
+            FeedActionsBottomSheetFragment.show(activity, NavigationSettings.menu(accessToken != null));
             return true;
         }
-
         return false;
     }
 
-    public SortType newSortType(String sortTypeText, String sortTimeText) {
-        SortType.Type st = SortType.Type.fromValue(sortTypeText);
-        st = st == null ? SortType.Type.NEW : st;
-        SortType result;
-        if (sortTypeText.startsWith("Top")) {
-            sortTimeText = st.value.substring(3);
-            result = new SortType(st, SortType.Time.fromValue(sortTimeText));
-        } else if (sortTimeText != null) {
-            SortType.Time sortTime = SortType.Time.fromValue(sortTimeText);
-            SortType.Type sortType = SortType.Type.fromValue("Top" + sortTimeText);
-            result = new SortType(sortType != null ? sortType : st, sortTime);
-        } else {
-            result = new SortType(st);
-        }
+    // What the rows ask for
 
-        return result;
+    public long getPostFragmentId() {
+        return id;
     }
 
-    private static abstract class LazyModeRunnable implements Runnable {
-        private int currentPosition = -1;
+    public boolean getIsNsfwSubreddit() {
+        return activity instanceof FeedActivity && ((FeedActivity) activity).isNsfwCommunity();
+    }
 
-        int getCurrentPosition() {
-            return currentPosition;
-        }
+    /** Whether the user muted or unmuted a video in a list before, null if that is not remembered. */
+    @Nullable
+    public Boolean getMasterMutingOption() {
+        return listSettings.getRememberMuting() ? VideoMuteState.get() : null;
+    }
 
-        void setCurrentPosition(int currentPosition) {
-            this.currentPosition = currentPosition;
-        }
-
-        void incrementCurrentPosition() {
-            currentPosition++;
-        }
-
-        void resetOldPosition() {
-            currentPosition = -1;
+    public void videoAutoplayChangeMutingOption(boolean isMute) {
+        if (listSettings.getRememberMuting()) {
+            VideoMuteState.set(isMute);
         }
     }
 
-    private static class StaggeredGridLayoutManagerItemOffsetDecoration extends RecyclerView.ItemDecoration {
+    public void markPostAsRead(Post post) {
+        markPostAsRead.mark(post);
+    }
 
-        private int mItemOffset;
-        private int mNColumns;
+    /** The instance sends the icons together with the posts, so whoever has none there has no icon. */
+    public void loadIcon(String name, boolean isCommunity, LoadIconListener listener) {
+        listener.loadIconSuccess(name, null);
+    }
 
-        StaggeredGridLayoutManagerItemOffsetDecoration(int itemOffset, int nColumns) {
-            mItemOffset = itemOffset;
-            mNColumns = nColumns;
-        }
+    /** Puts the same space around the columns as between them. */
+    private static final class ColumnMargins extends RecyclerView.ItemDecoration {
+        private final int width;
+        private final int columns;
 
-        StaggeredGridLayoutManagerItemOffsetDecoration(@NonNull Context context, @DimenRes int itemOffsetId, int nColumns) {
-            this(context.getResources().getDimensionPixelSize(itemOffsetId), nColumns);
+        ColumnMargins(int width, int columns) {
+            this.width = width;
+            this.columns = columns;
         }
 
         @Override
-        public void getItemOffsets(@NonNull Rect outRect, @NonNull View view, @NonNull RecyclerView parent,
+        public void getItemOffsets(@NonNull Rect margins, @NonNull View view, @NonNull RecyclerView parent,
                                    @NonNull RecyclerView.State state) {
-            super.getItemOffsets(outRect, view, parent, state);
-
-            StaggeredGridLayoutManager.LayoutParams layoutParams = (StaggeredGridLayoutManager.LayoutParams) view.getLayoutParams();
-
-            int spanIndex = layoutParams.getSpanIndex();
-
-            int halfOffset = mItemOffset / 2;
-
-            if (mNColumns == 2) {
-                if (spanIndex == 0) {
-                    outRect.set(halfOffset, 0, halfOffset / 2, 0);
-                } else {
-                    outRect.set(halfOffset / 2, 0, halfOffset, 0);
-                }
-            } else if (mNColumns == 3) {
-                if (spanIndex == 0) {
-                    outRect.set(halfOffset, 0, halfOffset / 2, 0);
-                } else if (spanIndex == 1) {
-                    outRect.set(halfOffset / 2, 0, halfOffset / 2, 0);
-                } else {
-                    outRect.set(halfOffset / 2, 0, halfOffset, 0);
-                }
-            }
+            StaggeredGridLayoutManager.LayoutParams place = (StaggeredGridLayoutManager.LayoutParams) view.getLayoutParams();
+            boolean isFirst = place.isFullSpan() || place.getSpanIndex() == 0;
+            boolean isLast = place.isFullSpan() || place.getSpanIndex() == columns - 1;
+            margins.set(isFirst ? width / 2 : width / 4, 0, isLast ? width / 2 : width / 4, 0);
         }
-    }
-
-    public interface LoadIconListener {
-        void loadIconSuccess(String subredditOrUserName, String iconUrl);
     }
 }

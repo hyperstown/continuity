@@ -9,6 +9,7 @@ import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -22,10 +23,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -36,6 +40,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.view.menu.MenuItemImpl;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
+import androidx.core.util.Consumer;
 import androidx.core.view.MenuItemCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
@@ -46,9 +51,7 @@ import androidx.viewpager2.widget.ViewPager2;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.android.material.shape.CornerFamily;
-import com.google.android.material.shape.MaterialShapeDrawable;
-import com.google.android.material.shape.ShapeAppearanceModel;
+import com.google.android.material.shape.RelativeCornerSize;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.tabs.TabLayout;
 
@@ -60,6 +63,7 @@ import eu.toldi.infinityforlemmy.AppBarStateChangeListener;
 import eu.toldi.infinityforlemmy.CustomFontReceiver;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.customviews.slidr.widget.SliderPanel;
 import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.ContentFontStyle;
@@ -85,11 +89,15 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     public Typeface typeface;
     public Typeface titleTypeface;
     public Typeface contentTypeface;
+    /** Follows a swipe to the right, which closes the screen; null if the user turned that off. */
     @Nullable
-    public SliderPanel mSliderPanel;
+    private SliderPanel sliderPanel;
+    /** The pages of this screen, if it has any. */
+    @Nullable
+    ViewPager2 pages;
+    private boolean isOnFirstPage = true;
+    private boolean isHeldStill;
     private final Handler translucencyHandler = new Handler(Looper.getMainLooper());
-    @Nullable
-    public ViewPager2 mViewPager2;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -256,9 +264,16 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        // The user may come back from the settings.
+        updateSwiping();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mSliderPanel != null) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && sliderPanel != null) {
             // A screen that comes back within the delay below must not turn opaque afterwards.
             translucencyHandler.removeCallbacksAndMessages(null);
             // Android also resumes a covered screen for a moment when it recreates it, and pauses it right after, which
@@ -273,7 +288,7 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         super.onPause();
         // Swipe-to-go-back needs a translucent window, which keeps the screens below it drawing. Once another screen
         // covers this one, stop being translucent so they can rest; onResume turns it back on.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mSliderPanel != null && !isFinishing()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && sliderPanel != null && !isFinishing()) {
             translucencyHandler.removeCallbacksAndMessages(null);
             translucencyHandler.postDelayed(() -> setTranslucent(false), 500);
         }
@@ -390,6 +405,27 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         });
     }
 
+    /**
+     * Lets the screen draw behind the system's bars, if it should.
+     *
+     * @param withKeyboard whether to keep clear of the keyboard, too
+     * @param listener     keeps the views of the screen clear of the bars and the cutout
+     */
+    protected void drawBehindSystemBars(@NonNull View root, boolean withKeyboard, @NonNull Consumer<Insets> listener) {
+        if (!isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            getWindow().setDecorFitsSystemWindows(false);
+        } else {
+            getWindow().setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS);
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
+            listener.accept(Utils.getInsets(insets, withKeyboard, isForcedImmersiveInterface()));
+            return insets;
+        });
+    }
+
     /** Sets the margins that are not {@link #IGNORE_MARGIN}. */
     public static <T extends View> void setMargins(T view, int left, int top, int right, int bottom) {
         ViewGroup.LayoutParams lp = view.getLayoutParams();
@@ -477,6 +513,21 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 customThemeWrapper.getTabLayoutWithCollapsedCollapsingToolbarTextColor());
     }
 
+    /** @param statistics a block with an icon and a text for each of the numbers */
+    public void applyStatisticsTheme(ViewGroup statistics) {
+        for (int i = 0; i < statistics.getChildCount(); i++) {
+            View view = statistics.getChildAt(i);
+            if (view instanceof ImageView) {
+                ((ImageView) view).setColorFilter(customThemeWrapper.getPrimaryTextColor());
+            } else if (view instanceof TextView) {
+                ((TextView) view).setTextColor(customThemeWrapper.getPrimaryTextColor());
+                if (typeface != null) {
+                    ((TextView) view).setTypeface(typeface);
+                }
+            }
+        }
+    }
+
     protected void applyButtonTheme(Button button){
         button.setBackgroundTintList(ColorStateList.valueOf(customThemeWrapper.getColorAccent()));
         button.setTextColor(customThemeWrapper.getFABIconColor());
@@ -486,13 +537,7 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         fab.setBackgroundTintList(ColorStateList.valueOf(customThemeWrapper.getColorAccent()));
         fab.setImageTintList(ColorStateList.valueOf(customThemeWrapper.getFABIconColor()));
         if (isCircular) {
-            ShapeAppearanceModel shapeAppearanceModel = ShapeAppearanceModel.builder()
-                    .setAllCorners(CornerFamily.ROUNDED, 100) // Adjust the radius value to control the roundness
-                    .build();
-
-            // Apply the circular shape to the FAB
-            MaterialShapeDrawable shapeDrawable = new MaterialShapeDrawable(shapeAppearanceModel);
-            fab.setShapeAppearanceModel(shapeAppearanceModel);
+            fab.setShapeAppearanceModel(fab.getShapeAppearanceModel().withCornerSize(new RelativeCornerSize(0.5f)));
         }
     }
 
@@ -521,13 +566,68 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
         this.contentTypeface = contentTypeface;
     }
 
-
-    public void lockSwipeRightToGoBack() {
-
+    /** Lets the user close this screen with a swipe to the right, unless they turned that off. */
+    protected void enableSwipeRightToGoBack() {
+        if (getDefaultSharedPreferences().getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
+            sliderPanel = Slidr.attach(this);
+        }
     }
 
-    public void unlockSwipeRightToGoBack() {
+    protected void setPages(@NonNull ViewPager2 pages) {
+        this.pages = pages;
+        pages.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
+            @Override
+            public void onPageSelected(int position) {
+                BaseActivity.this.onPageSelected(position);
+            }
+        });
+    }
 
+    protected void onPageSelected(int position) {
+        // From the other pages, a swipe to the right leads to the page before.
+        isOnFirstPage = position == 0;
+        updateSwiping();
+    }
+
+    /** Keeps the screen and its pages where they are while the user swipes something on it sideways. */
+    public void holdStill(boolean hold) {
+        isHeldStill = hold;
+        updateSwiping();
+    }
+
+    /** @param event what happens to a view that the user can swipe sideways */
+    public void holdStillDuring(MotionEvent event) {
+        int action = event.getActionMasked();
+        holdStill(action != MotionEvent.ACTION_UP && action != MotionEvent.ACTION_CANCEL);
+    }
+
+    private void updateSwiping() {
+        if (sliderPanel != null) {
+            if (isHeldStill || !isOnFirstPage) {
+                sliderPanel.lock();
+            } else {
+                sliderPanel.unlock();
+            }
+        }
+        if (pages != null) {
+            pages.setUserInputEnabled(!isHeldStill && canSwipeBetweenPages());
+        }
+    }
+
+    protected boolean canSwipeBetweenPages() {
+        return !getDefaultSharedPreferences().getBoolean(SharedPreferencesUtils.DISABLE_SWIPING_BETWEEN_TABS, false);
+    }
+
+    /** The screen that shows a view with this context, if it is one of this kind. */
+    @Nullable
+    public static BaseActivity of(Context context) {
+        while (context instanceof ContextWrapper) {
+            if (context instanceof BaseActivity) {
+                return (BaseActivity) context;
+            }
+            context = ((ContextWrapper) context).getBaseContext();
+        }
+        return null;
     }
 
     public void copyLink(String link) {

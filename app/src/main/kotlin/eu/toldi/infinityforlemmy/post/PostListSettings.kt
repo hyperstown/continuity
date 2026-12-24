@@ -1,0 +1,154 @@
+package eu.toldi.infinityforlemmy.post
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.content.res.Configuration
+import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
+import eu.toldi.infinityforlemmy.utils.Utils
+
+/**
+ * The settings that shape a list of posts, as they were at one moment. A list reads them again whenever it becomes visible
+ * and compares them with those it was built with.
+ */
+data class PostListSettings(
+    val layout: Int,
+    val linkLayout: Int,
+    val columns: Int,
+    val blurNsfw: Boolean,
+    val showNsfwInNsfwCommunities: Boolean,
+    val voteButtonsOnTheRight: Boolean,
+    val upvoteOnSave: Boolean,
+    val elapsedTime: Boolean,
+    val timeFormat: String,
+    val absoluteVotes: Boolean,
+    val hideVotes: Boolean,
+    val hideDownvotes: Boolean,
+    val separateVotes: Boolean,
+    val hideComments: Boolean,
+    val hideType: Boolean,
+    val hideInstances: Boolean,
+    val hideText: Boolean,
+    val displayNames: Boolean,
+    val shareLocalLinks: Boolean,
+    val fixedHeight: Boolean,
+    val maxResolution: Int,
+    val compactDividers: Boolean,
+    val compactThumbnailOnTheLeft: Boolean,
+    val compactButtonsHidden: Boolean,
+    val compactLongPressHidesButtons: Boolean,
+    val galleryClickOpensMedia: Boolean,
+    val dataSaving: Boolean,
+    val disablePreviews: Boolean,
+    val disableVideoPreviews: Boolean,
+    val autoplay: Boolean,
+    val autoplayNsfw: Boolean,
+    val autoplayVisibleArea: Double,
+    val muteAutoplay: Boolean,
+    val muteNsfw: Boolean,
+    val rememberMuting: Boolean,
+    val legacyVideoControls: Boolean,
+    val easierFullScreen: Boolean,
+    val markAsRead: Boolean,
+    val markAsReadAfterVoting: Boolean,
+    val markAsReadOnScroll: Boolean,
+) {
+    fun withoutAutoplay() = copy(autoplay = false)
+
+    companion object {
+        /** @param account the full name of the current account, null while signed out */
+        @JvmStatic
+        fun read(
+            context: Context, feed: PostFeed, account: String?, settings: SharedPreferences, layouts: SharedPreferences,
+            nsfwSettings: SharedPreferences, history: SharedPreferences, currentAccount: SharedPreferences,
+        ): PostListSettings {
+            val owner = account.orEmpty()
+            val network = Utils.getConnectedNetwork(context)
+            val layout = layouts.getInt(feed.layoutKey(), settings.getString(SharedPreferencesUtils.DEFAULT_POST_LAYOUT_KEY, "0")!!.toInt())
+            val hideDownvotes = !currentAccount.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true)
+            return PostListSettings(
+                layout = layout,
+                linkLayout = settings.getString(SharedPreferencesUtils.DEFAULT_LINK_POST_LAYOUT_KEY, "-1")!!.toInt(),
+                columns = readColumns(context, settings, layout),
+                blurNsfw = nsfwSettings.getBoolean(owner + SharedPreferencesUtils.BLUR_NSFW_BASE, true),
+                showNsfwInNsfwCommunities = nsfwSettings.getBoolean(owner + SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS, false),
+                voteButtonsOnTheRight = settings.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false),
+                upvoteOnSave = settings.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false),
+                elapsedTime = settings.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false),
+                timeFormat = settings.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE)!!,
+                absoluteVotes = settings.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true),
+                hideVotes = settings.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_VOTES, false),
+                hideDownvotes = hideDownvotes,
+                separateVotes = settings.getBoolean(SharedPreferencesUtils.POST_SEPARATE_UP_AND_DOWN_VOTES, false) && !hideDownvotes,
+                hideComments = settings.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_COMMENTS, false),
+                hideType = settings.getBoolean(SharedPreferencesUtils.HIDE_POST_TYPE, false),
+                hideInstances = settings.getBoolean(SharedPreferencesUtils.HIDE_SUBREDDIT_AND_USER_PREFIX, false),
+                hideText = settings.getBoolean(SharedPreferencesUtils.HIDE_TEXT_POST_CONTENT, false),
+                displayNames = settings.getBoolean(SharedPreferencesUtils.POST_DISPLAY_NAME_INSTEAD_OF_USERNAME, true),
+                shareLocalLinks = settings.getBoolean(SharedPreferencesUtils.SHARE_LINK_ON_LOCAL_INSTANCE, false),
+                fixedHeight = settings.getBoolean(SharedPreferencesUtils.FIXED_HEIGHT_PREVIEW_IN_CARD, false),
+                maxResolution = settings.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, null)?.toIntOrNull() ?: 5_000_000,
+                compactDividers = settings.getBoolean(SharedPreferencesUtils.SHOW_DIVIDER_IN_COMPACT_LAYOUT, true),
+                compactThumbnailOnTheLeft = settings.getBoolean(SharedPreferencesUtils.SHOW_THUMBNAIL_ON_THE_LEFT_IN_COMPACT_LAYOUT, false),
+                compactButtonsHidden = settings.getBoolean(SharedPreferencesUtils.POST_COMPACT_LAYOUT_TOOLBAR_HIDDEN_BY_DEFAULT, false),
+                compactLongPressHidesButtons = settings.getBoolean(SharedPreferencesUtils.LONG_PRESS_TO_HIDE_TOOLBAR_IN_COMPACT_LAYOUT, false),
+                galleryClickOpensMedia = settings.getBoolean(SharedPreferencesUtils.CLICK_TO_SHOW_MEDIA_IN_GALLERY_LAYOUT, false),
+                dataSaving = when (settings.getString(SharedPreferencesUtils.DATA_SAVING_MODE, SharedPreferencesUtils.DATA_SAVING_MODE_OFF)) {
+                    SharedPreferencesUtils.DATA_SAVING_MODE_ALWAYS -> true
+                    SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA -> network == Utils.NETWORK_TYPE_CELLULAR
+                    else -> false
+                },
+                disablePreviews = settings.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false),
+                disableVideoPreviews = settings.getBoolean(SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS, false),
+                autoplay = when (settings.getString(SharedPreferencesUtils.VIDEO_AUTOPLAY, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_NEVER)) {
+                    SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ALWAYS_ON -> true
+                    SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI -> network == Utils.NETWORK_TYPE_WIFI
+                    else -> false
+                },
+                autoplayNsfw = settings.getBoolean(SharedPreferencesUtils.AUTOPLAY_NSFW_VIDEOS, true),
+                autoplayVisibleArea = if (isPortrait(context)) {
+                    settings.getInt(SharedPreferencesUtils.START_AUTOPLAY_VISIBLE_AREA_OFFSET_PORTRAIT, 75) / 100.0
+                } else {
+                    settings.getInt(SharedPreferencesUtils.START_AUTOPLAY_VISIBLE_AREA_OFFSET_LANDSCAPE, 50) / 100.0
+                },
+                muteAutoplay = settings.getBoolean(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, true),
+                muteNsfw = settings.getBoolean(SharedPreferencesUtils.MUTE_NSFW_VIDEO, false),
+                rememberMuting = settings.getBoolean(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED, false),
+                legacyVideoControls = settings.getBoolean(SharedPreferencesUtils.LEGACY_AUTOPLAY_VIDEO_CONTROLLER_UI, false),
+                easierFullScreen = settings.getBoolean(SharedPreferencesUtils.EASIER_TO_WATCH_IN_FULL_SCREEN, true),
+                markAsRead = history.getBoolean(owner + SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE, true),
+                markAsReadAfterVoting = history.getBoolean(owner + SharedPreferencesUtils.MARK_POSTS_AS_READ_AFTER_VOTING_BASE, false),
+                markAsReadOnScroll = history.getBoolean(owner + SharedPreferencesUtils.MARK_POSTS_AS_READ_ON_SCROLL_BASE, false),
+            )
+        }
+
+        private fun isPortrait(context: Context) =
+            context.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+
+        private fun readColumns(context: Context, settings: SharedPreferences, layout: Int): Int {
+            val portrait = isPortrait(context)
+            val tablet = context.resources.getBoolean(R.bool.isTablet)
+            val key = when (layout) {
+                SharedPreferencesUtils.POST_LAYOUT_CARD_2 ->
+                    if (portrait) SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_CARD_LAYOUT_2
+                    else SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_CARD_LAYOUT_2
+                SharedPreferencesUtils.POST_LAYOUT_COMPACT ->
+                    if (portrait) SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_COMPACT_LAYOUT
+                    else SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_COMPACT_LAYOUT
+                SharedPreferencesUtils.POST_LAYOUT_GALLERY ->
+                    if (portrait) SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_GALLERY_LAYOUT
+                    else SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_GALLERY_LAYOUT
+                else -> if (tablet && settings.getBoolean(SharedPreferencesUtils.ENABLE_FOLD_SUPPORT, false)) {
+                    if (portrait) SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_UNFOLDED
+                    else SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_UNFOLDED
+                } else {
+                    if (portrait) SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT
+                    else SharedPreferencesUtils.NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE
+                }
+            }
+            val isCard = layout == SharedPreferencesUtils.POST_LAYOUT_CARD || layout == SharedPreferencesUtils.POST_LAYOUT_CARD_3
+            val single = portrait && layout != SharedPreferencesUtils.POST_LAYOUT_GALLERY && !(tablet && isCard)
+            return settings.getString(key, null)?.toIntOrNull() ?: if (single) 1 else 2
+        }
+    }
+}

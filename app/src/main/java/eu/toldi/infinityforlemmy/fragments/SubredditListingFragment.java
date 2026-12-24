@@ -34,7 +34,6 @@ import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.subreddit.CommunitySubscription;
 import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
-import eu.toldi.infinityforlemmy.subreddit.SubredditWithSelection;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
@@ -144,13 +143,14 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
         return getArguments().getString(EXTRA_QUERY) != null;
     }
 
-    public ArrayList<SubredditWithSelection> getSelectedSubredditNames() {
-        ArrayList<SubredditWithSelection> selected = new ArrayList<>();
+    /** The full names of the selected communities. */
+    public ArrayList<String> getSelectedSubredditNames() {
+        ArrayList<String> selected = new ArrayList<>();
         List<SubredditData> communities = adapter == null ? null : adapter.getCurrentList();
         for (int i = 0; communities != null && i < communities.size(); i++) {
             SubredditData community = communities.get(i);
             if (community != null && community.isSelected()) {
-                selected.add(new SubredditWithSelection(community.getName(), community.getIconUrl(), community.getFullName()));
+                selected.add(community.getFullName());
             }
         }
         return selected;

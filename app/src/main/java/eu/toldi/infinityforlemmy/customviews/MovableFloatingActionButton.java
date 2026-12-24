@@ -1,19 +1,13 @@
 package eu.toldi.infinityforlemmy.customviews;
 
 import android.content.Context;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-
-import androidx.annotation.Nullable;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-
-import eu.toldi.infinityforlemmy.customviews.slidr.widget.SliderPanel;
+import eu.toldi.infinityforlemmy.activities.BaseActivity;
 
 public class MovableFloatingActionButton extends FloatingActionButton implements View.OnTouchListener {
     private final static float CLICK_DRAG_TOLERANCE = 50;
@@ -23,9 +17,6 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
 
     private float downRawX, downRawY;
     private float dX, dY;
-    // Dragging the button must not also swipe the screen away.
-    @Nullable
-    private SliderPanel sliderPanel;
 
     public MovableFloatingActionButton(Context context) {
         super(context);
@@ -44,16 +35,6 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
 
     private void init() {
         setOnTouchListener(this);
-        new Handler(Looper.getMainLooper()).post(() -> {
-            ViewParent parent = getParent();
-            while (parent != null) {
-                if (parent instanceof SliderPanel) {
-                    sliderPanel = (SliderPanel) parent;
-                    break;
-                }
-                parent = parent.getParent();
-            }
-        });
     }
 
     @Override
@@ -61,6 +42,11 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
         ViewGroup.MarginLayoutParams layoutParams = (ViewGroup.MarginLayoutParams)view.getLayoutParams();
 
         int action = motionEvent.getAction();
+        BaseActivity activity = BaseActivity.of(getContext());
+        if (activity != null) {
+            // Dragging the button must not also swipe the screen away.
+            activity.holdStillDuring(motionEvent);
+        }
         if (action == MotionEvent.ACTION_DOWN) {
             downTime = System.currentTimeMillis();
             moved = false;
@@ -69,10 +55,6 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
             downRawY = motionEvent.getRawY();
             dX = view.getX() - downRawX;
             dY = view.getY() - downRawY;
-
-            if (sliderPanel != null) {
-                sliderPanel.lock();
-            }
 
             return true;
 
@@ -122,9 +104,6 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
 
             return true;
         } else if (action == MotionEvent.ACTION_UP) {
-            if (sliderPanel != null) {
-                sliderPanel.unlock();
-            }
             if (longClicked) {
                 longClicked = false;
                 return true;
@@ -142,9 +121,6 @@ public class MovableFloatingActionButton extends FloatingActionButton implements
                 return true;
             }
         } else {
-            if (sliderPanel != null) {
-                sliderPanel.unlock();
-            }
             return super.onTouchEvent(motionEvent);
         }
     }

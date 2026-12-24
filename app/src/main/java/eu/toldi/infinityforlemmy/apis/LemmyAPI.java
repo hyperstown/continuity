@@ -2,8 +2,6 @@ package eu.toldi.infinityforlemmy.apis;
 
 import androidx.annotation.NonNull;
 
-import com.google.common.util.concurrent.ListenableFuture;
-
 import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
 import eu.toldi.infinityforlemmy.dto.AuthDTO;
 import eu.toldi.infinityforlemmy.dto.BlockCommunityDTO;
@@ -34,7 +32,6 @@ import eu.toldi.infinityforlemmy.message.MessageCount;
 import java.util.Map;
 import okhttp3.MultipartBody;
 import retrofit2.Call;
-import retrofit2.Response;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
@@ -44,6 +41,7 @@ import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Part;
 import retrofit2.http.Query;
+import retrofit2.http.QueryMap;
 
 public interface LemmyAPI {
     @GET("api/v3/post/site_metadata")
@@ -118,23 +116,9 @@ public interface LemmyAPI {
     @POST("api/v3/post/delete")
     Call<String> postDelete(@Body DeletePostDTO params);
 
+    /** A person and what they posted, by any of Lemmy's parameters for it. */
     @GET("api/v3/user")
-    ListenableFuture<Response<String>> getUserPostsListenableFuture(
-            @Query("username") String username,
-            @Query("sort") String sort,
-            @Query("page") Integer page,
-            @Query("limit") Integer limit,
-            @Query("saved_only") Boolean saved_only,
-            @Query("auth") String access_token);
-
-    @GET("api/v3/user")
-    Call<String> getUserPosts(
-            @Query("username") String username,
-            @Query("sort") String sort,
-            @Query("page") Integer page,
-            @Query("limit") Integer limit,
-            @Query("saved_only") Boolean saved_only,
-            @Query("auth") String access_token);
+    Call<String> getPerson(@QueryMap Map<String, Object> query);
 
     @GET("api/v3/user")
     Call<String> getUserComments(
@@ -142,7 +126,6 @@ public interface LemmyAPI {
             @Query("sort") String sort,
             @Query("page") Integer page,
             @Query("limit") Integer limit,
-            @Query("saved_only") Boolean saved_only,
             @Query("auth") String access_token);
 
 
@@ -155,40 +138,15 @@ public interface LemmyAPI {
             @Query("auth") String auth
     );
 
+    /** A list of posts, by any of Lemmy's parameters for it. */
     @GET("api/v3/post/list")
-    ListenableFuture<Response<String>> getPostsListenableFuture(
-            @Query("type_") String type_,
-            @Query("sort") String sort,
-            @Query("page") Integer page,
-            @Query("limit") Integer limit,
-            @Query("community_id") Integer community_id,
-            @Query("community_name") String community_name,
-            @Query("saved_only") Boolean saved_only,
-            @Query("auth") String auth
-    );
-
-    @GET("api/v3/post/list")
-    Call<String> getPosts(
-            @Query("type_") String type_,
-            @Query("sort") String sort,
-            @Query("page") Integer page,
-            @Query("limit") Integer limit,
-            @Query("community_id") Integer community_id,
-            @Query("community_name") String community_name,
-            @Query("saved_only") Boolean saved_only,
-            @Query("auth") String auth
-    );
-
-    @GET("api/v3/post/list")
-    ListenableFuture<Response<String>> getVotedPosts(@Query("type_") String type,
-            @Query("sort") String sort, @Query("page") Integer page, @Query("limit") int limit,
-            @Query("liked_only") Boolean likedOnly, @Query("disliked_only") Boolean dislikedOnly,
-            @Query("show_read") boolean showRead, @Header("Authorization") String authorization);
+    Call<String> getPosts(@QueryMap Map<String, Object> query);
 
     @GET("api/v3/comment/list")
-    Call<String> getVotedComments(@Query("type_") String type, @Query("sort") String sort,
-            @Query("page") int page, @Query("limit") int limit, @Query("liked_only") Boolean likedOnly,
-            @Query("disliked_only") Boolean dislikedOnly, @Header("Authorization") String authorization);
+    Call<String> getAccountComments(@Query("type_") String type, @Query("sort") String sort,
+            @Query("page") int page, @Query("limit") int limit, @Query("saved_only") Boolean savedOnly,
+            @Query("liked_only") Boolean likedOnly, @Query("disliked_only") Boolean dislikedOnly,
+            @Query("auth") String accessToken);
 
     @Headers("Content-Type: application/json")
     @POST("api/v3/post/like")
@@ -237,19 +195,9 @@ public interface LemmyAPI {
             @Query("auth") String auth
     );
 
+    /** A search by any of Lemmy's parameters for it. */
     @GET("api/v3/search")
-    ListenableFuture<Response<String>> searchLive(
-            @Query("q") String q,
-            @Query("community_id") Integer communityId,
-            @Query("community_name") String communityName,
-            @Query("creator_id") Integer creatorId,
-            @Query("type_") String type,
-            @Query("sort") String sort,
-            @Query("listing_type") String listingType,
-            @Query("page") Integer page,
-            @Query("limit") Integer limit,
-            @Query("auth") String auth
-    );
+    Call<String> search(@QueryMap Map<String, Object> query);
 
     @GET("api/v3/search")
     Call<String> search(

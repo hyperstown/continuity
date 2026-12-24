@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.activities;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -20,13 +21,13 @@ import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
 import eu.toldi.infinityforlemmy.community.LemmyRandom;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 
 public class FetchRandomSubredditOrPostActivity extends BaseActivity {
 
-    public static final String EXTRA_RANDOM_OPTION = "ERO";
+    private static final String EXTRA_IS_POST = "EIP";
+    private static final String EXTRA_IS_NSFW = "EIN";
 
     @BindView(R.id.relative_layout_fetch_random_subreddit_or_post_activity)
     RelativeLayout relativeLayout;
@@ -42,6 +43,13 @@ public class FetchRandomSubredditOrPostActivity extends BaseActivity {
     Executor mExecutor;
     private boolean isCanceled = false;
 
+    /** @param isPost whether to open a post, or else a community */
+    public static Intent intent(Context context, boolean isPost, boolean isNsfw) {
+        return new Intent(context, FetchRandomSubredditOrPostActivity.class)
+                .putExtra(EXTRA_IS_POST, isPost)
+                .putExtra(EXTRA_IS_NSFW, isNsfw);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ((Infinity) getApplicationContext()).getAppComponent().inject(this);
@@ -52,10 +60,8 @@ public class FetchRandomSubredditOrPostActivity extends BaseActivity {
 
         ButterKnife.bind(this);
 
-        int option = getIntent().getIntExtra(EXTRA_RANDOM_OPTION, RandomBottomSheetFragment.RANDOM_SUBREDDIT);
-
-        boolean post = option == RandomBottomSheetFragment.RANDOM_POST || option == RandomBottomSheetFragment.RANDOM_NSFW_POST;
-        boolean nsfw = option == RandomBottomSheetFragment.RANDOM_NSFW_SUBREDDIT || option == RandomBottomSheetFragment.RANDOM_NSFW_POST;
+        boolean post = getIntent().getBooleanExtra(EXTRA_IS_POST, false);
+        boolean nsfw = getIntent().getBooleanExtra(EXTRA_IS_NSFW, false);
         LemmyRandom.fetch(mRetrofit.getRetrofit(), post, nsfw, mExecutor, new Handler(), new LemmyRandom.Listener() {
             @Override
             public void community(@NonNull String qualifiedName) {

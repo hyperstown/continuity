@@ -54,13 +54,13 @@
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:icon="@drawable/ic_nsfw_on_24dp"
-        app:title="@string/settings_nsfw_and_spoiler_title"
-        app:fragment="eu.toldi.infinityforlemmy.settings.NsfwAndSpoilerFragment"/>
+        app:title="@string/nsfw"
+        app:fragment="eu.toldi.infinityforlemmy.settings.NsfwPreferenceFragment" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:icon="@drawable/ic_history_24dp"
         android:title="@string/settings_post_history_title"
-        app:fragment="eu.toldi.infinityforlemmy.settings.PostHistoryFragment" />
+        app:fragment="eu.toldi.infinityforlemmy.settings.PostHistoryPreferenceFragment" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:key="post_filter"

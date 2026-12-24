@@ -43,7 +43,7 @@ public class PostFilterUsageRecyclerViewAdapter extends RecyclerView.Adapter<Rec
         PostFilterUsage postFilterUsage = postFilterUsages.get(position);
         switch (postFilterUsage.usage) {
             case PostFilterUsage.HOME_TYPE:
-                ((PostFilterUsageViewHolder) holder).usageTextView.setText(R.string.post_filter_usage_home);
+                ((PostFilterUsageViewHolder) holder).usageTextView.setText(R.string.home);
                 break;
             case PostFilterUsage.SUBREDDIT_TYPE:
                 if (postFilterUsage.nameOfUsage.equals(PostFilterUsage.NO_USAGE)) {

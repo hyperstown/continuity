@@ -11,6 +11,11 @@ import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 import androidx.work.Worker;
 import androidx.work.WorkerParameters;
 
@@ -19,10 +24,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 import javax.inject.Inject;
 import javax.inject.Named;
 
+import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
@@ -37,7 +44,7 @@ import retrofit2.Call;
 import retrofit2.Response;
 
 public class PullNotificationWorker extends Worker {
-    public static final String UNIQUE_WORKER_NAME = "PNWT";
+    private static final String UNIQUE_WORKER_NAME = "PNWT";
     private static final int MAX_NOTIFICATIONS = 20;
 
     @Inject
@@ -50,6 +57,29 @@ public class PullNotificationWorker extends Worker {
     SharedPreferences mSharedPreferences;
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
+
+    /**
+     * Looks for new messages in the background regularly, or stops that.
+     *
+     * @param interval  as the settings store it: 15 or 30 minutes, or a number of hours
+     * @param isChanged whether the settings have changed; otherwise this only makes sure that the work is planned
+     */
+    public static void schedule(Context context, boolean isEnabled, String interval, boolean isChanged) {
+        WorkManager workManager = WorkManager.getInstance(context);
+        if (!isEnabled) {
+            workManager.cancelUniqueWork(UNIQUE_WORKER_NAME);
+            return;
+        }
+        long time = Long.parseLong(interval);
+        TimeUnit unit = time == 15 || time == 30 ? TimeUnit.MINUTES : TimeUnit.HOURS;
+        PeriodicWorkRequest.Builder request = new PeriodicWorkRequest.Builder(PullNotificationWorker.class, time, unit)
+                .setConstraints(new Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build());
+        if (isChanged) {
+            request.setInitialDelay(time, unit);
+        }
+        workManager.enqueueUniquePeriodicWork(UNIQUE_WORKER_NAME,
+                isChanged ? ExistingPeriodicWorkPolicy.REPLACE : ExistingPeriodicWorkPolicy.KEEP, request.build());
+    }
 
     public PullNotificationWorker(@NonNull Context context, @NonNull WorkerParameters workerParams) {
         super(context, workerParams);

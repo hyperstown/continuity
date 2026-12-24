@@ -22,7 +22,6 @@ import dagger.Module;
 import dagger.Provides;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LoopAvailableExoCreator;
-import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.videoautoplay.Config;
@@ -80,12 +79,6 @@ abstract class AppModule {
     @Named("post_layout")
     static SharedPreferences providePostLayoutSharedPreferences(Application application) {
         return application.getSharedPreferences(SharedPreferencesUtils.POST_LAYOUT_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
-    @Named("post_feed_scrolled_position_cache")
-    static SharedPreferences providePostFeedScrolledPositionSharedPreferences(Application application) {
-        return application.getSharedPreferences(SharedPreferencesUtils.FRONT_PAGE_SCROLLED_POSITION_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
     }
 
     @Provides
@@ -202,11 +195,5 @@ abstract class AppModule {
     @Singleton
     static Executor provideExecutor() {
         return Executors.newFixedThreadPool(4);
-    }
-
-    @Provides
-    @Singleton
-    static MarkPostAsRead provideMarkPostAsRead(@Named("no_oauth") RetrofitHolder retrofitHolder) {
-        return new MarkPostAsRead(retrofitHolder);
     }
 }

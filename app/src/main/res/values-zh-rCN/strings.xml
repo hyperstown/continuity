@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">编辑评论</string>
     <string name="view_message_activity_label">收件箱</string>
     <string name="settings_activity_label">设置</string>
-    <string name="account_saved_thing_activity_label">已保存</string>
     <string name="create_multi_reddit_activity_label">创建聚合版块</string>
     <string name="community_multiselection_activity_label">选择多个版块</string>
     <string name="custom_theme_listing_activity_label">自定义主题</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">创建主题</string>
     <string name="theme_preview_activity_label">主题预览</string>
     <string name="edit_multi_reddit_activity_label">编辑聚合版块</string>
-    <string name="selected_subeddits_activity_label">被选中的版块</string>
     <string name="view_imgur_media_activity_image_label">图像 %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">视频 %1$d/%2$d</string>
     <string name="send_private_message_activity_label">私信</string>
@@ -34,7 +32,6 @@
     <string name="action_refresh">刷新</string>
     <string name="action_add_comment">添加评论</string>
     <string name="action_save_post">保存帖子</string>
-    <string name="action_view_crosspost_parent">查看转发原帖</string>
     <string name="action_search">搜索</string>
     <string name="action_start_lazy_mode">启用懒人模式</string>
     <string name="action_stop_lazy_mode">停用懒人模式</string>
@@ -59,7 +56,6 @@
     <string name="no_system_webview_error">打开系统 WebView 错误</string>
     <string name="error_loading_image_tap_to_retry">图片加载错误，请点击重试。</string>
     <string name="load_posts_error">帖子加载错误，请点击重试。</string>
-    <string name="load_more_posts_error">帖子加载错误。</string>
     <string name="load_post_error">此帖加载错误，请点击重试。</string>
     <string name="search_communities_error">搜索版块错误，请点击重试。</string>
     <string name="search_users_error">搜索用户错误，请点击重试。</string>
@@ -86,7 +82,6 @@
     <string name="downvoted">踩过</string>
     <string name="hidden">已隐藏</string>
     <string name="saved">已保存</string>
-    <string name="gilded">镀金帖</string>
     <string name="settings">设置</string>
     <string name="subscribers_number_detail">关注者：%1$d</string>
     <string name="cannot_fetch_community_info">无法获取版块信息</string>
@@ -180,7 +175,6 @@
     <string name="video">视频</string>
     <string name="gif">动图</string>
     <string name="gallery">相册</string>
-    <string name="best">精选</string>
     <string name="search">搜索</string>
     <string name="posting_video">视频发布中</string>
     <string name="posting_image">图片发布中</string>
@@ -228,8 +222,6 @@
     <string name="settings_amoled_dark_title">Amoled 黑</string>
     <string name="settings_interface_title">界面</string>
     <string name="settings_gestures_and_buttons_title">手势和按钮</string>
-    <string name="settings_save_front_page_scrolled_position_title">在首页记住浏览的位置</string>
-    <string name="settings_save_front_page_scrolled_position_summary">刷新首页浏览新帖（排序为精选）</string>
     <string name="settigns_video_title">视频</string>
     <string name="settings_video_autoplay_title">自动播放视频</string>
     <string name="settings_mute_autoplaying_videos_title">静音自动播放的视频</string>
@@ -290,7 +282,6 @@
     <string name="settings_content_font_size_title">内容字体大小</string>
     <string name="settings_enable_nsfw_title">允许 NSFW</string>
     <string name="settings_blur_nsfw_title">模糊 NSFW 图像</string>
-    <string name="settings_blur_spoiler_title">模糊剧透图像</string>
     <string name="settings_about_master_title">关于</string>
     <string name="settings_acknowledgement_master_title">致谢</string>
     <string name="settings_credits_master_title">贡献</string>
@@ -325,7 +316,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">删除数据库中的所有排序类型</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">删除数据库中的所有帖子布局</string>
     <string name="settings_delete_all_themes_in_database_title">删除数据库中的所有主题</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">删除数据库中的所有首页滚动位置</string>
     <string name="settings_reset_all_settings_title">重置所有设置</string>
     <string name="settings_tab_1_summary">标签页 1</string>
     <string name="settings_tab_2_summary">标签页 2</string>
@@ -370,7 +360,6 @@
     <string name="elapsed_time_months_ago">%1$d 个月前</string>
     <string name="elapsed_time_a_year_ago">1 年前</string>
     <string name="elapsed_time_years_ago">%1$d 年前</string>
-    <string name="error_getting_multi_reddit_data">获取聚合版块数据错误</string>
     <string name="share_this_app">快来试试 Continuity，一个很棒的 Lemmy 客户端！
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">获取版块名称错误</string>
@@ -397,7 +386,6 @@
     <string name="dark_theme">黑暗主题</string>
     <string name="multi_reddit_name_hint">名称（最多 50 个字符）</string>
     <string name="multi_reddit_description_hint">描述</string>
-    <string name="private_multi_reddit">私有</string>
     <string name="no_multi_reddit_name">名称在哪里？</string>
     <string name="delete_multi_reddit_success">删除成功</string>
     <string name="delete_multi_reddit_dialog_message">您确定吗？</string>
@@ -613,7 +601,6 @@
     <string name="delete_all_sort_types_success">成功删除所有排序类型</string>
     <string name="delete_all_post_layouts_success">成功删除所有帖子布局</string>
     <string name="delete_all_themes_success">成功删除所有主题</string>
-    <string name="delete_all_front_page_scrolled_positions_success">成功删除所有首页滚动位置</string>
     <string name="reset_all_settings_success">成功重置所有设置</string>
     <!-- 此项也建议不要翻译，它大概是主题界面预览时显示社区位置的 -->
     <string name="primary_text_preview">主要文字</string>
@@ -663,8 +650,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">帖子列表页面的列数</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">竖屏</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">横屏</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW 和剧透</string>
-    <string name="settings_delete_all_legacy_settings_title">删除所有旧版设置</string>
     <string name="restart_app_see_changes">重新启动应用以查看更改</string>
     <string name="settings_tab_count">标签页数量</string>
     <string name="settings_show_tab_names">显示标签页名称</string>
@@ -707,7 +692,6 @@
     <string name="settings_translation_title">翻译</string>
     <string name="settings_credits_national_flags">国旗</string>
     <string name="settings_credits_national_flags_summary">图标由来自 www.flaticon.com 的 Freepik 制作</string>
-    <string name="delete_all_legacy_settings_success">成功删除所有旧版设置</string>
     <string name="downloading_media_finished">下载完成</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">下载失败：无法访问目标目录</string>
     <string name="downloading_media_failed_cannot_download_media">下载失败</string>
@@ -769,7 +753,6 @@
     <string name="post_type_gif">动图</string>
     <string name="post_type_gallery">相册</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">在横屏模式下禁用沉浸式界面</string>
-    <string name="settings_delete_read_posts_in_database_title">删除数据库中的所有已读帖子</string>
     <string name="settings_post_filter_title">帖子过滤器</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">仅禁用视频和动图帖子预览</string>
     <string name="settings_enable_search_history_title">启用搜索历史</string>
@@ -786,14 +769,12 @@
     <string name="settings_user_default_sort_type_title">用户默认排序类型</string>
     <string name="settings_user_default_sort_time_title">用户默认排序时间</string>
     <string name="open_link">打开链接</string>
-    <string name="select_communities_and_users">选择版块与用户</string>
     <string name="theme_item_read_post_title_color">已读帖子标题颜色</string>
     <string name="theme_item_read_post_title_color_detail">应用于：已读帖子的标题</string>
     <string name="theme_item_read_post_content_color">已读帖子内容颜色</string>
     <string name="theme_item_read_post_content_color_detail">应用于：已读帖子的内容</string>
     <string name="theme_item_read_post_card_view_background_color">已读帖子卡片视图背景色</string>
     <string name="theme_item_read_post_card_view_background_color_detail">应用于：已读帖子的背景</string>
-    <string name="delete_all_read_posts_success">成功删除所有已读帖子</string>
     <string name="hide_read_posts">隐藏已读帖子</string>
     <string name="filter_posts">过滤帖子</string>
     <string name="only_nsfw">仅 NSFW</string>
@@ -810,7 +791,7 @@
     <string name="post_filter_requires_a_name">该帖子过滤器的名称是什么？</string>
     <string name="duplicate_post_filter_dialog_title">“%1$s”已经存在</string>
     <string name="duplicate_post_filter_dialog_message">覆盖吗？</string>
-    <string name="post_filter_usage_home">主页</string>
+    <string name="home">主页</string>
     <string name="post_filter_usage_community">版块：%1$s</string>
     <string name="post_filter_usage_community_all">版块</string>
     <string name="post_filter_usage_user">用户：%1$s</string>
@@ -844,7 +825,6 @@
     <string name="settings_swipe_between_posts_title">在帖子间滑动</string>
     <string name="settings_navigation_drawer_title">导航抽屉</string>
     <string name="settings_collapse_account_section_title">折叠账户区域</string>
-    <string name="settings_collapse_post_section_title">折叠帖子区域</string>
     <string name="settings_collapse_preferences_section_title">折叠偏好区域</string>
     <string name="settings_collapse_favorite_communities_section_title">折叠收藏版块区域</string>
     <string name="settings_collapse_subscribed_communities_section_title">折叠订阅版块区域</string>
@@ -861,11 +841,9 @@
     <!-- Fuzzy -->
     <string name="backup_settings_success">成功将设置导出到目标文件夹。</string>
     <string name="create_zip_in_destination_directory_failed">无法在目标文件夹创建备份压缩包</string>
-    <string name="backup_some_settings_failed">部分设置无法备份，但其他设置已成功导出到目标文件夹</string>
     <string name="restore_settings_success">成功恢复设置，重启应用以查看更改。</string>
     <string name="restore_settings_partially_failed">部分设置可能未成功恢复，重启应用以查看更改。</string>
     <string name="restore_settings_failed_file_corrupted">无法恢复设置，文件可能已损坏。</string>
-    <string name="restore_settings_failed_cannot_get_file">无法访问文件</string>
     <string name="suicide_prevention_quote">也许世界并不美好，但还有我们在。❤</string>
     <string name="do_not_show_this_again">不再显示</string>
     <string name="continue_suicide_prevention_activity">继续</string>
@@ -901,8 +879,6 @@
     <string name="settings_show_only_one_comment_level_indicator">仅显示一个评论层级指示</string>
     <string name="save_comment">保存</string>
     <string name="unsave_comment">取消保存</string>
-    <string name="copy_multi_reddit_path">复制聚合版块路径</string>
-    <string name="copy_multi_reddit_path_failed">无法复制聚合版块路径</string>
     <string name="crash_reports_deleted">崩溃报告已删除</string>
     <string name="disable_nsfw_forever_message">启用此选项后，NSFW 内容将被永久禁用，无论您是否开启 NSFW 设置。除非彻底清除应用数据，否则无法撤销此选项。
 \n
@@ -1019,7 +995,6 @@
     <string name="comment_filter_requires_a_name">此评论过滤器的名称是什么？</string>
     <string name="unblock_user_failed">取消屏蔽用户失败</string>
     <string name="instance_cannot_be_empty">实例字段不能为空。</string>
-    <string name="mark_post_as_read_failed">无法将帖子标记为已读</string>
     <string name="community_number_detail">%1$,d 个板块</string>
     <string name="confirm">确认</string>
     <string name="invalid_link">无效链接</string>
@@ -1080,8 +1055,6 @@
     <string name="handle_link">处理链接</string>
     <string name="error_unsupported_video">媒体包含视频轨道，但该设备无法播放任何视频轨道</string>
     <string name="error_unsupported_audio">媒体包含音轨，但该设备无法播放任何音轨</string>
-    <string name="load_more_posts_failed">加载更多帖子失败。
-\n请点击重试。</string>
     <string name="settings_hide_user_instance">隐藏用户实例</string>
     <string name="admins">管理员</string>
     <string name="moderators">版主</string>
@@ -1137,13 +1110,11 @@
     <string name="content_description_create_comment_filter">创建评论过滤器</string>
     <string name="content_description_create_custom_theme">创建自定义主题</string>
     <string name="content_description_create_post_filter">创建帖子过滤器</string>
-    <string name="content_description_customize_post_filter">自定义帖子过滤器</string>
     <string name="content_description_delete_texts">删除文本</string>
     <string name="content_description_download">下载</string>
     <string name="content_description_fab">悬浮操作按钮</string>
     <string name="content_description_handle_link">管理链接</string>
     <string name="content_description_next_result">跳转至下一个结果</string>
-    <string name="content_description_no_subscriptions_indicator">未订阅标记</string>
     <string name="content_description_post_filter_add_user">向帖子过滤器添加用户</string>
     <string name="content_description_previous_result">跳转至上一个结果</string>
     <string name="content_description_selected_image">已选择的图片</string>

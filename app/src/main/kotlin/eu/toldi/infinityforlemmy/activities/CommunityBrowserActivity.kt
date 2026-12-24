@@ -67,7 +67,7 @@ class CommunityBrowserActivity : BaseActivity() {
             }
             supportFragmentManager.beginTransaction().replace(R.id.communities, fragment).commitNow()
         } else if (shown.sortType?.type != sort) {
-            shown.changeSortType(SortType(sort))
+            shown.sortTypeSelected(SortType(sort))
         }
     }
 

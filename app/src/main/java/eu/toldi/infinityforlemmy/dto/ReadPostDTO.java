@@ -1,28 +1,20 @@
 package eu.toldi.infinityforlemmy.dto;
 
+import java.util.List;
+
 public class ReadPostDTO {
 
-    private int post_id;
-    private int[] post_ids;
-    private boolean read;
-    private String auth;
+    /** The only post that instances older than Lemmy 0.19 know about. */
+    private final int post_id;
+    private final List<Integer> post_ids;
+    private final boolean read;
+    private final String auth;
 
-    public ReadPostDTO(int post_id, boolean read, String auth) {
-        this.post_id = post_id;
-        this.post_ids = new int[]{post_id};
+    /** @param post_ids at least one */
+    public ReadPostDTO(List<Integer> post_ids, boolean read, String auth) {
+        this.post_id = post_ids.get(0);
+        this.post_ids = post_ids;
         this.read = read;
         this.auth = auth;
-    }
-
-    public int getPost_id() {
-        return post_id;
-    }
-
-    public boolean isRead() {
-        return read;
-    }
-
-    public String getAuth() {
-        return auth;
     }
 }

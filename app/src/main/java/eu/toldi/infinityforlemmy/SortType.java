@@ -1,7 +1,10 @@
 package eu.toldi.infinityforlemmy;
 
+import android.content.Context;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 
 public class SortType {
 
@@ -30,35 +33,48 @@ public class SortType {
     }
 
     public enum Type {
-        ACTIVE("Active", "Active"),
-        HOT("Hot", "Hot"),
-        NEW("New", "New"),
-        OLD("Old", "Old"),
-        TOP("Top", "Top"),
-        MOST_COMMENTS("MostComments", "Most Comments"),
-        NEW_COMMENTS("NewComments", "New Comments"),
+        ACTIVE("Active", R.string.sort_best),
+        HOT("Hot", R.string.sort_hot),
+        NEW("New", R.string.sort_new),
+        OLD("Old", R.string.sort_old),
+        TOP("Top", R.string.sort_top),
+        MOST_COMMENTS("MostComments", R.string.sort_most_comments),
+        NEW_COMMENTS("NewComments", R.string.sort_new_comments),
 
-        TOP_HOUR("TopHour", "Top"),
-        TOP_SIX_HOURS("TopSixHour", "Top"),
-        TOP_TWELVE_HOURS("TopTwelveHour", "Top"),
-        TOP_DAY("TopDay", "Top"),
-        TOP_WEEK("TopWeek", "Top"),
-        TOP_MONTH("TopMonth", "Top"),
-        TOP_THREE_MONTHS("TopThreeMonths", "Top"),
-        TOP_SIX_MONTHS("TopSixMonths", "Top"),
-        TOP_NINE_MONTHS("TopNineMonths", "Top"),
-        TOP_YEAR("TopYear", "Top"),
-        TOP_ALL("TopAll", "Top"),
+        TOP_HOUR("TopHour", R.string.sort_time_hour),
+        TOP_SIX_HOURS("TopSixHour", R.string.sort_time_6hours),
+        TOP_TWELVE_HOURS("TopTwelveHour", R.string.sort_time_12hours),
+        TOP_DAY("TopDay", R.string.sort_time_day),
+        TOP_WEEK("TopWeek", R.string.sort_time_week),
+        TOP_MONTH("TopMonth", R.string.sort_time_month),
+        TOP_THREE_MONTHS("TopThreeMonths", R.string.sort_time_3months),
+        TOP_SIX_MONTHS("TopSixMonths", R.string.sort_time_6months),
+        TOP_NINE_MONTHS("TopNineMonths", R.string.sort_time_9months),
+        TOP_YEAR("TopYear", R.string.sort_time_year),
+        TOP_ALL("TopAll", R.string.sort_time_all_time),
 
-        SCALED("Scaled", "Scaled"),
-        CONTROVERSIAL("Controversial", "Controversial");
+        SCALED("Scaled", R.string.sort_scaled),
+        CONTROVERSIAL("Controversial", R.string.sort_controversial);
 
+        /** What Lemmy calls it. */
         public final String value;
-        public final String fullName;
+        /** What users read; only the period if it is the top of a period. */
+        @StringRes
+        public final int title;
 
-        Type(String value, String fullName) {
+        Type(String value, @StringRes int title) {
             this.value = value;
-            this.fullName = fullName;
+            this.title = title;
+        }
+
+        /** Whether it is the top of a period, such as the last week. */
+        public boolean isTopOfPeriod() {
+            return this != TOP && value.startsWith(TOP.value);
+        }
+
+        /** The full name for users, such as "Hot" or "Top: Week". */
+        public String describe(Context context) {
+            return isTopOfPeriod() ? context.getString(R.string.sort_top_of_period, context.getString(title)) : context.getString(title);
         }
 
         /** Reads a stored type, given by its value or, by older versions, by the name of its constant. */
@@ -93,24 +109,22 @@ public class SortType {
     }
 
     public enum Time {
-        HOUR("hour", "Hour"),
-        SIX_HOURS("SixHour", "Six Hours"),
-        TWELVE_HOURS("TwelveHour", "Twelve Hours"),
-        DAY("day", "Day"),
-        WEEK("week", "Week"),
-        MONTH("month", "Month"),
-        THREE_MONTHS("ThreeMonths", "Three Months"),
-        SIX_MONTHS("SixMonths", "Six Months"),
-        NINE_MONTHS("NineMonths", "Nine Months"),
-        YEAR("year", "Year"),
-        ALL("all", "All Time");
+        HOUR("hour"),
+        SIX_HOURS("SixHour"),
+        TWELVE_HOURS("TwelveHour"),
+        DAY("day"),
+        WEEK("week"),
+        MONTH("month"),
+        THREE_MONTHS("ThreeMonths"),
+        SIX_MONTHS("SixMonths"),
+        NINE_MONTHS("NineMonths"),
+        YEAR("year"),
+        ALL("all");
 
         public final String value;
-        public final String fullName;
 
-        Time(String value, String fullName) {
+        Time(String value) {
             this.value = value;
-            this.fullName = fullName;
         }
 
         public static Time fromValue(String value) {

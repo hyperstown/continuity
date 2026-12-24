@@ -57,37 +57,24 @@ public final class SwipeActions extends AdjustableTouchSlopItemTouchHelper.Callb
         this.posts = posts;
         this.target = target;
         iconMargin = (int) Utils.convertDpToPixel(16, recyclerView.getContext());
+        readSettings(preferences);
+    }
+
+    /** Reads the settings again, as the user may have changed them on another screen. */
+    public void readSettings(SharedPreferences preferences) {
         threshold = Float.parseFloat(preferences.getString(SharedPreferencesUtils.SWIPE_ACTION_THRESHOLD, "0.3"));
         vibrate = preferences.getBoolean(SharedPreferencesUtils.VIBRATE_WHEN_ACTION_TRIGGERED, true);
-        setActions(Integer.parseInt(preferences.getString(SharedPreferencesUtils.SWIPE_LEFT_ACTION, "0")),
-                Integer.parseInt(preferences.getString(SharedPreferencesUtils.SWIPE_RIGHT_ACTION, "1")));
+        leftAction = Integer.parseInt(preferences.getString(SharedPreferencesUtils.SWIPE_LEFT_ACTION, "0"));
+        leftBackground = SwipeActionDrawables.background(theme, leftAction);
+        leftIcon = SwipeActionDrawables.icon(recyclerView.getResources(), leftAction, posts);
+        rightAction = Integer.parseInt(preferences.getString(SharedPreferencesUtils.SWIPE_RIGHT_ACTION, "1"));
+        rightBackground = SwipeActionDrawables.background(theme, rightAction);
+        rightIcon = SwipeActionDrawables.icon(recyclerView.getResources(), rightAction, posts);
     }
 
     public void setEnabled(boolean enabled) {
         // Comments need a longer pull, as they are often in a screen that is swiped to the next post or tab.
         helper.attachToRecyclerView(enabled ? recyclerView : null, posts ? 1 : 5);
-    }
-
-    public void setThreshold(float threshold) {
-        this.threshold = threshold;
-    }
-
-    public void setVibrate(boolean vibrate) {
-        this.vibrate = vibrate;
-    }
-
-    /** Changes the actions; a negative one stands for no change. */
-    public void setActions(int leftAction, int rightAction) {
-        if (leftAction >= 0) {
-            this.leftAction = leftAction;
-            leftBackground = SwipeActionDrawables.background(theme, leftAction);
-            leftIcon = SwipeActionDrawables.icon(recyclerView.getResources(), leftAction, posts);
-        }
-        if (rightAction >= 0) {
-            this.rightAction = rightAction;
-            rightBackground = SwipeActionDrawables.background(theme, rightAction);
-            rightIcon = SwipeActionDrawables.icon(recyclerView.getResources(), rightAction, posts);
-        }
     }
 
     @Override

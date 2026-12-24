@@ -23,11 +23,13 @@ import eu.toldi.infinityforlemmy.adapters.CommentsListingRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.ListingViewModel;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.CommentActions;
 import eu.toldi.infinityforlemmy.comment.ParseComment;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent;
+import eu.toldi.infinityforlemmy.post.PostFeed;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 /** Comments outside their posts: somebody's, the account's saved or voted ones, or the results of a search. */
@@ -39,9 +41,8 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
     public static final String EXTRA_SEARCH_COMMUNITY = "ESC";
     /** In a search: the id of the person whose comments to search. */
     public static final String EXTRA_SEARCH_CREATOR_ID = "ESCI";
-    public static final String EXTRA_ARE_SAVED_COMMENTS = "EISC";
-    /** Shows the comments the account upvoted (above 0) or downvoted (below 0). */
-    public static final String EXTRA_VOTE_FILTER = "vote_filter";
+    /** Which of the account's lists to show: {@link PostFeed#SAVED}, {@link PostFeed#UPVOTED} or {@link PostFeed#DOWNVOTED}. */
+    public static final String EXTRA_ACCOUNT_LIST = "list";
 
     private static final int PAGE_SIZE = 25;
 
@@ -88,8 +89,8 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
         return getArguments().getString(EXTRA_SEARCH_QUERY) != null;
     }
 
-    private boolean isSavedOrVoted() {
-        return getArguments().getBoolean(EXTRA_ARE_SAVED_COMMENTS) || getArguments().getInt(EXTRA_VOTE_FILTER) != 0;
+    private boolean isAccountList() {
+        return getArguments().getString(EXTRA_ACCOUNT_LIST) != null;
     }
 
     @Override
@@ -99,10 +100,10 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
     }
 
     private static ListingViewModel.Request request(LemmyAPI api, Bundle arguments, @Nullable String accessToken) {
-        int voteFilter = arguments.getInt(EXTRA_VOTE_FILTER);
-        if (voteFilter != 0) {
-            return (sort, page) -> api.getVotedComments("All", sort, page, PAGE_SIZE, voteFilter > 0 ? true : null,
-                    voteFilter < 0 ? true : null, "Bearer " + accessToken);
+        String list = arguments.getString(EXTRA_ACCOUNT_LIST);
+        if (list != null) {
+            return (sort, page) -> api.getAccountComments("All", sort, page, PAGE_SIZE, list.equals(PostFeed.SAVED) ? true : null,
+                    list.equals(PostFeed.UPVOTED) ? true : null, list.equals(PostFeed.DOWNVOTED) ? true : null, accessToken);
         }
         String query = arguments.getString(EXTRA_SEARCH_QUERY);
         if (query != null) {
@@ -112,15 +113,14 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
                     "All", page, PAGE_SIZE, accessToken);
         }
         String username = arguments.getString(EXTRA_USERNAME);
-        boolean areSaved = arguments.getBoolean(EXTRA_ARE_SAVED_COMMENTS);
-        return (sort, page) -> api.getUserComments(username, sort, page, PAGE_SIZE, areSaved, accessToken);
+        return (sort, page) -> api.getUserComments(username, sort, page, PAGE_SIZE, accessToken);
     }
 
     @Override
     ListingAdapter<Comment, ?> createAdapter(Runnable retryLoadingMore) {
         adapter = new CommentsListingRecyclerViewAdapter(activity, theme, preferences,
                 new CommentActions(activity, retrofit.getRetrofit(), accessToken), accessToken, accountName,
-                currentAccount.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true), isSearch() || isSavedOrVoted(),
+                currentAccount.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true), isSearch() || isAccountList(),
                 retryLoadingMore);
         return adapter;
     }
@@ -130,12 +130,17 @@ public class CommentsListingFragment extends ListingFragment<Comment> {
     @Override
     String getSortTypeKey() {
         return isSearch() ? SharedPreferencesUtils.SORT_TYPE_SEARCH_COMMENT
-                : isSavedOrVoted() ? null : SharedPreferencesUtils.SORT_TYPE_USER_COMMENT;
+                : isAccountList() ? null : SharedPreferencesUtils.SORT_TYPE_USER_COMMENT;
     }
 
     @Override
     SortType.Type getDefaultSortType() {
         return isSearch() ? SortType.Type.TOP_ALL : SortType.Type.NEW;
+    }
+
+    @Override
+    SortTypeBottomSheetFragment.Choice getSortTypeChoice() {
+        return isSearch() ? SortTypeBottomSheetFragment.Choice.FEED : SortTypeBottomSheetFragment.Choice.PERSON;
     }
 
     @Override

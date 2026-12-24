@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Hozzászólás szerkesztése</string>
     <string name="view_message_activity_label">Postaláda</string>
     <string name="settings_activity_label">Beállítások</string>
-    <string name="account_saved_thing_activity_label">Mentett</string>
     <string name="create_multi_reddit_activity_label">Multireddit létrehozása</string>
     <string name="community_multiselection_activity_label">Közösségek kiválasztása</string>
     <string name="custom_theme_listing_activity_label">Egyedi témák</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Téma létrehozása</string>
     <string name="theme_preview_activity_label">Téma előnézet</string>
     <string name="edit_multi_reddit_activity_label">Multireddit szerkesztése</string>
-    <string name="selected_subeddits_activity_label">Közösség kiválasztása</string>
     <string name="view_imgur_media_activity_image_label">Kép %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Videó %1$d/%2$d</string>
     <string name="send_private_message_activity_label">PM küldése</string>
@@ -34,7 +32,6 @@
     <string name="action_refresh">Frissítés</string>
     <string name="action_add_comment">Hozzászólás hozzáadása</string>
     <string name="action_save_post">Bejegyzés elmentése</string>
-    <string name="action_view_crosspost_parent">Crosspost szülő megtekintése</string>
     <string name="action_search">Keresés</string>
     <string name="action_start_lazy_mode">Lusta mód elkezdése</string>
     <string name="action_stop_lazy_mode">Lusta mód megállítása</string>
@@ -59,7 +56,6 @@
     <string name="no_system_webview_error">Hiba a rendszer WebView szolgáltatásának megnyitása közben</string>
     <string name="error_loading_image_tap_to_retry">Hiba a kép megjelenítésekor. Koppints az újrapróbálkozáshoz.</string>
     <string name="load_posts_error">Hiba a poszt megjelenítésekor. Koppints az újrapróbálkozáshoz.</string>
-    <string name="load_more_posts_error">Hiba a poszt megjelenítésekor.</string>
     <string name="load_post_error">Hiba a poszt megjelenítésekor. Koppints az újrapróbálkozáshoz.</string>
     <string name="search_communities_error">Hiba a közösségek keresése közben. Koppints az újrapróbálkozáshoz.</string>
     <string name="search_users_error">Hiba a felhasználók keresése közben. Koppints az újrapróbálkozáshoz.</string>
@@ -86,7 +82,6 @@
     <string name="downvoted">Downvoteolt</string>
     <string name="hidden">Rejtett</string>
     <string name="saved">Mentett</string>
-    <string name="gilded">Jutalmazott</string>
     <string name="settings">Beállítások</string>
     <string name="subscribers_number_detail">%1$,d Feliratkozó</string>
     <string name="cannot_fetch_community_info">Közösség infó nem szerezhető meg</string>
@@ -177,7 +172,6 @@
     <string name="video">VIDEÓ</string>
     <string name="gif">GIF</string>
     <string name="gallery">Galléria</string>
-    <string name="best">Legjobb</string>
     <string name="search">Keresés</string>
     <string name="posting_video">Videó posztolása</string>
     <string name="posting_image">Kép posztolása</string>
@@ -225,8 +219,6 @@
     <string name="settings_amoled_dark_title">Sötét amoled</string>
     <string name="settings_interface_title">Felület</string>
     <string name="settings_gestures_and_buttons_title">Gesztusok és gombok</string>
-    <string name="settings_save_front_page_scrolled_position_title">Görgetés pozíciójának mentése a Kezdőlapon</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Böngéssz új posztokat a Kezdőlap frissítése után (Kezdőlap, rendezés típusa: Legjobb)</string>
     <string name="settigns_video_title">Videó</string>
     <string name="settings_video_autoplay_title">Videó autómatikus lejátszása</string>
     <string name="settings_mute_autoplaying_videos_title">Autómatikusan lejátszó videók némítása</string>
@@ -286,7 +278,6 @@
     <string name="settings_content_font_size_title">Tartalom betűtípus méret</string>
     <string name="settings_enable_nsfw_title">NSFW engedélyezése</string>
     <string name="settings_blur_nsfw_title">NSFW képek homályosítása</string>
-    <string name="settings_blur_spoiler_title">Spoiler képek homályosítása</string>
     <string name="settings_about_master_title">Az appról</string>
     <string name="settings_acknowledgement_master_title">Köszönet</string>
     <string name="settings_credits_master_title">Elismerések</string>
@@ -321,7 +312,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Adatbázisban szereplő összes rendezési típus törlése</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Adatbázisban szereplő összes elrendezés törlése</string>
     <string name="settings_delete_all_themes_in_database_title">Adatbázisban szereplő összes téma törlése</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Adatbázisban szereplő összes Kezdőlap görgetett pozíció törlése</string>
     <string name="settings_reset_all_settings_title">Összes beállítás visszaállítása</string>
     <string name="settings_tab_1_summary">1. fül</string>
     <string name="settings_tab_2_summary">2. fül</string>
@@ -367,7 +357,6 @@
     <string name="elapsed_time_months_ago">%1$d hónap</string>
     <string name="elapsed_time_a_year_ago">1 év</string>
     <string name="elapsed_time_years_ago">%1$d év</string>
-    <string name="error_getting_multi_reddit_data">Hiba multireddit adatok megszerzésekor</string>
     <string name="share_this_app">Nézz rá a Continuityre, ami egy remek Lemmy kliens!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Hiba a közösség nevének megszerzésekor</string>
@@ -394,7 +383,6 @@
     <string name="dark_theme">Sötét téma</string>
     <string name="multi_reddit_name_hint">Név (Max 50 karakter)</string>
     <string name="multi_reddit_description_hint">Leírás</string>
-    <string name="private_multi_reddit">Privát</string>
     <string name="no_multi_reddit_name">Hol van a név\?</string>
     <string name="delete_multi_reddit_success">Törlés sikeres</string>
     <string name="delete_multi_reddit_dialog_message">Biztos vagy benne\?</string>
@@ -593,7 +581,6 @@
     <string name="delete_all_sort_types_success">Összes rendezési típus törlése sikeres</string>
     <string name="delete_all_post_layouts_success">Összes poszt elrendezés törlése sikeres</string>
     <string name="delete_all_themes_success">Összes téma törlése sikeres</string>
-    <string name="delete_all_front_page_scrolled_positions_success">A Kezdőlap összes görgetési pozíciójának törlése sikeres</string>
     <string name="reset_all_settings_success">Összes beállítás visszaállítása sikeres</string>
     <string name="primary_text_preview">Elsődleges szöveg</string>
     <string name="secondary_text_preview">Másodlagos szöveg</string>
@@ -640,8 +627,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Az oszlopok száma a poszt feedben</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Portré</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Tájlép</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW és Spoiler</string>
-    <string name="settings_delete_all_legacy_settings_title">Összes elavult beállítás törlése.</string>
     <string name="restart_app_see_changes">Indítsd újra az appot, hogy lásd a változásokat</string>
     <string name="settings_tab_count">Fülek száma</string>
     <string name="settings_show_tab_names">Fülek nevének megjelenítése</string>
@@ -682,7 +667,6 @@
     <string name="settings_translation_title">Fordítás</string>
     <string name="settings_credits_national_flags">Nemzeti zászlók</string>
     <string name="settings_credits_national_flags_summary">Az ikont a Freepik készítette a www.flaticon.com-ról</string>
-    <string name="delete_all_legacy_settings_success">Összes elavult beállítás törlése sikeres</string>
     <string name="downloading_media_finished">Letöltve</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Letöltés sikertelen: nem lehet hozzáférni a célkönyvtárhoz</string>
     <string name="downloading_media_failed_cannot_download_media">Letöltés sikertelen</string>
@@ -740,7 +724,6 @@
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galléria</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Immerzív interfész tiltása tájkép módban</string>
-    <string name="settings_delete_read_posts_in_database_title">Adatbázisban szereplő összes olvasott poszt törlése</string>
     <string name="settings_post_filter_title">Poszt szűrő</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Előnézet tiltása csak videó és gif posztokban</string>
     <string name="settings_enable_search_history_title">Keresési előzmény engedélyezése</string>
@@ -756,14 +739,12 @@
     <string name="settings_user_default_sort_type_title">Felhasználó alapértelmezett rendezésí típus</string>
     <string name="settings_user_default_sort_time_title">Felhasználó alapértelmezett rendezésí idő</string>
     <string name="open_link">Link megnyitása</string>
-    <string name="select_communities_and_users">Közösségek és felhasználók kiválasztása</string>
     <string name="theme_item_read_post_title_color">Olvasott poszt cím színe</string>
     <string name="theme_item_read_post_title_color_detail">Beállítva: Olvasott poszt címére</string>
     <string name="theme_item_read_post_content_color">Olvasott tartalom cím színe</string>
     <string name="theme_item_read_post_content_color_detail">Beállítva: Olvasott poszt tartalmára</string>
     <string name="theme_item_read_post_card_view_background_color">Olvasott poszt kártya nézet háttérszíne</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Beállítva: Olvasott poszt hátterére</string>
-    <string name="delete_all_read_posts_success">Összes olvasott poszt törlése sikeres</string>
     <string name="hide_read_posts">Olvasott posztok elrejtése</string>
     <string name="filter_posts">Posztok szűrése</string>
     <string name="only_nsfw">Csak NSFW</string>
@@ -781,7 +762,7 @@
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' már létezik</string>
     <string name="duplicate_post_filter_dialog_message">Írja fölül\?</string>
     <!-- Fuzzy -->
-    <string name="post_filter_usage_home">Home</string>
+    <string name="home">Home</string>
     <string name="post_filter_usage_community">Közösség: %1$s</string>
     <string name="post_filter_usage_community_all">Közösség</string>
     <string name="post_filter_usage_user">Felhasználó: %1$s</string>
@@ -893,7 +874,6 @@
     <string name="denied_notification_permission">Az értesítési engedélyt nem lett megadva</string>
     <string name="block_community_failed">Közösség tilása sikertelen</string>
     <string name="password_cannot_be_empty">A jelszó mező nem hagyható üresen.</string>
-    <string name="mark_post_as_read_failed">Nem sikerült a posztot olvasottként megjelölni</string>
     <string name="user_2fa_token">2FA token (ha szükséges)</string>
     <string name="settings_category_community_and_user_pages_title">Közösségi és Felhasználói oldalak</string>
     <string name="settings_show_statistics">Statisztikák mutatása</string>
@@ -940,7 +920,6 @@
     <string name="settings_remember_muting_option_in_post_feed">Némítás opció megjegyzése az idővonalon</string>
     <string name="user_number_detail">%1$,d Felhasználó</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Függőlegesen csúsztatás a képről és a Gif-ről való visszalépés</string>
-    <string name="settings_collapse_post_section_title">Poszt szekció összecsukása</string>
     <string name="settings_hide_subscribed_communities_sections_title">Feliratkozások szekció elrejtése</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Posztok és kommentek szétválasztása álló módban</string>
     <string name="settings_miscellaneous_dangerous_group_title">Veszélyes</string>
@@ -967,10 +946,8 @@
     <string name="settings_dont_hide_saved_read_posts_automatically">Ne rejtse el automatikusan az elmentett, olvasott bejegyzéseit</string>
     <string name="settings_dont_hide_your_own_read_posts_automatically">Ne rejtse el automatikusan a saját, olvasott bejegyzéseit</string>
     <string name="apply_to">"Alkalmazd"</string>
-    <string name="backup_some_settings_failed">"Egyes beállítások biztonsági mentése nem sikerült, de másokat sikeresen exportáltunk a célkönyvtárba"</string>
     <string name="error_fetching_v_redd_it_video_cannot_get_video_url">"Hiba a v.redd.it videó lekérésekor: Nem sikerült lekérni a videó URL-t"</string>
     <string name="exclude_domains_hint">"Domainek kizárása"</string>
-    <string name="restore_settings_failed_cannot_get_file">"Nem lehet hozzáférni a fájlhoz"</string>
     <string name="restore_settings_failed_file_corrupted">"Nem lehet visszaállítani a beállításokat. Lehet, hogy a fájl sérült"</string>
     <string name="restore_settings_partially_failed">"Előfordulhat, hogy egyes beállításokat nem lehet visszaállítani. A változások érvénybelépéséhez indítsa újra az alkalmazást."</string>
     <string name="restore_settings_success">"A beállítások sikeresen visszaállítva. A változások érvénybelépéséhez indítsa újra az alkalmazást."</string>

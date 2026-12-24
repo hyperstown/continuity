@@ -15,7 +15,6 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.databinding.ItemPostFilterUsageEmbeddedBinding;
 import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 
-
 public class PostFilterUsageEmbeddedRecyclerViewAdapter extends RecyclerView.Adapter<PostFilterUsageEmbeddedRecyclerViewAdapter.EntryViewHolder> {
 
     private BaseActivity baseActivity;
@@ -41,7 +40,7 @@ public class PostFilterUsageEmbeddedRecyclerViewAdapter extends RecyclerView.Ada
             PostFilterUsage postFilterUsage = postFilterUsageList.get(holder.getBindingAdapterPosition());
             switch (postFilterUsage.usage) {
                 case PostFilterUsage.HOME_TYPE:
-                    holder.textView.setText(R.string.post_filter_usage_home);
+                    holder.textView.setText(R.string.home);
                     break;
                 case PostFilterUsage.SUBREDDIT_TYPE:
                     if (postFilterUsage.nameOfUsage.equals(PostFilterUsage.NO_USAGE)) {

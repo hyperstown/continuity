@@ -1,0 +1,96 @@
+package eu.toldi.infinityforlemmy.post;
+
+import android.content.SharedPreferences;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+
+import javax.inject.Inject;
+import javax.inject.Named;
+import javax.inject.Singleton;
+
+import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
+import eu.toldi.infinityforlemmy.RetrofitHolder;
+import eu.toldi.infinityforlemmy.SortType;
+import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.groups.CommunityGroup;
+import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
+import eu.toldi.infinityforlemmy.postfilter.PostFilter;
+import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import retrofit2.Retrofit;
+
+/** Makes the loaders of the post lists. They look up what they need to know about the account when they start. */
+@Singleton
+public final class FeedLoaders {
+    /** Under this name, the database keeps what belongs to nobody's account. */
+    private static final String SIGNED_OUT = "-";
+
+    private final RetrofitHolder retrofit;
+    private final RedditDataRoomDatabase database;
+    private final SharedPreferences settings;
+    private final SharedPreferences currentAccount;
+    private final SharedPreferences nsfwSettings;
+    private final SharedPreferences history;
+    private final PostEnricher enricher;
+
+    @Inject
+    FeedLoaders(@Named("no_oauth") RetrofitHolder retrofit, RedditDataRoomDatabase database,
+                @Named("default") SharedPreferences settings, @Named("current_account") SharedPreferences currentAccount,
+                @Named("nsfw_and_spoiler") SharedPreferences nsfwSettings, @Named("post_history") SharedPreferences history,
+                PostEnricher enricher) {
+        this.retrofit = retrofit;
+        this.database = database;
+        this.settings = settings;
+        this.currentAccount = currentAccount;
+        this.nsfwSettings = nsfwSettings;
+        this.history = history;
+        this.enricher = enricher;
+    }
+
+    /**
+     * @param filter another filter besides those that the user saved for this feed
+     * @param known  posts that the screen already has; they are left out
+     */
+    public FeedLoader create(PostFeed feed, SortType sortType, @Nullable PostFilter filter, Collection<Post> known) {
+        Retrofit instance = retrofit.getRetrofit();
+        return new FeedLoader(instance.create(LemmyAPI.class), feed, sortType.getType(), enricher, known,
+                () -> readOptions(feed, filter, instance.baseUrl().toString()));
+    }
+
+    private FeedLoader.Options readOptions(PostFeed feed, @Nullable PostFilter filter, String instance) {
+        String account = currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null);
+        FeedLoader.Options options = new FeedLoader.Options();
+        options.accessToken = currentAccount.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
+        options.communities = findCommunities(feed, account == null ? SIGNED_OUT : account, options.accessToken != null);
+        options.nsfw = SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account);
+        options.leaveOutRead = feed.leavesOutReadPosts(history, account == null ? "" : account);
+        options.hiddenPosts = HidePost.getHiddenIds(settings, account, instance);
+        List<PostFilter> filters = new ArrayList<>(database.postFilterDao().getValidPostFilters(feed.filterUsage(), feed.filterName()));
+        if (filter != null) {
+            filters.add(filter);
+        }
+        options.filters = filters;
+        return options;
+    }
+
+    @Nullable
+    private List<String> findCommunities(PostFeed feed, @NonNull String owner, boolean signedIn) {
+        if (feed.kind == PostFeed.Kind.GROUP) {
+            CommunityGroup group = database.communityGroupDao().find(owner, feed.name);
+            return group == null ? Collections.emptyList() : group.listCommunities();
+        } else if (feed.isHome(PostFeed.SUBSCRIBED) && !signedIn) {
+            List<String> names = new ArrayList<>();
+            for (SubscribedSubredditData community : database.subscribedSubredditDao().getAllSubscribedSubredditsList(SIGNED_OUT)) {
+                names.add(community.getQualified_name());
+            }
+            return names;
+        }
+        return null;
+    }
+}

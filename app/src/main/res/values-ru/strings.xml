@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Изменить комментарий</string>
     <string name="view_message_activity_label">Входящие</string>
     <string name="settings_activity_label">Настройки</string>
-    <string name="account_saved_thing_activity_label">Сохранено</string>
     <string name="create_multi_reddit_activity_label">Создать мультисообщество</string>
     <string name="community_multiselection_activity_label">Выберите сообщества</string>
     <string name="custom_theme_listing_activity_label">Пользовательские темы</string>
@@ -22,7 +21,6 @@
     <string name="theme_preview_activity_label">Предпросмотр темы</string>
     <string name="edit_multi_reddit_activity_label">Изменить мультисообщество</string>
     <!-- This is a duplicate, and I forgot to add another "д" -->
-    <string name="selected_subeddits_activity_label">Выбранные сообщества</string>
     <!-- Idk what this is supposed to be in english -->
     <string name="view_imgur_media_activity_image_label">Изображение %1$d/%2$d</string>
     <!-- Idk what this is supposed to mean. -->
@@ -37,7 +35,6 @@
     <string name="action_refresh">Обновить</string>
     <string name="action_add_comment">Добавить комментарий</string>
     <string name="action_save_post">Сохранить пост</string>
-    <string name="action_view_crosspost_parent">Посмотреть родительский кросспост</string>
     <string name="action_search">Поиск</string>
     <string name="action_start_lazy_mode">Включить ленивый режим</string>
     <string name="action_stop_lazy_mode">Остановить ленивый режим</string>
@@ -63,7 +60,6 @@
     <string name="error_loading_image_tap_to_retry">Произошла ошибка при загрузке изображения. Нажмите, чтобы повторить попытку.</string>
     <string name="load_posts_error">Произошла ошибка при загрузке постов.
 \nНажмите, чтобы повторить попытку.</string>
-    <string name="load_more_posts_error">Произошла ошибка при загрузке постов.</string>
     <string name="load_post_error">Произошла ошибка при загрузке поста.
 \nНажмите, чтобы повторить попытку.</string>
     <string name="search_communities_error">Произошла ошибка при поиске сообществ.
@@ -95,7 +91,6 @@
     <string name="downvoted">Голос-</string>
     <string name="hidden">Скрытые</string>
     <string name="saved">Сохранённые</string>
-    <string name="gilded">Позолоченные</string>
     <string name="settings">Настройки</string>
     <string name="subscribers_number_detail">%1$,d подписчиков</string>
     <string name="cannot_fetch_community_info">Невозможно получить информацию о сообществе</string>
@@ -187,7 +182,6 @@
     <string name="video">ВИДЕО</string>
     <string name="gif">GIF</string>
     <string name="gallery">ГАЛЕРЕЯ</string>
-    <string name="best">Лучшее</string>
     <string name="search">Поиск</string>
     <string name="posting_video">Видео публикуется</string>
     <string name="posting_image">Изображение публикуется</string>
@@ -235,8 +229,6 @@
     <string name="settings_amoled_dark_title">Чёрная AMOLED</string>
     <string name="settings_interface_title">Интерфейс</string>
     <string name="settings_gestures_and_buttons_title">Жесты и кнопки</string>
-    <string name="settings_save_front_page_scrolled_position_title">Сохранять прокрученную позицию на «Главной»</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Просмотр новых постов после обновления на «Главной» (Заглавная страница, сортировка: лучшее)</string>
     <string name="settigns_video_title">Видео</string>
     <string name="settings_video_autoplay_title">Автовоспроизведение видео</string>
     <string name="settings_mute_autoplaying_videos_title">Отключать звук у автовоспроизводящихся видео</string>
@@ -292,7 +284,6 @@
     <string name="settings_content_font_size_title">Размер шрифта содержимого</string>
     <string name="settings_enable_nsfw_title">Включить NSFW</string>
     <string name="settings_blur_nsfw_title">Размытие изображений NSFW</string>
-    <string name="settings_blur_spoiler_title">Размывать изображения под спойлером</string>
     <string name="settings_about_master_title">Обо всём</string>
     <string name="settings_acknowledgement_master_title">Признательность</string>
     <string name="settings_credits_master_title">Благодарности</string>
@@ -327,7 +318,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Удалить все типы сортировки из базы данных</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Удалить все макеты постов в базе данных</string>
     <string name="settings_delete_all_themes_in_database_title">Удалить все темы из базы данных</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Удалить все позиции прокрутки главной страницы в базе данных</string>
     <string name="settings_reset_all_settings_title">Сбросить настройки</string>
     <string name="settings_tab_1_summary">Вкладка 1</string>
     <string name="settings_tab_2_summary">Вкладка 2</string>
@@ -373,7 +363,6 @@
     <string name="elapsed_time_months_ago">%1$d мес.</string>
     <string name="elapsed_time_a_year_ago">1 год</string>
     <string name="elapsed_time_years_ago">%1$d лет</string>
-    <string name="error_getting_multi_reddit_data">Ошибка при получении данных о мультисообществе</string>
     <string name="share_this_app">Попробуйте Continuity - отличный клиент для Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Ошибка при получении названия сообщества</string>
@@ -400,7 +389,6 @@
     <string name="dark_theme">Тёмная тема</string>
     <string name="multi_reddit_name_hint">Название (максимум 50 символов)</string>
     <string name="multi_reddit_description_hint">Описание</string>
-    <string name="private_multi_reddit">Приватный</string>
     <string name="no_multi_reddit_name">Где название\?</string>
     <string name="delete_multi_reddit_success">Успешно удалено</string>
     <string name="delete_multi_reddit_dialog_message">Вы уверены\?</string>
@@ -598,7 +586,6 @@
     <string name="delete_all_sort_types_success">Все типы сортировки успешно удалены</string>
     <string name="delete_all_post_layouts_success">Все макеты постов успешно удалены</string>
     <string name="delete_all_themes_success">Все темы успешно удалены</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Все позиции прокрутки главной страницы в базе данных успешно удалены</string>
     <string name="reset_all_settings_success">Все настройки успешно сброшены</string>
     <string name="primary_text_preview">Основной текст</string>
     <string name="secondary_text_preview">Дополнительный текст</string>
@@ -645,8 +632,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Количество столбцов в ленте постов</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Портрет</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Альбом</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW и спойлеры</string>
-    <string name="settings_delete_all_legacy_settings_title">Удалить все устаревшие настройки</string>
     <string name="restart_app_see_changes">Перезапустите приложение, чтобы увидеть изменения</string>
     <string name="settings_tab_count">Количество вкладок</string>
     <string name="settings_show_tab_names">Показать заголовок вкладок</string>
@@ -682,7 +667,6 @@
     <string name="settings_translation_title">Перевод</string>
     <string name="settings_credits_national_flags">Национальные флаги</string>
     <string name="settings_credits_national_flags_summary">Значок создан Freepik из www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Все устаревшие настройки успешно удалены</string>
     <string name="downloading_media_finished">Скачано</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Ошибка при скачивании: невозможно получить доступ к папке</string>
     <string name="downloading_media_failed_cannot_download_media">Ошибка при скачивании</string>
@@ -740,7 +724,6 @@
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Галерея</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Отключить режим погружения в альбомном режиме</string>
-    <string name="settings_delete_read_posts_in_database_title">Удалить все прочтённые посты из базы данных</string>
     <string name="settings_post_filter_title">Фильтр постов</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Отключить предпросмотр только в постах с видео и GIF</string>
     <string name="settings_enable_search_history_title">Включить историю поиска</string>
@@ -756,14 +739,12 @@
     <string name="settings_user_default_sort_type_title">Тип сортировки пользователя</string>
     <string name="settings_user_default_sort_time_title">Время сортировки пользователя</string>
     <string name="open_link">Открыть ссылку</string>
-    <string name="select_communities_and_users">Выбрать сабреддиты и пользователей</string>
     <string name="theme_item_read_post_title_color">Цвет заголовков просмотренных постов</string>
     <string name="theme_item_read_post_title_color_detail">Применяется к заголовкам просмотренных постов</string>
     <string name="theme_item_read_post_content_color">Цвет текста просмотренного поста</string>
     <string name="theme_item_read_post_content_color_detail">Применяется к тексту просмотренного поста</string>
     <string name="theme_item_read_post_card_view_background_color">Цвет фона карточек просмотренных постов</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Применяется к фону просмотренных постов</string>
-    <string name="delete_all_read_posts_success">Все прочтённые посты успешно удалены</string>
     <string name="hide_read_posts">Скрыть прочтённые посты</string>
     <string name="filter_posts">Фильтр постов</string>
     <string name="only_nsfw">Только NSFW</string>
@@ -780,7 +761,7 @@
     <string name="post_filter_requires_a_name">Как называется этот фильтр постов\?</string>
     <string name="duplicate_post_filter_dialog_title">«%1$s» уже существует</string>
     <string name="duplicate_post_filter_dialog_message">Перезаписать его\?</string>
-    <string name="post_filter_usage_home">Домашняя</string>
+    <string name="home">Домашняя</string>
     <string name="post_filter_usage_community">Сообщество: %1$s</string>
     <string name="post_filter_usage_community_all">Сообщество</string>
     <string name="post_filter_usage_user">Пользователь: %1$s</string>
@@ -813,7 +794,6 @@
     <string name="settings_swipe_between_posts_title">Жест между постами</string>
     <string name="settings_navigation_drawer_title">Боковая панель</string>
     <string name="settings_collapse_account_section_title">Свернуть раздел аккаунта</string>
-    <string name="settings_collapse_post_section_title">Свернуть раздел поста</string>
     <string name="settings_collapse_preferences_section_title">Свернуть раздел настроек</string>
     <string name="settings_collapse_favorite_communities_section_title">Свернуть раздел избранных сообществ</string>
     <string name="settings_collapse_subscribed_communities_section_title">Свернуть раздел сообществ в подписках</string>
@@ -829,11 +809,9 @@
     <string name="exclude_domains_hint">Исключить домены</string>
     <string name="backup_settings_success">Настройки успешно экспортированы в выбранную папку.</string>
     <string name="create_zip_in_destination_directory_failed">Невозможно создать zip-архив с резервной копией в выбранной папке</string>
-    <string name="backup_some_settings_failed">Невозможно создать резервную копию некоторых настроек, но другие были успешно экспортированы в выбранную папку</string>
     <string name="restore_settings_success">Настройки успешно восстановлены. Перезапустите приложение, чтобы увидеть изменения.</string>
     <string name="restore_settings_partially_failed">Некоторые настройки не могут быть восстановлены. Перезапустите приложение, чтобы увидеть изменения.</string>
     <string name="restore_settings_failed_file_corrupted">Невозможно восстановить настройки. Возможно, файл повреждён.</string>
-    <string name="restore_settings_failed_cannot_get_file">Нет доступа к файлу</string>
     <string name="suicide_prevention_quote">Если вы ищете знак, чтобы не убивать себя, то вот он: ❤</string>
     <string name="do_not_show_this_again">Больше не показывать</string>
     <string name="continue_suicide_prevention_activity">Продолжить</string>
@@ -869,8 +847,6 @@
     <string name="settings_show_only_one_comment_level_indicator">Показывать только один индикатор уровня комментария</string>
     <string name="save_comment">Сохранить</string>
     <string name="unsave_comment">Удалить</string>
-    <string name="copy_multi_reddit_path">Скопировать путь мультисообщества</string>
-    <string name="copy_multi_reddit_path_failed">Невозможно скопировать путь мультисообщества</string>
     <string name="crash_reports_deleted">Отчёты о сбоях удалены</string>
     <string name="disable_nsfw_forever_message">После включения NSFW будет навсегда отключено, независимо от того, включён параметр NSFW или нет. И эта функция необратима, единственный способ снова включить NSFW – это очистить данные приложения.
 \n
@@ -1019,7 +995,6 @@
     <string name="sort_time_9months">9 месяцев</string>
     <string name="anonymous_account_instance">Сервер для анонимного аккаунта</string>
     <string name="could_not_resolve_link">Не удалось подключиться к серверу :(</string>
-    <string name="mark_post_as_read_failed">Не удалось пометить пост как прочитанный</string>
     <string name="upload_image">Загрузить излбражение</string>
     <string name="mentions">Упоминания</string>
     <string name="replies">Ответы</string>
@@ -1031,8 +1006,6 @@
     <string name="block_community">Заблокировать сообщество
 \n</string>
     <string name="error_unsupported_video">Медиафайл содержит видеодорожку, но она не поддерживается на этом устройстве</string>
-    <string name="load_more_posts_failed">Не удалось загрузить больше постов.
-\nНажмите для повтора.</string>
     <string name="denied_notification_permission">Разрешение на уведомления не выдано</string>
     <string name="instance_cannot_be_empty">Поле сервера не может быть пустым.</string>
     <string name="moderators">Модераторы</string>

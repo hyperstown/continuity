@@ -24,9 +24,7 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockInterface;
-import eu.toldi.infinityforlemmy.customviews.SwipeLockLinearLayoutManager;
-import eu.toldi.infinityforlemmy.customviews.slidr.widget.SliderPanel;
+import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
@@ -41,15 +39,13 @@ public class RulesRecyclerViewAdapter extends RecyclerView.Adapter<RulesRecycler
     private Markwon markwon;
     private boolean mDisableImagePreview;
     @Nullable
-    private final SliderPanel sliderPanel;
     private ArrayList<Rule> rules;
     private int mPrimaryTextColor;
 
     public RulesRecyclerViewAdapter(@NonNull BaseActivity activity,
                                     @NonNull CustomThemeWrapper customThemeWrapper,
-                                    @Nullable SliderPanel sliderPanel, boolean disableImagePreview) {
+                                    boolean disableImagePreview) {
         this.activity = activity;
-        this.sliderPanel = sliderPanel;
         mPrimaryTextColor = customThemeWrapper.getPrimaryTextColor();
         mDisableImagePreview = disableImagePreview;
         int spoilerBackgroundColor = mPrimaryTextColor | 0xFF000000;
@@ -141,23 +137,7 @@ public class RulesRecyclerViewAdapter extends RecyclerView.Adapter<RulesRecycler
                 shortNameTextView.setTypeface(activity.typeface);
             }
             markwonAdapter = MarkdownUtils.createTablesAdapter();
-            SwipeLockLinearLayoutManager swipeLockLinearLayoutManager = new SwipeLockLinearLayoutManager(activity,
-                    new SwipeLockInterface() {
-                @Override
-                public void lockSwipe() {
-                    if (sliderPanel != null) {
-                        sliderPanel.lock();
-                    }
-                }
-
-                @Override
-                public void unlockSwipe() {
-                    if (sliderPanel != null) {
-                        sliderPanel.unlock();
-                    }
-                }
-            });
-            descriptionMarkwonView.setLayoutManager(swipeLockLinearLayoutManager);
+            descriptionMarkwonView.setLayoutManager(new LinearLayoutManagerBugFixed(activity));
             descriptionMarkwonView.setAdapter(markwonAdapter);
         }
     }

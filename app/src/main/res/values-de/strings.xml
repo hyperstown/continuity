@@ -14,7 +14,6 @@
     <string name="edit_comment_activity_label">Kommentar bearbeiten</string>
     <string name="view_message_activity_label">Posteingang</string>
     <string name="settings_activity_label">Einstellungen</string>
-    <string name="account_saved_thing_activity_label">Gespeichert</string>
     <string name="create_multi_reddit_activity_label">Multicommunity erstellen</string>
     <string name="community_multiselection_activity_label">Multicommunity auswählen</string>
     <string name="custom_theme_listing_activity_label">Benutzerdefinierte Themen</string>
@@ -22,7 +21,6 @@
     <string name="customize_theme_activity_create_theme_label">Thema erstellen</string>
     <string name="theme_preview_activity_label">Thema-Vorschau</string>
     <string name="edit_multi_reddit_activity_label">Multicommunity bearbeiten</string>
-    <string name="selected_subeddits_activity_label">Ausgewählte Communities</string>
     <string name="view_imgur_media_activity_image_label">Bild %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">PN senden</string>
@@ -35,7 +33,6 @@
     <string name="action_refresh">Aktualisieren</string>
     <string name="action_add_comment">Kommentar hinzufügen</string>
     <string name="action_save_post">Beitrag speichern</string>
-    <string name="action_view_crosspost_parent">Originalbeitrag ansehen</string>
     <string name="action_search">Suchen</string>
     <string name="action_start_lazy_mode">Lazy Mode starten</string>
     <string name="action_stop_lazy_mode">Lazy Mode stoppen</string>
@@ -61,7 +58,6 @@
     <string name="error_loading_image_tap_to_retry">Fehler beim Laden des Bildes. Tippen für Neuversuch.</string>
     <string name="load_posts_error">Fehler beim Laden der Beiträge.
 \nTippen für Neuversuch.</string>
-    <string name="load_more_posts_error">Fehler beim Laden der Beiträge.</string>
     <string name="load_post_error">Fehler beim Laden des Beitrags.
 \nTippen für Neuversuch.</string>
     <string name="search_communities_error">Fehler beim Suchen von Communities.
@@ -93,7 +89,6 @@
     <string name="downvoted">Downgevotet</string>
     <string name="hidden">Versteckt</string>
     <string name="saved">Gespeichert</string>
-    <string name="gilded">Vergoldet</string>
     <string name="settings">Einstellungen</string>
     <string name="subscribers_number_detail">%1$,d Abonnenten</string>
     <string name="cannot_fetch_community_info">Kann Community-Info nicht abrufen</string>
@@ -186,7 +181,6 @@
     <string name="video">VIDEO</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
-    <string name="best">Beste</string>
     <string name="search">Suchen</string>
     <string name="posting_video">Poste Video</string>
     <string name="posting_image">Poste Bild</string>
@@ -239,8 +233,6 @@
     <string name="settings_amoled_dark_title">AMOLED Dunkel</string>
     <string name="settings_interface_title">Oberfläche</string>
     <string name="settings_gestures_and_buttons_title">Gesten &amp; Knöpfe</string>
-    <string name="settings_save_front_page_scrolled_position_title">Scrollposition in HOME speichern</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Neue Beitrage nach dem Aktualisieren von HOME anzeigen (Frontseite, Sortierung: Beste)</string>
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Videos automatisch abspielen</string>
     <string name="settings_mute_autoplaying_videos_title">Automatisch abgespielte Videos stummschalten</string>
@@ -301,7 +293,6 @@
     <string name="settings_content_font_size_title">Inhalt-Schriftgröße</string>
     <string name="settings_enable_nsfw_title">NSFW aktivieren</string>
     <string name="settings_blur_nsfw_title">NSFW-Bilder verwischen</string>
-    <string name="settings_blur_spoiler_title">Spoiler-Bilder verwischen</string>
     <string name="settings_about_master_title">Über</string>
     <string name="settings_acknowledgement_master_title">Anerkennung</string>
     <string name="settings_credits_master_title">Danksagungen</string>
@@ -337,7 +328,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Alle Sortierungsarten aus der Datenbank löschen</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Alle Beitragslayouts aus der Datenbank löschen</string>
     <string name="settings_delete_all_themes_in_database_title">Alle benutzerdefinierten Themen aus der Datenbank löschen</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Alle Scrollpositionen der Hauptseite aus der Datenbank löschen</string>
     <string name="settings_reset_all_settings_title">Alle Einstellungen zurücksetzen</string>
     <string name="settings_tab_1_summary">Reiter 1</string>
     <string name="settings_tab_2_summary">Reiter 2</string>
@@ -382,7 +372,6 @@
     <string name="elapsed_time_months_ago">%1$d Monate</string>
     <string name="elapsed_time_a_year_ago">1 Jahr</string>
     <string name="elapsed_time_years_ago">%1$d Jahre</string>
-    <string name="error_getting_multi_reddit_data">Fehler beim Abrufen der Multicommunity-Daten</string>
     <string name="share_this_app">Probier Continuity aus, ein fantastischer Lemmy-Client!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Fehler beim Abrufen des Subreddit-Namens</string>
@@ -409,7 +398,6 @@
     <string name="dark_theme">Dunkles Thema</string>
     <string name="multi_reddit_name_hint">Name (Maximal 50 Zeichen)</string>
     <string name="multi_reddit_description_hint">Beschreibung</string>
-    <string name="private_multi_reddit">Privat</string>
     <string name="no_multi_reddit_name">Wo ist der Name\?</string>
     <string name="delete_multi_reddit_success">Erfolgreich gelöscht</string>
     <string name="delete_multi_reddit_dialog_message">Bist du sicher\?</string>
@@ -618,7 +606,6 @@
     <!-- Fuzzy -->
     <string name="delete_all_themes_success">Alle Themen erfolgreich gelöscht</string>
     <!-- Fuzzy -->
-    <string name="delete_all_front_page_scrolled_positions_success">Alle Scrollpositionen der Frontseite erfolgreich gelöscht</string>
     <!-- Fuzzy -->
     <string name="reset_all_settings_success">Alle Einstellungen erfolgreich gelöscht</string>
     <string name="primary_text_preview">Primärer Text</string>
@@ -669,8 +656,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Anzahl an Spalten im Beitragsfeed</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Hochformat</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Querformat</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW &amp; Spoiler</string>
-    <string name="settings_delete_all_legacy_settings_title">Alle Legacy-Einstellungen löschen</string>
     <string name="restart_app_see_changes">Starte die App neu, um die Änderungen zu sehen</string>
     <string name="settings_tab_count">Anzahl an Reitern</string>
     <string name="settings_show_tab_names">Namen der Reiter anzeigen</string>
@@ -709,7 +694,6 @@
     <string name="settings_translation_title">Übersetzung</string>
     <string name="settings_credits_national_flags">Nationalflaggen</string>
     <string name="settings_credits_national_flags_summary">Symbol erstellt von Freepik von www.freepik.com</string>
-    <string name="delete_all_legacy_settings_success">Alle Legacy-Einstellungen wurden erfolgreich gelöscht</string>
     <string name="downloading_media_finished">Heruntergeladen</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Herunterladen fehlgeschlagen: Kann nicht auf Downloadpfad zugreifen</string>
     <string name="downloading_media_failed_cannot_download_media">Herunterladen fehlgeschlagen</string>
@@ -771,7 +755,6 @@
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Galerie</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Immersive Oberfläche im horizontalen Modus deaktivieren</string>
-    <string name="settings_delete_read_posts_in_database_title">Alle gelesenen Beitrage aus der Datenbank löschen</string>
     <string name="settings_post_filter_title">Beitragsfilter</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Vorschau nur bei Video- und GIF-Beiträgen deaktivieren</string>
     <string name="settings_enable_search_history_title">Suchverlauf aktivieren</string>
@@ -787,14 +770,12 @@
     <string name="settings_user_default_sort_type_title">Standard Art der Sortierung für Benutzer</string>
     <string name="settings_user_default_sort_time_title">Standard Sortierzeit für Benutzer</string>
     <string name="open_link">Link öffnen</string>
-    <string name="select_communities_and_users">Subreddit und Benutzer auswählen</string>
     <string name="theme_item_read_post_title_color">Titelfarbe für gelesene Beiträge</string>
     <string name="theme_item_read_post_title_color_detail">Wird angewendet auf: Titel von gelesenen Beiträgen</string>
     <string name="theme_item_read_post_content_color">Inhaltsfarbe für gelesene Beiträge</string>
     <string name="theme_item_read_post_content_color_detail">Wird angewendet auf: Inhalte gelesener Beiträge</string>
     <string name="theme_item_read_post_card_view_background_color">Hintergrundfarbe für gelesene Beiträge</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Wird angewendet auf: Hintergründe gelesener Beiträge</string>
-    <string name="delete_all_read_posts_success">Alle gelesenen Beiträge erfolgreich gelöscht</string>
     <string name="hide_read_posts">Gelesene Beiträge verstecken</string>
     <string name="filter_posts">Beiträge filtern</string>
     <string name="only_nsfw">Nur NSFW</string>
@@ -811,7 +792,7 @@
     <string name="post_filter_requires_a_name">Wie lautet der Name des Beitragsfilters\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' existiert bereits</string>
     <string name="duplicate_post_filter_dialog_message">Überschreiben\?</string>
-    <string name="post_filter_usage_home">Home</string>
+    <string name="home">Home</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Benutzer: %1$s</string>
@@ -847,7 +828,6 @@
     <string name="settings_swipe_between_posts_title">Zwischen Beiträgen wischen</string>
     <string name="settings_navigation_drawer_title">Navigationsmenü</string>
     <string name="settings_collapse_account_section_title">Accountbereich zuklappen</string>
-    <string name="settings_collapse_post_section_title">Sektion für Beiträge zusammenklappen</string>
     <string name="settings_collapse_preferences_section_title">Sektion für Einstellungen zusammenklappen</string>
     <string name="settings_collapse_favorite_communities_section_title">Sektion für favorisierte Subreddits zusammenklappen</string>
     <string name="settings_collapse_subscribed_communities_section_title">Sektion für abonnierte Subreddits zusammenklappen</string>
@@ -864,11 +844,9 @@
     <!-- Fuzzy -->
     <string name="backup_settings_success">Die Einstellungen wurden erfolgreich in den Zielordner exportiert.</string>
     <string name="create_zip_in_destination_directory_failed">Konnte keine ZIP-Datei im Zielordner erstellen</string>
-    <string name="backup_some_settings_failed">Nicht alle Einstellungen konnten exportiert werden, aber alle anderen wurden erfolgreich in den Zielordner exportiert</string>
     <string name="restore_settings_success">Einstellungen erfolgreich wiederhergestellt. Starte die Anwendung neu, um die Änderungen zu sehen.</string>
     <string name="restore_settings_partially_failed">Einige Einstellungen wurden vielleicht nicht erfolgreich wiederhergestellt. Starte die Anwendung neu, um die Änderungen zu sehen.</string>
     <string name="restore_settings_failed_file_corrupted">Die Einstellungen konnten nicht wiederhergestellt werden. Die Datei könnte korrupt sein.</string>
-    <string name="restore_settings_failed_cannot_get_file">Kann nicht auf die Datei zugreifen</string>
     <string name="suicide_prevention_quote">Wenn du nach einem Zeichen suchst, dich nicht zu töten, dann ist es dies.❤</string>
     <string name="do_not_show_this_again">Dies nicht erneut anzeigen</string>
     <string name="continue_suicide_prevention_activity">Fortfahren</string>
@@ -904,8 +882,6 @@
     <string name="settings_show_only_one_comment_level_indicator">Nur einen Indikator für die Kommentarebene anzeigen</string>
     <string name="save_comment">Speichern</string>
     <string name="unsave_comment">Nicht mehr speichern</string>
-    <string name="copy_multi_reddit_path">Pfad der Multicommunity kopieren</string>
-    <string name="copy_multi_reddit_path_failed">Pfad der Multicommunity kann nicht kopiert werden</string>
     <string name="crash_reports_deleted">Absturzmeldungen werden gelöscht</string>
     <string name="disable_nsfw_forever_message">Wenn du diese Option aktivierst, wird NSFW dauerhaft deaktiviert, egal ob die NSFW-Option ein- oder ausgeschaltet ist. Diese Option ist irreversibel, wenn du NSFW wieder einschalten willst, müssen die Daten der App gelöscht werden.
 \n
@@ -1051,8 +1027,6 @@
     <string name="post_count_detail">%1$,d Beiträge</string>
     <string name="comment_count_detail">%1$,d Kommentare</string>
     <string name="invalid_regex">Ungültiges regex-Muster</string>
-    <string name="load_more_posts_failed">Weitere Beiträge konnten nicht geladen werden.
-\nTippen, um es erneut zu versuchen.</string>
     <string name="no_more_posts">Keine weiteren Posts</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="user_password">Passwort</string>
@@ -1064,7 +1038,6 @@
     <string name="sort_time_6months">6 Monate</string>
     <string name="sort_time_9months">9 Monate</string>
     <string name="could_not_resolve_link">URL konnte nicht aufgelöst werden :(</string>
-    <string name="mark_post_as_read_failed">Post konnte nicht als gelesen markiert werden</string>
     <string name="upload_image">Bild hochladen</string>
     <string name="mentions">Erwähnungen</string>
     <string name="replies">Antworten</string>

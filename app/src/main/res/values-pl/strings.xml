@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Edytuj komentarz</string>
     <string name="view_message_activity_label">Skrzynka odbiorcza</string>
     <string name="settings_activity_label">Ustawienia</string>
-    <string name="account_saved_thing_activity_label">Zapisane</string>
     <string name="create_multi_reddit_activity_label">Utwórz multireddit</string>
     <string name="community_multiselection_activity_label">Wybierz subreddity</string>
     <string name="custom_theme_listing_activity_label">Własne motywy</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Utwórz motyw</string>
     <string name="theme_preview_activity_label">Podgląd motywu</string>
     <string name="edit_multi_reddit_activity_label">Edytuj multireddit</string>
-    <string name="selected_subeddits_activity_label">Zaznaczone subreddity</string>
     <string name="view_imgur_media_activity_image_label">Obraz %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Film %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Wyślij wiadomość prywatną</string>
@@ -34,7 +32,6 @@
     <string name="action_refresh">Odśwież</string>
     <string name="action_add_comment">Dodaj komentarz</string>
     <string name="action_save_post">Zapisz post</string>
-    <string name="action_view_crosspost_parent">Zobacz oryginalny post</string>
     <string name="action_search">Wyszukaj</string>
     <string name="action_start_lazy_mode">Rozpocznij tryb lenia</string>
     <string name="action_stop_lazy_mode">Zatrzymaj tryb lenia</string>
@@ -60,7 +57,6 @@
     <string name="error_loading_image_tap_to_retry">Wystąpił błąd podczas ładowania obrazu. Naciśnij, aby spróbować ponownie.</string>
     <string name="load_posts_error">Wystąpił błąd podczas ładowania postów.
 \nNaciśnij, aby spróbować ponownie.</string>
-    <string name="load_more_posts_error">Wystąpił błąd podczas ładowania postów.</string>
     <string name="load_post_error">Wystąpił błąd podczas ładowania tego postu.
 \nNaciśnij, aby spróbować ponownie.</string>
     <string name="search_communities_error">Wystąpił błąd podczas szukania subredditów.
@@ -92,7 +88,6 @@
     <string name="downvoted">Dano downvote</string>
     <string name="hidden">Ukryte</string>
     <string name="saved">Zapisane</string>
-    <string name="gilded">Nagrodzone</string>
     <string name="settings">Ustawienia</string>
     <string name="subscribers_number_detail">%1$,d subskrybujących</string>
     <string name="cannot_fetch_community_info">Nie można pobrać informacji o subreddicie</string>
@@ -183,7 +178,6 @@
     <string name="video">WIDEO</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALERIA</string>
-    <string name="best">Najlepsze</string>
     <string name="search">Szukaj</string>
     <string name="posting_video">Tworzenie postu z wideo</string>
     <string name="posting_image">Tworzenie postu z obrazem</string>
@@ -229,8 +223,6 @@
     <string name="settings_amoled_dark_title">Ciemny (Amoled)</string>
     <string name="settings_interface_title">Interfejs</string>
     <string name="settings_gestures_and_buttons_title">Gesty i przyciski</string>
-    <string name="settings_save_front_page_scrolled_position_title">Zapisz pozycję na stronie głównej</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Przeglądaj nowe posty po odświeżeniu strony głównej</string>
     <string name="settigns_video_title">Wideo</string>
     <string name="settings_video_autoplay_title">Autoodtwarzanie filmów</string>
     <string name="settings_mute_autoplaying_videos_title">Wycisz autoodtwarzane wideo</string>
@@ -290,7 +282,6 @@
     <string name="settings_content_font_size_title">Rozmiar czcionki zawartości</string>
     <string name="settings_enable_nsfw_title">Włącz NSFW</string>
     <string name="settings_blur_nsfw_title">Rozmazuj zdjęcia NSFW</string>
-    <string name="settings_blur_spoiler_title">Rozmazuj zdjęcia z spoilerami</string>
     <string name="settings_about_master_title">O aplikacji</string>
     <string name="settings_acknowledgement_master_title">Użyte biblioteki</string>
     <string name="settings_credits_master_title">Podziękowania</string>
@@ -325,7 +316,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Usuń wszystkie rodzaje sortowanie w bazie danych</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Usuń wszystkie rodzaje układów w bazie danych</string>
     <string name="settings_delete_all_themes_in_database_title">Usuń wszystkie motywy w bazie danych</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Usuń wszystkie przewinięte pozycje na stronie głównej w bazie danych</string>
     <string name="settings_reset_all_settings_title">Resetowanie wszystkich ustawień</string>
     <string name="settings_tab_1_summary">Zakładka 1</string>
     <string name="settings_tab_2_summary">Zakładka 2</string>
@@ -369,7 +359,6 @@
     <string name="elapsed_time_months_ago">%1$d miesięcy temu</string>
     <string name="elapsed_time_a_year_ago">Rok temu</string>
     <string name="elapsed_time_years_ago">%1$d lat temu</string>
-    <string name="error_getting_multi_reddit_data">Błąd podczas pobierania danych multiredditu</string>
     <string name="share_this_app">Sprawdź Continuity, niesamowitego klienta dla Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Błąd podczas uzyskiwania nazwy subreddita</string>
@@ -396,7 +385,6 @@
     <string name="dark_theme">Ciemny motyw</string>
     <string name="multi_reddit_name_hint">Nazwa (Max 50 znaków)</string>
     <string name="multi_reddit_description_hint">Opis</string>
-    <string name="private_multi_reddit">Prywatny</string>
     <string name="no_multi_reddit_name">Gdzie jest nazwa\?</string>
     <string name="delete_multi_reddit_success">Usunięto pomyślnie</string>
     <string name="delete_multi_reddit_dialog_message">Jesteś pewny\?</string>
@@ -594,7 +582,6 @@
     <string name="delete_all_sort_types_success">Pomyślnie usunięto wszystkie typy sortowania</string>
     <string name="delete_all_post_layouts_success">Pomyślnie usunięto wszystkie układy postów</string>
     <string name="delete_all_themes_success">Pomyślnie usunięto wszystkie motywy</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Pomyślnie usunięto wszystkie przewinięte pozycje na stronie głównej</string>
     <string name="reset_all_settings_success">Pomyślnie zresetowano wszystkie ustawienia</string>
     <string name="primary_text_preview">Tekst główny</string>
     <string name="secondary_text_preview">Tekst dodatkowy</string>
@@ -643,8 +630,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Liczba kolumn w kanale postów</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Pion</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Poziom</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW &amp; Spojler</string>
-    <string name="settings_delete_all_legacy_settings_title">Usuń wszystkie starsze ustawienia</string>
     <string name="restart_app_see_changes">Zrestartuj aplikację aby zobaczyć zmiany</string>
     <string name="settings_tab_count">Liczba kart</string>
     <string name="settings_show_tab_names">Pokaż nazwy kart</string>
@@ -682,7 +667,6 @@
     <string name="settings_translation_title">Tłumaczenie</string>
     <string name="settings_credits_national_flags">Flagi narodowe</string>
     <string name="settings_credits_national_flags_summary">Icon made by Freepik from www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Usunięto wszystkie starsze ustawienia</string>
     <string name="downloading_media_finished">Pobrano</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Pobieranie nie powiodło się: nie można uzyskać dostępu do katalogu docelowego</string>
     <string name="downloading_media_failed_cannot_download_media">Pobieranie nie powiodło się</string>
@@ -741,7 +725,6 @@
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galeria</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Wyłącz Immersywny Interfejs Horyzontalnie</string>
-    <string name="settings_delete_read_posts_in_database_title">Usuń wszystkie przeczytane wiadomości z bazy danych</string>
     <string name="settings_post_filter_title">Filtr postów</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Wyłącz podgląd tylko dla postów z filmami i gifami</string>
     <string name="settings_enable_search_history_title">Włącz historię wyszukiwania</string>
@@ -757,12 +740,10 @@
     <string name="settings_user_default_sort_type_title">Domyślny typ sortowania użytkowników</string>
     <string name="settings_user_default_sort_time_title">Domyślny typ sortowania czasu użytkowników</string>
     <string name="open_link">Otwórz link</string>
-    <string name="select_communities_and_users">Wybierz subreddity i użytkowników</string>
     <string name="theme_item_read_post_title_color">Kolor tytułu przeczytanego postu</string>
     <string name="theme_item_read_post_title_color_detail">Używane do: tytuł przeczytanego postu</string>
     <string name="theme_item_read_post_content_color">Kolor treści przeczytanego postu</string>
     <string name="theme_item_read_post_content_color_detail">Używane do: treść przeczytanego postu</string>
-    <string name="delete_all_read_posts_success">Pomyślnie usunięto przeczytane posty</string>
     <string name="hide_read_posts">Ukryj przeczytane posty</string>
     <string name="filter_posts">Filtruj posty</string>
     <string name="only_nsfw">Tylko NSFW</string>
@@ -773,7 +754,7 @@
     <string name="post_filter_requires_a_name">Jaka jest nazwa filtru tego posta\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' już istnieje</string>
     <string name="duplicate_post_filter_dialog_message">Nadpisać\?</string>
-    <string name="post_filter_usage_home">Strona główna</string>
+    <string name="home">Strona główna</string>
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Użytkownik: %1$s</string>
     <string name="post_filter_usage_user_all">Użytkownik</string>
@@ -811,11 +792,9 @@
     <string name="backup_settings_success">Pomyślnie wyeksportowano ustawienia. Hasło do wygenerowanego Archiwum to 123321. Proszę nie modyfikować Archiwum.</string>
     <string name="create_zip_in_destination_directory_failed">Nie można stworzyć backupu w podanej ścieżce</string>
     <!-- Fuzzy -->
-    <string name="backup_some_settings_failed">Nie można było zapisać niektórych ustawień ale reszta została poprawnie wyeksportowana</string>
     <string name="restore_settings_success">Pomyślnie przywrócono ustawienia. Zrestartuj aplikację zobaczyć zmiany.</string>
     <string name="restore_settings_partially_failed">Niektóre opcje mogły zostać nie wczytane poprawnie. Zrestartuj aplikację aby zobaczyć zmiany.</string>
     <string name="restore_settings_failed_file_corrupted">Nie można wczytać ustawień. Plik może być uszkodzony.</string>
-    <string name="restore_settings_failed_cannot_get_file">Brak dostępu do pliku</string>
     <string name="do_not_show_this_again">Nie pokazuj ponownie</string>
     <string name="continue_suicide_prevention_activity">Kontynuuj</string>
     <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Błąd v.redd.it wideo: Nie można skopiować URL</string>
@@ -844,8 +823,6 @@
     <string name="settings_disable_nsfw_forever_title">Wyłącz NSFW na zawszę</string>
     <string name="save_comment">Zapisz</string>
     <string name="unsave_comment">Usuń z zapisanych</string>
-    <string name="copy_multi_reddit_path">Skopiuj ścieżkę multireddita</string>
-    <string name="copy_multi_reddit_path_failed">Nie można skopiować ścieżki multireddita</string>
     <string name="crash_reports_deleted">Reporty crashów zostały usunięte</string>
     <string name="disable_nsfw_forever_message">Raz włączone, NSFW będzie wyłączone permamentnię, nieważnie czy inne ustawienia NSFW będą włączone czy nie. Jedyną opcją na włącznie NSFW z powrotem jest wyczyszczenie danych aplikacji.
 \n
@@ -968,7 +945,6 @@
 \n\"Material You Dark\" lub
 \n\"Material You Amoled\".
 \nW przeciwnym wypadku, zmień nazwę tego motywu przed włączeniem Material You.</string>
-    <string name="settings_collapse_post_section_title">Zwiń sekcję wpisu</string>
     <string name="settings_backup_settings_summary">Hasło do pliku kopii zapasowej to \"123321\".</string>
     <string name="active_users_number_detail">%1$,d aktywnych użytkowników</string>
     <string name="post_count_detail">%1$,d wpisów</string>

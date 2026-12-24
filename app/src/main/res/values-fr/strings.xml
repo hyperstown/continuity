@@ -15,7 +15,6 @@
     <string name="view_message_activity_label">Boîte de réception</string>
     <string name="settings_activity_label">Paramètres</string>
     <!-- Fuzzy -->
-    <string name="account_saved_thing_activity_label">Enregistré</string>
     <string name="create_multi_reddit_activity_label">Créer une multi-communauté</string>
     <string name="community_multiselection_activity_label">Sélectionner les communautés</string>
     <string name="custom_theme_listing_activity_label">Thèmes personnalisés</string>
@@ -23,7 +22,6 @@
     <string name="customize_theme_activity_create_theme_label">Créer un thème</string>
     <string name="theme_preview_activity_label">Prévisualiser le thème</string>
     <string name="edit_multi_reddit_activity_label">Modifier la multi-communauté</string>
-    <string name="selected_subeddits_activity_label">Communautés sélectionnées</string>
     <string name="view_imgur_media_activity_image_label">Image %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Vidéo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Envoyer un MP</string>
@@ -38,7 +36,6 @@
     <string name="action_save_post">Enregistrer la publication</string>
     <!-- "Poste" isn't an equivalent to post. I'd use "publication" here but it's kind of long. The english word "Post" should be understood by everyone -->
     <!-- Fuzzy -->
-    <string name="action_view_crosspost_parent">Voir les republications</string>
     <string name="action_search">Rechercher</string>
     <!-- Fuzzy -->
     <string name="action_start_lazy_mode">Lancer le mode automatique</string>
@@ -68,7 +65,6 @@
     <string name="error_loading_image_tap_to_retry">Erreur de chargement de l\'image. Appuyez pour réessayer.</string>
     <string name="load_posts_error">Erreur de chargement des publications.
 \nAppuyez pour réessayer.</string>
-    <string name="load_more_posts_error">Erreur de chargement des posts.</string>
     <string name="load_post_error">Erreur de chargement de la publication.
 \nAppuyez pour réessayer.</string>
     <string name="search_communities_error">Erreur lors de la recherche des communautés.
@@ -100,7 +96,6 @@
     <string name="downvoted">Voté contre</string>
     <string name="hidden">Masqué</string>
     <string name="saved">Enregistré</string>
-    <string name="gilded">Doré</string>
     <string name="settings">Paramètres</string>
     <string name="subscribers_number_detail">%1$,d abonnés</string>
     <string name="cannot_fetch_community_info">Impossible d\'obtenir des informations sur la communauté</string>
@@ -195,7 +190,6 @@
     <string name="video">VIDÉO</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
-    <string name="best">Meilleur</string>
     <string name="search">Rechercher</string>
     <string name="posting_video">post de la vidéo</string>
     <string name="posting_image">post de l\'image</string>
@@ -252,8 +246,6 @@
     <string name="settings_amoled_dark_title">Thème sombre Amoled</string>
     <string name="settings_interface_title">Interface</string>
     <string name="settings_gestures_and_buttons_title">Gestes &amp; Boutons</string>
-    <string name="settings_save_front_page_scrolled_position_title">Sauvegarder la position défilée dans l\'accueil</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Parcourir les nouveaux messages après actualisation dans l\'accueil (Toutes les communautés, type de tri : Meilleur)</string>
     <string name="settigns_video_title">Vidéo</string>
     <!-- Fuzzy -->
     <string name="settings_video_autoplay_title">Lire les vidéos automatiquement</string>
@@ -319,7 +311,6 @@
     <string name="settings_content_font_size_title">Taille de police du contenu</string>
     <string name="settings_enable_nsfw_title">Afficher le contenu NSFW</string>
     <string name="settings_blur_nsfw_title">Flouter les images NSFW</string>
-    <string name="settings_blur_spoiler_title">Flouter les images spoiler</string>
     <string name="settings_about_master_title">À propos</string>
     <string name="settings_acknowledgement_master_title">Remerciements</string>
     <string name="settings_credits_master_title">Crédits</string>
@@ -355,7 +346,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Supprimer tous les types de tri de la base de données</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Supprimer toutes les dispositions de posts de la base de données</string>
     <string name="settings_delete_all_themes_in_database_title">Supprimer tous les thèmes de la base de données</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Supprimer toutes les positions de défilement de la page d\'accueil de la base de donnée</string>
     <string name="settings_reset_all_settings_title">Réinitialiser tous les paramètres</string>
     <string name="settings_tab_1_summary">Onglet 1</string>
     <string name="settings_tab_2_summary">Onglet 2</string>
@@ -402,7 +392,6 @@
     <string name="elapsed_time_months_ago">%1$d mois</string>
     <string name="elapsed_time_a_year_ago">1 an</string>
     <string name="elapsed_time_years_ago">%1$d ans</string>
-    <string name="error_getting_multi_reddit_data">Erreur de récupération des données de la multi-communauté</string>
     <string name="share_this_app">Essaie Continuity, un super client Lemmy !
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Impossible de récupérer le nom de la communauté</string>
@@ -429,7 +418,6 @@
     <string name="dark_theme">Thème sombre</string>
     <string name="multi_reddit_name_hint">Nom (max. 50 caractères)</string>
     <string name="multi_reddit_description_hint">Description</string>
-    <string name="private_multi_reddit">Privé</string>
     <string name="no_multi_reddit_name">Où est le nom \?</string>
     <string name="delete_multi_reddit_success">Supprimé avec succès</string>
     <string name="delete_multi_reddit_dialog_message">Le voulez-vous vraiment \?</string>
@@ -639,7 +627,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <!-- Fuzzy -->
     <string name="delete_all_themes_success">Suppression de tous les thèmes réussie</string>
     <!-- Fuzzy -->
-    <string name="delete_all_front_page_scrolled_positions_success">Suppression de toutes les positions de défilement dans la première page réussie</string>
     <!-- Fuzzy -->
     <string name="reset_all_settings_success">Réinitialisation des paramètres réussie</string>
     <string name="primary_text_preview">Texte principal</string>
@@ -691,8 +678,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_number_of_columns_in_post_feed_title">Nombre de colonnes dans le flux</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Portrait</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Paysage</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW &amp; Spoilers</string>
-    <string name="settings_delete_all_legacy_settings_title">Supprimer tout les anciens réglages</string>
     <string name="restart_app_see_changes">Redémarrer l\'application pour voir les changements</string>
     <string name="settings_tab_count">Nombre d\'onglets</string>
     <string name="settings_show_tab_names">Montrer le nom des onglets</string>
@@ -731,7 +716,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_translation_title">Traduction</string>
     <string name="settings_credits_national_flags">Drapeaux nationaux</string>
     <string name="settings_credits_national_flags_summary">Icône réalisée par Freepik de www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Suppression des anciens paramètres avec succès</string>
     <string name="downloading_media_finished">Téléchargé</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Échec du téléchargement : impossible d’accéder au répertoire de destination</string>
     <string name="downloading_media_failed_cannot_download_media">Échec du téléchargement</string>
@@ -792,7 +776,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Gallerie</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Désactiver l\'interface immersive en mode paysage</string>
-    <string name="settings_delete_read_posts_in_database_title">Supprimer tous les messages lus de la base de données</string>
     <string name="settings_post_filter_title">Filtre de post</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Désactiver uniquement l\'aperçu dans les posts vidéo et gif</string>
     <string name="settings_enable_search_history_title">Activer l\'historique de recherche</string>
@@ -808,7 +791,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="theme_item_read_post_title_color_detail">Lire le Titre du Post</string>
     <string name="theme_item_read_post_content_color">Lire la couleur du contenu du post</string>
     <string name="theme_item_read_post_content_color_detail">Appliqué à : Lire le contenu du post</string>
-    <string name="delete_all_read_posts_success">Suppression de tous les post lus avec succès</string>
     <string name="hide_read_posts">Cacher les posts lus</string>
     <string name="filter_posts">Filtrer les posts</string>
     <string name="only_nsfw">Seulement NSFW</string>
@@ -818,7 +800,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="post_filter_requires_a_name">Quel est le nom de ce filtre de post \?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' existe déjà</string>
     <string name="duplicate_post_filter_dialog_message">Le remplacer \?</string>
-    <string name="post_filter_usage_home">Accueil</string>
+    <string name="home">Accueil</string>
     <string name="post_filter_usage_community">Communauté : %1$s</string>
     <string name="post_filter_usage_community_all">Communauté</string>
     <string name="post_filter_usage_user">Compte : %1$s</string>
@@ -860,11 +842,9 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="exclude_domains_hint">Exclure des domaines</string>
     <string name="backup_settings_success">Paramètres exportés avec succès vers le répertoire de destination. Le mot de passe du fichier zip généré est 123321. Veuillez ne pas modifier le fichier zip.</string>
     <string name="create_zip_in_destination_directory_failed">Impossible de créer un zip de sauvegarde dans ce dossier</string>
-    <string name="backup_some_settings_failed">Impossible de sauvegarder certains paramètres mais d\'autres ont été exportés avec succès vers le répertoire de destination</string>
     <string name="restore_settings_success">Paramètres restaurés avec succès. Redémarrer l\'application pour voir les changements.</string>
     <string name="restore_settings_partially_failed">Certains paramètres peuvent ne pas être restaurés avec succès. Redémarrez l\'application pour voir les changements.</string>
     <string name="restore_settings_failed_file_corrupted">Impossible de restaurer les paramètres. Le fichier est peut-être corrompu.</string>
-    <string name="restore_settings_failed_cannot_get_file">Impossible d\'accéder au fichier</string>
     <string name="suicide_prevention_quote">Ta vie compte pour nous. Si ça peut t\'aider, s\'il te plaît, contacte un service d\'urgence de ton pays. ❤</string>
     <string name="do_not_show_this_again">Ne plus voir ça</string>
     <string name="continue_suicide_prevention_activity">Continuer</string>
@@ -969,10 +949,8 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="invalid_username_or_password">Nom ou mot de passe invalide</string>
     <string name="settings_user_default_sort_type_title">Type de tri des comptes par défaut</string>
     <string name="app_lock_timeout_6_hours">6 heures</string>
-    <string name="select_communities_and_users">Sélectionner des communautés et des comptes</string>
     <string name="settings_credits_lock_screen_animation_title">Animation de verrouillage de l\'écran</string>
     <string name="edited_time">Édité le %s</string>
-    <string name="copy_multi_reddit_path_failed">Échec de copie du chemin de la multicommunauté</string>
     <string name="edited">Édité</string>
     <string name="action_block_user">Bloquer l’utilisateur</string>
     <string name="action_open_external_browser">Ouvrir dans le navigateur</string>
@@ -986,7 +964,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_number_of_columns_in_post_feed_unfolded_landscape_title">Paysage (déplié)</string>
     <string name="settings_nsfw_download_location_title">Emplacement de téléchargement du contenu NSFW</string>
     <string name="settings_require_authentication_to_show_accounts">Exiger l\'authentification pour afficher les comptes</string>
-    <string name="settings_collapse_post_section_title">Réduire la section Post</string>
     <string name="settings_collapse_subscribed_communities_section_title">Réduire la section Communautés suivies</string>
     <string name="settings_hide_subscribed_communities_sections_title">Cacher la section Communautés suivies</string>
     <string name="settings_use_bottom_toolbar_in_media_viewer_title">Utiliser la barre d\'outils du bas dans la visionneuse de médias</string>
@@ -1030,7 +1007,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_show_fewer_toolbar_options_threshold_title">Montrer moins d\'options dans la barre d\'outils à partir de</string>
     <string name="settings_post_feed_max_resolution_warning_title">Augmenter la valeur pour voir les aperçus en plus haute résolution. L\'application pourrait planter.</string>
     <string name="settings_reddit_video_default_resolution">Résolution par défaut des vidéos Lemmy</string>
-    <string name="copy_multi_reddit_path">Copier le chemin de la multi-communauté</string>
     <string name="contain_domains_hint">Inclure les instances</string>
     <string name="theme_item_media_indicator_background_color">Couleur de fond de l\'indicateur de médias</string>
     <string name="title_contains_strings_hint">Titre : inclut des mots-clés (mot1, mot2)</string>
@@ -1099,7 +1075,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="user_username">Nom d’utilisateur</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Partager les liens sur votre instance locale plutôt que sur l’instance de création originelle.</string>
     <string name="sort_time_3months">3 mois</string>
-    <string name="mark_post_as_read_failed">Échec du marquage de la publication comme lue</string>
     <string name="username_cannot_be_empty">Le champ nom d’utilisateur ne peut être vide.</string>
     <string name="i_understand">Je comprends</string>
     <string name="send_report">Envoyer le rapport</string>
@@ -1108,8 +1083,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="sort_time_6months">6 mois</string>
     <string name="settings_hide_community_and_user_instance">Masquer la communauté et l’instance utilisateur</string>
     <string name="settings_show_display_name_instead_of_user_name">Afficher la communauté et le nom d’affichage de l’utilisateur</string>
-    <string name="load_more_posts_failed">Échec du chargement des messages supplémentaires.
-\nAppuyez pour réessayer.</string>
     <string name="no_more_posts">Aucun autre publication</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="denied_notification_permission">L’autorisation de notification n’a pas été accordée</string>

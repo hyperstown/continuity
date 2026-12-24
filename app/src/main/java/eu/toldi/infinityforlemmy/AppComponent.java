@@ -8,20 +8,18 @@ import javax.inject.Singleton;
 
 import dagger.BindsInstance;
 import dagger.Component;
-import eu.toldi.infinityforlemmy.activities.AccountPostsActivity;
-import eu.toldi.infinityforlemmy.activities.AccountSavedThingActivity;
+import eu.toldi.infinityforlemmy.activities.AccountListActivity;
 import eu.toldi.infinityforlemmy.activities.BlockedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.CommentActivity;
 import eu.toldi.infinityforlemmy.activities.CommentFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.activities.CommentFilterUsageListingActivity;
-import eu.toldi.infinityforlemmy.activities.CreateMultiRedditActivity;
+import eu.toldi.infinityforlemmy.activities.EditGroupActivity;
 import eu.toldi.infinityforlemmy.activities.CustomThemeListingActivity;
 import eu.toldi.infinityforlemmy.activities.CustomThemePreviewActivity;
 import eu.toldi.infinityforlemmy.activities.CustomizeCommentFilterActivity;
 import eu.toldi.infinityforlemmy.activities.CustomizePostFilterActivity;
 import eu.toldi.infinityforlemmy.activities.CustomizeThemeActivity;
 import eu.toldi.infinityforlemmy.activities.EditCommentActivity;
-import eu.toldi.infinityforlemmy.activities.EditMultiRedditActivity;
 import eu.toldi.infinityforlemmy.activities.EditPostActivity;
 import eu.toldi.infinityforlemmy.activities.AccountSettingsActivity;
 import eu.toldi.infinityforlemmy.activities.CommunityBrowserActivity;
@@ -36,7 +34,7 @@ import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.activities.LockScreenActivity;
 import eu.toldi.infinityforlemmy.activities.LoginActivity;
 import eu.toldi.infinityforlemmy.activities.MainActivity;
-import eu.toldi.infinityforlemmy.activities.MultiredditSelectionActivity;
+import eu.toldi.infinityforlemmy.activities.GroupSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterUsageListingActivity;
 import eu.toldi.infinityforlemmy.activities.PostImageActivity;
@@ -47,17 +45,16 @@ import eu.toldi.infinityforlemmy.activities.SearchActivity;
 import eu.toldi.infinityforlemmy.activities.SearchResultActivity;
 import eu.toldi.infinityforlemmy.activities.SearchSubredditsResultActivity;
 import eu.toldi.infinityforlemmy.activities.SearchUsersResultActivity;
-import eu.toldi.infinityforlemmy.activities.SelectedSubredditsAndUsersActivity;
 import eu.toldi.infinityforlemmy.activities.SendPrivateMessageActivity;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
 import eu.toldi.infinityforlemmy.activities.SubmitCrosspostActivity;
-import eu.toldi.infinityforlemmy.activities.SubredditMultiselectionActivity;
+import eu.toldi.infinityforlemmy.activities.CommunityPickerActivity;
 import eu.toldi.infinityforlemmy.activities.SubredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.SuicidePreventionActivity;
 import eu.toldi.infinityforlemmy.activities.ViewImageOrGifActivity;
 import eu.toldi.infinityforlemmy.activities.ViewImgurMediaActivity;
-import eu.toldi.infinityforlemmy.activities.ViewMultiRedditDetailActivity;
+import eu.toldi.infinityforlemmy.activities.GroupActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPrivateMessagesActivity;
 import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
@@ -72,8 +69,8 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment
 import eu.toldi.infinityforlemmy.fragments.BlockListFragment;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
-import eu.toldi.infinityforlemmy.fragments.MorePostsInfoFragment;
-import eu.toldi.infinityforlemmy.fragments.MultiRedditListingFragment;
+import eu.toldi.infinityforlemmy.fragments.GroupListingFragment;
+import eu.toldi.infinityforlemmy.fragments.CommunityPickerFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.fragments.PrivateMessageFragment;
 import eu.toldi.infinityforlemmy.fragments.SidebarFragment;
@@ -97,14 +94,12 @@ import eu.toldi.infinityforlemmy.settings.DownloadLocationPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.FontPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.GesturesAndButtonsPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.MainPreferenceFragment;
-import eu.toldi.infinityforlemmy.settings.MiscellaneousPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.NotificationPreferenceFragment;
-import eu.toldi.infinityforlemmy.settings.NsfwAndSpoilerFragment;
-import eu.toldi.infinityforlemmy.settings.PostHistoryFragment;
+import eu.toldi.infinityforlemmy.settings.NsfwPreferenceFragment;
+import eu.toldi.infinityforlemmy.settings.PostHistoryPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.SecurityPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.ThemePreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.TranslationFragment;
-import eu.toldi.infinityforlemmy.settings.VideoPreferenceFragment;
 
 @Singleton
 @Component(modules = {AppModule.class, NetworkModule.class, PostEnricherModule.class})
@@ -158,8 +153,6 @@ public interface AppComponent {
 
     void inject(EditCommentActivity editCommentActivity);
 
-    void inject(AccountPostsActivity accountPostsActivity);
-
     void inject(PullNotificationWorker pullNotificationWorker);
 
     void inject(InboxActivity inboxActivity);
@@ -176,19 +169,19 @@ public interface AppComponent {
 
     void inject(MainPreferenceFragment mainPreferenceFragment);
 
-    void inject(AccountSavedThingActivity accountSavedThingActivity);
+    void inject(AccountListActivity accountListActivity);
 
     void inject(ViewImageOrGifActivity viewGIFActivity);
 
-    void inject(ViewMultiRedditDetailActivity viewMultiRedditDetailActivity);
+    void inject(GroupActivity groupActivity);
 
     void inject(ViewVideoActivity viewVideoActivity);
 
     void inject(GesturesAndButtonsPreferenceFragment gesturesAndButtonsPreferenceFragment);
 
-    void inject(CreateMultiRedditActivity createMultiRedditActivity);
+    void inject(EditGroupActivity editGroupActivity);
 
-    void inject(SubredditMultiselectionActivity subredditMultiselectionActivity);
+    void inject(CommunityPickerActivity communityPickerActivity);
 
     void inject(ThemePreferenceFragment themePreferenceFragment);
 
@@ -202,24 +195,21 @@ public interface AppComponent {
 
     void inject(CustomThemePreviewActivity customThemePreviewActivity);
 
-    void inject(EditMultiRedditActivity editMultiRedditActivity);
+    void inject(CommunityPickerFragment communityPickerFragment);
 
-    void inject(SelectedSubredditsAndUsersActivity selectedSubredditsAndUsersActivity);
     void inject(ViewImgurMediaActivity viewImgurMediaActivity);
 
     void inject(ViewImgurVideoFragment viewImgurVideoFragment);
 
     void inject(DownloadRedditVideoService downloadRedditVideoService);
 
-    void inject(MultiRedditListingFragment multiRedditListingFragment);
+    void inject(GroupListingFragment groupListingFragment);
 
     void inject(InboxFragment inboxFragment);
 
     void inject(ViewPrivateMessagesActivity viewPrivateMessagesActivity);
 
     void inject(SendPrivateMessageActivity sendPrivateMessageActivity);
-
-    void inject(VideoPreferenceFragment videoPreferenceFragment);
 
     void inject(ViewRedditGalleryActivity viewRedditGalleryActivity);
 
@@ -236,18 +226,16 @@ public interface AppComponent {
     void inject(FullMarkdownActivity fullMarkdownActivity);
     void inject(SecurityPreferenceFragment securityPreferenceFragment);
 
-    void inject(NsfwAndSpoilerFragment nsfwAndSpoilerFragment);
+    void inject(NsfwPreferenceFragment nsfwPreferenceFragment);
 
     void inject(CustomizeBottomAppBarFragment customizeBottomAppBarFragment);
     void inject(TranslationFragment translationFragment);
 
     void inject(FetchRandomSubredditOrPostActivity fetchRandomSubredditOrPostActivity);
 
-    void inject(MiscellaneousPreferenceFragment miscellaneousPreferenceFragment);
-
     void inject(CustomizePostFilterActivity customizePostFilterActivity);
 
-    void inject(PostHistoryFragment postHistoryFragment);
+    void inject(PostHistoryPreferenceFragment postHistoryPreferenceFragment);
 
     void inject(PostFilterPreferenceActivity postFilterPreferenceActivity);
 
@@ -255,7 +243,7 @@ public interface AppComponent {
 
     void inject(SearchUsersResultActivity searchUsersResultActivity);
 
-    void inject(MultiredditSelectionActivity multiredditSelectionActivity);
+    void inject(GroupSelectionActivity groupSelectionActivity);
 
     void inject(ViewImgurImageFragment viewImgurImageFragment);
 
@@ -287,8 +275,6 @@ public interface AppComponent {
     void inject(AccountChooserBottomSheetFragment accountChooserBottomSheetFragment);
 
     void inject(MaterialYouWorker materialYouWorker);
-
-    void inject(MorePostsInfoFragment morePostsInfoFragment);
 
     void inject(BlockedThingListingActivity blockedThingListingActivity);
 

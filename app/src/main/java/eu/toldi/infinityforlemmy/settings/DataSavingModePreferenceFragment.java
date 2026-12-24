@@ -5,13 +5,8 @@ import android.os.Bundle;
 import androidx.preference.ListPreference;
 import androidx.preference.SwitchPreference;
 
-import org.greenrobot.eventbus.EventBus;
-
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
-import eu.toldi.infinityforlemmy.events.ChangeDataSavingModeEvent;
-import eu.toldi.infinityforlemmy.events.ChangeDisableImagePreviewEvent;
-import eu.toldi.infinityforlemmy.events.ChangeOnlyDisablePreviewInVideoAndGifPostsEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 public class DataSavingModePreferenceFragment extends CustomFontPreferenceFragmentCompat {
@@ -20,74 +15,35 @@ public class DataSavingModePreferenceFragment extends CustomFontPreferenceFragme
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.data_saving_mode_preferences, rootKey);
 
-        ListPreference dataSavingModeListPreference = findPreference(SharedPreferencesUtils.DATA_SAVING_MODE);
-        SwitchPreference disableImagePreviewPreference = findPreference(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW);
-        SwitchPreference onlyDisablePreviewInVideoAndGifPostsPreference = findPreference(SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS);
-        ListPreference redditVideoDefaultResolutionListPreference = findPreference(SharedPreferencesUtils.REDDIT_VIDEO_DEFAULT_RESOLUTION);
+        ListPreference mode = findPreference(SharedPreferencesUtils.DATA_SAVING_MODE);
+        showDetails(mode.getValue());
+        mode.setOnPreferenceChangeListener((preference, value) -> {
+            showDetails((String) value);
+            return true;
+        });
 
-        if (dataSavingModeListPreference != null) {
-            if (dataSavingModeListPreference.getValue().equals("0")) {
-                if (onlyDisablePreviewInVideoAndGifPostsPreference != null) {
-                    onlyDisablePreviewInVideoAndGifPostsPreference.setVisible(false);
-                }
-                if (disableImagePreviewPreference != null) {
-                    disableImagePreviewPreference.setVisible(false);
-                }
-                if (redditVideoDefaultResolutionListPreference != null) {
-                    redditVideoDefaultResolutionListPreference.setVisible(false);
-                }
+        SwitchPreference noPreviews = findPreference(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW);
+        SwitchPreference noVideoPreviews = findPreference(SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS);
+        switchOffTogether(noPreviews, noVideoPreviews);
+        switchOffTogether(noVideoPreviews, noPreviews);
+    }
+
+    /** What the mode does only matters while it is used. */
+    private void showDetails(String mode) {
+        for (String key : new String[]{SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW,
+                SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS,
+                SharedPreferencesUtils.REDDIT_VIDEO_DEFAULT_RESOLUTION}) {
+            findPreference(key).setVisible(!SharedPreferencesUtils.DATA_SAVING_MODE_OFF.equals(mode));
+        }
+    }
+
+    /** Switching on the first one switches off the other: they contradict each other. */
+    private static void switchOffTogether(SwitchPreference switched, SwitchPreference other) {
+        switched.setOnPreferenceChangeListener((preference, isOn) -> {
+            if ((Boolean) isOn) {
+                other.setChecked(false);
             }
-            dataSavingModeListPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeDataSavingModeEvent((String) newValue));
-                if (newValue.equals("0")) {
-                    if (onlyDisablePreviewInVideoAndGifPostsPreference != null) {
-                        onlyDisablePreviewInVideoAndGifPostsPreference.setVisible(false);
-                    }
-                    if (disableImagePreviewPreference != null) {
-                        disableImagePreviewPreference.setVisible(false);
-                    }
-                    if (redditVideoDefaultResolutionListPreference != null) {
-                        redditVideoDefaultResolutionListPreference.setVisible(false);
-                    }
-                } else {
-                    if (onlyDisablePreviewInVideoAndGifPostsPreference != null) {
-                        onlyDisablePreviewInVideoAndGifPostsPreference.setVisible(true);
-                    }
-                    if (disableImagePreviewPreference != null) {
-                        disableImagePreviewPreference.setVisible(true);
-                    }
-                    if (redditVideoDefaultResolutionListPreference != null) {
-                        redditVideoDefaultResolutionListPreference.setVisible(true);
-                    }
-                }
-                return true;
-            });
-        }
-
-        if (disableImagePreviewPreference != null) {
-            disableImagePreviewPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeDisableImagePreviewEvent((Boolean) newValue));
-                if ((Boolean) newValue) {
-                    EventBus.getDefault().post(new ChangeOnlyDisablePreviewInVideoAndGifPostsEvent(false));
-                    if (onlyDisablePreviewInVideoAndGifPostsPreference != null) {
-                        onlyDisablePreviewInVideoAndGifPostsPreference.setChecked(false);
-                    }
-                }
-                return true;
-            });
-        }
-
-        if (onlyDisablePreviewInVideoAndGifPostsPreference != null) {
-            onlyDisablePreviewInVideoAndGifPostsPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                EventBus.getDefault().post(new ChangeOnlyDisablePreviewInVideoAndGifPostsEvent((Boolean) newValue));
-                if ((Boolean) newValue) {
-                    EventBus.getDefault().post(new ChangeDisableImagePreviewEvent(false));
-                    if (disableImagePreviewPreference != null) {
-                        disableImagePreviewPreference.setChecked(false);
-                    }
-                }
-                return true;
-            });
-        }
+            return true;
+        });
     }
 }

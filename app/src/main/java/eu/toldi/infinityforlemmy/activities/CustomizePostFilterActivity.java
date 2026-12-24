@@ -10,6 +10,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
+import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.EditText;
@@ -33,6 +34,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
@@ -46,10 +48,8 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.postfilter.SavePostFilter;
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -71,7 +71,6 @@ public class CustomizePostFilterActivity extends BaseActivity {
     private static final String POST_FILTER_STATE = "PFS";
     private static final String ORIGINAL_NAME_STATE = "ONS";
     private static final int ADD_SUBREDDITS_REQUEST_CODE = 1;
-    private static final int ADD_SUBREDDITS_ANONYMOUS_REQUEST_CODE = 2;
     private static final int ADD_USERS_REQUEST_CODE = 3;
 
     @BindView(R.id.coordinator_layout_customize_post_filter_activity)
@@ -291,17 +290,14 @@ public class CustomizePostFilterActivity extends BaseActivity {
             onlySpoilerSwitch.performClick();
         });
 
-        String accessToken = currentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
         addSubredditsImageView.setOnClickListener(view -> {
-            if (accessToken == null) {
-                Intent intent = new Intent(this, SearchActivity.class);
-                intent.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_SUBREDDITS, true);
-                intent.putExtra(SearchActivity.EXTRA_IS_MULTI_SELECTION, true);
-                startActivityForResult(intent, ADD_SUBREDDITS_ANONYMOUS_REQUEST_CODE);
-            } else {
-                Intent intent = new Intent(this, SubredditMultiselectionActivity.class);
-                startActivityForResult(intent, ADD_SUBREDDITS_REQUEST_CODE);
+            List<String> names = new ArrayList<>();
+            for (String name : excludesSubredditsTextInputEditText.getText().toString().split(",")) {
+                if (!name.trim().isEmpty()) {
+                    names.add(name.trim());
+                }
             }
+            startActivityForResult(CommunityPickerActivity.intent(this, names), ADD_SUBREDDITS_REQUEST_CODE);
         });
 
         addUsersImageView.setOnClickListener(view -> {
@@ -579,11 +575,8 @@ public class CustomizePostFilterActivity extends BaseActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (resultCode == RESULT_OK && data != null) {
             if (requestCode == ADD_SUBREDDITS_REQUEST_CODE) {
-                ArrayList<String> subredditNames = data.getStringArrayListExtra(SubredditMultiselectionActivity.EXTRA_RETURN_SELECTED_SUBREDDITS);
-                updateExcludeSubredditNames(subredditNames);
-            } else if (requestCode == ADD_SUBREDDITS_ANONYMOUS_REQUEST_CODE) {
-                ArrayList<String> subredditNames = data.getStringArrayListExtra(SearchActivity.RETURN_EXTRA_SELECTED_SUBREDDIT_NAMES);
-                updateExcludeSubredditNames(subredditNames);
+                excludesSubredditsTextInputEditText.setText(
+                        TextUtils.join(",", data.getStringArrayListExtra(CommunityPickerActivity.EXTRA_COMMUNITIES)));
             } else if (requestCode == ADD_USERS_REQUEST_CODE) {
                 ArrayList<String> usernames = data.getStringArrayListExtra(SearchActivity.RETURN_EXTRA_SELECTED_USERNAMES);
                 String currentUsers = excludesUsersTextInputEditText.getText().toString().trim();
@@ -600,22 +593,6 @@ public class CustomizePostFilterActivity extends BaseActivity {
                     excludesUsersTextInputEditText.append(stringBuilder.toString());
                 }
             }
-        }
-    }
-
-    private void updateExcludeSubredditNames(ArrayList<String> subredditNames) {
-        String currentSubreddits = excludesSubredditsTextInputEditText.getText().toString().trim();
-        if (subredditNames != null && !subredditNames.isEmpty()) {
-            if (!currentSubreddits.isEmpty() && currentSubreddits.charAt(currentSubreddits.length() - 1) != ',') {
-                String newString = currentSubreddits + ",";
-                excludesSubredditsTextInputEditText.setText(newString);
-            }
-            StringBuilder stringBuilder = new StringBuilder();
-            for (String s : subredditNames) {
-                stringBuilder.append(s).append(",");
-            }
-            stringBuilder.deleteCharAt(stringBuilder.length() - 1);
-            excludesSubredditsTextInputEditText.append(stringBuilder.toString());
         }
     }
 

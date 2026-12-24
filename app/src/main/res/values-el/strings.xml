@@ -11,14 +11,12 @@
     <string name="edit_comment_activity_label">Επεξεργασία Σχολίου</string>
     <string name="view_message_activity_label">"Εισερχόμενα"</string>
     <string name="settings_activity_label">"Ρυθμίσεις"</string>
-    <string name="account_saved_thing_activity_label">"Αποθηκεύτηκε"</string>
     <string name="create_multi_reddit_activity_label">Δημιουργία Πολυκοινότητας</string>
     <string name="custom_theme_listing_activity_label">Προσαρμοσμένα Θέματα</string>
     <string name="customize_theme_activity_label">Προσαρμογή Θέματος</string>
     <string name="customize_theme_activity_create_theme_label">Δημιουργία Θέματος</string>
     <string name="theme_preview_activity_label">Προεπισκόπηση Θέματος</string>
     <string name="edit_multi_reddit_activity_label">Επεξεργασία Πολυκοινότητας</string>
-    <string name="selected_subeddits_activity_label">Επιλεγμένες Κοινότητες</string>
     <string name="view_imgur_media_activity_image_label">"Εικόνα %1$d/%2$d"</string>
     <string name="view_imgur_media_activity_video_label">"Βίντεο %1$d/%2$d"</string>
     <string name="send_private_message_activity_label">Αποστολή ΠΜ</string>
@@ -31,7 +29,6 @@
     <string name="action_refresh">"Ανανέωση"</string>
     <string name="action_add_comment">"Προσθήκη σχολίου"</string>
     <string name="action_save_post">"Αποθήκευση ανάρτησης"</string>
-    <string name="action_view_crosspost_parent">"Εμφάνιση γονεϊκής αναδημοσίευσης"</string>
     <string name="action_search">"Αναζήτηση"</string>
     <string name="action_start_lazy_mode">"Εκκίνηση Lazy Mode"</string>
     <string name="action_stop_lazy_mode">Παύση Lazy Mode</string>
@@ -57,7 +54,6 @@
     <string name="error_loading_image_tap_to_retry">Σφάλμα φόρτωσης της εικόνας. Πάτα για επανάληψη.</string>
     <string name="load_posts_error">Σφάλμα φόρτωσης αναρτήσεων.
 \nΠάτα για επανάληψη.</string>
-    <string name="load_more_posts_error">Σφάλμα φόρτωσης αναρτήσεων.</string>
     <string name="load_post_error">Σφάλμα φόρτωσης της ανάρτησης.
 \nΠάτα για επανάληψη.</string>
     <string name="search_users_error">Σφάλμα αναζήτησης χρηστών.
@@ -86,7 +82,6 @@
     <string name="downvoted">"Καταψηφίστηκε"</string>
     <string name="hidden">Κρυμμένες</string>
     <string name="saved">Αποθηκευμένες</string>
-    <string name="gilded">Επιχρυσωμένες</string>
     <string name="settings">Ρυθμίσεις</string>
     <string name="subscribers_number_detail">%1$,d Εγγεγραμμένοι</string>
     <string name="cannot_fetch_user_info">"Δεν είναι δυνατή η ανάκτηση πληροφοριών χρήστη"</string>
@@ -172,7 +167,6 @@
     <string name="video">"ΒΙΝΤΕΟ"</string>
     <string name="gif">"GIF"</string>
     <string name="gallery">ΣΥΛΛΟΓΗ</string>
-    <string name="best">"Καλύτερα"</string>
     <string name="search">"Αναζήτηση"</string>
     <string name="posting_video">Δημοσιεύεται Βίντεο</string>
     <string name="posting_image">Δημοσιεύεται Εικόνα</string>
@@ -218,8 +212,6 @@
     <string name="settings_amoled_dark_title">Amoled Σκούρο</string>
     <string name="settings_interface_title">"Διεπαφή"</string>
     <string name="settings_gestures_and_buttons_title">"Χειρονομίες &amp; Κουμπιά"</string>
-    <string name="settings_save_front_page_scrolled_position_title">"Αποθήκευση Θέσης Κύλισης στην ΑΡΧΙΚΗ"</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Περιήγηση νέων αναρτήσεων μετά την ανανέωση στην ΑΡΧΙΚΗ (Αρχική Σελίδα, τύπος ταξινόμησης: Καλύτερα)</string>
     <string name="settigns_video_title">"Βίντεο"</string>
     <string name="settings_video_autoplay_title">"Αυτόματη αναπαραγωγή βίντεο"</string>
     <string name="settings_mute_autoplaying_videos_title">"Σίγαση αυτόματα αναπαραγώμενων βίντεο"</string>
@@ -274,7 +266,6 @@
     <string name="settings_content_font_size_title">"Μέγεθος Γραμματοσειράς Περιεχομένου"</string>
     <string name="settings_enable_nsfw_title">"Ενεργοποίηση NSFW"</string>
     <string name="settings_blur_nsfw_title">"Θόλωση Εικόνων NSFW"</string>
-    <string name="settings_blur_spoiler_title">Θόλωση Εικόνων Σπόιλερ</string>
     <string name="settings_about_master_title">"Σχετικά"</string>
     <string name="settings_acknowledgement_master_title">"Αναγνώριση"</string>
     <string name="settings_credits_master_title">"Εύσημα"</string>
@@ -308,7 +299,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">"Διαγραφή Όλων των Τύπων Ταξινόμησης στη Βάση Δεδομένων"</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">"Διαγραφή Όλων των Διατάξεων Ανάρτησης στη Βάση Δεδομένων"</string>
     <string name="settings_delete_all_themes_in_database_title">"Διαγραφή Όλων των Θεμάτων στη Βάση Δεδομένων"</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">"Διαγραφή Όλων των Θέσεων Κύλισης της Κεντρικής Σελίδας στη Βάση Δεδομένων"</string>
     <string name="settings_reset_all_settings_title">"Επαναφορά Όλων των Ρυθμίσεων"</string>
     <string name="settings_tab_1_summary">"Καρτέλα 1"</string>
     <string name="settings_tab_2_summary">"Καρτέλα 2"</string>
@@ -351,7 +341,6 @@
     <string name="elapsed_time_months_ago">"%1$d Μήνες"</string>
     <string name="elapsed_time_a_year_ago">"1 Χρόνος"</string>
     <string name="elapsed_time_years_ago">"%1$d Χρόνια"</string>
-    <string name="error_getting_multi_reddit_data">Αδυναμία απόκτησης δεδομένων πολυκοινότητας</string>
     <string name="share_this_app">Ρίξε μια ματιά στο Continuity, ένας φοβερός πελάτης για το Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="share_post_link">"Κοινοποίηση Συνδέσμου Ανάρτησης"</string>
@@ -377,7 +366,6 @@
     <string name="dark_theme">"Σκοτεινό Θέμα"</string>
     <string name="multi_reddit_name_hint">"Όνομα ( Μέχρι 50 Χαρακτήρες)"</string>
     <string name="multi_reddit_description_hint">"Περιγραφή"</string>
-    <string name="private_multi_reddit">"Ιδιωτικό"</string>
     <string name="no_multi_reddit_name">Πού είναι το όνομα;</string>
     <string name="delete_multi_reddit_success">"Διαγράφηκε επιτυχώς"</string>
     <string name="delete_multi_reddit_dialog_message">Σίγουρα;</string>
@@ -572,7 +560,6 @@
     <string name="delete_all_sort_types_success">"Διαγραφή όλων των τύπων ταξινόμησης επιτυχώς"</string>
     <string name="delete_all_post_layouts_success">"Διαγραφή όλων των διατάξεων ανάρτησης με επιτυχία"</string>
     <string name="delete_all_themes_success">"Διαγραφή όλων των θεμάτων επιτυχώς"</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Διαγραφή όλων των θέσεων κύλισης στην αρχική σελίδα με επιτυχία</string>
     <string name="reset_all_settings_success">"Έγινε επαναφορά ρυθμίσεων επιτυχώς"</string>
     <string name="primary_text_preview">"Κυρίως Κείμενο"</string>
     <string name="secondary_text_preview">"Δευτερεύον Κείμενο"</string>
@@ -617,8 +604,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">"Ο Αριθμός Στηλών Στη Ροή Αναρτήσεων"</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">"Πορτραίτο"</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">"Οριζόντιος"</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW &amp; Σπόιλερ</string>
-    <string name="settings_delete_all_legacy_settings_title">"Διαγραφή Όλων Των Απαρχαιωμένων Ρυθμίσεων"</string>
     <string name="restart_app_see_changes">Επανεκκίνησε την εφαρμογή για να δεις τις αλλαγές</string>
     <string name="settings_tab_count">"Αριθμός Καρτελών"</string>
     <string name="settings_show_tab_names">"Εμφάνιση Ονομάτων Καρτελών"</string>
@@ -654,7 +639,6 @@
     <string name="settings_translation_title">"Μετάφραση"</string>
     <string name="settings_credits_national_flags">"Εθνικές Σημαίες"</string>
     <string name="settings_credits_national_flags_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
-    <string name="delete_all_legacy_settings_success">"Διαγραφή όλων των απαρχαιωμένων ρυθμίσεων με επιτυχία"</string>
     <string name="downloading_media_finished">"Έγινε λήψη"</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">"Η λήψη απέτυχε: δεν είναι δυνατή η πρόσβαση της διεύθυνσης προορισμού"</string>
     <string name="downloading_media_failed_cannot_download_media">"Η λήψη απέτυχε"</string>
@@ -706,7 +690,6 @@
     <string name="post_type_gif">"Gif"</string>
     <string name="post_type_gallery">"Συλλογή"</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Απενεργοποίηση Καθηλωτικής Διεπαφής στον Οριζόντιο Προσανατολισμό</string>
-    <string name="settings_delete_read_posts_in_database_title">"Διαγραφή Όλων των Αναγνωσμένων Αναρτήσεων στη Βάση Δεδομένων"</string>
     <string name="settings_post_filter_title">"Φίλτρο Αναρτήσης"</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">"Απόκρυψη Προεπισκόπησης μόνο στα Βίντεο και στις Αναρτήσεις Gif"</string>
     <string name="settings_enable_search_history_title">"Ενεργοποίηση Ιστορικού Αναζήτησης"</string>
@@ -726,7 +709,6 @@
     <string name="theme_item_read_post_content_color_detail">"Εφαρμόστηκε σε: Αναγνωσμένο Περιεχόμενο Ανάρτησης"</string>
     <string name="theme_item_read_post_card_view_background_color">"Χρώμα Παρασκηνίου Αναγνωσμένης Ανάρτησης σε Προβολή Κάρτας"</string>
     <string name="theme_item_read_post_card_view_background_color_detail">"Εφαρμόστηκε σε: Παρασκήνιο Αναγνωσμένης Ανάρτησης"</string>
-    <string name="delete_all_read_posts_success">"Διαγραφή όλων των αναγνωσμένων αναρτήσεων με επιτυχία"</string>
     <string name="hide_read_posts">"Απόκρυψη Αναγνωσμένων Αναρτήσεων"</string>
     <string name="filter_posts">"Φίλτρο Αναρτήσεων"</string>
     <string name="only_nsfw">"Μόνο NSFW"</string>
@@ -743,7 +725,7 @@
     <string name="duplicate_post_filter_dialog_title">«%1$s»Υπάρχει Ήδη</string>
     <string name="duplicate_post_filter_dialog_message">"Παράκαμψη;"</string>
     <string name="apply_to">"Εφαρμογή σε"</string>
-    <string name="post_filter_usage_home">"Αρχική"</string>
+    <string name="home">"Αρχική"</string>
     <string name="post_filter_usage_user">"Χρήστης: %1$s"</string>
     <string name="post_filter_usage_user_all">"Χρήστης"</string>
     <string name="post_filter_usage_multireddit">Πολυκοινότητα: %1$s</string>
@@ -770,7 +752,6 @@
     <string name="settings_swipe_between_posts_title">Σύρε Μεταξύ Αναρτήσεων</string>
     <string name="settings_navigation_drawer_title">"Συρτάρι Πλοήγησης"</string>
     <string name="settings_collapse_account_section_title">"Σύμπτυξη Τμήματος Λογαριασμού"</string>
-    <string name="settings_collapse_post_section_title">"Σύμπτυξη Τμήματος Ανάρτησης"</string>
     <string name="settings_collapse_preferences_section_title">"Σύμπτυξη Τμήματος Προτιμήσεων"</string>
     <string name="settings_default_search_result_tab">"Προεπιλεγμένη Καρτέλα Αποτελεσμάτων Αναζήτησης"</string>
     <string name="device_default">Προεπιλογή Συσκευής</string>
@@ -783,11 +764,9 @@
     <!-- Fuzzy -->
     <string name="backup_settings_success">"Οι ρυθμίσεις εξήχθησαν επιτυχώς στη διαδρομή προορισμού."</string>
     <string name="create_zip_in_destination_directory_failed">"Δεν ήταν δυνατή η δημιουργία backup zip στη διεύθυνση προορισμού"</string>
-    <string name="backup_some_settings_failed">"Δεν ήταν δυνατή η δημιουργία αντιγράφων ασφαλείας κάποιων ρυθμίσεων αλλά άλλες εξήχθησαν επιτυχώς στη διεύθυνση προορισμού"</string>
     <string name="restore_settings_success">Οι ρυθμίσεις επαναφέρθηκαν επιτυχώς. Επανεκκίνησε την εφαρμογή για να δείς τις αλλαγές.</string>
     <string name="restore_settings_partially_failed">Κάποιες ρυθμίσεις μπορεί να μην επαναφέρθηκαν επιτυχώς. Επανεκκίνησε την εφαρμογή για να δεις τις αλλαγές.</string>
     <string name="restore_settings_failed_file_corrupted">"Δεν είναι δυνατή η επαναφορά των ρυθμίσεων. Το αρχείο είναι μάλλον κατεστραμμένο."</string>
-    <string name="restore_settings_failed_cannot_get_file">"Δεν είναι δυνατή η προσπέλαση του αρχείου"</string>
     <string name="suicide_prevention_quote">Αν ψάχνεις ένα σημάδι για να μην αυτοκτονήσεις, ορίστε.❤</string>
     <string name="do_not_show_this_again">"Να μην εμφανιστεί ξανά"</string>
     <string name="continue_suicide_prevention_activity">"Συνέχεια"</string>
@@ -820,8 +799,6 @@
     <string name="settings_show_only_one_comment_level_indicator">"Εμφάνιση Μόνο Μιας Ένδειξης Επιπέδου Σχολίου"</string>
     <string name="save_comment">"Αποθήκευση"</string>
     <string name="unsave_comment">"Μη Αποθήκευση"</string>
-    <string name="copy_multi_reddit_path">Αντιγραφή Μονοπατιού Πολυκοινότητας</string>
-    <string name="copy_multi_reddit_path_failed">Αδυναμία αντιγραφής μονοπατιού πολυκοινότητας</string>
     <string name="crash_reports_deleted">"Οι αναφορές σφαλμάτων έχουν διαγραφεί"</string>
     <string name="disable_nsfw_forever_message">Μόλις ενεργοποιηθεί, τα NSFW θα απενεργοποιηθούν μόνιμα, ανεξάρτητα από το αν η ρύθμιση NSFW είναι ενεργή ή όχι. Η επιλογή είναι μη αναστρέψιμη και ο μόνος τρόπος για να τα ενεργοποιήσεις ξανά είναι η εκκαθάριση δεδομένων της εφαρμογής.
 \n
@@ -958,8 +935,6 @@
     <string name="block_user_success">"Αποκλείστηκε"</string>
     <string name="block_user_failed">"Αποτυχία αποκλεισμού χρήστη"</string>
     <string name="invalid_regex">"Μη έγκυρο μοτίβο regex"</string>
-    <string name="load_more_posts_failed">Αποτυχία φόρτωσης περισσότερων αναρτήσεων.
-\nΆγγιξε για επανάληψη.</string>
     <string name="no_more_posts">"Όχι άλλες αναρτήσεις"</string>
     <string name="image_index_in_gallery">"%1$d/%2$d"</string>
     <string name="denied_notification_permission">"Δεν χορηγήθηκε άδεια για ειδοποιήσεις"</string>
@@ -1046,7 +1021,6 @@
     <string name="sort_time_9months">9 Μήνες</string>
     <string name="anonymous_account_instance">Οντότητα Ανώνυμου Λογαριασμού</string>
     <string name="could_not_resolve_link">Το URL δε μπόρεσε να επιλυθεί :(</string>
-    <string name="mark_post_as_read_failed">Αδυναμία επισήμανσης ανάρτησης ως αναγνωσμένη</string>
     <string name="upload_image">Μεταμόρφωση εικόνας</string>
     <string name="mentions">Αναφορές</string>
     <string name="replies">Απαντήσεις</string>
@@ -1075,7 +1049,6 @@
     <string name="theme_item_community_color_detail">Εφαρμόστηκε σε: Όνομα κοινότητας</string>
     <string name="add_community_or_user_to_multireddit_failed">Αδυναμία προσθήκης της %1$s στην πολυκοινότητα %2$s</string>
     <string name="theme_item_filled_card_view_background_color_detail">Εφαρμόστηκε σε: Παρασκήνιο μιας ανάρτησης σε προβολή γεμισμένης κάρτας, κάποια πεδία επεξεργασίας κειμένου</string>
-    <string name="select_communities_and_users">Επέλεξε Κοινότητες και Χρήστες</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Εφαρμόστηκε σε: Παρασκήνιο μιας αναγνωσμένης ανάρτησης σε προβολή γεμισμένης κάρτας</string>
     <string name="theme_item_filled_card_view_background_color">Χρώμα Παρασκηνίου Προβολής Γεμισμένης Κάρτας</string>
     <string name="theme_item_community_color">Χρώμα Κοινότητας</string>

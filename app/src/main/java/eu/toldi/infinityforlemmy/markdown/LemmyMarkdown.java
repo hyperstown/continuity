@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy.markdown;
 
+import androidx.annotation.Nullable;
+
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension;
 import org.commonmark.ext.gfm.tables.TableCell;
 import org.commonmark.ext.gfm.tables.TableRow;
@@ -15,6 +17,7 @@ import org.commonmark.node.HardLineBreak;
 import org.commonmark.node.Heading;
 import org.commonmark.node.HtmlBlock;
 import org.commonmark.node.HtmlInline;
+import org.commonmark.node.Image;
 import org.commonmark.node.IndentedCodeBlock;
 import org.commonmark.node.ListBlock;
 import org.commonmark.node.ListItem;
@@ -34,6 +37,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import okhttp3.HttpUrl;
 
 /**
  * The parts of Lemmy's Markdown that commonmark lacks. Lemmy renders Markdown with markdown-it with raw HTML turned
@@ -75,6 +80,49 @@ public final class LemmyMarkdown {
         PreviewText preview = new PreviewText();
         PREVIEW_PARSER.parse(markdown).accept(preview);
         return preview.text.toString().replaceAll("[ \\t]+\\n", "\n").replaceAll("\\n{3,}", "\n\n").trim();
+    }
+
+    /** A picture that a text shows. */
+    public static final class Picture {
+        public final String url;
+        @Nullable
+        public final String altText;
+
+        private Picture(String url, @Nullable String altText) {
+            this.url = url;
+            this.altText = altText;
+        }
+    }
+
+    /** The pictures in a text, without custom emoji and without those that a spoiler hides. */
+    public static List<Picture> getPictures(String markdown) {
+        List<Picture> pictures = new ArrayList<>();
+        if (!markdown.contains("![")) {
+            return pictures;
+        }
+        PREVIEW_PARSER.parse(markdown).accept(new AbstractVisitor() {
+            @Override
+            public void visit(Image node) {
+                // Lemmy writes a custom emoji as ![name](address "emoji name").
+                boolean isEmoji = node.getTitle() != null && node.getTitle().split(" ")[0].equals("emoji");
+                HttpUrl url = HttpUrl.parse(node.getDestination());
+                if (isEmoji || url == null) {
+                    return;
+                }
+                PreviewText description = new PreviewText();
+                description.visitChildren(node);
+                String altText = description.text.toString().trim();
+                pictures.add(new Picture(url.toString(), altText.isEmpty() ? null : altText));
+            }
+
+            @Override
+            public void visit(CustomBlock node) {
+                if (!(node instanceof SpoilerBlock)) {
+                    visitChildren(node);
+                }
+            }
+        });
+        return pictures;
     }
 
     private static class LemmyPostProcessor implements PostProcessor {
@@ -159,6 +207,11 @@ public final class LemmyMarkdown {
 
     private static class PreviewText extends AbstractVisitor {
         final StringBuilder text = new StringBuilder();
+
+        @Override
+        protected void visitChildren(Node parent) {
+            super.visitChildren(parent);
+        }
 
         private void endBlock() {
             if (text.length() > 0 && text.charAt(text.length() - 1) != '\n') {

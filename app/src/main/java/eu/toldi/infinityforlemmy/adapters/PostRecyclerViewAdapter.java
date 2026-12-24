@@ -2,10 +2,7 @@ package eu.toldi.infinityforlemmy.adapters;
 
 import eu.toldi.infinityforlemmy.user.UserTags;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
@@ -71,7 +68,6 @@ import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.DualBadgeDrawable;
 import eu.toldi.infinityforlemmy.FetchRedgifsVideoLinks;
 import eu.toldi.infinityforlemmy.FetchStreamableVideo;
-import eu.toldi.infinityforlemmy.MarkPostAsReadInterface;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
@@ -115,7 +111,7 @@ import eu.toldi.infinityforlemmy.databinding.ItemPostWithPreviewBinding;
 import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostDetailFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.post.Post;
-import eu.toldi.infinityforlemmy.post.PostPagingSource;
+import eu.toldi.infinityforlemmy.post.PostListSettings;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.ImageLoadError;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -164,14 +160,13 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
 
         @Override
         public boolean areContentsTheSame(@NonNull Post post, @NonNull Post t1) {
-            return false;
+            // The same post loaded again may have other votes or comments.
+            return post == t1;
         }
     };
 
     private BaseActivity mActivity;
     private PostFragment mFragment;
-    private SharedPreferences mSharedPreferences;
-    private SharedPreferences mCurrentAccountSharedPreferences;
     private Executor mExecutor;
     private RetrofitHolder retrofit;
     private Retrofit mRedgifsRetrofit;
@@ -179,10 +174,9 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
     private String mAccessToken;
     private RequestManager mGlide;
     private int mMaxResolution;
-    private SaveMemoryCenterInisdeDownsampleStrategy mSaveMemoryCenterInsideDownsampleStrategy;
+    private final SaveMemoryCenterInisdeDownsampleStrategy mSaveMemoryCenterInsideDownsampleStrategy = new SaveMemoryCenterInisdeDownsampleStrategy(0);
     private Locale mLocale;
     private boolean canStartActivity = true;
-    private int mPostType;
     private int mPostLayout;
     private int mDefaultLinkPostLayout;
     private int mColorAccent;
@@ -229,7 +223,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
     private boolean mUpvoteOnSave;
     private boolean mNeedBlurNsfw;
     private boolean mDoNotBlurNsfwInNsfwSubreddits;
-    private boolean mNeedBlurSpoiler;
     private boolean mShowElapsedTime;
     private String mTimeFormatPattern;
     private boolean mShowDividerInCompactLayout;
@@ -237,7 +230,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
     private boolean mAutoplay = false;
     private boolean mAutoplayNsfwVideos;
     private boolean mMuteAutoplayingVideos;
-    private boolean mShowThumbnailOnTheRightInCompactLayout;
+    private boolean mShowThumbnailOnTheLeftInCompactLayout;
     private double mStartAutoplayVisibleAreaOffset;
     private boolean mMuteNSFWVideo;
     private boolean mLongPressToHideToolbarInCompactLayout;
@@ -249,8 +242,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
     private boolean mMarkPostsAsReadAfterVoting;
     private boolean mMarkPostsAsReadOnScroll;
     private boolean mHidePostType;
-    private boolean mHidePostFlair;
-    private boolean mHideTheNumberOfAwards;
     private boolean mHideSubredditAndUserPrefix;
     private boolean mShowDisplayNames;
     private boolean mHideTheNumberOfVotes;
@@ -265,93 +256,29 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
     private boolean mFixedHeightPreviewInCard;
     private boolean mHideTextPostContent;
     private boolean mEasierToWatchInFullScreen;
+    private boolean mClickOpensMediaInGalleryLayout;
     private ExoCreator mExoCreator;
     private Callback mCallback;
     private boolean canPlayVideo = true;
     private RecyclerView.RecycledViewPool mGalleryRecycledViewPool;
 
+    /** @param displaySubredditName false in the list of a community, where every post would have the same */
     public PostRecyclerViewAdapter(BaseActivity activity, PostFragment fragment, Executor executor, RetrofitHolder retrofit,
                                    Retrofit redgifsRetrofit, Provider<StreamableAPI> streamableApiProvider,
                                    CustomThemeWrapper customThemeWrapper, Locale locale,
-                                   String accessToken, String accountName, int postType, int postLayout, boolean displaySubredditName,
-                                   SharedPreferences sharedPreferences, SharedPreferences currentAccountSharedPreferences,
-                                   SharedPreferences nsfwAndSpoilerSharedPreferences,
-                                   SharedPreferences postHistorySharedPreferences,
+                                   String accessToken, boolean displaySubredditName, PostListSettings settings,
                                    ExoCreator exoCreator, Callback callback) {
         super(DIFF_CALLBACK);
         if (activity != null) {
             mActivity = activity;
             mFragment = fragment;
-            mSharedPreferences = sharedPreferences;
-            mCurrentAccountSharedPreferences = currentAccountSharedPreferences;
             mExecutor = executor;
             this.retrofit = retrofit;
             mRedgifsRetrofit = redgifsRetrofit;
             mStreamableApiProvider = streamableApiProvider;
             mAccessToken = accessToken;
-            mPostType = postType;
             mDisplaySubredditName = displaySubredditName;
-            mNeedBlurNsfw = nsfwAndSpoilerSharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.BLUR_NSFW_BASE, true);
-            mDoNotBlurNsfwInNsfwSubreddits = nsfwAndSpoilerSharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS, false);
-            mNeedBlurSpoiler = nsfwAndSpoilerSharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.BLUR_SPOILER_BASE, false);
-            mVoteButtonsOnTheRight = sharedPreferences.getBoolean(SharedPreferencesUtils.VOTE_BUTTONS_ON_THE_RIGHT_KEY, false);
-            mUpvoteOnSave = sharedPreferences.getBoolean(SharedPreferencesUtils.UPVOTE_ON_SAVE, false);
-            mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
-            mTimeFormatPattern = sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
-            mShowDividerInCompactLayout = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_DIVIDER_IN_COMPACT_LAYOUT, true);
-            mShowAbsoluteNumberOfVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true);
-            String autoplayString = sharedPreferences.getString(SharedPreferencesUtils.VIDEO_AUTOPLAY, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_NEVER);
-            int networkType = Utils.getConnectedNetwork(activity);
-            if (autoplayString.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ALWAYS_ON)) {
-                mAutoplay = true;
-            } else if (autoplayString.equals(SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI)) {
-                mAutoplay = networkType == Utils.NETWORK_TYPE_WIFI;
-            }
-            mAutoplayNsfwVideos = sharedPreferences.getBoolean(SharedPreferencesUtils.AUTOPLAY_NSFW_VIDEOS, true);
-            mMuteAutoplayingVideos = sharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, true);
-            mShowThumbnailOnTheRightInCompactLayout = sharedPreferences.getBoolean(
-                    SharedPreferencesUtils.SHOW_THUMBNAIL_ON_THE_LEFT_IN_COMPACT_LAYOUT, false);
-
-            Resources resources = activity.getResources();
-            mStartAutoplayVisibleAreaOffset = resources.getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT ?
-                    sharedPreferences.getInt(SharedPreferencesUtils.START_AUTOPLAY_VISIBLE_AREA_OFFSET_PORTRAIT, 75) / 100.0 :
-                    sharedPreferences.getInt(SharedPreferencesUtils.START_AUTOPLAY_VISIBLE_AREA_OFFSET_LANDSCAPE, 50) / 100.0;
-
-            mMuteNSFWVideo = sharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_NSFW_VIDEO, false);
-
-            mLongPressToHideToolbarInCompactLayout = sharedPreferences.getBoolean(SharedPreferencesUtils.LONG_PRESS_TO_HIDE_TOOLBAR_IN_COMPACT_LAYOUT, false);
-            mCompactLayoutToolbarHiddenByDefault = sharedPreferences.getBoolean(SharedPreferencesUtils.POST_COMPACT_LAYOUT_TOOLBAR_HIDDEN_BY_DEFAULT, false);
-
-            String dataSavingModeString = sharedPreferences.getString(SharedPreferencesUtils.DATA_SAVING_MODE, SharedPreferencesUtils.DATA_SAVING_MODE_OFF);
-            if (dataSavingModeString.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ALWAYS)) {
-                mDataSavingMode = true;
-            } else if (dataSavingModeString.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA)) {
-                mDataSavingMode = networkType == Utils.NETWORK_TYPE_CELLULAR;
-            }
-            mDisableImagePreview = sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false);
-            mOnlyDisablePreviewInVideoAndGifPosts = sharedPreferences.getBoolean(SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS, false);
-
-            mMarkPostsAsRead = postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE, false);
-            mMarkPostsAsReadAfterVoting = postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.MARK_POSTS_AS_READ_AFTER_VOTING_BASE, false);
-            mMarkPostsAsReadOnScroll = postHistorySharedPreferences.getBoolean((accountName == null ? "" : accountName) + SharedPreferencesUtils.MARK_POSTS_AS_READ_ON_SCROLL_BASE, false);
-
-            mHidePostType = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_POST_TYPE, false);
-            mHidePostFlair = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_POST_FLAIR, false);
-            mHideTheNumberOfAwards = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_AWARDS, false);
-            mHideSubredditAndUserPrefix = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_SUBREDDIT_AND_USER_PREFIX, false);
-            mShowDisplayNames = sharedPreferences.getBoolean(SharedPreferencesUtils.POST_DISPLAY_NAME_INSTEAD_OF_USERNAME, true);
-            mHideTheNumberOfVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_VOTES, false);
-            mShareLinkOnLocalInstance = sharedPreferences.getBoolean(SharedPreferencesUtils.SHARE_LINK_ON_LOCAL_INSTANCE, false);
-            mHideDownvotes = !currentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE, true);
-            mSeparateUpandDownVotes = sharedPreferences.getBoolean(SharedPreferencesUtils.POST_SEPARATE_UP_AND_DOWN_VOTES, false) && !mHideDownvotes;
-            mHideTheNumberOfComments = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_COMMENTS, false);
-            mLegacyAutoplayVideoControllerUI = sharedPreferences.getBoolean(SharedPreferencesUtils.LEGACY_AUTOPLAY_VIDEO_CONTROLLER_UI, false);
-            mFixedHeightPreviewInCard = sharedPreferences.getBoolean(SharedPreferencesUtils.FIXED_HEIGHT_PREVIEW_IN_CARD, false);
-            mHideTextPostContent = sharedPreferences.getBoolean(SharedPreferencesUtils.HIDE_TEXT_POST_CONTENT, false);
-            mEasierToWatchInFullScreen = sharedPreferences.getBoolean(SharedPreferencesUtils.EASIER_TO_WATCH_IN_FULL_SCREEN, true);
-
-            mPostLayout = postLayout;
-            mDefaultLinkPostLayout = Integer.parseInt(sharedPreferences.getString(SharedPreferencesUtils.DEFAULT_LINK_POST_LAYOUT_KEY, "-1"));
+            setSettings(settings);
 
             mColorAccent = customThemeWrapper.getColorAccent();
             mCardViewBackgroundColor = customThemeWrapper.getCardViewBackgroundColor();
@@ -394,10 +321,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
             mDividerColor = customThemeWrapper.getDividerColor();
 
 
-            mScale = resources.getDisplayMetrics().density;
+            mScale = activity.getResources().getDisplayMetrics().density;
             mGlide = Glide.with(mActivity);
-            mMaxResolution = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000"));
-            mSaveMemoryCenterInsideDownsampleStrategy = new SaveMemoryCenterInisdeDownsampleStrategy(mMaxResolution);
             mLocale = locale;
             mExoCreator = exoCreator;
             mCallback = callback;
@@ -568,7 +493,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
         } else if (viewType == VIEW_TYPE_POST_CARD_TEXT_TYPE) {
             return new PostTextTypeViewHolder(ItemPostTextBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
         } else if (viewType == VIEW_TYPE_POST_COMPACT) {
-            if (mShowThumbnailOnTheRightInCompactLayout) {
+            if (mShowThumbnailOnTheLeftInCompactLayout) {
                 return new PostCompactRightThumbnailViewHolder(ItemPostCompactRightThumbnailBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
             } else {
                 return new PostCompactLeftThumbnailViewHolder(ItemPostCompactBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
@@ -816,7 +741,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                         ((PostBaseViewHolder) holder).downvoteTextView.setTextColor(mPostIconAndInfoColor);
                 }
 
-                if (mPostType == PostPagingSource.TYPE_SUBREDDIT && !mDisplaySubredditName && post.isFeaturedInCommunity() || post.isFeaturedOnInstance()) {
+                if (!mDisplaySubredditName && post.isFeaturedInCommunity() || post.isFeaturedOnInstance()) {
                     ((PostBaseViewHolder) holder).stickiedPostImageView.setVisibility(View.VISIBLE);
                     mGlide.load(R.drawable.ic_thumbtack_24dp).into(((PostBaseViewHolder) holder).stickiedPostImageView);
                     if (post.isFeaturedOnInstance()) {
@@ -1180,7 +1105,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                         ((PostCard2TextTypeViewHolder) holder).binding.contentTextViewItemPostCard2Text.setText(post.getSelfTextPlainTrimmed());
                     }
                 }
-                mCallback.currentlyBindItem(holder.getBindingAdapterPosition());
             }
         } else if (holder instanceof PostCompactBaseViewHolder) {
             Post post = getItem(position);
@@ -1400,7 +1324,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     }
                 }
 
-                if (mPostType == PostPagingSource.TYPE_SUBREDDIT && !mDisplaySubredditName && post.isFeaturedInCommunity()) {
+                if (!mDisplaySubredditName && post.isFeaturedInCommunity()) {
                     ((PostCompactBaseViewHolder) holder).stickiedPostImageView.setVisibility(View.VISIBLE);
                     mGlide.load(R.drawable.ic_thumbtack_24dp).into(((PostCompactBaseViewHolder) holder).stickiedPostImageView);
                 }
@@ -1500,7 +1424,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     ((PostCompactBaseViewHolder) holder).saveButton.setIconResource(R.drawable.ic_bookmark_border_grey_24dp);
                 }
 
-                mCallback.currentlyBindItem(holder.getBindingAdapterPosition());
             }
         } else if (holder instanceof PostGalleryViewHolder) {
             Post post = getItem(position);
@@ -1810,7 +1733,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                         break;
                 }
 
-                if (mPostType == PostPagingSource.TYPE_SUBREDDIT && !mDisplaySubredditName && (post.isFeaturedInCommunity() || post.isFeaturedOnInstance())) {
+                if (!mDisplaySubredditName && (post.isFeaturedInCommunity() || post.isFeaturedOnInstance())) {
                     ((PostMaterial3CardBaseViewHolder) holder).stickiedPostImageView.setVisibility(View.VISIBLE);
                     mGlide.load(R.drawable.ic_thumbtack_24dp).into(((PostMaterial3CardBaseViewHolder) holder).stickiedPostImageView);
                 }
@@ -2005,7 +1928,6 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                         ((PostMaterial3CardTextTypeViewHolder) holder).binding.contentTextViewItemPostCard3TextType.setText(post.getSelfTextPlainTrimmed());
                     }
                 }
-                mCallback.currentlyBindItem(holder.getBindingAdapterPosition());
             }
         }
     }
@@ -2348,151 +2270,47 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
         shareLinkBottomSheetFragment.show(mActivity.getSupportFragmentManager(), shareLinkBottomSheetFragment.getTag());
     }
 
-    @Nullable
-    public Post getItemByPosition(int position) {
-        if (position >= 0 && super.getItemCount() > position) {
-            return super.getItem(position);
-        }
-
-        return null;
-    }
-
-    public void setVoteButtonsPosition(boolean voteButtonsOnTheRight) {
-        mVoteButtonsOnTheRight = voteButtonsOnTheRight;
-    }
-
-    public void setPostLayout(int postLayout) {
-        mPostLayout = postLayout;
-    }
-
-    public void setBlurNsfwAndDoNotBlurNsfwInNsfwSubreddits(boolean needBlurNsfw, boolean doNotBlurNsfwInNsfwSubreddits) {
-        mNeedBlurNsfw = needBlurNsfw;
-        mDoNotBlurNsfwInNsfwSubreddits = doNotBlurNsfwInNsfwSubreddits;
-    }
-
-    public void setBlurSpoiler(boolean needBlurSpoiler) {
-        mNeedBlurSpoiler = needBlurSpoiler;
-    }
-
-    public void setShowElapsedTime(boolean showElapsedTime) {
-        mShowElapsedTime = showElapsedTime;
-    }
-
-    public void setTimeFormat(String timeFormat) {
-        mTimeFormatPattern = timeFormat;
-    }
-
-    public void setShowDividerInCompactLayout(boolean showDividerInCompactLayout) {
-        mShowDividerInCompactLayout = showDividerInCompactLayout;
-    }
-
-    public void setShowAbsoluteNumberOfVotes(boolean showAbsoluteNumberOfVotes) {
-        mShowAbsoluteNumberOfVotes = showAbsoluteNumberOfVotes;
-    }
-
-    /** Returns whether autoplay changed, so callers redraw only when it did. */
-    public boolean setAutoplay(boolean autoplay) {
-        if (mAutoplay == autoplay) {
-            return false;
-        }
-        mAutoplay = autoplay;
-        return true;
-    }
-
-    public boolean isAutoplay() {
-        return mAutoplay;
-    }
-
-    public void setAutoplayNsfwVideos(boolean autoplayNsfwVideos) {
-        mAutoplayNsfwVideos = autoplayNsfwVideos;
-    }
-
-    public void setMuteAutoplayingVideos(boolean muteAutoplayingVideos) {
-        mMuteAutoplayingVideos = muteAutoplayingVideos;
-    }
-
-    public void setShowThumbnailOnTheRightInCompactLayout(boolean showThumbnailOnTheRightInCompactLayout) {
-        mShowThumbnailOnTheRightInCompactLayout = showThumbnailOnTheRightInCompactLayout;
-    }
-
-    public void setStartAutoplayVisibleAreaOffset(double startAutoplayVisibleAreaOffset) {
-        this.mStartAutoplayVisibleAreaOffset = startAutoplayVisibleAreaOffset / 100.0;
-    }
-
-    public void setMuteNSFWVideo(boolean muteNSFWVideo) {
-        this.mMuteNSFWVideo = muteNSFWVideo;
-    }
-
-    public void setLongPressToHideToolbarInCompactLayout(boolean longPressToHideToolbarInCompactLayout) {
-        mLongPressToHideToolbarInCompactLayout = longPressToHideToolbarInCompactLayout;
-    }
-
-    public void setCompactLayoutToolbarHiddenByDefault(boolean compactLayoutToolbarHiddenByDefault) {
-        mCompactLayoutToolbarHiddenByDefault = compactLayoutToolbarHiddenByDefault;
-    }
-
-    /** Returns whether data saving changed, so callers redraw only when it did. */
-    public boolean setDataSavingMode(boolean dataSavingMode) {
-        if (mDataSavingMode == dataSavingMode) {
-            return false;
-        }
-        mDataSavingMode = dataSavingMode;
-        return true;
-    }
-
-    public void setDisableImagePreview(boolean disableImagePreview) {
-        mDisableImagePreview = disableImagePreview;
-    }
-
-    public void setOnlyDisablePreviewInVideoPosts(boolean onlyDisablePreviewInVideoAndGifPosts) {
-        mOnlyDisablePreviewInVideoAndGifPosts = onlyDisablePreviewInVideoAndGifPosts;
-    }
-
-    public void setHidePostType(boolean hidePostType) {
-        mHidePostType = hidePostType;
-    }
-
-    public void setHidePostFlair(boolean hidePostFlair) {
-        mHidePostFlair = hidePostFlair;
-    }
-
-    public void setHideTheNumberOfAwards(boolean hideTheNumberOfAwards) {
-        mHideTheNumberOfAwards = hideTheNumberOfAwards;
-    }
-
-    public void setHideSubredditAndUserPrefix(boolean hideSubredditAndUserPrefix) {
-        mHideSubredditAndUserPrefix = hideSubredditAndUserPrefix;
-    }
-
-    public void setHideTheNumberOfVotes(boolean hideTheNumberOfVotes) {
-        mHideTheNumberOfVotes = hideTheNumberOfVotes;
-    }
-
-    public void setHideTheNumberOfComments(boolean hideTheNumberOfComments) {
-        mHideTheNumberOfComments = hideTheNumberOfComments;
-    }
-
-    public void setDefaultLinkPostLayout(int defaultLinkPostLayout) {
-        mDefaultLinkPostLayout = defaultLinkPostLayout;
-    }
-
-    public void setFixedHeightPreviewInCard(boolean fixedHeightPreviewInCard) {
-        mFixedHeightPreviewInCard = fixedHeightPreviewInCard;
-    }
-
-    public void setHideTextPostContent(boolean hideTextPostContent) {
-        mHideTextPostContent = hideTextPostContent;
-    }
-
-    public void setPostFeedMaxResolution(int postFeedMaxResolution) {
-        mMaxResolution = postFeedMaxResolution;
-        if (mSaveMemoryCenterInsideDownsampleStrategy != null) {
-            mSaveMemoryCenterInsideDownsampleStrategy.setThreshold(postFeedMaxResolution);
-        }
-    }
-
-    public void setEasierToWatchInFullScreen(boolean easierToWatchInFullScreen) {
-        this.mEasierToWatchInFullScreen = easierToWatchInFullScreen;
+    /** Changes how the posts look. The rows that exist have to be made again. */
+    public void setSettings(PostListSettings settings) {
+        mPostLayout = settings.getLayout();
+        mDefaultLinkPostLayout = settings.getLinkLayout();
+        mNeedBlurNsfw = settings.getBlurNsfw();
+        mDoNotBlurNsfwInNsfwSubreddits = settings.getShowNsfwInNsfwCommunities();
+        mVoteButtonsOnTheRight = settings.getVoteButtonsOnTheRight();
+        mUpvoteOnSave = settings.getUpvoteOnSave();
+        mShowElapsedTime = settings.getElapsedTime();
+        mTimeFormatPattern = settings.getTimeFormat();
+        mShowAbsoluteNumberOfVotes = settings.getAbsoluteVotes();
+        mHideTheNumberOfVotes = settings.getHideVotes();
+        mHideDownvotes = settings.getHideDownvotes();
+        mSeparateUpandDownVotes = settings.getSeparateVotes();
+        mHideTheNumberOfComments = settings.getHideComments();
+        mHidePostType = settings.getHideType();
+        mHideSubredditAndUserPrefix = settings.getHideInstances();
+        mHideTextPostContent = settings.getHideText();
+        mShowDisplayNames = settings.getDisplayNames();
+        mShareLinkOnLocalInstance = settings.getShareLocalLinks();
+        mFixedHeightPreviewInCard = settings.getFixedHeight();
+        mMaxResolution = settings.getMaxResolution();
+        mSaveMemoryCenterInsideDownsampleStrategy.setThreshold(mMaxResolution);
+        mShowDividerInCompactLayout = settings.getCompactDividers();
+        mShowThumbnailOnTheLeftInCompactLayout = settings.getCompactThumbnailOnTheLeft();
+        mCompactLayoutToolbarHiddenByDefault = settings.getCompactButtonsHidden();
+        mLongPressToHideToolbarInCompactLayout = settings.getCompactLongPressHidesButtons();
+        mClickOpensMediaInGalleryLayout = settings.getGalleryClickOpensMedia();
+        mDataSavingMode = settings.getDataSaving();
+        mDisableImagePreview = settings.getDisablePreviews();
+        mOnlyDisablePreviewInVideoAndGifPosts = settings.getDisableVideoPreviews();
+        mAutoplay = settings.getAutoplay();
+        mAutoplayNsfwVideos = settings.getAutoplayNsfw();
+        mStartAutoplayVisibleAreaOffset = settings.getAutoplayVisibleArea();
+        mMuteAutoplayingVideos = settings.getMuteAutoplay();
+        mMuteNSFWVideo = settings.getMuteNsfw();
+        mLegacyAutoplayVideoControllerUI = settings.getLegacyVideoControls();
+        mEasierToWatchInFullScreen = settings.getEasierFullScreen();
+        mMarkPostsAsRead = settings.getMarkAsRead();
+        mMarkPostsAsReadAfterVoting = settings.getMarkAsReadAfterVoting();
+        mMarkPostsAsReadOnScroll = settings.getMarkAsReadOnScroll();
     }
 
     @Override
@@ -2733,21 +2551,16 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
     public interface Callback {
         void typeChipClicked(int filter);
 
-        void flairChipClicked(String flair);
-
         void nsfwChipClicked();
-
-        void currentlyBindItem(int position);
 
         void delayTransition();
     }
 
-    private void openViewPostDetailActivity(Post post, int position) {
+    private void openViewPostDetailActivity(Post post) {
         if (canStartActivity) {
             canStartActivity = false;
             Intent intent = new Intent(mActivity, ViewPostDetailActivity.class);
             intent.putExtra(ViewPostDetailActivity.EXTRA_POST_DATA, post);
-            intent.putExtra(ViewPostDetailActivity.EXTRA_POST_LIST_POSITION, position);
             intent.putExtra(ViewPostDetailActivity.EXTRA_POST_FRAGMENT_ID, mFragment.getPostFragmentId());
             intent.putExtra(ViewPostDetailActivity.EXTRA_IS_NSFW_SUBREDDIT, mFragment.getIsNsfwSubreddit());
             mActivity.startActivity(intent);
@@ -2988,7 +2801,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     if (post != null) {
                         markPostRead(post, true);
 
-                        openViewPostDetailActivity(post, getBindingAdapterPosition());
+                        openViewPostDetailActivity(post);
                     }
                 }
             });
@@ -3452,10 +3265,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                         ((PostTextTypeViewHolder) this).binding.contentTextViewItemPostTextType.setTextColor(mReadPostContentColor);
                     }
                 }
-                if (mActivity != null && mActivity instanceof MarkPostAsReadInterface) {
-                    ((MarkPostAsReadInterface) mActivity).markPostAsRead(post);
-                    mFragment.markPostAsRead(post);
-                }
+                mFragment.markPostAsRead(post);
             }
         }
     }
@@ -3982,27 +3792,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     mSaveMemoryCenterInsideDownsampleStrategy, mColorAccent, mPrimaryTextColor, mScale);
             galleryRecyclerView.setAdapter(adapter);
             galleryRecyclerView.setOnTouchListener((v, motionEvent) -> {
-                if (motionEvent.getActionMasked() == MotionEvent.ACTION_UP || motionEvent.getActionMasked() == MotionEvent.ACTION_CANCEL) {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(false);
-                    }
-
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(true);
-                    }
-                    mActivity.unlockSwipeRightToGoBack();
-                    swipeLocked = false;
-                } else {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(true);
-                    }
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(false);
-                    }
-                    mActivity.lockSwipeRightToGoBack();
-                    swipeLocked = true;
-                }
-
+                mActivity.holdStillDuring(motionEvent);
+                swipeLocked = motionEvent.getActionMasked() != MotionEvent.ACTION_UP && motionEvent.getActionMasked() != MotionEvent.ACTION_CANCEL;
                 return false;
             });
             new PagerSnapHelper().attachToRecyclerView(galleryRecyclerView);
@@ -4271,7 +4062,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
             this.divider = divider;
 
 
-            if(!mCurrentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.CAN_DOWNVOTE,true)){
+            if (mHideDownvotes) {
                 downvoteButton.setVisibility(View.GONE);
             }
 
@@ -4362,7 +4153,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 Post post = getItem(position);
                 if (post != null && canStartActivity) {
                     markPostRead(post, true);
-                    openViewPostDetailActivity(post, getBindingAdapterPosition());
+                    openViewPostDetailActivity(post);
                 }
             });
 
@@ -4790,10 +4581,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     itemView.setBackgroundColor(mReadPostCardViewBackgroundColor);
                     titleTextView.setTextColor(mReadPostTitleColor);
                 }
-                if (mActivity != null && mActivity instanceof MarkPostAsReadInterface) {
-                    ((MarkPostAsReadInterface) mActivity).markPostAsRead(post);
-                    mFragment.markPostAsRead(post);
-                }
+                mFragment.markPostAsRead(post);
             }
         }
     }
@@ -4921,8 +4709,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     if (post != null) {
                         markPostRead(post, true);
 
-                        if (post.getPostType() == Post.TEXT_TYPE || !mSharedPreferences.getBoolean(SharedPreferencesUtils.CLICK_TO_SHOW_MEDIA_IN_GALLERY_LAYOUT, false)) {
-                            openViewPostDetailActivity(post, getBindingAdapterPosition());
+                        if (post.getPostType() == Post.TEXT_TYPE || !mClickOpensMediaInGalleryLayout) {
+                            openViewPostDetailActivity(post);
                         } else {
                             openMedia(post);
                         }
@@ -4937,8 +4725,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     if (post != null) {
                         markPostRead(post, true);
 
-                        if (post.getPostType() == Post.TEXT_TYPE || mSharedPreferences.getBoolean(SharedPreferencesUtils.CLICK_TO_SHOW_MEDIA_IN_GALLERY_LAYOUT, false)) {
-                            openViewPostDetailActivity(post, getBindingAdapterPosition());
+                        if (post.getPostType() == Post.TEXT_TYPE || mClickOpensMediaInGalleryLayout) {
+                            openViewPostDetailActivity(post);
                         } else {
                             openMedia(post);
                         }
@@ -4982,10 +4770,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     itemView.setBackgroundTintList(ColorStateList.valueOf(mReadPostCardViewBackgroundColor));
                     titleTextView.setTextColor(mReadPostTitleColor);
                 }
-                if (mActivity != null && mActivity instanceof MarkPostAsReadInterface) {
-                    ((MarkPostAsReadInterface) mActivity).markPostAsRead(post);
-                    mFragment.markPostAsRead(post);
-                }
+                mFragment.markPostAsRead(post);
             }
         }
     }
@@ -5032,24 +4817,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
             adapter = new PostGalleryTypeImageRecyclerViewAdapter(mGlide, mActivity.typeface,
                     mSaveMemoryCenterInsideDownsampleStrategy, mColorAccent, mPrimaryTextColor, mScale);
             recyclerView.setOnTouchListener((v, motionEvent) -> {
-                if (motionEvent.getActionMasked() == MotionEvent.ACTION_UP || motionEvent.getActionMasked() == MotionEvent.ACTION_CANCEL) {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(false);
-                    }
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(true);
-                    }
-                    mActivity.unlockSwipeRightToGoBack();
-                } else {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(true);
-                    }
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(false);
-                    }
-                    mActivity.lockSwipeRightToGoBack();
-                }
-
+                mActivity.holdStillDuring(motionEvent);
                 return false;
             });
             recyclerView.setAdapter(adapter);
@@ -5136,8 +4904,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 if (post != null) {
                     markPostRead(post, true);
 
-                    if (post.getPostType() == Post.TEXT_TYPE || !mSharedPreferences.getBoolean(SharedPreferencesUtils.CLICK_TO_SHOW_MEDIA_IN_GALLERY_LAYOUT, false)) {
-                        openViewPostDetailActivity(post, getBindingAdapterPosition());
+                    if (post.getPostType() == Post.TEXT_TYPE || !mClickOpensMediaInGalleryLayout) {
+                        openViewPostDetailActivity(post);
                     } else {
                         openMedia(post, layoutManager.findFirstVisibleItemPosition());
                     }
@@ -5152,8 +4920,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 if (post != null) {
                     markPostRead(post, true);
 
-                    if (post.getPostType() == Post.TEXT_TYPE || mSharedPreferences.getBoolean(SharedPreferencesUtils.CLICK_TO_SHOW_MEDIA_IN_GALLERY_LAYOUT, false)) {
-                        openViewPostDetailActivity(post, getBindingAdapterPosition());
+                    if (post.getPostType() == Post.TEXT_TYPE || mClickOpensMediaInGalleryLayout) {
+                        openViewPostDetailActivity(post);
                     } else {
                         openMedia(post, layoutManager.findFirstVisibleItemPosition());
                     }
@@ -5169,10 +4937,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                 if (changePostItemColor) {
                     itemView.setBackgroundTintList(ColorStateList.valueOf(mReadPostCardViewBackgroundColor));
                 }
-                if (mActivity != null && mActivity instanceof MarkPostAsReadInterface) {
-                    ((MarkPostAsReadInterface) mActivity).markPostAsRead(post);
-                    mFragment.markPostAsRead(post);
-                }
+                mFragment.markPostAsRead(post);
             }
         }
     }
@@ -5822,7 +5587,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     if (post != null) {
                         markPostRead(post, true);
 
-                        openViewPostDetailActivity(post, getBindingAdapterPosition());
+                        openViewPostDetailActivity(post);
                     }
                 }
             });
@@ -6193,10 +5958,7 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                         ((PostMaterial3CardTextTypeViewHolder) this).binding.contentTextViewItemPostCard3TextType.setTextColor(mReadPostContentColor);
                     }
                 }
-                if (mActivity != null && mActivity instanceof MarkPostAsReadInterface) {
-                    ((MarkPostAsReadInterface) mActivity).markPostAsRead(post);
-                    mFragment.markPostAsRead(post);
-                }
+                mFragment.markPostAsRead(post);
             }
         }
     }
@@ -6656,27 +6418,8 @@ public class PostRecyclerViewAdapter extends PagingDataAdapter<Post, RecyclerVie
                     mSaveMemoryCenterInsideDownsampleStrategy, mColorAccent, mPrimaryTextColor, mScale);
             galleryRecyclerView.setAdapter(adapter);
             galleryRecyclerView.setOnTouchListener((v, motionEvent) -> {
-                if (motionEvent.getActionMasked() == MotionEvent.ACTION_UP || motionEvent.getActionMasked() == MotionEvent.ACTION_CANCEL) {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(false);
-                    }
-
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(true);
-                    }
-                    mActivity.unlockSwipeRightToGoBack();
-                    swipeLocked = false;
-                } else {
-                    if (mActivity.mSliderPanel != null) {
-                        mActivity.mSliderPanel.requestDisallowInterceptTouchEvent(true);
-                    }
-                    if (mActivity.mViewPager2 != null) {
-                        mActivity.mViewPager2.setUserInputEnabled(false);
-                    }
-                    mActivity.lockSwipeRightToGoBack();
-                    swipeLocked = true;
-                }
-
+                mActivity.holdStillDuring(motionEvent);
+                swipeLocked = motionEvent.getActionMasked() != MotionEvent.ACTION_UP && motionEvent.getActionMasked() != MotionEvent.ACTION_CANCEL;
                 return false;
             });
             new PagerSnapHelper().attachToRecyclerView(galleryRecyclerView);

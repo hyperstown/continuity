@@ -13,7 +13,6 @@
     <string name="edit_comment_activity_label">Upravit komentář</string>
     <string name="view_message_activity_label">Pošta</string>
     <string name="settings_activity_label">Nastavení</string>
-    <string name="account_saved_thing_activity_label">Uložené</string>
     <string name="create_multi_reddit_activity_label">Vytvořit multireddit</string>
     <string name="community_multiselection_activity_label">Vybrat subreddity</string>
     <string name="custom_theme_listing_activity_label">Vlastní motivy</string>
@@ -21,7 +20,6 @@
     <string name="customize_theme_activity_create_theme_label">Vytvořit motiv</string>
     <string name="theme_preview_activity_label">Náhled motivu</string>
     <string name="edit_multi_reddit_activity_label">Upravit multireddit</string>
-    <string name="selected_subeddits_activity_label">Vybrané subreddity</string>
     <string name="view_imgur_media_activity_image_label">Obrázek %1$d/%2$d</string>
     <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Poslat SZ</string>
@@ -34,7 +32,6 @@
     <string name="action_refresh">Obnovit</string>
     <string name="action_add_comment">Přidat komentář</string>
     <string name="action_save_post">Uložit příspěvek</string>
-    <string name="action_view_crosspost_parent">Zobrazit nadřazený crosspost</string>
     <string name="action_search">Hledat</string>
     <string name="action_start_lazy_mode">Spustit líný režim</string>
     <string name="action_stop_lazy_mode">Zastavit líný režim</string>
@@ -60,7 +57,6 @@
     <string name="error_loading_image_tap_to_retry">Chyba při načítání obrázku. Ťukněte pro opakování.</string>
     <string name="load_posts_error">Chyba při načítání příspěvků.
 \nŤukněte pro opakování.</string>
-    <string name="load_more_posts_error">Chyba při načítání příspěvků.</string>
     <string name="load_post_error">Chyba při načítání příspěvků.
 \nŤukněte pro opakování.</string>
     <string name="search_communities_error">Chyba při hledání subredditů.
@@ -92,7 +88,6 @@
     <string name="downvoted">Hlasováno proti</string>
     <string name="hidden">Skryté</string>
     <string name="saved">Uložené</string>
-    <string name="gilded">Pozlacené</string>
     <string name="settings">Nastavení</string>
     <string name="subscribers_number_detail">%1$,d odběratelů</string>
     <string name="cannot_fetch_community_info">Nepodařilo se získat informace o subredditu</string>
@@ -184,7 +179,6 @@
     <string name="video">VIDEO</string>
     <string name="gif">GIF</string>
     <string name="gallery">GALERIE</string>
-    <string name="best">Nejlepší</string>
     <string name="search">Hledat</string>
     <string name="posting_video">Posílání videa</string>
     <string name="posting_image">Posílání obrázku</string>
@@ -231,8 +225,6 @@
     <string name="settings_amoled_dark_title">Tmavý amoled</string>
     <string name="settings_interface_title">Rozhraní</string>
     <string name="settings_gestures_and_buttons_title">Gesta a tlačítka</string>
-    <string name="settings_save_front_page_scrolled_position_title">Uložit pozici posouvání v kartě DOMŮ</string>
-    <string name="settings_save_front_page_scrolled_position_summary">Prohlížet nové příspěvky po obnovení v kartě DOMŮ (hlavní strana, typ řazení: nejlepší)</string>
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Automatické přehrávání videí</string>
     <string name="settings_mute_autoplaying_videos_title">Ztlumit automaticky přehrávaná videa</string>
@@ -287,7 +279,6 @@
     <string name="settings_content_font_size_title">Velikost písma obsahu</string>
     <string name="settings_enable_nsfw_title">Povolit NSFW</string>
     <string name="settings_blur_nsfw_title">Rozmazat NSFW obrázky</string>
-    <string name="settings_blur_spoiler_title">Rozmazat obrázky se spoilerem</string>
     <string name="settings_about_master_title">O aplikaci</string>
     <string name="settings_acknowledgement_master_title">Použité knihovny</string>
     <string name="settings_credits_master_title">Poděkování</string>
@@ -322,7 +313,6 @@
     <string name="settings_delete_all_sort_type_data_in_database_title">Odstranit všechny typy řazení v databázi</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Odstranit všechna rozložení příspěvků v databázi</string>
     <string name="settings_delete_all_themes_in_database_title">Odstranit všechna témata v databázi</string>
-    <string name="settings_delete_front_page_scrolled_positions_in_database_title">Odstranit všechny pozice posouvání na hlavní stránce v databázi</string>
     <string name="settings_reset_all_settings_title">Obnovit všechna nastavení</string>
     <string name="settings_tab_1_summary">Karta 1</string>
     <string name="settings_tab_2_summary">Karta 2</string>
@@ -367,7 +357,6 @@
     <string name="elapsed_time_months_ago">%1$d měsíců</string>
     <string name="elapsed_time_a_year_ago">1 rok</string>
     <string name="elapsed_time_years_ago">%1$d let</string>
-    <string name="error_getting_multi_reddit_data">Chyba při získávání dat o multiredditu</string>
     <string name="share_this_app">Mrkni na Continuity, úžasný klient pro síť Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
     <string name="error_getting_community_name">Chyba při získávání názvu subredditu</string>
@@ -394,7 +383,6 @@
     <string name="dark_theme">Tmavý režim</string>
     <string name="multi_reddit_name_hint">Název (max. 50 znaků)</string>
     <string name="multi_reddit_description_hint">Popis</string>
-    <string name="private_multi_reddit">Soukromý</string>
     <string name="no_multi_reddit_name">Kde je název\?</string>
     <string name="delete_multi_reddit_success">Odstranění úspěšné</string>
     <string name="delete_multi_reddit_dialog_message">Jste si jisti\?</string>
@@ -592,7 +580,6 @@
     <string name="delete_all_sort_types_success">Všechny typy řazení úspěšně odstraněny</string>
     <string name="delete_all_post_layouts_success">Všechna rozložení příspěvků úspěšně odstraněna</string>
     <string name="delete_all_themes_success">Všechny motivy úspěšně odstraněny</string>
-    <string name="delete_all_front_page_scrolled_positions_success">Všechny pozice posouvání na hlavní straně úspěšně odstraněny</string>
     <string name="reset_all_settings_success">Všechna nastavení úspěšně obnovena</string>
     <string name="primary_text_preview">Primární text</string>
     <string name="secondary_text_preview">Sekundární text</string>
@@ -639,8 +626,6 @@
     <string name="settings_number_of_columns_in_post_feed_title">Počet sloupců v příspěvcích</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Na výšku</string>
     <string name="settings_number_of_columns_in_post_feed_landscape_title">Na šířku</string>
-    <string name="settings_nsfw_and_spoiler_title">NSFW a spoiler</string>
-    <string name="settings_delete_all_legacy_settings_title">Odstranit všechna stará nastavení</string>
     <string name="restart_app_see_changes">Restartujte aplikaci pro zobrazení změn</string>
     <string name="settings_tab_count">Počet karet</string>
     <string name="settings_show_tab_names">Zobrazit názvy karet</string>
@@ -676,7 +661,6 @@
     <string name="settings_translation_title">Překlad</string>
     <string name="settings_credits_national_flags">Národní vlajky</string>
     <string name="settings_credits_national_flags_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
-    <string name="delete_all_legacy_settings_success">Všechna stará nastavení úspěšně odstraněna</string>
     <string name="downloading_media_finished">Staženo</string>
     <string name="downloading_image_or_gif_failed_cannot_get_destination_directory">Stahování selhalo: nelze přistupovat k cílovému adresáři</string>
     <string name="downloading_media_failed_cannot_download_media">Stahování selhalo</string>
@@ -734,7 +718,6 @@
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Galerie</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">Zakázat pohlcující rozhraní v režimu na šířku</string>
-    <string name="settings_delete_read_posts_in_database_title">Odstranit všechny přečtené příspěvky z databáze</string>
     <string name="settings_post_filter_title">Filtr příspěvků</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Zakázat pouze náhled ve video a GIF příspěvcích</string>
     <string name="settings_enable_search_history_title">Povolit historii vyhledávání</string>
@@ -750,14 +733,12 @@
     <string name="settings_user_default_sort_type_title">Výchozí typ řazení uživatelů</string>
     <string name="settings_user_default_sort_time_title">Výchozí čas řazení uživatelů</string>
     <string name="open_link">Otevřít odkaz</string>
-    <string name="select_communities_and_users">Hledat subreddity a uživatele</string>
     <string name="theme_item_read_post_title_color">Barva názvu přečteného příspěvku</string>
     <string name="theme_item_read_post_title_color_detail">Použito na: název přečteného příspěvku</string>
     <string name="theme_item_read_post_content_color">Barva obsahu přečteného příspěvku</string>
     <string name="theme_item_read_post_content_color_detail">Použito na: obsah přečteného příspěvku</string>
     <string name="theme_item_read_post_card_view_background_color">Barva pozadí karty přečteného příspěvku</string>
     <string name="theme_item_read_post_card_view_background_color_detail">Použito na: pozadí přečteného příspěvku</string>
-    <string name="delete_all_read_posts_success">Všechny přečtené příspěvky úspěšně odstraněny</string>
     <string name="hide_read_posts">Skrýt přečtené příspěvky</string>
     <string name="filter_posts">Filtrovat příspěvky</string>
     <string name="only_nsfw">Pouze NSFW</string>
@@ -774,7 +755,7 @@
     <string name="post_filter_requires_a_name">Jak se jmenuje tento filtr příspěvků\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' již existuje</string>
     <string name="duplicate_post_filter_dialog_message">Chcete jej přepsat\?</string>
-    <string name="post_filter_usage_home">Domů</string>
+    <string name="home">Domů</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
     <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Uživatel: %1$s</string>
@@ -807,7 +788,6 @@
     <string name="settings_swipe_between_posts_title">Posouvání mezi příspěvky</string>
     <string name="settings_navigation_drawer_title">Navigační panel</string>
     <string name="settings_collapse_account_section_title">Sbalit sekci účtů</string>
-    <string name="settings_collapse_post_section_title">Sbalit sekci příspěvků</string>
     <string name="settings_collapse_preferences_section_title">Sbalit sekci možností</string>
     <string name="settings_collapse_favorite_communities_section_title">Sbalit sekci oblíbených subredditů</string>
     <string name="settings_collapse_subscribed_communities_section_title">Sbalit sekci odebíraných subredditů</string>
@@ -823,11 +803,9 @@
     <string name="exclude_domains_hint">Vyloučit domény</string>
     <string name="backup_settings_success">Nastavení byla úspěšně exportována do cílového adresáře.</string>
     <string name="create_zip_in_destination_directory_failed">Nelze vytvořit záložní zip v cílovém adresáři</string>
-    <string name="backup_some_settings_failed">Některá nastavení nebyla zálohována, ale ostatní byla exportována do cílového adresáře</string>
     <string name="restore_settings_success">Nastavení úspěšně obnovena. Restartujte aplikaci pro zobrazení změn.</string>
     <string name="restore_settings_partially_failed">Některá nastavení nemusela být plně obnovena. Restartujte aplikaci pro zobrazení změn.</string>
     <string name="restore_settings_failed_file_corrupted">Nelze obnovit nastavení. Soubor může být poškozený.</string>
-    <string name="restore_settings_failed_cannot_get_file">Nelze přistupovat k souboru</string>
     <string name="suicide_prevention_quote">Pokud hledáte důvod, proč se nezabít, tohle je on.❤</string>
     <string name="do_not_show_this_again">Toto již neukazovat</string>
     <string name="continue_suicide_prevention_activity">Pokračovat</string>
@@ -862,8 +840,6 @@
     <string name="settings_show_only_one_comment_level_indicator">Zobrazit pouze jeden indikátor úrovně komentáře</string>
     <string name="save_comment">Uložit</string>
     <string name="unsave_comment">Neukládat</string>
-    <string name="copy_multi_reddit_path">Zkopírovat cestu multiredditu</string>
-    <string name="copy_multi_reddit_path_failed">Nepodařilo se zkopírovat cestu multiredditu</string>
     <string name="crash_reports_deleted">Hlášení o pádech byla odstraněna</string>
     <string name="disable_nsfw_forever_message">Pokud povolíte tuto možnost, bude NSFW permanentně zakázáno, nehledě na to, zda je nastavení NSFW zapnuté nebo ne. Tato možnost je nevratná, jediný způsob jak jej znovu povolit je vymazat data aplikace.
 \n
@@ -976,8 +952,6 @@
     <string name="extra_small">Extra malé</string>
     <string name="select_a_ttf_font">Vyberte soubor s písmem ttf</string>
     <string name="unable_to_load_font">Nepodařilo se načíst vlastní písmo</string>
-    <string name="load_more_posts_failed">Nepodařilo se načíst další příspěvky.
-\nKlepnutím to zkusíte znovu.</string>
     <string name="denied_notification_permission">Oprávnění k oznámením nebylo uděleno</string>
     <string name="block_community_success">Komunita zablokována!</string>
     <string name="block_community_failed">Nepodařilo se zablokovat komunitu</string>
@@ -1039,7 +1013,6 @@
     <string name="anonymous_account_instance">Instance s anonymním účtem</string>
     <string name="url_cannot_be_null_or_empty">Adresa URL nesmí být nulová nebo prázdná</string>
     <string name="could_not_resolve_link">Nepodařilo se rozpoznat URL :(</string>
-    <string name="mark_post_as_read_failed">Nepodařilo se označit příspěvky jako přečtené</string>
     <string name="upload_image">Nahrát obrázek</string>
     <string name="mentions">Zmínky</string>
     <string name="replies">Odpovědi</string>

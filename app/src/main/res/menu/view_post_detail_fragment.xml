@@ -37,13 +37,6 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/action_view_crosspost_parent_view_post_detail_fragment"
-        android:orderInCategory="6"
-        android:title="@string/action_view_crosspost_parent"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
         android:id="@+id/action_view_media_alt_text"
         android:orderInCategory="7"
         android:title="@string/view_media_alt_text"
@@ -73,12 +66,6 @@
     <item
         android:id="@+id/action_nsfw_view_post_detail_fragment"
         android:orderInCategory="10"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_spoiler_view_post_detail_fragment"
-        android:orderInCategory="11"
         app:showAsAction="never"
         android:visible="false" />
 

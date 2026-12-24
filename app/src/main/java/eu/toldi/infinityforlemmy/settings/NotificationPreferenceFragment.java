@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.settings;
 
-
 import android.Manifest;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -17,13 +16,6 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.ListPreference;
 import androidx.preference.SwitchPreference;
-import androidx.work.Constraints;
-import androidx.work.ExistingPeriodicWorkPolicy;
-import androidx.work.NetworkType;
-import androidx.work.PeriodicWorkRequest;
-import androidx.work.WorkManager;
-
-import java.util.concurrent.TimeUnit;
 
 import javax.inject.Inject;
 import javax.inject.Named;
@@ -40,89 +32,27 @@ import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 public class NotificationPreferenceFragment extends CustomFontPreferenceFragmentCompat {
 
     @Inject
-    @Named("default")
-    SharedPreferences sharedPreferences;
-    @Inject
     @Named("internal")
     SharedPreferences mInternalSharedPreferences;
-    private boolean enableNotification;
-    private long notificationInterval;
-    private WorkManager workManager;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         setPreferencesFromResource(R.xml.notification_preferences, rootKey);
-
-        workManager = WorkManager.getInstance(activity);
 
         ((Infinity) activity.getApplication()).getAppComponent().inject(this);
 
         SwitchPreference enableNotificationSwitchPreference = findPreference(SharedPreferencesUtils.ENABLE_NOTIFICATION_KEY);
         ListPreference notificationIntervalListPreference = findPreference(SharedPreferencesUtils.NOTIFICATION_INTERVAL_KEY);
 
-        enableNotification = sharedPreferences.getBoolean(SharedPreferencesUtils.ENABLE_NOTIFICATION_KEY, true);
-        notificationInterval = Long.parseLong(sharedPreferences.getString(SharedPreferencesUtils.NOTIFICATION_INTERVAL_KEY, "1"));
-
-        if (enableNotification) {
-            if (notificationIntervalListPreference != null) {
-                notificationIntervalListPreference.setVisible(true);
-            }
-        }
-
-        if (enableNotificationSwitchPreference != null) {
+        if (enableNotificationSwitchPreference != null && notificationIntervalListPreference != null) {
+            notificationIntervalListPreference.setVisible(enableNotificationSwitchPreference.isChecked());
             enableNotificationSwitchPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                enableNotification = ((Boolean) newValue);
-                if (notificationIntervalListPreference != null) {
-                    notificationIntervalListPreference.setVisible(enableNotification);
-                }
-
-                if (enableNotification) {
-                    TimeUnit timeUnit = (notificationInterval == 15 || notificationInterval == 30) ? TimeUnit.MINUTES : TimeUnit.HOURS;
-
-                    Constraints constraints = new Constraints.Builder()
-                            .setRequiredNetworkType(NetworkType.CONNECTED)
-                            .build();
-
-                    PeriodicWorkRequest pullNotificationRequest =
-                            new PeriodicWorkRequest.Builder(PullNotificationWorker.class,
-                                    notificationInterval, timeUnit)
-                                    .setConstraints(constraints)
-                                    .setInitialDelay(notificationInterval, timeUnit)
-                                    .build();
-
-                    workManager.enqueueUniquePeriodicWork(PullNotificationWorker.UNIQUE_WORKER_NAME,
-                            ExistingPeriodicWorkPolicy.REPLACE, pullNotificationRequest);
-                } else {
-                    workManager.cancelUniqueWork(PullNotificationWorker.UNIQUE_WORKER_NAME);
-                }
+                notificationIntervalListPreference.setVisible((Boolean) newValue);
+                PullNotificationWorker.schedule(activity, (Boolean) newValue, notificationIntervalListPreference.getValue(), true);
                 return true;
             });
-        }
-
-        if (notificationIntervalListPreference != null) {
             notificationIntervalListPreference.setOnPreferenceChangeListener((preference, newValue) -> {
-                notificationInterval = Long.parseLong((String) newValue);
-
-                if (enableNotification) {
-                    TimeUnit timeUnit = (notificationInterval == 15 || notificationInterval == 30) ? TimeUnit.MINUTES : TimeUnit.HOURS;
-
-                    Constraints constraints = new Constraints.Builder()
-                            .setRequiredNetworkType(NetworkType.CONNECTED)
-                            .build();
-
-                    PeriodicWorkRequest pullNotificationRequest =
-                            new PeriodicWorkRequest.Builder(PullNotificationWorker.class,
-                                    notificationInterval, timeUnit)
-                                    .setConstraints(constraints)
-                                    .setInitialDelay(notificationInterval, timeUnit)
-                                    .build();
-
-                    workManager.enqueueUniquePeriodicWork(PullNotificationWorker.UNIQUE_WORKER_NAME,
-                            ExistingPeriodicWorkPolicy.REPLACE, pullNotificationRequest);
-                } else {
-                    workManager.cancelUniqueWork(PullNotificationWorker.UNIQUE_WORKER_NAME);
-                }
-
+                PullNotificationWorker.schedule(activity, true, (String) newValue, true);
                 return true;
             });
         }

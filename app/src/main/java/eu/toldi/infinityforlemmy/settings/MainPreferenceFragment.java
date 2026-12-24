@@ -1,15 +1,10 @@
 package eu.toldi.infinityforlemmy.settings;
 
-
-import static androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG;
-import static androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL;
-
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
-import androidx.biometric.BiometricManager;
 import androidx.preference.Preference;
 
 import javax.inject.Inject;
@@ -19,11 +14,9 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
+import eu.toldi.infinityforlemmy.utils.DeviceLock;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.activities.CommentFilterPreferenceActivity;
-import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
-import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
-import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
 
 public class MainPreferenceFragment extends CustomFontPreferenceFragmentCompat {
 
@@ -42,11 +35,8 @@ public class MainPreferenceFragment extends CustomFontPreferenceFragmentCompat {
         Preference privacyPolicyPreference = findPreference(SharedPreferencesUtils.PRIVACY_POLICY_KEY);
         Preference redditUserAgreementPreference = findPreference(SharedPreferencesUtils.REDDIT_USER_AGREEMENT_KEY);
 
-        BiometricManager biometricManager = BiometricManager.from(activity);
-        if (biometricManager.canAuthenticate(BIOMETRIC_STRONG | DEVICE_CREDENTIAL) != BiometricManager.BIOMETRIC_SUCCESS) {
-            if (securityPreference != null) {
-                securityPreference.setVisible(false);
-            }
+        if (securityPreference != null) {
+            securityPreference.setVisible(DeviceLock.isSet(activity));
         }
 
         if (postFilterPreference != null) {

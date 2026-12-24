@@ -53,9 +53,7 @@ import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Locale;
-import java.util.Map;
 import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
@@ -65,8 +63,6 @@ import javax.inject.Provider;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.DeleteThing;
-import eu.toldi.infinityforlemmy.Flair;
-import eu.toldi.infinityforlemmy.FragmentCommunicator;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
@@ -74,6 +70,7 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SavePost;
 import eu.toldi.infinityforlemmy.SaveThing;
 import eu.toldi.infinityforlemmy.SortType;
+import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
 import eu.toldi.infinityforlemmy.activities.CommentActivity;
 import eu.toldi.infinityforlemmy.activities.EditPostActivity;
 import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
@@ -87,7 +84,7 @@ import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.apis.StreamableAPI;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.blocks.Blocks;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.PostCommentSortTypeBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.comment.FetchComment;
 import eu.toldi.infinityforlemmy.comment.PostVisits;
@@ -102,8 +99,6 @@ import eu.toldi.infinityforlemmy.dto.EditPostDTO;
 import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWBlurEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
-import eu.toldi.infinityforlemmy.events.ChangeSpoilerBlurEvent;
-import eu.toldi.infinityforlemmy.events.FlairSelectedEvent;
 import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostDetailFragment;
 import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostList;
 import eu.toldi.infinityforlemmy.message.ReadMessage;
@@ -113,8 +108,6 @@ import eu.toldi.infinityforlemmy.post.HidePost;
 import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
-import eu.toldi.infinityforlemmy.readpost.InsertReadPost;
-import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
@@ -129,16 +122,8 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.graphics.Insets;
 
-public class ViewPostDetailFragment extends Fragment implements FragmentCommunicator {
+public class ViewPostDetailFragment extends Fragment implements SortTypeSelectionCallback {
 
-    public static final String EXTRA_POST_DATA = "EPD";
-    public static final String EXTRA_POST_ID = "EPI";
-    public static final String EXTRA_SINGLE_COMMENT_ID = "ESCI";
-
-    public static final String EXTRA_SINGLE_COMMENT_PARENT_ID = "ESCPID";
-    public static final String EXTRA_CONTEXT_NUMBER = "ECN";
-    public static final String EXTRA_MESSAGE_FULLNAME = "EMF";
-    public static final String EXTRA_POST_LIST_POSITION = "EPLP";
     private static final int EDIT_POST_REQUEST_CODE = 2;
     private static final String SCROLL_POSITION_STATE = "SPS";
 
@@ -221,8 +206,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     SortType.Type sortType;
 
     @State
-    long viewPostDetailFragmentId;
-    @State
     boolean commentFilterFetched;
     @State
     CommentFilter mCommentFilter = new CommentFilter();
@@ -236,10 +219,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     private Menu mMenu;
     private String mAccessToken;
     private String mAccountName;
-    private int postListPosition = -1;
     private Integer mSingleCommentId;
     private Integer mSingleCommentParentId;
-    private String mContextNumber;
     private boolean showToast = false;
     private boolean mIsSmoothScrolling = false;
     private boolean mLockFab;
@@ -257,6 +238,25 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
     public ViewPostDetailFragment() {
         // Required empty public constructor
+    }
+
+    /** @param arguments the extras of {@link ViewPostDetailActivity}, for the post that it was opened for */
+    public static ViewPostDetailFragment newInstance(Bundle arguments) {
+        ViewPostDetailFragment fragment = new ViewPostDetailFragment();
+        fragment.setArguments(arguments);
+        return fragment;
+    }
+
+    public static ViewPostDetailFragment newInstance(Post post) {
+        Bundle arguments = new Bundle();
+        arguments.putParcelable(ViewPostDetailActivity.EXTRA_POST_DATA, post);
+        return newInstance(arguments);
+    }
+
+    /** How the comments are sorted; null until the post is there. */
+    @Nullable
+    public SortType.Type getSortType() {
+        return sortType;
     }
 
     @Override
@@ -322,10 +322,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         mLockFab = mSharedPreferences.getBoolean(SharedPreferencesUtils.LOCK_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON, false);
         mSwipeUpToHideFab = mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_UP_TO_HIDE_JUMP_TO_NEXT_TOP_LEVEL_COMMENT_BUTTON, false);
         mExpandChildren = !mSharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_TOP_LEVEL_COMMENTS_FIRST, false);
-        mMarkPostsAsRead = mPostHistorySharedPreferences.getBoolean(mAccountName + SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE, false);
-        if (savedInstanceState == null) {
-            viewPostDetailFragmentId = System.currentTimeMillis();
-        } else {
+        mMarkPostsAsRead = mPostHistorySharedPreferences.getBoolean(mAccountName + SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE, true);
+        if (savedInstanceState != null) {
             scrollPosition = savedInstanceState.getInt(SCROLL_POSITION_STATE);
             // if the scrollPosition < 0 do nothing
             if (scrollPosition >= 0) {
@@ -466,19 +464,14 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             }
         };
 
-        mSingleCommentId = getArguments().getInt(EXTRA_SINGLE_COMMENT_ID, 0);
-        mSingleCommentParentId = getArguments().getInt(EXTRA_SINGLE_COMMENT_PARENT_ID, 0);
-        mContextNumber = getArguments().getString(EXTRA_CONTEXT_NUMBER, "8");
+        mSingleCommentId = getArguments().getInt(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_ID, 0);
+        mSingleCommentParentId = getArguments().getInt(ViewPostDetailActivity.EXTRA_SINGLE_COMMENT_PARENT_ID, 0);
 
         if (savedInstanceState == null) {
             if (mSingleCommentId != 0) {
                 isSingleCommentThreadMode = true;
             }
-            mMessageFullname = getArguments().getInt(EXTRA_MESSAGE_FULLNAME);
-        }
-
-        if (getArguments().containsKey(EXTRA_POST_LIST_POSITION)) {
-            postListPosition = getArguments().getInt(EXTRA_POST_LIST_POSITION, -1);
+            mMessageFullname = getArguments().getInt(ViewPostDetailActivity.EXTRA_COMMENT_REPLY_ID);
         }
 
         bindView();
@@ -502,11 +495,11 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
 
         if (mPost == null) {
-            mPost = getArguments().getParcelable(EXTRA_POST_DATA);
+            mPost = getArguments().getParcelable(ViewPostDetailActivity.EXTRA_POST_DATA);
         }
 
         if (mPost == null) {
-            fetchPostAndCommentsById(getArguments().getInt(EXTRA_POST_ID));
+            fetchPostAndCommentsById(getArguments().getInt(ViewPostDetailActivity.EXTRA_POST_ID));
         } else {
             if (showSensitiveWarning()) {
                 return;
@@ -520,7 +513,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     mSeparatePostAndComments, mAccessToken, mAccountName, mPost, mLocale,
                     mSharedPreferences, mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences, mPostDetailsSharedPreferences,
                     mExoCreator, post -> {
-                        EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                        EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                         setupMenu();
                     });
             mCommentsAdapter = new CommentsRecyclerViewAdapter(activity,
@@ -661,7 +654,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                 showMessage(message);
                             }
                         }
-                        EventBus.getDefault().post(new PostVisibilityChangedEvent());
+                        EventBus.getDefault().post(new PostVisibilityChangedEvent(post.getId(), hidden));
                     }
 
                     @Override
@@ -710,7 +703,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
                 MenuItem nsfwItem = mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment);
                 nsfwItem.setVisible(true);
-                if (mPost.isNSFW()) {
+                if (mPost.isMarkedAsNSFW()) {
                     Utils.setTitleWithCustomFontToMenuItem(activity.typeface, nsfwItem, activity.getString(R.string.action_unmark_nsfw));
                 } else {
                     Utils.setTitleWithCustomFontToMenuItem(activity.typeface, nsfwItem, activity.getString(R.string.action_mark_nsfw));
@@ -719,8 +712,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
                 mMenu.findItem(R.id.action_block_user_view_post_detail_fragment).setVisible(false);
             }
-
-            mMenu.findItem(R.id.action_view_crosspost_parent_view_post_detail_fragment).setVisible(mPost.getCrosspostParentId() != null);
 
         }
     }
@@ -749,7 +740,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         if (mPostAdapter != null) {
             mPostAdapter.addOneComment();
         }
-        EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+        EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
     }
 
     public void editComment(String commentContentMarkdown, int position) {
@@ -758,11 +749,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
     }
 
-    public void changeFlair(Flair flair) {
-
-    }
-
-    public void changeSortType(SortType sortType) {
+    @Override
+    public void sortTypeSelected(SortType sortType) {
         if (mPost == null) return;
         mFetchPostInfoLinearLayout.setVisibility(View.GONE);
         mGlide.clear(mFetchPostInfoImageView);
@@ -776,6 +764,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             mSortTypeSharedPreferences.edit().putString(commentSortPreferenceKey(), sortType.getType().name()).apply();
         }
         fetchComments(false, sortType.getType());
+        activity.displaySortType();
     }
 
     private String commentSortPreferenceKey() {
@@ -799,7 +788,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                 sortType = SortType.Type.NEW;
             }
         }
-        activity.setTitle(sortType.fullName);
+        activity.displaySortType();
     }
 
     public void goToTop() {
@@ -883,9 +872,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int itemId = item.getItemId();
         if (itemId == R.id.action_search_view_post_detail_fragment) {
-            if (activity.toggleSearchPanelVisibility() && mCommentsAdapter != null) {
-                mCommentsAdapter.resetCommentSearchIndex();
-            }
+            activity.toggleSearchPanel();
         } else if (itemId == R.id.action_refresh_view_post_detail_fragment) {
             refresh(true, true);
             return true;
@@ -934,7 +921,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                             mPostAdapter.updatePost(mPost);
                                         }
                                     }
-                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                                 }
 
                                 @Override
@@ -947,7 +934,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                             mPostAdapter.updatePost(mPost);
                                         }
                                     }
-                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                                 }
                             });
                 } else {
@@ -967,7 +954,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                             mPostAdapter.upvoteIfNotVoted();
                                         }
                                     }
-                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                                 }
 
                                 @Override
@@ -980,7 +967,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                             mPostAdapter.updatePost(mPost);
                                         }
                                     }
-                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                                 }
                             });
                 }
@@ -988,14 +975,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
             return true;
         } else if (itemId == R.id.action_sort_view_post_detail_fragment) {
             if (mPost != null) {
-                PostCommentSortTypeBottomSheetFragment postCommentSortTypeBottomSheetFragment = PostCommentSortTypeBottomSheetFragment.getNewInstance(sortType);
-                postCommentSortTypeBottomSheetFragment.show(activity.getSupportFragmentManager(), postCommentSortTypeBottomSheetFragment.getTag());
+                SortTypeBottomSheetFragment.show(this, SortTypeBottomSheetFragment.Choice.COMMENTS, sortType);
             }
-            return true;
-        } else if (itemId == R.id.action_view_crosspost_parent_view_post_detail_fragment) {
-            Intent crosspostIntent = new Intent(activity, ViewPostDetailActivity.class);
-            crosspostIntent.putExtra(ViewPostDetailActivity.EXTRA_POST_ID, mPost.getCrosspostParentId());
-            startActivity(crosspostIntent);
             return true;
         } else if (itemId == R.id.action_view_media_alt_text) {
             if (mPost != null && mPost.getAltText() != null) {
@@ -1038,13 +1019,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                     .show();
             return true;
         } else if (itemId == R.id.action_nsfw_view_post_detail_fragment) {
-            if (mPost.isNSFW()) {
-                unmarkNSFW();
-            } else {
-                markNSFW();
-            }
-            return true;
-        } else if (itemId == R.id.action_spoiler_view_post_detail_fragment) {
+            markNsfw(!mPost.isMarkedAsNSFW());
             return true;
         } else if (itemId == R.id.action_block_user_view_post_detail_fragment) {
             if (mPost != null && isSignedIn()) {
@@ -1101,18 +1076,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     private void tryMarkingPostAsRead() {
         if (mMarkPostsAsRead && mPost != null && !mPost.isRead()) {
             mPost.markAsRead();
-            markPostAsRead.markPostAsRead(mPost.getId(), mAccessToken, new MarkPostAsRead.MarkPostAsReadListener() {
-                @Override
-                public void onMarkPostAsReadSuccess() {
-                    InsertReadPost.insertReadPost(mRedditDataRoomDatabase, mExecutor, mAccountName, mPost.getId());
-                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
-                }
-
-                @Override
-                public void onMarkPostAsReadFailed() {
-                    Toast.makeText(activity, R.string.mark_post_as_read_failed, Toast.LENGTH_SHORT).show();
-                }
-            });
+            markPostAsRead.mark(mPost);
+            EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
         }
     }
 
@@ -1201,8 +1166,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
      */
     private boolean showSensitiveWarning() {
         if (mPost != null && mPost.isNSFW()
-                && (mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false)
-                || !mNsfwAndSpoilerSharedPreferences.getBoolean((mAccountName == null ? "" : mAccountName) + SharedPreferencesUtils.NSFW_BASE, false))) {
+                && !SharedPreferencesUtils.isNsfwAllowed(mSharedPreferences, mNsfwAndSpoilerSharedPreferences, mAccountName)) {
             new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
                     .setTitle(R.string.warning)
                     .setMessage(R.string.this_post_contains_sensitive_content)
@@ -1239,7 +1203,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                 mCurrentAccountSharedPreferences, mNsfwAndSpoilerSharedPreferences,
                                 mPostDetailsSharedPreferences, mExoCreator,
                                 post1 -> {
-                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                                     setupMenu();
                                 });
                         mSwipeRefreshLayout.setRefreshing(false);
@@ -1336,53 +1300,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                         if (hasMoreChildren) {
                             fetchMoreComments();
                         }
-
-/*
-                        if (children.size() > 0) {
-                            (mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView).clearOnScrollListeners();
-                            (mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView).addOnScrollListener(new RecyclerView.OnScrollListener() {
-                                @Override
-                                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                                    super.onScrolled(recyclerView, dx, dy);
-                                    if (!mIsSmoothScrolling && !mLockFab) {
-                                        if (!recyclerView.canScrollVertically(1)) {
-                                            activity.hideFab();
-                                        } else {
-                                            if (dy > 0) {
-                                                if (mSwipeUpToHideFab) {
-                                                    activity.showFab();
-                                                } else {
-                                                    activity.hideFab();
-                                                }
-                                            } else {
-                                                if (mSwipeUpToHideFab) {
-                                                    activity.hideFab();
-                                                } else {
-                                                    activity.showFab();
-                                                }
-                                            }
-                                        }
-                                    }
-
-                                    if (!isLoadingMoreChildren && loadMoreChildrenSuccess) {
-                                        int visibleItemCount = (mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView).getLayoutManager().getChildCount();
-                                        int totalItemCount = (mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView).getLayoutManager().getItemCount();
-                                        int firstVisibleItemPosition = ((LinearLayoutManagerBugFixed) (mCommentsRecyclerView == null ? mRecyclerView : mCommentsRecyclerView).getLayoutManager()).findFirstVisibleItemPosition();
-
-                                        if ((visibleItemCount + firstVisibleItemPosition >= totalItemCount) && firstVisibleItemPosition >= 0) {
-                                            fetchMoreComments();
-                                        }
-                                    }
-                                }
-
-                                @Override
-                                public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
-                                    if (newState == RecyclerView.SCROLL_STATE_IDLE) {
-                                        mIsSmoothScrolling = false;
-                                    }
-                                }
-                            });
-                        }*/
                         if (changeRefreshState) {
                             isRefreshing = false;
                         }
@@ -1452,7 +1369,7 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
                                 if (isAdded()) {
                                     mPost = post;
                                     mPostAdapter.updatePost(mPost);
-                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost, postListPosition));
+                                    EventBus.getDefault().post(new PostUpdateEventToPostList(mPost));
                                     setupMenu();
                                     mSwipeRefreshLayout.setRefreshing(false);
 
@@ -1494,78 +1411,29 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
     }
 
-    private void markNSFW() {
-        if (mMenu != null) {
-            mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_unmark_nsfw);
-        }
-
-        Map<String, String> params = new HashMap<>();
-        params.put(APIUtils.ID_KEY, mPost.getFullName());
-        mRetrofit.getRetrofit().create(LemmyAPI.class).postUpdate(new EditPostDTO(mPost.getId(), mPost.getTitle(), mPost.getUrl(), mPost.getSelfText(), true, null, mAccessToken))
-                .enqueue(new Callback<String>() {
+    private void markNsfw(boolean isNsfw) {
+        mRetrofit.getRetrofit().create(LemmyAPI.class)
+                .postUpdate(new EditPostDTO(mPost.getId(), mPost.getTitle(), mPost.getUrl(), mPost.getSelfText(), isNsfw, null, mAccessToken))
+                .enqueue(new Callback<>() {
                     @Override
                     public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                        if (response.isSuccessful()) {
-                            if (mMenu != null) {
-                                mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_unmark_nsfw);
-                            }
-
-                            refresh(true, false);
-                            showMessage(R.string.mark_nsfw_success);
-                        } else {
-                            if (mMenu != null) {
-                                mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_mark_nsfw);
-                            }
-
-                            showMessage(R.string.mark_nsfw_failed);
-                        }
+                        onAnswer(response.isSuccessful());
                     }
 
                     @Override
                     public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                        if (mMenu != null) {
-                            mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_mark_nsfw);
-                        }
-
-                        showMessage(R.string.mark_nsfw_failed);
+                        onAnswer(false);
                     }
-                });
-    }
 
-    private void unmarkNSFW() {
-        if (mMenu != null) {
-            mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_mark_nsfw);
-        }
-
-        Map<String, String> params = new HashMap<>();
-        params.put(APIUtils.ID_KEY, mPost.getFullName());
-        mRetrofit.getRetrofit().create(LemmyAPI.class).postUpdate(new EditPostDTO(mPost.getId(), mPost.getTitle(), mPost.getUrl(), mPost.getSelfText(), false, null, mAccessToken))
-                .enqueue(new Callback<String>() {
-                    @Override
-                    public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                        if (response.isSuccessful()) {
-                            if (mMenu != null) {
-                                mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_mark_nsfw);
-                            }
-
+                    private void onAnswer(boolean isSuccessful) {
+                        if (!isAdded()) {
+                            return;
+                        }
+                        if (isSuccessful) {
                             refresh(true, false);
-                            showMessage(R.string.unmark_nsfw_success);
-                        } else {
-                            if (mMenu != null) {
-                                mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_unmark_nsfw);
-                            }
-
-                            showMessage(R.string.unmark_nsfw_failed);
                         }
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                        if (mMenu != null) {
-                            mMenu.findItem(R.id.action_nsfw_view_post_detail_fragment).setTitle(R.string.action_unmark_nsfw);
-                        }
-
-                        showMessage(R.string.unmark_nsfw_failed);
+                        showMessage(isSuccessful ? isNsfw ? R.string.mark_nsfw_success : R.string.unmark_nsfw_success
+                                : isNsfw ? R.string.mark_nsfw_failed : R.string.unmark_nsfw_failed);
                     }
                 });
     }
@@ -1648,9 +1516,8 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
 
     @Subscribe
     public void onPostUpdateEvent(PostUpdateEventToPostDetailFragment event) {
-        if (mPost.getId() == event.post.getId()) {
-            mPost.setVoteType(event.post.getVoteType());
-            mPost.setSaved(event.post.isSaved());
+        if (mPost != null && mPost.getId() == event.post.getId()) {
+            mPost.update(event.post);
             if (mMenu != null) {
                 if (event.post.isSaved()) {
                     mMenu.findItem(R.id.action_save_view_post_detail_fragment).setIcon(mSavedIcon);
@@ -1668,14 +1535,6 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
     public void onChangeNSFWBlurEvent(ChangeNSFWBlurEvent event) {
         if (mPostAdapter != null) {
             mPostAdapter.setBlurNsfwAndDoNotBlurNsfwInNsfwSubreddits(event.needBlurNSFW, event.doNotBlurNsfwInNsfwSubreddits);
-        }
-        refreshAdapter(mRecyclerView);
-    }
-
-    @Subscribe
-    public void onChangeSpoilerBlurEvent(ChangeSpoilerBlurEvent event) {
-        if (mPostAdapter != null) {
-            mPostAdapter.setBlurSpoiler(event.needBlurSpoiler);
         }
         refreshAdapter(mRecyclerView);
     }
@@ -1720,21 +1579,13 @@ public class ViewPostDetailFragment extends Fragment implements FragmentCommunic
         }
     }
 
-    @Subscribe
-    public void onFlairSelectedEvent(FlairSelectedEvent event) {
-        if (event.viewPostDetailFragmentId == viewPostDetailFragmentId) {
-            changeFlair(event.flair);
-        }
-    }
-
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
         activity = (ViewPostDetailActivity) context;
     }
 
-    @Override
-    public void applyTheme() {
+    private void applyTheme() {
         mSwipeRefreshLayout.setProgressBackgroundColorSchemeColor(mCustomThemeWrapper.getCircularProgressBarBackground());
         mSwipeRefreshLayout.setColorSchemeColors(mCustomThemeWrapper.getColorAccent());
         mFetchPostInfoTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());

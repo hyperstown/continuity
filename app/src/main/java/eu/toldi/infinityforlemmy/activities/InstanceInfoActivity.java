@@ -39,7 +39,6 @@ import eu.toldi.infinityforlemmy.blocks.Blocks;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
-import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
 import eu.toldi.infinityforlemmy.databinding.ActivityInstanceInfoBinding;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
@@ -101,9 +100,7 @@ public class InstanceInfoActivity extends BaseActivity {
         setContentView(binding.getRoot());
         applyEdgeToEdgeInsets(binding.getRoot(), binding.toolbarInstanceInfoActivity, false);
         applyCustomTheme();
-        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SWIPE_RIGHT_TO_GO_BACK, true)) {
-            mSliderPanel = Slidr.attach(this);
-        }
+        enableSwipeRightToGoBack();
 
         domain = getIntent().getStringExtra(EXTRA_DOMAIN);
         setSupportActionBar(binding.toolbarInstanceInfoActivity);

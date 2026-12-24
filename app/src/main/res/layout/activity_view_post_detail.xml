@@ -1,28 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/coordinator_layout_view_post_detail"
+    android:id="@+id/coordinator_layout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:application=".ViewPostDetailActivity">
+    android:layout_height="match_parent">
 
     <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appbar_layout_view_post_detail_activity"
+        android:id="@+id/appbar_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:theme="@style/AppTheme.AppBarOverlay">
 
         <com.google.android.material.appbar.CollapsingToolbarLayout
-            android:id="@+id/collapsing_toolbar_layout_view_post_detail_activity"
+            android:id="@+id/collapsing_toolbar_layout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             app:layout_scrollFlags="scroll|enterAlways"
             app:titleEnabled="false"
-            app:toolbarId="@+id/toolbar_view_post_detail_activity">
+            app:toolbarId="@+id/toolbar">
 
             <androidx.appcompat.widget.Toolbar
-                android:id="@+id/toolbar_view_post_detail_activity"
+                android:id="@+id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="?attr/actionBarSize"
@@ -34,13 +32,13 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/view_pager_2_view_post_detail_activity"
+        android:id="@+id/page_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
     <eu.toldi.infinityforlemmy.customviews.MovableFloatingActionButton
-        android:id="@+id/fab_view_post_detail_activity"
+        android:id="@+id/fab"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
@@ -49,7 +47,9 @@
         app:srcCompat="@drawable/ic_keyboard_arrow_down_24dp" />
 
     <com.google.android.material.card.MaterialCardView
-        android:id="@+id/search_panel_material_card_view_view_post_detail_activity"
+        android:id="@+id/search_panel"
+        android:clickable="true"
+        android:focusable="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
@@ -64,7 +64,7 @@
             android:paddingEnd="8dp">
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/search_text_input_layout_view_post_detail_activity"
+                android:id="@+id/search_text_layout"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -75,7 +75,7 @@
                 style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/search_text_input_edit_text_view_post_detail_activity"
+                    android:id="@+id/search_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="?attr/font_family"
@@ -86,7 +86,7 @@
             </com.google.android.material.textfield.TextInputLayout>
 
             <ImageView
-                android:id="@+id/previous_result_image_view_view_post_detail_activity"
+                android:id="@+id/previous_result"
                 android:contentDescription="@string/content_description_previous_result"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -98,7 +98,7 @@
                 android:focusable="true" />
 
             <ImageView
-                android:id="@+id/next_result_image_view_view_post_detail_activity"
+                android:id="@+id/next_result"
                 android:contentDescription="@string/content_description_next_result"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -110,7 +110,7 @@
                 android:focusable="true" />
 
             <ImageView
-                android:id="@+id/close_search_panel_image_view_view_post_detail_activity"
+                android:id="@+id/close_search_panel"
                 android:contentDescription="@string/content_description_close_search_panel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="false"
-        app:key="save_front_page_scrolled_position"
-        app:title="@string/settings_save_front_page_scrolled_position_title"
-        app:summary="@string/settings_save_front_page_scrolled_position_summary" />
-
     <eu.toldi.infinityforlemmy.customviews.CustomFontListPreference
         app:defaultValue="0"
         app:entries="@array/link_handler"
