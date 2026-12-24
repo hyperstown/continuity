@@ -7,4 +7,11 @@
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
+    <!-- The sheet is also behind the navigation bar. -->
+    <style name="SheetTheme" parent="SheetTheme.Base">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightNavigationBar">@bool/is_day</item>
+        <item name="enableEdgeToEdge">true</item>
+    </style>
+
 </resources>

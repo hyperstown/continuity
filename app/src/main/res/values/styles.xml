@@ -48,6 +48,22 @@
         <item name="android:windowTranslucentStatus">true</item>
     </style>
 
+    <style name="SheetTheme.Base" parent="Theme.Design.Light.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="bottomSheetStyle">@style/Sheet</item>
+    </style>
+
+    <!-- The buttons of the navigation bar are always white here. Android 8.1 and newer have a style of their own. -->
+    <style name="SheetTheme" parent="SheetTheme.Base">
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+
+    <style name="Sheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/sheet_background</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Material3.Corner.Large</item>
+    </style>
+
     <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
         <item name="android:fontFamily">?attr/font_family</item>
     </style>

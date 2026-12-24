@@ -4,7 +4,6 @@
     <dimen name="nav_header_height">176dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
     <dimen name="link_progress_padding">24dp</dimen>
-    <dimen name="roundedBottomSheetCornerRadiusLeftPadding">0dp</dimen>
-    <dimen name="roundedBottomSheetCornerRadiusRightPadding">0dp</dimen>
+    <dimen name="sheet_top">8dp</dimen>
     <dimen name="post_column_margin">4dp</dimen>
 </resources>

@@ -1,7 +1,5 @@
 package eu.toldi.infinityforlemmy.bottomsheetfragments
 
-import android.content.res.Configuration
-import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -23,11 +21,6 @@ abstract class OptionsBottomSheetFragment : LandscapeExpandedRoundedBottomSheetD
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val binding = FragmentOptionsBottomSheetBinding.inflate(inflater, container, false)
-        val isNight = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !isNight) {
-            @Suppress("DEPRECATION")
-            binding.root.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
-        }
         list = binding.options
         addOptions()
         return binding.root
