@@ -290,9 +290,7 @@
     <string name="settings_tab_3_summary">Karta 3</string>
     <string name="settings_tab_title">Název</string>
     <string name="settings_tab_post_type">Typ</string>
-    <string name="settings_tab_community_name">Název subredditu (bez předpony r/)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Uživatelské jméno (bez předpony u/)</string>
     <string name="no_developer_easter_egg">Tady nejsou žádné vývojářské možnosti</string>
     <string name="no_link_available">Nelze získat odkaz</string>
     <string name="discard">Zrušit\?</string>
@@ -659,7 +657,6 @@
     <string name="post_filter_preference_activity_label">Filtr příspěvků</string>
     <string name="search_users_result_activity_label">Uživatelé</string>
     <string name="multireddit_selection_activity_label">Vybrat multireddit</string>
-    <string name="action_save_to_database">Uložit do databáze</string>
     <string name="action_read_all_messages">Přečíst všechny zprávy</string>
     <string name="search_only_communities_hint">Hledat subreddity</string>
     <string name="search_only_users_hint">Hledat uživatele</string>
@@ -689,30 +686,20 @@
     <string name="hide_read_posts">Skrýt přečtené příspěvky</string>
     <string name="filter_posts">Filtrovat příspěvky</string>
     <string name="only_nsfw">Pouze NSFW</string>
-    <string name="only_spoiler">Pouze spoilery</string>
     <string name="title_excludes_strings_hint">Název: vyloučení klíčových slov (slovo1,slovo2)</string>
     <string name="title_excludes_regex_hint">Název: vyloučení regexu</string>
     <string name="exclude_communities_hint">Vyloučit subreddity (např. funny,AskReddit)</string>
     <string name="exclude_users_hint">Vyloučit uživatele (např. Hostilenemy,random)</string>
-    <string name="min_vote_hint">Min. počet hlasů (-1: žádné omezení)</string>
-    <string name="max_vote_hint">Max. počet hlasů (-1: žádné omezení)</string>
-    <string name="min_comments_hint">Min. počet komentářů (-1: žádné omezení)</string>
-    <string name="max_comments_hint">Max. počet komentářů (-1: žádné omezení)</string>
     <string name="post_filter_name_hint">Název filtru příspěvků</string>
     <string name="post_filter_requires_a_name">Jak se jmenuje tento filtr příspěvků\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' již existuje</string>
-    <string name="duplicate_post_filter_dialog_message">Chcete jej přepsat\?</string>
     <string name="home">Domů</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
-    <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Uživatel: %1$s</string>
-    <string name="post_filter_usage_user_all">Uživatel</string>
     <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Multikomunita</string>
     <string name="post_filter_usage_search">Hledat</string>
     <string name="community">Subreddit</string>
     <string name="user">Uživatel</string>
-    <string name="edit_post_filter_name_of_usage_info">Ponechte prázdné pro použití tohoto filtru příspěvků na všechny subreddity / uživatele / multireddity</string>
     <string name="read_all_messages_success">Všechny zprávy úspěšně přečteny</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s byl přidán do multiredditu %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nepodařilo se přidat %1$s do multiredditu %2$s</string>
@@ -766,7 +753,6 @@
     <string name="only_on_cellular_data">Pouze na mobilních datech</string>
     <string name="upvote">Hlas pro</string>
     <string name="downvote">Hlas proti</string>
-    <string name="select">Vybrat</string>
     <string name="exclude_community">Vyloučit tento subreddit</string>
     <string name="exclude_user">Vyloučit tohoto uživatele</string>
     <!-- Fuzzy -->
@@ -981,20 +967,14 @@
     <string name="post_layout_card_3">Rozložení karet 3</string>
     <string name="comment_filter_preference_activity_label">Filtr komentářů</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Použito na: pozadí přečteného příspěvku v plném zobrazení karet</string>
-    <string name="comment_filter_applied_to_all_subreddits">Použito na všechny komunity</string>
     <string name="excludes_strings_hint">Vyjmout klíčová slova (slovo1,slovo2)</string>
     <string name="confirm">Potvrdit</string>
-    <string name="post_filter_usage_embedded_more_count">a %1$d dalších</string>
     <string name="theme_item_filled_card_view_background_color">Barva pozadí plného zobrazení karet</string>
     <string name="customize_comment_filter_activity_label">Přizpůsobit filtr komentářů</string>
     <string name="apply_to">Použít na</string>
-    <string name="duplicate_comment_filter_dialog_title">Filtr „%1$s“ již existuje</string>
-    <string name="click_to_apply_post_filter">Klikněte sem pro použití na některých příspěvcích</string>
     <string name="post_filter_usage_embedded_subreddit_all">Všechny komunity</string>
     <string name="theme_item_filled_card_view_background_color_detail">Použito na: pozadí příspěvku v plném zobrazení karet, některé pole úpravy textu</string>
-    <string name="duplicate_comment_filter_dialog_message">Přepsat ho\?</string>
     <string name="settings_credits_original_app_description">"Infinity vytvořil u/Hostilenemy "</string>
-    <string name="comment_filter_usage_embedded_more_count">a %1$d dalších</string>
     <string name="token_expired_message">"Váš token vypršel. Jelikož Continuity neukládá vaše hesla, budete se muset znovu ručně přihlásit! "</string>
     <string name="token_expired">Token vypršel</string>
     <string name="sort_scaled">Škálované</string>

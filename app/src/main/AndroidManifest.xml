@@ -43,25 +43,6 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity
-            android:name=".activities.CommentFilterUsageListingActivity"
-            android:parentActivityName=".activities.SettingsActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:exported="false" />
-        <activity
-            android:name=".activities.CustomizeCommentFilterActivity"
-            android:label="@string/customize_comment_filter_activity_label"
-            android:parentActivityName=".activities.SettingsActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activities.CommentFilterPreferenceActivity"
-            android:label="@string/comment_filter_preference_activity_label"
-            android:parentActivityName=".activities.SettingsActivity"
-            android:theme="@style/AppTheme.NoActionBar"
-            android:exported="false" />
-
-        <activity
             android:name=".activities.BlockedThingListingActivity"
             android:label="@string/blocks"
             android:parentActivityName=".activities.MainActivity"
@@ -116,17 +97,11 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.PostFilterUsageListingActivity"
+            android:name=".activities.FiltersActivity"
             android:parentActivityName=".activities.SettingsActivity"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.PostFilterPreferenceActivity"
-            android:label="@string/post_filter_preference_activity_label"
-            android:parentActivityName=".activities.SettingsActivity"
-            android:theme="@style/AppTheme.NoActionBar" />
-        <activity
-            android:name=".activities.CustomizePostFilterActivity"
-            android:label="@string/customize_post_filter_activity_label"
+            android:name=".activities.EditFilterActivity"
             android:parentActivityName=".activities.SettingsActivity"
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />

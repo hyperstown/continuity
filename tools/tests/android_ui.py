@@ -178,7 +178,7 @@ class Emulator:
             return None  # A list made while System UI is not responding can be cut off.
 
     def element(self, name, tap=False, resource_id=None, timeout=40):
-        """Waits for a view with this text, description or id, and taps it if wanted."""
+        """Waits for a view with this text, description or id, taps it if wanted, and returns it."""
         deadline = time.monotonic() + timeout
         nodes, place = [], None
         while time.monotonic() < deadline:
@@ -194,10 +194,10 @@ class Emulator:
                     time.sleep(0.5)
                 continue
             if not tap:
-                return
+                return node
             if node.get("bounds") == place:
                 self.tap(node)
-                return
+                return node
             # A sheet that is still sliding in would take the tap for the start of a drag.
             place = node.get("bounds")
             time.sleep(0.1)

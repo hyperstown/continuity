@@ -47,6 +47,7 @@ import eu.toldi.infinityforlemmy.customviews.SwipeActions
 import eu.toldi.infinityforlemmy.databinding.FragmentPostPageBinding
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent
+import eu.toldi.infinityforlemmy.filter.PostFilter
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.PostFeed
@@ -55,7 +56,6 @@ import eu.toldi.infinityforlemmy.post.PostSettings
 import eu.toldi.infinityforlemmy.post.VideoLookup
 import eu.toldi.infinityforlemmy.post.row.PostRows
 import eu.toldi.infinityforlemmy.post.row.PostScreenAdapter
-import eu.toldi.infinityforlemmy.postfilter.PostFilter
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
 import eu.toldi.infinityforlemmy.videoautoplay.CacheManager
@@ -495,7 +495,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
 
         override fun showOnly(type: Int) = openCommunity(PostFilter().apply { allowOnlyType(type) })
 
-        override fun showOnlyNsfw() = openCommunity(PostFilter().apply { onlyNSFW = true })
+        override fun showOnlyNsfw() = openCommunity(PostFilter().apply { onlyNsfw = true })
 
         private fun openCommunity(filter: PostFilter) {
             val community = model.post.value!!.subredditNamePrefixed

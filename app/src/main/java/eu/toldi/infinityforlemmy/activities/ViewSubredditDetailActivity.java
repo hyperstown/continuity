@@ -30,6 +30,7 @@ import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.community.CommunityStatistics;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewSubredditDetailBinding;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.ListPage;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.fragments.SidebarFragment;
@@ -292,8 +293,9 @@ public class ViewSubredditDetailActivity extends HeaderFeedActivity {
         } else if (itemId == R.id.add_community_to_group) {
             pickGroup.launch(new Intent(this, GroupSelectionActivity.class));
         } else if (itemId == R.id.action_add_to_post_filter) {
-            startActivity(new Intent(this, PostFilterPreferenceActivity.class)
-                    .putExtra(PostFilterPreferenceActivity.EXTRA_SUBREDDIT_NAME, LemmyUtils.splitFullName(fullName)[0]));
+            PostFilter additions = new PostFilter();
+            additions.excludedCommunities = fullName;
+            startActivity(FiltersActivity.add(this, additions));
         } else if (itemId == R.id.action_add_to_home_screen) {
             ShortcutManager.requestPinShortcut(this, fullName, icon != null ? icon
                     : BitmapFactory.decodeResource(getResources(), R.drawable.subreddit_default_icon));

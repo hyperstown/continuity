@@ -18,9 +18,10 @@ import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.filter.FilterPlace;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.groups.CommunityGroup;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import retrofit2.Retrofit;
@@ -71,9 +72,14 @@ public final class FeedLoaders {
         options.nsfw = SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account);
         options.leaveOutRead = feed.leavesOutReadPosts(history, account == null ? "" : account);
         options.hiddenPosts = HidePost.getHiddenIds(settings, account, instance);
-        List<PostFilter> filters = new ArrayList<>(database.postFilterDao().getValidPostFilters(feed.filterUsage(), feed.filterName()));
+        List<PostFilter> filters = new ArrayList<>();
         if (filter != null) {
             filters.add(filter);
+        }
+        for (PostFilter saved : database.filterDao().getPostFilters()) {
+            if (FilterPlace.isFor(saved.places, feed)) {
+                filters.add(saved);
+            }
         }
         options.filters = filters;
         return options;

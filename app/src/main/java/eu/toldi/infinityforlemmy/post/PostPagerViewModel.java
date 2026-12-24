@@ -17,7 +17,7 @@ import java.util.Set;
 
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 
 /** The posts that the user goes through by swiping on the post screen. It starts with those of a list and loads the next ones. */
 public final class PostPagerViewModel extends ViewModel {

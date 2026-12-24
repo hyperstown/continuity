@@ -39,6 +39,7 @@ import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewUserDetailBinding;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
@@ -262,8 +263,9 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         } else if (itemId == R.id.edit_user_tag) {
             editUserTag();
         } else if (itemId == R.id.action_add_to_post_filter) {
-            startActivity(new Intent(this, PostFilterPreferenceActivity.class)
-                    .putExtra(PostFilterPreferenceActivity.EXTRA_USER_NAME, LemmyUtils.splitFullName(fullName)[0]));
+            PostFilter additions = new PostFilter();
+            additions.excludedPeople = fullName;
+            startActivity(FiltersActivity.add(this, additions));
         } else if (itemId == R.id.action_share) {
             share("/u/" + fullName);
         } else if (itemId == R.id.open_original_profile) {

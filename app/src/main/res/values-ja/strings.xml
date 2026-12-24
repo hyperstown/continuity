@@ -318,9 +318,7 @@
     <string name="settings_tab_3_summary">タブ3</string>
     <string name="settings_tab_title">タブ名</string>
     <string name="settings_tab_post_type">表示内容</string>
-    <string name="settings_tab_community_name">Subreddit名 (「r/」は不要)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">ユーザー名 (「u/」は不要)</string>
     <string name="no_developer_easter_egg">開発者オプションはありません</string>
     <string name="no_link_available">リンクを取得できませんでした</string>
     <string name="discard">キャンセルしますか？</string>
@@ -708,7 +706,6 @@
     <string name="post_filter_preference_activity_label">投稿フィルター</string>
     <string name="search_users_result_activity_label">ユーザー</string>
     <string name="multireddit_selection_activity_label">Multiredditを選択</string>
-    <string name="action_save_to_database">データベースに保存</string>
     <string name="action_read_all_messages">全てのメッセージを既読にする</string>
     <string name="search_only_communities_hint">Subredditを検索</string>
     <string name="search_only_users_hint">ユーザーを検索</string>
@@ -726,21 +723,14 @@
     <string name="hide_read_posts">既読の投稿を非表示にする</string>
     <string name="filter_posts">投稿をフィルタリング</string>
     <string name="only_nsfw">NSFWのみ</string>
-    <string name="only_spoiler">ネタバレのみ</string>
     <string name="title_excludes_strings_hint">タイトル: 除外するキーワード (key1,key2)</string>
     <string name="title_excludes_regex_hint">タイトル: 除外する正規表現</string>
     <string name="exclude_communities_hint">除外するSubreddit (例: funny,AskReddit)</string>
     <string name="exclude_users_hint">除外するユーザー（例: Hostilenemy,random)</string>
-    <string name="min_comments_hint">最小のコメント数 (-1: 制限なし)</string>
-    <string name="max_comments_hint">最大のコメント数 (-1: 制限なし)</string>
     <string name="duplicate_post_filter_dialog_title">「%1$s 」は既に存在します</string>
-    <string name="duplicate_post_filter_dialog_message">上書きしますか？</string>
     <string name="home">ホーム</string>
-    <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">ユーザー: %1$s</string>
-    <string name="post_filter_usage_user_all">ユーザー</string>
     <string name="user">ユーザー</string>
-    <string name="edit_post_filter_name_of_usage_info">この投稿フィルターを全てのSubreddit / ユーザー / Multiredditに適用するには空のままにしてください</string>
     <string name="read_all_messages_success">全てのメッセージを正常に既読にしました</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s は Multireddit「%2$s」に追加されました</string>
     <string name="add_community_or_user_to_multireddit_failed">%1$s を Multireddit「%2$s」に追加できません</string>

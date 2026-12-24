@@ -11,8 +11,8 @@ import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase
 import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.activities.BaseActivity
-import eu.toldi.infinityforlemmy.activities.CommentFilterPreferenceActivity
 import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity
+import eu.toldi.infinityforlemmy.activities.FiltersActivity
 import eu.toldi.infinityforlemmy.activities.ModerationActivity
 import eu.toldi.infinityforlemmy.apis.ApiCall
 import eu.toldi.infinityforlemmy.apis.ChangeReport
@@ -28,13 +28,14 @@ import eu.toldi.infinityforlemmy.dto.DeleteCommentDTO
 import eu.toldi.infinityforlemmy.dto.ReportCommentDTO
 import eu.toldi.infinityforlemmy.dto.SaveCommentDTO
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent
+import eu.toldi.infinityforlemmy.filter.CommentFilter
 import eu.toldi.infinityforlemmy.user.UserTags
 import eu.toldi.infinityforlemmy.user.UserVoteHistory
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import org.greenrobot.eventbus.EventBus
-import retrofit2.Call
 import javax.inject.Inject
 import javax.inject.Named
+import org.greenrobot.eventbus.EventBus
+import retrofit2.Call
 
 /**
  * What the user can do with a comment, as the account that is signed in. A change shows at once on every screen, see
@@ -195,8 +196,8 @@ class CommentActions(private val activity: BaseActivity) {
         CopyTextBottomSheetFragment.show(activity.supportFragmentManager, comment.text, comment.text)
 
     /** Lets the user leave out everything that the author writes. */
-    fun addToFilter(comment: Comment) = activity.startActivity(Intent(activity, CommentFilterPreferenceActivity::class.java)
-        .putExtra(CommentFilterPreferenceActivity.EXTRA_EXCLUDE_USER, comment.author.qualifiedName))
+    fun addToFilter(comment: Comment) =
+        activity.startActivity(FiltersActivity.add(activity, CommentFilter().apply { excludedPeople = comment.author.qualifiedName }))
 
     fun moderate(comment: Comment) = activity.startActivity(ModerationActivity.forContent(activity, "comment", comment.id, comment.link))
 

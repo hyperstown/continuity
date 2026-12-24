@@ -28,7 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import okhttp3.HttpUrl;
 import okhttp3.Interceptor;
 import okhttp3.MediaType;
@@ -288,13 +288,30 @@ public class FeedLoaderTest {
         }
         instance.add(301, "tea", 301, 1).getJSONObject("post").put("name", "Another");
         PostFilter filter = new PostFilter();
-        filter.postTitleExcludesStrings = "post";
+        filter.excludedWords = "post";
         FeedLoader loader = loader(PostFeed.home(PostFeed.ALL), SortType.Type.NEW, options -> options.filters = Collections.singletonList(filter));
         assertThrows(FilteredOut.class, () -> loader.load(0));
         int requests = instance.asked.size();
         assertEquals(8, requests);
         assertEquals(numbers(301, 301), readAll(loader));
         assertTrue(instance.asked.get(requests).contains("page_cursor=200"));
+    }
+
+    @Test
+    public void filtersThatChangedApplyFromTheNextPageOn() throws Exception {
+        for (int id = 1; id <= 60; id++) {
+            instance.add(id, "tea", id, 1).getJSONObject("post").put("name", id == 10 || id == 40 ? "Another" : "Post");
+        }
+        List<PostFilter> saved = new ArrayList<>();
+        FeedLoader loader = loader(PostFeed.home(PostFeed.ALL), SortType.Type.NEW, options -> options.filters = new ArrayList<>(saved));
+        assertEquals(numbers(1, 25), ids(loader.load(0)));
+        PostFilter filter = new PostFilter();
+        filter.excludedWords = "another";
+        saved.add(filter);
+        loader.readFiltersAgain();
+        List<Integer> expected = numbers(1, 60);
+        expected.remove(Integer.valueOf(40));
+        assertEquals("What was handed out stays", expected, readAll(loader));
     }
 
     @Test

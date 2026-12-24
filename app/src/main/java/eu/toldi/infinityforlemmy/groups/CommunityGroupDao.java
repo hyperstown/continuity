@@ -9,8 +9,6 @@ import androidx.room.Upsert;
 
 import java.util.List;
 
-import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
-
 @Dao
 public abstract class CommunityGroupDao {
     @Upsert
@@ -26,11 +24,11 @@ public abstract class CommunityGroupDao {
     abstract void remove(String owner, String id);
 
     /** Two accounts can have groups with the same id, if they are from an older version. */
-    @Query("DELETE FROM post_filter_usage WHERE usage = " + PostFilterUsage.MULTIREDDIT_TYPE
-            + " AND name_of_usage = :id AND name_of_usage NOT IN (SELECT id FROM community_groups)")
+    @Query("UPDATE post_filters SET places = trim(replace(char(10) || places || char(10), char(10) || 'group:' || :id || char(10), char(10)), "
+            + "char(10)) WHERE NOT EXISTS (SELECT 1 FROM community_groups WHERE id = :id)")
     abstract void forgetFilters(String id);
 
-    /** Deletes the group, and for which post filters it was chosen. */
+    /** Deletes the group. Filters do not apply to it any longer. */
     @Transaction
     public void delete(String owner, String id) {
         remove(owner, id);
@@ -66,4 +64,8 @@ public abstract class CommunityGroupDao {
     /** The groups of all accounts. */
     @Query("SELECT * FROM community_groups")
     public abstract List<CommunityGroup> getAll();
+
+    /** The groups of all accounts. */
+    @Query("SELECT * FROM community_groups")
+    public abstract LiveData<List<CommunityGroup>> observeAll();
 }

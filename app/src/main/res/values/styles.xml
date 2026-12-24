@@ -79,7 +79,7 @@
     </style>
 
     <style name="MaterialAlertDialogPositiveButtonStyle" parent="Widget.Material3.Button.TextButton.Dialog">
-        <item name="android:textColor">@color/colorAccent</item>
+        <item name="android:textColor">@color/dialog_confirm</item>
     </style>
 
     <style name="MaterialAlertDialogNegativeButtonStyle" parent="Widget.Material3.Button.TextButton.Dialog">
@@ -574,6 +574,14 @@
         <item name="android:minHeight">48dp</item>
         <item name="android:textSize">?attr/font_16</item>
         <item name="android:fontFamily">?attr/font_family</item>
+    </style>
+    <style name="FilterField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingBottom">8dp</item>
     </style>
     <style name="AccountSettingsSwitch">
         <item name="android:layout_width">match_parent</item>

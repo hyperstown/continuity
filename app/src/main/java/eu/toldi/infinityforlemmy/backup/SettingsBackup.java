@@ -36,13 +36,13 @@ import java.util.Map;
 import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.account.Account;
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
 import eu.toldi.infinityforlemmy.composer.Drafts;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
+import eu.toldi.infinityforlemmy.filter.CommentFilter;
+import eu.toldi.infinityforlemmy.filter.Filter;
+import eu.toldi.infinityforlemmy.filter.FilterBackup;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.groups.CommunityGroup;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
-import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
@@ -64,9 +64,10 @@ public final class SettingsBackup {
     private static final String OLD_GROUPS = "anonymous_multireddits.json";
     private static final String THEMES = "custom_themes.json";
     private static final String POST_FILTERS = "post_filters.json";
-    private static final String POST_FILTER_USAGE = "post_filter_usage.json";
     private static final String COMMENT_FILTERS = "comment_filters.json";
-    private static final String COMMENT_FILTER_USAGE = "comment_filter_usage.json";
+    /** Where the filters applied, in files of older versions. */
+    private static final String OLD_POST_FILTER_PLACES = "post_filter_usage.json";
+    private static final String OLD_COMMENT_FILTER_PLACES = "comment_filter_usage.json";
 
     private interface Step {
         void run() throws IOException, JSONException;
@@ -124,10 +125,8 @@ public final class SettingsBackup {
             }
             write(tables, GROUPS, groups.toString());
             write(tables, THEMES, gson.toJson(database.customThemeDao().getAllCustomThemesList()));
-            write(tables, POST_FILTERS, gson.toJson(database.postFilterDao().getAllPostFilters()));
-            write(tables, POST_FILTER_USAGE, gson.toJson(database.postFilterUsageDao().getAllPostFilterUsageForBackup()));
-            write(tables, COMMENT_FILTERS, gson.toJson(database.commentFilterDao().getAllCommentFilters()));
-            write(tables, COMMENT_FILTER_USAGE, gson.toJson(database.commentFilterUsageDao().getAllCommentFilterUsageForBackup()));
+            write(tables, POST_FILTERS, gson.toJson(database.filterDao().getPostFilters()));
+            write(tables, COMMENT_FILTERS, gson.toJson(database.filterDao().getCommentFilters()));
 
             String name = "Continuity_Settings_Backup_v" + BuildConfig.VERSION_NAME + "-" + BuildConfig.VERSION_CODE + "-"
                     + new SimpleDateFormat("yyyyMMdd-HHmmss", Locale.ROOT).format(new Date()) + ".zip";
@@ -209,11 +208,8 @@ public final class SettingsBackup {
         restored &= restore(tables, SUBSCRIPTIONS, SubscribedSubredditData[].class, database.subscribedSubredditDao()::insertAll);
         restored &= restoreGroups(new File(tables, GROUPS)) && restoreGroups(new File(tables, OLD_GROUPS));
         restored &= restore(tables, THEMES, CustomTheme[].class, database.customThemeDao()::insertAll);
-        // What a filter is used for depends on the filter.
-        restored &= restore(tables, POST_FILTERS, PostFilter[].class, database.postFilterDao()::insertAll)
-                && restore(tables, POST_FILTER_USAGE, PostFilterUsage[].class, database.postFilterUsageDao()::insertAll);
-        restored &= restore(tables, COMMENT_FILTERS, CommentFilter[].class, database.commentFilterDao()::insertAll)
-                && restore(tables, COMMENT_FILTER_USAGE, CommentFilterUsage[].class, database.commentFilterUsageDao()::insertAll);
+        restored &= restoreFilters(tables, POST_FILTERS, OLD_POST_FILTER_PLACES, PostFilter.class, database.filterDao()::savePostFilters);
+        restored &= restoreFilters(tables, COMMENT_FILTERS, OLD_COMMENT_FILTER_PLACES, CommentFilter.class, database.filterDao()::saveCommentFilters);
         return restored;
     }
 
@@ -224,6 +220,12 @@ public final class SettingsBackup {
     private <T> boolean restore(File folder, String name, Class<T[]> rows, Insert<T> insert) {
         File file = new File(folder, name);
         return !file.exists() || succeeds(() -> insert.run(Arrays.asList(gson.fromJson(read(file), rows))));
+    }
+
+    private <T extends Filter> boolean restoreFilters(File folder, String name, String oldPlaces, Class<T> type, Insert<T> insert) {
+        File file = new File(folder, name);
+        File places = new File(folder, oldPlaces);
+        return !file.exists() || succeeds(() -> insert.run(FilterBackup.read(read(file), places.exists() ? read(places) : null, type)));
     }
 
     private boolean restoreGroups(File file) {

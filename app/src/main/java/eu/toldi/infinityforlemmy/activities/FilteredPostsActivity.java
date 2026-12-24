@@ -17,10 +17,11 @@ import java.util.List;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.databinding.ActivityFeedBinding;
+import eu.toldi.infinityforlemmy.filter.FilterPlace;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.navigation.FeedAction;
 import eu.toldi.infinityforlemmy.post.PostFeed;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 /** The posts of a feed that match a filter. The user can change it here without saving it. */
@@ -35,7 +36,7 @@ public class FilteredPostsActivity extends FeedActivity {
     private final ActivityResultLauncher<Intent> changeFilter = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(), result -> {
                 PostFilter filter = result.getData() == null ? null
-                        : result.getData().getParcelableExtra(CustomizePostFilterActivity.RETURN_EXTRA_POST_FILTER);
+                        : (PostFilter) result.getData().getSerializableExtra(EditFilterActivity.EXTRA_FILTER);
                 PostFragment posts = (PostFragment) getPage();
                 if (filter != null && posts != null) {
                     posts.changePostFilter(filter);
@@ -54,7 +55,7 @@ public class FilteredPostsActivity extends FeedActivity {
         showScreen(ActivityFeedBinding.inflate(getLayoutInflater()).getRoot());
 
         feed = getIntent().getParcelableExtra(EXTRA_FEED);
-        PostFilter filter = getIntent().getParcelableExtra(EXTRA_FILTER);
+        PostFilter filter = (PostFilter) getIntent().getSerializableExtra(EXTRA_FILTER);
         showName();
         showPages(position -> PostFragment.newInstance(feed, filter), R.string.posts);
     }
@@ -111,8 +112,10 @@ public class FilteredPostsActivity extends FeedActivity {
         }
         PostFragment posts = (PostFragment) getPage();
         if (posts != null) {
-            changeFilter.launch(new Intent(this, CustomizePostFilterActivity.class)
-                    .putExtra(CustomizePostFilterActivity.EXTRA_POST_FILTER, posts.getPostFilter()));
+            PostFilter filter = PostFilter.copyOf(posts.getPostFilter());
+            // If the user decides to save it, it is for this feed at first.
+            filter.places = FilterPlace.write(Collections.singletonList(FilterPlace.of(feed)));
+            changeFilter.launch(EditFilterActivity.conditions(this, filter));
         }
     }
 

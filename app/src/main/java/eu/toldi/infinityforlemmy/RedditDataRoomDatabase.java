@@ -15,18 +15,13 @@ import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.account.AccountDao;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.blocks.BlockDao;
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilter;
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilterDao;
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsage;
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilterUsageDao;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeDao;
+import eu.toldi.infinityforlemmy.filter.CommentFilter;
+import eu.toldi.infinityforlemmy.filter.FilterDao;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.groups.CommunityGroup;
 import eu.toldi.infinityforlemmy.groups.CommunityGroupDao;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
-import eu.toldi.infinityforlemmy.postfilter.PostFilterDao;
-import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
-import eu.toldi.infinityforlemmy.postfilter.PostFilterUsageDao;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQuery;
 import eu.toldi.infinityforlemmy.recentsearchquery.RecentSearchQueryDao;
 import eu.toldi.infinityforlemmy.subreddit.SubredditDao;
@@ -38,7 +33,7 @@ import eu.toldi.infinityforlemmy.user.UserData;
 
 @Database(entities = {Account.class, SubredditData.class, SubscribedSubredditData.class, UserData.class,
         CommunityGroup.class, CustomTheme.class, RecentSearchQuery.class,
-        PostFilter.class, PostFilterUsage.class, Block.class, CommentFilter.class, CommentFilterUsage.class}, version = 31)
+        PostFilter.class, CommentFilter.class, Block.class}, version = 31)
 public abstract class RedditDataRoomDatabase extends RoomDatabase {
 
     public static RedditDataRoomDatabase create(final Context context) {
@@ -71,13 +66,7 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
 
     public abstract RecentSearchQueryDao recentSearchQueryDao();
 
-    public abstract PostFilterDao postFilterDao();
-
-    public abstract PostFilterUsageDao postFilterUsageDao();
-
-    public abstract CommentFilterDao commentFilterDao();
-
-    public abstract CommentFilterUsageDao commentFilterUsageDao();
+    public abstract FilterDao filterDao();
 
     private static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
@@ -474,6 +463,7 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
                     + "FROM multi_reddits");
             database.execSQL("DROP TABLE anonymous_multireddit_subreddits");
             database.execSQL("DROP TABLE multi_reddits");
+            moveFilters(database);
         }
 
         private void moveBlocks(SupportSQLiteDatabase database, String table, String kind, String name, String fullName, String icon) {
@@ -481,6 +471,40 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
             database.execSQL("INSERT INTO blocks SELECT account_name, " + kind + ", id, " + name + ", " + fullName + ", " + icon
                     + " FROM " + table + " WHERE " + fullName + " IS NOT NULL AND account_name IN (SELECT username FROM accounts)");
             database.execSQL("DROP TABLE " + table);
+        }
+
+        /** Every filter keeps the places where it applies in one column now, and a limit that is not set is null. */
+        private void moveFilters(SupportSQLiteDatabase database) {
+            String common = "name TEXT NOT NULL, places TEXT NOT NULL, excluded_words TEXT NOT NULL, excluded_people TEXT NOT NULL, "
+                    + "min_score INTEGER, max_score INTEGER, ";
+            String limits = "CASE WHEN min_vote >= 0 THEN min_vote END, CASE WHEN max_vote >= 0 THEN max_vote END";
+            database.execSQL("CREATE TABLE post_filters (" + common + "excluded_types TEXT NOT NULL, excluded_communities TEXT NOT NULL, "
+                    + "excluded_websites TEXT NOT NULL, excluded_pattern TEXT NOT NULL, required_words TEXT NOT NULL, "
+                    + "required_websites TEXT NOT NULL, required_pattern TEXT NOT NULL, only_nsfw INTEGER NOT NULL, "
+                    + "min_comments INTEGER, max_comments INTEGER, PRIMARY KEY(name))");
+            // Without a place, a filter for posts applied nowhere, and one for comments everywhere.
+            database.execSQL("INSERT INTO post_filters SELECT name, COALESCE((SELECT group_concat("
+                    + "CASE usage WHEN 1 THEN 'home' WHEN 2 THEN 'community' WHEN 3 THEN 'person' WHEN 4 THEN 'group' ELSE 'search' END "
+                    + "|| CASE WHEN usage IN (1, 5) OR name_of_usage = '--' THEN '' WHEN usage = 4 THEN ':' || COALESCE("
+                    + "(SELECT id FROM community_groups WHERE community_groups.name = name_of_usage COLLATE NOCASE), name_of_usage) "
+                    + "ELSE ':' || name_of_usage END, char(10)) "
+                    + "FROM post_filter_usage places WHERE places.name = post_filter.name), ''), "
+                    + "COALESCE(post_title_excludes_strings, ''), COALESCE(exclude_users, ''), " + limits + ", "
+                    + "trim(CASE contain_text_type WHEN 0 THEN 'TEXT,' ELSE '' END || CASE contain_link_type WHEN 0 THEN 'LINK,' ELSE '' END "
+                    + "|| CASE contain_image_type WHEN 0 THEN 'IMAGE,' ELSE '' END || CASE contain_gif_type WHEN 0 THEN 'GIF,' ELSE '' END "
+                    + "|| CASE contain_video_type WHEN 0 THEN 'VIDEO,' ELSE '' END "
+                    + "|| CASE contain_gallery_type WHEN 0 THEN 'GALLERY,' ELSE '' END, ','), "
+                    + "COALESCE(exclude_subreddits, ''), COALESCE(exclude_domains, ''), COALESCE(post_title_excludes_regex, ''), "
+                    + "COALESCE(post_title_contains_strings, ''), COALESCE(contain_domains, ''), COALESCE(post_title_contains_regex, ''), "
+                    + "only_nsfw, CASE WHEN min_comments >= 0 THEN min_comments END, CASE WHEN max_comments >= 0 THEN max_comments END "
+                    + "FROM post_filter");
+            database.execSQL("CREATE TABLE comment_filters (" + common + "PRIMARY KEY(name))");
+            database.execSQL("INSERT INTO comment_filters SELECT name, COALESCE((SELECT group_concat('community:' || name_of_usage, char(10)) "
+                    + "FROM comment_filter_usage places WHERE places.name = comment_filter.name), 'everywhere'), "
+                    + "COALESCE(exclude_strings, ''), COALESCE(exclude_users, ''), " + limits + " FROM comment_filter");
+            for (String table : new String[]{"post_filter_usage", "post_filter", "comment_filter_usage", "comment_filter"}) {
+                database.execSQL("DROP TABLE " + table);
+            }
         }
     };
 }

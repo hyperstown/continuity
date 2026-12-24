@@ -295,9 +295,7 @@
     <string name="settings_tab_3_summary">Вкладка 3</string>
     <string name="settings_tab_title">Название</string>
     <string name="settings_tab_post_type">Тип</string>
-    <string name="settings_tab_community_name">Название сообщества (без префикса @)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Имя пользователя (без префикса u/)</string>
     <string name="no_developer_easter_egg">Здесь нет настроек для разработчика</string>
     <string name="no_link_available">Не могу получить ссылку</string>
     <string name="discard">Удалить\?</string>
@@ -665,7 +663,6 @@
     <string name="post_filter_preference_activity_label">Фильтр постов</string>
     <string name="search_users_result_activity_label">Пользователи</string>
     <string name="multireddit_selection_activity_label">Выберите мультисообщество</string>
-    <string name="action_save_to_database">Сохранить в базе данных</string>
     <string name="action_read_all_messages">Прочитать все сообщения</string>
     <string name="search_only_communities_hint">Искать сообщества</string>
     <string name="search_only_users_hint">Искать пользователя</string>
@@ -695,30 +692,20 @@
     <string name="hide_read_posts">Скрыть прочтённые посты</string>
     <string name="filter_posts">Фильтр постов</string>
     <string name="only_nsfw">Только NSFW</string>
-    <string name="only_spoiler">Только спойлер</string>
     <string name="title_excludes_strings_hint">Заголовок: исключая ключевые слова (key1,key2)</string>
     <string name="title_excludes_regex_hint">Заголовок: исключая регулярное выражение</string>
     <string name="exclude_communities_hint">Исключить сообщества (например: memes,AskLemmy)</string>
     <string name="exclude_users_hint">Исключить пользователей (например: Hostilenemy,random)</string>
-    <string name="min_vote_hint">Минимум голосов (-1: без ограничений)</string>
-    <string name="max_vote_hint">Максимум голосов (-1: без ограничений)</string>
-    <string name="min_comments_hint">Минимум комментариев (-1: без ограничений)</string>
-    <string name="max_comments_hint">Максимум комментариев (-1: без ограничений)</string>
     <string name="post_filter_name_hint">Название фильтра постов</string>
     <string name="post_filter_requires_a_name">Как называется этот фильтр постов\?</string>
     <string name="duplicate_post_filter_dialog_title">«%1$s» уже существует</string>
-    <string name="duplicate_post_filter_dialog_message">Перезаписать его\?</string>
     <string name="home">Домашняя</string>
     <string name="post_filter_usage_community">Сообщество: %1$s</string>
-    <string name="post_filter_usage_community_all">Сообщество</string>
     <string name="post_filter_usage_user">Пользователь: %1$s</string>
-    <string name="post_filter_usage_user_all">Пользователь</string>
     <string name="post_filter_usage_multireddit">Мультисообщество: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Мультисообщество</string>
     <string name="post_filter_usage_search">Поиск</string>
     <string name="community">Сообщество</string>
     <string name="user">Пользователь</string>
-    <string name="edit_post_filter_name_of_usage_info">Оставьте пустым, чтобы применить этот фильтр постов ко всем сабреддитам / пользователям / мультиреддитам</string>
     <string name="read_all_messages_success">Все сообщения успешно прочтены</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s добавлен в мультисообщество %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Невозможно добавить %1$s в мультисообщество %2$s</string>
@@ -772,7 +759,6 @@
     <string name="only_on_cellular_data">Только через мобильные данные</string>
     <string name="upvote">Голос+</string>
     <string name="downvote">Голос-</string>
-    <string name="select">Выбрать</string>
     <string name="exclude_community">Исключить это сообщество</string>
     <string name="exclude_user">Исключить этого пользователя</string>
     <!-- Fuzzy -->
@@ -974,8 +960,6 @@
     <string name="comment_count_detail">%1$,d комментариев</string>
     <string name="settings_credits_new_icon">Новая иконка (Космический Lemmy)</string>
     <string name="settings_credits_new_icon_summary">от David Gerla</string>
-    <string name="duplicate_comment_filter_dialog_message">Перезаписать его\?</string>
-    <string name="comment_filter_usage_embedded_more_count">и ещё %1$d</string>
     <string name="comment_filter_preference_activity_label">Фильтр комментариев</string>
     <string name="action_add_to_home_screen">Добавить на главный экран</string>
     <string name="confirm">Подтвердить</string>
@@ -985,13 +969,9 @@
     <string name="settings_comment_filter_title">Фильтр комментариев</string>
     <string name="comment_filter_requires_a_name">Как назвать этот фильтр\?</string>
     <string name="post_layout_card_3">Разметка карты 3</string>
-    <string name="duplicate_comment_filter_dialog_title">«%1$s» уже существует</string>
     <string name="settings_credits_original_app_description">"Infinity - разработка u/Hostilenemy "</string>
     <string name="customize_comment_filter_activity_label">Настроить фильтр комментариев</string>
     <string name="post_filter_usage_embedded_multireddit_all">Всем мультисообществам</string>
-    <string name="click_to_apply_post_filter">Коснитесь здесь, чтобы применить к каким-нибудь лентам</string>
-    <string name="post_filter_usage_embedded_more_count">и ещё %1$d</string>
-    <string name="comment_filter_applied_to_all_subreddits">Применяется ко всем сообществам</string>
     <string name="comment_filter_name_hint">Название фильтра комментариев</string>
     <string name="excludes_strings_hint">Исключить ключевые слова (слово1,слово2)</string>
     <string name="apply_to">Применять ко</string>

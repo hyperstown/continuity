@@ -312,9 +312,7 @@ Behavior -->
     <string name="settings_tab_3_summary">टैब 3</string>
     <string name="settings_tab_title">शीर्षक</string>
     <string name="settings_tab_post_type">प्रकार</string>
-    <string name="settings_tab_community_name">समुदाय का नाम (बिना @इंस्टेंस टैग के)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">यूजर का नाम (u/ उपसर्ग के बिना)</string>
     <string name="no_developer_easter_egg">यहां डिवेलपर के लिए कोई विकल्प नहीं है</string>
     <string name="no_link_available">लिंक प्रात नहीं किया जा सका</string>
     <string name="discard">खारिज करे\?</string>
@@ -694,7 +692,6 @@ Behavior -->
     <string name="post_filter_preference_activity_label">पोस्ट फ़िल्टर</string>
     <string name="search_users_result_activity_label">उपयोगकर्ताओं</string>
     <string name="multireddit_selection_activity_label">मल्टीरेड्डिट चुनें</string>
-    <string name="action_save_to_database">डेटाबेस में सहेजें</string>
     <string name="action_read_all_messages">सभी संदेश पढ़ें</string>
     <string name="search_only_communities_hint">सबरेडिट खोजें</string>
     <string name="search_only_users_hint">उपयोगकर्ता खोजें</string>
@@ -730,13 +727,11 @@ Behavior -->
     <string name="exclude_users_hint">"उपयोगकर्ताओं को शामिल न करें (e.g. Hostilenemy,random)"</string>
     <string name="filter_posts">"पोस्ट को छानें"</string>
     <string name="hide_read_posts">"पढ़े हुए पोस्ट ना दिखाएं"</string>
-    <string name="only_spoiler">"केवल Spoiler"</string>
     <string name="open_link">"लिंक खोलें"</string>
     <string name="post_filter_name_hint">"Post filter का नाम"</string>
     <string name="post_filter_requires_a_name">"इस post filter का नाम क्या है?"</string>
     <string name="post_filter_usage_search">"खोजें"</string>
     <string name="post_filter_usage_user">"User: %1$s"</string>
-    <string name="post_filter_usage_user_all">"User"</string>
     <string name="read_all_messages_success">"सभी messages सफलतापूर्वक पढ लिए"</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">"स्क्रोल करते ही पोस्ट को पढ़ा हुआ मार्क करें"</string>
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">"केवल वीडियो और जिफ़ पोस्ट में वीडियो अक्षम करें"</string>

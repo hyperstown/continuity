@@ -28,13 +28,15 @@ import eu.toldi.infinityforlemmy.comment.DiscussionLine
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Loading
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Mark
 import eu.toldi.infinityforlemmy.comment.PostVisits
-import eu.toldi.infinityforlemmy.commentfilter.CommentFilter
-import eu.toldi.infinityforlemmy.commentfilter.FetchCommentFilter
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent
 import eu.toldi.infinityforlemmy.events.ChangeInboxCountEvent
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent
 import eu.toldi.infinityforlemmy.events.CommentSentEvent
+import eu.toldi.infinityforlemmy.events.FiltersChangedEvent
 import eu.toldi.infinityforlemmy.events.PostChangedEvent
+import eu.toldi.infinityforlemmy.filter.CommentFilter
+import eu.toldi.infinityforlemmy.filter.FilterPlace
+import eu.toldi.infinityforlemmy.filter.PostFilter
 import eu.toldi.infinityforlemmy.message.ReadMessage
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -145,7 +147,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
     private val sortsPerCommunity: Boolean
 
     private val tree: CommentTree
-    private var filter: CommentFilter? = null
+    private var filters: List<CommentFilter>? = null
     /** The people whom the user has blocked since the comments were loaded. */
     private val blocked = HashSet<Int>()
     /** The comment that has the words that the user is looking for. */
@@ -253,8 +255,13 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
 
     private fun takePost(post: Post) {
         shownPost.value = post
-        FetchCommentFilter.fetchCommentFilter(executor, Handler(Looper.getMainLooper()), database, post.subredditName) {
-            filter = it
+        readFilters(post.subredditNamePrefixed)
+    }
+
+    private fun readFilters(community: String) = executor.execute {
+        val found = database.filterDao().commentFilters.filter { FilterPlace.isForCommunity(it.places, community) }
+        Handler(Looper.getMainLooper()).post {
+            filters = found
             tree.filterAgain()
             show()
         }
@@ -461,7 +468,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
         if (post.value == null) {
             return
         }
-        val comments = if (filter == null) emptyList() else tree.lines()
+        val comments = if (filters == null) emptyList() else tree.lines()
         shownLines.value = ArrayList<DiscussionLine>().apply {
             if (thread != 0) {
                 add(DiscussionLine.Thread(tree.top?.let(tree::get)?.parentId != null, parentsLoading))
@@ -469,7 +476,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
             val failure = commentsFailure
             when {
                 comments.isNotEmpty() -> comments.mapTo(this) { if (it is DiscussionLine.Shown) it.copy(mark = getMark(it.comment)) else it }
-                isLoadingComments || filter == null -> add(DiscussionLine.Wait)
+                isLoadingComments || filters == null -> add(DiscussionLine.Wait)
                 failure != null -> add(DiscussionLine.Failed(failure))
                 else -> add(DiscussionLine.None(thread != 0))
             }
@@ -488,7 +495,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
     }
 
     private fun isAllowed(comment: Comment) = comment.isBy(account)
-            || comment.author.id !in blocked && filter?.let { CommentFilter.isCommentAllowed(comment, it) } != false
+            || comment.author.id !in blocked && filters.orEmpty().all { it.allows(comment) }
 
     // What the user does
 
@@ -633,6 +640,13 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
         written = null
         tree.addOwn(comment)
         target = comment.id
+    }
+
+    @Subscribe
+    fun onFiltersChanged(event: FiltersChangedEvent) {
+        if (event.saved !is PostFilter) {
+            post.value?.let { readFilters(it.subredditNamePrefixed) }
+        }
     }
 
     @Subscribe

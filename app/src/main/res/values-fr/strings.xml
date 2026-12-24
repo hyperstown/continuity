@@ -323,9 +323,7 @@
     <string name="settings_tab_3_summary">Onglet 2</string>
     <string name="settings_tab_title">Titre</string>
     <string name="settings_tab_post_type">Type</string>
-    <string name="settings_tab_community_name">Nom de la communauté (Sans le préfixe c/ ou !)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Nom de compte (Sans le préfixe u/)</string>
     <string name="no_developer_easter_egg">Il n\'y a pas d\'options pour développeur ici</string>
     <!-- When is this shown ? -->
     <string name="no_link_available">Lien indisponible</string>
@@ -717,7 +715,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="post_filter_preference_activity_label">Filtre des publications</string>
     <string name="search_users_result_activity_label">Utilisateurs</string>
     <string name="multireddit_selection_activity_label">Sélectionnez une multi-communauté</string>
-    <string name="action_save_to_database">Enregistrer dans la base de données</string>
     <string name="action_read_all_messages">Lire tous les messages</string>
     <string name="search_only_communities_hint">Chercher des communautés</string>
     <string name="search_only_users_hint">Chercher des comptes</string>
@@ -741,23 +738,17 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="hide_read_posts">Cacher les posts lus</string>
     <string name="filter_posts">Filtrer les posts</string>
     <string name="only_nsfw">Seulement NSFW</string>
-    <string name="only_spoiler">Seulement Spoiler</string>
     <string name="exclude_communities_hint">Exclure des communautés (e.g. !memes@lemmy.ml)</string>
     <string name="exclude_users_hint">Exclure des comptes (e.g. Hostilenemy, random)</string>
     <string name="post_filter_requires_a_name">Quel est le nom de ce filtre de post \?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' existe déjà</string>
-    <string name="duplicate_post_filter_dialog_message">Le remplacer \?</string>
     <string name="home">Accueil</string>
     <string name="post_filter_usage_community">Communauté : %1$s</string>
-    <string name="post_filter_usage_community_all">Communauté</string>
     <string name="post_filter_usage_user">Compte : %1$s</string>
-    <string name="post_filter_usage_user_all">Compte</string>
     <string name="post_filter_usage_multireddit">Multi-communauté : %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Multi-communauté</string>
     <string name="post_filter_usage_search">Rechercher</string>
     <string name="community">Communauté</string>
     <string name="user">compte</string>
-    <string name="edit_post_filter_name_of_usage_info">Laissez-le vide pour appliquer ce filtre de post à tous les communautés / comptes / multi-communautés</string>
     <string name="read_all_messages_success">Lecture de tous les messages avec succès</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s est ajouté à la multi-communauté %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Impossible d\'ajouter %1$s à la multi-communauté %2$s</string>
@@ -805,7 +796,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="only_on_cellular_data">Seulement en donnés mobiles</string>
     <string name="upvote">Voter pour</string>
     <string name="downvote">Voter contre</string>
-    <string name="select">Sélectionner</string>
     <string name="exclude_community">Exclure cette communauté</string>
     <string name="exclude_user">Exclure ce compte</string>
     <!-- Fuzzy -->
@@ -923,9 +913,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="go_to_top">Aller en haut</string>
     <string name="title_excludes_regex_hint">Titre : exclut regex</string>
     <string name="title_contains_regex_hint">Titre : inclut regex</string>
-    <string name="max_vote_hint">Votes maximum (-1 : pas de limite)</string>
-    <string name="min_comments_hint">Commentaires minimum (-1 : pas de limite)</string>
-    <string name="max_comments_hint">Commentaires maximum (-1 : pas de limite)</string>
     <string name="post_filter_name_hint">Nom du filtre de posts</string>
     <string name="anonymous_multireddit_no_community">Cette multi-communauté ne comporte aucune communauté !</string>
     <string name="contain_domain">Inclure cette instance</string>
@@ -943,7 +930,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="contain_domains_hint">Inclure les instances</string>
     <string name="theme_item_media_indicator_background_color">Couleur de fond de l\'indicateur de médias</string>
     <string name="title_contains_strings_hint">Titre : inclut des mots-clés (mot1, mot2)</string>
-    <string name="min_vote_hint">Votes minimum (-1 : pas de limite)</string>
     <string name="lock_screen_text">Eh oh !!</string>
     <string name="app_lock_timeout_10_mins">10 minutes</string>
     <string name="app_lock_timeout_3_hours">3 heures</string>

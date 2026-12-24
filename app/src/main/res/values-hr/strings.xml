@@ -304,9 +304,7 @@
     <string name="settings_tab_3_summary">Kartica 3</string>
     <string name="settings_tab_title">Naslov</string>
     <string name="settings_tab_post_type">Tip</string>
-    <string name="settings_tab_community_name">Ime podreddita (bez r/ prefiksa)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Korisničko ime (bez u/ prefiksa)</string>
     <string name="no_developer_easter_egg">Ovdje nema razvijačkih postavki</string>
     <string name="no_link_available">Poveznica nije dostupna</string>
     <string name="discard">Odbaciti\?</string>
@@ -687,7 +685,6 @@
     <string name="post_filter_preference_activity_label">Filter objava</string>
     <string name="search_users_result_activity_label">Korisnici</string>
     <string name="multireddit_selection_activity_label">Izaberi multireddit</string>
-    <string name="action_save_to_database">Spremi u bazu podataka</string>
     <string name="action_read_all_messages">Procitaj sve poruke</string>
     <string name="search_only_communities_hint">Pretrazi subreddite</string>
     <string name="search_only_users_hint">Trazi korisnike</string>
@@ -718,19 +715,12 @@
     <string name="hide_read_posts">Sakrij pročitane objave</string>
     <string name="filter_posts">Filtriraj objave</string>
     <string name="only_nsfw">Samo NSFW</string>
-    <string name="only_spoiler">Samo Spojleri</string>
     <string name="title_excludes_strings_hint">Naslov: isključuje ključne riječi (key1,key2)</string>
     <string name="title_excludes_regex_hint">Naslov: isključuje regex</string>
     <string name="exclude_communities_hint">Isključi podreddite (npr. funny,AskReddit)</string>
     <string name="exclude_users_hint">Iskjuči korisnike (npr. Hostilenemy,random)</string>
-    <string name="min_vote_hint">Min. glas (-1: bez zabrane)</string>
-    <string name="max_vote_hint">Max. glas (-1: bez zabrane)</string>
-    <string name="min_comments_hint">Min. komentara (-1: bez zabrane)</string>
-    <string name="max_comments_hint">Max. komentara (-1: bez zabrane)</string>
     <string name="post_filter_requires_a_name">Koje je ime filtera objave\?</string>
-    <string name="duplicate_post_filter_dialog_message">Poništi\?</string>
     <string name="home">Home</string>
-    <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="community">Subreddit</string>
     <string name="user">Korisnik</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klikni da prikažeš medij u obliku galerije</string>

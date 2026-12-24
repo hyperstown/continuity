@@ -22,7 +22,8 @@ import java.util.Set;
 
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.blocks.Block;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
+import eu.toldi.infinityforlemmy.filter.FilterPlace;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 
 /** The posts of a list. They stay loaded when the screen turns. */
 public final class PostViewModel extends ViewModel {
@@ -135,6 +136,21 @@ public final class PostViewModel extends ViewModel {
     public void leaveOutBlocked(Block block) {
         if (!block.fullName.equals(feed.name)) {
             leaveOut(block::covers);
+        }
+    }
+
+    /**
+     * The user saved a filter or deleted one. What the filters allow now, but did not before, comes back when the list is
+     * loaded again.
+     *
+     * @param saved leaves out posts of this feed at once; null for nothing
+     */
+    public void renewFilters(@Nullable PostFilter saved) {
+        if (loader != null) {
+            loader.readFiltersAgain();
+        }
+        if (saved != null && FilterPlace.isFor(saved.places, feed)) {
+            leaveOut(post -> !saved.allows(post));
         }
     }
 

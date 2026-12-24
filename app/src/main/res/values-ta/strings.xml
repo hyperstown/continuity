@@ -479,7 +479,6 @@
     <string name="post_filter_preference_activity_label">"இடுகை வடிகட்டி"</string>
     <string name="search_users_result_activity_label">"பயனர்கள்"</string>
     <string name="multireddit_selection_activity_label">"பல்ரெட்டிட்டைத் தேர்ந்தெடு"</string>
-    <string name="action_save_to_database">"தரவுத்தளத்தில் சேமி"</string>
     <string name="action_read_all_messages">"எல்லா தகவல்களையும் வாசி"</string>
     <string name="search_only_users_hint">"பயனர்களைத் தேடு"</string>
     <string name="post_type_gallery">"காட்சியகம்"</string>
@@ -494,12 +493,9 @@
     <string name="hide_read_posts">"வாசித்த இடுகைகளை மறை"</string>
     <string name="filter_posts">"இடுகைகளை வடிகட்டு"</string>
     <string name="only_nsfw">"NSFW மட்டும்"</string>
-    <string name="only_spoiler">"கெடுப்பி மட்டும்"</string>
     <string name="home">"முகப்பு"</string>
     <string name="post_filter_usage_user">"பயனர்: %1$s"</string>
-    <string name="post_filter_usage_user_all">"பயனர்"</string>
     <string name="post_filter_usage_multireddit">"பல்ரெட்டிட்: %1$s"</string>
-    <string name="post_filter_usage_multireddit_all">"பல்ரெட்டிட்"</string>
     <string name="post_filter_usage_search">"தேடு"</string>
     <string name="user">"பயனர்"</string>
     <string name="read_all_messages_success">"எல்லா தகவல்களையும் வெற்றிகரமாக வாசித்தாச்சு"</string>
@@ -527,7 +523,6 @@
     <string name="default_in_array">"இயல்புநிலை"</string>
     <string name="upvote">"மேல்வாக்களி"</string>
     <string name="downvote">"கீழ்வாக்களி"</string>
-    <string name="select">"தேர்ந்தெடு"</string>
     <string name="exclude_user">"இப்பயனரை விலக்கு"</string>
     <string name="suggest_title">"தலைப்பைப் பரிந்துரை"</string>
     <string name="suggest_title_failed">"தலைப்பைப் பரிந்துரைப்பதில் தோல்வி"</string>

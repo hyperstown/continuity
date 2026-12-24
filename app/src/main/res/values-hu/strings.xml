@@ -290,10 +290,8 @@
     <string name="settings_tab_3_summary">3. fül</string>
     <string name="settings_tab_title">Cím</string>
     <string name="settings_tab_post_type">Típus</string>
-    <string name="settings_tab_community_name">Közösség név ( \'@pélány\' nélkül)</string>
     <!-- what does /m/ refer to here? -->
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Felhasználónév (u/ prefix nélkül)</string>
     <string name="no_developer_easter_egg">Itt nincsenek fejlesztői beállítésok</string>
     <string name="no_link_available">Nem lehet megszerezni a linker</string>
     <string name="discard">Elveted\?</string>
@@ -666,7 +664,6 @@
     <string name="post_filter_preference_activity_label">Poszt szűrő</string>
     <string name="search_users_result_activity_label">Felhasználók</string>
     <string name="multireddit_selection_activity_label">Multireddit kiválasztása</string>
-    <string name="action_save_to_database">Mentés adatbázisba</string>
     <string name="action_read_all_messages">Összes üzenet olvasása</string>
     <string name="search_only_communities_hint">Közösségek keresése</string>
     <string name="search_only_users_hint">Felhasználók keresése</string>
@@ -696,31 +693,21 @@
     <string name="hide_read_posts">Olvasott posztok elrejtése</string>
     <string name="filter_posts">Posztok szűrése</string>
     <string name="only_nsfw">Csak NSFW</string>
-    <string name="only_spoiler">Csak Spoiler</string>
     <string name="title_excludes_strings_hint">Cím: kulcsszavak (kulcs1,kulcs2) kizárása</string>
     <string name="title_excludes_regex_hint">Cím: regex kizárása</string>
     <string name="exclude_communities_hint">Közösségek (pl. memes,AskLemmy) kizárása</string>
     <string name="exclude_users_hint">Felhasználók (pl. Hostileenemy,random) kizárása</string>
-    <string name="min_vote_hint">Min szavazás (-1: nincsen korlátozás)</string>
-    <string name="max_vote_hint">Max szavazás (-1: nincsen korlátozás)</string>
-    <string name="min_comments_hint">Min kommentek (-1: nincsen korlátozás)</string>
-    <string name="max_comments_hint">Max kommentek (-1: nincsen korlátozás)</string>
     <string name="post_filter_name_hint">Poszt szűrő neve</string>
     <string name="post_filter_requires_a_name">Mi a neve ennek a poszt szűrőnek\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' már létezik</string>
-    <string name="duplicate_post_filter_dialog_message">Írja fölül\?</string>
     <!-- Fuzzy -->
     <string name="home">Home</string>
     <string name="post_filter_usage_community">Közösség: %1$s</string>
-    <string name="post_filter_usage_community_all">Közösség</string>
     <string name="post_filter_usage_user">Felhasználó: %1$s</string>
-    <string name="post_filter_usage_user_all">Felhasználó</string>
     <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Multireddit</string>
     <string name="post_filter_usage_search">Keresés</string>
     <string name="community">Közösség</string>
     <string name="user">Felhasználó</string>
-    <string name="edit_post_filter_name_of_usage_info">Hagyd üresen, hogy ezt a poszt filter alkalmazva legyen minden közösségre / felhasználóra / multiredditre</string>
     <string name="read_all_messages_success">Összes üzenet törlése sikeres</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s hozzáadva multireddithez %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Nem lehet hozáadni %1$s-t a %2$s multireddithez</string>
@@ -757,7 +744,6 @@
     <string name="off">Ki</string>
     <string name="upvote">Upvote</string>
     <string name="downvote">Downvote</string>
-    <string name="select">Kiválaszt</string>
     <string name="save_comment">Mentés</string>
     <string name="reply">Válasz</string>
     <string name="label_reddit">Lemmy</string>

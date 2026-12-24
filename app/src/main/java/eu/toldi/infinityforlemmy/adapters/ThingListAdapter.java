@@ -55,6 +55,11 @@ public final class ThingListAdapter<T> extends ListAdapter<ThingListAdapter.Row<
             return null;
         }
 
+        /** Whether the rows have room for pictures. */
+        public boolean hasIcons() {
+            return true;
+        }
+
         public boolean isFavorite(T thing) {
             return false;
         }
@@ -268,6 +273,7 @@ public final class ThingListAdapter<T> extends ListAdapter<ThingListAdapter.Row<
             binding.nameTextViewItemThing.setTypeface(activity.typeface);
             binding.detailTextViewItemThing.setTypeface(activity.typeface);
         }
+        binding.iconImageViewItemThing.setVisibility(content.hasIcons() ? View.VISIBLE : View.GONE);
         if (content.getButtonColor() != 0) {
             binding.buttonItemThing.setImageTintList(ColorStateList.valueOf(content.getButtonColor()));
         }
@@ -308,7 +314,7 @@ public final class ThingListAdapter<T> extends ListAdapter<ThingListAdapter.Row<
             return;
         }
         ItemThingBinding binding = ((ThingHolder) holder).binding;
-        if (row.thing == null) {
+        if (row.thing == null || !content.hasIcons()) {
             Glide.with(binding.iconImageViewItemThing).clear(binding.iconImageViewItemThing);
         } else {
             Utils.showIcon(binding.iconImageViewItemThing, row.iconUrl);

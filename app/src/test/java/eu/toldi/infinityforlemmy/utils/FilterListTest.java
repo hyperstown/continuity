@@ -1,9 +1,12 @@
 package eu.toldi.infinityforlemmy.utils;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
+
+import java.util.Arrays;
 
 public class FilterListTest {
 
@@ -19,6 +22,24 @@ public class FilterListTest {
         assertTrue(FilterList.hasName("!news@lemmy.world", "news@lemmy.world"));
         assertTrue(FilterList.hasName("@Alice@a.test", "alice@a.test"));
         assertFalse(FilterList.hasName("news@lemmy.world", "news@other.test"));
+    }
+
+    @Test
+    public void anInstanceCanStandForAllNamesOnIt() {
+        assertTrue(FilterList.hasName("tea, *@a.test", "alice@a.test"));
+        assertTrue(FilterList.hasName("!*@A.test", "news@a.test"));
+        assertFalse(FilterList.hasName("*@a.test", "alice@b.a.test"));
+    }
+
+    @Test
+    public void addingLeavesOutWhatIsThere() {
+        assertEquals("tea", FilterList.add(null, "tea"));
+        assertEquals("tea", FilterList.add(" , ", "tea"));
+        assertEquals("tea, Coffee,milk", FilterList.add("tea, Coffee", "coffee,milk,TEA"));
+        assertEquals("tea", FilterList.add("tea", null));
+        assertEquals(Arrays.asList("tea", "Coffee"), FilterList.split("tea,, Coffee ,"));
+        assertTrue(FilterList.has("tea, Coffee", "coffee"));
+        assertFalse(FilterList.has("tea, Coffee", "cof"));
     }
 
     @Test

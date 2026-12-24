@@ -27,8 +27,8 @@ import java.util.concurrent.TimeUnit;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import retrofit2.Call;
@@ -113,6 +113,7 @@ public final class FeedLoader {
     private volatile boolean atEnd;
     private volatile boolean withoutCommunities;
     private volatile boolean leavesOutReadPosts;
+    private volatile boolean hasOldFilters;
 
     // The rest belongs to the thread that loads.
     private Options options;
@@ -127,7 +128,7 @@ public final class FeedLoader {
     private LoadFailure missingCommunity;
 
     /**
-     * @param readOptions is called with the first page, on the thread that loads
+     * @param readOptions is called on the thread that loads, with the first page and after {@link #readFiltersAgain}
      * @param known       posts that the screen already has; they are left out
      */
     FeedLoader(LemmyAPI api, PostFeed feed, SortType.Type sortType, PostEnricher enricher, Collection<Post> known, Supplier<Options> readOptions) {
@@ -175,6 +176,11 @@ public final class FeedLoader {
         leavesOutReadPosts = true;
     }
 
+    /** From the next page on, applies the filters as they are saved now. */
+    public void readFiltersAgain() {
+        hasOldFilters = true;
+    }
+
     /** Whether a post that was handed out still belongs in the list. The user may have hidden or read it in the meantime. */
     public boolean stillShows(Post post) {
         return !(post.isHidden() && feed.kind != PostFeed.Kind.PERSON) && !(post.isRead() && leavesOutReadPosts);
@@ -191,6 +197,7 @@ public final class FeedLoader {
     }
 
     private void start() {
+        hasOldFilters = false;
         Options read = readOptions.get();
         List<Listing> found = new ArrayList<>();
         if (read.communities == null) {
@@ -278,6 +285,10 @@ public final class FeedLoader {
 
     /** Loads the next page of each of these listings. If some fail, those that worked are kept for the next attempt. */
     private void fetch(List<Listing> usedUp) throws LoadFailure {
+        if (hasOldFilters) {
+            hasOldFilters = false;
+            options.filters = readOptions.get().filters;
+        }
         List<Call<String>> requests = new ArrayList<>();
         for (Listing listing : usedUp) {
             requests.add(request(listing));

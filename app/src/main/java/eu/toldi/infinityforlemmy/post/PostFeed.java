@@ -8,7 +8,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.postfilter.PostFilterUsage;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import java.util.Objects;
 
@@ -161,27 +160,6 @@ public final class PostFeed implements Parcelable {
             default:
                 return SharedPreferencesUtils.POST_LAYOUT_FRONT_PAGE_POST;
         }
-    }
-
-    /** For which kind of feed the post filters must be meant that apply here. */
-    int filterUsage() {
-        switch (kind) {
-            case COMMUNITY:
-                return PostFilterUsage.SUBREDDIT_TYPE;
-            case PERSON:
-                return PostFilterUsage.USER_TYPE;
-            case GROUP:
-                return PostFilterUsage.MULTIREDDIT_TYPE;
-            case SEARCH:
-                return PostFilterUsage.SEARCH_TYPE;
-            default:
-                return PostFilterUsage.HOME_TYPE;
-        }
-    }
-
-    @NonNull
-    String filterName() {
-        return kind == Kind.HOME || kind == Kind.SEARCH || name == null ? PostFilterUsage.NO_USAGE : name;
     }
 
     /** Whether the settings ask to leave out the posts that were read before. The names of the settings start with the account. */

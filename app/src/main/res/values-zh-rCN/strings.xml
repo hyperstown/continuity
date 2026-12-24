@@ -294,9 +294,7 @@
     <string name="settings_tab_3_summary">标签页 3</string>
     <string name="settings_tab_title">标题</string>
     <string name="settings_tab_post_type">类型</string>
-    <string name="settings_tab_community_name">版块名称（不带 r/ 前缀）</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">用户名（不带 u/ 前缀）</string>
     <string name="no_developer_easter_egg">这里没有开发者选项</string>
     <string name="no_link_available">无法获取链接</string>
     <string name="discard">放弃编辑吗？</string>
@@ -694,7 +692,6 @@
     <string name="post_filter_preference_activity_label">帖子过滤器</string>
     <string name="search_users_result_activity_label">用户</string>
     <string name="multireddit_selection_activity_label">选择一个聚合版块</string>
-    <string name="action_save_to_database">保存到数据库</string>
     <string name="action_read_all_messages">标记所有消息为已读</string>
     <string name="search_only_communities_hint">搜索版块</string>
     <string name="search_only_users_hint">搜索用户</string>
@@ -725,30 +722,20 @@
     <string name="hide_read_posts">隐藏已读帖子</string>
     <string name="filter_posts">过滤帖子</string>
     <string name="only_nsfw">仅 NSFW</string>
-    <string name="only_spoiler">仅剧透</string>
     <string name="title_excludes_strings_hint">标题：排除关键词（关键词1,关键词2）</string>
     <string name="title_excludes_regex_hint">标题：排除正则表达式</string>
     <string name="exclude_communities_hint">排除版块（例如 funny,AskReddit）</string>
     <string name="exclude_users_hint">排除用户（例如 Hostilenemy,random）</string>
-    <string name="min_vote_hint">最少投票数（-1: 无限制）</string>
-    <string name="max_vote_hint">最多投票数（-1: 无限制）</string>
-    <string name="min_comments_hint">最少评论数（-1: 无限制）</string>
-    <string name="max_comments_hint">最多评论数（-1: 无限制）</string>
     <string name="post_filter_name_hint">帖子过滤器名称</string>
     <string name="post_filter_requires_a_name">该帖子过滤器的名称是什么？</string>
     <string name="duplicate_post_filter_dialog_title">“%1$s”已经存在</string>
-    <string name="duplicate_post_filter_dialog_message">覆盖吗？</string>
     <string name="home">主页</string>
     <string name="post_filter_usage_community">版块：%1$s</string>
-    <string name="post_filter_usage_community_all">版块</string>
     <string name="post_filter_usage_user">用户：%1$s</string>
-    <string name="post_filter_usage_user_all">用户</string>
     <string name="post_filter_usage_multireddit">聚合版块：%1$s</string>
-    <string name="post_filter_usage_multireddit_all">聚合版块</string>
     <string name="post_filter_usage_search">搜索</string>
     <string name="community">版块</string>
     <string name="user">用户</string>
-    <string name="edit_post_filter_name_of_usage_info">留空可将此帖子过滤器应用于所有版块、用户或聚合版块</string>
     <string name="read_all_messages_success">成功标记所有消息为已读</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s 已添加到聚合版块 %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">无法将 %1$s 添加到聚合版块 %2$s</string>
@@ -804,7 +791,6 @@
     <string name="only_on_cellular_data">仅在蜂窝数据下</string>
     <string name="upvote">顶</string>
     <string name="downvote">踩</string>
-    <string name="select">选择</string>
     <string name="exclude_community">排除此版块</string>
     <string name="exclude_user">排除此用户</string>
     <!-- Fuzzy -->
@@ -931,7 +917,6 @@
     <string name="community_number_detail">%1$,d 个板块</string>
     <string name="confirm">确认</string>
     <string name="invalid_link">无效链接</string>
-    <string name="comment_filter_applied_to_all_subreddits">应用到所有板块</string>
     <string name="select_a_ttf_font">选择 ttf 字体文件</string>
     <string name="settings_show_statistics">显示统计信息</string>
     <string name="settings_backup_settings_summary">备份文件密码为 \"123321\"。</string>
@@ -972,8 +957,6 @@
     <string name="post_filter_usage_embedded_user_all">所有用户</string>
     <string name="comment_filter_name_hint">评论过滤器名称</string>
     <string name="post_filter_usage_embedded_multireddit_all">所有聚合板块</string>
-    <string name="duplicate_comment_filter_dialog_title">\'%1$s\' 已存在</string>
-    <string name="duplicate_comment_filter_dialog_message">确定要覆盖吗？</string>
     <string name="unable_to_get_font_file">无法获取字体</string>
     <string name="unable_to_load_font">无法加载自定义字体</string>
     <string name="unable_to_copy_font_file">无法复制字体</string>
@@ -1022,19 +1005,14 @@
     <string name="settings_easier_to_watch_in_full_screen_title">更易于全屏观看</string>
     <string name="theme_item_read_post_filled_card_view_background_color">已读帖子填充卡片视图背景色</string>
     <string name="theme_item_filled_card_view_background_color_detail">应用于：填充卡片视图中帖子的背景、某些可编辑的文本字段</string>
-    <string name="click_to_apply_post_filter">点击此处将其应用到帖子列表</string>
     <string name="exo_controls_volume_off_description">关闭音频</string>
     <string name="user_2fa_token">两步验证令牌（如需要）</string>
     <string name="settings_show_display_name_instead_of_user_name">展示板块和用户的显示名称</string>
     <string name="original_app">原版 Reddit 应用</string>
     <string name="all_recent_searches_deleted">所有近期搜索记录已删除</string>
     <string name="apply_to">"应用于"</string>
-    <string name="comment_filter_usage_embedded_more_count">以及另外 %1$d 个</string>
-    <string name="content_description_add_comment_filter_usage">将评论过滤器应用到某处</string>
-    <string name="content_description_add_post_filter_usage">将帖子过滤器应用到某处</string>
     <string name="content_description_bottom_navigation_bar_button">底部导航栏按钮</string>
     <string name="content_description_close_search_panel">关闭搜索面板</string>
-    <string name="content_description_comment_filter_add_user">向评论过滤器添加用户</string>
     <string name="content_description_compose_message">撰写消息</string>
     <string name="content_description_create_comment_filter">创建评论过滤器</string>
     <string name="content_description_create_custom_theme">创建自定义主题</string>
@@ -1050,7 +1028,6 @@
     <string name="content_description_share">分享</string>
     <string name="i_understand">我已了解</string>
     <string name="moderation">管理</string>
-    <string name="post_filter_usage_embedded_more_count">以及另外 %1$d 个</string>
     <string name="settings_proxy_port">端口</string>
     <string name="settings_proxy_title">代理</string>
     <string name="settings_show_fewer_toolbar_options_threshold_title">"自何处开始显示更少的工具栏选项"</string>

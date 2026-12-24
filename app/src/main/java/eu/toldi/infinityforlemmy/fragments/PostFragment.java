@@ -61,6 +61,8 @@ import eu.toldi.infinityforlemmy.databinding.FragmentPostBinding;
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
+import eu.toldi.infinityforlemmy.events.FiltersChangedEvent;
+import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.events.PostChangedEvent;
 import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
 import eu.toldi.infinityforlemmy.navigation.NavigationSettings;
@@ -75,7 +77,6 @@ import eu.toldi.infinityforlemmy.post.VideoLookup;
 import eu.toldi.infinityforlemmy.post.row.PostListAdapter;
 import eu.toldi.infinityforlemmy.post.row.PostRow;
 import eu.toldi.infinityforlemmy.post.row.PostRows;
-import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
@@ -165,7 +166,7 @@ public class PostFragment extends Fragment
     public static PostFragment newInstance(PostFeed feed, @Nullable PostFilter filter) {
         Bundle arguments = new Bundle();
         arguments.putParcelable(EXTRA_FEED, feed);
-        arguments.putParcelable(EXTRA_FILTER, filter);
+        arguments.putSerializable(EXTRA_FILTER, filter);
         PostFragment fragment = new PostFragment();
         fragment.setArguments(arguments);
         return fragment;
@@ -187,13 +188,13 @@ public class PostFragment extends Fragment
 
         feed = requireArguments().getParcelable(EXTRA_FEED);
         SortType sortType = feed.readSortType(sortTypes, settings);
-        PostFilter filter = requireArguments().getParcelable(EXTRA_FILTER);
+        PostFilter filter = (PostFilter) requireArguments().getSerializable(EXTRA_FILTER);
         if (savedInstanceState == null) {
             id = new Random().nextLong();
         } else {
             id = savedInstanceState.getLong(ID_STATE);
             sortType = new SortType(SortType.Type.read(savedInstanceState.getString(SORT_TYPE_STATE), sortType.getType()));
-            filter = savedInstanceState.getParcelable(FILTER_STATE);
+            filter = (PostFilter) savedInstanceState.getSerializable(FILTER_STATE);
         }
         model = PostViewModel.of(this, loaders, feed, sortType, filter);
         actions = new PostActions(activity, () -> binding == null ? null : binding.getRoot());
@@ -324,7 +325,7 @@ public class PostFragment extends Fragment
         super.onSaveInstanceState(outState);
         outState.putLong(ID_STATE, id);
         outState.putString(SORT_TYPE_STATE, model.getSortType().getType().value);
-        outState.putParcelable(FILTER_STATE, model.getFilter());
+        outState.putSerializable(FILTER_STATE, model.getFilter());
         if (binding != null) {
             outState.putBoolean(LAZY_MODE_STATE, lazyMode.isOn());
             outState.putInt(COLUMNS_STATE, columns);
@@ -558,6 +559,13 @@ public class PostFragment extends Fragment
     }
 
     @Subscribe
+    public void onFiltersChanged(FiltersChangedEvent event) {
+        if (event.saved == null || event.saved instanceof PostFilter) {
+            model.renewFilters((PostFilter) event.saved);
+        }
+    }
+
+    @Subscribe
     public void onChangeNSFWEvent(ChangeNSFWEvent event) {
         adapter.refresh();
     }
@@ -717,7 +725,7 @@ public class PostFragment extends Fragment
         @Override
         public void showOnlyNsfw() {
             PostFilter filter = PostFilter.copyOf(model.getFilter());
-            filter.onlyNSFW = true;
+            filter.onlyNsfw = true;
             startActivity(FilteredPostsActivity.intent(activity, feed, filter));
         }
     }

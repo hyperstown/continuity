@@ -28,7 +28,6 @@ public class SharedPreferencesUtils {
     public static final String OPEN_SOURCE_KEY = "open_source";
     public static final String REPORT_ISSUE_KEY = "report_issue";
     public static final String SHARE_KEY = "share";
-    public static final String PRIVACY_POLICY_KEY = "privacy_policy";
     public static final String VERSION_KEY = "version";
     public static final String FONT_SIZE_KEY = "font_size";
     public static final String TITLE_FONT_SIZE_KEY = "title_font_size";
@@ -55,7 +54,6 @@ public class SharedPreferencesUtils {
     public static final String CUSTOM_FONT_FAMILY_KEY = "custom_font_family";
     public static final String CUSTOM_TITLE_FONT_FAMILY_KEY = "custom_title_font_family";
     public static final String CUSTOM_CONTENT_FONT_FAMILY_KEY = "custom_content_font_family";
-    public static final String REDDIT_USER_AGREEMENT_KEY = "reddit_user_agreement";
     public static final String HIDE_FAB_IN_POST_FEED = "hide_fab_in_post_feed";
 
     public static final String USE_CIRCULAR_FAB = "use_circular_fab";

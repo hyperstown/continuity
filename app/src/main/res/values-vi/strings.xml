@@ -292,9 +292,7 @@
     <string name="settings_tab_3_summary">Tab 3</string>
     <string name="settings_tab_title">Tiêu đề</string>
     <string name="settings_tab_post_type">Loại</string>
-    <string name="settings_tab_community_name">Tên subreddit (Không có tiền tố r/)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Tên người dùng (Không có tiền tố u/)</string>
     <string name="no_developer_easter_egg">Không có tuỳ chọn cho nhà phát triển nào ở đây</string>
     <string name="no_link_available">Không thể lấy liên kết</string>
     <string name="discard">Bỏ đi\?</string>
@@ -663,7 +661,6 @@
     <string name="post_filter_preference_activity_label">Bộ lọc bài đăng</string>
     <string name="search_users_result_activity_label">Người dùng</string>
     <string name="multireddit_selection_activity_label">Chọn một multireddit</string>
-    <string name="action_save_to_database">Lưu vào cơ sở dữ liệu</string>
     <string name="action_read_all_messages">Đọc tất cả tin nhắn</string>
     <string name="search_only_communities_hint">Tìm kiếm subreddit</string>
     <string name="search_only_users_hint">Tìm kiếm người dùng</string>
@@ -693,30 +690,20 @@
     <string name="hide_read_posts">Ẩn bài đăng đã đọc</string>
     <string name="filter_posts">Lọc bài đăng</string>
     <string name="only_nsfw">Chỉ NSFW</string>
-    <string name="only_spoiler">Chỉ Spoiler</string>
     <string name="title_excludes_strings_hint">Tiêu đề: loại trừ từ khoá (key1,key2)</string>
     <string name="title_excludes_regex_hint">Tiêu đề: loại trừ biểu thức tìm kiếm</string>
     <string name="exclude_communities_hint">Loại trừ subreddit (vd: funny,AskReddit)</string>
     <string name="exclude_users_hint">Loại trừ người dùng (vd: Hostilenemy,random)</string>
-    <string name="min_vote_hint">Vote tối thiểu (-1: không hạn chế)</string>
-    <string name="max_vote_hint">Vote tối đa (-1: không hạn chế)</string>
-    <string name="min_comments_hint">Bình luận tối thiểu (-1: không hạn chế)</string>
-    <string name="max_comments_hint">Bình luận tối đa (-1: không hạn chế)</string>
     <string name="post_filter_name_hint">Tên bộ lọc bài đăng</string>
     <string name="post_filter_requires_a_name">Bộ lọc bài đăng này tên là gì\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' đã tồn tại</string>
-    <string name="duplicate_post_filter_dialog_message">Ghi đè nó\?</string>
     <string name="home">Trang chủ</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
-    <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Người dùng: %1$s</string>
-    <string name="post_filter_usage_user_all">Người dùng</string>
     <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Multireddit</string>
     <string name="post_filter_usage_search">Tìm kiếm</string>
     <string name="community">Subreddit</string>
     <string name="user">Người dùng</string>
-    <string name="edit_post_filter_name_of_usage_info">Để trống để áp dụng bộ lọc bài đăng này vào tất cả subreddit / người dùng / multireddit</string>
     <string name="read_all_messages_success">Đã đọc tất cả tin nhắn thành công</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s được thêm vào multireddit %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Không thể thêm %1$s vào multireddit %2$s</string>
@@ -771,7 +758,6 @@
     <string name="only_on_cellular_data">Chỉ khi có dữ liệu di động</string>
     <string name="upvote">Upvote</string>
     <string name="downvote">Downvote</string>
-    <string name="select">Chọn</string>
     <string name="exclude_community">Loại trừ subreddit này</string>
     <string name="exclude_user">Loại trừ người dùng này</string>
     <!-- Fuzzy -->

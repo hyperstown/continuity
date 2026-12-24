@@ -32,7 +32,6 @@
     <string name="settings_disable_swiping_between_tabs_title">Poista välilehtien välillä pyyhkäisy käytöstä</string>
     <string name="block_user_success">Estetty</string>
     <string name="moderators">Moderaattorit</string>
-    <string name="post_filter_usage_community_all">Yhteisö</string>
     <string name="post_layout_compact">Tiivis asettelu</string>
     <string name="are_you_sure">Oletko varma\?</string>
     <string name="search_only_users_hint">Etsi käyttäjiä</string>
@@ -80,10 +79,7 @@
     <string name="action_start_lazy_mode">Käynnistä laiskuustila</string>
     <string name="post_filter_usage_search">Etsi</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s on lisätty moniyhteisöön %2$s</string>
-    <string name="settings_tab_username">Käyttäjätunnus (ilman u/-etuliitettä)</string>
-    <string name="post_filter_usage_multireddit_all">Moniyhteisö</string>
     <string name="subscribed_feed">Tilattu</string>
-    <string name="duplicate_post_filter_dialog_message">Korvataanko se\?</string>
     <string name="elapsed_time_months_ago">%1$d kuukautta</string>
     <string name="sort_old">Vanhat</string>
     <string name="settings_delete_all_users_data_in_database_title">Poista kaikki käyttäjät tietokannasta</string>
@@ -142,7 +138,6 @@
     <string name="predefined_themes">Esivalitut teemat</string>
     <string name="edit">Muokkaa</string>
     <string name="sort_time_day">Päivä</string>
-    <string name="settings_tab_community_name">Yhteisön nimi (ilman @-instanssitunnistetta)</string>
     <string name="copy_success">Kopioitu</string>
     <string name="unfollow">Lopeta seuraaminen</string>
     <string name="gif">GIF</string>
@@ -163,7 +158,6 @@
     <string name="unsubscribe_failed">Tilauksen lopettaminen epäonnistui</string>
     <string name="log_out">Kirjaudu ulos</string>
     <string name="post_filter_name_hint">Viestisuodattimen nimi</string>
-    <string name="post_filter_usage_user_all">Käyttäjä</string>
     <string name="label_account">Tili</string>
     <string name="sort_time_12hours">12 tuntia</string>
     <string name="theme_preview_activity_label">Teeman esikatselu</string>
@@ -300,7 +294,6 @@
     <string name="settings_notification_master_title">Ilmoitus</string>
     <string name="post_filter_usage_community">Yhteisö: %1$s</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Tallenna NSFW-media eri sijaintiin</string>
-    <string name="select">Valitse</string>
     <string name="settings_more_tabs_summary">Lisää välilehtiä</string>
     <string name="restart_app_see_changes">Käynnistä sovellus uudelleen nähdäksesi muutokset</string>
     <string name="search_communities_error">Virhe yhteisöjä etsiessä.
@@ -350,7 +343,6 @@
     <string name="view_message_activity_label">Saapuneet</string>
     <string name="lazy_mode_stop">Laiskuustila pysäytetty</string>
     <string name="search_users_result_activity_label">Käyttäjät</string>
-    <string name="action_save_to_database">Tallenna tietokantaan</string>
     <string name="settings_show_top_level_comments_first_title">Näytä ylätason kommentit ensin</string>
     <string name="instance_cannot_be_empty">Instanssi-kenttää ei voi jättää tyhjäksi.</string>
     <string name="no_comments">Kommentteja ei löytynyt</string>
@@ -430,7 +422,6 @@
     <string name="settings_more_tabs_show_subscribed_communities_title">Näytä tilatut yhteisöt</string>
     <string name="active_users_number_detail">%1$,d aktiivista käyttäjää</string>
     <string name="action_delete_multi_reddit">Poista moniyhteisö</string>
-    <string name="only_spoiler">Vain paljastukset</string>
     <string name="app_lock_timeout_30_mins">30 minuuttia</string>
     <string name="communities">Yhteisöt</string>
     <string name="settings_acknowledgement_master_title">Tunnustukset</string>
@@ -539,7 +530,6 @@
     <string name="no_activity_found_for_external_browser">Ei ole olemassa sovellusta, joka pystyisi käsittelemään tämän avaustoiminnon</string>
     <string name="post_hide_failed">Ei pysty piilottamaan viestiä</string>
     <string name="account_switched">Tili vaihdettu, joten kaikki muut sivut ovat kadonneet.</string>
-    <string name="duplicate_comment_filter_dialog_title">\'%1$s\' on jo olemassa</string>
     <string name="downloading">Ladataan</string>
     <string name="instances">Instanssit</string>
     <string name="separate_down_and_up_votes">Erottele ylä- ja alaäänet</string>

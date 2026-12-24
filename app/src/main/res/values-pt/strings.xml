@@ -293,9 +293,7 @@
     <string name="settings_tab_3_summary">Separador 3</string>
     <string name="settings_tab_title">Título</string>
     <string name="settings_tab_post_type">Tipo</string>
-    <string name="settings_tab_community_name">Nome da Comunidade (sem prefixo r/)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Nome de Utilizador (sem prefixo u/)</string>
     <string name="no_developer_easter_egg">Aqui não existem opções de programador</string>
     <string name="no_link_available">Não foi possível obter a ligação</string>
     <string name="discard">Descartar\?</string>
@@ -649,7 +647,6 @@
     <string name="post_filter_preference_activity_label">Filtro de Publicações</string>
     <string name="search_users_result_activity_label">Utilizadores</string>
     <string name="multireddit_selection_activity_label">Escolher uma Multi-comunidade</string>
-    <string name="action_save_to_database">Guardar na Base de Dados</string>
     <string name="action_read_all_messages">Ler Todas as Mensagens</string>
     <string name="search_only_communities_hint">Pesquisar comunidades</string>
     <string name="search_only_users_hint">Pesquisar utilizadores</string>
@@ -679,30 +676,20 @@
     <string name="hide_read_posts">Esconder Publicações Lidas</string>
     <string name="filter_posts">Filtrar Publicações</string>
     <string name="only_nsfw">Apenas 18+</string>
-    <string name="only_spoiler">Apenas Spoiler</string>
     <string name="title_excludes_strings_hint">Título: excluir palavras-chave (palavra1,palavra2)</string>
     <string name="title_excludes_regex_hint">Título: excluir expressões regulares</string>
     <string name="exclude_communities_hint">Excluir comunidades (ex.: funny,Asklemmy)</string>
     <string name="exclude_users_hint">Excluir utilizadores (ex.: Hostilenemy,random)</string>
-    <string name="min_vote_hint">Mínimo de votos (-1: sem restrição)</string>
-    <string name="max_vote_hint">Máximo de votos (-1: sem restrição)</string>
-    <string name="min_comments_hint">Mínimo de comentários (-1: sem restrição)</string>
-    <string name="max_comments_hint">Máximo de comentários (-1: sem restrição)</string>
     <string name="post_filter_name_hint">Nome do Filtro de Publicação</string>
     <string name="post_filter_requires_a_name">Qual é o nome deste Filtro de Publicações\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' já existe</string>
-    <string name="duplicate_post_filter_dialog_message">Substituir\?</string>
     <string name="home">Início</string>
     <string name="post_filter_usage_community">Comunidade: %1$s</string>
-    <string name="post_filter_usage_community_all">Comunidade</string>
     <string name="post_filter_usage_user">Utilizador: %1$s</string>
-    <string name="post_filter_usage_user_all">Utilizador</string>
     <string name="post_filter_usage_multireddit">Multi-comunidade: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Multi-comunidade</string>
     <string name="post_filter_usage_search">Pesquisar</string>
     <string name="community">Comunidade</string>
     <string name="user">Utilizador</string>
-    <string name="edit_post_filter_name_of_usage_info">Deixar em branco para aplicar este filtro de publicação a todos os utilizadores / comunidades / multilemmy</string>
     <string name="read_all_messages_success">Todas as mensagens lidas com sucesso</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s foi adicionado à multi-comunidade %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Não é possível adicionar %1$s à multi-comunidade %2$s</string>
@@ -757,7 +744,6 @@
     <string name="only_on_cellular_data">Apenas em dados móveis</string>
     <string name="upvote">Voto Positivo</string>
     <string name="downvote">Voto Negativo</string>
-    <string name="select">Selecionar</string>
     <string name="exclude_community">Excluir esta comunidade</string>
     <string name="exclude_user">Excluir este utilizador</string>
     <!-- Fuzzy -->
@@ -973,7 +959,6 @@
     <string name="comment_filter_preference_activity_label">Filtro de Comentário</string>
     <string name="action_add_to_home_screen">Adicionar à Tela Inicial</string>
     <string name="confirm">Confirmar</string>
-    <string name="comment_filter_applied_to_all_subreddits">Aplicado em todas as comunidades</string>
     <string name="customize_comment_filter_activity_label">Customizar Filtro de Comentário</string>
     <string name="confirm_delete_all_recent_searches">Você tem certeza que quer excluir todas as pesquisas recentes?</string>
     <string name="settings_comment_filter_title">Filtro de Comentários</string>
@@ -981,10 +966,7 @@
     <string name="post_filter_usage_embedded_subreddit_all">Todas as Comunidades</string>
     <string name="post_filter_usage_embedded_user_all">Todos os usuários</string>
     <string name="post_filter_usage_embedded_multireddit_all">Todas as Multicomunidades</string>
-    <string name="post_filter_usage_embedded_more_count">e %1$d mais</string>
     <string name="comment_filter_name_hint">Nome do Filtro de Comentário</string>
     <string name="comment_filter_requires_a_name">Qual o nome deste filtro de comentários?</string>
-    <string name="duplicate_comment_filter_dialog_title">\'%1$s\' Já Existe</string>
-    <string name="comment_filter_usage_embedded_more_count">e %1$d mais</string>
     <string name="error_unsupported_audio">Mídia possui trilhas de áudio, mas nenhuma é tocável neste dispositivo</string>
 </resources>

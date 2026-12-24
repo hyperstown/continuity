@@ -378,15 +378,6 @@ def check_lists(phone, fixture):
     print("Comments in lists lead to their threads.", flush=True)
 
 
-def check_filter(phone, fixture):
-    open_talk(phone)
-    open_menu(phone, "First thought")
-    choose(phone, "Add author to a comment filter")
-    phone.element("fab_comment_filter_preference_activity", tap=True)
-    phone.element("teafan@other.test")
-    print("A new comment filter starts with the author of the comment.", flush=True)
-
-
 def check_signed_out(phone, fixture):
     phone.clear_data()
     phone.set_preferences(anonymous_account_instance=fixture.origin + "/")
@@ -415,7 +406,7 @@ def main():
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
             run_steps(args, (phone, fixture), check_threads, check_folding, check_search, check_sorting, check_single_thread, check_replies,
-                      check_locked, check_failures, check_long_discussion, check_swipes, check_lists, check_filter, check_signed_out)
+                      check_locked, check_failures, check_long_discussion, check_swipes, check_lists, check_signed_out)
 
 
 if __name__ == "__main__":

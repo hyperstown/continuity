@@ -300,9 +300,7 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="settings_tab_3_summary">Pestaña 3</string>
     <string name="settings_tab_title">Título</string>
     <string name="settings_tab_post_type">Tipo</string>
-    <string name="settings_tab_community_name">Nombre del subreddit (sin el prefijo r/)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Nombre de usuario (sin el prefijo u/)</string>
     <string name="no_developer_easter_egg">No hay opciones de desarrollador aquí</string>
     <string name="no_link_available">No fue posible obtener el enlace</string>
     <!-- The translation is repetitive, removed a word for clarifying, it is a literal translation from English -->
@@ -685,7 +683,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="post_filter_preference_activity_label">Filtro de publicaciones</string>
     <string name="search_users_result_activity_label">Usuarios</string>
     <string name="multireddit_selection_activity_label">Seleccionar multireddit</string>
-    <string name="action_save_to_database">Guardar a la base de datos</string>
     <string name="action_read_all_messages">Leer todos los mensajes</string>
     <string name="search_only_communities_hint">Buscar subreddits</string>
     <string name="search_only_users_hint">Buscar usuarios</string>
@@ -715,30 +712,20 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="hide_read_posts">Ocultar posts leídos</string>
     <string name="filter_posts">Filtrar posts</string>
     <string name="only_nsfw">Sólo NSFW</string>
-    <string name="only_spoiler">Sólo spoilers</string>
     <string name="title_excludes_strings_hint">Título: Excluir palabras clave (palabra1, palabra2)</string>
     <string name="title_excludes_regex_hint">Título: Excluye Regex</string>
     <string name="exclude_communities_hint">Excluir subreddits (p.ej. funny, AskReddit)</string>
     <string name="exclude_users_hint">Excluir usuarios (p.ej. Hostilenemy, random)</string>
-    <string name="min_vote_hint">Votos mínimos (-1: sin restricción)</string>
-    <string name="max_vote_hint">Votos máximos (-1: sin restricción)</string>
-    <string name="min_comments_hint">Comentarios mínimos (-1: sin restricción)</string>
-    <string name="max_comments_hint">Comentarios máximos (-1: sin restricción)</string>
     <string name="post_filter_name_hint">Nombre de filtro de publicación</string>
     <string name="post_filter_requires_a_name">¿Cuál es el nombre de este filtro de publicaciones\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' Ya Existe</string>
-    <string name="duplicate_post_filter_dialog_message">¿Sobrescribir\?</string>
     <string name="home">Inicio</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
-    <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Usuario: %1$s</string>
-    <string name="post_filter_usage_user_all">Usuario</string>
     <string name="post_filter_usage_multireddit">MultiReddit: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">MultiReddit</string>
     <string name="post_filter_usage_search">Búsqueda</string>
     <string name="community">Subreddit</string>
     <string name="user">Usuario</string>
-    <string name="edit_post_filter_name_of_usage_info">Dejar vacío para aplicar este filtro de publicaciones a todos los subreddits / usuarios / multireddits</string>
     <string name="read_all_messages_success">Todos los mensajes leídos correctamente</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s ha sido añadido a multireddit %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Imposible añadir %1$s a multireddit %2$s</string>
@@ -793,7 +780,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="only_on_cellular_data">Solo con datos móviles</string>
     <string name="upvote">Upvote</string>
     <string name="downvote">Downvote</string>
-    <string name="select">Seleccionar</string>
     <string name="exclude_community">Excluir este subreddit</string>
     <string name="exclude_user">Excluir este usuario</string>
     <!-- Fuzzy -->

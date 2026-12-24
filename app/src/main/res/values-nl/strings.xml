@@ -290,9 +290,7 @@
     <string name="settings_tab_3_summary">Tabblad 3</string>
     <string name="settings_tab_title">Titel</string>
     <string name="settings_tab_post_type">Type</string>
-    <string name="settings_tab_community_name">Gemeenschapsnaam (zonder r/-voorvoegsel)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Gebruikersnaam (zonder u/-voorvoegsel)</string>
     <string name="no_developer_easter_egg">Er zijn hier geen ontwikkelaarsopties</string>
     <string name="no_link_available">De link kan niet worden opgehaald</string>
     <string name="discard">Verwerpen\?</string>
@@ -671,7 +669,6 @@ not: "5 uren" -->
     <string name="post_filter_preference_activity_label">Post Filter</string>
     <string name="search_users_result_activity_label">Gebruikers</string>
     <string name="multireddit_selection_activity_label">Selecteer een Multireddit</string>
-    <string name="action_save_to_database">Opslaan naar Database</string>
     <string name="action_read_all_messages">Lees Alle Berichten</string>
     <string name="search_only_communities_hint">Zoek gemeenschappen</string>
     <string name="search_only_users_hint">Zoek gebruikers</string>
@@ -694,26 +691,16 @@ not: "5 uren" -->
     <string name="hide_read_posts">Verberg Gelezen Posts</string>
     <string name="filter_posts">Filter Posts</string>
     <string name="only_nsfw">Alleen NSFW</string>
-    <string name="only_spoiler">Alleen Spoiler</string>
-    <string name="min_vote_hint">Min stem (-1: geen restrictie)</string>
-    <string name="max_vote_hint">Max stem (-1: geen restrictie)</string>
-    <string name="min_comments_hint">Min reacties (-1: geen restrictie)</string>
-    <string name="max_comments_hint">Max reacties (-1: geen restrictie)</string>
     <string name="post_filter_name_hint">Post Filter Naam</string>
     <string name="post_filter_requires_a_name">Wat is de naam van deze post filter\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' Bestaat Al</string>
-    <string name="duplicate_post_filter_dialog_message">Overschrijven\?</string>
     <string name="home">Thuis</string>
     <string name="post_filter_usage_community">Gemeenschap: %1$s</string>
-    <string name="post_filter_usage_community_all">Gemeenschap</string>
     <string name="post_filter_usage_user">Gebruiker: %1$s</string>
-    <string name="post_filter_usage_user_all">Gebruiker</string>
     <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
-    <string name="post_filter_usage_multireddit_all">Multireddit</string>
     <string name="post_filter_usage_search">Zoeken</string>
     <string name="community">Gemeenschap</string>
     <string name="user">Gebruiker</string>
-    <string name="edit_post_filter_name_of_usage_info">Houd leeg om deze post filter toe te passen op alle gemeenschappen / gebruikers / multigemeenschappen</string>
     <string name="read_all_messages_success">Alle berichten succesvol gelezen</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s is toegevoegd aan multireddit %2$s</string>
     <string name="add_community_or_user_to_multireddit_failed">Niet in staat %1$s toe te voegen aan multireddit %2$s</string>
@@ -758,7 +745,6 @@ not: "5 uren" -->
     <string name="only_on_cellular_data">Alleen op Mobiele Data</string>
     <string name="upvote">Upvote</string>
     <string name="downvote">Downvote</string>
-    <string name="select">Selecteer</string>
     <string name="exclude_community">Sluit deze gemeenschap uit</string>
     <string name="exclude_user">Sluit deze gebruiker uit</string>
     <!-- Fuzzy -->

@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.post;
 
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
@@ -28,7 +27,6 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
-import eu.toldi.infinityforlemmy.activities.PostFilterPreferenceActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.ChangeReport;
 import eu.toldi.infinityforlemmy.apis.Changes;
@@ -46,6 +44,7 @@ import eu.toldi.infinityforlemmy.dto.ReadPostDTO;
 import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
 import eu.toldi.infinityforlemmy.dto.SavePostDTO;
 import eu.toldi.infinityforlemmy.events.PostChangedEvent;
+import eu.toldi.infinityforlemmy.filter.AddToFilterDialog;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.user.UserVoteHistory;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -341,7 +340,7 @@ public final class PostActions {
     }
 
     public void addToFilter(Post post) {
-        activity.startActivity(new Intent(activity, PostFilterPreferenceActivity.class).putExtra(PostFilterPreferenceActivity.EXTRA_POST, post));
+        AddToFilterDialog.show(activity, post);
     }
 
     public void moderate(Post post) {

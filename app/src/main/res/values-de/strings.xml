@@ -305,9 +305,7 @@
     <string name="settings_tab_3_summary">Reiter 3</string>
     <string name="settings_tab_title">Titel</string>
     <string name="settings_tab_post_type">Typ</string>
-    <string name="settings_tab_community_name">Community-Name (ohne r/ Präfix)</string>
     <!-- Fuzzy -->
-    <string name="settings_tab_username">Benutzername (ohne u/ Präfix)</string>
     <string name="no_developer_easter_egg">Es gibt hier keine Entwickleroptionen</string>
     <string name="no_link_available">Konnte den Link nicht abrufen</string>
     <string name="discard">Verwerfen\?</string>
@@ -696,7 +694,6 @@
     <string name="post_filter_preference_activity_label">Beitragsfilter</string>
     <string name="search_users_result_activity_label">Benutzer</string>
     <string name="multireddit_selection_activity_label">Wähle eine Multicommunity</string>
-    <string name="action_save_to_database">In der Datenbank speichern</string>
     <string name="action_read_all_messages">Alle Nachrichten als gelesen markieren</string>
     <string name="search_only_communities_hint">Subreddits durchsuchen</string>
     <string name="search_only_users_hint">Benutzer durchsuchen</string>
@@ -726,32 +723,22 @@
     <string name="hide_read_posts">Gelesene Beiträge verstecken</string>
     <string name="filter_posts">Beiträge filtern</string>
     <string name="only_nsfw">Nur NSFW</string>
-    <string name="only_spoiler">Nur Spoiler</string>
     <string name="title_excludes_strings_hint">Titel: schließt Schlüsselwörter aus (Wort 1, Wort 2)</string>
     <string name="title_excludes_regex_hint">Titel: Schließt RegEx aus</string>
     <string name="exclude_communities_hint">Schließt Subreddits aus (z. B. funny, AskReddit)</string>
     <string name="exclude_users_hint">Schließt Benutzer aus (z. B. Hostileenemy, random)</string>
-    <string name="min_vote_hint">Minimale Abstimmungen (-1: Keine Einschränkung)</string>
-    <string name="max_vote_hint">Maximale Abstimmungen (-1: Keine Einschränkung)</string>
-    <string name="min_comments_hint">Minimale Kommentare (-1: Keine Einschränkung)</string>
-    <string name="max_comments_hint">Maximale Kommentare (-1: Keine Einschränkung)</string>
     <string name="post_filter_name_hint">Name des Beitragsfilters</string>
     <string name="post_filter_requires_a_name">Wie lautet der Name des Beitragsfilters\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' existiert bereits</string>
-    <string name="duplicate_post_filter_dialog_message">Überschreiben\?</string>
     <string name="home">Home</string>
     <string name="post_filter_usage_community">Subreddit: %1$s</string>
-    <string name="post_filter_usage_community_all">Subreddit</string>
     <string name="post_filter_usage_user">Benutzer: %1$s</string>
-    <string name="post_filter_usage_user_all">Benutzer</string>
     <!-- This is inconsistant. Sometimes we call it Multireddit, other times MultiReddit. -->
     <string name="post_filter_usage_multireddit">Multicommunity: %1$s</string>
     <!-- This is inconsistant. Sometimes we call it Multireddit, other times MultiReddit. -->
-    <string name="post_filter_usage_multireddit_all">Multicommunity</string>
     <string name="post_filter_usage_search">Suche</string>
     <string name="community">Community</string>
     <string name="user">Benutzer</string>
-    <string name="edit_post_filter_name_of_usage_info">Leer lassen, um diesen Beitragsfilter auf alle Subreddits / Benutzer / Multicommunities anzuwenden</string>
     <string name="read_all_messages_success">Alle Nachrichten erfolgreich als gelesen markiert</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s wurde zu Multicommunity %2$s hinzugefügt</string>
     <string name="add_community_or_user_to_multireddit_failed">Konnte %1$s nicht zu Multicommunity %2$s hinzufügen</string>
@@ -807,7 +794,6 @@
     <string name="only_on_cellular_data">Nur bei mobilen Daten</string>
     <string name="upvote">Upvoten</string>
     <string name="downvote">Downvoten</string>
-    <string name="select">Auswählen</string>
     <string name="exclude_community">Dieses Subreddit ausschließen</string>
     <string name="exclude_user">Diesen Benutzer ausschließen</string>
     <!-- Fuzzy -->
@@ -1017,8 +1003,6 @@
     <string name="confirm">Bestätigen</string>
     <string name="customize_comment_filter_activity_label">Kommentar Filter anpassen</string>
     <string name="action_add_to_home_screen">Zum Startbildschirm hinzufügen</string>
-    <string name="comment_filter_applied_to_all_subreddits">Auf alle Communitys angewendet</string>
-    <string name="post_filter_usage_embedded_more_count">und %1$d weitere</string>
     <string name="original_app">Die originale Reddit-App</string>
     <string name="sort_most_comments">Meistkommentiert</string>
     <string name="theme_item_filled_card_view_background_color">Ausgefüllte Kartenansicht Hintergrundfarbe</string>
@@ -1034,12 +1018,8 @@
     <string name="excludes_strings_hint">Schlüsselwörter ausschließen (wort1,wort2)</string>
     <string name="comment_filter_name_hint">Kommentarfilter-Name</string>
     <string name="comment_filter_requires_a_name">Wie lautet der name dieses Kommentarfilters?</string>
-    <string name="duplicate_comment_filter_dialog_title">„%1$s“ existiert bereits</string>
-    <string name="duplicate_comment_filter_dialog_message">Überschreiben?</string>
-    <string name="comment_filter_usage_embedded_more_count">und %1$d mehr</string>
     <string name="token_expired">Token abgelaufen</string>
     <string name="sort_new_comments">Neue Kommentare</string>
-    <string name="click_to_apply_post_filter">Zum Anwenden auf einige Post-Feeds hier klicken</string>
     <string name="token_expired_message">"Dein Token ist abgelaufen. Da Continuity dein Passwort nicht speichert, musst du dich manuell neu anmelden! "</string>
     <string name="settings_credits_original_app_description">"Infinity wurde von u/Hostilenemy erstellt "</string>
     <string name="sort_scaled">Skaliert</string>
