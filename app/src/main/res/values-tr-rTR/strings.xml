@@ -192,7 +192,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="mark_nsfw_failed">NSFW işaretlenemedi</string>
     <string name="unmark_nsfw_success">NSFW işareti başarıyla kaldırıldı</string>
     <string name="unmark_nsfw_failed">NSFW işareti kaldırılamadı</string>
-    <string name="only_allow_64_chars">Yalnızca 64 karakterden azına izin verilir</string>
     <string name="view_all_comments">Tüm yorumlara göz atmak için burayı tıklayın</string>
     <string name="notification_new_messages">%1$d Yeni Mesaj</string>
     <string name="label_account">Hesap</string>

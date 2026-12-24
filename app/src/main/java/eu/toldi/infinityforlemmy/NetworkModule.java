@@ -26,7 +26,6 @@ import retrofit2.Retrofit;
 @Module(includes = AppModule.class)
 abstract class NetworkModule {
 
-
     @Provides
     @Named("base")
     @Singleton
@@ -68,20 +67,6 @@ abstract class NetworkModule {
         return holder;
     }
 
-    /*@Provides
-    @Named("base")
-    @Singleton
-    static Retrofit provideBaseRetrofit(@Named("base") OkHttpClient okHttpClient) {
-        return new Retrofit.Builder()
-                .baseUrl(APIUtils.API_BASE_URI)
-                .client(okHttpClient)
-                .addConverterFactory(ScalarsConverterFactory.create())
-                .addConverterFactory(SortTypeConverterFactory.create())
-                .addCallAdapterFactory(GuavaCallAdapterFactory.create())
-                .addConverterFactory(GsonConverterFactory.create())
-                .build();
-    }*/
-
     @Provides
     static ConnectionPool provideConnectionPool() {
         return new ConnectionPool(0, 1, TimeUnit.NANOSECONDS);
@@ -91,59 +76,6 @@ abstract class NetworkModule {
     @Named("no_oauth")
     static RetrofitHolder provideRetrofit(@Named("base") RetrofitHolder retrofit) {
         return retrofit;
-    }
-
-    /**
-     * The current account's Lemmy instance, with the access token authenticator. Infinity pointed this client at
-     * oauth.reddit.com; Continuity keeps every request that may carry the user's token on the instance that issued it.
-     */
-    @Provides
-    @Named("oauth")
-    static Retrofit provideOAuthRetrofit(@Named("base") RetrofitHolder retrofit,
-                                         @Named("default") OkHttpClient okHttpClient) {
-        return retrofit.getRetrofit().newBuilder()
-                .client(okHttpClient)
-                .build();
-    }
-
-    @Provides
-    @Named("default")
-    @Singleton
-    static OkHttpClient provideOkHttpClient(@Named("base") OkHttpClient httpClient,
-                                            @Named("base") RetrofitHolder retrofit,
-                                            RedditDataRoomDatabase accountRoomDatabase,
-                                            @Named("current_account") SharedPreferences currentAccountSharedPreferences,
-                                            ConnectionPool connectionPool) {
-        return httpClient.newBuilder()
-                .authenticator(new AccessTokenAuthenticator(retrofit.getRetrofit(), accountRoomDatabase, currentAccountSharedPreferences))
-                .connectionPool(connectionPool)
-                .build();
-    }
-
-    @Provides
-    @Named("oauth_without_authenticator")
-    @Singleton
-    static Retrofit provideOauthWithoutAuthenticatorRetrofit(@Named("base") RetrofitHolder retrofit) {
-        // The current account's instance, like @Named("oauth").
-        return retrofit.getRetrofit();
-    }
-
-    @Provides
-    @Named("upload_media")
-    @Singleton
-    static Retrofit provideUploadMediaRetrofit(@Named("base") RetrofitHolder retrofit) {
-        // Infinity uploaded to Reddit's S3 buckets. Continuity uploads through Lemmy's pict-rs, so nothing needs
-        // this client; it stays on the current instance so no request can reach Reddit.
-        return retrofit.getRetrofit();
-    }
-
-    @Provides
-    @Named("upload_video")
-    @Singleton
-    static Retrofit provideUploadVideoRetrofit(@Named("base") RetrofitHolder retrofit) {
-        // Infinity uploaded to Reddit's S3 buckets. Continuity uploads through Lemmy's pict-rs, so nothing needs
-        // this client; it stays on the current instance so no request can reach Reddit.
-        return retrofit.getRetrofit();
     }
 
     @Provides

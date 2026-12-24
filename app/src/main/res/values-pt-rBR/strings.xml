@@ -188,7 +188,6 @@
     <string name="mark_nsfw_failed">Falha ao marcar como NSFW</string>
     <string name="unmark_nsfw_success">Desmarcado como NSFW com sucesso</string>
     <string name="unmark_nsfw_failed">Falha ao desmarcar como NSFW</string>
-    <string name="only_allow_64_chars">Permitido apenas 64 caracteres ou menos</string>
     <string name="view_all_comments">Clique aqui para navegar por todos os comentários</string>
     <string name="notification_new_messages">%1$d Novas mensagens</string>
     <string name="label_account">Conta</string>

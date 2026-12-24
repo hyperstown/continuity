@@ -54,7 +54,7 @@
 -keep,allowobfuscation interface <1>
 
 # Retrofit 2.9 predates the full-mode rules for reflected return types.
-# Call<T>, ListenableFuture<Response<T>> and suspend methods need their signature endpoints.
+# Call<T> and suspend methods need their signature endpoints.
 -if interface * { @retrofit2.http.* public *** *(...); }
 -keep,allowoptimization,allowshrinking,allowobfuscation class <3>
 -keep,allowobfuscation,allowshrinking class retrofit2.Response

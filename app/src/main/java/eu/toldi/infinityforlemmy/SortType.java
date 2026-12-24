@@ -10,26 +10,14 @@ public class SortType {
 
     @NonNull
     private final Type type;
-    @Nullable
-    private final Time time;
 
     public SortType(@NonNull Type type) {
-        this(type, type.getTime());
-    }
-
-    public SortType(@NonNull Type type, @Nullable Time time) {
         this.type = type;
-        this.time = time;
     }
 
     @NonNull
     public Type getType() {
         return type;
-    }
-
-    @Nullable
-    public Time getTime() {
-        return time;
     }
 
     public enum Type {
@@ -85,55 +73,6 @@ public class SortType {
                 }
             }
             return otherwise;
-        }
-
-        /** The period of a "top" sort, such as the last week. */
-        @Nullable
-        Time getTime() {
-            for (Time time : Time.values()) {
-                if (value.equalsIgnoreCase(TOP.value + time.value)) {
-                    return time;
-                }
-            }
-            return null;
-        }
-
-        public static Type fromValue(String value) {
-            for (Type type : values()) {
-                if (type.value.equalsIgnoreCase(value)) {
-                    return type;
-                }
-            }
-            return null;
-        }
-    }
-
-    public enum Time {
-        HOUR("hour"),
-        SIX_HOURS("SixHour"),
-        TWELVE_HOURS("TwelveHour"),
-        DAY("day"),
-        WEEK("week"),
-        MONTH("month"),
-        THREE_MONTHS("ThreeMonths"),
-        SIX_MONTHS("SixMonths"),
-        NINE_MONTHS("NineMonths"),
-        YEAR("year"),
-        ALL("all");
-
-        public final String value;
-
-        Time(String value) {
-            this.value = value;
-        }
-
-        public static Time fromValue(String value) {
-            for (Time time : values()) {
-                if (time.value.equalsIgnoreCase(value)) {
-                    return time;
-                }
-            }
-            return null;
         }
     }
 }

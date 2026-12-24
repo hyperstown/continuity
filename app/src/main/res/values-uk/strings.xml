@@ -185,7 +185,6 @@
     <string name="mark_nsfw_failed">Не вдалося позначити як НБДР</string>
     <string name="unmark_nsfw_success">Успішно забрано позначку НБДР</string>
     <string name="unmark_nsfw_failed">Не вдалося забрати позначку НБДР</string>
-    <string name="only_allow_64_chars">Дозволено лише не більше 64 знаків</string>
     <string name="view_all_comments">Клацніть тут, щоб переглянути всі коментарі</string>
     <string name="notification_new_messages">%1$d нових повідомлень</string>
     <string name="label_account">Обліковий запис</string>

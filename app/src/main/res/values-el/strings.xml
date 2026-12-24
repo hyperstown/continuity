@@ -174,7 +174,6 @@
     <string name="mark_nsfw_failed">"Η επισήμανση ως NSFW απέτυχε"</string>
     <string name="unmark_nsfw_success">"Αφαίρεση επισήμανσης NSFW επιτυχώς"</string>
     <string name="unmark_nsfw_failed">"Η αφαίρεση επισήμανσης NSFW απέτυχε"</string>
-    <string name="only_allow_64_chars">"Να επιτρέπονται μόνο λιγότεροι από 64 χαρακτήρες"</string>
     <string name="view_all_comments">Κάνε κλικ εδώ για να περιηγηθείς σε όλα τα σχόλια</string>
     <string name="notification_new_messages">"%1$d Νέα Μηνύματα"</string>
     <string name="label_account">"Λογαριασμός"</string>

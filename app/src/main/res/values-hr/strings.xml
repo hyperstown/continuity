@@ -197,7 +197,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">Dopusti manje od 64 znaka</string>
     <string name="view_all_comments">Dodirnite ovdje da biste vidjeli sve komentare</string>
     <string name="notification_new_messages">%1$d Nove/ih poruke/a</string>
     <string name="label_account">Račun</string>

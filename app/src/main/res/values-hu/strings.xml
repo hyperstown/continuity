@@ -182,7 +182,6 @@
     <string name="mark_nsfw_failed">NSFW-nek jelölése sikertelen</string>
     <string name="unmark_nsfw_success">NSFW-nek jelölés visszavonása sikeres</string>
     <string name="unmark_nsfw_failed">NSFW-nek jelölésének visszavonása sikeretelen</string>
-    <string name="only_allow_64_chars">Csak 64-nél kevesebb karakter engedélyezett</string>
     <string name="view_all_comments">Koppints ide az összes komment böngészéséhez</string>
     <string name="notification_new_messages">%1$d Új üzenet</string>
     <string name="label_account">Fiók</string>

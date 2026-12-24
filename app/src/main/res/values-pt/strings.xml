@@ -190,7 +190,6 @@
     <string name="mark_nsfw_failed">Falhou ao marcar como 18+</string>
     <string name="unmark_nsfw_success">Desmarcado como 18+ com sucesso</string>
     <string name="unmark_nsfw_failed">Falhou ao desmarcar como 18+</string>
-    <string name="only_allow_64_chars">Permitir apenas menos de 64 caracteres</string>
     <string name="view_all_comments">Clique aqui para explorar todos os comentários</string>
     <string name="notification_new_messages">%1$d Mensagens Novas</string>
     <string name="label_account">Conta</string>

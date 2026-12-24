@@ -188,7 +188,6 @@
     <string name="unmark_nsfw_failed">Bỏ đánh dấu NSFW thất bại</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">Chỉ cho phép ít hơn 64 ký tự</string>
     <string name="view_all_comments">Nhấn vào đây để xem tất cả các bình luận</string>
     <string name="notification_new_messages">%1$d Tin nhắn mới</string>
     <string name="label_account">Tài khoản</string>

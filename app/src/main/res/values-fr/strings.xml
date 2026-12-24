@@ -208,7 +208,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">Autoriser 64 caractères maximum</string>
     <string name="view_all_comments">Appuyez ici pour parcourir tous les commentaires</string>
     <string name="notification_new_messages">%1$d nouveau(x) message(s)</string>
     <string name="label_account">Compte</string>

@@ -194,7 +194,6 @@
     <string name="unmark_nsfw_success">Se desmarcó como NSFW correctamente</string>
     <string name="unmark_nsfw_failed">No fue posible desmarcar como NSFW</string>
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">Permitir menos de 64 caracteres</string>
     <string name="view_all_comments">Toca aquí para ver todos los comentarios</string>
     <!-- Galardón means award
 Premio means prize, so it's better suited the first word instead of the second one -->

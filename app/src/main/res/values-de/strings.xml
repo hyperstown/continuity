@@ -195,7 +195,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">Erlaubt nur weniger als 64 Zeichen</string>
     <string name="view_all_comments">Hier klicken, um alle Kommentare anzuzeigen</string>
     <string name="notification_new_messages">%1$d neue Nachrichten</string>
     <string name="label_account">Konto</string>

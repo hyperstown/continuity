@@ -183,7 +183,6 @@
     <string name="mark_nsfw_failed">Contrassegnazione come NSFW non riuscita</string>
     <string name="unmark_nsfw_success">Non più contrassegnato come NSFW</string>
     <string name="unmark_nsfw_failed">Deseleziona NSFW non riuscito</string>
-    <string name="only_allow_64_chars">Consentire solo meno di 64 caratteri</string>
     <string name="view_all_comments">Clicca qui per sfogliare tutti i commenti</string>
     <string name="notification_new_messages">%1$d Nuovi Messaggi</string>
     <string name="label_account">Account</string>

@@ -185,7 +185,6 @@
     <string name="mark_nsfw_failed">Nie udało się oznaczyć jako NSFW</string>
     <string name="unmark_nsfw_success">Odznaczono NSFW pomyślnie</string>
     <string name="unmark_nsfw_failed">Nie udało się odznaczyć NSFW</string>
-    <string name="only_allow_64_chars">Dozwolone jest tylko mniej niż 64 znaków</string>
     <string name="view_all_comments">Naciśnij tutaj aby przeglądać wszystkie komentarze</string>
     <string name="notification_new_messages">%1$d nowych wiadomości</string>
     <string name="label_account">Konto</string>

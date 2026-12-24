@@ -207,7 +207,6 @@
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">63文字まで入力可能です</string>
     <string name="view_all_comments">タップして全てのコメントを表示</string>
     <string name="notification_new_messages">%1$d個の新しいメッセージ</string>
     <string name="label_account">アカウント</string>

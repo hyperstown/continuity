@@ -195,7 +195,6 @@
     <string name="mark_nsfw_failed">Marcare NSFW eșuată</string>
     <string name="unmark_nsfw_success">Anulare marcaj NSFW reușită</string>
     <string name="unmark_nsfw_failed">Anulare marcaj NSFW eșuată</string>
-    <string name="only_allow_64_chars">Permis doar sub 64 de caractere</string>
     <string name="view_all_comments">Apasă aici pentru a citi toate comentariile</string>
     <!-- Fuzzy -->
     <string name="notification_new_messages">%1$d Mesaje Noi</string>

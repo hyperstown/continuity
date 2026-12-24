@@ -185,7 +185,6 @@
     <string name="mark_nsfw_failed">标记 NSFW 失败</string>
     <string name="unmark_nsfw_success">已取消标记 NSFW</string>
     <string name="unmark_nsfw_failed">取消标记 NSFW 失败</string>
-    <string name="only_allow_64_chars">只允许少于 64 个字符</string>
     <string name="view_all_comments">点此查看所有评论</string>
     <string name="notification_new_messages">%1$d 条新消息</string>
     <string name="label_account">账户</string>
@@ -488,7 +487,6 @@
     <string name="theme_item_username_color_detail">应用于：用户名</string>
     <string name="theme_item_community_color">版块颜色</string>
     <string name="theme_item_community_color_detail">应用于：版块名称</string>
-    <!-- What is “Author Flair”？ -->
     <string name="theme_item_submitter_color">楼主</string>
     <string name="theme_item_submitter_color_detail">应用于：评论中的楼主</string>
     <string name="theme_item_moderator_color">版主</string>

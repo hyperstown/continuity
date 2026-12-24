@@ -58,7 +58,6 @@ import eu.toldi.infinityforlemmy.activities.ViewVideoActivity;
 import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CommentMoreBottomSheetFragment;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.FlairBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.fragments.BlockListFragment;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
@@ -116,9 +115,6 @@ public interface AppComponent {
     void inject(SubscribedThingListingActivity subscribedThingListingActivity);
 
     void inject(SubscribedSubredditsListingFragment subscribedSubredditsListingFragment);
-
-    void inject(FlairBottomSheetFragment flairBottomSheetFragment);
-
     void inject(UrlMenuBottomSheetFragment urlMenuBottomSheetFragment);
 
     void inject(CommentsListingFragment commentsListingFragment);

@@ -191,7 +191,6 @@
     <string name="mark_nsfw_failed">Невозможно отметить как NSFW</string>
     <string name="unmark_nsfw_success">Отметка NSFW снята успешно</string>
     <string name="unmark_nsfw_failed">Невозможно снять отметку NSFW</string>
-    <string name="only_allow_64_chars">Допускается не более 64 символов</string>
     <string name="view_all_comments">Нажмите здесь, чтобы посмотреть все комментарии</string>
     <string name="notification_new_messages">%1$d новых сообщений</string>
     <string name="label_account">Аккаунт</string>

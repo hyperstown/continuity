@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
@@ -15,14 +14,9 @@ public class SortTypeTest {
     }
 
     @Test
-    public void everyTopSortKnowsItsPeriod() {
+    public void onlyTheTopOfAPeriodNamesThePeriod() {
         for (SortType.Type type : SortType.Type.values()) {
-            SortType.Time time = new SortType(type).getTime();
-            if (type.name().startsWith("TOP_")) {
-                assertEquals(type.name(), "TOP_" + time.name());
-            } else {
-                assertNull(type.name(), time);
-            }
+            assertEquals(type.name(), type.name().startsWith("TOP_"), type.isTopOfPeriod());
         }
     }
 }

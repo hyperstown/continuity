@@ -195,7 +195,6 @@
     <string name="mark_nsfw_failed">"NSFW 표기 실패"</string>
     <string name="unmark_nsfw_success">"성공적으로 NSFW 표기 해제"</string>
     <string name="unmark_nsfw_failed">"NSFW 표기 해제 실패"</string>
-    <string name="only_allow_64_chars">"64자 이하로만 허용"</string>
     <string name="view_all_comments">"여기를 눌러 모든 댓글을 확인하세요"</string>
 
     <!-- Fuzzy -->

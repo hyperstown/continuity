@@ -203,7 +203,6 @@ Behavior -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="only_allow_64_chars">केवल 64 से कम अक्षरों की अनुमति</string>
     <string name="view_all_comments">सभी टिप्पणियां देखने के लिए यहां दबाएं</string>
     <string name="notification_new_messages">%1$d नया संदेश</string>
     <string name="label_account">खाता</string>

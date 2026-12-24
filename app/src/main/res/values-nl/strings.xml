@@ -184,7 +184,6 @@
     <string name="mark_nsfw_failed">Het markeren als NSFW is mislukt</string>
     <string name="unmark_nsfw_success">Het bericht is gedemarkeerd als NSFW</string>
     <string name="unmark_nsfw_failed">Het demarkeren als NSFW is mislukt</string>
-    <string name="only_allow_64_chars">Niet meer dan 64 tekens toestaan</string>
     <string name="view_all_comments">Druk hier om alle reacties te tonen</string>
     <string name="notification_new_messages">%1$d nieuwe berichten</string>
     <string name="label_account">Account</string>

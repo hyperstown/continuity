@@ -255,7 +255,6 @@
     <string name="mark_nsfw_failed">Mark NSFW failed</string>
     <string name="unmark_nsfw_success">Unmark NSFW successfully</string>
     <string name="unmark_nsfw_failed">Unmark NSFW failed</string>
-    <string name="only_allow_64_chars">Only allow less than 64 characters</string>
     <string name="view_all_comments">Click here to browse all comments</string>
     <string name="notification_new_messages">%1$d New Messages</string>
     <string name="label_account">Account</string>

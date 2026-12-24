@@ -187,7 +187,6 @@
     <string name="mark_nsfw_failed">Označení jako NSFW selhalo</string>
     <string name="unmark_nsfw_success">Úspěšně zrušeno označení NSFW</string>
     <string name="unmark_nsfw_failed">Zrušení označení NSFW selhalo</string>
-    <string name="only_allow_64_chars">Povoleno pouze méně než 64 znaků</string>
     <string name="view_all_comments">Klikněte sem pro prohlížení všech komentářů</string>
     <string name="notification_new_messages">%1$d nových zpráv</string>
     <string name="label_account">Účet</string>

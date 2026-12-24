@@ -535,7 +535,6 @@
     <string name="customize_comment_filter_activity_label">Muokkaa kommenttisuodatinta</string>
     <string name="action_unhide_post">Poista viestin piilotus</string>
     <string name="confirm">Vahvista</string>
-    <string name="only_allow_64_chars">Salli vain 64 kirjainta</string>
     <string name="mark_nsfw_success">Merkitty onnistuneesti NSFW:ksi</string>
     <string name="no_storage_permission">Ei oikeutta tallenustilaan tiedoston tallentamista varten</string>
     <string name="confirm_delete_all_recent_searches">Oletko varma, että haluat poistaa kaikki viimeaikaiset haut?</string>
