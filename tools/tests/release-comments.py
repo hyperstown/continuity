@@ -5,9 +5,8 @@ import json
 import re
 import time
 from urllib.parse import parse_qs, urlsplit
-from xml.etree import ElementTree
 
-from android_ui import check_parser, serve_fixture, tested_app
+from android_ui import bounds, check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19130
@@ -68,10 +67,7 @@ class ThreadHandler(Handler):
 def tap_comment_action(phone, body, action):
     # Both the main list and thread detail reuse item_comment. Only tap this comment's button.
     for attempt in range(12):
-        path = "/sdcard/continuity-thread-ui.xml"
-        phone.adb("shell", "uiautomator", "dump", path)
-        xml = ElementTree.fromstring(phone.adb("exec-out", "cat", path))
-        for row in xml.iter("node"):
+        for row in phone.nodes():
             if row.get("resource-id") != phone.app + ":id/linear_layout_item_comment":
                 continue
             if not any(n.get("text") == body for n in row.iter("node")):
@@ -89,12 +85,6 @@ def tap_comment_action(phone, body, action):
     raise AssertionError(f"Could not tap {action} on {body}")
 
 
-def visible_texts(phone):
-    path = "/sdcard/continuity-thread-ui.xml"
-    phone.adb("shell", "uiautomator", "dump", path)
-    return [node.get("text") for node in ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node")]
-
-
 def tap_after_scrolling(phone, label):
     # Long bottom sheets can hide their last options below the screen edge on small devices.
     for attempt in range(4):
@@ -108,11 +98,9 @@ def tap_after_scrolling(phone, label):
 
 
 def text_bounds(phone, text):
-    path = "/sdcard/continuity-thread-ui.xml"
-    phone.adb("shell", "uiautomator", "dump", path)
-    for node in ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node"):
+    for node in phone.nodes():
         if node.get("text") == text:
-            return tuple(map(int, re.findall(r"\d+", node.get("bounds"))))
+            return bounds(node)
     raise AssertionError(f"{text} is not on screen")
 
 
@@ -192,7 +180,7 @@ def main():
         with serve_fixture(phone, InboxFixture(GUEST_PORT, ThreadHandler), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             check_swipe_actions(phone, fixture)
-            phone.start("AccountSavedThingActivity", "--ei", "vote_filter", "-1")
+            phone.start("AccountListActivity", "--es", "list", "downvoted")
             phone.element("Comments", tap=True)
             phone.element("Nested reply")
             # The comment list sits in a pager here, which would answer a swipe right by going back to the posts.
@@ -223,7 +211,7 @@ def main():
             phone.element("ReplyFromContinuity")
             if ("reply", PARENT, "ReplyFromContinuity") not in fixture.events:
                 raise AssertionError("The nested reply did not reach the selected parent")
-            shown = visible_texts(phone).count("Nested reply")
+            shown = phone.texts().count("Nested reply")
             if shown != 1:
                 raise AssertionError(f"Replying in a thread must not show its existing replies again, saw Nested reply {shown} times")
             print("In-thread parent navigation and nested reply passed.", flush=True)

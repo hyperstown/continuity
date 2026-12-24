@@ -46,13 +46,8 @@ def check_profile(phone, fixture):
     fixture.await_request("Blocking", "user/block", person_id=8, block=True)
     phone.menu("Unblock User")
     fixture.await_request("Unblocking", "user/block", person_id=8, block=False)
-    phone.adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
-    try:
-        phone.adb("shell", "settings", "put", "system", "user_rotation", "1")
-        time.sleep(3)
+    with phone.landscape():
         phone.await_text("Likes tea")
-    finally:
-        phone.adb("shell", "settings", "put", "system", "user_rotation", "0")
     print("A profile shows its biography, blocks and turns.", flush=True)
 
 

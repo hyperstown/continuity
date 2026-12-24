@@ -29,7 +29,7 @@ def check_sensitive_content(phone, fixture):
     """The setting is stored for the account, and every screen has to look for it under the same name."""
     phone.start("ViewPostDetailActivity", "--ei", "EPI", "23")
     phone.await_text(WARNING)
-    phone.open_setting("NSFW & Spoiler", "Enable NSFW")
+    phone.open_setting("NSFW", "Enable NSFW")
     phone.start("ViewPostDetailActivity", "--ei", "EPI", "23")
     phone.await_text("Sensitive tea")
     assert WARNING not in phone.texts(), "The app hides sensitive content though the account wants to see it"

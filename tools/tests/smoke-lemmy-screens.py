@@ -104,20 +104,6 @@ class ScreensHandler(Handler):
         return super().do_GET()
 
 
-def dismiss_not_responding(phone):
-    """Taps Wait on an "isn't responding" dialog, which slow software rendering can raise, and names the app."""
-    xml = phone.adb("exec-out", "uiautomator", "dump", "/dev/tty")
-    title = re.search(r'text="([^"]*isn.t responding)"', xml)
-    if not title:
-        return
-    print(f"Dismissed: {title.group(1)}", flush=True)
-    try:
-        phone.element("Wait", tap=True, timeout=5)
-    except AssertionError:
-        pass
-    time.sleep(2)
-
-
 def scroll_down(phone):
     size = re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1]
     width, height = int(size[0]), int(size[1])
@@ -134,8 +120,7 @@ def community_suggestion(phone):
     """Typing in Search must suggest the fixture's Gardens community."""
     deadline = time.monotonic() + 20
     while time.monotonic() < deadline:
-        xml = phone.adb("exec-out", "uiautomator", "dump", "/dev/tty")
-        if "gardens" in xml.lower():
+        if any("gardens" in text.lower() for text in phone.texts()):
             print("search: suggests gardens", flush=True)
             return
         time.sleep(1)
@@ -174,13 +159,11 @@ def check_download(phone, shots, origin):
 
 
 def screen(phone, shots, name, activity, expected, *extras, resource_id=None):
-    dismiss_not_responding(phone)
     phone.start(activity, *extras)
     try:
         phone.element(expected, resource_id=resource_id, timeout=25)
     except AssertionError:
-        # A system dialog may cover the app, or the element may sit below the fold on a small screen.
-        dismiss_not_responding(phone)
+        # The element may sit below the fold on a small screen.
         scroll_down(phone)
         phone.element(expected, resource_id=resource_id, timeout=20)
     time.sleep(1)
@@ -200,7 +183,6 @@ def main():
         phone.adb_bytes = lambda *a: __import__("subprocess").check_output(phone.command + list(a), timeout=40)
         with serve_fixture(phone, InboxFixture(GUEST_PORT, ScreensHandler), GUEST_PORT) as fixture:
             # The sign-in form and its instance suggestions, before signing in.
-            dismiss_not_responding(phone)
             phone.start("LoginActivity")
             phone.element("user_login_button", resource_id=args.app + ":id/user_login_button", timeout=30)
             time.sleep(1)
@@ -237,7 +219,7 @@ def main():
             # Clearing the text goes back to recent searches; the suggestions must not stay.
             phone.element("clear_search_edit_view_search_activity", tap=True)
             deadline = time.monotonic() + 15
-            while "gardens" in phone.adb("exec-out", "uiautomator", "dump", "/dev/tty").lower():
+            while any("gardens" in text.lower() for text in phone.texts()):
                 if time.monotonic() > deadline:
                     raise AssertionError("Clearing the search text left the community suggestions")
                 time.sleep(1)
@@ -247,7 +229,7 @@ def main():
             phone.start("ViewPostDetailActivity", "--ei", "EPI", str(NSFW_POST))
             phone.element("This post contains sensitive content.", timeout=25)
             shot(phone, args.shots, "sensitive-warning")
-            if "Sensitive fixture post" in phone.adb("exec-out", "uiautomator", "dump", "/dev/tty"):
+            if "Sensitive fixture post" in phone.texts():
                 raise AssertionError("The sensitive post was shown behind its warning")
             phone.element("Leave", tap=True)
             phone.await_activity("ViewPostDetailActivity", active=False)

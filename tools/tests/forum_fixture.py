@@ -1,8 +1,11 @@
-"""A small Lemmy 0.19 instance in memory: communities, people, posts and comments, whose subscriptions and blocks last.
+"""A small Lemmy 0.19 instance in memory: communities, people, posts and comments. It remembers what the accounts do with
+them: subscriptions, blocks, votes, and which posts are saved, read or hidden.
 
 It keeps every request, so that a check can tell what the app asked for, and for whom.
 """
 
+from datetime import datetime, timedelta, timezone
+import io
 import json
 import time
 from urllib.parse import parse_qsl, urlsplit
@@ -27,6 +30,7 @@ class ForumFixture(InboxFixture):
                             4: self.community(4, "teagarden", "Tea garden", OTHER),
                             6: self.community(6, "teagarden", "Tea garden at home", self.origin)}
         self.followed = {1: [2, 3], 9: []}             # the communities of each account
+        self.moderated = {}
         self.blocked = {"person": [7], "community": [], "instance": [5]}
         self.instances = {5: "loud.test", 11: "other.test"}
         self.posts = [self.post(21, "Tea in the garden", self.fan, 2), self.post(23, "Sensitive tea", self.fan, 2, nsfw=True)]
@@ -34,6 +38,9 @@ class ForumFixture(InboxFixture):
         # What this instance finds under the addresses of others, and the original address of a post of which another has a copy.
         self.elsewhere = {f"{OTHER}/post/77": ("post", 21), f"{OTHER}/comment/88": ("comment", 105), "https://third.test/post/5": ("post", 21)}
         self.copies = {"900": "https://third.test/post/5"}
+        # What the accounts did with posts, the oldest first. The keys are the ids of the account and of the post.
+        self.read, self.saved, self.hidden, self.votes = {}, {}, {}, {}
+        self.failures = 0                              # how many of the next requests for lists of posts fail
         self.asked = []
 
     @staticmethod
@@ -46,6 +53,13 @@ class ForumFixture(InboxFixture):
         return {"id": ident, "name": title, "community_id": community_id, "creator_id": creator["id"], "nsfw": False,
                 "ap_id": f"{self.origin}/post/{ident}", "published": PUBLISHED, "locked": False, "deleted": False, "removed": False,
                 "featured_community": False, "featured_local": False, "local": True, "language_id": 0, "creator": creator, **values}
+
+    def add_posts(self, count, communities=(2, 3, 4, 6)):
+        """Fills lists: "Post 1" is the newest one, and each of the others an hour older than the one before."""
+        now = datetime.now(timezone.utc)
+        for n in range(1, count + 1):
+            self.posts.append(self.post(1000 + n, f"Post {n}", self.fan, communities[n % len(communities)],
+                                        published=(now - timedelta(hours=n)).strftime("%Y-%m-%dT%H:%M:%SZ")))
 
     def comment(self, ident, content, creator, post_id):
         return {"id": ident, "content": content, "post_id": post_id, "creator_id": creator["id"], "path": f"0.{ident}",
@@ -77,16 +91,42 @@ class ForumFixture(InboxFixture):
                            "bot_account": False, "instance_id": 1, **who},
                 "is_admin": False, "counts": {"person_id": who["id"], "post_count": 2, "comment_count": 61}}
 
-    def post_view(self, post):
-        creator = post["creator"]
-        return {"post": {key: value for key, value in post.items() if key != "creator"}, "creator": creator,
+    def post_view(self, post, account=None):
+        key = (account and account["id"], post["id"])
+        vote = self.votes.get(key, 0)
+        ups, downs = 3 + (vote > 0), 1 + (vote < 0)
+        view = {"post": {name: value for name, value in post.items() if name != "creator"}, "creator": post["creator"],
                 "community": self.communities[post["community_id"]], "creator_is_moderator": False, "creator_is_admin": False,
-                "saved": False, "read": False, "hidden": False, "subscribed": "Subscribed", "creator_blocked": False, "unread_comments": 0,
-                "counts": {"upvotes": 3, "downvotes": 1, "score": 2, "comments": len(self.comments), "child_count": 0}}
+                "saved": key in self.saved, "read": key in self.read, "hidden": key in self.hidden, "subscribed": "Subscribed",
+                "creator_blocked": False, "unread_comments": 0,
+                "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs, "comments": len(self.comments), "child_count": 0,
+                           "published": post["published"], "newest_comment_time": post["published"]}}
+        if vote:
+            view["my_vote"] = vote
+        return view
 
-    def comment_view(self, comment):
+    def is_listed(self, post, query, account):
+        """Whether Lemmy lists the post for these parameters. See PostQuery in crates/db_views/src/post_view.rs."""
+        community, who = self.communities[post["community_id"]], account and account["id"]
+        key, kind = (who, post["id"]), query.get("type_", "Local")
+        vote = self.votes.get(key, 0)
+        names = [f"{community['name']}@{urlsplit(community['actor_id']).netloc}"] + [community["name"]] * community["local"]
+
+        def wants(name, otherwise="false"):
+            return query.get(name, otherwise) == "true"
+        return ((not post["nsfw"] or wants("show_nsfw"))
+                and (query["community_name"] in names if "community_name" in query else
+                     kind == "All" or kind == "Local" and community["local"]
+                     or kind == "Subscribed" and post["community_id"] in self.followed.get(who, [])
+                     or kind == "ModeratorView" and post["community_id"] in self.moderated.get(who, []))
+                and (key in self.saved if wants("saved_only") else key not in self.read or wants("show_read", "true"))
+                and (key not in self.hidden or wants("show_hidden"))
+                and (vote > 0 or not wants("liked_only")) and (vote < 0 or not wants("disliked_only")))
+
+    def comment_view(self, comment, account=None):
         post = next(post for post in self.posts if post["id"] == comment["post_id"])
-        view = self.post_view(post)
+        view = self.post_view(post, account)
+        view.pop("my_vote", None)
         view["comment"] = {key: value for key, value in comment.items() if key != "creator"}
         view["creator"] = comment["creator"]
         view["counts"] = {"upvotes": 3, "downvotes": 1, "score": 2, "child_count": 0}
@@ -108,13 +148,15 @@ class ForumHandler(Handler):
         fx = self.server
         body = self.rfile.read(int(self.headers["Content-Length"]))
         data, account, path = json.loads(body), self.account(), urlsplit(self.path).path
-        fx.asked.append({"method": "POST", "path": path, "parameters": data, "account": account and account["name"]})
+        fx.asked.append({"method": self.command, "path": path, "parameters": data, "account": account and account["name"]})
         answer = getattr(self, "post_" + path.removeprefix("/api/v3/").replace("/", "_"), None)
         if answer is None:
-            self.rfile = __import__("io").BytesIO(body)
+            self.rfile = io.BytesIO(body)
             return super().do_POST()
         status, body = answer(data, account) if account else (401, {"error": "not_logged_in"})
         self.send_json(status, body)
+
+    do_PUT = do_POST
 
     def page(self, rows, query):
         """One page of a list, as large as the app asks for."""
@@ -133,7 +175,8 @@ class ForumHandler(Handler):
             site["my_user"] = {
                 "local_user_view": {"person": account, "local_user": {"id": account["id"], "admin": False}, "counts": {"post_count": 1, "comment_count": 1}},
                 "follows": [{"community": fx.communities[ident], "follower": account} for ident in fx.followed[account["id"]]],
-                "moderates": [], "discussion_languages": [], "instance_blocks": instances,
+                "moderates": [{"community": fx.communities[ident], "moderator": account} for ident in fx.moderated.get(account["id"], [])],
+                "discussion_languages": [], "instance_blocks": instances,
                 "person_blocks": [{"person": account, "target": who} for who in fx.people if who["id"] in fx.blocked["person"]],
                 "community_blocks": [{"person": account, "community": fx.communities[ident]} for ident in fx.blocked["community"]]}
         return 200, site
@@ -160,22 +203,37 @@ class ForumHandler(Handler):
                 view["person"].update(bio="Likes **tea**", bot_account=who is fx.fan)
                 own = [fx.comment_view(comment) for comment in fx.comments if comment["creator"] is who]
                 return 200, {"person_view": view, "moderates": [], "comments": self.page(own, query),
-                             "posts": self.page([fx.post_view(post) for post in fx.posts if post["creator"] is who], query)}
+                             "posts": self.page([fx.post_view(post, account) for post in fx.posts if post["creator"] is who], query)}
         return 404, {"error": "couldnt_find_person"}
 
     def get_post_list(self, query, account):
+        """A cursor names the last post of a page, so that what happens to posts meanwhile does not move the next page."""
         fx = self.server
-        posts = [fx.post_view(post) for post in fx.posts if not post["nsfw"] or query.get("show_nsfw") == "true"]
-        return 200, {"posts": self.page(posts, query)}
+        if fx.failures > 0:
+            fx.failures -= 1
+            return 500, {"error": "fixture"}
+        # All posts have the same score, so the newest are also the hottest. "Tea in the garden" is old, but active.
+        by_age = query.get("sort") in ("New", "Hot")
+        rows = sorted(fx.posts, key=lambda post: post["published"], reverse=True) if by_age else fx.posts
+        if query.get("saved_only") == "true":
+            order = [ident for who, ident in reversed(fx.saved) if account and who == account["id"]]
+            rows = sorted((post for post in rows if post["id"] in order), key=lambda post: order.index(post["id"]))
+        if "page_cursor" in query:
+            rows = rows[[f"P{post['id']:x}" for post in rows].index(query["page_cursor"]) + 1:]
+        rows = self.page([post for post in rows if fx.is_listed(post, query, account)], query)
+        return 200, {"posts": [fx.post_view(post, account) for post in rows], "next_page": f"P{rows[-1]['id']:x}" if rows else None}
 
     def get_post(self, query, account):
         fx, ident = self.server, query.get("id")
         if ident in fx.copies:
-            return 200, {"post_view": fx.post_view({**fx.posts[0], "id": int(ident), "ap_id": fx.copies[ident]}), "moderators": [], "cross_posts": []}
+            return 200, {"post_view": fx.post_view({**fx.posts[0], "id": int(ident), "ap_id": fx.copies[ident]}, account),
+                         "moderators": [], "cross_posts": []}
         found = [post for post in fx.posts if str(post["id"]) == ident]
         if not found:
             return 404, {"error": "couldnt_find_post"}
-        return 200, {"post_view": fx.post_view(found[0]), "moderators": [], "cross_posts": []}
+        if account:
+            fx.read[account["id"], found[0]["id"]] = True
+        return 200, {"post_view": fx.post_view(found[0], account), "moderators": [], "cross_posts": []}
 
     def get_comment(self, query, account):
         fx = self.server
@@ -202,7 +260,7 @@ class ForumHandler(Handler):
         fx, words, kind = self.server, query.get("q", "").lower(), query.get("type_", "All")
         found = {"type_": kind, "posts": [], "comments": [], "communities": [], "users": []}
         if kind in ("All", "Posts"):
-            found["posts"] = self.page([fx.post_view(post) for post in fx.posts if words in post["name"].lower()], query)
+            found["posts"] = self.page([fx.post_view(post, account) for post in fx.posts if words in post["name"].lower()], query)
         if kind in ("All", "Comments"):
             found["comments"] = self.page([fx.comment_view(row) for row in fx.comments if words in row["content"].lower()], query)
         if kind in ("All", "Communities"):
@@ -214,6 +272,31 @@ class ForumHandler(Handler):
 
     def get_user_unread_count(self, query, account):
         return (200, {"replies": 0, "mentions": 0, "private_messages": 0}) if account else (401, {"error": "not_logged_in"})
+
+    def mark(self, marks, account, idents, value):
+        """Keeps what the account did with these posts, or forgets it. Voting and saving mark a post as read, too."""
+        fx = self.server
+        for ident in idents:
+            marks.pop((account["id"], ident), None)
+            if value:
+                marks[account["id"], ident] = value
+            if marks is fx.votes or marks is fx.saved:
+                fx.read[account["id"], ident] = True
+        return 200, {"post_view": fx.post_view(next(post for post in fx.posts if post["id"] == idents[0]), account)}
+
+    def post_post_like(self, data, account):
+        return self.mark(self.server.votes, account, [data["post_id"]], data["score"])
+
+    def post_post_save(self, data, account):
+        return self.mark(self.server.saved, account, [data["post_id"]], data["save"])
+
+    def post_post_mark_as_read(self, data, account):
+        self.mark(self.server.read, account, data["post_ids"], data["read"])
+        return 200, {"success": True}
+
+    def post_post_hide(self, data, account):
+        self.mark(self.server.hidden, account, data["post_ids"], data["hide"])
+        return 200, {"success": True}
 
     def change(self, rows, ident, wanted):
         if wanted and ident not in rows:

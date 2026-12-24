@@ -8,7 +8,6 @@ import struct
 import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
-from xml.etree import ElementTree
 
 from android_ui import check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
@@ -141,10 +140,7 @@ def check_full_screen(phone, player):
         pause = [find(phone, "exo_pause", timeout=5)]
     tap(phone, pause[0])
     time.sleep(1)
-    path = "/sdcard/continuity-video-ui.xml"
-    phone.adb("shell", "uiautomator", "dump", path)
-    texts = {node.get("resource-id", "").split("/")[-1]: node.get("text")
-             for node in ElementTree.fromstring(phone.adb("exec-out", "cat", path)).iter("node")}
+    texts = {node.get("resource-id", "").split("/")[-1]: node.get("text") for node in phone.nodes()}
     position, duration = texts.get("exo_position"), texts.get("exo_duration")
     if not duration or duration == "00:00" or not position or position == "00:00":
         raise AssertionError(f"The full-screen player does not play: {position} of {duration}")

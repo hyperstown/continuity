@@ -105,7 +105,7 @@ def check_shared_text(phone, fixture):
 
 def check_signed_out(phone, fixture):
     """Following a link must not move someone without an account to another instance."""
-    phone.adb("shell", "pm", "clear", phone.app)
+    phone.clear_data()
     phone.set_preferences(anonymous_account_instance=fixture.origin + "/", link_handler="2")
     fixture.asked.clear()
     follow(phone, "https://other.test/post/77")

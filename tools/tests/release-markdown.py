@@ -176,7 +176,7 @@ def edit_text(phone):
 
 
 def check_feed_preview(phone):
-    phone.start("AccountSavedThingActivity", "--ei", "vote_filter", "-1")
+    phone.start("AccountListActivity", "--es", "list", "downvoted")
     preview = find_text(phone, "Plot twist").get("text")
     shot(phone, "feed")
     require("The butler did it" not in preview, f"The feed preview shows a spoiler's content: {preview!r}")

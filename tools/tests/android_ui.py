@@ -1,12 +1,15 @@
 """ADB controls and loopback HTTP routing for Continuity release tests."""
 
 import argparse
+import atexit
 from contextlib import contextmanager, ExitStack
+import hashlib
 from pathlib import Path
 import os
 import re
 import shutil
 import subprocess
+import tempfile
 import threading
 import time
 from xml.etree import ElementTree
@@ -53,8 +56,7 @@ def tested_app(args, may_crash=False):
     if phone.adb("shell", "getprop", "ro.kernel.qemu").strip() != "1" or phone.adb("shell", "id", "-u").strip() != "0":
         raise ValueError("Use a disposable emulator with adb root so internal activities can be opened.")
     phone.adb("shell", "am", "force-stop", phone.app)
-    if int(phone.adb("shell", "getprop", "ro.build.version.sdk")) >= 33:
-        phone.adb("shell", "pm", "grant", phone.app, "android.permission.POST_NOTIFICATIONS")
+    phone.allow_notifications()
     phone.adb("logcat", "-b", "crash", "-c")
     try:
         yield phone
@@ -65,14 +67,84 @@ def tested_app(args, may_crash=False):
             raise AssertionError("The app crashed")
 
 
+class ScreenReader:
+    """Lists the views on the screen through ScreenReader.java, which stays connected to the device. That is what makes the
+    checks fast: `uiautomator dump` needs two seconds each time."""
+
+    ON_DEVICE = "/data/local/tmp/continuity-screen-reader.jar"
+
+    def __init__(self, adb, sdk):
+        self.adb, self.sdk, self.process, self.has_answered = adb, sdk, None, False
+
+    def compile(self):
+        source = Path(__file__).with_name("ScreenReader.java")
+        archive = Path(tempfile.gettempdir()) / f"continuity-screen-reader-{hashlib.sha256(source.read_bytes()).hexdigest()[:16]}.jar"
+        if not archive.exists():
+            newest = {folder: max((self.sdk / folder).iterdir(), key=lambda path: [int(part) for part in re.findall(r"\d+", path.name)])
+                      for folder in ("platforms", "build-tools")}
+            with tempfile.TemporaryDirectory() as folder:
+                subprocess.run(["javac", "-nowarn", "-source", "11", "-target", "11", "-cp", newest["platforms"] / "android.jar",
+                                "-d", folder, source], check=True, capture_output=True)
+                subprocess.run([newest["build-tools"] / "d8", "--min-api", "23", "--output", f"{folder}/reader.jar",
+                                *Path(folder).glob("*.class")], check=True, capture_output=True)
+                shutil.move(f"{folder}/reader.jar", archive)
+        return archive
+
+    def start(self):
+        # Android allows one connection at a time. A negative code means that it was ended below, for being slow.
+        if self.process is not None and not self.has_answered and self.process.returncode >= 0:
+            raise RuntimeError("The screen cannot be read. Is another check or uiautomator still connected to the device?")
+        self.has_answered = False
+        subprocess.run(self.adb + ["push", self.compile(), self.ON_DEVICE], check=True, capture_output=True)
+        classes = f"/system/framework/android.test.runner.jar:/system/framework/uiautomator.jar:{self.ON_DEVICE}"
+        self.process = subprocess.Popen(self.adb + ["shell", "-T", f"CLASSPATH={classes} exec app_process /system/bin ScreenReader"],
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        atexit.register(self.stop)
+
+    def read(self):
+        """The views as XML; nothing while something on the screen moves, or when the device does not answer in time."""
+        if self.process is None or self.process.poll() is not None:
+            self.start()
+        # A device that is busy for too long gets a new connection the next time.
+        timer = threading.Timer(40, self.process.kill)
+        timer.start()
+        try:
+            self.process.stdin.write(b"\n")
+            self.process.stdin.flush()
+            size = self.process.stdout.readline()
+            if size:
+                self.has_answered = True
+            views = self.process.stdout.read(int(size)) if size.strip().isdigit() else b""
+            if not views:
+                time.sleep(0.2)
+            return views
+        except BrokenPipeError:
+            return b""
+        finally:
+            timer.cancel()
+
+    def stop(self):
+        if self.process is not None and self.process.poll() is None:
+            self.process.stdin.close()
+            try:
+                self.process.wait(5)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+
+
 class Emulator:
     def __init__(self, serial, app):
         self.app = app
         sdk = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk"))
         self.command = [shutil.which("adb") or str(sdk / "platform-tools/adb"), "-s", serial]
+        self.reader = ScreenReader(self.command, sdk)
+        self.acted = 0
 
     def adb(self, *args):
-        return subprocess.check_output(self.command + list(args), timeout=40, text=True)
+        output = subprocess.check_output(self.command + list(args), timeout=40, text=True)
+        if args[:2] in (("shell", "input"), ("shell", "am")):
+            self.acted = time.monotonic()
+        return output
 
     def start(self, activity, *extras):
         print(f"Opening {activity}", flush=True)
@@ -80,23 +152,30 @@ class Emulator:
         if "Exception" in result or "Error:" in result:
             raise RuntimeError(result)
 
+    def restart(self, activity, *extras):
+        """Opens a screen in a new process. The same command alone would only bring a running app to the front."""
+        self.adb("shell", "am", "force-stop", self.app)
+        self.start(activity, *extras)
+        self.await_activity(activity)
+
+    def allow_notifications(self):
+        if int(self.adb("shell", "getprop", "ro.build.version.sdk")) >= 33:
+            self.adb("shell", "pm", "grant", self.app, "android.permission.POST_NOTIFICATIONS")
+
+    def clear_data(self):
+        """The app as after its installation, but allowed to notify."""
+        self.adb("shell", "pm", "clear", self.app)
+        self.allow_notifications()
+
     def dump(self):
         """The views on the screen, or None while something on it moves or the device is too busy to list them."""
-        path = "/sdcard/continuity-ui.xml"
-        for _ in range(3):
-            try:
-                # A dump that fails leaves the previous one in place, so read the file only after a good one.
-                if "dumped to:" in self.adb("shell", "uiautomator", "dump", path).lower():
-                    return list(ElementTree.fromstring(self.adb("exec-out", "cat", path)).iter("node"))
-                return None
-            except ElementTree.ParseError:
-                return None  # A dump taken while System UI is not responding can come back empty.
-            except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
-                # A full system image can be that busy for minutes after its boot. The dump then goes on without the
-                # test, and another one crashes while it does.
-                print("The device took too long to list its views", flush=True)
-                self.adb("shell", "pkill uiautomator || true")
-        return None
+        # What a tap sets off takes a moment to begin.
+        time.sleep(max(0, self.acted + 0.5 - time.monotonic()))
+        views = self.reader.read()
+        try:
+            return list(ElementTree.fromstring(views).iter("node")) if views else None
+        except ElementTree.ParseError:
+            return None  # A list made while System UI is not responding can be cut off.
 
     def element(self, name, tap=False, resource_id=None, timeout=40):
         deadline = time.monotonic() + timeout
@@ -171,6 +250,19 @@ class Emulator:
             time.sleep(0.5)
         self.tap(node)
 
+    def below(self, label, resource_id):
+        """The first view with this id below a label, such as a button of the post with this title."""
+        deadline = time.monotonic() + 20
+        while True:
+            found = self.nodes()
+            labels = [bounds(node) for node in found if node.get("text") == label]
+            for node in found if labels else []:
+                if node.get("resource-id", "").removeprefix(self.app + ":id/") == resource_id and bounds(node)[1] >= labels[0][3]:
+                    return node
+            if time.monotonic() > deadline:
+                raise AssertionError(f"No {resource_id} below {label!r}: {self.texts()}")
+            time.sleep(0.5)
+
     def await_description(self, label, resource_id, wanted):
         """Waits until the button on the row of a label has this description for screen readers."""
         deadline = time.monotonic() + 20
@@ -190,7 +282,55 @@ class Emulator:
         """Swipes between two points, given in parts of the screen's width and height."""
         width, height = map(int, re.findall(r"(\d+)x(\d+)", self.adb("shell", "wm", "size"))[-1])
         self.adb("shell", "input", "swipe", *(str(int(part * size)) for part, size in zip(start + end, (width, height) * 2)), str(millis))
-        time.sleep(1)
+
+    def read_list(self, is_wanted, screens=40):
+        """Scrolls down a list to its end. Returns the texts that are wanted, each of them once, from top to bottom."""
+        found, quiet = [], 0
+        for _ in range(screens):
+            new = [text for text in self.texts() if is_wanted(text) and text not in found]
+            found += new
+            # The next page may still be loading.
+            quiet = 0 if new else quiet + 1
+            if quiet == 3:
+                break
+            self.swipe((0.5, 0.8), (0.5, 0.3), 300)
+        return found
+
+    def bring_up(self, label):
+        """Scrolls down until this text is in the upper half of the screen, so that what belongs to it is there, too."""
+        for _ in range(20):
+            found = self.nodes()
+            for node in found:
+                if node.get("text") == label and bounds(node)[1] < bounds(found[0])[3] * 0.55:
+                    return node
+            self.swipe((0.5, 0.75), (0.5, 0.45), 600)
+        raise AssertionError(f"{label!r} is not in the list: {self.texts()}")
+
+    @contextmanager
+    def landscape(self):
+        """Turns the screen for a while."""
+        self.adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
+        self.adb("shell", "settings", "put", "system", "user_rotation", "1")
+        time.sleep(3)
+        try:
+            yield
+        finally:
+            self.adb("shell", "settings", "put", "system", "user_rotation", "0")
+            time.sleep(3)
+
+    @contextmanager
+    def patient_messages(self):
+        """Keeps messages with a button on the screen for longer. Listing the views can take as long as they last."""
+        key = "accessibility_interactive_ui_timeout_ms"
+        if int(self.adb("shell", "getprop", "ro.build.version.sdk")) < 29:
+            yield  # Android has had this setting since version 10.
+            return
+        previous = self.adb("shell", "settings", "get", "secure", key).strip()
+        self.adb("shell", "settings", "put", "secure", key, "30000")
+        try:
+            yield
+        finally:
+            self.adb("shell", "settings", *(["delete", "secure", key] if previous == "null" else ["put", "secure", key, previous]))
 
     def menu(self, label):
         """Chooses an entry of the toolbar's overflow menu."""
@@ -204,7 +344,6 @@ class Emulator:
             if label in found:
                 return
             self.adb("shell", "input", "swipe", str(width // 2), str(height * 3 // 4), str(width // 2), str(height // 3), "400")
-            time.sleep(1)
         raise AssertionError(f"{label} is not on the screen: {found}")
 
     def open_setting(self, *path):
@@ -248,7 +387,8 @@ class Emulator:
         self.await_activity("LoginActivity", active=False)
 
     def set_preferences(self, **values):
-        """Writes switches (bool) and choices (str) into the app's default preferences while the app is stopped."""
+        """Writes switches (bool) and choices (str) into the app's default preferences, or removes them (None).
+        This stops the app."""
         self.adb("shell", "am", "force-stop", self.app)
         path = f"/data/data/{self.app}/shared_prefs/{self.app}_preferences.xml"
         if subprocess.run(self.command + ["shell", f"test -e {path}"]).returncode == 0:
@@ -263,6 +403,8 @@ class Emulator:
             raise AssertionError(f"Could not read {path}: {text[:200]!r}")
         for key, value in values.items():
             text = re.sub(rf'\s*<(boolean|string) name="{key}"(?: value="\w+" />|>[^<]*</string>)', "", text)
+            if value is None:
+                continue
             entry = (f'<boolean name="{key}" value="{str(value).lower()}" />' if isinstance(value, bool)
                      else f'<string name="{key}">{value}</string>')
             text = text.replace("</map>", f"    {entry}\n</map>")
@@ -270,6 +412,15 @@ class Emulator:
         owner = self.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{self.app}").strip()
         self.adb("shell", "chown", "-R", owner, path.rsplit("/", 1)[0])
         self.adb("shell", "restorecon", "-R", path.rsplit("/", 1)[0])
+
+    @contextmanager
+    def preferences(self, **values):
+        """Default preferences for a part of a check, which starts and ends with the app stopped."""
+        self.set_preferences(**values)
+        try:
+            yield
+        finally:
+            self.set_preferences(**dict.fromkeys(values))
 
     def await_activity(self, name, active=True, timeout=30):
         deadline = time.monotonic() + timeout

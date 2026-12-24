@@ -68,7 +68,7 @@ def check_people(phone, fixture):
     phone.element("Users", tap=True)
     phone.await_text("teafan@other.test")
     for order in ("New", "Old"):
-        phone.element("action_sort_search_result_activity", tap=True)
+        phone.element("action_sort", tap=True)
         phone.element(order, tap=True)
         fixture.await_request("Sorting people", "search", type_="Users", sort=order)
         phone.await_text("teafan@other.test")
@@ -93,12 +93,12 @@ def search_inside(phone, fixture, what, start, button, shown, **limits):
 
 def check_inside_community(phone, fixture):
     search_inside(phone, fixture, "a community", ("ViewSubredditDetailActivity", "--es", "ECFNK", "linux@other.test"),
-                  "action_search_view_subreddit_detail_activity", "linux@other.test", community_name="linux@other.test", creator_id=None)
+                  "action_search", "linux@other.test", community_name="linux@other.test", creator_id=None)
 
 
 def check_inside_profile(phone, fixture):
     search_inside(phone, fixture, "a profile", ("ViewUserDetailActivity", "--es", "EQUNK", "teafan@other.test"),
-                  "action_search_view_user_detail_activity", "teafan@other.test", creator_id="8", community_name=None)
+                  "action_search", "teafan@other.test", creator_id="8", community_name=None)
 
 
 def check_recent(phone, fixture):
@@ -109,7 +109,7 @@ def check_recent(phone, fixture):
 
 def check_signed_out(phone, fixture):
     """The same suggestions for someone who only looks around on the instance"""
-    phone.adb("shell", "pm", "clear", phone.app)
+    phone.clear_data()
     phone.set_preferences(anonymous_account_instance=fixture.origin + "/")
     check_suggestions(phone, fixture)
 
