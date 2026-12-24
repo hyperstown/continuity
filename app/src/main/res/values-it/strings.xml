@@ -164,9 +164,6 @@
     <string name="sort_time_year">Anno</string>
     <string name="sort_time_all_time">Sempre</string>
     <string name="no_activity_found_for_share">Nessun\'app in grado di condividere</string>
-    <string name="archived_post_vote_unavailable">Impossibile votare, il post è archiviato.</string>
-    <string name="archived_post_comment_unavailable">Impossibile commentare, il post è archiviato.</string>
-    <string name="archived_post_reply_unavailable">Impossibile rispondere, il post è archiviato.</string>
     <string name="locked_post_comment_unavailable">Impossibile commentare, il post è bloccato.</string>
     <string name="locked_post_reply_unavailable">Impossibile rispondere, il post è bloccato.</string>
     <string name="text">TESTO</string>
@@ -586,20 +583,8 @@
     <string name="local">Popolari</string>
     <string name="messages">Messaggi</string>
     <string name="message">Messaggio</string>
-    <string name="fetch_redgifs_video_failed">Impossibile recuperare il video da Redgifs</string>
     <string name="fetching_video_info_please_wait">Recupero delle informazioni sul video. Attendere prego.</string>
     <string name="error_fetching_imgur_media">Impossibile caricare immagini</string>
-    <string name="downloading_reddit_video">Download Traccia Video</string>
-    <string name="downloading_reddit_video_audio_track">Download Traccia Audio</string>
-    <string name="downloading_reddit_video_muxing">Muxing Video e Audio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Salvataggio Video</string>
-    <string name="downloading_reddit_video_finished">Scaricato</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Download fallito: impossibile accedere alla directory cache</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Download fallito: impossibile scaricare il video</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Download fallito: impossibile salvare il video nella directory cache</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Download fallito: impossibile salvare l\'audio nella directory cache</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Download fallito: il mux tra video e audio non è riuscito</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Download fallito: impossibile salvare il video nella directory pubblica</string>
     <string name="wallpaper_set">Sfondo impostato</string>
     <string name="error_set_wallpaper">Impossibile impostare sfondo</string>
     <string name="set_to_home_screen">Imposta sulla schermata principale</string>
@@ -687,7 +672,6 @@
     <string name="downloading">Download in corso</string>
     <string name="settings_miscellaneous_title">Varie</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animazione di cattura dell\'UFO</string>
-    <string name="select_video_quality">Scegli qualità video</string>
     <string name="settings_swipe_action_haptic_feedback_title">Feedback aptico</string>
     <string name="settings_hide_community_description_title">Nascondi descrizione dei subreddit</string>
     <string name="settings_disable_image_preview_title">Disabilita le anteprime delle immagini in modalità risparmio dati</string>
@@ -716,7 +700,6 @@
     <string name="settings_enable_search_history_title">Abilita cronologia di ricerca</string>
     <string name="settings_post_history_title">Cronologia dei post</string>
     <string name="settings_mark_posts_as_read_title">Segna il post come letto</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Segna i post come letti se votati</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Segna i messaggi come letti allo scorrimento</string>
     <string name="settings_hide_read_posts_automatically_title">Nascondi automaticamente i post letti</string>
     <string name="settings_sort_type_title">Tipo di ordinamento</string>
@@ -803,9 +786,6 @@
     <string name="suicide_prevention_quote">Se stai cercando un segnale per non ucciderti, eccolo.❤</string>
     <string name="do_not_show_this_again">Non mostrare di nuovo</string>
     <string name="continue_suicide_prevention_activity">Continua</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Errore durante il recupero del video di v.redd.it: impossibile ottenere l\'url di reindirizzamento</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Errore durante il recupero del video di v.redd.it: impossibile ottenere il post</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Errore durante il recupero del video di v.redd.it: impossibile ottenere l\'ID del post</string>
     <string name="always_on">Sempre acceso</string>
     <string name="only_on_wifi">Solo su Wifi</string>
     <string name="never">Mai</string>
@@ -904,7 +884,6 @@
     <string name="title_contains_regex_hint">Titolo: contiene regex</string>
     <string name="contain_domains_hint">Contiene domini</string>
     <string name="anonymous_multireddit_no_community">Questo multireddit non ha un subreddit!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Errore durante il recupero del video da v.redd.it: impossibile ottenere l\'URL del video</string>
     <string name="contain_domain">Contiene questo dominio</string>
     <!-- Fuzzy -->
     <string name="lock_screen_text">Ehi, tu!!!</string>
@@ -927,7 +906,6 @@
     <string name="action_contact_mods">Contatta i moderatori</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Salva i media NSFW in una posizione differente</string>
     <string name="settings_nsfw_download_location_title">Posizione download NSFW</string>
-    <string name="fetch_streamable_video_failed">Impossibile recuperare il video da Streamable</string>
     <!-- EditProfileService Notification -->
     <!-- Fuzzy -->
     <!-- EditProfileActivity -->
@@ -949,7 +927,6 @@
     <string name="community_number_detail">Community: %1$,d</string>
     <string name="settings_miscellaneous_dangerous_group_title">Pericoloso</string>
     <string name="settings_post_feed_max_resolution_title">Massima Risoluzione delle Anteprime dei Post (Larghezza * Altezza)</string>
-    <string name="settings_reddit_video_default_resolution">Risoluzione predefinita dei video di Lemmy</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Più facile da vedere a Schermo Intero</string>
     <string name="settings_hide_fab_in_post_feed">Nascondi il FAB (Pulsante Galleggiante) nei Feed dei Post</string>
     <string name="settings_comment_divider_type">Tipologia di Divisore dei Commenti</string>

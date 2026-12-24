@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Check the rows for posts in every layout, the menu of a post, changes of own posts, the number of new comments, and that
+the lists and the post's own screen always agree."""
+
+import re
+import time
+
+from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
+from forum_fixture import ForumFixture
+
+GUEST_PORT = 19157
+CARDS = {"card": "0", "card 2": "3", "card 3": "4"}
+COMPACT, GALLERY = "1", "2"
+
+
+def add_media_posts(fixture):
+    """The first posts of the list "Active"."""
+    def picture(size):
+        return f"{fixture.origin}/pictrs/image/{size}.png"
+    fixture.posts = [
+        fixture.post(31, "A wide picture", fixture.fan, 2, url=picture("640x360"), url_content_type="image/png", alt_text="A passing train"),
+        fixture.post(32, "Two pictures", fixture.fan, 2, body=f"![One]({picture('400x400a')}) ![Two]({picture('400x400b')})"),
+        fixture.post(33, "A page", fixture.fan, 3, url="https://www.example.org/page"),
+        fixture.post(34, "My own post", fixture.owner, 2, body="Some **bold** words"),
+        fixture.post(35, "My cat", fixture.owner, 2, body=f"Look: ![A cat]({picture('300x200')})"),
+        fixture.post(36, "A hidden secret", fixture.fan, 3, locked=True)] + fixture.posts
+
+
+def open_home(phone):
+    phone.restart("MainActivity")
+    phone.element("post_title")  # Scrolling before the posts are there would skip the first ones.
+
+
+def back(phone):
+    phone.adb("shell", "input", "keyevent", "4")
+
+
+def refresh(phone):
+    phone.swipe((0.5, 0.4), (0.5, 0.55), 600)
+    phone.menu("Refresh")
+
+
+def open_menu(phone, title):
+    """Holds a post until its menu opens. Returns the names in the menu."""
+    left, top, right, bottom = bounds(phone.bring_up(title))
+    phone.adb("shell", "input", "swipe", *(str((left + right) // 2), str((top + bottom) // 2)) * 2, "900")
+    phone.await_text("Share")
+    # The menu can be longer than the screen.
+    return phone.read_list(lambda text: True, screens=6)
+
+
+def choose(phone, title, name):
+    menu = open_menu(phone, title)
+    assert name in menu, f"The menu of {title!r} has no {name!r}: {menu}"
+    if name not in phone.texts():
+        phone.swipe((0.5, 0.4), (0.5, 0.9), 300)
+    phone.element(name, tap=True)
+    phone.await_text("Share", gone=True)
+
+
+def bring_up_whole(phone, title, resource_id, is_above=False):
+    """Scrolls until this part of the post with the title can be seen in its full height."""
+    phone.bring_up(title)
+    for _ in range(8):
+        found = phone.nodes()
+        _, top, _, bottom = next(bounds(node) for node in found if node.get("resource-id", "").endswith("/recycler_view_post_fragment"))
+        node = phone.above(title, resource_id) if is_above else phone.below(title, resource_id)
+        # What is cut off ends exactly where the list does.
+        if node is not None and (bounds(node)[1] > top if is_above else bounds(node)[3] < bottom):
+            return node
+        phone.swipe((0.5, 0.45), (0.5, 0.6), 600) if is_above else phone.swipe((0.5, 0.6), (0.5, 0.45), 600)
+    raise AssertionError(f"{resource_id} of {title!r} is at {node is not None and node.get('bounds')}")
+
+
+def shape(node):
+    left, top, right, bottom = bounds(node)
+    return (bottom - top) / (right - left)
+
+
+def check_layouts(phone, fixture):
+    for name, value in CARDS.items():
+        is_above = name != "card"  # The others start with the picture.
+        with phone.preferences(default_post_layout=value):
+            open_home(phone)
+            picture = bring_up_whole(phone, "A wide picture", "post_picture", is_above)
+            assert abs(shape(picture) - 360 / 640) < 0.02, f"{name}: the picture's box is {picture.get('bounds')}"
+            assert picture.get("content-desc") == "A passing train", f"{name}: the picture is called {picture.get('content-desc')!r}"
+            pages = bring_up_whole(phone, "Two pictures", "post_gallery_pages", is_above)
+            assert abs(shape(pages) - 1) < 0.02, f"{name}: the gallery's box is {pages.get('bounds')}"
+            left, top, right, bottom = bounds(pages)
+            phone.await_text("1/2")
+            middle = str((top + bottom) // 2)
+            phone.adb("shell", "input", "swipe", str(right - 40), middle, str(left + 40), middle, "200")
+            phone.await_text("2/2")
+            phone.bring_up("A page")
+            phone.await_text("example.org")
+            phone.bring_up("My own post")
+            phone.await_text("Some bold words")
+            phone.bring_up("A hidden secret")
+            found = phone.texts()
+            assert any(text == "Linux lovers@other.test" for text in found), f"{name}: the community is not named: {found}"
+            assert any(node.get("content-desc") == "Locked" for node in phone.nodes()), f"{name}: nothing shows that the post is locked"
+        print(f"{name}: shows pictures, galleries, links and texts", flush=True)
+
+    with phone.preferences(default_post_layout=COMPACT):
+        open_home(phone)
+        node = phone.bring_up("A wide picture")
+        thumbnails = [node for node in phone.nodes() if node.get("resource-id", "").endswith("/post_picture")]
+        assert thumbnails and all(abs(shape(node) - 1) < 0.05 for node in thumbnails), f"The small pictures are not square: {len(thumbnails)}"
+        phone.bring_up("My cat")
+        print(f"compact: {bounds(node)[3] - bounds(node)[1]} pixels for a title, {len(thumbnails)} small pictures", flush=True)
+
+    with phone.preferences(default_post_layout=GALLERY):
+        open_home(phone)
+        phone.await_text("A page")
+        phone.await_text("example.org")
+        assert "A wide picture" not in phone.texts(), f"The gallery has {phone.texts()}"
+        phone.element("A passing train", tap=True)
+        phone.await_activity("ViewPostDetailActivity")
+    with phone.preferences(default_post_layout=GALLERY, click_to_show_media_in_gallery_layout=True):
+        open_home(phone)
+        phone.element("A passing train", tap=True)
+        phone.await_activity("ViewImageOrGifActivity")
+    print("gallery: shows the pictures themselves, and a tap opens what the setting says", flush=True)
+
+
+def check_own_post(phone, fixture):
+    """The menu of a post by the user themselves, and that the list shows each change."""
+    open_home(phone)
+    menu = open_menu(phone, "My own post")
+    assert "Edit Post" in menu and "Report" not in menu and "Block User" not in menu, f"The menu of an own post: {menu}"
+    back(phone)
+    fixture.asked.clear()
+    choose(phone, "My own post", "Mark NSFW")
+    request = fixture.await_request("Marking as NSFW", "post", post_id=34, nsfw=True)[0]
+    assert set(request["parameters"]) <= {"post_id", "nsfw", "auth"}, f"Other things were changed, too: {request}"
+    phone.bring_up("My own post")
+    assert phone.below("My own post", "post_nsfw").get("text") == "NSFW"
+    choose(phone, "My own post", "Unmark NSFW")
+    fixture.await_request("Taking it back", "post", post_id=34, nsfw=False)
+    phone.await_text("NSFW", gone=True)
+
+    choose(phone, "My own post", "Delete Post")
+    phone.element("Are you sure?")
+    assert not fixture.asked_for("post/delete"), "The post was deleted before the user agreed"
+    phone.element("android:id/button1", tap=True)
+    fixture.await_request("Deleting", "post/delete", post_id=34, deleted=True)
+    phone.await_text("DELETED")
+    choose(phone, "My own post", "Restore")
+    fixture.await_request("Restoring", "post/delete", post_id=34, deleted=False)
+    phone.await_text("DELETED", gone=True)
+
+    # A picture in the text is not the post's link, which editing must not make it.
+    for title, field in (("My own post", "bold"), ("My cat", "Look")):
+        fixture.asked.clear()
+        choose(phone, title, "Edit Post")
+        phone.await_activity("EditPostActivity")
+        phone.await_text(field)
+        phone.element("post_title_text_view_edit_post_activity", tap=True)
+        phone.adb("shell", "input", "keyevent", "123")
+        phone.adb("shell", "input", "text", "X")
+        phone.element("action_send_edit_post_activity", tap=True)
+        request = fixture.await_request("Editing", "post", name=title + "X")[0]
+        assert not request["parameters"].get("url"), f"Editing gave the post a link: {request}"
+        phone.await_activity("MainActivity")
+        phone.bring_up(title + "X")
+        phone.await_text("· edited")
+    print("Own posts can be marked, deleted, restored and edited.", flush=True)
+
+
+def check_other_posts(phone, fixture):
+    open_home(phone)
+    menu = open_menu(phone, "A page")
+    assert {"Report", "Block User", "Block Community", "linux@other.test", "teafan@other.test"} <= set(menu), f"The menu: {menu}"
+    assert "Edit Post" not in menu and "Delete Post" not in menu, f"The menu of another's post: {menu}"
+    back(phone)
+    fixture.asked.clear()
+    choose(phone, "A page", "Mark as Read")
+    fixture.await_request("Marking as read", "post/mark_as_read", post_ids=[33], read=True)
+    choose(phone, "A page", "Mark as Unread")
+    fixture.await_request("Marking as unread", "post/mark_as_read", post_ids=[33], read=False)
+    choose(phone, "A page", "Report")
+    phone.enter("reasonEditText", "Fixture")
+    phone.element("android:id/button1", tap=True)
+    fixture.await_request("Reporting", "post/report", post_id=33, reason="Fixture")
+
+    fixture.refused.add("post/like")
+    phone.bring_up("A page")
+    phone.tap(phone.below("A page", "post_upvote"))
+    fixture.await_request("Voting", "post/like", post_id=33, score=1)
+    time.sleep(1)
+    row = phone.below("A page", "post_upvote")
+    assert row.get("content-desc") == "Upvote", f"A vote that was refused still counts: {row.get('content-desc')}"
+    fixture.refused.clear()
+
+    choose(phone, "A page", "Block Community")
+    phone.element("android:id/button1", tap=True)
+    fixture.await_request("Blocking", "community/block", community_id=3, block=True)
+    phone.await_text("A page", gone=True)
+    phone.bring_up("My catX" if any(post["name"] == "My catX" for post in fixture.posts) else "My cat")
+    fixture.blocked["community"].remove(3)
+    print("Posts by others can be marked, reported and blocked.", flush=True)
+
+
+def check_screen(phone, fixture):
+    """What happens on a post's own screen shows in the list, and the other way around."""
+    open_home(phone)
+    phone.bring_up("A hidden secret")
+    phone.element("A hidden secret", tap=True)
+    phone.await_text("Tea comment 1")
+    fixture.asked.clear()
+    phone.tap(phone.below("A hidden secret", "post_upvote"))
+    fixture.await_request("Voting on the post's own screen", "post/like", post_id=36, score=1)
+    phone.menu("More Options")
+    phone.await_text("Share")
+    phone.element("Save Post", tap=True)
+    fixture.await_request("Saving from its menu", "post/save", post_id=36, save=True)
+    assert phone.below("A hidden secret", "post_score").get("text") == "3"
+    back(phone)
+    phone.await_activity("MainActivity")
+    assert phone.below("A hidden secret", "post_score").get("text") == "3", "The list does not show the vote"
+    assert phone.below("A hidden secret", "post_save").get("content-desc") == "Unsave Post", "The list does not show that the post is saved"
+    print("The list and the post's own screen agree.", flush=True)
+
+
+def check_new_comments(phone, fixture):
+    open_home(phone)
+    phone.bring_up("A page")
+    assert phone.below("A page", "post_comments").get("text") == "60", "For a post that was never opened, no comment is new"
+    phone.element("A page", tap=True)
+    phone.await_text("Tea comment 1")
+    fixture.await_request("Counting the comments as seen", "post", id="33")
+    back(phone)
+    phone.await_activity("MainActivity")
+    fixture.comments += [fixture.comment(400 + n, f"Late comment {n}", fixture.fan, 33) for n in range(3)]
+    refresh(phone)
+    phone.await_text("63")
+    phone.bring_up("A page")
+    assert phone.below("A page", "post_comments").get("text") == "63 (+3)", "The list does not count the new comments"
+    phone.element("A page", tap=True)
+    phone.await_text("Tea comment 1")
+    assert phone.below("A page", "post_comments").get("text") == "63 (+3)", "The post's own screen does not count the new comments"
+    back(phone)
+    phone.await_activity("MainActivity")
+    assert phone.below("A page", "post_comments").get("text") == "63", "The comments that were just read still count as new"
+    print("New comments are counted until the post is opened.", flush=True)
+
+
+def check_labels(phone, fixture):
+    """A tap on a label asks for only such posts."""
+    open_home(phone)
+    phone.bring_up("A wide picture")
+    phone.tap(phone.below("A wide picture", "post_type"))
+    phone.await_activity("FilteredPostsActivity")
+    phone.await_text("A wide picture")
+    found = phone.read_list(lambda text: re.fullmatch(r"A wide picture|My cat.*|A page|My own post.*|Post \d+", text), screens=4)
+    assert len(found) == 2 and found[1].startswith("My cat"), f"Only posts with pictures were asked for, not {found}"
+    print("A label leads to the posts of the same kind.", flush=True)
+
+
+def check_signed_out(phone, fixture):
+    phone.clear_data()
+    phone.set_preferences(anonymous_account_instance=fixture.origin + "/")
+    phone.restart("MainActivity")
+    phone.element("Local", tap=True)
+    phone.element("post_title")
+    fixture.asked.clear()
+    menu = open_menu(phone, "A wide picture")
+    assert "Hide Post" in menu and not {"Upvote", "Save Post", "Report", "Mark as Read", "Crosspost"} & set(menu), f"Signed out, the menu has {menu}"
+    back(phone)
+    phone.tap(phone.below("A wide picture", "post_upvote"))
+    time.sleep(1)
+    assert not [request for request in fixture.asked if request["method"] != "GET"], f"Signed out, the app sent {fixture.asked}"
+    assert phone.below("A wide picture", "post_upvote").get("content-desc") == "Upvote", "Signed out, the vote seems to count"
+    choose(phone, "A wide picture", "Hide Post")
+    phone.await_text("A wide picture", gone=True)
+    print("Without an account, the menu only has what the device can do.", flush=True)
+
+
+def main():
+    args = add_only(check_parser(__doc__)).parse_args()
+    with tested_app(args) as phone:
+        fixture = ForumFixture(GUEST_PORT)
+        add_media_posts(fixture)
+        fixture.add_posts(30)
+        with serve_fixture(phone, fixture, GUEST_PORT):
+            phone.clear_data()
+            phone.sign_in("tester", fixture.origin)
+            time.sleep(4)
+            run_steps(args, (phone, fixture), check_layouts, check_own_post, check_other_posts, check_screen, check_new_comments,
+                      check_labels, check_signed_out)
+
+
+if __name__ == "__main__":
+    main()

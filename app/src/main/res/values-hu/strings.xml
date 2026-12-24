@@ -161,9 +161,6 @@
     <string name="sort_time_year">Év</string>
     <string name="sort_time_all_time">Mindenkori</string>
     <string name="no_activity_found_for_share">Van egy app ami nem tudja kezelni a megosztás műveletet</string>
-    <string name="archived_post_vote_unavailable">Archívált poszt. Szavazás nem lehetséges.</string>
-    <string name="archived_post_comment_unavailable">Archívált poszt. Kommentelés nem lehetséges.</string>
-    <string name="archived_post_reply_unavailable">Archívált poszt. Válasz nem lehetséges</string>
     <string name="locked_post_comment_unavailable">Lezárt poszt. Komment nem elérhető.</string>
     <string name="locked_post_reply_unavailable">Lezárt poszt. Válasz nem lehetséges</string>
     <string name="text">SZÖVEG</string>
@@ -598,20 +595,8 @@
     <string name="local">Helyi</string>
     <string name="messages">Üzenetek</string>
     <string name="message">Üzenet</string>
-    <string name="fetch_redgifs_video_failed">Redgifs videó megszerzése nem sikerült</string>
     <string name="fetching_video_info_please_wait">Videó infó megszerzése. Kérlek várj.</string>
     <string name="error_fetching_imgur_media">Nem lehet betölteni a képeket</string>
-    <string name="downloading_reddit_video">Videósáv letöltése</string>
-    <string name="downloading_reddit_video_audio_track">Audósáv letöltése</string>
-    <string name="downloading_reddit_video_muxing">Videó és audió keverése</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Videó mentése</string>
-    <string name="downloading_reddit_video_finished">Letöltve</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Letöltés sikertelen: nem lehet hozzáférni a gyorsítótár könvtárához</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Letöltés sikertelen: nem lehet letölteni a videót</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Letöltés sikertelen: nem lehet menteni a videót a gyorsítótár könyvtárába</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Letöltés sikertelen: nem lehet menteni az audiót a gyorsítótár könyvtárába</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Letöltés sikertelen: nem lehet keverni a videót és audiót</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Letöltés sikertelen: nem lehet menteni a videót nyilvános könyvtárba</string>
     <string name="wallpaper_set">Háttérkép beállítva</string>
     <string name="error_set_wallpaper">Nem lehet háttérképet beállítani</string>
     <string name="set_to_home_screen">Beállítva kezdőképernyőre</string>
@@ -700,7 +685,6 @@
     <string name="downloading">Letöltés</string>
     <string name="settings_miscellaneous_title">Egyéb</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO elfogás animáció</string>
-    <string name="select_video_quality">Videó minőség kiválasztása</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptikus visszajelzés</string>
     <string name="settings_hide_community_description_title">Közösség leírás elrejtése</string>
     <string name="settings_disable_image_preview_title">Kép előnézet tiltása adatcsökkentő módban</string>
@@ -729,7 +713,6 @@
     <string name="settings_enable_search_history_title">Keresési előzmény engedélyezése</string>
     <string name="settings_post_history_title">Poszt előzmény</string>
     <string name="settings_mark_posts_as_read_title">Poszt olvasottnak jelölése</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Poszt olvasottnak jelölése szavazás után</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Poszt olvasottnak jelölése görgetésnél</string>
     <string name="settings_hide_read_posts_automatically_title">Olvasott posztok autómatikus elrejtése</string>
     <string name="settings_sort_type_title">Rendezési típus</string>
@@ -946,7 +929,6 @@
     <string name="settings_dont_hide_saved_read_posts_automatically">Ne rejtse el automatikusan az elmentett, olvasott bejegyzéseit</string>
     <string name="settings_dont_hide_your_own_read_posts_automatically">Ne rejtse el automatikusan a saját, olvasott bejegyzéseit</string>
     <string name="apply_to">"Alkalmazd"</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">"Hiba a v.redd.it videó lekérésekor: Nem sikerült lekérni a videó URL-t"</string>
     <string name="exclude_domains_hint">"Domainek kizárása"</string>
     <string name="restore_settings_failed_file_corrupted">"Nem lehet visszaállítani a beállításokat. Lehet, hogy a fájl sérült"</string>
     <string name="restore_settings_partially_failed">"Előfordulhat, hogy egyes beállításokat nem lehet visszaállítani. A változások érvénybelépéséhez indítsa újra az alkalmazást."</string>

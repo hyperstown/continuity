@@ -2,17 +2,13 @@ package eu.toldi.infinityforlemmy.post;
 
 import android.content.SharedPreferences;
 
-import androidx.annotation.NonNull;
-
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 import retrofit2.Retrofit;
 
 public final class HidePost {
@@ -22,32 +18,20 @@ public final class HidePost {
         return preferences.getStringSet(preferenceKey(account, instance), Collections.emptySet());
     }
 
+    /** Without an account, only this device remembers it. The listener gets no post. */
     public static void setHidden(Retrofit retrofit, SharedPreferences preferences, String account, String token,
-                                 int postId, boolean hidden, HidePostListener listener) {
+                                 int postId, boolean hidden, ApiCall.Listener<Post> listener) {
         String instance = retrofit.baseUrl().toString();
         if (token == null || token.isEmpty()) {
             remember(preferences, account, instance, postId, hidden);
-            listener.success();
+            listener.onSuccess(null);
             return;
         }
         Map<String, Object> request = Map.of("post_ids", Collections.singletonList(postId), "hide", hidden);
-        retrofit.create(LemmyAPI.class).setPostsHidden("Bearer " + token, request).enqueue(new Callback<String>() {
-            @Override
-            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                if (response.isSuccessful()) {
-                    remember(preferences, account, instance, postId, hidden);
-                    listener.success();
-                } else {
-                    if (response.errorBody() != null) response.errorBody().close();
-                    listener.failed();
-                }
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<String> call, @NonNull Throwable failure) {
-                listener.failed();
-            }
-        });
+        ApiCall.start(retrofit.create(LemmyAPI.class).setPostsHidden("Bearer " + token, request), body -> {
+            remember(preferences, account, instance, postId, hidden);
+            return null;
+        }, listener);
     }
 
     private static synchronized void remember(SharedPreferences preferences, String account, String instance,
@@ -64,10 +48,5 @@ public final class HidePost {
     private static String preferenceKey(String account, String instance) {
         String origin = instance.endsWith("/") ? instance.substring(0, instance.length() - 1) : instance;
         return "hidden_post_ids:" + origin + "|" + (account == null ? "-" : account);
-    }
-
-    public interface HidePostListener {
-        void success();
-        void failed();
     }
 }

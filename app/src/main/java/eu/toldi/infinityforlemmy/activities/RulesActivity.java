@@ -145,7 +145,7 @@ public class RulesActivity extends BaseActivity {
 
         mSubredditName = getIntent().getExtras().getString(EXTRA_SUBREDDIT_NAME);
 
-        mAdapter = new RulesRecyclerViewAdapter(this, mCustomThemeWrapper, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+        mAdapter = new RulesRecyclerViewAdapter(this, mCustomThemeWrapper, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
         recyclerView.setAdapter(mAdapter);
         load();
     }

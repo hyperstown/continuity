@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <eu.toldi.infinityforlemmy.customviews.ShapedRecyclerView
+        android:id="@+id/post_gallery_pages"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <eu.toldi.infinityforlemmy.CustomTextView
+        android:id="@+id/post_gallery_position"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="16dp"
+        android:fontFamily="?attr/font_family"
+        android:padding="4dp"
+        android:textSize="?attr/font_12"
+        app:lib_setRadius="6dp"
+        app:lib_setRoundedView="true"
+        app:lib_setShape="rectangle" />
+
+</merge>

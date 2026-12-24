@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.Nullable;
 import androidx.annotation.WorkerThread;
 
+import org.greenrobot.eventbus.EventBus;
 import org.json.JSONObject;
 
 import eu.toldi.infinityforlemmy.R;
@@ -15,6 +16,7 @@ import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.dto.BlockCommunityDTO;
 import eu.toldi.infinityforlemmy.dto.BlockInstanceDTO;
 import eu.toldi.infinityforlemmy.dto.UserBlockDTO;
+import eu.toldi.infinityforlemmy.events.BlockChangedEvent;
 import retrofit2.Call;
 import retrofit2.Retrofit;
 
@@ -24,14 +26,25 @@ public final class Blocks {
     private Blocks() {
     }
 
-    /** @param listener is told whether the thing is blocked now */
+    /** @param listener is told whether the thing is blocked now, after every screen, see {@link BlockChangedEvent} */
     public static void change(RedditDataRoomDatabase database, Retrofit retrofit, String accessToken, Block block,
                               boolean blocked, ApiCall.Listener<Boolean> listener) {
         ApiCall.start(createCall(retrofit.create(LemmyAPI.class), accessToken, block, blocked), body -> {
             boolean isBlocked = new JSONObject(body).getBoolean("blocked");
             store(database, block, isBlocked);
             return isBlocked;
-        }, listener);
+        }, new ApiCall.Listener<>() {
+            @Override
+            public void onSuccess(Boolean isBlocked) {
+                EventBus.getDefault().post(new BlockChangedEvent(block, isBlocked));
+                listener.onSuccess(isBlocked);
+            }
+
+            @Override
+            public void onFailure(LoadFailure failure) {
+                listener.onFailure(failure);
+            }
+        });
     }
 
     private static Call<String> createCall(LemmyAPI api, String accessToken, Block block, boolean blocked) {

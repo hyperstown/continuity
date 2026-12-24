@@ -31,8 +31,7 @@ public class DataSavingModePreferenceFragment extends CustomFontPreferenceFragme
     /** What the mode does only matters while it is used. */
     private void showDetails(String mode) {
         for (String key : new String[]{SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW,
-                SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS,
-                SharedPreferencesUtils.REDDIT_VIDEO_DEFAULT_RESOLUTION}) {
+                SharedPreferencesUtils.ONLY_DISABLE_PREVIEW_IN_VIDEO_AND_GIF_POSTS}) {
             findPreference(key).setVisible(!SharedPreferencesUtils.DATA_SAVING_MODE_OFF.equals(mode));
         }
     }

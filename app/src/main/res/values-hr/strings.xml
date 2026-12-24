@@ -171,9 +171,6 @@
     <string name="sort_time_year">Godina</string>
     <string name="sort_time_all_time">Svo vrijeme</string>
     <string name="no_activity_found_for_share">Nema aplikacije koja može podijeliti ovo</string>
-    <string name="archived_post_vote_unavailable">Arhivirana objava. Glasanje nedostupno.</string>
-    <string name="archived_post_comment_unavailable">Arhivirana objava. Komentiranje nedostupno.</string>
-    <string name="archived_post_reply_unavailable">Arhivirana objava. Odgovaranje nedostupno.</string>
     <string name="locked_post_comment_unavailable">Zaključana objava. Komentiranje nedostupno.</string>
     <string name="locked_post_reply_unavailable">Zaključana objava. Odgovaranje nedostupno.</string>
     <string name="text">TEKST</string>
@@ -617,21 +614,9 @@
     <string name="local">Popularno</string>
     <string name="messages">Poruke</string>
     <string name="message">Poruka</string>
-    <string name="fetch_redgifs_video_failed">Dohvaćanje Redgifs videozapisa nije uspjelo</string>
     <string name="fetching_video_info_please_wait">Dohvaćanje informacija o videozapisu. Molim pričekajte.</string>
     <string name="error_fetching_imgur_media">Nije moguće učitati slike</string>
-    <string name="downloading_reddit_video">Preuzimanje videozapisa</string>
-    <string name="downloading_reddit_video_audio_track">Preuzimanje audio zapisa</string>
-    <string name="downloading_reddit_video_muxing">Multipleksiranje videa i audija</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Spremanje videa</string>
-    <string name="downloading_reddit_video_finished">Preuzeto</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Preuzimanje nije uspjelo: nije moguće pristupiti predmemoriji</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Preuzimanje nije uspjelo: nije moguće preuzeti videozapis</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Preuzimanje nije uspjelo: nije moguće spremiti videozapis u predmemoriju</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Preuzimanje nije uspjelo: nije moguće spremiti audio zapis u predmemoriju</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Preuzimanje nije uspjelo: nije moguće multipleksirati video i audio</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Preuzimanje nije uspjelo: nije moguće spremiti videozapis u javni direktorij</string>
     <string name="wallpaper_set">Pozadina zaslona postavljena</string>
     <string name="error_set_wallpaper">Nije moguće postaviti pozadinu zaslona</string>
     <string name="set_to_home_screen">Postavi na Početni zaslon</string>
@@ -721,7 +706,6 @@
     <string name="downloading">Preuzimanje</string>
     <string name="settings_miscellaneous_title">Razno</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Capturing Animation</string>
-    <string name="select_video_quality">Odaberi kvalitetu videa</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptična povratna informacija</string>
     <string name="settings_hide_community_description_title">Sakri opis podreddita</string>
     <string name="settings_disable_image_preview_title">Onemogući predpregled slike u načinu uštede podataka</string>
@@ -751,7 +735,6 @@
     <string name="settings_enable_search_history_title">Uključi povijest pretraživanja</string>
     <string name="settings_post_history_title">Povijest objava</string>
     <string name="settings_mark_posts_as_read_title">Označi objave kao pročitano</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Označi objave kao pročitano nakon glasanja</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Označi objavu kao pročitanu nakon što je prelistana</string>
     <string name="settings_hide_read_posts_automatically_title">Sakrij pročitane objave automatski</string>
     <string name="settings_sort_type_title">Vrsta sortiranja</string>

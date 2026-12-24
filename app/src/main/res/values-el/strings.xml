@@ -156,9 +156,6 @@
     <string name="sort_time_year">"Έτος"</string>
     <string name="sort_time_all_time">"Ανεξαρτήτως χρόνου"</string>
     <string name="no_activity_found_for_share">"Δεν υπάρχει εφαρμογή διαμοιρασμού"</string>
-    <string name="archived_post_vote_unavailable">Αρχειοθετημένη ανάρτηση. Χωρίς δυνατότητα ψήφου.</string>
-    <string name="archived_post_comment_unavailable">Αρχειοθετημένη ανάρτηση. Χωρίς δυνατότητα σχολιασμού.</string>
-    <string name="archived_post_reply_unavailable">Αρχειοθετημένη ανάρτηση. Χωρίς δυνατότητα απάντησης.</string>
     <string name="locked_post_comment_unavailable">Κλειδωμένη ανάρτηση. Χωρίς δυνατότητα σχολιασμού.</string>
     <string name="locked_post_reply_unavailable">Κλειδωμένη ανάρτηση. Χωρίς δυνατότητα απάντησης.</string>
     <string name="text">"ΚΕΙΜΕΝΟ"</string>
@@ -575,20 +572,8 @@
     <string name="report_failed">"Η αναφορά απέτυχε"</string>
     <string name="messages">"Μηνύματα"</string>
     <string name="message">"Μήνυμα"</string>
-    <string name="fetch_redgifs_video_failed">"Η ανάκτηση του βίντεο Redgifs απέτυχε"</string>
     <string name="fetching_video_info_please_wait">Ανάκτηση πληροφοριών βίντεο. Παρακαλώ περίμενε.</string>
     <string name="error_fetching_imgur_media">"Αδυναμία φόρτωσης εικόνων"</string>
-    <string name="downloading_reddit_video">"Γίνεται Λήψη Κομματιού Βίντεο"</string>
-    <string name="downloading_reddit_video_audio_track">"Γίνεται Λήψη Κομματιού Ήχου"</string>
-    <string name="downloading_reddit_video_muxing">"Πολύπλεξη Βίντεο και Ήχου"</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">"Αποθηκεύεται το βίντεο"</string>
-    <string name="downloading_reddit_video_finished">Λήφθηκε</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">"Η λήψη απέτυχε: δεν είναι δυνατή η πρόσβαση στη διεύθυνση προσωρινής μνήμης"</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">"Η λήψη απέτυχε: δεν είναι δυνατή η λήψη βίντεο"</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">"Η λήψη απέτυχε: δεν είναι δυνατή η αποθήκευση βίντεο στη διεύθυνση προσωρινής μνήμης"</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">"Η λήψη απέτυχε: δεν είναι δυνατή η αποθήκευση ήχου στη διεύθυνση προσωρινής μνήμης"</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">"Η λήψη απέτυχε: δεν είναι δυνατή η πολύπλεξη βίντεο και ήχου"</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">"Η λήψη απέτυχε: δεν είναι δυνατή η αποθήκευση βίντεο στη δημόσια διεύθυνση"</string>
     <string name="wallpaper_set">"Η Ταπετσαρία ορίστηκε"</string>
     <string name="error_set_wallpaper">"Αδυναμία ρύθμισης ταπετσαρίας"</string>
     <string name="set_to_home_screen">"Ρύθμιση στην Αρχική Οθόνη"</string>
@@ -668,7 +653,6 @@
     <string name="downloading">"Γίνεται λήψη"</string>
     <string name="settings_miscellaneous_title">"Λοιπά"</string>
     <string name="settings_credits_ufo_capturing_animation_title">"Εφέ Σύλληψης UFO"</string>
-    <string name="select_video_quality">"Επιλογή Ποιότητας Βίντεο"</string>
     <string name="settings_swipe_action_haptic_feedback_title">"Απτική Ανάδραση"</string>
     <string name="settings_disable_image_preview_title">"Απενεργοποίηση Προεπισκόπησης Εικόνας στην Λειτουργία Εξοικονόμησης Δεδομένων"</string>
     <string name="settings_swipe_action_swipe_left_title">Σύρε Αριστερά</string>
@@ -695,7 +679,6 @@
     <string name="settings_enable_search_history_title">"Ενεργοποίηση Ιστορικού Αναζήτησης"</string>
     <string name="settings_post_history_title">"Ιστορικό Αναρτήσεων"</string>
     <string name="settings_mark_posts_as_read_title">"Επισήμανση Αναρτήσεων ως Αναγνωσμένων"</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Επισήμανση Αναρτήσεων ως Αναγνωσμένων Μετά τη Ψήφο</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">"Επισήμανση Αναρτήσεων ως Αναγνωσμένων κατά την Κύλιση"</string>
     <string name="settings_hide_read_posts_automatically_title">"Αυτόματη Απόκρυψη Αναγνωσμένων Αναρτήσεων"</string>
     <string name="settings_sort_type_title">"Τύπος Ταξινόμησης"</string>
@@ -770,9 +753,6 @@
     <string name="suicide_prevention_quote">Αν ψάχνεις ένα σημάδι για να μην αυτοκτονήσεις, ορίστε.❤</string>
     <string name="do_not_show_this_again">"Να μην εμφανιστεί ξανά"</string>
     <string name="continue_suicide_prevention_activity">"Συνέχεια"</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">"Αδυναμία ανάκτησης βίντεο v.redd.it: Αδυναμία εύρεσης ανάρτησης"</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">"Αδυναμία ανάκτησης βίντεο v.redd.it: Αδυναμία εύρεσης ανάρτησης"</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">"Αδυναμία ανάκτησης βίντεο v.redd.it: Αδυναμία εύρεσης αναγνωριστικού ανάρτησης"</string>
     <string name="always_on">Πάντα Ενεργό</string>
     <string name="only_on_wifi">"Μόνο σε WiFi"</string>
     <string name="never">"Ποτέ"</string>
@@ -869,7 +849,6 @@
     <string name="title_contains_strings_hint">"Τίτλος: περιέχει λέξεις κλειδιά (κλειδι1,κλειδι2)"</string>
     <string name="title_contains_regex_hint">"Τίτλος: περιέχει regex"</string>
     <string name="contain_domains_hint">"Συμπερίληψη τομέων"</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">"Αδυναμία ανάκτησης βίντεο v.redd.it: Αδυναμία εύρεσης συνδέσμου βίντεο"</string>
     <string name="contain_domain">Συμπερίληψη αυτού του τομέα</string>
     <string name="lock_screen_text">"Μισό λεπτό!!!"</string>
     <string name="app_lock_timeout_immediately">"Αμέσως"</string>
@@ -891,7 +870,6 @@
     <string name="action_contact_mods">"Επικοινωνία με Συντονιστές"</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">"Αποθήκευση NSFW Πολυμέσων σε Άλλη Τοποθεσία"</string>
     <string name="settings_nsfw_download_location_title">"Τοποθεσία Λήψης NSFW"</string>
-    <string name="fetch_streamable_video_failed">"Η ανάκτηση του βίντεο Gfycat απέτυχε"</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">"Όνομα Εμφάνισης"</string>
@@ -911,7 +889,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">"Επικίνδυνο"</string>
     <string name="settings_post_feed_max_resolution_warning_title">"Αυξήστε την τιμή για εμφάνιση προεπισκοπήσεων σε μεγαλύτερη ανάλυση αλλά, η εφαρμογή μπορεί να τερματιστεί απροσδόκητα."</string>
     <string name="settings_post_feed_max_resolution_title">"Μέγιστη Ανάλυση Προεπισκόπησης Ροής Αναρτήσεων (Πλάτος*Ύψος)"</string>
-    <string name="settings_reddit_video_default_resolution">Προεπιλεγμένη Ανάλυση Βίντεο Lemmy</string>
     <string name="select_a_ttf_font">Επιλέξτε αρχείο γραμματοσειράς ttf</string>
     <string name="unable_to_get_font_file">Αδυναμία απόκτησης της γραμματοσειράς σου</string>
     <string name="unable_to_load_font">"Αδυναμία φόρτωσης προσαρμοσμένης γραμματοσειράς"</string>

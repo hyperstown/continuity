@@ -181,9 +181,6 @@
     <string name="sort_time_year">1年</string>
     <string name="sort_time_all_time">全て</string>
     <string name="no_activity_found_for_share">共有に使用できるアプリが見つかりませんでした</string>
-    <string name="archived_post_vote_unavailable">アーカイブされた投稿です。評価は無効です。</string>
-    <string name="archived_post_comment_unavailable">アーカイブされた投稿です。コメントは無効です。</string>
-    <string name="archived_post_reply_unavailable">アーカイブされた投稿です。返信は無効です。</string>
     <string name="locked_post_comment_unavailable">ロックされた投稿です。コメントは無効です。</string>
     <string name="locked_post_reply_unavailable">ロックされた投稿です。返信は無効です。</string>
     <string name="text">テキスト</string>
@@ -636,23 +633,11 @@
     <string name="local">人気</string>
     <string name="messages">メッセージ</string>
     <string name="message">メッセージ</string>
-    <string name="fetch_redgifs_video_failed">Redgifs動画を取得できませんでした</string>
     <string name="fetching_video_info_please_wait">動画の情報を取得中です。少々お待ちください。</string>
     <string name="error_fetching_imgur_media">画像をロードできませんでした</string>
-    <string name="downloading_reddit_video">動画トラックをダウンロード中です</string>
-    <string name="downloading_reddit_video_audio_track">音声トラックをダウンロード中です</string>
     <!-- Shouldn't the english translation be
 "Mixing Video and Audio"? -->
-    <string name="downloading_reddit_video_muxing">動画と音声をミックス中です</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">動画を保存中です</string>
-    <string name="downloading_reddit_video_finished">ダウンロードしました</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">ダウンロードに失敗しました (キャッシュフォルダーにアクセスできません)</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">ダウンロードに失敗しました (動画をダウンロードできません)</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">ダウンロードに失敗しました (キャッシュフォルダーに動画を保存できません)</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">ダウンロードに失敗しました (音声をキャッシュフォルダーに保存できません)</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">ダウンロードに失敗しました (動画と音声をミックスできません)</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">ダウンロードに失敗しました (動画をフォルダーに保存できません)</string>
     <string name="wallpaper_set">壁紙を設定しました</string>
     <string name="error_set_wallpaper">壁紙を設定できませんでした</string>
     <string name="set_to_home_screen">ホーム画面に設定</string>
@@ -743,7 +728,6 @@
     <string name="downloading">ダウンロード中</string>
     <string name="settings_miscellaneous_title">その他の設定</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO捕獲アニメーション</string>
-    <string name="select_video_quality">動画の品質を選択</string>
     <string name="settings_swipe_action_haptic_feedback_title">触覚フィードバック</string>
     <string name="settings_hide_community_description_title">Subredditの説明文を非表示にする</string>
     <string name="settings_disable_image_preview_title">データ節約モードでは画像プレビューを無効化</string>
@@ -770,7 +754,6 @@
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">ビデオとGIF投稿でのみプレビューを無効にする</string>
     <string name="settings_enable_search_history_title">検索履歴を有効化</string>
     <string name="settings_mark_posts_as_read_title">投稿を既読にする</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">投票後に投稿を既読にする</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">スクロール時に投稿を既読にする</string>
     <string name="settings_hide_read_posts_automatically_title">自動で既読の投稿を非表示にする</string>
     <string name="settings_sort_type_title">ソート方法</string>
@@ -823,9 +806,6 @@
     <string name="restore_settings_success">設定を正常に復元しました。変更を確認するにはアプリを再起動してください。</string>
     <string name="restore_settings_partially_failed">いくつかの設定が正しく復元されませんでした。変更を反映するにはアプリを再起動してください。</string>
     <string name="restore_settings_failed_file_corrupted">設定を復元できません。ファイルが破損している可能性があります。</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">v.redd.itからの動画の取得に失敗しました: Cannot get the redirect url</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">v.redd.itからの動画の取得に失敗しました: Cannot get the post</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">v.redd.itからの動画の取得に失敗しました: Cannot get the post id</string>
     <string name="always_on">常にオン</string>
     <string name="only_on_wifi">Wifiのみ</string>
     <string name="normal">普通</string>

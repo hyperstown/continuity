@@ -170,9 +170,6 @@
     <string name="sort_time_year">Jahr</string>
     <string name="sort_time_all_time">Gesamter Zeitraum</string>
     <string name="no_activity_found_for_share">Es gibt keine App, die diese Teilen-Aktion unterstützt</string>
-    <string name="archived_post_vote_unavailable">Archivierter Beitrag. Abstimmung nicht verfügbar.</string>
-    <string name="archived_post_comment_unavailable">Archivierter Beitrag. Kommentieren nicht verfügbar.</string>
-    <string name="archived_post_reply_unavailable">Archivierter Beitrag. Antworten nicht verfügbar.</string>
     <string name="locked_post_comment_unavailable">Gesperrter Beitrag. Kommentieren nicht verfügbar.</string>
     <string name="locked_post_reply_unavailable">Gesperrter Beitrag. Antworten nicht verfügbar.</string>
     <string name="text">TEXT</string>
@@ -624,23 +621,11 @@
     <string name="local">Lokal</string>
     <string name="messages">Nachrichten</string>
     <string name="message">Nachricht</string>
-    <string name="fetch_redgifs_video_failed">Abruf des Redgifs-Videos fehlgeschlagen</string>
     <string name="fetching_video_info_please_wait">Lade Video-Info. Bitte warten.</string>
     <string name="error_fetching_imgur_media">Kann Bilder nicht laden</string>
-    <string name="downloading_reddit_video">Lade Videospur herunter</string>
-    <string name="downloading_reddit_video_audio_track">Lade Audiospur herunter</string>
-    <string name="downloading_reddit_video_muxing">Muxe Ton und Video</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Speichere Video</string>
-    <string name="downloading_reddit_video_finished">Heruntergeladen</string>
     <!-- Error in english label: Unnecessary space at the end -->
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Herunterladen fehlgeschlagen: Kein Zugriff auf den Zwischenspeicher-Ordner</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Herunterladen fehlgeschlagen: Kann Video nicht herunterladen</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Herunterladen fehlgeschlagen: Kann Video nicht im Zwischenspeicher-Ordner speichern</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Herunterladen fehlgeschlagen: Kann Ton nicht im Zwischenspeicher-Ordner speichern</string>
     <!-- Inconsistency in english label: Should be audio and video, not video and audio (because you had it the other way around before) -->
-    <string name="downloading_reddit_video_failed_cannot_mux">Herunterladen fehlgeschlagen: Kann Ton und Video nicht muxen</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Herunterladen fehlgeschlagen: Kann Video nicht im öffentlichen Ordner speichern</string>
     <string name="wallpaper_set">Hintergrundbild gesetzt</string>
     <string name="error_set_wallpaper">Kann Hintergrundbild nicht setzen</string>
     <string name="set_to_home_screen">Auf dem Launcher setzen</string>
@@ -731,7 +716,6 @@
     <!-- Verschiedenes oder Sonstiges bin mir net sicher :^( -->
     <string name="settings_miscellaneous_title">Sonstiges</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO-Aufnahmeanimation</string>
-    <string name="select_video_quality">Videoqualität auswählen</string>
     <string name="settings_swipe_action_haptic_feedback_title">haptisches Feedback</string>
     <string name="settings_hide_community_description_title">Verstecke Subredditbeschreibung</string>
     <string name="settings_disable_image_preview_title">Bildvorschau im Datensparmodus deaktivieren</string>
@@ -760,7 +744,6 @@
     <string name="settings_enable_search_history_title">Suchverlauf aktivieren</string>
     <string name="settings_post_history_title">Beitragsverlauf aktivieren</string>
     <string name="settings_mark_posts_as_read_title">Beiträge als gelesen markieren</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Beiträge nach dem Abstimmen als gelesen markieren</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Beiträge beim Scrollen als gelesen markieren</string>
     <string name="settings_hide_read_posts_automatically_title">Gelesene Beiträge automatisch verstecken</string>
     <string name="settings_sort_type_title">Art der Sortierung</string>
@@ -850,9 +833,6 @@
     <string name="suicide_prevention_quote">Wenn du nach einem Zeichen suchst, dich nicht zu töten, dann ist es dies.❤</string>
     <string name="do_not_show_this_again">Dies nicht erneut anzeigen</string>
     <string name="continue_suicide_prevention_activity">Fortfahren</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Konnte Video von v.redd.it nicht abrufen: Video-URL nicht abrufbar</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Konnte Video von v.redd.it nicht abrufen: Beitrag nicht abrufbar</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Konnte Video von v.redd.it nicht abrufen: Post-ID nicht abrufbar</string>
     <string name="always_on">Immer an</string>
     <string name="only_on_wifi">Nur bei WLAN</string>
     <string name="never">Niemals</string>
@@ -955,7 +935,6 @@
     <string name="title_contains_regex_hint">Titel: enthält Regex</string>
     <string name="contain_domains_hint">Domains cont</string>
     <string name="anonymous_multireddit_no_community">Dieses Multicommunity hat kein Subreddit!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Fehler beim Abrufen von v.redd.it video: Kann Video URL nicht finden</string>
     <string name="contain_domain">Diese Domain containen</string>
     <string name="lock_screen_text">Ruhig Brauner!!!</string>
     <string name="app_lock_timeout_immediately">Sofort</string>
@@ -977,7 +956,6 @@
     <string name="action_contact_mods">Moderator kontaktieren</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">NSFW-Medien an anderem Speicherort</string>
     <string name="settings_nsfw_download_location_title">NSFW Speicherort</string>
-    <string name="fetch_streamable_video_failed">Ergreifen von Streamable-Vide fehlgeschlagen</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Anzeige-Name</string>
@@ -997,7 +975,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Gefährlich</string>
     <string name="settings_post_feed_max_resolution_warning_title">Wert erhöhen um Vorschau in höherer Qualität zu zeigen, aber die App kann unerwartet abstürzen.</string>
     <string name="settings_post_feed_max_resolution_title">Beitragsvorschau maximale Auflösung (Höhe * Breite)</string>
-    <string name="settings_reddit_video_default_resolution">Lemmy Video Standardauflösung</string>
     <string name="select_a_ttf_font">ttf Schriftart Datei auswählen</string>
     <string name="unable_to_get_font_file">Schriftart konnte nicht geladen werden</string>
     <string name="unable_to_load_font">Benutzerdefinierte Schriftart konnte nicht geladen werden</string>

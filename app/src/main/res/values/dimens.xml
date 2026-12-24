@@ -6,5 +6,5 @@
     <dimen name="link_progress_padding">24dp</dimen>
     <dimen name="roundedBottomSheetCornerRadiusLeftPadding">0dp</dimen>
     <dimen name="roundedBottomSheetCornerRadiusRightPadding">0dp</dimen>
-    <dimen name="staggeredLayoutManagerItemOffset">16dp</dimen>
+    <dimen name="post_column_margin">4dp</dimen>
 </resources>

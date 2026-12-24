@@ -168,9 +168,6 @@
     <string name="sort_time_year">Rok</string>
     <string name="sort_time_all_time">Za celou dobu</string>
     <string name="no_activity_found_for_share">Nemáte žádnou aplikaci, která by zvládla akci sdílení</string>
-    <string name="archived_post_vote_unavailable">Archivovaný příspěvek. Hlasování nedostupné.</string>
-    <string name="archived_post_comment_unavailable">Archivovaný příspěvek. Komentování nedostupné.</string>
-    <string name="archived_post_reply_unavailable">Archivovaný příspěvek. Odpovídání nedostupné.</string>
     <string name="locked_post_comment_unavailable">Uzamčený příspěvek. Komentování nedostupné.</string>
     <string name="locked_post_reply_unavailable">Uzamčený příspěvek. Odpovídání nedostupné.</string>
     <string name="text">TEXT</string>
@@ -597,20 +594,8 @@
     <string name="local">Populární</string>
     <string name="messages">Zprávy</string>
     <string name="message">Zpráva</string>
-    <string name="fetch_redgifs_video_failed">Získávání Redgifs videa selhalo</string>
     <string name="fetching_video_info_please_wait">Získávání informací o videu. Čekejte prosím.</string>
     <string name="error_fetching_imgur_media">Nelze načíst obrázky</string>
-    <string name="downloading_reddit_video">Stahování videa</string>
-    <string name="downloading_reddit_video_audio_track">Stahování zvuku</string>
-    <string name="downloading_reddit_video_muxing">Slučování videa a zvuku</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Ukládání videa</string>
-    <string name="downloading_reddit_video_finished">Staženo</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Stahování selhalo: nelze přistupovat k adresáři mezipaměti</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Stahování selhalo: nelze stáhnout video</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Stahování selhalo: nelze uložit video do adresáře mezipaměti</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Stahování selhalo: nelze uložit zvuk do adresáře mezipaměti</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Stahování selhalo: nelze sloučit video a zvuk</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Stahování selhalo: nelze uložit video do veřejného adresáře</string>
     <string name="wallpaper_set">Pozadí nastaveno</string>
     <string name="error_set_wallpaper">Nelze nastavit pozadí</string>
     <string name="set_to_home_screen">Nastavit na plochu</string>
@@ -694,7 +679,6 @@
     <string name="downloading">Stahování</string>
     <string name="settings_miscellaneous_title">Různé</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animace chycení UFO</string>
-    <string name="select_video_quality">Vybrat kvalitu videa</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptická zpětná vazba</string>
     <string name="settings_hide_community_description_title">Skrýt popis subredditu</string>
     <string name="settings_disable_image_preview_title">Skrýt náhled obrázků v režimu úspory dat</string>
@@ -723,7 +707,6 @@
     <string name="settings_enable_search_history_title">Povolit historii vyhledávání</string>
     <string name="settings_post_history_title">Historie příspěvků</string>
     <string name="settings_mark_posts_as_read_title">Označovat příspěvky jako přečtené</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Označovat příspěvky jako přečtené po hlasování</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Označovat příspěvky jako přečtené po posunutí</string>
     <string name="settings_hide_read_posts_automatically_title">Automaticky skrývat přečtené příspěvky</string>
     <string name="settings_sort_type_title">Typ řazení</string>
@@ -809,9 +792,6 @@
     <string name="suicide_prevention_quote">Pokud hledáte důvod, proč se nezabít, tohle je on.❤</string>
     <string name="do_not_show_this_again">Toto již neukazovat</string>
     <string name="continue_suicide_prevention_activity">Pokračovat</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Chyba při získávání v.redd.it videa: Nelze získat URL přesměrování</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Chyba při získávání v.redd.it videa: Nelze získat příspěvek</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Chyba při získávání v.redd.it videa: Nelze získat ID příspěvku</string>
     <string name="always_on">Vždy zapnuto</string>
     <string name="only_on_wifi">Pouze na Wi-Fi</string>
     <string name="never">Nikdy</string>
@@ -911,7 +891,6 @@
     <string name="title_contains_regex_hint">Název: obsahuje regex</string>
     <string name="contain_domains_hint">Obsahuje domény</string>
     <string name="anonymous_multireddit_no_community">Tento multireddit nemá subreddit!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Chyba při získávání v.redd.it videa: nelze získat URL videa</string>
     <string name="contain_domain">Obsahovat tuto doménu</string>
     <string name="lock_screen_text">Dávej pozor!!!</string>
     <string name="app_lock_timeout_immediately">Ihned</string>
@@ -933,7 +912,6 @@
     <string name="action_contact_mods">Kontaktovat moderátory</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Uložit NSFW média do jiné lokace</string>
     <string name="settings_nsfw_download_location_title">Lokace NSFW stahování</string>
-    <string name="fetch_streamable_video_failed">Nepodařilo se získat Streamable video</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Zobrazované jméno</string>
@@ -983,7 +961,6 @@
     <string name="settings_hide_upvote_ratio_title">Skrýt poměr hlasů</string>
     <string name="settings_miscellaneous_dangerous_group_title">Nebezpečné</string>
     <string name="settings_post_feed_max_resolution_title">Maximální rozlišení náhledu příspěvků v kanálu (šířka * výška)</string>
-    <string name="settings_reddit_video_default_resolution">Výchozí rozlišení videí Lemmy</string>
     <string name="settings_comment_divider_type">Typ oddělovače komentářů</string>
     <string name="edited">Upraveno</string>
     <string name="edited_time">Upraveno %s</string>

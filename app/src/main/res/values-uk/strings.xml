@@ -167,9 +167,6 @@
     <string name="sort_time_year">За роком</string>
     <string name="sort_time_all_time">Увесь час</string>
     <string name="no_activity_found_for_share">Нема програми для обробки поширення</string>
-    <string name="archived_post_vote_unavailable">Допис заархівовано. Голосування неможливе.</string>
-    <string name="archived_post_comment_unavailable">Допис заархівовано. Коментувати неможливо.</string>
-    <string name="archived_post_reply_unavailable">Допис заархівовано. Відповідати неможливо.</string>
     <string name="locked_post_comment_unavailable">Допис замкнено. Коментувати неможливо.</string>
     <string name="locked_post_reply_unavailable">Допис замкнено. Відповідати неможливо.</string>
     <string name="text">ТЕКСТ</string>
@@ -594,20 +591,8 @@
     <string name="local">Локальне</string>
     <string name="messages">Повідомлення</string>
     <string name="message">Повідомлення</string>
-    <string name="fetch_redgifs_video_failed">Не вдалося отримати відеозапис Redgifs</string>
     <string name="fetching_video_info_please_wait">Отримання відомостей про відео. Зачекайте.</string>
     <string name="error_fetching_imgur_media">Неможливо завантажити зображення</string>
-    <string name="downloading_reddit_video">Завантаження доріжки відео</string>
-    <string name="downloading_reddit_video_audio_track">Завантаження звукової доріжки</string>
-    <string name="downloading_reddit_video_muxing">Мультиплексування відео і звуку</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Збереження відеозапису</string>
-    <string name="downloading_reddit_video_finished">Завантажено</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Не вдалося завантажити: нема доступу до каталогу кешу</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Не вдалося завантажити: неможливо завантажити відеозапис</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Не вдалося завантажити: неможливо зберегти відеозапис у каталог кешу</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Не вдалося завантажити: неможливо зберегти звук у каталог кешу</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Не вдалося завантажити: неможливо змультиплексувати відео і звук</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Не вдалося завантажити: неможливо зберегти відеозапис у публічний каталог</string>
     <string name="wallpaper_set">Шпалери встановлено</string>
     <string name="error_set_wallpaper">Не вдалося встановити шпалери</string>
     <string name="set_to_home_screen">Установити на домашній екран</string>
@@ -691,7 +676,6 @@
     <string name="downloading">Завантаження</string>
     <string name="settings_miscellaneous_title">Різне</string>
     <string name="settings_credits_ufo_capturing_animation_title">Анімація захоплення НЛО</string>
-    <string name="select_video_quality">Вибрати якість відео</string>
     <string name="settings_swipe_action_haptic_feedback_title">Тактильний відгук</string>
     <string name="settings_hide_community_description_title">Ховати опис спільноти</string>
     <string name="settings_disable_image_preview_title">Вимкнути передперегляд зображень у режимі заощадження трафіку</string>
@@ -720,7 +704,6 @@
     <string name="settings_enable_search_history_title">Увімкнути історію пошуку</string>
     <string name="settings_post_history_title">Історія дописів</string>
     <string name="settings_mark_posts_as_read_title">Позначати дописи прочитаними</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Позначати дописи прочитаними після голосування</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Позначати дописи прочитаними під час прокручування</string>
     <string name="settings_hide_read_posts_automatically_title">Ховати прочитані дописи автоматично</string>
     <string name="settings_sort_type_title">Тип сортування</string>
@@ -806,9 +789,6 @@
     <string name="suicide_prevention_quote">Якщо Ви шукаєте знак не вбивати себе, то ось він і є.❤</string>
     <string name="do_not_show_this_again">Не показувати це знову</string>
     <string name="continue_suicide_prevention_activity">Продовжити</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Помилка отримання відеозапису з v.redd.it: Неможливо отримати URL перенаправлення</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Помилка отримання відеозапису з v.redd.it: Неможливо отримати допис</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Помилка отримання відеозапису з v.redd.it: Неможливо отримати ID допису</string>
     <string name="always_on">Завжди увімк.</string>
     <string name="only_on_wifi">Лише через Wi-Fi</string>
     <string name="never">Ніколи</string>
@@ -907,7 +887,6 @@
     <string name="title_contains_regex_hint">Заголовок: містить регулярний вираз</string>
     <string name="contain_domains_hint">Містить домени</string>
     <string name="anonymous_multireddit_no_community">Ця мультиспільнота не має спільнот!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Помилка отримання відеозапису з v.redd.it: Неможливо отримати URL відеозапису</string>
     <string name="contain_domain">Містить цей домен</string>
     <string name="lock_screen_text">Хто тут!!!</string>
     <string name="app_lock_timeout_immediately">Негайно</string>
@@ -929,7 +908,6 @@
     <string name="action_contact_mods">Написати модераторам</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Зберігати НБДР-медіа в інше місце</string>
     <string name="settings_nsfw_download_location_title">Місце завантаження НБДР</string>
-    <string name="fetch_streamable_video_failed">Не вдалося отримати потоковий відеозапис</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Відображуване ім\'я</string>
@@ -949,7 +927,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Небезпечно</string>
     <string name="settings_post_feed_max_resolution_warning_title">Збільшити роздільність попереднього перегляду дописів, але програма може неочікувано дати збій.</string>
     <string name="settings_post_feed_max_resolution_title">Найбільша роздільність попереднього перегляду дописів (ширина × висота)</string>
-    <string name="settings_reddit_video_default_resolution">Типова роздільність відео Lemmy</string>
     <string name="select_a_ttf_font">Виберіть файл шрифту ttf</string>
     <string name="unable_to_get_font_file">Не вдалося отримати Ваш шрифт</string>
     <string name="unable_to_load_font">Не вдалося завантажити власний шрифт</string>

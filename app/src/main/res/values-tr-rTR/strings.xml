@@ -172,9 +172,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="sort_time_year">Yıl</string>
     <string name="sort_time_all_time">Tüm Zamanlar</string>
     <string name="no_activity_found_for_share">Paylaşma eylemini gerçekleştirebilecek uygulama yok</string>
-    <string name="archived_post_vote_unavailable">Arşivlenmiş gönderi. Oy kullanım dışı.</string>
-    <string name="archived_post_comment_unavailable">Arşivlenmiş gönderi. Yorum kullanım dışı.</string>
-    <string name="archived_post_reply_unavailable">Arşivlenmiş gönderi. Yanıt kullanım dışı.</string>
     <string name="locked_post_comment_unavailable">Kilitli gönderi. Yorum kullanım dışı.</string>
     <string name="locked_post_reply_unavailable">Kilitli gönderi. Yanıt kullanım dışı.</string>
     <string name="text">METİN</string>
@@ -606,21 +603,9 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="local">Popüler</string>
     <string name="messages">Mesajlar</string>
     <string name="message">Mesaj</string>
-    <string name="fetch_redgifs_video_failed">Redgifs video\'su alınamadı</string>
     <string name="fetching_video_info_please_wait">Video bilgisi alınıyor. Lütfen bekleyin.</string>
     <string name="error_fetching_imgur_media">Görüntüler yüklenemedi</string>
-    <string name="downloading_reddit_video">Video Parçası İndiriliyor</string>
-    <string name="downloading_reddit_video_audio_track">Ses Parçası İndiriliyor</string>
-    <string name="downloading_reddit_video_muxing">Ses ve Video Birleştiriliyor</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Video Kaydediliyor</string>
-    <string name="downloading_reddit_video_finished">İndirme Tamamlandı</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">İndirme başarısız: Önbellek dizinine erişilemiyor</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">İndirme başarısız: Video indirilemedi</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">İndirme başarısız: Video önbellek dizine kaydedilemedi</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">İndirme başarısız: Ses önbellek dizine kaydedilemedi</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">İndirme başarısız: video ve ses birleştirilemedi</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">İndirme başarısız: Video genel dizine kaydedilemedi</string>
     <string name="wallpaper_set">Duvarkağıdı ayarlandı</string>
     <string name="error_set_wallpaper">Duvarkağıdı ayarlanamadı</string>
     <string name="set_to_home_screen">Ana Ekrana Ayarla</string>
@@ -710,7 +695,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="downloading">İndiriliyor</string>
     <string name="settings_miscellaneous_title">Diğer</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Yakalama Animasyonu</string>
-    <string name="select_video_quality">Video Kalitesini Seç</string>
     <string name="settings_swipe_action_haptic_feedback_title">Dokunsal Geribildirim</string>
     <string name="settings_hide_community_description_title">Subreddit Açıklamasını Gizle</string>
     <string name="settings_disable_image_preview_title">Veri Tasarrufu Modunda Görüntüleri Önizlemeyi Devre Dışı Bırak</string>
@@ -739,7 +723,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_enable_search_history_title">Arama Geçmişini Etkinleştir</string>
     <string name="settings_post_history_title">Gönderi Geçmişi</string>
     <string name="settings_mark_posts_as_read_title">Gönderileri Okundu Olarak İşaretle</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Gönderileri Oylamadan Sonra Okundu Olarak İşaretle</string>
     <!-- What is the scroll? -->
     <string name="settings_mark_posts_as_read_on_scroll_title">Görüntülenmiş Gönderileri Kaydırırken İşaretle</string>
     <string name="settings_hide_read_posts_automatically_title">Görüntülenmiş Gönderileri Otomatik Olarak Gizle</string>
@@ -829,9 +812,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="suicide_prevention_quote">Kendinizi öldürmemek için bir işaret arıyorsanız, işte bu. ❤</string>
     <string name="do_not_show_this_again">Bunu bir daha gösterme</string>
     <string name="continue_suicide_prevention_activity">Devam et</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">V.redd.it videosu getirilirken hata oluştu: Yönlendirme bağlantısı alınamıyor</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">V.redd.it videosu getirilirken hata oluştu: Gönderi alınamıyor</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">V.redd.it videosu getirilirken hata oluştu: Gönderi ID\'si alınamıyor</string>
     <string name="always_on">Her Zaman</string>
     <string name="only_on_wifi">Sadece WiFi\'da</string>
     <string name="never">Asla</string>
@@ -933,7 +913,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="title_contains_regex_hint">Başlık: normal ifade içer</string>
     <string name="contain_domains_hint">Alan adlarını içer</string>
     <string name="anonymous_multireddit_no_community">Bu multireddit\'in bir subreddit\'i yok!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">v.redd.it videosu alınırken hata oluştu: video bağlantısı alınamıyor</string>
     <string name="contain_domain">Bu alan adını içer</string>
     <string name="lock_screen_text">Vay canına!!!</string>
     <string name="app_lock_timeout_immediately">Hemen</string>
@@ -955,7 +934,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="action_contact_mods">İletişim Modları</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">NSFW Medyasını Farklı Konumda Kaydet</string>
     <string name="settings_nsfw_download_location_title">NSFW İndirme Konumu</string>
-    <string name="fetch_streamable_video_failed">Video akışı getirilemedi</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Ekran adı</string>

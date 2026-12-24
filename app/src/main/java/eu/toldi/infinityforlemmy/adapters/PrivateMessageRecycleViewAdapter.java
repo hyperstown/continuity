@@ -9,6 +9,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.preference.PreferenceManager;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,7 +29,6 @@ import io.noties.markwon.core.MarkwonTheme;
 import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
 import com.bumptech.glide.Glide;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import androidx.preference.PreferenceManager;
 
 public class PrivateMessageRecycleViewAdapter extends ListAdapter<PrivateMessage, PrivateMessageRecycleViewAdapter.DataViewHolder> {
     private static final DiffUtil.ItemCallback<PrivateMessage> DIFF_CALLBACK = new DiffUtil.ItemCallback<>() {
@@ -79,7 +79,7 @@ public class PrivateMessageRecycleViewAdapter extends ListAdapter<PrivateMessage
                         builder.linkColor(customThemeWrapper.getLinkColor());
                     }
                 }, mSecondaryTextColor, spoilerBackgroundColor, Glide.with(mActivity), null,
-                PreferenceManager.getDefaultSharedPreferences(mActivity).getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+                SharedPreferencesUtils.showsPicturesAsLinks(mActivity, PreferenceManager.getDefaultSharedPreferences(mActivity)));
     }
 
     @NonNull

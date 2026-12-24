@@ -1,5 +1,5 @@
 """A small Lemmy 0.19 instance in memory: communities, people, posts and comments. It remembers what the accounts do with
-them: subscriptions, blocks, votes, and which posts are saved, read or hidden.
+them: subscriptions, blocks, votes, changes of their own posts, and which posts are saved, read or hidden.
 
 It keeps every request, so that a check can tell what the app asked for, and for whom.
 """
@@ -7,6 +7,7 @@ It keeps every request, so that a check can tell what the app asked for, and for
 from datetime import datetime, timedelta, timezone
 import io
 import json
+import re
 import time
 from urllib.parse import parse_qsl, urlsplit
 
@@ -40,7 +41,9 @@ class ForumFixture(InboxFixture):
         self.copies = {"900": "https://third.test/post/5"}
         # What the accounts did with posts, the oldest first. The keys are the ids of the account and of the post.
         self.read, self.saved, self.hidden, self.votes = {}, {}, {}, {}
+        self.seen = {}                                 # how many comments a post had when the account last opened it
         self.failures = 0                              # how many of the next requests for lists of posts fail
+        self.refused = set()                           # the changes that fail, such as "post/like"
         self.asked = []
 
     @staticmethod
@@ -98,7 +101,7 @@ class ForumFixture(InboxFixture):
         view = {"post": {name: value for name, value in post.items() if name != "creator"}, "creator": post["creator"],
                 "community": self.communities[post["community_id"]], "creator_is_moderator": False, "creator_is_admin": False,
                 "saved": key in self.saved, "read": key in self.read, "hidden": key in self.hidden, "subscribed": "Subscribed",
-                "creator_blocked": False, "unread_comments": 0,
+                "creator_blocked": False, "unread_comments": len(self.comments) - self.seen.get(key, 0),
                 "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs, "comments": len(self.comments), "child_count": 0,
                            "published": post["published"], "newest_comment_time": post["published"]}}
         if vote:
@@ -115,6 +118,8 @@ class ForumFixture(InboxFixture):
         def wants(name, otherwise="false"):
             return query.get(name, otherwise) == "true"
         return ((not post["nsfw"] or wants("show_nsfw"))
+                and (not post["deleted"] or post["creator_id"] == who)
+                and post["community_id"] not in (self.blocked["community"] if who else ())
                 and (query["community_name"] in names if "community_name" in query else
                      kind == "All" or kind == "Local" and community["local"]
                      or kind == "Subscribed" and post["community_id"] in self.followed.get(who, [])
@@ -137,6 +142,8 @@ class ForumHandler(Handler):
     def do_GET(self):
         fx, uri = self.server, urlsplit(self.path)
         query, account = dict(parse_qsl(uri.query)), self.account()
+        if picture := re.fullmatch(r"/pictrs/image/(\d+)x(\d+).*", uri.path):
+            return self.send_png(int(picture[1]), int(picture[2]))
         fx.asked.append({"method": "GET", "path": uri.path, "parameters": query, "account": account and account["name"]})
         answer = getattr(self, "get_" + uri.path.removeprefix("/api/v3/").replace("/", "_"), None)
         if answer is None:
@@ -149,6 +156,8 @@ class ForumHandler(Handler):
         body = self.rfile.read(int(self.headers["Content-Length"]))
         data, account, path = json.loads(body), self.account(), urlsplit(self.path).path
         fx.asked.append({"method": self.command, "path": path, "parameters": data, "account": account and account["name"]})
+        if path.removeprefix("/api/v3/") in fx.refused:
+            return self.send_json(400, {"error": "fixture"})
         answer = getattr(self, "post_" + path.removeprefix("/api/v3/").replace("/", "_"), None)
         if answer is None:
             self.rfile = io.BytesIO(body)
@@ -231,9 +240,12 @@ class ForumHandler(Handler):
         found = [post for post in fx.posts if str(post["id"]) == ident]
         if not found:
             return 404, {"error": "couldnt_find_post"}
+        # The answer still tells how it was before this visit.
+        view = fx.post_view(found[0], account)
         if account:
-            fx.read[account["id"], found[0]["id"]] = True
-        return 200, {"post_view": fx.post_view(found[0], account), "moderators": [], "cross_posts": []}
+            key = account["id"], found[0]["id"]
+            fx.read[key], fx.seen[key] = True, len(fx.comments)
+        return 200, {"post_view": view, "moderators": [], "cross_posts": []}
 
     def get_comment(self, query, account):
         fx = self.server
@@ -297,6 +309,25 @@ class ForumHandler(Handler):
     def post_post_hide(self, data, account):
         self.mark(self.server.hidden, account, data["post_ids"], data["hide"])
         return 200, {"success": True}
+
+    def change_own_post(self, data, account, **values):
+        fx = self.server
+        post = next(post for post in fx.posts if post["id"] == data["post_id"])
+        if post["creator"] is not account:
+            return 400, {"error": "no_post_edit_allowed"}
+        post.update(values)
+        return 200, {"post_view": fx.post_view(post, account)}
+
+    def post_post(self, data, account):
+        """Edits a post. What the app leaves out stays as it is."""
+        changed = {name: data[name] for name in ("name", "url", "body", "nsfw") if data.get(name) is not None}
+        return self.change_own_post(data, account, updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), **changed)
+
+    def post_post_delete(self, data, account):
+        return self.change_own_post(data, account, deleted=data["deleted"])
+
+    def post_post_report(self, data, account):
+        return 200, {"post_report_view": {"post_report": {"id": 1, "post_id": data["post_id"], "reason": data["reason"]}}}
 
     def change(self, rows, ident, wanted):
         if wanted and ident not in rows:

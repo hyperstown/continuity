@@ -56,19 +56,21 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.UploadImageEnabledActivity;
 import eu.toldi.infinityforlemmy.UploadedImage;
 import eu.toldi.infinityforlemmy.adapters.MarkdownBottomBarRecyclerViewAdapter;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UploadedImagesBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.dto.EditPostDTO;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
+import eu.toldi.infinityforlemmy.post.ParsePost;
 import eu.toldi.infinityforlemmy.post.Post;
+import eu.toldi.infinityforlemmy.post.PostActions;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.UploadImageUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 import retrofit2.Retrofit;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -207,13 +209,14 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
         mAccessToken = mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
         titleEditText.setText(mPost.getTitle());
         contentEditText.setText(mPost.getSelfText());
-        linkEditText.setText(mPost.getUrl());
+        String link = mPost.getLink();
+        linkEditText.setText(link);
         altTextEditText.setText(mPost.getAltText());
-        altTextEditText.setVisibility(mPost.getUrl() != null && !mPost.getUrl().isEmpty() ? View.VISIBLE : View.GONE);
+        altTextEditText.setVisibility(link.isEmpty() ? View.GONE : View.VISIBLE);
 
         mGlide = Glide.with(getApplication());
 
-        if (mPost.getUrl() != null && mPost.getUrl().matches(picturePattern)) {
+        if (link.matches(picturePattern)) {
             loadImage();
         }
 
@@ -352,30 +355,23 @@ public class EditPostActivity extends BaseActivity implements UploadImageEnabled
             String link = linkEditText.getText().toString();
             String altText = altTextEditText.getVisibility() == View.VISIBLE
                     ? altTextEditText.getText().toString().trim() : null;
-            mRetrofit.getRetrofit().create(LemmyAPI.class).postUpdate(new EditPostDTO(mPost.getId(),
+            Call<String> call = mRetrofit.getRetrofit().create(LemmyAPI.class).postUpdate(new EditPostDTO(mPost.getId(),
                     titleEditText.getText().toString(), link.isEmpty() ? null : link,
-                    contentEditText.getText().toString(), altText, mPost.isNSFW(), null, mAccessToken))
-                    .enqueue(new Callback<String>() {
-                        @Override
-                        public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                            isSubmitting = false;
-                            if (response.isSuccessful()) {
-                                Toast.makeText(EditPostActivity.this, R.string.edit_success, Toast.LENGTH_SHORT).show();
-                                Intent returnIntent = new Intent();
-                                setResult(RESULT_OK, returnIntent);
-                                finish();
-                            } else {
-                                Snackbar.make(coordinatorLayout, R.string.post_failed, Snackbar.LENGTH_SHORT).show();
-                            }
-                        }
+                    contentEditText.getText().toString(), altText, mPost.isMarkedAsNSFW(), null, mAccessToken));
+            ApiCall.start(call, ParsePost::readAnswer, new ApiCall.Listener<>() {
+                @Override
+                public void onSuccess(Post post) {
+                    PostActions.renew(post);
+                    Toast.makeText(getApplicationContext(), R.string.edit_success, Toast.LENGTH_SHORT).show();
+                    finish();
+                }
 
-                        @Override
-                        public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                            isSubmitting = false;
-                            Snackbar.make(coordinatorLayout, R.string.post_failed, Snackbar.LENGTH_SHORT).show();
-                        }
-                    });
-
+                @Override
+                public void onFailure(LoadFailure failure) {
+                    isSubmitting = false;
+                    Snackbar.make(coordinatorLayout, failure.describe(EditPostActivity.this), Snackbar.LENGTH_LONG).show();
+                }
+            });
         }
     }
 

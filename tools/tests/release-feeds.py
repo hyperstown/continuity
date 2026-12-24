@@ -83,14 +83,14 @@ def check_buttons(phone, fixture):
     phone.await_text("Post 1")
     fixture.asked.clear()
     phone.bring_up("Post 1")
-    phone.tap(phone.below("Post 1", "upvote_button_item_post_text_type"))
+    phone.tap(phone.below("Post 1", "post_upvote"))
     fixture.await_request("Voting", "post/like", post_id=1001, score=1)
-    phone.tap(phone.below("Post 1", "save_button_item_post_text_type"))
+    phone.tap(phone.below("Post 1", "post_save"))
     fixture.await_request("Saving", "post/save", post_id=1001, save=True)
-    score = phone.below("Post 1", "score_text_view_item_post_text_type").get("text")
+    score = phone.below("Post 1", "post_score").get("text")
     assert score == "3", f"After the vote the score is {score}"
     phone.bring_up("Post 4")
-    phone.tap(phone.below("Post 4", "downvote_button_item_post_text_type"))
+    phone.tap(phone.below("Post 4", "post_downvote"))
     fixture.await_request("Voting against it", "post/like", post_id=1004, score=-1)
 
 
@@ -141,7 +141,8 @@ def check_hiding(phone, fixture):
         open_from_drawer(phone, "Hidden")
         phone.element("Post 5", tap=True)
         phone.await_text("Tea comment 1")
-        phone.menu("Unhide Post")
+        phone.menu("More Options")
+        phone.element("Unhide Post", tap=True)
         fixture.await_request("Showing it again on its own screen", "post/hide", post_ids=[1005], hide=False)
         phone.await_text("Post unhidden")
         phone.adb("shell", "input", "keyevent", "4")

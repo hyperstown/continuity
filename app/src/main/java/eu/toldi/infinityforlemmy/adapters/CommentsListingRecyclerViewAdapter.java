@@ -118,7 +118,7 @@ public class CommentsListingRecyclerViewAdapter extends ListingAdapter<Comment, 
                         UrlMenuBottomSheetFragment.newInstance(url).show(activity.getSupportFragmentManager(), null);
                     }
                     return true;
-                }, preferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false),
+                }, SharedPreferencesUtils.showsPicturesAsLinks(activity, preferences),
                 preferences.getBoolean(SharedPreferencesUtils.COMMENT_IMAGES_AS_LINKS, false));
     }
 

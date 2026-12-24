@@ -35,9 +35,12 @@ def check_drawer(phone, fixture):
         assert name in found, f"{name} is missing in the drawer: {found}"
     phone.element("Account", tap=True)
     phone.await_text("Profile", gone=True)
-    found = phone.texts()
-    for name in ("Instance Info", "Blocks", "Preferences", "Dark Theme", "Enable NSFW", "Settings", "Linux lovers", "Sample talk"):
-        assert name in found, f"{name} is missing below the folded section: {found}"
+    # The rows below move up while the section folds.
+    for name in ("Instance Info", "Blocks", "Preferences", "Dark Theme", "Enable NSFW", "Settings", "Linux lovers"):
+        phone.element(name)
+    phone.swipe((0.3, 0.75), (0.3, 0.4))
+    phone.element("Sample talk")
+    phone.swipe((0.3, 0.4), (0.3, 0.75))
     phone.element("Account", tap=True)
     phone.await_text("Profile")
     phone.element("Profile", tap=True)
@@ -48,8 +51,7 @@ def check_drawer(phone, fixture):
     phone.element(DRAWER, tap=True)
     phone.element("Account", tap=True)
     phone.await_text("Multicommunities", gone=True)
-    # The posts behind the drawer have the same name in them. Their views come first.
-    phone.tap([node for node in phone.nodes() if node.get("text") == "Linux lovers"][-1])
+    phone.element("Linux lovers", tap=True)
     phone.await_activity("ViewSubredditDetailActivity")
     phone.adb("shell", "input", "keyevent", "4")
     phone.await_activity("MainActivity")

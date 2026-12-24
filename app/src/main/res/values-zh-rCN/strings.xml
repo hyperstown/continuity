@@ -164,9 +164,6 @@
     <string name="sort_time_year">一年</string>
     <string name="sort_time_all_time">有史以来</string>
     <string name="no_activity_found_for_share">未找到可处理共享操作的应用</string>
-    <string name="archived_post_vote_unavailable">帖子已存档，无法投票。</string>
-    <string name="archived_post_comment_unavailable">帖子已存档，无法评论。</string>
-    <string name="archived_post_reply_unavailable">帖子已存档，无法回复。</string>
     <string name="locked_post_comment_unavailable">帖子已锁定，无法评论。</string>
     <string name="locked_post_reply_unavailable">帖子已锁定，无法回复。</string>
     <string name="text">文字</string>
@@ -619,21 +616,9 @@
     <string name="local">热门</string>
     <string name="messages">消息</string>
     <string name="message">消息</string>
-    <string name="fetch_redgifs_video_failed">获取 Redgifs 视频失败</string>
     <string name="fetching_video_info_please_wait">正在获取视频信息，请稍候。</string>
     <string name="error_fetching_imgur_media">无法加载图像</string>
-    <string name="downloading_reddit_video">下载视频轨</string>
-    <string name="downloading_reddit_video_audio_track">下载音频轨</string>
-    <string name="downloading_reddit_video_muxing">合并视频轨与音频轨</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">正在保存视频</string>
-    <string name="downloading_reddit_video_finished">已下载</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">下载失败：无法访问缓存目录</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">下载失败：无法下载视频</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">下载失败：无法将视频保存到缓存目录</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">下载失败：无法将音频保存到缓存目录</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">下载失败：无法合并视频和音频</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">下载失败：无法将视频保存到公共目录</string>
     <string name="wallpaper_set">壁纸集</string>
     <string name="error_set_wallpaper">无法设置壁纸</string>
     <string name="set_to_home_screen">设置到主屏幕</string>
@@ -729,7 +714,6 @@
     <string name="downloading">正在下载</string>
     <string name="settings_miscellaneous_title">杂项</string>
     <string name="settings_credits_ufo_capturing_animation_title">开屏 UFO 动画</string>
-    <string name="select_video_quality">选择视频质量</string>
     <string name="settings_swipe_action_haptic_feedback_title">触觉反馈</string>
     <string name="settings_hide_community_description_title">隐藏版块描述</string>
     <string name="settings_disable_image_preview_title">省流模式下禁用图像预览</string>
@@ -758,7 +742,6 @@
     <string name="settings_enable_search_history_title">启用搜索历史</string>
     <string name="settings_post_history_title">帖子历史</string>
     <string name="settings_mark_posts_as_read_title">标记帖子为已读</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">投票后标记帖子为已读</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">滚动后标记帖子为已读</string>
     <string name="settings_hide_read_posts_automatically_title">自动隐藏已读帖子</string>
     <!-- Sort by type? -->
@@ -847,9 +830,6 @@
     <string name="suicide_prevention_quote">也许世界并不美好，但还有我们在。❤</string>
     <string name="do_not_show_this_again">不再显示</string>
     <string name="continue_suicide_prevention_activity">继续</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">获取 v.redd.it 视频出错：无法获取跳转 URL</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">获取 v.redd.it 视频出错：无法获取帖子</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">获取 v.redd.it 视频出错：无法获取帖子 ID</string>
     <string name="always_on">总是打开</string>
     <string name="only_on_wifi">仅 WiFi 下</string>
     <string name="never">从不</string>
@@ -951,7 +931,6 @@
     <string name="title_contains_regex_hint">标题：包含正则表达式</string>
     <string name="contain_domains_hint">包含域名</string>
     <string name="anonymous_multireddit_no_community">此聚合版块不含任何版块！</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">获取 v.redd.it 视频出错：无法获取视频 URL</string>
     <string name="contain_domain">包含此域名</string>
     <string name="lock_screen_text">哦嘿！</string>
     <string name="app_lock_timeout_immediately">立刻</string>
@@ -973,7 +952,6 @@
     <string name="action_contact_mods">联系管理员</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">在不同的位置保存 NSFW 媒体</string>
     <string name="settings_nsfw_download_location_title">NSFW 下载位置</string>
-    <string name="fetch_streamable_video_failed">获取流式传输视频失败</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">显示名称</string>
@@ -1027,7 +1005,6 @@
     <string name="customize_comment_filter_activity_label">自定义评论过滤器</string>
     <string name="settings_fixed_height_preview_in_card_title">在卡片中固定高度</string>
     <string name="settings_always_show_child_comment_count_title">始终显示子评论的数量</string>
-    <string name="settings_reddit_video_default_resolution">Lemmy 视频默认分辨率</string>
     <string name="settings_comment_filter_title">评论过滤器</string>
     <string name="settings_hide_upvote_ratio_title">隐藏顶帖率</string>
     <string name="settings_hide_text_post_content">隐藏文字帖内容</string>

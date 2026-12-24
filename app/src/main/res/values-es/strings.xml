@@ -171,9 +171,6 @@
     <string name="sort_time_year">Año</string>
     <string name="sort_time_all_time">Todo el tiempo</string>
     <string name="no_activity_found_for_share">No se encontró ninguna aplicación para compartir</string>
-    <string name="archived_post_vote_unavailable">Publicación archivada. Votar no está disponible.</string>
-    <string name="archived_post_comment_unavailable">Publicación archivada. Comentar no está disponible.</string>
-    <string name="archived_post_reply_unavailable">Publicación archivada. Responder no disponible.</string>
     <string name="locked_post_comment_unavailable">Publicación bloqueada. Comentar no disponible.</string>
     <string name="locked_post_reply_unavailable">Publicación bloqueada. Responder no disponible.</string>
     <string name="text">TEXTO</string>
@@ -617,20 +614,8 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="local">Popular</string>
     <string name="messages">Mensajes</string>
     <string name="message">Mensaje</string>
-    <string name="fetch_redgifs_video_failed">No fue posible obtener el vídeo de Redgifs</string>
     <string name="fetching_video_info_please_wait">Obteniendo información del vídeo. Por favor espera.</string>
     <string name="error_fetching_imgur_media">No fue posible cargar las imágenes</string>
-    <string name="downloading_reddit_video">Descargando pista de vídeo</string>
-    <string name="downloading_reddit_video_audio_track">Descargando pista de audio</string>
-    <string name="downloading_reddit_video_muxing">Muxtiplexar vídeo y audio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Guardando vídeo</string>
-    <string name="downloading_reddit_video_finished">Descargado</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Error: Falló el acceso al directorio de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Error: No se puede descargar el vídeo</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Error: No se puede guardar el vídeo en directorio de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Error: Fallo al guardar audio en directorio de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Error: Fallo al muxtiplexar vídeo y audio</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Error: Fallo al guardar en directorio público</string>
     <string name="wallpaper_set">Fondo de pantalla establecido</string>
     <string name="error_set_wallpaper">No fue posible establecer el fondo de pantalla</string>
     <string name="set_to_home_screen">Establecer como pantalla principal</string>
@@ -720,7 +705,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_miscellaneous_title">Misceláneo</string>
     <!-- Ocultar Subreddits -->
     <string name="settings_credits_ufo_capturing_animation_title">Animación de abducción OVNI</string>
-    <string name="select_video_quality">Seleccione calidad del video</string>
     <string name="settings_swipe_action_haptic_feedback_title">Retroalimentación háptica</string>
     <string name="settings_hide_community_description_title">Ocultar descripción del subreddit</string>
     <string name="settings_disable_image_preview_title">Deshabilitar vista previa de imagen en modo ahorro de datos</string>
@@ -749,7 +733,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_enable_search_history_title">Activar historial de búsqueda</string>
     <string name="settings_post_history_title">Historial de publicaciones</string>
     <string name="settings_mark_posts_as_read_title">Marcar publicaciones como leídas</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Marcar publicaciones como leídas después de votar</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Marcar posts como leídos al hacer scroll</string>
     <string name="settings_hide_read_posts_automatically_title">Ocultar posts leídos automáticamente</string>
     <string name="settings_sort_type_title">Orden de publicaciones</string>
@@ -836,9 +819,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="suicide_prevention_quote">Si estas buscando un cartel para no suicidarte, aquí esta.❤</string>
     <string name="do_not_show_this_again">No mostrar esto de nuevo</string>
     <string name="continue_suicide_prevention_activity">Continuar</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Error al obtener el video de v.redd.it: No se puede conseguir la URL de redirección</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Error al obtener el video de v.redd.it: No se puede encontrar la publicación</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Error al obtener el video de v.redd.it: No se puede encontrar el ID de la publicación</string>
     <string name="always_on">Siempre encendido</string>
     <string name="only_on_wifi">Solo con Wifi</string>
     <string name="never">Nunca</string>
@@ -939,7 +919,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="title_contains_regex_hint">Título: contiene expresiones regulares</string>
     <string name="contain_domains_hint">Contener dominios</string>
     <string name="anonymous_multireddit_no_community">¡Este multireddit no tiene subreddit!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Error al obtener el vídeo de v.redd.it: no se puede obtener la URL del vídeo</string>
     <string name="contain_domain">Contener este dominio</string>
     <string name="lock_screen_text">¡¡¡Vaya!!!</string>
     <string name="app_lock_timeout_immediately">Inmediatamente</string>
@@ -961,7 +940,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="action_contact_mods">Contactar moderadores</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Guardar contenido NSFW en una ubicación diferente</string>
     <string name="settings_nsfw_download_location_title">Ubicación de descargas NSFW</string>
-    <string name="fetch_streamable_video_failed">No fue posible obtener el vídeo de Streamable</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Mostrar nombre</string>
@@ -990,7 +968,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_easier_to_watch_in_full_screen_title">Más fácil de ver en pantalla completa</string>
     <string name="comment_filter_preference_activity_label">Filtro de comentarios</string>
     <string name="settings_show_author_avatar_title">Mostrar avatar del autor</string>
-    <string name="settings_reddit_video_default_resolution">Resolución predeterminada de los videos en Lemmy</string>
     <string name="confirm">Confirmar</string>
     <string name="settings_fixed_height_preview_in_card_title">Altura fija en la tarjeta</string>
     <string name="customize_comment_filter_activity_label">Personalizar el filtro de comentarios</string>

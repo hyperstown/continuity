@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <com.google.android.exoplayer2.ui.AspectRatioFrameLayout
+        android:id="@+id/post_video_frame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:background="#000000"
+        app:resize_mode="fixed_width">
+
+        <com.google.android.exoplayer2.ui.PlayerView
+            android:id="@+id/post_video_player"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:auto_show="false"
+            app:controller_layout_id="@layout/exo_autoplay_playback_control_view"
+            app:show_timeout="1500" />
+
+        <ImageView
+            android:id="@+id/post_video_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/video" />
+
+        <ImageView
+            android:id="@+id/post_video_failure"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="16dp"
+            android:background="@drawable/play_button_round_background"
+            android:contentDescription="@string/error_loading_video"
+            android:src="@drawable/ic_error_white_36dp" />
+
+    </com.google.android.exoplayer2.ui.AspectRatioFrameLayout>
+
+</merge>

@@ -82,8 +82,8 @@ import eu.toldi.infinityforlemmy.fragments.ViewImgurVideoFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewPostDetailFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryImageOrGifFragment;
 import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryVideoFragment;
+import eu.toldi.infinityforlemmy.post.PostActions;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
-import eu.toldi.infinityforlemmy.services.DownloadRedditVideoService;
 import eu.toldi.infinityforlemmy.services.SubmitPostService;
 import eu.toldi.infinityforlemmy.settings.AdvancedPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.CommentPreferenceFragment;
@@ -201,8 +201,6 @@ public interface AppComponent {
 
     void inject(ViewImgurVideoFragment viewImgurVideoFragment);
 
-    void inject(DownloadRedditVideoService downloadRedditVideoService);
-
     void inject(GroupListingFragment groupListingFragment);
 
     void inject(InboxFragment inboxFragment);
@@ -291,6 +289,8 @@ public interface AppComponent {
     void inject(CustomizeCommentFilterActivity customizeCommentFilterActivity);
 
     void inject(CommentFilterUsageListingActivity commentFilterUsageListingActivity);
+
+    void inject(PostActions postActions);
 
     @Component.Factory
     interface Factory {

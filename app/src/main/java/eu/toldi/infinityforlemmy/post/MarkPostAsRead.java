@@ -68,6 +68,11 @@ public final class MarkPostAsRead {
         waiting.add(post.getId());
     }
 
+    /** To be called when the user marks the post by hand, so that this does not come afterwards. */
+    public void forget(Post post) {
+        waiting.remove(post.getId());
+    }
+
     private void send() {
         handler.removeCallbacks(sender);
         if (waiting.isEmpty()) {

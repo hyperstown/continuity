@@ -253,7 +253,7 @@ public class CommentActivity extends BaseActivity implements UploadImageEnabledA
             };
 
             Markwon postBodyMarkwon = MarkdownUtils.createTablesAdapterMarkwon(this, miscPlugin, mGlide,
-                null, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+                null, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
             MarkwonAdapter markwonAdapter = MarkdownUtils.createTablesAdapter();
             binding.commentContentMarkdownView.setLayoutManager(new LinearLayoutManagerBugFixed(this));
             binding.commentContentMarkdownView.setAdapter(markwonAdapter);

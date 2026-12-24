@@ -71,7 +71,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     public static final String EXTRA_NEW_ACCOUNT_NAME = "ENAN";
     /** The number of the list that the post was opened from. */
     public static final String EXTRA_POST_FRAGMENT_ID = "EPFI";
-    public static final String EXTRA_IS_NSFW_SUBREDDIT = "EINS";
     public static final int EDIT_COMMENT_REQUEST_CODE = 3;
 
     /** With so few posts left, the next ones are loaded. */
@@ -374,10 +373,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     }
 
     // For the pages and what they show
-
-    public boolean isNsfwSubreddit() {
-        return getIntent().getBooleanExtra(EXTRA_IS_NSFW_SUBREDDIT, false);
-    }
 
     public void showFab() {
         binding.fab.show();

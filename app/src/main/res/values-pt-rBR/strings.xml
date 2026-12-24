@@ -170,9 +170,6 @@
     <string name="sort_time_year">Ano</string>
     <string name="sort_time_all_time">Desde o começo</string>
     <string name="no_activity_found_for_share">Não há nenhum app que possa realizar a ação compartilhada</string>
-    <string name="archived_post_vote_unavailable">Post arquivado. Não é possível votar.</string>
-    <string name="archived_post_comment_unavailable">Post arquivado. Não é possível comentar.</string>
-    <string name="archived_post_reply_unavailable">Post arquivado. Não é possível responder.</string>
     <string name="locked_post_comment_unavailable">Post bloqueado. Não é possível comentar.</string>
     <string name="locked_post_reply_unavailable">Post bloqueado. Não é possível responder.</string>
     <string name="text">TEXTO</string>
@@ -597,20 +594,8 @@
     <string name="local">Popular</string>
     <string name="messages">Mensagens</string>
     <string name="message">Mensagem</string>
-    <string name="fetch_redgifs_video_failed">Erro ao buscar vídeos do Redgifs</string>
     <string name="fetching_video_info_please_wait">Obtendo informações do vídeo. Por favor aguarde.</string>
     <string name="error_fetching_imgur_media">Não foi possível carregar as imagens</string>
-    <string name="downloading_reddit_video">Baixando faixa de vídeo</string>
-    <string name="downloading_reddit_video_audio_track">Baixando faixa de áudio</string>
-    <string name="downloading_reddit_video_muxing">Sincronizando vídeo e áudio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Salvando vídeo</string>
-    <string name="downloading_reddit_video_finished">Baixado</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Transferência falhou: não pode acessar o diretório de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Erro ao baixar: não foi possível baixar o vídeo</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Falha ao baixar: não foi possível salvar o vídeo no diretório de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Falha ao baixar: não foi possível salvar o áudio no diretório de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Erro ao baixar: não foi possível sincronizar o vídeo e o áudio</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Falha ao baixar: não foi possível salvar o vídeo no diretório público</string>
     <string name="wallpaper_set">Papel de parede aplicado</string>
     <string name="error_set_wallpaper">Não foi possível aplicar o papel de parede</string>
     <string name="set_to_home_screen">Aplicar na tela inicial</string>
@@ -695,7 +680,6 @@
     <string name="downloading">Baixando</string>
     <string name="settings_miscellaneous_title">Miscelânea</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animação de captura de OVNIs</string>
-    <string name="select_video_quality">Selecionar qualidade do vídeo</string>
     <string name="settings_swipe_action_haptic_feedback_title">Resposta tátil</string>
     <string name="settings_hide_community_description_title">Ocultar descrição da comunidade</string>
     <string name="settings_disable_image_preview_title">Desativar pré-visualização de imagem no modo de economia de dados</string>
@@ -724,7 +708,6 @@
     <string name="settings_enable_search_history_title">Habilitar histórico de busca</string>
     <string name="settings_post_history_title">Histórico de busca</string>
     <string name="settings_mark_posts_as_read_title">Marque posts como lido</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Marque posts como lido depois de votar</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Marcar post como lido ao rolar página</string>
     <string name="settings_hide_read_posts_automatically_title">Ocultar posts lidos automaticamente</string>
     <string name="settings_sort_type_title">Tipo de classificação</string>
@@ -810,9 +793,6 @@
     <string name="suicide_prevention_quote">Se você está procurando um sinal para não se matar, é isto. ❤</string>
     <string name="do_not_show_this_again">Não exibir novamente</string>
     <string name="continue_suicide_prevention_activity">Continuar</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Erro ao buscar vídeo v.redd.it: Não foi possível obter o url de redirecionamento</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Erro ao buscar vídeo em v.redd.it: Não foi possível obter a postagem</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Erro ao buscar vídeo em v.redd.it: Não foi possível obter o id da postagem</string>
     <string name="always_on">Sempre Ativo</string>
     <string name="only_on_wifi">Somente no Wifi</string>
     <string name="never">Nunca</string>
@@ -912,7 +892,6 @@
     <string name="title_contains_regex_hint">Título: contém regex</string>
     <string name="contain_domains_hint">Conter domínios</string>
     <string name="anonymous_multireddit_no_community">Esta multicomunidade não tem comunidade!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Erro ao buscar o vídeo v.redd.it: Não foi possível obter o URL do vídeo</string>
     <string name="contain_domain">Conter este domínio</string>
     <string name="lock_screen_text">Calma aí!!!</string>
     <string name="app_lock_timeout_immediately">Imediatamente</string>
@@ -934,7 +913,6 @@
     <string name="action_contact_mods">Contate os moderadores</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Salvar mídia NSFW em um local diferente</string>
     <string name="settings_nsfw_download_location_title">Local de download de NSFW</string>
-    <string name="fetch_streamable_video_failed">Busca de vídeo do Streamable falhou</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Nome de Exibição</string>
@@ -954,7 +932,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Perigoso</string>
     <string name="settings_post_feed_max_resolution_warning_title">Aumente o valor para mostrar pré-visualizações em alta resolução, mas o app pode travar inesperadamente</string>
     <string name="settings_post_feed_max_resolution_title">Resolução máx. da prévia do fluxo da postagem (largura × altura)</string>
-    <string name="settings_reddit_video_default_resolution">Resolução padrão de vídeo do Lemmy</string>
     <string name="select_a_ttf_font">Escolha um aarquivo de fonte ttf</string>
     <string name="unable_to_get_font_file">Incapaz de conseguir sua fonte</string>
     <string name="unable_to_load_font">Incapaz de carregar fonte customizada</string>

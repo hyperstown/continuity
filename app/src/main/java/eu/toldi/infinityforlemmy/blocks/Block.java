@@ -8,9 +8,11 @@ import androidx.room.ForeignKey;
 
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
+import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.subreddit.SubredditData;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.user.UserData;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 /** A community, a person or a whole instance that an account does not want to see. */
 @Entity(tableName = "blocks", primaryKeys = {"account_name", "kind", "id"},
@@ -52,6 +54,19 @@ public final class Block {
         this.name = name;
         this.fullName = fullName;
         this.icon = icon;
+    }
+
+    /** Whether the account does not see the post because of this. */
+    public boolean covers(Post post) {
+        switch (kind) {
+            case COMMUNITY:
+                return post.getCommunityInfo().getId() == id;
+            case USER:
+                return post.getAuthorInfo().getId() == id;
+            default:
+                // People from a blocked instance can still be seen in other communities.
+                return LemmyUtils.splitFullName(post.getSubredditNamePrefixed())[1].equals(fullName);
+        }
     }
 
     public static Block of(String accountName, SubredditData community) {

@@ -177,9 +177,6 @@
     <string name="sort_time_year">Anul</string>
     <string name="sort_time_all_time">Din Toate Timpurile</string>
     <string name="no_activity_found_for_share">Nu există nicio aplicație pentru distribuire</string>
-    <string name="archived_post_vote_unavailable">Postare arhivată. Votul nu este disponibil.</string>
-    <string name="archived_post_comment_unavailable">Postare arhivată. Comentariu indisponibil.</string>
-    <string name="archived_post_reply_unavailable">Postare arhivată. Răspuns indisponibil.</string>
     <string name="locked_post_comment_unavailable">Postare închisă. Comentariu indisponibil.</string>
     <string name="locked_post_reply_unavailable">Postare închisă. Răspuns indisponibil.</string>
     <string name="text">TEXT</string>
@@ -615,20 +612,8 @@
     <string name="local">Local</string>
     <string name="messages">Mesaje</string>
     <string name="message">Mesaj</string>
-    <string name="fetch_redgifs_video_failed">Obținerea videoclipului Redgifs a eșuat</string>
     <string name="fetching_video_info_please_wait">Se obțin informații despre video. Te rugăm să aștepți.</string>
     <string name="error_fetching_imgur_media">Nu s-au putut încărca imaginile</string>
-    <string name="downloading_reddit_video">Se descarcă pista video</string>
-    <string name="downloading_reddit_video_audio_track">Se descarcă pista audio</string>
-    <string name="downloading_reddit_video_muxing">Se combină video și audio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Se salvează videoclipul</string>
-    <string name="downloading_reddit_video_finished">Descărcat</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Descărcarea a eșuat: nu s-a putut accesa directorul cache</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Descărcare eșuată: nu s-a putut descărca videoclipul</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Descărcare eșuată: nu s-a putut salva videoclipul în directorul cache</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Descărcare eșuată: nu s-a putut salva înregistrarea audio în directorul cache</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Descărcare eșuată: nu s-a putut face combinarea video și audio</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Download failed: nu s-a putut salva videoclipul în directorul public</string>
     <string name="wallpaper_set">Imagine de fundal setată</string>
     <string name="error_set_wallpaper">Nu se poate seta imaginea de fundal</string>
     <string name="set_to_home_screen">Setează pe Ecranul Principal</string>
@@ -713,7 +698,6 @@
     <string name="downloading">Se descarcă</string>
     <string name="settings_miscellaneous_title">Diverse</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animație de Capturare a OZN-urilor</string>
-    <string name="select_video_quality">Selectează Calitatea Video</string>
     <string name="settings_swipe_action_haptic_feedback_title">Răspuns Tactil</string>
     <string name="settings_hide_community_description_title">Ascunde Descrierea Subreddit-ului</string>
     <string name="settings_disable_image_preview_title">Dezactivarea Previzualizării Imaginilor în Regimul de Economisire a Datelor</string>
@@ -742,7 +726,6 @@
     <string name="settings_enable_search_history_title">Activează Istoricul Căutărilor</string>
     <string name="settings_post_history_title">Istoric Postări</string>
     <string name="settings_mark_posts_as_read_title">Marchează Postările ca fiind Citite</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Marchează Postările ca fiind Citite după Votare</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Marchează Postările ca fiind Citite după Derulare</string>
     <string name="settings_hide_read_posts_automatically_title">Ascunde Automat Mesajele Citite</string>
     <string name="settings_sort_type_title">Tip de Sortare</string>
@@ -828,9 +811,6 @@
     <string name="suicide_prevention_quote">Dacă ești în căutarea unui semn pentru a nu te sinucide, acesta e.❤</string>
     <string name="do_not_show_this_again">Nu mai afișa asta din nou</string>
     <string name="continue_suicide_prevention_activity">Continuă</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Eroare la obținerea videoclipului v.redd.it: Nu s-a putut obține adresa de redirecționare</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Eroare de obținerea videoclipului v.redd.it: Nu s-a putut obține postarea</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Eroare de obținerea videoclipului v.redd.it: Nu s-a putut obține ID-ul postării</string>
     <string name="always_on">Întotdeauna Activat</string>
     <string name="only_on_wifi">Numai pe Wifi</string>
     <string name="never">Niciodată</string>
@@ -933,7 +913,6 @@
     <string name="title_contains_regex_hint">Titlu: conține regex</string>
     <string name="contain_domains_hint">Conține domeniile</string>
     <string name="anonymous_multireddit_no_community">Acest multireddit nu are un subreddit!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Eroare la obținerea videoclipului v.redd.it: Nu s-a putut obține adresa videoclipului</string>
     <string name="contain_domain">Conține acest domeniu</string>
     <!-- when does this come up? -->
     <string name="lock_screen_text">Mai încet!!!</string>
@@ -956,7 +935,6 @@
     <string name="action_contact_mods">Contactează Moderatorii</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Salvează fișierele NSFW într-o Locație Diferită</string>
     <string name="settings_nsfw_download_location_title">Locația Descărcărilor NSFW</string>
-    <string name="fetch_streamable_video_failed">Obținerea videoclipului Streamable a eșuat</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Numele Afișat</string>
@@ -979,7 +957,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Periculos</string>
     <string name="settings_post_feed_max_resolution_warning_title">Mărește valoarea pentru a vedea previzualizările în rezoluție mai mare, dar aplicația ar putea să cadă subit.</string>
     <string name="settings_post_feed_max_resolution_title">Rezoluția Maximă a Previzulizării Fluxului de Postări (Lătime * Lungime)</string>
-    <string name="settings_reddit_video_default_resolution">Rezoluția Implicită a Videoclipurilor Lemmy</string>
     <string name="select_a_ttf_font">Selectează un fișier font de format ttf</string>
     <string name="unable_to_get_font_file">Nu s-a putut obține fontul tău</string>
     <string name="unable_to_load_font">Nu s-a putut încărca fontul personalizat</string>

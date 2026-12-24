@@ -164,12 +164,6 @@
             android:theme="@style/AppTheme.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 
-        <service
-            android:name=".services.DownloadRedditVideoService"
-            android:enabled="true"
-            android:foregroundServiceType="dataSync"
-            android:exported="false" />
-
         <activity
             android:name=".activities.ViewPrivateMessagesActivity"
             android:parentActivityName=".activities.MainActivity"

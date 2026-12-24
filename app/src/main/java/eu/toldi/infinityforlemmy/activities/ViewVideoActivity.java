@@ -6,7 +6,6 @@ import static androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO;
 import static androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES;
 
 import android.Manifest;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -22,20 +21,18 @@ import android.media.AudioManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
 import android.provider.Settings;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.OrientationEventListener;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
@@ -44,37 +41,27 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.exoplayer2.C;
 import com.google.android.exoplayer2.ExoPlayer;
-import com.google.android.exoplayer2.Format;
 import com.google.android.exoplayer2.MediaItem;
+import com.google.android.exoplayer2.PlaybackException;
 import com.google.android.exoplayer2.PlaybackParameters;
 import com.google.android.exoplayer2.Player;
 import com.google.android.exoplayer2.Tracks;
 import com.google.android.exoplayer2.source.ProgressiveMediaSource;
-import com.google.android.exoplayer2.source.hls.HlsMediaSource;
-import com.google.android.exoplayer2.trackselection.DefaultTrackSelector;
-import com.google.android.exoplayer2.trackselection.TrackSelectionOverride;
 import com.google.android.exoplayer2.ui.PlayerControlView;
 import com.google.android.exoplayer2.ui.PlayerView;
-import com.google.android.exoplayer2.ui.TrackSelectionDialogBuilder;
 import com.google.android.exoplayer2.upstream.DataSource;
 import com.google.android.exoplayer2.upstream.DefaultHttpDataSource;
 import com.google.android.exoplayer2.upstream.cache.CacheDataSource;
 import com.google.android.exoplayer2.upstream.cache.SimpleCache;
-import com.google.android.exoplayer2.util.MimeTypes;
 import com.google.android.exoplayer2.video.VideoSize;
 import com.google.android.material.bottomappbar.BottomAppBar;
 import com.google.android.material.button.MaterialButton;
-import com.google.common.collect.ImmutableList;
+import com.google.android.material.snackbar.Snackbar;
 import com.otaliastudios.zoom.ZoomEngine;
 import com.otaliastudios.zoom.ZoomSurfaceView;
 
-
-import java.util.List;
-import java.util.concurrent.Executor;
-
 import javax.inject.Inject;
 import javax.inject.Named;
-import javax.inject.Provider;
 
 import app.futured.hauler.DragDirection;
 import app.futured.hauler.HaulerView;
@@ -82,36 +69,25 @@ import app.futured.hauler.LockableNestedScrollView;
 import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.CustomFontReceiver;
-import eu.toldi.infinityforlemmy.FetchRedgifsVideoLinks;
-import eu.toldi.infinityforlemmy.FetchStreamableVideo;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
-import eu.toldi.infinityforlemmy.StreamableVideo;
-import eu.toldi.infinityforlemmy.apis.StreamableAPI;
-import eu.toldi.infinityforlemmy.apis.VReddIt;
+import eu.toldi.infinityforlemmy.apis.ApiCall;
+import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PlaybackSpeedBottomSheetFragment;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.ContentFontStyle;
 import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.FontStyle;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontStyle;
-import eu.toldi.infinityforlemmy.post.FetchPost;
 import eu.toldi.infinityforlemmy.post.Post;
-import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
+import eu.toldi.infinityforlemmy.post.VideoLookup;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
-import eu.toldi.infinityforlemmy.services.DownloadRedditVideoService;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.DownloadFileName;
 import eu.toldi.infinityforlemmy.utils.NavigationBarMargins;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
-import retrofit2.Retrofit;
 
 public class ViewVideoActivity extends AppCompatActivity implements CustomFontReceiver {
 
@@ -123,30 +99,22 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     public static final int PLAYBACK_SPEED_150 = 150;
     public static final int PLAYBACK_SPEED_175 = 175;
     public static final int PLAYBACK_SPEED_200 = 200;
-    public static final String EXTRA_VIDEO_DOWNLOAD_URL = "EVDU";
-    public static final String EXTRA_SUBREDDIT = "ES";
-    public static final String EXTRA_ID = "EI";
     public static final String EXTRA_POST = "EP";
+    /** Where to start, in milliseconds. */
     public static final String EXTRA_PROGRESS_SECONDS = "EPS";
     public static final String EXTRA_VIDEO_TYPE = "EVT";
     public static final String EXTRA_REDGIFS_ID = "ERI";
-    public static final String EXTRA_V_REDD_IT_URL = "EVRIU";
     public static final String EXTRA_STREAMABLE_SHORT_CODE = "ESSC";
     public static final String EXTRA_IS_NSFW = "EIN";
     public static final int VIDEO_TYPE_IMGUR = 7;
     public static final int VIDEO_TYPE_STREAMABLE = 5;
-    public static final int VIDEO_TYPE_V_REDD_IT = 4;
     public static final int VIDEO_TYPE_DIRECT = 3;
     public static final int VIDEO_TYPE_REDGIFS = 2;
-    private static final int VIDEO_TYPE_NORMAL = 0;
     private static final int PERMISSION_REQUEST_WRITE_EXTERNAL_STORAGE = 0;
 
     private static final String IS_MUTE_STATE = "IMS";
-    private static final String VIDEO_DOWNLOAD_URL_STATE = "VDUS";
     private static final String VIDEO_URI_STATE = "VUS";
-    private static final String VIDEO_TYPE_STATE = "VTS";
-    private static final String SUBREDDIT_NAME_STATE = "SNS";
-    private static final String ID_STATE=  "IS";
+    private static final String POSITION_STATE = "PS";
     private static final String PLAYBACK_SPEED_STATE = "PSS";
 
     @BindView(R.id.hauler_view_view_video_activity)
@@ -157,8 +125,6 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     ProgressBar progressBar;
     @BindView(R.id.mute_exo_playback_control_view)
     MaterialButton muteButton;
-    @BindView(R.id.hd_exo_playback_control_view)
-    MaterialButton hdButton;
     @BindView(R.id.bottom_navigation_exo_playback_control_view)
     BottomAppBar bottomAppBar;
     @BindView(R.id.title_text_view_exo_playback_control_view)
@@ -174,78 +140,45 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
 
     public Typeface typeface;
 
+    /** Null until it is known. */
+    @Nullable
     private Uri mVideoUri;
     private ExoPlayer player;
-    private DefaultTrackSelector trackSelector;
-    private DataSource.Factory dataSourceFactory;
 
-    private String videoDownloadUrl;
-    private String videoFileName;
     private String subredditName;
-    private String id;
     private boolean wasPlaying;
     private boolean isDownloading = false;
     private boolean isMute = false;
     private boolean isNSFW;
     private long resumePosition = -1;
     private int videoType;
-    private boolean isDataSavingMode;
-    private int dataSavingModeDefaultResolution;
     private Integer originalOrientation;
     private int playbackSpeed = 100;
-    private boolean useBottomAppBar;
-
-    @Inject
-    @Named("no_oauth")
-    RetrofitHolder retrofit;
-
-    @Inject
-    @Named("redgifs")
-    Retrofit redgifsRetrofit;
-
-    @Inject
-    @Named("vReddIt")
-    Retrofit vReddItRetrofit;
-
-    @Inject
-    Provider<StreamableAPI> streamableApiProvider;
 
     @Inject
     @Named("default")
     SharedPreferences mSharedPreferences;
 
     @Inject
-    CustomThemeWrapper mCustomThemeWrapper;
-
-    @Inject
-    Executor mExecutor;
-
-    @Inject
     SimpleCache mSimpleCache;
 
     @Inject
-    PostEnricher postEnricher;
+    VideoLookup videos;
 
     /** Opens a post's video in the full-screen player and tells it what kind of video that is. */
     public static Intent createIntent(@NonNull Context context, @NonNull Post post) {
         Intent intent = new Intent(context, ViewVideoActivity.class);
-        if (post.isImgur()) {
+        if (!VideoLookup.isNeededFor(post)) {
             intent.setData(Uri.parse(post.getVideoUrl()));
-            intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_IMGUR);
-        } else if (post.isRedgifs()) {
+        }
+        if (post.isRedgifs()) {
             intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_REDGIFS);
             intent.putExtra(EXTRA_REDGIFS_ID, post.getRedgifsId());
-            if (post.isLoadVideoSuccess()) {
-                intent.setData(Uri.parse(post.getVideoUrl()));
-                intent.putExtra(EXTRA_VIDEO_DOWNLOAD_URL, post.getVideoDownloadUrl());
-            }
         } else if (post.isStreamable()) {
             intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_STREAMABLE);
             intent.putExtra(EXTRA_STREAMABLE_SHORT_CODE, post.getStreamableShortCode());
         } else {
-            intent.setData(Uri.parse(post.getVideoUrl()));
-            intent.putExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_DIRECT);
-            intent.putExtra(EXTRA_VIDEO_DOWNLOAD_URL, post.getVideoDownloadUrl());
+            intent.putExtra(EXTRA_VIDEO_TYPE, post.isImgur() ? VIDEO_TYPE_IMGUR : VIDEO_TYPE_DIRECT);
         }
         intent.putExtra(EXTRA_POST, post);
         intent.putExtra(EXTRA_IS_NSFW, post.isNSFW());
@@ -326,51 +259,20 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
 
         Resources resources = getResources();
 
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        showSystemBars(true);
 
-        useBottomAppBar = mSharedPreferences.getBoolean(SharedPreferencesUtils.USE_BOTTOM_TOOLBAR_IN_MEDIA_VIEWER, false);
-        if (useBottomAppBar) {
+        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.USE_BOTTOM_TOOLBAR_IN_MEDIA_VIEWER, false)) {
             getSupportActionBar().hide();
             bottomAppBar.setVisibility(View.VISIBLE);
-            backButton.setOnClickListener(view -> {
-                finish();
-            });
-
-            downloadButton.setOnClickListener(view -> {
-                if (isDownloading) {
-                    return;
-                }
-
-                if (videoDownloadUrl == null) {
-                    Toast.makeText(this, R.string.fetching_video_info_please_wait, Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                isDownloading = true;
-                requestPermissionAndDownload();
-            });
-
-            playbackSpeedButton.setOnClickListener(view -> {
-                changePlaybackSpeed();
-            });
+            backButton.setOnClickListener(view -> finish());
+            downloadButton.setOnClickListener(view -> requestPermissionAndDownload());
+            playbackSpeedButton.setOnClickListener(view -> changePlaybackSpeed());
         } else {
             ActionBar actionBar = getSupportActionBar();
             Drawable upArrow = resources.getDrawable(R.drawable.ic_arrow_back_white_24dp);
             actionBar.setHomeAsUpIndicator(upArrow);
             actionBar.setBackgroundDrawable(new ColorDrawable(resources.getColor(R.color.transparentActionBarAndExoPlayerControllerColor)));
         }
-
-        String dataSavingModeString = mSharedPreferences.getString(SharedPreferencesUtils.DATA_SAVING_MODE, SharedPreferencesUtils.DATA_SAVING_MODE_OFF);
-        int networkType = Utils.getConnectedNetwork(this);
-        if (dataSavingModeString.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ALWAYS)) {
-            isDataSavingMode = true;
-        } else if (dataSavingModeString.equals(SharedPreferencesUtils.DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA)) {
-            isDataSavingMode = networkType == Utils.NETWORK_TYPE_CELLULAR;
-        }
-        dataSavingModeDefaultResolution = Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.REDDIT_VIDEO_DEFAULT_RESOLUTION, "360"));
 
         if (!mSharedPreferences.getBoolean(SharedPreferencesUtils.VIDEO_PLAYER_IGNORE_NAV_BAR, false)) {
             NavigationBarMargins.apply(findViewById(R.id.linear_layout_exo_playback_control_view));
@@ -426,34 +328,11 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
             subredditName = post.getSubredditName();
         }
 
-        trackSelector = new DefaultTrackSelector(this);
-        if (videoType == VIDEO_TYPE_NORMAL && isDataSavingMode && dataSavingModeDefaultResolution > 0) {
-            trackSelector.setParameters(
-                    trackSelector.buildUponParameters()
-                            .setMaxVideoSize(dataSavingModeDefaultResolution, dataSavingModeDefaultResolution));
-        }
-        player = new ExoPlayer.Builder(this).setTrackSelector(trackSelector).build();
+        player = new ExoPlayer.Builder(this).build();
 
         if (zoomable) {
             PlayerControlView playerControlView = findViewById(R.id.player_control_view_view_video_activity);
-            playerControlView.addVisibilityListener(visibility -> {
-                switch (visibility) {
-                    case View.GONE:
-                        getWindow().getDecorView().setSystemUiVisibility(
-                                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                        | View.SYSTEM_UI_FLAG_IMMERSIVE);
-                        break;
-                    case View.VISIBLE:
-                        getWindow().getDecorView().setSystemUiVisibility(
-                                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-                }
-            });
+            playerControlView.addVisibilityListener(visibility -> showSystemBars(visibility == View.VISIBLE));
             playerControlView.setPlayer(player);
 
             ZoomSurfaceView zoomSurfaceView = findViewById(R.id.zoom_surface_view_view_video_activity);
@@ -505,110 +384,86 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
         } else {
             PlayerView videoPlayerView = findViewById(R.id.player_view_view_video_activity);
             videoPlayerView.setPlayer(player);
-            videoPlayerView.setControllerVisibilityListener(visibility -> {
-                switch (visibility) {
-                    case View.GONE:
-                        getWindow().getDecorView().setSystemUiVisibility(
-                                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                                        | View.SYSTEM_UI_FLAG_IMMERSIVE);
-                        break;
-                    case View.VISIBLE:
-                        getWindow().getDecorView().setSystemUiVisibility(
-                                View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                                        | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-                }
-            });
+            videoPlayerView.setControllerVisibilityListener(visibility -> showSystemBars(visibility == View.VISIBLE));
         }
 
+        videoType = intent.getIntExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_DIRECT);
         if (savedInstanceState == null) {
             mVideoUri = intent.getData();
-            videoType = getIntent().getIntExtra(EXTRA_VIDEO_TYPE, VIDEO_TYPE_NORMAL);
+            setPlaybackSpeed(Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.DEFAULT_PLAYBACK_SPEED, "100")));
         } else {
-            String videoUrl = savedInstanceState.getString(VIDEO_URI_STATE);
-            if (videoUrl != null) {
-                mVideoUri = Uri.parse(videoUrl);
-            }
-            videoType = savedInstanceState.getInt(VIDEO_TYPE_STATE);
-            subredditName = savedInstanceState.getString(SUBREDDIT_NAME_STATE);
-            id = savedInstanceState.getString(ID_STATE);
-            playbackSpeed = savedInstanceState.getInt(PLAYBACK_SPEED_STATE);
+            mVideoUri = savedInstanceState.getParcelable(VIDEO_URI_STATE);
+            resumePosition = savedInstanceState.getLong(POSITION_STATE);
+            setPlaybackSpeed(savedInstanceState.getInt(PLAYBACK_SPEED_STATE));
         }
-        setPlaybackSpeed(Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.DEFAULT_PLAYBACK_SPEED, "100")));
-
-        if (videoType == VIDEO_TYPE_STREAMABLE) {
-            if (savedInstanceState != null) {
-                videoDownloadUrl = savedInstanceState.getString(VIDEO_DOWNLOAD_URL_STATE);
-            } else {
-                videoDownloadUrl = intent.getStringExtra(EXTRA_VIDEO_DOWNLOAD_URL);
-            }
-
-            String shortCode = intent.getStringExtra(EXTRA_STREAMABLE_SHORT_CODE);
-            videoFileName = "Streamable-" + shortCode + ".mp4";
-            if (mVideoUri == null) {
-                loadStreamableVideo(shortCode, savedInstanceState);
-            } else {
-                dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                        .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-                player.prepare();
-                player.setMediaSource(new ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-                preparePlayer(savedInstanceState);
-            }
-        } else if (videoType == VIDEO_TYPE_V_REDD_IT) {
-            loadVReddItVideo(savedInstanceState);
-        } else if (videoType == VIDEO_TYPE_REDGIFS) {
-            if (savedInstanceState != null) {
-                videoDownloadUrl = savedInstanceState.getString(VIDEO_DOWNLOAD_URL_STATE);
-            } else {
-                videoDownloadUrl = intent.getStringExtra(EXTRA_VIDEO_DOWNLOAD_URL);
-            }
-
-            String redgifsId = intent.getStringExtra(EXTRA_REDGIFS_ID);
-            if (redgifsId != null && redgifsId.contains("-")) {
-                redgifsId = redgifsId.substring(0, redgifsId.indexOf('-'));
-            }
-            videoFileName = "Redgifs-" + redgifsId + ".mp4";
-
-            if (mVideoUri == null) {
-                loadRedgifsVideo(redgifsId, savedInstanceState);
-            } else {
-                dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                        .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-                player.prepare();
-                player.setMediaSource(new ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-                preparePlayer(savedInstanceState);
-            }
-        } else if (videoType == VIDEO_TYPE_DIRECT || videoType == VIDEO_TYPE_IMGUR) {
-            videoDownloadUrl = mVideoUri.toString();
-            if (videoType == VIDEO_TYPE_DIRECT) {
-                videoFileName = DownloadFileName.fromUrl(videoDownloadUrl, "video.mp4");
-            } else {
-                videoFileName = "imgur-" + DownloadFileName.fromUrl(videoDownloadUrl, "video.mp4");
-            }
-            // Produces DataSource instances through which media data is loaded.
-            dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                    .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-            // Prepare the player with the source.
-            player.prepare();
-            player.setMediaSource(new ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-            preparePlayer(savedInstanceState);
+        preparePlayer(savedInstanceState);
+        if (mVideoUri == null) {
+            lookUp();
         } else {
-            videoDownloadUrl = intent.getStringExtra(EXTRA_VIDEO_DOWNLOAD_URL);
-            subredditName = intent.getStringExtra(EXTRA_SUBREDDIT);
-            id = intent.getStringExtra(EXTRA_ID);
-            videoFileName = subredditName + "-" + id + ".mp4";
-            // Produces DataSource instances through which media data is loaded.
-            dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                    .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-            // Prepare the player with the source.
-            player.prepare();
-            player.setMediaSource(new HlsMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-            preparePlayer(savedInstanceState);
+            play();
         }
+    }
+
+    private void showSystemBars(boolean areShown) {
+        int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN;
+        if (!areShown) {
+            flags |= View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_IMMERSIVE;
+        }
+        getWindow().getDecorView().setSystemUiVisibility(flags);
+    }
+
+    /** Only the page of the video is known. Asks its website for the file. */
+    private void lookUp() {
+        progressBar.setVisibility(View.VISIBLE);
+        ApiCall.Listener<VideoLookup.Video> listener = new ApiCall.Listener<>() {
+            @Override
+            public void onSuccess(VideoLookup.Video video) {
+                if (isDestroyed()) {
+                    return;
+                }
+                progressBar.setVisibility(View.GONE);
+                if (titleTextView.getText().length() == 0) {
+                    titleTextView.setText(video.title);
+                }
+                mVideoUri = Uri.parse(video.address);
+                play();
+            }
+
+            @Override
+            public void onFailure(LoadFailure failure) {
+                if (!isDestroyed()) {
+                    progressBar.setVisibility(View.GONE);
+                    offerRetry();
+                }
+            }
+        };
+        if (videoType == VIDEO_TYPE_REDGIFS) {
+            // Some links name the size after the id.
+            videos.findOnRedgifs(getIntent().getStringExtra(EXTRA_REDGIFS_ID).split("-", 2)[0], listener);
+        } else {
+            videos.findOnStreamable(getIntent().getStringExtra(EXTRA_STREAMABLE_SHORT_CODE), listener);
+        }
+    }
+
+    private void play() {
+        DataSource.Factory source = new CacheDataSource.Factory().setCache(mSimpleCache).setUpstreamDataSourceFactory(
+                new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
+        player.setMediaSource(new ProgressiveMediaSource.Factory(source).createMediaSource(MediaItem.fromUri(mVideoUri)));
+        if (resumePosition > 0) {
+            player.seekTo(resumePosition);
+        }
+        player.prepare();
+    }
+
+    private void offerRetry() {
+        Snackbar.make(coordinatorLayout, R.string.error_loading_video, Snackbar.LENGTH_INDEFINITE).setAction(R.string.retry, view -> {
+            if (videoType == VIDEO_TYPE_REDGIFS || videoType == VIDEO_TYPE_STREAMABLE) {
+                // These websites change the addresses of their files.
+                lookUp();
+            } else {
+                play();
+            }
+        }).show();
     }
 
     private void preparePlayer(Bundle savedInstanceState) {
@@ -617,31 +472,14 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
         } else {
             player.setRepeatMode(Player.REPEAT_MODE_OFF);
         }
-        if (resumePosition > 0) {
-            player.seekTo(resumePosition);
-        }
         player.setPlayWhenReady(true);
         wasPlaying = true;
 
-        boolean muteVideo = mSharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_VIDEO, false) ||
-                (mSharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_NSFW_VIDEO, false) && isNSFW);
-
-        if (savedInstanceState != null) {
-            isMute = savedInstanceState.getBoolean(IS_MUTE_STATE);
-            if (isMute) {
-                player.setVolume(0f);
-                muteButton.setIconResource(R.drawable.ic_mute_24dp);
-            } else {
-                player.setVolume(1f);
-                muteButton.setIconResource(R.drawable.ic_unmute_24dp);
-            }
-        } else if (muteVideo) {
-            isMute = true;
-            player.setVolume(0f);
-            muteButton.setIconResource(R.drawable.ic_mute_24dp);
-        } else {
-            muteButton.setIconResource(R.drawable.ic_unmute_24dp);
-        }
+        isMute = savedInstanceState != null ? savedInstanceState.getBoolean(IS_MUTE_STATE)
+                : mSharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_VIDEO, false)
+                || mSharedPreferences.getBoolean(SharedPreferencesUtils.MUTE_NSFW_VIDEO, false) && isNSFW;
+        player.setVolume(isMute ? 0f : 1f);
+        muteButton.setIconResource(isMute ? R.drawable.ic_mute_24dp : R.drawable.ic_unmute_24dp);
 
         player.addListener(new Player.Listener() {
             @Override
@@ -650,59 +488,20 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
             }
 
             @Override
-            public void onTracksChanged(@NonNull Tracks tracks) {
-                ImmutableList<Tracks.Group> trackGroups = tracks.getGroups();
-                if (!trackGroups.isEmpty()) {
-                    if (videoType == VIDEO_TYPE_NORMAL) {
-                        hdButton.setVisibility(View.VISIBLE);
-                        hdButton.setOnClickListener(view -> {
-                            TrackSelectionDialogBuilder builder = new TrackSelectionDialogBuilder(ViewVideoActivity.this, getString(R.string.select_video_quality), player, C.TRACK_TYPE_VIDEO);
-                            builder.setShowDisableOption(true);
-                            builder.setAllowAdaptiveSelections(false);
-                            Dialog dialog = builder.setTheme(R.style.MaterialAlertDialogTheme).build();
-                            dialog.show();
-                            if (dialog instanceof AlertDialog) {
-                                ((AlertDialog) dialog).getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-                                ((AlertDialog) dialog).getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
-                            }
-                        });
-                    }
-
-                    for (Tracks.Group trackGroup : tracks.getGroups()) {
-                        if (trackGroup.getType() == C.TRACK_TYPE_AUDIO) {
-                            if (videoType == VIDEO_TYPE_NORMAL && trackGroup.length > 1) {
-                                // Reddit video HLS usually has two audio tracks. The first is mono.
-                                // The second (index 1) is stereo.
-                                // Select the stereo audio track if possible.
-                                trackSelector.setParameters(
-                                        trackSelector.buildUponParameters()
-                                                .setOverrideForType(new TrackSelectionOverride(
-                                                                trackGroup.getMediaTrackGroup(),
-                                                                1
-                                                        )
-                                                )
-                                );
-                            }
-                            if (muteButton.getVisibility() != View.VISIBLE) {
-                                muteButton.setVisibility(View.VISIBLE);
-                                muteButton.setOnClickListener(view -> {
-                                    if (isMute) {
-                                        isMute = false;
-                                        player.setVolume(1f);
-                                        muteButton.setIconResource(R.drawable.ic_unmute_24dp);
-                                    } else {
-                                        isMute = true;
-                                        player.setVolume(0f);
-                                        muteButton.setIconResource(R.drawable.ic_mute_24dp);
-                                    }
-                                });
-                            }
-                        }
-                    }
-                } else {
-                    muteButton.setVisibility(View.GONE);
-                }
+            public void onPlayerError(@NonNull PlaybackException error) {
+                resumePosition = player.getCurrentPosition();
+                offerRetry();
             }
+
+            @Override
+            public void onTracksChanged(@NonNull Tracks tracks) {
+                muteButton.setVisibility(tracks.containsType(C.TRACK_TYPE_AUDIO) ? View.VISIBLE : View.GONE);
+            }
+        });
+        muteButton.setOnClickListener(view -> {
+            isMute = !isMute;
+            player.setVolume(isMute ? 0f : 1f);
+            muteButton.setIconResource(isMute ? R.drawable.ic_mute_24dp : R.drawable.ic_unmute_24dp);
         });
     }
 
@@ -712,157 +511,6 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
         bundle.putInt(PlaybackSpeedBottomSheetFragment.EXTRA_PLAYBACK_SPEED, playbackSpeed);
         playbackSpeedBottomSheetFragment.setArguments(bundle);
         playbackSpeedBottomSheetFragment.show(getSupportFragmentManager(), playbackSpeedBottomSheetFragment.getTag());
-    }
-
-    private int inferPrimaryTrackType(Format format) {
-        int trackType = MimeTypes.getTrackType(format.sampleMimeType);
-        if (trackType != C.TRACK_TYPE_UNKNOWN) {
-            return trackType;
-        }
-        if (MimeTypes.getVideoMediaMimeType(format.codecs) != null) {
-            return C.TRACK_TYPE_VIDEO;
-        }
-        if (MimeTypes.getAudioMediaMimeType(format.codecs) != null) {
-            return C.TRACK_TYPE_AUDIO;
-        }
-        if (format.width != Format.NO_VALUE || format.height != Format.NO_VALUE) {
-            return C.TRACK_TYPE_VIDEO;
-        }
-        if (format.channelCount != Format.NO_VALUE || format.sampleRate != Format.NO_VALUE) {
-            return C.TRACK_TYPE_AUDIO;
-        }
-        return C.TRACK_TYPE_UNKNOWN;
-    }
-
-    private void loadRedgifsVideo(String redgifsId, Bundle savedInstanceState) {
-        progressBar.setVisibility(View.VISIBLE);
-        FetchRedgifsVideoLinks.fetchRedgifsVideoLinks(mExecutor, new Handler(), redgifsRetrofit,
-                redgifsId, new FetchRedgifsVideoLinks.FetchRedgifsVideoLinksListener() {
-                    @Override
-                    public void success(String webm, String mp4) {
-                        progressBar.setVisibility(View.GONE);
-                        mVideoUri = Uri.parse(webm);
-                        videoDownloadUrl = mp4;
-                        dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                                .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-                        preparePlayer(savedInstanceState);
-                        player.prepare();
-                        player.setMediaSource(new ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-                    }
-
-                    @Override
-                    public void failed(int errorCode) {
-                        progressBar.setVisibility(View.GONE);
-                        Toast.makeText(ViewVideoActivity.this, R.string.fetch_redgifs_video_failed, Toast.LENGTH_SHORT).show();
-                    }
-                });
-    }
-
-    private void loadVReddItVideo(Bundle savedInstanceState) {
-        progressBar.setVisibility(View.VISIBLE);
-        vReddItRetrofit.create(VReddIt.class).getRedirectUrl(getIntent().getStringExtra(EXTRA_V_REDD_IT_URL)).enqueue(new Callback<String>() {
-            @Override
-            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                Uri redirectUri = Uri.parse(response.raw().request().url().toString());
-                String redirectPath = redirectUri.getPath();
-                if (redirectPath != null && (redirectPath.matches("/r/\\w+/comments/\\w+/?\\w+/?") || redirectPath.matches("/user/\\w+/comments/\\w+/?\\w+/?"))) {
-                    List<String> segments = redirectUri.getPathSegments();
-                    int commentsIndex = segments.lastIndexOf("comments");
-                    String postId = segments.get(commentsIndex + 1);
-                    FetchPost.fetchPost(mExecutor, new Handler(), retrofit.getRetrofit(), postId, null,
-                            postEnricher, new FetchPost.FetchPostListener() {
-                                @Override
-                                public void fetchPostSuccess(Post post) {
-                                    if (post.isRedgifs()) {
-                                        videoType = VIDEO_TYPE_REDGIFS;
-                                        String redgifsId = post.getRedgifsId();
-                                        if (redgifsId != null && redgifsId.contains("-")) {
-                                            redgifsId = redgifsId.substring(0, redgifsId.indexOf('-'));
-                                        }
-                                        videoFileName = "Redgifs-" + redgifsId + ".mp4";
-                                        loadRedgifsVideo(redgifsId, savedInstanceState);
-                                    } else if (post.isStreamable()) {
-                                        videoType = VIDEO_TYPE_STREAMABLE;
-                                        String shortCode = post.getStreamableShortCode();
-                                        videoFileName = "Streamable-" + shortCode + ".mp4";
-                                        loadStreamableVideo(shortCode, savedInstanceState);
-                                    } else if (post.isImgur()) {
-                                        mVideoUri = Uri.parse(post.getVideoUrl());
-                                        videoDownloadUrl = post.getVideoDownloadUrl();
-                                        videoType = VIDEO_TYPE_IMGUR;
-                                        videoFileName = "imgur-" + DownloadFileName.fromUrl(videoDownloadUrl, "video.mp4");
-                                        // Produces DataSource instances through which media data is loaded.
-                                        dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                                                .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-                                        // Prepare the player with the source.
-                                        player.prepare();
-                                        player.setMediaSource(new ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-                                        preparePlayer(savedInstanceState);
-                                    } else {
-                                        progressBar.setVisibility(View.GONE);
-                                        if (post.getVideoUrl() != null) {
-                                            mVideoUri = Uri.parse(post.getVideoUrl());
-                                            subredditName = post.getSubredditName();
-                                            id = String.valueOf(post.getId());
-                                            videoDownloadUrl = post.getVideoDownloadUrl();
-
-                                            videoFileName = subredditName + "-" + id + ".mp4";
-                                            // Produces DataSource instances through which media data is loaded.
-                                            dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                                                    .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-                                            // Prepare the player with the source.
-                                            preparePlayer(savedInstanceState);
-                                            player.prepare();
-                                            player.setMediaSource(new HlsMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-                                        } else {
-                                            Toast.makeText(ViewVideoActivity.this, R.string.error_fetching_v_redd_it_video_cannot_get_video_url, Toast.LENGTH_LONG).show();
-                                        }
-                                    }
-                                }
-
-                                @Override
-                                public void fetchPostFailed() {
-                                    Toast.makeText(ViewVideoActivity.this, R.string.error_fetching_v_redd_it_video_cannot_get_post, Toast.LENGTH_LONG).show();
-                                }
-                            });
-                } else {
-                    Toast.makeText(ViewVideoActivity.this, R.string.error_fetching_v_redd_it_video_cannot_get_post_id, Toast.LENGTH_LONG).show();
-                }
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                Toast.makeText(ViewVideoActivity.this, R.string.error_fetching_v_redd_it_video_cannot_get_redirect_url, Toast.LENGTH_LONG).show();
-            }
-        });
-    }
-
-    private void loadStreamableVideo(String shortCode, Bundle savedInstanceState) {
-        progressBar.setVisibility(View.VISIBLE);
-        FetchStreamableVideo.fetchStreamableVideo(mExecutor, new Handler(), streamableApiProvider, shortCode,
-                new FetchStreamableVideo.FetchStreamableVideoListener() {
-                    @Override
-                    public void success(StreamableVideo streamableVideo) {
-                        if (streamableVideo.mp4 == null && streamableVideo.mp4Mobile == null) {
-                            Toast.makeText(ViewVideoActivity.this, R.string.fetch_streamable_video_failed, Toast.LENGTH_SHORT).show();
-                            return;
-                        }
-                        titleTextView.setText(streamableVideo.title);
-                        progressBar.setVisibility(View.GONE);
-                        videoDownloadUrl = streamableVideo.mp4 == null ? streamableVideo.mp4Mobile.url : streamableVideo.mp4.url;
-                        mVideoUri = Uri.parse(videoDownloadUrl);
-                        dataSourceFactory = new CacheDataSource.Factory().setCache(mSimpleCache)
-                                .setUpstreamDataSourceFactory(new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setUserAgent(APIUtils.USER_AGENT));
-                        preparePlayer(savedInstanceState);
-                        player.prepare();
-                        player.setMediaSource(new ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(MediaItem.fromUri(mVideoUri)));
-                    }
-
-                    @Override
-                    public void failed() {
-                        Toast.makeText(ViewVideoActivity.this, R.string.fetch_streamable_video_failed, Toast.LENGTH_SHORT).show();
-                    }
-                });
     }
 
     @Override
@@ -898,16 +546,6 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
             finish();
             return true;
         } else if (itemId == R.id.action_download_view_video_activity) {
-            if (isDownloading) {
-                return false;
-            }
-
-            if (videoDownloadUrl == null) {
-                Toast.makeText(this, R.string.fetching_video_info_please_wait, Toast.LENGTH_SHORT).show();
-                return true;
-            }
-
-            isDownloading = true;
             requestPermissionAndDownload();
             return true;
         } else if (itemId == R.id.action_playback_speed_view_video_activity) {
@@ -924,6 +562,14 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     }
 
     private void requestPermissionAndDownload() {
+        if (isDownloading) {
+            return;
+        }
+        if (mVideoUri == null) {
+            Toast.makeText(this, R.string.fetching_video_info_please_wait, Toast.LENGTH_SHORT).show();
+            return;
+        }
+        isDownloading = true;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             if (ContextCompat.checkSelfPermission(this,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE)
@@ -976,24 +622,26 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
         }
     }
 
+    private String getFileName() {
+        switch (videoType) {
+            case VIDEO_TYPE_REDGIFS:
+                return "Redgifs-" + getIntent().getStringExtra(EXTRA_REDGIFS_ID) + ".mp4";
+            case VIDEO_TYPE_STREAMABLE:
+                return "Streamable-" + getIntent().getStringExtra(EXTRA_STREAMABLE_SHORT_CODE) + ".mp4";
+            default:
+                return (videoType == VIDEO_TYPE_IMGUR ? "imgur-" : "") + DownloadFileName.fromUrl(mVideoUri.toString(), "video.mp4");
+        }
+    }
+
     private void download() {
         isDownloading = false;
 
-        Intent intent;
-        if (videoType != VIDEO_TYPE_NORMAL) {
-            intent = new Intent(this, DownloadMediaService.class);
-            intent.putExtra(DownloadMediaService.EXTRA_URL, videoDownloadUrl);
-            intent.putExtra(DownloadMediaService.EXTRA_MEDIA_TYPE, DownloadMediaService.EXTRA_MEDIA_TYPE_VIDEO);
-            intent.putExtra(DownloadMediaService.EXTRA_FILE_NAME, videoFileName);
-            intent.putExtra(DownloadMediaService.EXTRA_SUBREDDIT_NAME, subredditName);
-            intent.putExtra(DownloadMediaService.EXTRA_IS_NSFW, isNSFW);
-        } else {
-            intent = new Intent(this, DownloadRedditVideoService.class);
-            intent.putExtra(DownloadRedditVideoService.EXTRA_VIDEO_URL, videoDownloadUrl);
-            intent.putExtra(DownloadRedditVideoService.EXTRA_POST_ID, id);
-            intent.putExtra(DownloadRedditVideoService.EXTRA_SUBREDDIT, subredditName);
-            intent.putExtra(DownloadRedditVideoService.EXTRA_IS_NSFW, isNSFW);
-        }
+        Intent intent = new Intent(this, DownloadMediaService.class)
+                .putExtra(DownloadMediaService.EXTRA_URL, mVideoUri.toString())
+                .putExtra(DownloadMediaService.EXTRA_MEDIA_TYPE, DownloadMediaService.EXTRA_MEDIA_TYPE_VIDEO)
+                .putExtra(DownloadMediaService.EXTRA_FILE_NAME, getFileName())
+                .putExtra(DownloadMediaService.EXTRA_SUBREDDIT_NAME, subredditName)
+                .putExtra(DownloadMediaService.EXTRA_IS_NSFW, isNSFW);
         ContextCompat.startForegroundService(this, intent);
         Toast.makeText(this, R.string.download_started, Toast.LENGTH_SHORT).show();
     }
@@ -1002,13 +650,8 @@ public class ViewVideoActivity extends AppCompatActivity implements CustomFontRe
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.putBoolean(IS_MUTE_STATE, isMute);
-        outState.putInt(VIDEO_TYPE_STATE, videoType);
-        if (mVideoUri != null) {
-            outState.putString(VIDEO_URI_STATE, mVideoUri.toString());
-            outState.putString(VIDEO_DOWNLOAD_URL_STATE, videoDownloadUrl);
-            outState.putString(SUBREDDIT_NAME_STATE, subredditName);
-            outState.putString(ID_STATE, id);
-        }
+        outState.putParcelable(VIDEO_URI_STATE, mVideoUri);
+        outState.putLong(POSITION_STATE, mVideoUri == null ? resumePosition : player.getCurrentPosition());
         outState.putInt(PLAYBACK_SPEED_STATE, playbackSpeed);
     }
 

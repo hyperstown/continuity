@@ -6,15 +6,12 @@ import android.os.Parcelable;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 
-/**
- * Created by alex on 3/1/18.
- */
-
-public class Post implements Parcelable {
+public class Post implements Parcelable, Cloneable {
     public static final int TEXT_TYPE = 0;
     public static final int IMAGE_TYPE = 1;
     public static final int LINK_TYPE = 2;
@@ -60,6 +57,8 @@ public class Post implements Parcelable {
     int postType;
     int voteType;
     int nComments;
+    /** Comments that the user has not seen yet, as far as the instance knows. For a post that was never opened, all of them. */
+    int newComments;
     int upvoteRatio;
     boolean hidden;
     /** Whether the post itself is marked as NSFW. */
@@ -79,6 +78,8 @@ public class Post implements Parcelable {
     boolean authorBot;
     /** Whether the author is banned from the community or the whole instance. */
     boolean authorBanned;
+    /** Whether the picture or the gallery comes from the text of the post. */
+    boolean mediaInText;
     private ArrayList<Preview> previews = new ArrayList<>();
     private ArrayList<Gallery> gallery = new ArrayList<>();
 
@@ -114,6 +115,7 @@ public class Post implements Parcelable {
         postType = in.readInt();
         voteType = in.readInt();
         nComments = in.readInt();
+        newComments = in.readInt();
         upvoteRatio = in.readInt();
         hidden = in.readByte() != 0;
         nsfw = in.readByte() != 0;
@@ -129,6 +131,7 @@ public class Post implements Parcelable {
         admin = in.readByte() != 0;
         authorBot = in.readByte() != 0;
         authorBanned = in.readByte() != 0;
+        mediaInText = in.readByte() != 0;
         in.readTypedList(previews, Preview.CREATOR);
         in.readTypedList(gallery, Gallery.CREATOR);
     }
@@ -227,6 +230,11 @@ public class Post implements Parcelable {
 
     public void setUrl(String url) {
         this.url = url;
+    }
+
+    /** What the post links to as its author entered it: empty if its picture only comes from its text. */
+    public String getLink() {
+        return mediaInText ? "" : url;
     }
 
     public String getVideoUrl() {
@@ -333,6 +341,14 @@ public class Post implements Parcelable {
         this.nComments = nComments;
     }
 
+    public int getNewComments() {
+        return newComments;
+    }
+
+    public void setNewComments(int newComments) {
+        this.newComments = newComments;
+    }
+
     public int getUpvoteRatio() {
         return upvoteRatio;
     }
@@ -356,6 +372,14 @@ public class Post implements Parcelable {
 
     public boolean isMarkedAsNSFW() {
         return nsfw;
+    }
+
+    public boolean isCommunityNsfw() {
+        return communityNsfw;
+    }
+
+    public boolean isMediaInText() {
+        return mediaInText;
     }
 
     public long getEditedTimeMillis() {
@@ -411,37 +435,47 @@ public class Post implements Parcelable {
         this.saved = saved;
     }
 
-    public void markAsRead() {
-        isRead = true;
+    public void setRead(boolean read) {
+        isRead = read;
     }
 
     public boolean isRead() {
         return isRead;
     }
 
-    /** Takes over what another screen loaded or changed since. A post that was read stays read. */
+    /** Takes over a newer state of the same post. */
     public void update(Post newer) {
+        boolean isSameLink = Objects.equals(url, newer.url);
         title = newer.title;
         altText = newer.altText;
         selfText = newer.selfText;
         selfTextPlain = newer.selfTextPlain;
         selfTextPlainTrimmed = newer.selfTextPlainTrimmed;
         url = newer.url;
-        videoUrl = newer.videoUrl;
-        videoDownloadUrl = newer.videoDownloadUrl;
+        // Only this device looks for the files of some videos and the sizes of their pictures.
+        if (!isSameLink || !loadVideoSuccess) {
+            videoUrl = newer.videoUrl;
+            videoDownloadUrl = newer.videoDownloadUrl;
+            loadVideoSuccess = newer.loadVideoSuccess;
+        }
+        if (!isSameLink || !newer.previews.isEmpty()) {
+            previews = newer.previews;
+        }
+        gallery = newer.gallery;
+        mediaInText = newer.mediaInText;
+        postType = newer.postType;
         redgifsId = newer.redgifsId;
         streamableShortCode = newer.streamableShortCode;
         isImgur = newer.isImgur;
         isRedgifs = newer.isRedgifs;
         isStreamable = newer.isStreamable;
-        loadVideoSuccess = newer.loadVideoSuccess;
         editedTimeMillis = newer.editedTimeMillis;
         downvotes = newer.downvotes;
         upvotes = newer.upvotes;
-        postType = newer.postType;
         voteType = newer.voteType;
-        nComments = newer.nComments;
         upvoteRatio = newer.upvoteRatio;
+        nComments = newer.nComments;
+        newComments = newer.newComments;
         hidden = newer.hidden;
         nsfw = newer.nsfw;
         communityNsfw = newer.communityNsfw;
@@ -449,29 +483,22 @@ public class Post implements Parcelable {
         featuredOnInstance = newer.featuredOnInstance;
         locked = newer.locked;
         saved = newer.saved;
-        isRead |= newer.isRead;
+        isRead = newer.isRead;
         deleted = newer.deleted;
         removed = newer.removed;
+        moderator = newer.moderator;
+        admin = newer.admin;
+        authorBot = newer.authorBot;
         authorBanned = newer.authorBanned;
-        previews = newer.previews;
-        gallery = newer.gallery;
     }
 
-    // TODO: Lemmy has none of these. They go with the old code of the rows.
-
-    public boolean isArchived() {
-        return false;
-    }
-
-    public boolean isCrosspost() {
-        return false;
-    }
-
-    public boolean isAuthorDeleted() {
-        return false;
-    }
-
-    public void setAuthorIconUrl(String url) {
+    /** Another object with the same state. */
+    public Post copy() {
+        try {
+            return (Post) super.clone();
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 
     public ArrayList<Preview> getPreviews() {
@@ -502,6 +529,10 @@ public class Post implements Parcelable {
         return deleted;
     }
 
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
+    }
+
     @Override
     public void writeToParcel(Parcel parcel, int i) {
         parcel.writeInt(id);
@@ -529,6 +560,7 @@ public class Post implements Parcelable {
         parcel.writeInt(postType);
         parcel.writeInt(voteType);
         parcel.writeInt(nComments);
+        parcel.writeInt(newComments);
         parcel.writeInt(upvoteRatio);
         parcel.writeByte((byte) (hidden ? 1 : 0));
         parcel.writeByte((byte) (nsfw ? 1 : 0));
@@ -544,6 +576,7 @@ public class Post implements Parcelable {
         parcel.writeByte((byte) (admin ? 1 : 0));
         parcel.writeByte((byte) (authorBot ? 1 : 0));
         parcel.writeByte((byte) (authorBanned ? 1 : 0));
+        parcel.writeByte((byte) (mediaInText ? 1 : 0));
         parcel.writeTypedList(previews);
         parcel.writeTypedList(gallery);
     }

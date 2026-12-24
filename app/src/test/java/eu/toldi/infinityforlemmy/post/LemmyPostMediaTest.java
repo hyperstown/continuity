@@ -68,4 +68,48 @@ public class LemmyPostMediaTest {
         assertEquals(2, post.getGallery().size());
         assertEquals(markdown, post.getSelfText());
     }
+
+    @Test public void picturesInTheTextAreToldFromPicturesOfTheirOwn() throws Exception {
+        JSONObject view = view();
+        JSONObject item = view.getJSONObject("post").put("url", JSONObject.NULL);
+        assertFalse(ParsePost.parseBasicData(view).isMediaInText());
+        item.put("body", "Look: ![A](https://a.test/a.jpg)");
+        Post post = ParsePost.parseBasicData(view);
+        assertEquals(Post.IMAGE_TYPE, post.getPostType());
+        assertTrue(post.isMediaInText());
+        item.put("url", "https://a.test/b.jpg");
+        assertFalse(ParsePost.parseBasicData(view).isMediaInText());
+    }
+
+    @Test public void aGifInTheTextIsAGif() throws Exception {
+        JSONObject view = view();
+        view.getJSONObject("post").put("url", JSONObject.NULL).put("body", "![A](https://a.test/a.gif)");
+        Post post = ParsePost.parseBasicData(view);
+        assertEquals(Post.GIF_TYPE, post.getPostType());
+        assertEquals("https://a.test/a.gif", post.getVideoUrl());
+    }
+
+    @Test public void aVideoWithoutThumbnailHasNoPreview() throws Exception {
+        JSONObject view = view();
+        view.getJSONObject("post").put("url", "https://a.test/a.mp4");
+        assertTrue(ParsePost.parseBasicData(view).getPreviews().isEmpty());
+        view.getJSONObject("post").put("url", "https://a.test/a.jpg");
+        assertEquals("https://a.test/a.jpg", ParsePost.parseBasicData(view).getPreviews().get(0).getPreviewUrl());
+    }
+
+    @Test public void theSizeOfAThumbnailIsOnlyTakenFromItsOwnDetails() throws Exception {
+        JSONObject view = view();
+        view.getJSONObject("post").put("url", "https://a.test/a.jpg").put("thumbnail_url", "https://a.test/thumb");
+        JSONObject details = new JSONObject().put("link", "https://a.test/thumb").put("width", 512).put("height", 256);
+        Post.Preview preview = ParsePost.parseBasicData(view.put("image_details", details)).getPreviews().get(0);
+        assertEquals(512, preview.getPreviewWidth());
+        assertEquals(256, preview.getPreviewHeight());
+        details.put("link", "https://a.test/other");
+        assertEquals(0, ParsePost.parseBasicData(view).getPreviews().get(0).getPreviewWidth());
+    }
+
+    @Test public void unreadCommentsAreCountedWhereTheInstanceDoesSo() throws Exception {
+        assertEquals(0, ParsePost.parseBasicData(view()).getNewComments());
+        assertEquals(1, ParsePost.parseBasicData(view().put("unread_comments", 1)).getNewComments());
+    }
 }

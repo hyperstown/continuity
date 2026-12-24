@@ -147,7 +147,7 @@ public class InstanceInfoActivity extends BaseActivity {
         }, Glide.with(getApplication()), (textView, url) -> {
             UrlMenuBottomSheetFragment.newInstance(url).show(getSupportFragmentManager(), null);
             return true;
-        }, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+        }, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
         sidebarAdapter = MarkdownUtils.createTablesAdapter();
         binding.markdownRecyclerViewInstanceInfoActivity.setLayoutManager(new LinearLayoutManagerBugFixed(this));
         binding.markdownRecyclerViewInstanceInfoActivity.setAdapter(sidebarAdapter);

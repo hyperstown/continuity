@@ -8,7 +8,6 @@ import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat
 import eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-import eu.toldi.infinityforlemmy.events.ChangeNSFWBlurEvent
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import org.greenrobot.eventbus.EventBus
@@ -39,16 +38,10 @@ class NsfwPreferenceFragment : CustomFontPreferenceFragmentCompat() {
         allowed.setIcon(R.drawable.ic_nsfw_on_24dp)
         allowed.isEnabled = !isForbidden
 
-        lateinit var blurred: SwitchPreference
-        lateinit var clearInNsfwCommunities: SwitchPreference
-        val onBlurringChanged = { _: Boolean ->
-            EventBus.getDefault().post(ChangeNSFWBlurEvent(blurred.isChecked, clearInNsfwCommunities.isChecked))
-        }
-        blurred = preferenceScreen.addSwitch(
-            R.string.settings_blur_nsfw_title, account + SharedPreferencesUtils.BLUR_NSFW_BASE, true, onBlurringChanged)
-        clearInNsfwCommunities = preferenceScreen.addSwitch(R.string.settings_do_not_blur_nsfw_in_nsfw_communities_title,
-            account + SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS, false, onBlurringChanged)
-        clearInNsfwCommunities.dependency = blurred.key
+        val blurred = preferenceScreen.addSwitch(
+            R.string.settings_blur_nsfw_title, account + SharedPreferencesUtils.BLUR_NSFW_BASE, true)
+        preferenceScreen.addSwitch(R.string.settings_do_not_blur_nsfw_in_nsfw_communities_title,
+            account + SharedPreferencesUtils.DO_NOT_BLUR_NSFW_IN_NSFW_SUBREDDITS, false).dependency = blurred.key
 
         preferenceScreen.addHeading(R.string.settings_nsfw_and_spoiler_dangerous_group_title)
         addForbidding(allowed)

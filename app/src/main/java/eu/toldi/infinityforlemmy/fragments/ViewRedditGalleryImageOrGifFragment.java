@@ -60,7 +60,6 @@ import me.saket.bettermovementmethod.BetterLinkMovementMethod;
 import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
 import eu.toldi.infinityforlemmy.SetAsWallpaperCallback;
 import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.asynctasks.SaveBitmapImageToFile;
@@ -72,7 +71,6 @@ import eu.toldi.infinityforlemmy.customviews.GlideGifImageViewFactory;
 import eu.toldi.infinityforlemmy.post.Post;
 import eu.toldi.infinityforlemmy.services.DownloadMediaService;
 import eu.toldi.infinityforlemmy.utils.ImageLoadError;
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import okhttp3.OkHttpClient;
 
@@ -157,8 +155,7 @@ public class ViewRedditGalleryImageOrGifFragment extends Fragment {
             captionUrlTextView.setTypeface(activity.typeface);
         }
 
-        imageView.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(
-                Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000")))));
+        imageView.setImageViewFactory(new GlideGifImageViewFactory(mSharedPreferences));
 
         imageView.setImageLoaderCallback(new ImageLoader.Callback() {
             @Override

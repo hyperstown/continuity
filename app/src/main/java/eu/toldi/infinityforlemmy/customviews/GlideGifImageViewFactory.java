@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.customviews;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.view.View;
 
@@ -8,10 +9,11 @@ import com.bumptech.glide.Glide;
 import com.github.piasy.biv.metadata.ImageInfoExtractor;
 import com.github.piasy.biv.view.BigImageView;
 import com.github.piasy.biv.view.ImageViewFactory;
+import eu.toldi.infinityforlemmy.network.FitWithin;
+import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 import java.io.File;
 
-import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
 import pl.droidsonroids.gif.GifImageView;
 
 /**
@@ -19,10 +21,10 @@ import pl.droidsonroids.gif.GifImageView;
  * resolution. Decoding large animations at full size made them play slowly.
  */
 public class GlideGifImageViewFactory extends ImageViewFactory {
-    private final SaveMemoryCenterInisdeDownsampleStrategy downsampleStrategy;
+    private final FitWithin downsampleStrategy;
 
-    public GlideGifImageViewFactory(SaveMemoryCenterInisdeDownsampleStrategy downsampleStrategy) {
-        this.downsampleStrategy = downsampleStrategy;
+    public GlideGifImageViewFactory(SharedPreferences settings) {
+        downsampleStrategy = new FitWithin(Integer.parseInt(settings.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000")));
     }
 
     @Override

@@ -25,8 +25,6 @@ class PostHistoryPreferenceFragment : CustomFontPreferenceFragmentCompat() {
             return
         }
         preferenceScreen.addSwitch(R.string.settings_mark_posts_as_read_title, account + SharedPreferencesUtils.MARK_POSTS_AS_READ_BASE, true)
-        preferenceScreen.addSwitch(R.string.settings_mark_posts_as_read_after_voting_title,
-            account + SharedPreferencesUtils.MARK_POSTS_AS_READ_AFTER_VOTING_BASE, false)
         preferenceScreen.addSwitch(R.string.settings_mark_posts_as_read_on_scroll_title,
             account + SharedPreferencesUtils.MARK_POSTS_AS_READ_ON_SCROLL_BASE, false)
         val hiding = preferenceScreen.addSwitch(R.string.settings_hide_read_posts_automatically_title,

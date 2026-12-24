@@ -36,7 +36,7 @@ public final class ParsePost {
                                  String response, ParsePostListener parsePostListener) {
         executor.execute(() -> {
             try {
-                Post post = parseBasicData(new JSONObject(response).getJSONObject("post_view"));
+                Post post = readAnswer(response);
                 postEnricher.enrich(Collections.singletonList(post));
                 handler.post(() -> parsePostListener.onParsePostSuccess(post));
             } catch (JSONException e) {
@@ -44,6 +44,11 @@ public final class ParsePost {
                 handler.post(parsePostListener::onParsePostFail);
             }
         });
+    }
+
+    /** Reads Lemmy's answer to a change of a post. */
+    public static Post readAnswer(String body) throws JSONException {
+        return parseBasicData(new JSONObject(body).getJSONObject("post_view"));
     }
 
     /** Reads a post as it is in Lemmy's lists of posts. */
@@ -83,9 +88,7 @@ public final class ParsePost {
         result.featuredOnInstance = post.optBoolean("featured_local");
         result.saved = view.optBoolean("saved");
         result.hidden = view.optBoolean("hidden");
-        if (view.optBoolean("read")) {
-            result.markAsRead();
-        }
+        result.setRead(view.optBoolean("read"));
 
         result.moderator = view.optBoolean("creator_is_moderator");
         result.admin = view.optBoolean("creator_is_admin") || creator.optBoolean("admin");
@@ -95,26 +98,36 @@ public final class ParsePost {
         int upvotes = counts.getInt("upvotes");
         int downvotes = counts.getInt("downvotes");
         result.nComments = counts.getInt("comments");
+        result.newComments = view.optInt("unread_comments");
         result.upvoteRatio = 100 * upvotes / Math.max(upvotes + downvotes, 1);
         result.voteType = view.optInt("my_vote", 0);
         result.upvotes = result.voteType == 1 ? upvotes - 1 : upvotes;
         result.downvotes = result.voteType == -1 ? downvotes - 1 : downvotes;
 
-        readMedia(result, post, body);
+        readMedia(result, post, body, view.optJSONObject("image_details"));
         return result;
     }
 
-    /** Finds out what the post shows: a picture, a video, a page, or only its text. */
-    private static void readMedia(Post result, JSONObject post, String body) {
+    /**
+     * Finds out what the post shows: a picture, a video, a page, or only its text.
+     *
+     * @param details what the instance knows about the thumbnail, if anything
+     */
+    private static void readMedia(Post result, JSONObject post, String body, @Nullable JSONObject details) {
         String url = result.url;
         String thumbnail = JSONUtils.text(post, "thumbnail_url", "");
         if (url.isEmpty()) {
             result.postType = Post.TEXT_TYPE;
             List<LemmyMarkdown.Picture> pictures = LemmyMarkdown.getPictures(body);
             if (pictures.size() == 1) {
+                LemmyMarkdown.Picture picture = pictures.get(0);
                 result.postType = Post.IMAGE_TYPE;
-                result.url = pictures.get(0).url;
-                result.altText = pictures.get(0).altText;
+                result.url = picture.url;
+                result.altText = picture.altText;
+                if (MediaKind.of(null, picture.url) == MediaKind.GIF) {
+                    result.postType = Post.GIF_TYPE;
+                    result.setVideoUrl(picture.url);
+                }
             } else if (pictures.size() > 1) {
                 result.postType = Post.GALLERY_TYPE;
                 ArrayList<Post.Gallery> gallery = new ArrayList<>();
@@ -124,6 +137,7 @@ public final class ParsePost {
                 }
                 result.setGallery(gallery);
             }
+            result.mediaInText = !pictures.isEmpty();
             if (thumbnail.isEmpty() && !pictures.isEmpty()) {
                 thumbnail = pictures.get(0).url;
             }
@@ -157,12 +171,14 @@ public final class ParsePost {
             } else {
                 result.postType = thumbnail.isEmpty() ? Post.NO_PREVIEW_LINK_TYPE : Post.LINK_TYPE;
             }
-            if (thumbnail.isEmpty() && (kind != MediaKind.NONE || result.postType == Post.VIDEO_TYPE)) {
+            if (thumbnail.isEmpty() && (result.postType == Post.IMAGE_TYPE || result.postType == Post.GIF_TYPE)) {
                 thumbnail = url;
             }
         }
         if (!thumbnail.isEmpty()) {
-            result.getPreviews().add(new Post.Preview(thumbnail, 0, 0, "", ""));
+            boolean isDescribed = details != null && thumbnail.equals(details.optString("link"));
+            result.getPreviews().add(new Post.Preview(thumbnail, isDescribed ? details.optInt("width") : 0,
+                    isDescribed ? details.optInt("height") : 0, "", ""));
         }
     }
 

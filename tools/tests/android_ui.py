@@ -263,6 +263,13 @@ class Emulator:
                 raise AssertionError(f"No {resource_id} below {label!r}: {self.texts()}")
             time.sleep(0.5)
 
+    def above(self, label, resource_id):
+        """The last view with this id above a label, or None."""
+        found = self.nodes()
+        labels = [bounds(node) for node in found if node.get("text") == label]
+        ids = [node for node in found if node.get("resource-id", "").removeprefix(self.app + ":id/") == resource_id]
+        return next((node for node in reversed(ids) if labels and bounds(node)[3] <= labels[0][1]), None)
+
     def await_description(self, label, resource_id, wanted):
         """Waits until the button on the row of a label has this description for screen readers."""
         deadline = time.monotonic() + 20

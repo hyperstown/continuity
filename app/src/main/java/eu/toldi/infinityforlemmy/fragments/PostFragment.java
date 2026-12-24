@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.fragments;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -24,38 +25,33 @@ import androidx.paging.LoadState;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.recyclerview.widget.StaggeredGridLayoutManager;
-import androidx.transition.AutoTransition;
-import androidx.transition.TransitionManager;
 
+import com.bumptech.glide.Glide;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
-import java.util.List;
 import java.util.Random;
-import java.util.concurrent.Executor;
 
 import javax.inject.Inject;
 import javax.inject.Named;
-import javax.inject.Provider;
 
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
-import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.FeedActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
+import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.Paging3LoadingStateAdapter;
-import eu.toldi.infinityforlemmy.adapters.PostRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
-import eu.toldi.infinityforlemmy.apis.StreamableAPI;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.FeedActionsBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostLayoutBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.PostMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.CustomToroContainer;
@@ -63,37 +59,34 @@ import eu.toldi.infinityforlemmy.customviews.LazyMode;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.databinding.FragmentPostBinding;
+import eu.toldi.infinityforlemmy.events.BlockChangedEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
+import eu.toldi.infinityforlemmy.events.PostChangedEvent;
 import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
-import eu.toldi.infinityforlemmy.events.PostUpdateEventToPostList;
-import eu.toldi.infinityforlemmy.events.PostVisibilityChangedEvent;
 import eu.toldi.infinityforlemmy.navigation.NavigationSettings;
 import eu.toldi.infinityforlemmy.post.FeedLoaders;
 import eu.toldi.infinityforlemmy.post.FilteredOut;
-import eu.toldi.infinityforlemmy.post.HidePost;
-import eu.toldi.infinityforlemmy.post.MarkPostAsRead;
 import eu.toldi.infinityforlemmy.post.Post;
+import eu.toldi.infinityforlemmy.post.PostActions;
 import eu.toldi.infinityforlemmy.post.PostFeed;
-import eu.toldi.infinityforlemmy.post.PostListSettings;
+import eu.toldi.infinityforlemmy.post.PostSettings;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
+import eu.toldi.infinityforlemmy.post.VideoLookup;
+import eu.toldi.infinityforlemmy.post.row.PostListAdapter;
+import eu.toldi.infinityforlemmy.post.row.PostRow;
+import eu.toldi.infinityforlemmy.post.row.PostRows;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
-import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
 import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
 import eu.toldi.infinityforlemmy.videoautoplay.media.VolumeInfo;
 import kotlin.Unit;
-import retrofit2.Retrofit;
 
 /** The posts of a feed. */
 public class PostFragment extends Fragment
-        implements ListPage, SortTypeSelectionCallback, PostLayoutBottomSheetFragment.Listener {
-
-    public interface LoadIconListener {
-        void loadIconSuccess(String name, @Nullable String iconUrl);
-    }
+        implements ListPage, SortTypeSelectionCallback, PostLayoutBottomSheetFragment.Listener, PostMenuBottomSheetFragment.Host {
 
     private static final String EXTRA_FEED = "EFE";
     private static final String EXTRA_FILTER = "EFI";
@@ -105,14 +98,6 @@ public class PostFragment extends Fragment
     private static final String COLUMNS_STATE = "CS";
     private static final String POSITION_STATE = "PS";
 
-    @Inject
-    @Named("no_oauth")
-    RetrofitHolder retrofit;
-    @Inject
-    @Named("redgifs")
-    Retrofit redgifsRetrofit;
-    @Inject
-    Provider<StreamableAPI> streamableApiProvider;
     @Inject
     @Named("default")
     SharedPreferences settings;
@@ -134,13 +119,11 @@ public class PostFragment extends Fragment
     @Inject
     FeedLoaders loaders;
     @Inject
-    MarkPostAsRead markPostAsRead;
+    VideoLookup videos;
     @Inject
     CustomThemeWrapper theme;
     @Inject
     ExoCreator exoCreator;
-    @Inject
-    Executor executor;
 
     private BaseActivity activity;
     @Nullable
@@ -151,18 +134,20 @@ public class PostFragment extends Fragment
     /** Tells the post screen which list it was opened from. */
     private long id;
     private PostViewModel model;
+    private PostActions actions;
 
     // There as long as there is a view.
     @Nullable
     private FragmentPostBinding binding;
     private CustomToroContainer list;
-    private PostRecyclerViewAdapter adapter;
+    private PostRows rows;
+    private PostListAdapter adapter;
     /** The posts and the row below them that shows whether more are loading. */
     private RecyclerView.Adapter<?> listAdapter;
-    private PostListSettings listSettings;
+    private PostSettings listSettings;
     private int columns;
-    @Nullable
-    private RecyclerView.ItemDecoration columnMargins;
+    /** The space on both sides of a column, 0 while there is only one. */
+    private int columnMargin;
     private SwipeActions swipeActions;
     private LazyMode lazyMode;
     @Nullable
@@ -212,6 +197,7 @@ public class PostFragment extends Fragment
             filter = savedInstanceState.getParcelable(FILTER_STATE);
         }
         model = PostViewModel.of(this, loaders, feed, sortType, filter);
+        actions = new PostActions(activity, () -> binding == null ? null : binding.getRoot());
     }
 
     @Override
@@ -224,28 +210,10 @@ public class PostFragment extends Fragment
         }
 
         listSettings = readListSettings();
-        adapter = new PostRecyclerViewAdapter(activity, this, executor, retrofit, redgifsRetrofit, streamableApiProvider, theme,
-                getResources().getConfiguration().locale, accessToken, feed.kind != PostFeed.Kind.COMMUNITY, listSettings,
-                exoCreator, new PostRecyclerViewAdapter.Callback() {
-            @Override
-            public void typeChipClicked(int type) {
-                PostFilter filter = PostFilter.copyOf(model.getFilter());
-                filter.allowOnlyType(type);
-                startActivity(FilteredPostsActivity.intent(activity, feed, filter));
-            }
-
-            @Override
-            public void nsfwChipClicked() {
-                PostFilter filter = PostFilter.copyOf(model.getFilter());
-                filter.onlyNSFW = true;
-                startActivity(FilteredPostsActivity.intent(activity, feed, filter));
-            }
-
-            @Override
-            public void delayTransition() {
-                TransitionManager.beginDelayedTransition(list, new AutoTransition());
-            }
-        });
+        rows = new PostRows(activity, Glide.with(this), actions, exoCreator, videos,
+                feed.kind == PostFeed.Kind.COMMUNITY ? PostRows.Place.COMMUNITY : PostRows.Place.FEED,
+                !(activity instanceof FilteredPostsActivity), listSettings, new RowListener());
+        adapter = new PostListAdapter(rows);
         adapter.addLoadStateListener(states -> {
             showLoadStates(states);
             return Unit.INSTANCE;
@@ -254,6 +222,14 @@ public class PostFragment extends Fragment
 
         columns = 0;
         arrangeInColumns(listSettings.getColumns());
+        list.addItemDecoration(new RecyclerView.ItemDecoration() {
+            @Override
+            public void getItemOffsets(@NonNull Rect margins, @NonNull View view, @NonNull RecyclerView parent,
+                                       @NonNull RecyclerView.State state) {
+                // The same on both sides, because a post keeps its margins when it moves to another column.
+                margins.set(columnMargin, 0, columnMargin, 0);
+            }
+        });
         if (savedInstanceState != null && savedInstanceState.getInt(COLUMNS_STATE) != columns) {
             positionToRestore = savedInstanceState.getInt(POSITION_STATE, RecyclerView.NO_POSITION);
         }
@@ -261,35 +237,28 @@ public class PostFragment extends Fragment
         list.setCacheManager(adapter);
         list.setPlayerInitializer(order ->
                 new PlaybackInfo(PlaybackInfo.INDEX_UNSET, PlaybackInfo.TIME_UNSET, new VolumeInfo(true, 0f)));
-        list.addOnWindowFocusChangedListener(adapter::setCanPlayVideo);
+        list.addOnWindowFocusChangedListener(rows::setCanPlayVideos);
         swipeActions = new SwipeActions(list, settings, theme, true, new SwipeActions.Target() {
             @Override
             public boolean canSwipe(RecyclerView.ViewHolder holder) {
-                if (holder instanceof PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) {
-                    return !((PostRecyclerViewAdapter.PostBaseGalleryTypeViewHolder) holder).isSwipeLocked();
-                }
-                return holder instanceof PostRecyclerViewAdapter.PostBaseViewHolder
-                        || holder instanceof PostRecyclerViewAdapter.PostCompactBaseViewHolder;
+                return holder instanceof PostRow && ((PostRow) holder).canSwipe();
             }
 
             @Override
             public void run(RecyclerView.ViewHolder holder, int action) {
-                int position = holder.getBindingAdapterPosition();
-                Post post = position >= 0 && position < adapter.getItemCount() ? adapter.peek(position) : null;
-                if (post == null) {
-                    return;
-                }
+                Post post = ((PostRow) holder).getPost();
                 if (action == SharedPreferencesUtils.SWIPE_ACITON_HIDE) {
-                    setHidden(post, !post.isHidden(), true);
+                    actions.setHidden(post, !post.isHidden());
                 } else {
-                    adapter.onItemSwipe(holder, action);
+                    actions.vote(post, action == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE ? 1 : -1);
                 }
             }
         });
         binding.swipeRefreshLayoutPostFragment.setOnRefreshListener(this::refresh);
         if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
             ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
-                list.setPadding(0, 0, 0, Utils.getInsets(insets, false, activity.isForcedImmersiveInterface()).bottom);
+                list.setPadding(columnMargin, 0, columnMargin,
+                        Utils.getInsets(insets, false, activity.isForcedImmersiveInterface()).bottom);
                 return WindowInsetsCompat.CONSUMED;
             });
         }
@@ -339,7 +308,7 @@ public class PostFragment extends Fragment
     @Override
     public void onResume() {
         super.onResume();
-        adapter.setCanStartActivity(true);
+        rows.onResume();
         list.onWindowVisibilityChanged(View.VISIBLE);
         lazyMode.resume();
     }
@@ -375,18 +344,18 @@ public class PostFragment extends Fragment
 
     // How the list looks
 
-    private PostListSettings readListSettings() {
-        PostListSettings read = PostListSettings.read(activity, feed, account, settings, layouts, nsfwSettings, history, currentAccount);
+    private PostSettings readListSettings() {
+        PostSettings read = PostSettings.forList(activity, feed, account, settings, layouts, nsfwSettings, history, currentAccount);
         // The list does not wait for videos while it moves on by itself.
         return lazyMode.isOn() ? read.withoutAutoplay() : read;
     }
 
     private void updateSettings() {
         binding.swipeRefreshLayoutPostFragment.setEnabled(settings.getBoolean(SharedPreferencesUtils.PULL_TO_REFRESH, true));
-        PostListSettings newSettings = readListSettings();
+        PostSettings newSettings = readListSettings();
         if (!newSettings.equals(listSettings)) {
             listSettings = newSettings;
-            adapter.setSettings(newSettings);
+            rows.setSettings(newSettings);
             makeRowsAgain();
         }
         swipeActions.readSettings(settings);
@@ -412,17 +381,11 @@ public class PostFragment extends Fragment
             return;
         }
         columns = count;
-        if (columnMargins != null) {
-            list.removeItemDecoration(columnMargins);
-            columnMargins = null;
-        }
-        if (count == 1) {
-            list.setLayoutManager(new LinearLayoutManagerBugFixed(activity));
-        } else {
-            columnMargins = new ColumnMargins(getResources().getDimensionPixelSize(R.dimen.staggeredLayoutManagerItemOffset), count);
-            list.addItemDecoration(columnMargins);
-            list.setLayoutManager(new StaggeredGridLayoutManager(count, StaggeredGridLayoutManager.VERTICAL));
-        }
+        columnMargin = count == 1 ? 0 : getResources().getDimensionPixelSize(R.dimen.post_column_margin);
+        // As much space at the edges as between two columns.
+        list.setPadding(columnMargin, 0, columnMargin, list.getPaddingBottom());
+        list.setLayoutManager(count == 1 ? new LinearLayoutManagerBugFixed(activity)
+                : new StaggeredGridLayoutManager(count, StaggeredGridLayoutManager.VERTICAL));
     }
 
     public void choosePostLayout() {
@@ -486,7 +449,8 @@ public class PostFragment extends Fragment
         if (model.getLoader() != null && model.getLoader().isWithoutCommunities()) {
             return getString(feed.kind == PostFeed.Kind.GROUP ? R.string.anonymous_multireddit_no_community : R.string.no_followed_communities);
         }
-        return getString(getIsNsfwSubreddit() && !SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account)
+        boolean isNsfwCommunity = activity instanceof FeedActivity && ((FeedActivity) activity).isNsfwCommunity();
+        return getString(isNsfwCommunity && !SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account)
                 ? R.string.nsfw_community_hidden : R.string.no_posts);
     }
 
@@ -581,52 +545,16 @@ public class PostFragment extends Fragment
         return feed.isList(PostFeed.HIDDEN) ? hidden : !hidden || feed.kind == PostFeed.Kind.PERSON;
     }
 
-    private void setHidden(Post post, boolean hidden, boolean offerUndo) {
-        model.setLeftOut(post.getId(), !belongsHere(hidden));
-        HidePost.setHidden(retrofit.getRetrofit(), settings, account, accessToken, post.getId(), hidden, new HidePost.HidePostListener() {
-            @Override
-            public void success() {
-                post.setHidden(hidden);
-                EventBus.getDefault().post(new PostVisibilityChangedEvent(post.getId(), hidden));
-                if (offerUndo && binding != null) {
-                    Snackbar.make(binding.getRoot(), hidden ? R.string.post_hide_success : R.string.post_unhide_success, Snackbar.LENGTH_LONG)
-                            .setAction(R.string.undo, view -> setHidden(post, !hidden, false)).show();
-                }
-            }
-
-            @Override
-            public void failed() {
-                model.setLeftOut(post.getId(), !belongsHere(!hidden));
-                Toast.makeText(activity, hidden ? R.string.post_hide_failed : R.string.post_unhide_failed, Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
-
-    private int findPost(int postId) {
-        List<Post> posts = adapter.snapshot();
-        for (int i = 0; i < posts.size(); i++) {
-            if (posts.get(i) != null && posts.get(i).getId() == postId) {
-                return i;
-            }
-        }
-        return RecyclerView.NO_POSITION;
+    @Subscribe
+    public void onPostChanged(PostChangedEvent event) {
+        adapter.show(event.post);
+        model.setLeftOut(event.post.getId(), !belongsHere(event.post.isHidden()));
     }
 
     @Subscribe
-    public void onPostVisibilityChanged(PostVisibilityChangedEvent event) {
-        int position = findPost(event.postId);
-        if (position != RecyclerView.NO_POSITION) {
-            adapter.peek(position).setHidden(event.hidden);
-        }
-        model.setLeftOut(event.postId, !belongsHere(event.hidden));
-    }
-
-    @Subscribe
-    public void onPostUpdateEvent(PostUpdateEventToPostList event) {
-        int position = findPost(event.post.getId());
-        if (position != RecyclerView.NO_POSITION) {
-            adapter.peek(position).update(event.post);
-            adapter.notifyItemChanged(position);
+    public void onBlockChanged(BlockChangedEvent event) {
+        if (event.isBlocked) {
+            model.leaveOutBlocked(event.block);
         }
     }
 
@@ -676,7 +604,11 @@ public class PostFragment extends Fragment
         }
         int position = LazyMode.firstVisiblePosition(list);
         if (position != RecyclerView.NO_POSITION) {
+            Post passed = isUp || position >= adapter.getItemCount() ? null : adapter.peek(position);
             scrollToTopOf(Math.max(0, isUp ? position - 1 : position + 1));
+            if (passed != null && listSettings.getMarkAsReadOnScroll()) {
+                actions.markAsRead(passed);
+            }
         }
         return true;
     }
@@ -753,52 +685,43 @@ public class PostFragment extends Fragment
 
     // What the rows ask for
 
-    public long getPostFragmentId() {
-        return id;
+    @NonNull
+    @Override
+    public PostActions getPostActions() {
+        return actions;
     }
 
-    public boolean getIsNsfwSubreddit() {
-        return activity instanceof FeedActivity && ((FeedActivity) activity).isNsfwCommunity();
-    }
-
-    /** Whether the user muted or unmuted a video in a list before, null if that is not remembered. */
-    @Nullable
-    public Boolean getMasterMutingOption() {
-        return listSettings.getRememberMuting() ? VideoMuteState.get() : null;
-    }
-
-    public void videoAutoplayChangeMutingOption(boolean isMute) {
-        if (listSettings.getRememberMuting()) {
-            VideoMuteState.set(isMute);
-        }
-    }
-
-    public void markPostAsRead(Post post) {
-        markPostAsRead.mark(post);
-    }
-
-    /** The instance sends the icons together with the posts, so whoever has none there has no icon. */
-    public void loadIcon(String name, boolean isCommunity, LoadIconListener listener) {
-        listener.loadIconSuccess(name, null);
-    }
-
-    /** Puts the same space around the columns as between them. */
-    private static final class ColumnMargins extends RecyclerView.ItemDecoration {
-        private final int width;
-        private final int columns;
-
-        ColumnMargins(int width, int columns) {
-            this.width = width;
-            this.columns = columns;
+    private final class RowListener implements PostRows.Listener {
+        @Override
+        public void openPost(@NonNull Post post) {
+            rows.open(new Intent(activity, ViewPostDetailActivity.class)
+                    .putExtra(ViewPostDetailActivity.EXTRA_POST_DATA, post)
+                    .putExtra(ViewPostDetailActivity.EXTRA_POST_FRAGMENT_ID, id));
         }
 
         @Override
-        public void getItemOffsets(@NonNull Rect margins, @NonNull View view, @NonNull RecyclerView parent,
-                                   @NonNull RecyclerView.State state) {
-            StaggeredGridLayoutManager.LayoutParams place = (StaggeredGridLayoutManager.LayoutParams) view.getLayoutParams();
-            boolean isFirst = place.isFullSpan() || place.getSpanIndex() == 0;
-            boolean isLast = place.isFullSpan() || place.getSpanIndex() == columns - 1;
-            margins.set(isFirst ? width / 2 : width / 4, 0, isLast ? width / 2 : width / 4, 0);
+        public void openComments(@NonNull Post post) {
+            actions.markAsRead(post);
+            openPost(post);
+        }
+
+        @Override
+        public void openMenu(@NonNull Post post) {
+            PostMenuBottomSheetFragment.show(PostFragment.this, post);
+        }
+
+        @Override
+        public void showOnly(int type) {
+            PostFilter filter = PostFilter.copyOf(model.getFilter());
+            filter.allowOnlyType(type);
+            startActivity(FilteredPostsActivity.intent(activity, feed, filter));
+        }
+
+        @Override
+        public void showOnlyNsfw() {
+            PostFilter filter = PostFilter.copyOf(model.getFilter());
+            filter.onlyNSFW = true;
+            startActivity(FilteredPostsActivity.intent(activity, feed, filter));
         }
     }
 }

@@ -179,9 +179,6 @@
     <string name="sort_time_all_time">depuis la nuit des temps</string>
     <!-- Fuzzy -->
     <string name="no_activity_found_for_share">Il n\'y a pas d\'application qui peut gérer l\'action de partage</string>
-    <string name="archived_post_vote_unavailable">post archivée. Impossible de voter.</string>
-    <string name="archived_post_comment_unavailable">post archivée. Impossible de commenter.</string>
-    <string name="archived_post_reply_unavailable">Post archivé. Impossible de répondre.</string>
     <string name="locked_post_comment_unavailable">post verrouillée. Impossible de commenter.</string>
     <string name="locked_post_reply_unavailable">post verrouillée. Impossible de répondre.</string>
     <string name="text">TEXTE</string>
@@ -648,21 +645,9 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="local">Local</string>
     <string name="messages">Messages</string>
     <string name="message">Message</string>
-    <string name="fetch_redgifs_video_failed">Échec de la récupération de la vidéo Redgifs</string>
     <string name="fetching_video_info_please_wait">Récupération des informations vidéo. Veuillez patienter.</string>
     <string name="error_fetching_imgur_media">Impossible de charger les images</string>
-    <string name="downloading_reddit_video">Téléchargement de la piste vidéo</string>
-    <string name="downloading_reddit_video_audio_track">Téléchargement de la piste audio</string>
-    <string name="downloading_reddit_video_muxing">Multiplexage vidéo et audio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Enregistrement de la vidéo</string>
-    <string name="downloading_reddit_video_finished">Téléchargé</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Échec du téléchargement : impossible d\'accéder au répertoire de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Échec du téléchargement : impossible de télécharger la vidéo</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Échec du téléchargement : impossible d\'enregistrer la vidéo dans le répertoire de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Échec du téléchargement : impossible d\'enregistrer l\'audio dans le répertoire de cache</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Échec du téléchargement : impossible de multiplexer la vidéo et l\'audio</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Échec du téléchargement : impossible d\'enregistrer la vidéo dans le répertoire public</string>
     <string name="wallpaper_set">Fond d\'écran défini</string>
     <string name="error_set_wallpaper">Impossible de définir le fond d\'écran</string>
     <string name="set_to_home_screen">Ajouter à l\'écran d\'accueil</string>
@@ -752,7 +737,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="downloading">Téléchargement</string>
     <string name="settings_miscellaneous_title">Divers</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animation de capture de l\'OVNI</string>
-    <string name="select_video_quality">Sélectionner la qualité vidéo</string>
     <string name="settings_swipe_action_haptic_feedback_title">Retour haptique</string>
     <string name="settings_hide_community_description_title">Cacher la description des communautés</string>
     <string name="settings_disable_image_preview_title">Désactiver l\'aperçu de l\'image en mode économie de données</string>
@@ -781,7 +765,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_enable_search_history_title">Activer l\'historique de recherche</string>
     <string name="settings_post_history_title">Historique des posts</string>
     <string name="settings_mark_posts_as_read_title">Marquer les posts comme lus</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Marquer les posts comme lus après avoir voté</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Marquer les posts comme lues lors du défilement</string>
     <string name="settings_hide_read_posts_automatically_title">Cacher les posts lus automatiquement</string>
     <string name="settings_sort_type_title">Type de tri</string>
@@ -921,8 +904,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_fixed_height_preview_in_card_title">Hauteur de carte fixe</string>
     <string name="app_lock_timeout_4_hours">4 heures</string>
     <string name="theme_item_read_post_title_color">Couleur du titre des posts lus</string>
-    <string name="fetch_streamable_video_failed">Échec de l\'accès à la vidéo Streamable</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Erreur d\'accès à la vidéo v.redd.it : redirection échouée</string>
     <string name="settings_link_handler_title">Gestionnaire de liens</string>
     <string name="settings_loop_video_summary">Redémarrez l\'application pour appliquer ce réglage aux vidéos en lecture automatique</string>
     <string name="app_lock_timeout_1_hour">1 heure</string>
@@ -993,7 +974,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="max_comments_hint">Commentaires maximum (-1 : pas de limite)</string>
     <string name="post_filter_name_hint">Nom du filtre de posts</string>
     <string name="anonymous_multireddit_no_community">Cette multi-communauté ne comporte aucune communauté !</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Erreur d\'accès à la vidéo v.redd.it : échec de l\'accès au post</string>
     <string name="contain_domain">Inclure cette instance</string>
     <string name="app_lock_timeout_12_hours">12 heures</string>
     <string name="settings_collapse_reddit_section_title">Réduire la section Lemmy</string>
@@ -1006,16 +986,13 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_custom_font_family_title">Famille de police personnalisée</string>
     <string name="settings_show_fewer_toolbar_options_threshold_title">Montrer moins d\'options dans la barre d\'outils à partir de</string>
     <string name="settings_post_feed_max_resolution_warning_title">Augmenter la valeur pour voir les aperçus en plus haute résolution. L\'application pourrait planter.</string>
-    <string name="settings_reddit_video_default_resolution">Résolution par défaut des vidéos Lemmy</string>
     <string name="contain_domains_hint">Inclure les instances</string>
     <string name="theme_item_media_indicator_background_color">Couleur de fond de l\'indicateur de médias</string>
     <string name="title_contains_strings_hint">Titre : inclut des mots-clés (mot1, mot2)</string>
     <string name="min_vote_hint">Votes minimum (-1 : pas de limite)</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Erreur d\'accès à la vidéo v.redd.it : échec de l\'identification du post</string>
     <string name="lock_screen_text">Eh oh !!</string>
     <string name="app_lock_timeout_10_mins">10 minutes</string>
     <string name="app_lock_timeout_3_hours">3 heures</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Erreur d\'accès à la vidéo v.redd.it : échec d\'identification de l\'url de la vidéo</string>
     <string name="app_lock_timeout_2_mins">2 minutes</string>
     <string name="app_lock_timeout_20_mins">20 minutes</string>
     <string name="app_lock_timeout_5_hours">5 heures</string>

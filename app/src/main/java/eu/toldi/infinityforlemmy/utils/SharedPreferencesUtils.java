@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.utils;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.annotation.Nullable;
 
@@ -171,6 +172,19 @@ public class SharedPreferencesUtils {
     public static final String NATIONAL_FLAGS = "national_flags";
     public static final String UFO_CAPTURING_ANIMATION = "ufo_capturing_animation";
     public static final String DISABLE_IMAGE_PREVIEW = "disable_image_preview";
+
+    /** Whether to load less at the moment. */
+    public static boolean isSavingData(Context context, SharedPreferences settings) {
+        String mode = settings.getString(DATA_SAVING_MODE, DATA_SAVING_MODE_OFF);
+        return DATA_SAVING_MODE_ALWAYS.equals(mode) || DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA.equals(mode)
+                && Utils.getConnectedNetwork(context) == Utils.NETWORK_TYPE_CELLULAR;
+    }
+
+    /** Whether the pictures in a text are only links to them. */
+    public static boolean showsPicturesAsLinks(Context context, SharedPreferences settings) {
+        return isSavingData(context, settings) && settings.getBoolean(DISABLE_IMAGE_PREVIEW, false);
+    }
+
     public static final String SWIPE_LEFT_ACTION = "swipe_left_action";
     public static final String SWIPE_RIGHT_ACTION = "swipe_right_action";
     public static final int SWIPE_ACITON_UPVOTE = 0;
@@ -232,7 +246,6 @@ public class SharedPreferencesUtils {
     public static final String ALWAYS_SHOW_CHILD_COMMENT_COUNT = "always_show_child_comment_count";
     public static final String HIDE_UPVOTE_RATIO = "hide_upvote_ratio";
     public static final String POST_FEED_MAX_RESOLUTION = "post_feed_max_resolution";
-    public static final String REDDIT_VIDEO_DEFAULT_RESOLUTION = "reddit_video_default_resolution";
     public static final String EASIER_TO_WATCH_IN_FULL_SCREEN = "easier_to_watch_in_full_screen";
     public static final String HIDE_THE_NUMBER_OF_VOTES_IN_COMMENTS = "hide_the_number_of_votes_in_comments";
     public static final String COMMENT_DIVIDER_TYPE = "comment_divider_type";
@@ -255,7 +268,6 @@ public class SharedPreferencesUtils {
 
     public static final String POST_HISTORY_SHARED_PREFERENCES_FILE = "eu.toldi.infinityforlemmy.post_history";
     public static final String MARK_POSTS_AS_READ_BASE = "_mark_posts_as_read";
-    public static final String MARK_POSTS_AS_READ_AFTER_VOTING_BASE = "_mark_posts_as_read_after_voting";
     public static final String MARK_POSTS_AS_READ_ON_SCROLL_BASE = "_mark_posts_as_read_on_scroll";
     public static final String HIDE_READ_POSTS_AUTOMATICALLY_BASE = "_hide_read_posts_automatically";
     public static final String HIDE_READ_POSTS_AUTOMATICALLY_IN_COMMUNITIES_BASE = "_hide_read_posts_automatically_in_subreddits";

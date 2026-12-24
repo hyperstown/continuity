@@ -43,66 +43,11 @@
         android:visible="false"
         app:showAsAction="never" />
 
+    <!-- Everything that can be done with the post. -->
     <item
-        android:id="@+id/action_hide_view_post_detail_fragment"
-        android:orderInCategory="7"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_edit_view_post_detail_fragment"
+        android:id="@+id/action_more_view_post_detail_fragment"
         android:orderInCategory="8"
-        android:title="@string/action_edit_post"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_delete_view_post_detail_fragment"
-        android:orderInCategory="9"
-        android:title="@string/action_delete_post"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_nsfw_view_post_detail_fragment"
-        android:orderInCategory="10"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_block_user_view_post_detail_fragment"
-        android:orderInCategory="12"
-        android:title="@string/block_user"
-        app:showAsAction="never"
-        android:visible="true" />
-
-    <item
-        android:id="@+id/action_block_community_view_post_detail_fragment"
-        android:orderInCategory="13"
-        android:title="@string/block_community"
-        app:showAsAction="never" />
-
-    <item android:id="@+id/action_moderation_content" android:orderInCategory="14"
-        android:title="@string/moderation" app:showAsAction="never" />
-
-    <item
-        android:id="@+id/action_report_view_post_detail_fragment"
-        android:orderInCategory="14"
-        android:title="@string/action_report"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_crosspost_view_post_detail_fragment"
-        android:orderInCategory="16"
-        android:title="@string/action_crosspost"
-        app:showAsAction="never"
-        android:visible="false" />
-
-    <item
-        android:id="@+id/action_add_to_post_filter_view_post_detail_fragment"
-        android:orderInCategory="17"
-        android:title="@string/action_add_to_post_filter"
+        android:title="@string/action_more_options"
         app:showAsAction="never"
         android:visible="false" />
 </menu>

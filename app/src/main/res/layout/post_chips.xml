@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <eu.toldi.infinityforlemmy.CustomTextView
+        android:id="@+id/post_type"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/font_family"
+        android:padding="4dp"
+        android:textSize="?attr/font_12"
+        app:lib_setRadius="6dp"
+        app:lib_setRoundedView="true"
+        app:lib_setShape="rectangle" />
+
+    <eu.toldi.infinityforlemmy.CustomTextView
+        android:id="@+id/post_nsfw"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/font_family"
+        android:padding="4dp"
+        android:text="@string/nsfw"
+        android:textSize="?attr/font_12"
+        app:lib_setRadius="6dp"
+        app:lib_setRoundedView="true"
+        app:lib_setShape="rectangle" />
+
+    <!-- Whether the post was deleted or removed. -->
+    <eu.toldi.infinityforlemmy.CustomTextView
+        android:id="@+id/post_state"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/font_family"
+        android:padding="4dp"
+        android:textSize="?attr/font_12"
+        app:lib_setRadius="6dp"
+        app:lib_setRoundedView="true"
+        app:lib_setShape="rectangle" />
+
+    <TextView
+        android:id="@+id/post_ratio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="4dp"
+        android:fontFamily="?attr/font_family"
+        android:gravity="center_vertical"
+        android:textSize="?attr/font_12" />
+
+    <ImageView
+        android:id="@+id/post_lock"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/post_locked"
+        android:src="@drawable/ic_outline_lock_24dp" />
+
+</merge>

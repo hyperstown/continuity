@@ -162,9 +162,6 @@
     <string name="sort_time_year">Năm</string>
     <string name="sort_time_all_time">Mọi thời điểm</string>
     <string name="no_activity_found_for_share">Không có ứng dụng nào có thể chia sẻ được</string>
-    <string name="archived_post_vote_unavailable">Bài đăng đang được lưu trữ. Không thể đánh giá</string>
-    <string name="archived_post_comment_unavailable">Bài đăng đang được lưu trữ. Không thể bình luận</string>
-    <string name="archived_post_reply_unavailable">Bài đăng đang được lưu trữ. Không thể trả lời</string>
     <string name="locked_post_comment_unavailable">Bài đăng đang bị khóa. Không thể bình luận</string>
     <string name="locked_post_reply_unavailable">Bài đăng đang bị khóa. Không thể trả lời</string>
     <string name="text">VĂN BẢN</string>
@@ -596,20 +593,8 @@
     <string name="local">Phổ biến</string>
     <string name="messages">Tin nhắn</string>
     <string name="message">Tin nhắn</string>
-    <string name="fetch_redgifs_video_failed">Lấy video Redgifs thất bại</string>
     <string name="fetching_video_info_please_wait">Đang lấy thông tin video. Vui lòng đợi.</string>
     <string name="error_fetching_imgur_media">Không thể tải hình ảnh</string>
-    <string name="downloading_reddit_video">Đang tải xuống bài video</string>
-    <string name="downloading_reddit_video_audio_track">Đang tải xuống bài âm thanh</string>
-    <string name="downloading_reddit_video_muxing">Đang pha trộn video và âm thanh</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Đang lưu video</string>
-    <string name="downloading_reddit_video_finished">Đã tải xuống</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Tải xuống thất bại: không thể truy cập thư mục bộ nhớ đệm</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Tải xuống thất bại: không thể tải xuống video</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Tải xuống thất bại: không thể lưu video vào thư mục bộ nhớ đệm</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Tải xuống thất bại: không thể lưu âm thanh vào thư mục bộ nhớ đệm</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Tải xuống thất bại: không thể pha trộn video và âm thanh</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Tải xuống thất bại: không thể lưu video vào thư mục công khai</string>
     <string name="wallpaper_set">Hình nền đã được đặt</string>
     <string name="error_set_wallpaper">Không thể đặt hình nền</string>
     <string name="set_to_home_screen">Đặt làm màn hình chính</string>
@@ -697,7 +682,6 @@
     <string name="downloading">Đang tải xuống</string>
     <string name="settings_miscellaneous_title">Khác</string>
     <string name="settings_credits_ufo_capturing_animation_title">Hoạt ảnh UFO đang bắt lấy</string>
-    <string name="select_video_quality">Chọn chất lượng video</string>
     <string name="settings_swipe_action_haptic_feedback_title">Phản hồi xúc giác</string>
     <string name="settings_hide_community_description_title">Ẩn mô tả subreddit</string>
     <string name="settings_disable_image_preview_title">Tắt xem trước hình ảnh trong chế độ tiết kiệm dữ liệu</string>
@@ -726,7 +710,6 @@
     <string name="settings_enable_search_history_title">Bật lịch sử tìm kiếm</string>
     <string name="settings_post_history_title">Lịch sử bài đăng</string>
     <string name="settings_mark_posts_as_read_title">Đánh dấu các bài đăng là đã đọc</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Đánh dấu các bài đăng là đã đọc sau khi vote</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Đánh dấu các bài đăng là đã đọc khi cuộn</string>
     <string name="settings_hide_read_posts_automatically_title">Tự động ẩn các bài đăng đã đọc</string>
     <string name="settings_sort_type_title">Loại sắp xếp</string>
@@ -813,9 +796,6 @@
     <string name="suicide_prevention_quote">Nếu bạn đang tìm một dấu hiệu để không tự tử, thì nó ở đây rồi.❤</string>
     <string name="do_not_show_this_again">Không hiện lại</string>
     <string name="continue_suicide_prevention_activity">Tiếp tục</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Lỗi khi lấy video v.redd.it: Không thể lấy URL chuyển hướng</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Lỗi khi lấy video v.redd.it: Không thể lấy bài đăng</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Lỗi khi lấy video v.redd.it: Không thể lấy ID bài đăng</string>
     <string name="always_on">Luôn bật</string>
     <string name="only_on_wifi">Chỉ khi có Wifi</string>
     <string name="never">Không bao giờ</string>
@@ -916,7 +896,6 @@
     <string name="title_contains_regex_hint">Tiêu đề: chứa biểu thức thường</string>
     <string name="contain_domains_hint">Chứa đường dẫn</string>
     <string name="anonymous_multireddit_no_community">Không có subreddit nào cho trình multireddit này!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Lỗi xử lý video v.redd.it: Không thể lấy đường dẫn video</string>
     <string name="contain_domain">Chứa đường dẫn</string>
     <string name="lock_screen_text">Chào!</string>
     <string name="app_lock_timeout_immediately">Ngay lập tức</string>
@@ -938,7 +917,6 @@
     <string name="action_contact_mods">Liên hệ Quản trị viên</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Lưu Phương tiện NSFW trong thư mục khác</string>
     <string name="settings_nsfw_download_location_title">Vị trí tải xuống nội dung NSFW</string>
-    <string name="fetch_streamable_video_failed">Lấy video Streamable thất bại</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Tên hiển thị</string>

@@ -138,7 +138,6 @@
     <string name="action_more_options">Lisää valintoja</string>
     <string name="settings_post_filter_title">Viestien suodatus</string>
     <string name="reply_message_failed">Viestiin vastaaminen ei onnistunut</string>
-    <string name="select_video_quality">Valitse videon laatu</string>
     <string name="unblock_community_failed">Yhteisön estämisen lopettaminen epäonnistui</string>
     <string name="action_sort">Lajittele</string>
     <string name="subscribers_number_detail">%1$,d tilaajaa</string>
@@ -494,7 +493,6 @@
     <string name="comments">Kommentit</string>
     <string name="unsubscribe">Lopeta tilaus</string>
     <string name="select_again">Valitse uudelleen</string>
-    <string name="downloading_reddit_video_finished">Ladattu</string>
     <string name="follow">Seuraa</string>
     <string name="elapsed_time_a_month_ago">1 kuukausi</string>
     <string name="text_hint">Teksti</string>
@@ -533,8 +531,6 @@
     <string name="error_processing_image">Virhe kuvaa käsiteltäessä</string>
     <string name="error_loading_rules">Virhe ladatessa sääntöjä.
 \nNapauta yrittääksesi uudelleen.</string>
-    <string name="archived_post_comment_unavailable">Arkistoitu viesti. Kommentointi ei saatavilla.</string>
-    <string name="archived_post_reply_unavailable">Arkistoitu viesti. Vastaus ei saatavilla.</string>
     <string name="locked_post_comment_unavailable">Lukittu viesti. Kommentointi ei saatavilla.</string>
     <string name="locked_post_reply_unavailable">Lukittu viesti. Vastaus ei saatavilla.</string>
     <string name="load_messages_failed">Virhe ladatessa viestejä.

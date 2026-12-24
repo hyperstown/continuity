@@ -1,55 +1,22 @@
 package eu.toldi.infinityforlemmy.post;
 
-import android.os.Handler;
+import java.util.Collections;
 
-import androidx.annotation.NonNull;
-
-import java.util.concurrent.Executor;
-
+import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher;
-import retrofit2.Call;
-import retrofit2.Callback;
-import retrofit2.Response;
 import retrofit2.Retrofit;
 
-public class FetchPost {
-    public static void fetchPost(Executor executor, Handler handler, Retrofit retrofit, String id, String accessToken,
-                                 PostEnricher postEnricher, FetchPostListener fetchPostListener) {
-        Call<String> postCall;
-        // Use LemmyAPI.postInfo() instead of RedditAPI.getPost()
-        postCall = retrofit.create(LemmyAPI.class).postInfo(Integer.parseInt(id), null, accessToken);
-
-        postCall.enqueue(new Callback<>() {
-            @Override
-            public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                if (response.isSuccessful()) {
-                    ParsePost.parsePost(executor, handler, postEnricher, response.body(), new ParsePost.ParsePostListener() {
-                        @Override
-                        public void onParsePostSuccess(Post post) {
-                            fetchPostListener.fetchPostSuccess(post);
-                        }
-
-                        @Override
-                        public void onParsePostFail() {
-                            fetchPostListener.fetchPostFailed();
-                        }
-                    });
-                } else {
-                    fetchPostListener.fetchPostFailed();
-                }
-            }
-
-            @Override
-            public void onFailure(@NonNull Call<String> call, @NonNull Throwable t) {
-                fetchPostListener.fetchPostFailed();
-            }
-        });
+/** Loads one post. For an account, the instance then counts it and its comments as read. */
+public final class FetchPost {
+    private FetchPost() {
     }
 
-    public interface FetchPostListener {
-        void fetchPostSuccess(Post post);
-
-        void fetchPostFailed();
+    public static void fetchPost(Retrofit retrofit, int id, String accessToken, PostEnricher enricher, ApiCall.Listener<Post> listener) {
+        ApiCall.start(retrofit.create(LemmyAPI.class).postInfo(id, null, accessToken), body -> {
+            Post post = ParsePost.readAnswer(body);
+            enricher.enrich(Collections.singletonList(post));
+            return post;
+        }, listener);
     }
 }

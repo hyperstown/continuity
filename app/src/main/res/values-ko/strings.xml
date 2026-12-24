@@ -175,9 +175,6 @@
     <string name="sort_time_year">"년"</string>
     <string name="sort_time_all_time">"전체"</string>
     <string name="no_activity_found_for_share">"공유를 할 수 있는 어플이 없습니다"</string>
-    <string name="archived_post_vote_unavailable">"보관된 글. 투표할 수 없습니다."</string>
-    <string name="archived_post_comment_unavailable">"보관된 글. 댓글을 달 수 없습니다."</string>
-    <string name="archived_post_reply_unavailable">"보관된 글. 답장할 수 없습니다."</string>
     <string name="locked_post_comment_unavailable">"잠긴 글. 댓글을 달 수 없습니다."</string>
     <string name="locked_post_reply_unavailable">"잠긴 글. 답장할 수 없습니다."</string>
     <string name="text">"텍스트"</string>

@@ -165,9 +165,6 @@
     <string name="sort_time_year">Jaar</string>
     <string name="sort_time_all_time">Beste aller tijden</string>
     <string name="no_activity_found_for_share">Er is geen app om dit mee te delen</string>
-    <string name="archived_post_vote_unavailable">Er kan niet worden gestemd omdat dit bericht is gearchiveerd.</string>
-    <string name="archived_post_comment_unavailable">Dit bericht is gearchiveerd.</string>
-    <string name="archived_post_reply_unavailable">Het antwoord is niet beschikbaar omdat dit bericht is gearchiveerd.</string>
     <string name="locked_post_comment_unavailable">Dit bericht is vergrendeld.</string>
     <string name="locked_post_reply_unavailable">Het antwoord is niet beschikbaar omdat dit bericht is vergrendeld.</string>
     <string name="text">TEKST</string>
@@ -600,21 +597,9 @@ not: "5 uren" -->
     <string name="local">Populair</string>
     <string name="messages">Berichten</string>
     <string name="message">Bericht</string>
-    <string name="fetch_redgifs_video_failed">Ophalen van Redgifs video is mislukt</string>
     <string name="fetching_video_info_please_wait">Ophalen van videoinfo. Even geduld aub.</string>
     <string name="error_fetching_imgur_media">Kan afbeeldingen niet laden</string>
-    <string name="downloading_reddit_video">Videotrack downloaden</string>
-    <string name="downloading_reddit_video_audio_track">Audiotrack downloaden</string>
-    <string name="downloading_reddit_video_muxing">Muxing Video en Audio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Video Opslaan</string>
-    <string name="downloading_reddit_video_finished">Gedownload</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Download mislukt: geen toegang tot de cachemap</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Download mislukt: kan video niet downloaden</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Download mislukt: kan video niet in cachemap opslaan</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Download mislukt: kan audio niet opslaan in cachemap</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Download mislukt: kan video en audio niet samenvoegen</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Downloaden mislukt: kan de video niet opslaan in de openbare map</string>
     <string name="wallpaper_set">Achtergrond set</string>
     <string name="error_set_wallpaper">Kan geen achtergrond instellen</string>
     <string name="set_to_home_screen">Als startscherm instellen</string>
@@ -706,7 +691,6 @@ not: "5 uren" -->
     <string name="downloading">Downloaden</string>
     <string name="settings_miscellaneous_title">Diversen</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO ontvoering animatie</string>
-    <string name="select_video_quality">Selecteer Videokwaliteit</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptische Feedback</string>
     <string name="settings_hide_community_description_title">Verberg Gemeenschap Omschrijving</string>
     <string name="settings_disable_image_preview_title">Schakel Afbeeldingsvoorbeeld uit in de Gegevensbesparingsmodus</string>
@@ -735,7 +719,6 @@ not: "5 uren" -->
     <string name="settings_enable_search_history_title">Zoekgeschiedenis Inschakelen</string>
     <string name="settings_post_history_title">Post Geschiedenis</string>
     <string name="settings_mark_posts_as_read_title">Markeer Posts als Gelezen</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Markeer Posts als Gelezen Na het Stemmen</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Markeer berichten als gelezen bij scroll</string>
     <string name="settings_hide_read_posts_automatically_title">Verberg Gelezen Posts Automatisch</string>
     <string name="settings_sort_type_title">Sorteertype</string>

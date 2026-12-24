@@ -171,9 +171,6 @@
     <string name="sort_time_year">Год</string>
     <string name="sort_time_all_time">За всё время</string>
     <string name="no_activity_found_for_share">Нет приложения, способного обработать действие «Поделиться»</string>
-    <string name="archived_post_vote_unavailable">Архивный пост. Голосование недоступно.</string>
-    <string name="archived_post_comment_unavailable">Архивный пост. Комментирование недоступно.</string>
-    <string name="archived_post_reply_unavailable">Архивный пост. Ответ невозможен.</string>
     <string name="locked_post_comment_unavailable">Заблокированный пост. Комментирование недоступно.</string>
     <string name="locked_post_reply_unavailable">Заблокированный пост. Ответ недоступен.</string>
     <string name="text">ТЕКСТ</string>
@@ -603,20 +600,8 @@
     <string name="local">Локальное</string>
     <string name="messages">Сообщения</string>
     <string name="message">Сообщение</string>
-    <string name="fetch_redgifs_video_failed">Невозможно получить видео Redgifs</string>
     <string name="fetching_video_info_please_wait">Получение информации о видео. Пожалуйста, подождите.</string>
     <string name="error_fetching_imgur_media">Невозможно загрузить изображения</string>
-    <string name="downloading_reddit_video">Загрузка видео</string>
-    <string name="downloading_reddit_video_audio_track">Загрузка аудио</string>
-    <string name="downloading_reddit_video_muxing">Микширование видео и аудио</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Сохранение видео</string>
-    <string name="downloading_reddit_video_finished">Загружено</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Ошибка загрузки: невозможно получить доступ к папке кэша</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Ошибка загрузки: невозможно загрузить видео</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Ошибка загрузки: невозможно сохранить видео в папку кэша</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Ошибка загрузки: невозможно сохранить аудио в папку кэша</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Ошибка загрузки: невозможно смикшировать видео и аудио</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Ошибка загрузки: невозможно сохранить видео в общую папку</string>
     <string name="wallpaper_set">Установить обои</string>
     <string name="error_set_wallpaper">Невозможно установить обои</string>
     <string name="set_to_home_screen">Закрепить на домашнем экране</string>
@@ -700,7 +685,6 @@
     <string name="downloading">Скачивание</string>
     <string name="settings_miscellaneous_title">Прочее</string>
     <string name="settings_credits_ufo_capturing_animation_title">Анимация захвата НЛО</string>
-    <string name="select_video_quality">Выбрать качество видео</string>
     <string name="settings_swipe_action_haptic_feedback_title">Тактильная отдача</string>
     <string name="settings_hide_community_description_title">Скрыть описание сообществ</string>
     <string name="settings_disable_image_preview_title">Отключить предпросмотр изображения в режиме экономии трафика</string>
@@ -729,7 +713,6 @@
     <string name="settings_enable_search_history_title">Включить историю поиска</string>
     <string name="settings_post_history_title">История постов</string>
     <string name="settings_mark_posts_as_read_title">Отметить посты как прочтённые</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Отмечать посты прочтёнными после голосования</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Отмечать посты прочтёнными при прокрутке</string>
     <string name="settings_hide_read_posts_automatically_title">Автоматически скрывать прочтённые посты</string>
     <string name="settings_sort_type_title">Тип сортировки</string>
@@ -815,9 +798,6 @@
     <string name="suicide_prevention_quote">Если вы ищете знак, чтобы не убивать себя, то вот он: ❤</string>
     <string name="do_not_show_this_again">Больше не показывать</string>
     <string name="continue_suicide_prevention_activity">Продолжить</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Ошибка при получении видео v.redd.it: невозможно получить URL-адрес перенаправления</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Ошибка при загрузке видео v.redd.it: невозможно получить пост</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Ошибка при загрузке видео v.redd.it: невозможно получить идентификатор поста</string>
     <string name="always_on">Всегда включено</string>
     <string name="only_on_wifi">Только через Wi-Fi</string>
     <string name="never">Никогда</string>
@@ -918,7 +898,6 @@
     <string name="title_contains_regex_hint">Название: содержит регулярное выражение</string>
     <string name="contain_domains_hint">Содержать домены</string>
     <string name="anonymous_multireddit_no_community">У этого мультисообщества нет сообщества!</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Ошибка извлечения видео v.redd.it: невозможно получить URL видео</string>
     <string name="contain_domain">Содержать этот домен</string>
     <string name="lock_screen_text">Эй, там!!!</string>
     <string name="app_lock_timeout_immediately">Немедленно</string>
@@ -940,7 +919,6 @@
     <string name="action_contact_mods">Связь с модераторами</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Сохранять NSFW-материалы отдельно</string>
     <string name="settings_nsfw_download_location_title">Папка для NSFW</string>
-    <string name="fetch_streamable_video_failed">Невозможно загрузить потоковое видео</string>
     <!-- EditProfileService Notification -->
     <!-- EditProfileActivity -->
     <string name="display_name_text">Отображаемое имя</string>
@@ -960,7 +938,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Опасно</string>
     <string name="settings_post_feed_max_resolution_warning_title">Чтобы показывать предпросмотр в более высоком разрешении, это значение можно увеличить, но приложение может неожиданно вылетать.</string>
     <string name="settings_post_feed_max_resolution_title">Максимальное разрешение предросмотра постов (ширина × высота)</string>
-    <string name="settings_reddit_video_default_resolution">Разрешение видео Reddit по умолчанию</string>
     <string name="select_a_ttf_font">Выберите TTF-файл шрифта</string>
     <string name="unable_to_get_font_file">Невозможно получить ваш шрифт</string>
     <string name="unable_to_load_font">Невозможно загрузить ваш шрифт</string>

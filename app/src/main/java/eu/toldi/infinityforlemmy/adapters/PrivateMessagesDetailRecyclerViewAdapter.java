@@ -93,7 +93,7 @@ public class PrivateMessagesDetailRecyclerViewAdapter extends ListAdapter<Privat
                         builder.linkColor(customThemeWrapper.getLinkColor());
                     }
                 }, commentColor, commentColor | 0xFF000000, Glide.with(viewPrivateMessagesActivity), null,
-                sharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+                SharedPreferencesUtils.showsPicturesAsLinks(viewPrivateMessagesActivity, sharedPreferences));
         mShowElapsedTime = sharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false);
         mTimeFormatPattern = sharedPreferences.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE);
         mSecondaryTextColor = customThemeWrapper.getSecondaryTextColor();

@@ -75,7 +75,7 @@ class SidebarFragment : Fragment(), ListPage {
             Glide.with(activity.application), { _, url ->
                 UrlMenuBottomSheetFragment.newInstance(url).show(childFragmentManager, null)
                 true
-            }, settings.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false))
+            }, SharedPreferencesUtils.showsPicturesAsLinks(requireContext(), settings))
         val paragraphs = MarkdownUtils.createTablesAdapter()
         views.description.layoutManager = LinearLayoutManagerBugFixed(activity)
         views.description.adapter = paragraphs

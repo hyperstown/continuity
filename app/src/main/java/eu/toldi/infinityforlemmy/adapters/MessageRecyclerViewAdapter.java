@@ -67,7 +67,7 @@ public class MessageRecyclerViewAdapter extends ListingAdapter<CommentInteractio
                 builder.linkColor(theme.getLinkColor());
             }
         }, textColor, textColor | 0xFF000000, Glide.with(activity), null,
-                preferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+                SharedPreferencesUtils.showsPicturesAsLinks(activity, preferences));
     }
 
     /** Shows whether the reply or mention is read. */

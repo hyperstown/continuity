@@ -61,14 +61,14 @@ def check_inbox(phone, fixture):
 def check_post_undo(phone, fixture):
     phone.element("Posts", tap=True)
     phone.element("Downvoted fixture post", tap=True)
-    phone.element("More options", tap=True)
+    phone.menu("More Options")
     with phone.patient_messages():
         phone.element("Hide Post", tap=True)
         phone.element("snackbar_action", tap=True)
         deadline = time.monotonic() + 10
         while fixture.hidden and time.monotonic() < deadline:
             time.sleep(0.1)
-    phone.element("More options", tap=True)
+    phone.menu("More Options")
     phone.element("Hide Post")
     visibility = [event for event in fixture.events if event[0] == "hide"]
     if visibility != [("hide", 22, True), ("hide", 22, False)] or fixture.hidden:

@@ -169,9 +169,6 @@
     <string name="sort_time_year">Ano</string>
     <string name="sort_time_all_time">Desde sempre</string>
     <string name="no_activity_found_for_share">Não há nenhuma aplicação que possa lidar com a ação de partilha</string>
-    <string name="archived_post_vote_unavailable">Publicação arquivada. Votos indisponíveis.</string>
-    <string name="archived_post_comment_unavailable">Publicação arquivada. Comentários indisponíveis.</string>
-    <string name="archived_post_reply_unavailable">Publicação arquivada. Respostas indisponíveis.</string>
     <string name="locked_post_comment_unavailable">Publicação bloqueada. Comentários indisponíveis.</string>
     <string name="locked_post_reply_unavailable">Publicação bloqueada. Respostas indisponíveis.</string>
     <string name="text">TEXTO</string>
@@ -589,20 +586,8 @@
     <string name="local">Local</string>
     <string name="messages">Mensagens</string>
     <string name="message">Mensagem</string>
-    <string name="fetch_redgifs_video_failed">Falha ao obter vídeo do Redgifs</string>
     <string name="fetching_video_info_please_wait">A obter informações do vídeo. Aguarde.</string>
     <string name="error_fetching_imgur_media">Impossível carregar imagens</string>
-    <string name="downloading_reddit_video">A transferir faixa de vídeo</string>
-    <string name="downloading_reddit_video_audio_track">A transferir faixa de aúdio</string>
-    <string name="downloading_reddit_video_muxing">A multiplexar Vídeo e Aúdio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">A guardar vídeo</string>
-    <string name="downloading_reddit_video_finished">Transferido</string>
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">A transferência falhou: não é possível aceder à diretoria cache</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">A transferência falhou: não é possível transferir o vídeo</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">A transferência falhou: não é possível guardar o vídeo na diretoria cache</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">A transferência falhou: não é possível guardar o aúdio na diretoria cache</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">A transferência falhou: não foi possível multiplexar o vídeo e o áudio</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">A transferência falhou: não foi possível guardar o vídeo na diretoria pública</string>
     <string name="wallpaper_set">Definir como imagem de fundo</string>
     <string name="error_set_wallpaper">Não foi possível definir a imagem de fundo</string>
     <string name="set_to_home_screen">Ecrã Principal</string>
@@ -686,7 +671,6 @@
     <string name="downloading">A transferir</string>
     <string name="settings_miscellaneous_title">Diversos</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animação UFO Capturing</string>
-    <string name="select_video_quality">Escolher Qualidade de Vídeo</string>
     <string name="settings_swipe_action_haptic_feedback_title">Feedback táctil</string>
     <string name="settings_hide_community_description_title">Esconder Descrição da Comunidade</string>
     <string name="settings_disable_image_preview_title">Desativar Pré-visualização de Imagens no Modo de Poupança de Dados</string>
@@ -713,7 +697,6 @@
     <string name="settings_enable_search_history_title">Ativar Histórico de Pesquisa</string>
     <string name="settings_post_history_title">Histórico de Pesquisa</string>
     <string name="settings_mark_posts_as_read_title">Marcar Publicação como Lida</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Marcar Publicação como Lida após Votar</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Marcar Publicações como Lidas ao Deslizar</string>
     <string name="settings_hide_read_posts_automatically_title">Esconder Publicações Lidas Automaticamente</string>
     <string name="settings_sort_type_title">Tipo de Ordenação</string>
@@ -800,9 +783,6 @@
     <string name="suicide_prevention_quote">Se está a procura de um sinal para não se suicidar, isto é o sinal.❤</string>
     <string name="do_not_show_this_again">Não mostrar novamente</string>
     <string name="continue_suicide_prevention_activity">Continuar</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Erro ao obter vídeo v.redd.it: Não é possível obter o url de redirecionamento</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post">Erro ao obter vídeo v.redd.it: Não é possível obter a publicação</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_post_id">Erro ao obter vídeo v.redd.it: Não é possível obter o id da publicação</string>
     <string name="always_on">Sempre ligado</string>
     <string name="only_on_wifi">Apenas em WiFi</string>
     <string name="never">Nunca</string>
@@ -958,7 +938,6 @@
     <string name="settings_custom_content_font_family_title">Família Tipográfica do Conteúdo Personalizada</string>
     <string name="settings_post_feed_max_resolution_warning_title">Aumente o valor para mostrar pré-visualizações com uma resolução mais elevada, mas a aplicação pode falhar inesperadamente.</string>
     <string name="settings_post_feed_max_resolution_title">Pré-visualização do Feed de Publicações Resolução Máxima (Largura * Altura)</string>
-    <string name="settings_reddit_video_default_resolution">Resolução Predefinida do Vídeo Lemmy</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Mais Fácil de Ver em Ecrã Inteiro</string>
     <string name="settings_hide_fab_in_post_feed">Ocultar FAB no Feed de Publicações</string>
     <string name="settings_comment_divider_type">Tipo de Divisor de Comentários</string>
@@ -976,7 +955,6 @@
     <string name="theme_item_tab_layout_with_collapsed_collapsing_toolbar_text_color">Cor do Texto do Separador na Barra de Ferramentas Recolhida</string>
     <string name="theme_item_tab_layout_with_collapsed_collapsing_toolbar_text_color_detail">Aplicado a: Cor do texto do separador (barra de ferramentas recolhida)</string>
     <string name="theme_item_tab_layout_with_collapsed_collapsing_toolbar_tab_indicator_detail">Aplicado a: Cor do Indicador de Separador do Separador (barra de ferramentas recolhida)</string>
-    <string name="fetch_streamable_video_failed">Falha na obtenção de vídeo Streamable</string>
     <string name="block_user_failed">Falha ao bloquear o utilizador</string>
     <string name="title_contains_strings_hint">Título: contém palavras-chave (key1,key2)</string>
     <string name="extra_small">Extra Pequeno</string>
@@ -1017,7 +995,6 @@
     <string name="theme_item_tab_layout_with_collapsed_collapsing_toolbar_tab_indicator">Cor do Indicador de Separador do Esquema do Separador na Barra de Ferramentas Recolhida</string>
     <string name="theme_item_no_preview_post_type_icon_tint_detail">Aplicado a: Ícone que indica o tipo de publicação quando não há pré-visualização disponível</string>
     <string name="theme_item_no_preview_post_type_background_color_detail">Aplicado a: Marcador de posição que indica o tipo de publicação quando não há pré-visualização disponível</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_video_url">Erro ao obter o vídeo v.redd.it: Não é possível obter o URL do vídeo</string>
     <string name="action_unblock_user">Desbloquear Utilizador</string>
     <string name="settings_show_statistics">Mostrar Estatísticas</string>
     <string name="active_users_number_detail">%1$,d Utilizadores Ativos</string>

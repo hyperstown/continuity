@@ -45,8 +45,12 @@ abstract class OptionsBottomSheetFragment : LandscapeExpandedRoundedBottomSheetD
      * @param closes whether choosing this closes the sheet
      */
     protected fun addOption(icon: Int, @StringRes title: Int, isCurrent: Boolean = false, closes: Boolean = true, onChosen: () -> Unit) {
+        addOption(icon, getString(title), isCurrent, closes, onChosen)
+    }
+
+    protected fun addOption(icon: Int, title: String, isCurrent: Boolean = false, closes: Boolean = true, onChosen: () -> Unit) {
         val row = ItemOptionBinding.inflate(LayoutInflater.from(list.context), list, true).root
-        row.setText(title)
+        row.text = title
         (activity as BaseActivity).typeface?.let(row::setTypeface)
         row.isSelected = isCurrent
         row.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0,

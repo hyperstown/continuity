@@ -331,7 +331,10 @@ public final class Utils {
         if (url == null || url.isEmpty()) {
             defaultIcon.into(view);
         } else {
-            Glide.with(view).load(url).apply(round).error(defaultIcon).into(view);
+            int size = view.getLayoutParams().width > LemmyImage.ICON ? LemmyImage.PREVIEW : LemmyImage.ICON;
+            String small = LemmyImage.thumbnail(url, size);
+            RequestBuilder<Drawable> original = Glide.with(view).load(url).apply(round).error(defaultIcon);
+            (small.equals(url) ? original : Glide.with(view).load(small).apply(round).error(original)).into(view);
         }
     }
 

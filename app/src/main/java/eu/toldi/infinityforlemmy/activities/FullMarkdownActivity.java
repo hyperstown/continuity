@@ -160,7 +160,7 @@ public class FullMarkdownActivity extends BaseActivity {
             }
         };
         Markwon markwon = MarkdownUtils.createTablesAdapterMarkwon(this, miscPlugin, Glide.with(getApplication()),
-                null, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+                null, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
 
         MarkwonAdapter markwonAdapter = MarkdownUtils.createTablesAdapter();
         markdownRecyclerView.setLayoutManager(new LinearLayoutManagerBugFixed(this));

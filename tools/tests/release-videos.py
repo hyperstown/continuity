@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check videos that play in the feed and on a post's page: their box has the shape of the video, a tap opens the video in full screen and
-plays it there, and a video with sound has a sound button. Uses sample videos from the Android emulator package."""
+plays it there, and a video with sound has a sound button. A video that cannot be loaded says so and can be tried again. Uses sample videos
+from the Android emulator package."""
 
 import os
 import re
@@ -9,16 +10,16 @@ import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from android_ui import check_parser, serve_fixture, tested_app
+from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19142
 SAMPLES = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk")) / "emulator/resources"
 # File, width and height as shown. The square one is listed first: it has the sound track.
 VIDEOS = {"square": ("default.mp4", 1080, 1080), "landscape": ("default360.mp4", 1280, 720), "portrait": ("default360.mp4", 720, 1280)}
-# The card layouts, and the id their video box ends with.
-LAYOUTS = {"card": ("0", "video_type_autoplay"), "card 2": ("3", "card_2_video_autoplay"),
-           "card 3": ("4", "card_3_video_type_autoplay")}
+LATE = "late"  # A video that is missing at first.
+# The layouts that play videos, as the app's settings name them.
+LAYOUTS = {"card": "0", "card 2": "3", "card 3": "4"}
 MAX_SHARE_OF_WINDOW_HEIGHT = 0.8
 FIRST_POST = 40  # The videos' posts are numbered from here, in the order of the feed.
 
@@ -46,8 +47,10 @@ class VideoHandler(Handler):
         uri = urlsplit(self.path)
         query = parse_qs(uri.query)
         name = uri.path.removeprefix("/media/").removesuffix(".mp4")
-        if name in VIDEOS and uri.path.startswith("/media/"):
-            data = (SAMPLES / VIDEOS[name][0]).read_bytes()
+        if name == LATE and self.server.is_late:
+            return self.send_json(404, {"error": "not_found"})
+        if name in {*VIDEOS, LATE} and uri.path.startswith("/media/"):
+            data = (SAMPLES / VIDEOS["landscape" if name == LATE else name][0]).read_bytes()
             if name == "portrait":
                 data = turned(data)
             first = re.match(r"bytes=(\d+)-", self.headers.get("Range", ""))
@@ -117,7 +120,7 @@ def tap(phone, view):
 
 def show_feed(phone, fixture, first, **preferences):
     fixture.order = [first] + [name for name in VIDEOS if name != first]
-    phone.set_preferences(video_autoplay="2", mute_autoplaying_videos=True, **preferences)
+    phone.set_preferences(**preferences)
     # Another check may have left a screen of the system, such as a chooser, on top of the app's.
     phone.start("MainActivity", "--activity-clear-task")
 
@@ -128,10 +131,13 @@ def check_box(phone, box, name, screen):
     return abs(box.height - expected) <= 3
 
 
-def check_full_screen(phone, player):
-    """Taps the playing video, then pauses the full-screen player to read how far it got."""
-    tap(phone, player)
+def open_full_screen(phone):
+    tap(phone, find(phone, "post_video_player"))
     phone.await_activity("ViewVideoActivity", timeout=10)
+
+
+def pause_full_screen(phone):
+    """Pauses the full-screen player after a while. Returns how far it got."""
     time.sleep(4)
     pause = [v for v in views(phone) if v.id == "exo_pause" and v.visible]
     if not pause:
@@ -147,42 +153,56 @@ def check_full_screen(phone, player):
     return f"{position} of {duration}"
 
 
+def check_layouts(phone, fixture, screen):
+    for layout, value in LAYOUTS.items():
+        # The first layout checks every shape, the others one.
+        for name in VIDEOS if layout == "card" else ["landscape"]:
+            show_feed(phone, fixture, name, default_post_layout=value)
+            box = find(phone, "post_video_frame", accept=lambda view: check_box(phone, view, name, screen))
+            print(f"{layout}: the {name} video's box is {box.width}x{box.height}", flush=True)
+            if name == "square":
+                find(phone, "corner_mute_button_autoplay_video", timeout=5)
+                print(f"{layout}: a video with sound has a sound button", flush=True)
+        open_full_screen(phone)
+        print(f"{layout}: a tap plays the video in full screen, {pause_full_screen(phone)}", flush=True)
+
+
+def open_post(phone, ident):
+    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(ident))
+
+
 def check_post(phone, fixture, screen):
     """A post's own page plays its video in the same kind of box."""
+    fixture.order = list(VIDEOS)
     for ident, name in enumerate(fixture.order, FIRST_POST):
-        phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(ident))
-        box = find(phone, "aspect_ratio_frame_layout_item_post_detail_video_autoplay",
-                   accept=lambda view: check_box(phone, view, name, screen))
+        open_post(phone, ident)
+        box = find(phone, "post_video_frame", accept=lambda view: check_box(phone, view, name, screen))
         print(f"post: the {name} video's box is {box.width}x{box.height}", flush=True)
-    played = check_full_screen(phone, find(phone, "player_view_item_post_detail_video_autoplay"))
-    print(f"post: a tap plays the video in full screen, {played}", flush=True)
+    open_full_screen(phone)
+    print(f"post: a tap plays the video in full screen, {pause_full_screen(phone)}", flush=True)
+
+
+def check_failure(phone, fixture, screen):
+    fixture.order = [LATE]
+    fixture.is_late = True
+    open_post(phone, FIRST_POST)
+    open_full_screen(phone)
+    phone.await_text("The video could not be loaded")
+    fixture.is_late = False
+    phone.element("Retry", tap=True)
+    print(f"A video that could not be loaded plays after \"Retry\", {pause_full_screen(phone)}", flush=True)
 
 
 def main():
-    parser = check_parser(__doc__)
-    parser.add_argument("--layout", action="append", choices=LAYOUTS, help="Check only this card layout. Can be repeated")
-    args = parser.parse_args()
+    args = add_only(check_parser(__doc__)).parse_args()
     with tested_app(args) as phone:
         # The device is disposable: skip the system's one-time questions and notices, which cover the feed.
         phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
         screen = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][1])
         with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
-            for layout in args.layout or LAYOUTS:
-                value, suffix = LAYOUTS[layout]
-                frame = "aspect_ratio_frame_layout_item_post_" + suffix
-                # The first layout checks every shape, the others one.
-                for name in VIDEOS if layout == "card" else ["landscape"]:
-                    show_feed(phone, fixture, name, default_post_layout=value)
-                    box = find(phone, frame, accept=lambda view: check_box(phone, view, name, screen))
-                    print(f"{layout}: the {name} video's box is {box.width}x{box.height}", flush=True)
-                    if name == "square":
-                        find(phone, "corner_mute_button_autoplay_video", timeout=5)
-                        print(f"{layout}: a video with sound has a sound button", flush=True)
-                played = check_full_screen(phone, find(phone, "player_view_item_post_" + suffix))
-                print(f"{layout}: a tap plays the video in full screen, {played}", flush=True)
-            if not args.layout:
-                check_post(phone, fixture, screen)
+            phone.set_preferences(video_autoplay="2", mute_autoplaying_videos=True)
+            run_steps(args, (phone, fixture, screen), check_layouts, check_post, check_failure)
 
 
 if __name__ == "__main__":

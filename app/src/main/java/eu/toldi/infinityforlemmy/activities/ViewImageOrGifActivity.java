@@ -60,7 +60,6 @@ import eu.toldi.infinityforlemmy.BuildConfig;
 import eu.toldi.infinityforlemmy.CustomFontReceiver;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
-import eu.toldi.infinityforlemmy.SaveMemoryCenterInisdeDownsampleStrategy;
 import eu.toldi.infinityforlemmy.SetAsWallpaperCallback;
 import eu.toldi.infinityforlemmy.WallpaperSetter;
 import eu.toldi.infinityforlemmy.asynctasks.SaveBitmapImageToFile;
@@ -256,8 +255,7 @@ public class ViewImageOrGifActivity extends AppCompatActivity implements SetAsWa
             }
         });
 
-        mImageView.setImageViewFactory(new GlideGifImageViewFactory(new SaveMemoryCenterInisdeDownsampleStrategy(
-                Integer.parseInt(mSharedPreferences.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, "5000000")))));
+        mImageView.setImageViewFactory(new GlideGifImageViewFactory(mSharedPreferences));
 
         mImageView.setImageLoaderCallback(new ImageLoader.Callback() {
             @Override

@@ -563,8 +563,8 @@ public class SubmitCrosspostActivity extends BaseActivity implements
             intent.putExtra(SubmitPostService.EXTRA_TITLE, titleEditText.getText().toString());
 
             intent.putExtra(SubmitPostService.EXTRA_BODY, generateCrossPostText(post));
-            if (post.getUrl() != null && !post.getUrl().equals("")) {
-                intent.putExtra(SubmitPostService.EXTRA_URL, post.getUrl());
+            if (!post.getLink().isEmpty()) {
+                intent.putExtra(SubmitPostService.EXTRA_URL, post.getLink());
             }
 
             intent.putExtra(SubmitPostService.EXTRA_KIND, APIUtils.KIND_CROSSPOST);

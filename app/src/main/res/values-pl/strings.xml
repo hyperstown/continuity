@@ -167,9 +167,6 @@
     <string name="sort_time_year">Rok</string>
     <string name="sort_time_all_time">Od początku</string>
     <string name="no_activity_found_for_share">Brak aplikacji zdolnej do udostępnienia</string>
-    <string name="archived_post_vote_unavailable">Post zarchiwizowany. Nie można dać upvote.</string>
-    <string name="archived_post_comment_unavailable">Post zarchiwizowany. Nie można skomentować.</string>
-    <string name="archived_post_reply_unavailable">Post zarchiwizowany. Nie można odpowiedzieć.</string>
     <string name="locked_post_comment_unavailable">Post zablokowany. Nie można skomentować.</string>
     <string name="locked_post_reply_unavailable">Post zablokowany. Nie można odpowiedzieć.</string>
     <string name="text">TEKST</string>
@@ -600,21 +597,9 @@
     <string name="local">Popularne</string>
     <string name="messages">Wiadomości</string>
     <string name="message">Wiadomość</string>
-    <string name="fetch_redgifs_video_failed">Nie udało się pobrać filmu z Redgifs</string>
     <string name="fetching_video_info_please_wait">Pobieranie informacji o filmie. Proszę czekać.</string>
     <string name="error_fetching_imgur_media">Nie można załadować obrazów</string>
-    <string name="downloading_reddit_video">Pobieranie ścieżki wideo</string>
-    <string name="downloading_reddit_video_audio_track">Pobieranie ścieżki audio</string>
-    <string name="downloading_reddit_video_muxing">Łączenie wideo i audio</string>
-    <string name="downloading_reddit_video_save_file_to_public_dir">Zapisywanie wideo</string>
-    <string name="downloading_reddit_video_finished">Pobrano</string>
     <!-- Fuzzy -->
-    <string name="downloading_reddit_video_failed_cannot_get_cache_directory">Pobieranie nie powiodło się: nie można uzyskać dostępu do katalogu pamięci podręcznej</string>
-    <string name="downloading_reddit_video_failed_cannot_download_video">Pobieranie nie powiodło się: nie można pobrać wideo</string>
-    <string name="downloading_reddit_video_failed_cannot_save_video">Pobieranie nie powiodło się: nie można zapisać filmu w katalogu pamięci podręcznej</string>
-    <string name="downloading_reddit_video_failed_cannot_save_audio">Pobieranie nie powiodło się: nie można zapisać dźwięku w katalogu pamięci podręcznej</string>
-    <string name="downloading_reddit_video_failed_cannot_mux">Pobieranie nie powiodło się: nie można połączyć audio i wideo</string>
-    <string name="downloading_reddit_video_failed_cannot_save_mux_video">Pobieranie nie powiodło się: nie można zapisać wideo w katalogu publicznym</string>
     <string name="wallpaper_set">Tapeta ustawiona</string>
     <string name="error_set_wallpaper">Nie można ustawić tapety</string>
     <string name="set_to_home_screen">Ustaw na ekranie głównym</string>
@@ -701,7 +686,6 @@
     <string name="downloading">Pobieranie</string>
     <string name="settings_miscellaneous_title">Róźne</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Capturing Animation</string>
-    <string name="select_video_quality">Wybierz jakość filmu</string>
     <string name="settings_swipe_action_haptic_feedback_title">Reakcja na dotyk</string>
     <string name="settings_hide_community_description_title">Ukryj opis subreddita</string>
     <string name="settings_disable_image_preview_title">Wyłącz podgląd obrazu w trybie oszczędzania danych</string>
@@ -730,7 +714,6 @@
     <string name="settings_enable_search_history_title">Włącz historię wyszukiwania</string>
     <string name="settings_post_history_title">Historia postów</string>
     <string name="settings_mark_posts_as_read_title">Oznacz posty jako przeczytane</string>
-    <string name="settings_mark_posts_as_read_after_voting_title">Zaznacz post jako przeczytany po dodaniu vota</string>
     <string name="settings_mark_posts_as_read_on_scroll_title">Oznacz posty jako przeczytane podczas przewijania</string>
     <string name="settings_hide_read_posts_automatically_title">Automatycznie ukrywaj przeczytane posty</string>
     <string name="settings_sort_type_title">Typ Sortu</string>
@@ -797,7 +780,6 @@
     <string name="restore_settings_failed_file_corrupted">Nie można wczytać ustawień. Plik może być uszkodzony.</string>
     <string name="do_not_show_this_again">Nie pokazuj ponownie</string>
     <string name="continue_suicide_prevention_activity">Kontynuuj</string>
-    <string name="error_fetching_v_redd_it_video_cannot_get_redirect_url">Błąd v.redd.it wideo: Nie można skopiować URL</string>
     <string name="always_on">Zawsze włączony</string>
     <string name="only_on_wifi">Tylko przez wi-fi</string>
     <string name="never">Nigdy</string>
@@ -893,7 +875,6 @@
     <string name="settings_custom_content_font_family_title">Własna czcionka zawartości</string>
     <string name="settings_show_author_avatar_title">Pokaż awatar autora</string>
     <string name="settings_miscellaneous_dangerous_group_title">Niebezpieczne</string>
-    <string name="settings_reddit_video_default_resolution">Domyślna rozdzielczość filmów</string>
     <string name="select_a_ttf_font">Wybierz plik czcionki ttf</string>
     <string name="unable_to_get_font_file">Nie udało się zdobyć Twojej czcionki</string>
     <string name="unable_to_load_font">Nie udało się załadować własnej czcionki</string>
@@ -951,7 +932,6 @@
     <string name="comment_count_detail">%1$,d komentarzy</string>
     <string name="apply_to">"Zastosuj do"</string>
     <string name="contain_domain">"Zawiera tą domenę"</string>
-    <string name="fetch_streamable_video_failed">"Błąd pobierania ze Streamable"</string>
     <string name="post_filter_name_hint">"Nazwa filtru posta"</string>
     <string name="settings_app_lock_timeout_title">"Limit czasu blokady aplikacji"</string>
     <string name="settings_click_to_show_media_in_gallery_layout">"Kliknij by pokazać media w układzie galerii"</string>

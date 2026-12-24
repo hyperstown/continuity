@@ -133,7 +133,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         }, (textView, url) -> {
             UrlMenuBottomSheetFragment.newInstance(url).show(getSupportFragmentManager(), null);
             return true;
-        }, mSharedPreferences.getBoolean(SharedPreferencesUtils.DISABLE_IMAGE_PREVIEW, false));
+        }, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
     }
 
     @Override

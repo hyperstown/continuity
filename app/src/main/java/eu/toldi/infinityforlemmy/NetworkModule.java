@@ -200,15 +200,6 @@ abstract class NetworkModule {
     }
 
     @Provides
-    @Named("vReddIt")
-    @Singleton
-    static Retrofit provideVReddItRetrofit(@Named("base") RetrofitHolder retrofit) {
-        return retrofit.getRetrofit().newBuilder()
-                .baseUrl("http://localhost/")
-                .build();
-    }
-
-    @Provides
     @Named("streamable")
     @Singleton
     static Retrofit provideStreamableRetrofit(@Named("base") RetrofitHolder retrofit) {

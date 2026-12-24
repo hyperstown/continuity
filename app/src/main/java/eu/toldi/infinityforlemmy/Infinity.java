@@ -7,6 +7,7 @@ import android.app.WallpaperManager;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.os.Build;
@@ -50,6 +51,8 @@ import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
 import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
+import eu.toldi.infinityforlemmy.network.VideoFrame;
+import eu.toldi.infinityforlemmy.network.VideoFrameLoader;
 import eu.toldi.infinityforlemmy.utils.MaterialYouUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -226,8 +229,9 @@ public class Infinity extends Application implements LifecycleObserver {
 
         registerReceiver(new WallpaperChangeReceiver(mSharedPreferences), new IntentFilter(Intent.ACTION_WALLPAPER_CHANGED));
 
-        OkHttpUrlLoader.Factory factory = new OkHttpUrlLoader.Factory((Call.Factory) glideOkHttpClient);
-        Glide.get(this).getRegistry().replace(GlideUrl.class, InputStream.class, factory);
+        Glide.get(this).getRegistry()
+                .replace(GlideUrl.class, InputStream.class, new OkHttpUrlLoader.Factory((Call.Factory) glideOkHttpClient))
+                .append(VideoFrame.class, Bitmap.class, new VideoFrameLoader.Factory(glideOkHttpClient));
     }
 
     @OnLifecycleEvent(Lifecycle.Event.ON_START)

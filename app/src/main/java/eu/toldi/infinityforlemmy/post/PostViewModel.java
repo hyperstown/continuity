@@ -2,6 +2,7 @@ package eu.toldi.infinityforlemmy.post;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.util.Predicate;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.Transformations;
@@ -20,6 +21,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import eu.toldi.infinityforlemmy.SortType;
+import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.postfilter.PostFilter;
 
 /** The posts of a list. They stay loaded when the screen turns. */
@@ -44,6 +46,8 @@ public final class PostViewModel extends ViewModel {
     private final MutableLiveData<Selection> selection;
     /** Posts that left the list after they were loaded, for example because the user hid them. */
     private final MutableLiveData<Set<Integer>> leftOut = new MutableLiveData<>(Collections.emptySet());
+    /** Those among them that do not come back before the list is loaded again, whatever happens to them. */
+    private final Set<Integer> gone = new HashSet<>();
     private final LiveData<PagingData<Post>> posts;
     private boolean leavesOutReadPosts;
     @Nullable
@@ -109,6 +113,9 @@ public final class PostViewModel extends ViewModel {
     }
 
     public void setLeftOut(int postId, boolean isLeftOut) {
+        if (gone.contains(postId)) {
+            return;
+        }
         Set<Integer> ids = new HashSet<>(leftOut.getValue());
         if (isLeftOut ? ids.add(postId) : ids.remove(postId)) {
             leftOut.setValue(ids);
@@ -118,16 +125,30 @@ public final class PostViewModel extends ViewModel {
     /** Leaves out the posts that are read by now, also in the pages that are loaded later. */
     public void leaveOutReadPosts() {
         leavesOutReadPosts = true;
+        if (loader != null) {
+            loader.leaveOutReadPosts();
+            leaveOut(Post::isRead);
+        }
+    }
+
+    /** Leaves out what comes from something that the user has just blocked. The instance leaves it out from now on. */
+    public void leaveOutBlocked(Block block) {
+        if (!block.fullName.equals(feed.name)) {
+            leaveOut(block::covers);
+        }
+    }
+
+    private void leaveOut(Predicate<Post> condition) {
         if (loader == null) {
             return;
         }
-        loader.leaveOutReadPosts();
-        Set<Integer> ids = new HashSet<>(leftOut.getValue());
         for (Post post : loader.getLoaded()) {
-            if (post.isRead()) {
-                ids.add(post.getId());
+            if (condition.test(post)) {
+                gone.add(post.getId());
             }
         }
+        Set<Integer> ids = new HashSet<>(leftOut.getValue());
+        ids.addAll(gone);
         leftOut.setValue(ids);
     }
 }

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Where a post is from. The icon and the button reach to the edges, which makes them easy to hit. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/post_header"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="40dp"
+    android:orientation="horizontal">
+
+    <ImageView
+        android:id="@+id/post_icon"
+        android:layout_width="56dp"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:scaleType="fitCenter" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/post_community"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="?attr/font_family"
+            android:maxLines="1"
+            android:textSize="?attr/font_default"
+            tools:text="Community\@example.org" />
+
+        <TextView
+            android:id="@+id/post_author"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="4dp"
+            android:ellipsize="end"
+            android:fontFamily="?attr/font_family"
+            android:maxLines="1"
+            android:textSize="?attr/font_default"
+            tools:text="Author\@example.org" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/post_time_in_header"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:fontFamily="?attr/font_family"
+        android:gravity="end"
+        android:maxWidth="160dp"
+        android:textSize="?attr/font_default"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/post_pin"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/post_pinned"
+        android:src="@drawable/ic_thumbtack_24dp"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/post_more"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_more_options"
+        android:scaleType="center"
+        android:src="@drawable/ic_more_vert_grey_24dp" />
+
+</LinearLayout>

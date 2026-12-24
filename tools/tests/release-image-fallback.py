@@ -64,13 +64,13 @@ class ImageHandler(Handler):
         return super().do_GET()
 
 
-def error_text(phone, view, timeout=20):
-    """Waits until the image in this kind of row has loaded or failed. Returns the text of its error, or None."""
+def error_text(phone, timeout=20):
+    """Waits until the post's image has loaded or failed. Returns the text of its error, or None."""
     deadline = time.monotonic() + timeout
     while True:
         shown = {node.get("resource-id").split("/")[-1]: node.get("text") for node in phone.nodes()}
-        error = shown.get(f"load_image_error_text_view_{view}")
-        if f"progress_bar_{view}" not in shown and (error or f"image_view_{view}" in shown):
+        error = shown.get("post_picture_error")
+        if "post_picture_progress" not in shown and (error or "post_picture" in shown):
             return error
         if time.monotonic() > deadline:
             raise AssertionError(f"The image neither loads nor fails: {shown}")
@@ -81,7 +81,7 @@ def open_feed(phone, fixture, image):
     fixture.image = image
     phone.start("MainActivity", "--activity-clear-task")
     phone.await_text(f"Image {image}")
-    return error_text(phone, "item_post_with_preview")
+    return error_text(phone)
 
 
 def require(condition, message):
@@ -106,14 +106,12 @@ def agree(phone, fixture, image, where, error, result):
 
 
 def check_question(phone, fixture):
-    row = "item_post_with_preview"
-    agree(phone, fixture, "feed", "The feed", open_feed(phone, fixture, "feed"), lambda: error_text(phone, row))
+    agree(phone, fixture, "feed", "The feed", open_feed(phone, fixture, "feed"), lambda: error_text(phone))
 
     fixture.image = "detail"
-    row = "item_post_detail_image_and_gif_autoplay"
     phone.start("ViewPostDetailActivity", "--ei", "EPI", str(POST))
     phone.await_text("Image detail")
-    agree(phone, fixture, "detail", "A post", error_text(phone, row), lambda: error_text(phone, row))
+    agree(phone, fixture, "detail", "A post", error_text(phone), lambda: error_text(phone))
 
     # An image in a text, without a description: its label has to lead to the image viewer.
     fixture.image, fixture.body = "inline", f"![]({proxied('inline')})"
@@ -144,7 +142,7 @@ def choose(phone, option):
 def check_setting(phone, fixture):
     choose(phone, "Never load them from another server")
     for attempt in ("at first", "after a tap"):
-        error = open_feed(phone, fixture, "never") if attempt == "at first" else error_text(phone, "item_post_with_preview")
+        error = open_feed(phone, fixture, "never") if attempt == "at first" else error_text(phone)
         require(error == ERROR, f"With the setting on never, the feed shows {error!r} {attempt}")
         phone.element(ERROR, tap=True)
         time.sleep(1)
