@@ -37,16 +37,19 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Function;
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import eu.toldi.infinityforlemmy.utils.MediaKind;
 import okhttp3.HttpUrl;
 
 /**
  * The parts of Lemmy's Markdown that commonmark lacks. Lemmy renders Markdown with markdown-it with raw HTML turned
- * off, markdown-it-container for {@code ::: spoiler} blocks and markdown-it-sup and -sub for {@code ^sup^} and
- * {@code ~sub~}. This class configures a commonmark parser to read the same text; {@link LemmyMarkdownPlugin} renders it.
+ * off, markdown-it-container for {@code ::: spoiler} blocks, markdown-it-sup and -sub for {@code ^sup^} and
+ * {@code ~sub~}, markdown-it-footnote for {@code [^1]} and {@code ^[note]}, and markdown-it-ruby for {@code {Ruby|text}}.
+ * This class configures a commonmark parser to read the same text; {@link LemmyMarkdownPlugin} renders it.
  */
 public final class LemmyMarkdown {
     /** Shown before a spoiler's title while its content is hidden. */
@@ -55,6 +58,7 @@ public final class LemmyMarkdown {
     // markdown-it-sup and -sub: the text between the markers can't contain whitespace. A run of two or more tildes is
     // strikethrough, so a single tilde opens a subscript only when no other tilde touches it.
     private static final Pattern SCRIPT = Pattern.compile("(?<!~)~(?!~)([^\\s~]+)~|\\^([^\\s^]+)\\^");
+    private static final Pattern RUBY = Pattern.compile("\\{([^{}|\\n]+)\\|([^{}\\n]+)\\}");
     // What Lemmy's website turns into links, unless it is a part of a word or an address: !tea@example.org, @ann@example.org
     private static final Pattern NAME = Pattern.compile(
             "(?<![\\p{L}\\p{N}_@!/.:%+-])(/[cmu]/|!|@)([\\p{L}\\p{N}._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})");
@@ -66,8 +70,8 @@ public final class LemmyMarkdown {
     }
 
     /**
-     * Teaches a commonmark parser Lemmy's spoilers, superscript and subscript, and the names of communities and people. Raw HTML
-     * shows as text.
+     * Teaches a commonmark parser Lemmy's spoilers, footnotes, ruby, superscript and subscript, and the names of communities and
+     * people. Raw HTML shows as text.
      */
     public static Parser.Builder configure(Parser.Builder builder) {
         // Every block type except HtmlBlock: Lemmy shows HTML as typed.
@@ -75,6 +79,7 @@ public final class LemmyMarkdown {
                 FencedCodeBlock.class, ThematicBreak.class, ListBlock.class, IndentedCodeBlock.class));
         return builder.enabledBlockTypes(blocks)
                 .customBlockParserFactory(new SpoilerBlockParser.Factory())
+                .customBlockParserFactory(new Footnotes.DefinitionFactory())
                 .postProcessor(new LemmyPostProcessor());
     }
 
@@ -127,7 +132,7 @@ public final class LemmyMarkdown {
             @Override
             public void visit(Image node) {
                 HttpUrl url = HttpUrl.parse(node.getDestination());
-                if (isEmoji(node) || url == null) {
+                if (isEmoji(node) || url == null || MediaKind.isSound(node.getDestination())) {
                     return;
                 }
                 PlainText description = new PlainText(false);
@@ -149,12 +154,26 @@ public final class LemmyMarkdown {
     private static class LemmyPostProcessor implements PostProcessor {
         @Override
         public Node process(Node document) {
-            process(document, false);
-            linkNames(document);
+            clean(document);
+            new Footnotes(document).moveToEnd(LemmyPostProcessor::insideUrl);
+            replaceAll(document, RUBY, true, (found, out) -> RubyNode.read(found.group(1), found.group(2)).forEach(out));
+            replaceAll(document, SCRIPT, true, (found, out) -> {
+                boolean superscript = found.group(2) != null;
+                ScriptNode script = new ScriptNode(superscript);
+                script.appendChild(new Text(superscript ? found.group(2) : found.group(1)));
+                out.accept(script);
+            });
+            replaceAll(document, NAME, false, (found, out) -> {
+                boolean isPerson = found.group(1).equals("@") || found.group(1).equals("/u/");
+                Link link = new Link((isPerson ? "/u/" : "/c/") + found.group(2), null);
+                link.appendChild(new Text(found.group()));
+                out.accept(link);
+            });
             return document;
         }
 
-        private void process(Node parent, boolean inScript) {
+        /** Leaves only one text where there are several side by side, so that what spans them is found. */
+        private static void clean(Node parent) {
             Node node = parent.getFirstChild();
             while (node != null) {
                 Node next = node.getNext();
@@ -166,7 +185,6 @@ public final class LemmyMarkdown {
                     node.unlink();
                     next = text;
                 } else if (node instanceof Text) {
-                    // Join text split around HTML or unmatched markers, so a script that spans them is found.
                     while (next instanceof Text || next instanceof HtmlInline) {
                         String literal = next instanceof Text ? ((Text) next).getLiteral() : ((HtmlInline) next).getLiteral();
                         ((Text) node).setLiteral(((Text) node).getLiteral() + literal);
@@ -174,45 +192,32 @@ public final class LemmyMarkdown {
                         next.unlink();
                         next = after;
                     }
-                    if (!inScript) {
-                        splitScripts((Text) node);
-                    }
                 } else {
-                    process(node, inScript || node instanceof ScriptNode);
+                    clean(node);
                 }
                 node = next;
             }
         }
 
-        private static void splitScripts(Text node) {
-            replace(node, SCRIPT, found -> {
-                boolean superscript = found.group(2) != null;
-                ScriptNode script = new ScriptNode(superscript);
-                script.appendChild(new Text(superscript ? found.group(2) : found.group(1)));
-                return script;
-            });
-        }
-
-        private static void linkNames(Node parent) {
+        /**
+         * Puts something else in the place of all that a pattern finds in the texts below a node.
+         *
+         * @param inLinks whether also to look into the texts of links and pictures
+         */
+        private static void replaceAll(Node parent, Pattern pattern, boolean inLinks, BiConsumer<Matcher, Consumer<Node>> replacement) {
             Node node = parent.getFirstChild();
             while (node != null) {
                 Node next = node.getNext();
                 if (node instanceof Text) {
-                    replace((Text) node, NAME, found -> {
-                        boolean isPerson = found.group(1).equals("@") || found.group(1).equals("/u/");
-                        Link link = new Link((isPerson ? "/u/" : "/c/") + found.group(2), null);
-                        link.appendChild(new Text(found.group()));
-                        return link;
-                    });
-                } else if (!(node instanceof Link) && !(node instanceof Image)) {
-                    linkNames(node);
+                    replace((Text) node, pattern, replacement);
+                } else if (inLinks || !(node instanceof Link) && !(node instanceof Image)) {
+                    replaceAll(node, pattern, inLinks, replacement);
                 }
                 node = next;
             }
         }
 
-        /** Puts something else in the place of all that a pattern finds in a text. */
-        private static void replace(Text node, Pattern pattern, Function<Matcher, Node> replacement) {
+        private static void replace(Text node, Pattern pattern, BiConsumer<Matcher, Consumer<Node>> replacement) {
             String literal = node.getLiteral();
             Matcher matcher = pattern.matcher(literal);
             int copied = 0;
@@ -226,7 +231,7 @@ public final class LemmyMarkdown {
                 if (matcher.start() > copied) {
                     node.insertBefore(new Text(literal.substring(copied, matcher.start())));
                 }
-                node.insertBefore(replacement.apply(matcher));
+                replacement.accept(matcher, node::insertBefore);
                 copied = from = matcher.end();
             }
             if (copied == 0) {

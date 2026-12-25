@@ -14,7 +14,8 @@ import me.saket.bettermovementmethod.BetterLinkMovementMethod;
 
 /**
  * Extension of {@link BetterLinkMovementMethod} that treats the title of a Lemmy spoiler as a button, not a link:
- * it isn't highlighted like a link, and a long press doesn't offer to open or copy it. It also finds the links in tables.
+ * it isn't highlighted like a link, and a long press doesn't offer to open or copy it, as with the number of a footnote.
+ * It also finds the links in tables.
  */
 public class SpoilerAwareMovementMethod extends BetterLinkMovementMethod {
     @Override
@@ -49,7 +50,7 @@ public class SpoilerAwareMovementMethod extends BetterLinkMovementMethod {
 
     @Override
     protected void dispatchUrlLongClick(TextView textView, ClickableSpan clickableSpan) {
-        if (clickableSpan instanceof LemmyMarkdownPlugin.SpoilerToggle) {
+        if (clickableSpan instanceof LemmyMarkdownPlugin.SpoilerToggle || clickableSpan instanceof LemmyMarkdownPlugin.FootnoteButton) {
             return;
         }
         super.dispatchUrlLongClick(textView, clickableSpan);

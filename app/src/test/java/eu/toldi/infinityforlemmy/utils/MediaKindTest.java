@@ -1,6 +1,8 @@
 package eu.toldi.infinityforlemmy.utils;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
@@ -34,5 +36,15 @@ public class MediaKindTest {
         assertKind(MediaKind.NONE, null, "https://a.test/?file=a.png");
         assertKind(MediaKind.NONE, null, "");
         assertKind(MediaKind.NONE, null, null);
+    }
+
+    @Test
+    public void soundsAreNoMediaForTheViewer() {
+        assertTrue(MediaKind.isSound("https://a.test/a/Bell.MP3?x=1"));
+        assertTrue(MediaKind.isSound("https://a.test/bell.ogg"));
+        assertKind(MediaKind.NONE, null, "https://a.test/bell.ogg");
+        assertFalse(MediaKind.isSound("https://a.test/film.mp4"));
+        assertFalse(MediaKind.isSound("https://a.test/ogg"));
+        assertFalse(MediaKind.isSound(null));
     }
 }

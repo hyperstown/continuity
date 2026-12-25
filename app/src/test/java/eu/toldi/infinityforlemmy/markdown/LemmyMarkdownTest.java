@@ -33,6 +33,10 @@ public class LemmyMarkdownTest {
                 out.append("Spoiler");
             } else if (node instanceof ScriptNode) {
                 out.append(((ScriptNode) node).isSuperscript() ? "Sup" : "Sub");
+            } else if (node instanceof FootnoteMention) {
+                out.append("Mention");
+            } else if (node instanceof RubyNode) {
+                out.append("Ruby");
             } else {
                 out.append(node.getClass().getSimpleName());
             }
@@ -129,6 +133,47 @@ public class LemmyMarkdownTest {
         assertEquals("Paragraph[Code(a^b^) Text( and)] FencedCodeBlock", tree("`a^b^` and\n\n```\nc~d~\n```"));
         assertEquals("Paragraph[Text(https://git.sr.ht/~sircmpwn/hare~x and www.example.com/~a~ and example.org/~b~)]",
                 tree("https://git.sr.ht/~sircmpwn/hare~x and www.example.com/~a~ and example.org/~b~"));
+    }
+
+    @Test
+    public void footnotesComeAtTheEnd() {
+        assertEquals("Paragraph[Text(Tea) Mention[Text([1])] Text( and milk) Mention[Text([2])] Text(.)] Paragraph[Text(More)] ThematicBreak"
+                        + " OrderedList[ListItem[Paragraph[Text(Black)]] ListItem[Paragraph[Text(Or none)]]]",
+                tree("Tea[^b] and milk[^1].\n\n[^1]: Or none\n[^b]: Black\n\nMore"));
+        assertEquals("Paragraph[Text(Example) Mention[Text([1])]] ThematicBreak OrderedList[ListItem[Paragraph[Text(Footnote)]]]",
+                tree("Example^[Footnote]"));
+    }
+
+    @Test
+    public void footnotesCanBeLong() {
+        assertEquals("Paragraph[Text(Tea) Mention[Text([1])]] Paragraph[Text(After)] ThematicBreak OrderedList[ListItem["
+                        + "Paragraph[Text(Black) SoftLineBreak Text(or green)] BulletList[ListItem[Paragraph[Text(warm)]]]]]",
+                tree("Tea[^1]\n\n[^1]: Black\nor green\n\n    - warm\n\nAfter"));
+        assertEquals("Paragraph[Text(Tea) Mention[Text([1])] Text( and)] ThematicBreak OrderedList[ListItem[Paragraph["
+                        + "Text(See ) Link(https://example.org)[Text(this)] Text( [now])]]]",
+                tree("Tea^[See [this](https://example.org) [now]] and"));
+    }
+
+    @Test
+    public void footnotesCanBeMentionedTwiceAndInFootnotes() {
+        assertEquals("Paragraph[Mention[Text([1])] Mention[Text([1:1])]] ThematicBreak"
+                        + " OrderedList[ListItem[Paragraph[Text(a) Mention[Text([2])]]] ListItem[Paragraph[Text(b)]]]",
+                tree("[^1][^1]\n\n[^1]: a[^2]\n[^2]: b\n[^3]: never mentioned"));
+    }
+
+    @Test
+    public void whatOnlyLooksLikeAFootnoteStays() {
+        assertEquals("Paragraph[Text(Tea[^1] ^[ and [^ 2])]", tree("Tea[^1] ^[ and [^ 2]"));
+        assertEquals("Paragraph[Code([^1])] ThematicBreak", tree("`[^1]`\n\n[^1]: a\n\n---"));
+        assertEquals("Paragraph[Text(x) Sup[Text(2)] Text( and [y])]", tree("x^2^ and [y]"));
+    }
+
+    @Test
+    public void rubyHasASmallTextAbove() {
+        assertEquals("Paragraph[Text(A ) Ruby[Text(Ruby(text))] Text(.)]", tree("A {Ruby|text}."));
+        assertEquals("Paragraph[Ruby[Text(漢(かん))] Ruby[Text(字(じ))]]", tree("{漢字|かん|じ}"));
+        assertEquals("Paragraph[Ruby[Text(漢字(a|b|c))]]", tree("{漢字|a|b|c}"));
+        assertEquals("Paragraph[Text({a} {|b} {c|})]", tree("{a} {|b} {c|}"));
     }
 
     @Test

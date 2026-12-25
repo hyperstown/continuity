@@ -20,17 +20,30 @@ import org.commonmark.node.Image
 import org.commonmark.node.Link
 import kotlin.math.roundToInt
 
-// Lemmy also plays videos that are written like pictures: ![A train](https://example.org/train.mp4)
+// Lemmy also plays videos and sounds that are written like pictures: ![A train](https://example.org/train.mp4)
 
 internal fun isVideo(address: String) = MediaKind.of(null, address) == MediaKind.VIDEO
 
-private fun signOf(address: String) = if (isVideo(address)) "🎞️ " else "🖼️ "
+private fun signOf(address: String) = if (isVideo(address)) "🎞️ " else if (MediaKind.isSound(address)) "🔊 " else "🖼️ "
 
-private fun nameOf(context: Context, address: String) =
-    context.getString(if (isVideo(address)) R.string.post_type_video else R.string.post_type_image)
+private fun nameOf(context: Context, address: String) = context.getString(
+    if (isVideo(address)) R.string.post_type_video else if (MediaKind.isSound(address)) R.string.sound else R.string.post_type_image)
+
+private fun writeLink(context: Context, visitor: MarkwonVisitor, image: Image) {
+    val address = image.destination
+    val start = visitor.length()
+    visitor.builder().append(signOf(address))
+    val signEnd = visitor.length()
+    visitor.visitChildren(image)
+    if (visitor.length() == signEnd) {
+        visitor.builder().append(nameOf(context, address))
+    }
+    CoreProps.LINK_DESTINATION.set(visitor.renderProps(), address)
+    visitor.setSpansForNodeOptional(Link::class.java, start)
+}
 
 /**
- * Shows the pictures in a text, and videos with their first picture. A tap opens them on the whole screen.
+ * Shows the pictures in a text, and videos with their first picture. A tap opens them on the whole screen. Sounds become links.
  *
  * @param maxHeight in pixels, 0 if they may be as high as they need
  */
@@ -38,6 +51,10 @@ internal class PicturesPlugin(private val context: Context, private val maxHeigh
     override fun configureVisitor(builder: MarkwonVisitor.Builder) {
         builder.on(Image::class.java) { visitor, image ->
             val address = image.destination
+            if (MediaKind.isSound(address)) {
+                writeLink(context, visitor, image)
+                return@on
+            }
             val start = visitor.length()
             // Can be read until the picture is there, and if there is none.
             visitor.visitChildren(image)
@@ -93,18 +110,9 @@ internal class PictureLinksPlugin(private val context: Context) : AbstractMarkwo
         builder.on(Image::class.java) { visitor, image ->
             if (LemmyMarkdown.isEmoji(image)) {
                 visitor.visitChildren(image)
-                return@on
+            } else {
+                writeLink(context, visitor, image)
             }
-            val address = image.destination
-            val start = visitor.length()
-            visitor.builder().append(signOf(address))
-            val signEnd = visitor.length()
-            visitor.visitChildren(image)
-            if (visitor.length() == signEnd) {
-                visitor.builder().append(nameOf(context, address))
-            }
-            CoreProps.LINK_DESTINATION.set(visitor.renderProps(), address)
-            visitor.setSpansForNodeOptional(Link::class.java, start)
         }
     }
 }

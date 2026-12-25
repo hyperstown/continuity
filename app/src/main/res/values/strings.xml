@@ -577,6 +577,7 @@
     <string name="share_picture">Share Picture</string>
     <string name="copy_picture">Copy Picture</string>
     <string name="mute">Mute</string>
+    <string name="sound">Sound</string>
     <string name="unmute">Unmute</string>
     <string name="copy_post_link">Copy Post Link</string>
     <string name="copy_image_link">Copy Image Link</string>

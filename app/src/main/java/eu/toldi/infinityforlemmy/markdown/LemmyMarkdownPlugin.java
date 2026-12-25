@@ -9,20 +9,26 @@ import android.text.TextPaint;
 import android.text.style.ClickableSpan;
 import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
+import android.text.style.URLSpan;
 import android.view.View;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
+
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import org.commonmark.node.Node;
 import org.commonmark.parser.Parser;
 
 import java.util.Arrays;
 
+import eu.toldi.infinityforlemmy.R;
 import io.noties.markwon.AbstractMarkwonPlugin;
 import io.noties.markwon.Markwon;
 import io.noties.markwon.MarkwonVisitor;
+import io.noties.markwon.core.MarkwonTheme;
 
 /**
  * Renders the Lemmy Markdown that {@link LemmyMarkdown} parses. A spoiler shows its title after a triangle and keeps
@@ -86,6 +92,17 @@ public class LemmyMarkdownPlugin extends AbstractMarkwonPlugin {
             int start = visitor.length();
             visitor.visitChildren(script);
             visitor.builder().setSpan(new ScriptSpan(script.isSuperscript()), start, visitor.length());
+        });
+        builder.on(RubyNode.class, (visitor, ruby) -> {
+            int start = visitor.length();
+            visitor.visitChildren(ruby);
+            visitor.builder().setSpan(new RubySpan(ruby.getBase(), ruby.getReading()), start, visitor.length());
+        });
+        builder.on(FootnoteMention.class, (visitor, mention) -> {
+            int start = visitor.length();
+            visitor.visitChildren(mention);
+            visitor.builder().setSpan(new ScriptSpan(true), start, visitor.length());
+            visitor.builder().setSpan(new FootnoteButton(this, visitor.configuration().theme(), mention.getEntry()), start, visitor.length());
         });
     }
 
@@ -178,6 +195,38 @@ public class LemmyMarkdownPlugin extends AbstractMarkwonPlugin {
         @Override
         public void updateDrawState(@NonNull TextPaint ds) {
             // Drawn like the text around it rather than as a link.
+        }
+    }
+
+    /** The number of a footnote. A tap shows what it says, which can be far away at the end of the text. */
+    static final class FootnoteButton extends URLSpan {
+        private final LemmyMarkdownPlugin plugin;
+        private final MarkwonTheme theme;
+        private final Node entry;
+
+        FootnoteButton(LemmyMarkdownPlugin plugin, MarkwonTheme theme, Node entry) {
+            super("#footnote");
+            this.plugin = plugin;
+            this.theme = theme;
+            this.entry = entry;
+        }
+
+        @Override
+        public void onClick(@NonNull View widget) {
+            if (plugin.markwon != null) {
+                AlertDialog dialog = new MaterialAlertDialogBuilder(widget.getContext(), R.style.MaterialAlertDialogTheme)
+                        // There is no view for the text without one.
+                        .setMessage(" ")
+                        .setPositiveButton(R.string.ok, null)
+                        .show();
+                TextView message = dialog.findViewById(android.R.id.message);
+                plugin.markwon.setParsedMarkdown(message, plugin.markwon.render(entry));
+            }
+        }
+
+        @Override
+        public void updateDrawState(@NonNull TextPaint ds) {
+            theme.applyLinkStyle(ds);
         }
     }
 
