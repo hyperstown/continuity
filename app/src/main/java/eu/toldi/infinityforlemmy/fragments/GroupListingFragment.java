@@ -19,19 +19,12 @@ import eu.toldi.infinityforlemmy.customviews.DeleteGroupDialog;
 import eu.toldi.infinityforlemmy.groups.CommunityGroup;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
-/** The current account's groups of communities, to open them or to pick one. */
+/** The current account's groups of communities, to open them or to pick one. Lemmy knows no groups. They are only on this device. */
 public class GroupListingFragment extends ThingListFragment<CommunityGroup> {
 
     @Override
     void inject(AppComponent component) {
         component.inject(this);
-    }
-
-    /** Lemmy knows no groups. They are only on this device. */
-    @Nullable
-    @Override
-    String getSyncedAccount() {
-        return null;
     }
 
     @Override

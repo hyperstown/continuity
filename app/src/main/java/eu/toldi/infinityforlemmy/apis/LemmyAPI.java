@@ -52,6 +52,10 @@ public interface LemmyAPI {
     @POST("api/v3/user/login")
     Call<String> userLogin(@Body AccountLoginDTO params);
 
+    /** The instances that this one knows, allows and blocks. */
+    @GET("api/v3/federated_instances")
+    Call<String> getFederatedInstances();
+
     @GET("api/v3/user")
     Call<String> userInfo(@Query("username") String username, @Query("auth") String access_token);
 

@@ -180,6 +180,7 @@ public class InstanceInfoActivity extends BaseActivity {
         applyMenuItemTheme(menu);
         menu.findItem(R.id.action_block_instance_info).setVisible(canBlock && !isBlocked);
         menu.findItem(R.id.action_unblock_instance_info).setVisible(canBlock && isBlocked);
+        menu.findItem(R.id.action_linked_instances_instance_info).setVisible(domain == null);
         return true;
     }
 
@@ -193,6 +194,12 @@ public class InstanceInfoActivity extends BaseActivity {
             return true;
         } else if (item.getItemId() == R.id.action_unblock_instance_info) {
             setBlocked(false);
+            return true;
+        } else if (item.getItemId() == R.id.action_linked_instances_instance_info) {
+            startActivity(new Intent(this, LinkedInstancesActivity.class));
+            return true;
+        } else if (item.getItemId() == R.id.action_open_website_instance_info) {
+            startActivity(LinkResolverActivity.browserIntent(this, domain == null ? mRetrofit.getBaseURL() : "https://" + domain));
             return true;
         }
         return super.onOptionsItemSelected(item);

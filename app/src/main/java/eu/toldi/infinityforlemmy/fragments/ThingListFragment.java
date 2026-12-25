@@ -43,8 +43,8 @@ import eu.toldi.infinityforlemmy.utils.Utils;
 import me.zhanghai.android.fastscroll.FastScrollerBuilder;
 
 /**
- * A list of things that this device stores, such as subscriptions or blocks, filtered by the search field of its screen.
- * Pulling it down brings it in line with the instance.
+ * A list of things such as subscriptions or blocks, mostly those that this device stores, filtered by the search field of its
+ * screen. Pulling it down brings it in line with the instance.
  */
 public abstract class ThingListFragment<T> extends Fragment {
     @Inject
@@ -66,21 +66,30 @@ public abstract class ThingListFragment<T> extends Fragment {
     FragmentListingBinding binding;
     private LinearLayoutManagerBugFixed layoutManager;
     @Nullable
-    private LoadingViewModel<Boolean> sync;
+    private LoadingViewModel<?> loader;
     private boolean isEmpty;
 
     abstract void inject(AppComponent component);
 
     abstract ThingListAdapter<T> createAdapter();
 
-    /** The stored things that match a search. */
+    /** The things that match a search. */
     abstract LiveData<List<T>> find(String query);
 
     abstract int getEmptyText();
 
     /** The account that has this list on its instance too; null for a list that is only on this device. */
     @Nullable
-    abstract String getSyncedAccount();
+    String getSyncedAccount() {
+        return null;
+    }
+
+    /** What asks the instance for this list; null for a list that is only on this device. */
+    @Nullable
+    LoadingViewModel<?> getLoader() {
+        String account = getSyncedAccount();
+        return account == null ? null : accountSync.forScreen(activity, account);
+    }
 
     @Override
     public void onAttach(@NonNull Context context) {
@@ -100,9 +109,12 @@ public abstract class ThingListFragment<T> extends Fragment {
         }
 
         RecyclerView list = binding.recyclerViewListingFragment;
+        // The round button of the screen must not lie over the last thing.
+        int room = activity instanceof RecyclerViewContentScrollingInterface ? (int) Utils.convertDpToPixel(72, activity) : 0;
+        list.setPadding(0, 0, 0, room);
         if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
             ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
-                list.setPadding(0, 0, 0, Utils.getInsets(insets, false, activity.isForcedImmersiveInterface()).bottom);
+                list.setPadding(0, 0, 0, room + Utils.getInsets(insets, false, activity.isForcedImmersiveInterface()).bottom);
                 return WindowInsetsCompat.CONSUMED;
             });
         }
@@ -129,41 +141,40 @@ public abstract class ThingListFragment<T> extends Fragment {
             isEmpty = things.isEmpty();
             showInfo();
         });
-        observeSync();
+        observeLoader();
         return binding.getRoot();
     }
 
-    private void observeSync() {
-        String account = getSyncedAccount();
-        binding.swipeRefreshLayoutListingFragment.setEnabled(account != null);
-        if (account == null) {
+    private void observeLoader() {
+        LoadingViewModel<?> loader = getLoader();
+        this.loader = loader;
+        binding.swipeRefreshLayoutListingFragment.setEnabled(loader != null);
+        if (loader == null) {
             return;
         }
-        LoadingViewModel<Boolean> screenSync = accountSync.forScreen(activity, account);
-        sync = screenSync;
-        binding.swipeRefreshLayoutListingFragment.setOnRefreshListener(screenSync::refresh);
-        screenSync.isLoading().observe(getViewLifecycleOwner(), isLoading -> {
+        binding.swipeRefreshLayoutListingFragment.setOnRefreshListener(loader::refresh);
+        loader.isLoading().observe(getViewLifecycleOwner(), isLoading -> {
             binding.swipeRefreshLayoutListingFragment.setRefreshing(isLoading);
             showInfo();
         });
-        screenSync.getFailure().observe(getViewLifecycleOwner(), failure -> {
+        loader.getFailure().observe(getViewLifecycleOwner(), failure -> {
             showInfo();
             // Only the list in front speaks, and only when it happens, not again after the screen was turned.
             if (failure != null && !isEmpty && isResumed()) {
                 Snackbar.make(binding.getRoot(), failure.describe(activity), Snackbar.LENGTH_LONG)
-                        .setAction(R.string.retry, view -> screenSync.refresh()).show();
+                        .setAction(R.string.retry, view -> loader.refresh()).show();
             }
         });
     }
 
     /** Says why there is nothing in the list. */
     private void showInfo() {
-        boolean isLoading = sync != null && Boolean.TRUE.equals(sync.isLoading().getValue());
-        LoadFailure failure = sync == null ? null : sync.getFailure().getValue();
+        boolean isLoading = loader != null && Boolean.TRUE.equals(loader.isLoading().getValue());
+        LoadFailure failure = loader == null ? null : loader.getFailure().getValue();
         binding.infoLinearLayoutListingFragment.setVisibility(isEmpty && !isLoading ? View.VISIBLE : View.GONE);
         binding.infoTextViewListingFragment.setText(failure == null ? getString(getEmptyText())
                 : failure.describe(activity) + "\n" + getString(R.string.refresh_list_failed));
-        binding.infoLinearLayoutListingFragment.setOnClickListener(failure == null ? null : view -> sync.refresh());
+        binding.infoLinearLayoutListingFragment.setOnClickListener(failure == null ? null : view -> loader.refresh());
         binding.infoLinearLayoutListingFragment.setClickable(failure != null);
     }
 

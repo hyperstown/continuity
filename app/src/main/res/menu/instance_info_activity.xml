@@ -12,4 +12,14 @@
         android:orderInCategory="7"
         android:title="@string/action_unblock_instance"
         />
+
+    <item
+        android:id="@+id/action_linked_instances_instance_info"
+        android:orderInCategory="8"
+        android:title="@string/linked_instances" />
+
+    <item
+        android:id="@+id/action_open_website_instance_info"
+        android:orderInCategory="9"
+        android:title="@string/open_in_browser" />
 </menu>

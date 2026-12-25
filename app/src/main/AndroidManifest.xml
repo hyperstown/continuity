@@ -43,6 +43,12 @@
             android:parentActivityName=".activities.MainActivity"
             android:theme="@style/AppTheme.Slidable" />
         <activity
+            android:name=".activities.LinkedInstancesActivity"
+            android:exported="false"
+            android:label="@string/linked_instances"
+            android:parentActivityName=".activities.InstanceInfoActivity"
+            android:theme="@style/AppTheme.Slidable" />
+        <activity
             android:name=".activities.BlockedThingListingActivity"
             android:label="@string/blocks"
             android:parentActivityName=".activities.MainActivity"

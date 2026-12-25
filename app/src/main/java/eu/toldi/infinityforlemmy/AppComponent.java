@@ -37,6 +37,7 @@ import eu.toldi.infinityforlemmy.activities.SubredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.GroupActivity;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
+import eu.toldi.infinityforlemmy.activities.LinkedInstancesActivity;
 import eu.toldi.infinityforlemmy.activities.LockScreenActivity;
 import eu.toldi.infinityforlemmy.activities.MarkdownActivity;
 import eu.toldi.infinityforlemmy.activities.MediaActivity;
@@ -60,6 +61,7 @@ import eu.toldi.infinityforlemmy.fragments.GroupListingFragment;
 import eu.toldi.infinityforlemmy.fragments.CommunityPickerFragment;
 import eu.toldi.infinityforlemmy.fragments.ConversationsFragment;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
+import eu.toldi.infinityforlemmy.fragments.InstanceListFragment;
 import eu.toldi.infinityforlemmy.fragments.PictureFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.fragments.PostPageFragment;
@@ -238,6 +240,10 @@ public interface AppComponent {
     void inject(BlockedThingListingActivity blockedThingListingActivity);
 
     void inject(BlockListFragment blockListFragment);
+
+    void inject(LinkedInstancesActivity linkedInstancesActivity);
+
+    void inject(InstanceListFragment instanceListFragment);
 
     void inject(ConversationsFragment conversationsFragment);
 

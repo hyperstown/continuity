@@ -1087,6 +1087,11 @@
     <string name="load_instance_failed">Could not load this instance.\nTap to retry.</string>
     <string name="block_instance_success">Instance blocked!</string>
     <string name="unblock_instance_success">Instance unblocked!</string>
+    <string name="block_instance_explanation">You will not see posts in its communities. People from there can still show up elsewhere.</string>
+    <string name="linked_instances">Linked Instances</string>
+    <string name="instances_linked">Linked</string>
+    <string name="instances_blocked">Blocked</string>
+    <string name="no_instances">No instances</string>
     <string name="settings_dont_hide_saved_read_posts_automatically">Don\'t hide saved read posts automatically</string>
     <string name="settings_dont_hide_your_own_read_posts_automatically">Don\'t hide your own read posts automatically</string>
     <string name="deleted_by_creator">deleted by creator</string>
