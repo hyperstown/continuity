@@ -5,7 +5,6 @@
     <string name="comment_activity_label_is_replying">Antworten</string>
     <!-- Ja wür ich auch sagen -->
     <string name="community_selection_activity_label">Wähle eine Community</string>
-    <string name="search_community_activity_label">Communities</string>
     <string name="edit_post_activity_label">Beitrag bearbeiten</string>
     <string name="edit_comment_activity_label">Kommentar bearbeiten</string>
     <string name="view_message_activity_label">Posteingang</string>
@@ -657,7 +656,6 @@
     <string name="customize_post_filter_activity_label">Beitragsfilter anpassen</string>
     <string name="filtered_posts_activity_subtitle">Gefilterte Beiträge</string>
     <string name="post_filter_preference_activity_label">Beitragsfilter</string>
-    <string name="search_users_result_activity_label">Benutzer</string>
     <string name="multireddit_selection_activity_label">Wähle eine Multicommunity</string>
     <string name="action_read_all_messages">Alle Nachrichten als gelesen markieren</string>
     <string name="search_only_communities_hint">Subreddits durchsuchen</string>

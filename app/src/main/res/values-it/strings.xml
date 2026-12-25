@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Invia commento</string>
     <string name="comment_activity_label_is_replying">Rispondi</string>
     <string name="community_selection_activity_label">Seleziona un subreddit</string>
-    <string name="search_community_activity_label">Subreddit</string>
     <string name="edit_post_activity_label">Modifica post</string>
     <string name="edit_comment_activity_label">Modifica commento</string>
     <string name="view_message_activity_label">Posta</string>
@@ -615,7 +614,6 @@
     <string name="customize_post_filter_activity_label">Personalizza il filtro post</string>
     <string name="filtered_posts_activity_subtitle">Post filtrati</string>
     <string name="post_filter_preference_activity_label">Filtro post</string>
-    <string name="search_users_result_activity_label">Utenti</string>
     <string name="multireddit_selection_activity_label">Seleziona un Multireddit</string>
     <string name="action_read_all_messages">Leggi tutti i messaggi</string>
     <string name="search_only_communities_hint">Cerca subreddit</string>

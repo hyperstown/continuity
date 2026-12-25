@@ -62,7 +62,7 @@ class ComposerHandler(Handler):
 def select_author(phone, port):
     phone.element("author", tap=True)
     name = f"second@127.0.0.1:{port}"
-    phone.element(name, tap=True, resource_id=phone.app + ":id/username_text_view_item_account")
+    phone.element(name, tap=True, resource_id=phone.app + ":id/name_text_view_item_thing")
     phone.element(name, resource_id=phone.app + ":id/author_name")
 
 

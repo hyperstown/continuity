@@ -304,7 +304,7 @@ def check_other_account(phone, fixture):
     phone.await_text("Tea comment 1")
     phone.element("action_comment_view_post_detail_fragment", tap=True)
     phone.element(f"second@{fixture.host}", tap=True, resource_id=f"{phone.app}:id/author_name")
-    phone.element(f"tester@{fixture.host}", tap=True, resource_id=f"{phone.app}:id/username_text_view_item_account")
+    phone.element(f"tester@{fixture.host}", tap=True, resource_id=f"{phone.app}:id/name_text_view_item_thing")
     phone.element(f"tester@{fixture.host}", resource_id=f"{phone.app}:id/author_name")
     write(phone, "text", "By the other one")
     fixture.asked.clear()

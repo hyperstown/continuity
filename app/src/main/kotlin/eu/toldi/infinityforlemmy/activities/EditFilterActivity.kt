@@ -62,14 +62,14 @@ class EditFilterActivity : BaseActivity() {
     private val pickExcludedCommunities = picker(CommunityPickerActivity.EXTRA_COMMUNITIES) {
         binding.excludedCommunities.content = it.joinToString(",")
     }
-    private val pickExcludedPeople = picker(SearchActivity.RETURN_EXTRA_SELECTED_USERNAMES) {
+    private val pickExcludedPeople = picker(SearchActivity.RESULT_NAMES) {
         binding.excludedPeople.content = FilterList.add(binding.excludedPeople.content, it.joinToString(","))
     }
     private val pickCommunities = picker(CommunityPickerActivity.EXTRA_COMMUNITIES) { names ->
         places = places.filter { it.kind != FilterPlace.Kind.COMMUNITY }
         add(names.map { FilterPlace(FilterPlace.Kind.COMMUNITY, it) })
     }
-    private val pickPeople = picker(SearchActivity.RETURN_EXTRA_SELECTED_USERNAMES) { names ->
+    private val pickPeople = picker(SearchActivity.RESULT_NAMES) { names ->
         add(names.map { FilterPlace(FilterPlace.Kind.PERSON, it) })
     }
     private val pickGroup = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -162,8 +162,7 @@ class EditFilterActivity : BaseActivity() {
         })
     }
 
-    private fun searchPeople() = Intent(this, SearchActivity::class.java)
-        .putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true).putExtra(SearchActivity.EXTRA_IS_MULTI_SELECTION, true)
+    private fun searchPeople() = SearchActivity.pick(this, SearchActivity.Pick.PEOPLE)
 
     private fun proposeName() = executor.execute {
         val dao = database.filterDao()

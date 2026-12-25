@@ -24,7 +24,7 @@ import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.activities.SearchSubredditsResultActivity;
+import eu.toldi.infinityforlemmy.activities.SearchPickerActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.adapters.SubredditListingRecyclerViewAdapter;
@@ -45,8 +45,6 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
     public static final String EXTRA_LISTING = "EL";
     /** How to sort the communities of a listing at first, as one of {@link SortType.Type#value}. */
     public static final String EXTRA_LISTING_SORT = "ELS";
-    /** Whether a tap hands the community to {@link SearchSubredditsResultActivity} instead of opening it. */
-    public static final String EXTRA_IS_GETTING_SUBREDDIT_INFO = "EIGSI";
     public static final String EXTRA_IS_MULTI_SELECTION = "EIMS";
 
     @Inject
@@ -105,8 +103,8 @@ public class SubredditListingFragment extends ListingFragment<SubredditData> {
                 new SubredditListingRecyclerViewAdapter.Callback() {
                     @Override
                     public void onSelected(SubredditData community) {
-                        if (getArguments().getBoolean(EXTRA_IS_GETTING_SUBREDDIT_INFO)) {
-                            ((SearchSubredditsResultActivity) activity).getSelectedSubreddit(community);
+                        if (activity instanceof SearchPickerActivity) {
+                            ((SearchPickerActivity) activity).pick(community);
                         } else {
                             activity.startActivity(ViewSubredditDetailActivity.intent(activity, community.getFullName()));
                         }

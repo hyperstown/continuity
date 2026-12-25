@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Reactie plaatsen</string>
     <string name="comment_activity_label_is_replying">Antwoord</string>
     <string name="community_selection_activity_label">Kies een gemeenschap</string>
-    <string name="search_community_activity_label">Gemeenschappen</string>
     <string name="edit_post_activity_label">Bericht aanpassen</string>
     <string name="edit_comment_activity_label">Reactie aanpassen</string>
     <string name="view_message_activity_label">Postvak IN</string>
@@ -632,7 +631,6 @@ not: "5 uren" -->
     <string name="customize_post_filter_activity_label">Berichtenfilter aanpassen</string>
     <string name="filtered_posts_activity_subtitle">Gefilterde Posts</string>
     <string name="post_filter_preference_activity_label">Post Filter</string>
-    <string name="search_users_result_activity_label">Gebruikers</string>
     <string name="multireddit_selection_activity_label">Selecteer een Multireddit</string>
     <string name="action_read_all_messages">Lees Alle Berichten</string>
     <string name="search_only_communities_hint">Zoek gemeenschappen</string>

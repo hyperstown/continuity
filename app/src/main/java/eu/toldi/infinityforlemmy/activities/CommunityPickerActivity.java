@@ -99,9 +99,7 @@ public class CommunityPickerActivity extends ThingListActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_find_others_community_picker_activity) {
-            startActivityForResult(new Intent(this, SearchActivity.class)
-                    .putExtra(SearchActivity.EXTRA_SEARCH_ONLY_SUBREDDITS, true)
-                    .putExtra(SearchActivity.EXTRA_IS_MULTI_SELECTION, true), SEARCH_REQUEST_CODE);
+            startActivityForResult(SearchActivity.pick(this, SearchActivity.Pick.COMMUNITIES), SEARCH_REQUEST_CODE);
             return true;
         } else if (item.getItemId() == R.id.action_save_community_picker_activity) {
             setResult(RESULT_OK, new Intent().putStringArrayListExtra(EXTRA_COMMUNITIES, new ArrayList<>(copyPicked())));
@@ -115,7 +113,7 @@ public class CommunityPickerActivity extends ThingListActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == SEARCH_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
-            pick(data.getStringArrayListExtra(SearchActivity.RETURN_EXTRA_SELECTED_SUBREDDIT_NAMES));
+            pick(data.getStringArrayListExtra(SearchActivity.RESULT_NAMES));
         }
     }
 }

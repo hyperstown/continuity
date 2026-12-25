@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Gửi bình luận</string>
     <string name="comment_activity_label_is_replying">Trả lời</string>
     <string name="community_selection_activity_label">Chọn một Subreddit</string>
-    <string name="search_community_activity_label">Các Subreddit</string>
     <string name="edit_post_activity_label">Sửa bài đăng</string>
     <string name="edit_comment_activity_label">Sửa bình luận</string>
     <string name="view_message_activity_label">Hộp thư</string>
@@ -624,7 +623,6 @@
     <string name="customize_post_filter_activity_label">Tuỳ chỉnh bộ lọc bài đăng</string>
     <string name="filtered_posts_activity_subtitle">Bài đăng được lọc</string>
     <string name="post_filter_preference_activity_label">Bộ lọc bài đăng</string>
-    <string name="search_users_result_activity_label">Người dùng</string>
     <string name="multireddit_selection_activity_label">Chọn một multireddit</string>
     <string name="action_read_all_messages">Đọc tất cả tin nhắn</string>
     <string name="search_only_communities_hint">Tìm kiếm subreddit</string>

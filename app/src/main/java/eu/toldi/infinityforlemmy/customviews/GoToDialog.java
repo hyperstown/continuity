@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Handler;
 import android.view.inputmethod.EditorInfo;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -19,6 +20,7 @@ import eu.toldi.infinityforlemmy.adapters.SubredditAutocompleteRecyclerViewAdapt
 import eu.toldi.infinityforlemmy.composer.NameSearch;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.DialogGoToThingEditTextBinding;
+import eu.toldi.infinityforlemmy.utils.TypedName;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 /** The dialogs that open a community or a user by name. */
@@ -72,16 +74,18 @@ public final class GoToDialog {
         return dialog;
     }
 
-    /** Takes name, name@host, !name@host, @name@host, c/name and u/name; an address opens as a link. */
+    /** Takes everything that {@link TypedName} knows; an address opens as a link. */
     private static void open(BaseActivity activity, DialogGoToThingEditTextBinding binding, Opener opener) {
         String text = binding.textInputEditTextGoToThingEditText.getText().toString().trim();
         if (text.contains("://")) {
             activity.startActivity(new Intent(activity, LinkResolverActivity.class).setData(Uri.parse(text)));
             return;
         }
-        String name = text.replaceFirst("^([!@]|/?[cu]/)", "");
-        if (!name.isEmpty()) {
-            opener.open(name);
+        TypedName name = TypedName.read(text);
+        if (name != null) {
+            opener.open(name.getFullName());
+        } else if (!text.isEmpty()) {
+            Toast.makeText(activity, R.string.not_a_name, Toast.LENGTH_SHORT).show();
         }
     }
 }

@@ -119,7 +119,7 @@ class CustomizeMainPageTabsFragment : CustomFontPreferenceFragmentCompat() {
             pickers[position].launch(when (tab.kind) {
                 HomeTabKind.COMMUNITY -> Intent(context, SubredditSelectionActivity::class.java)
                 HomeTabKind.GROUP -> Intent(context, GroupSelectionActivity::class.java)
-                else -> Intent(context, SearchActivity::class.java).putExtra(SearchActivity.EXTRA_SEARCH_ONLY_USERS, true)
+                else -> SearchActivity.pick(context, SearchActivity.Pick.PERSON)
             })
         }
 
@@ -128,7 +128,7 @@ class CustomizeMainPageTabsFragment : CustomFontPreferenceFragmentCompat() {
                 HomeTabKind.COMMUNITY -> IntentCompat.getParcelableExtra(result,
                     SubredditSelectionActivity.EXTRA_RETURN_COMMUNITY_DATA, SubscribedSubredditData::class.java)?.qualified_name
                 HomeTabKind.GROUP -> result.getStringExtra(GroupSelectionActivity.EXTRA_RETURN_ID)
-                else -> result.getStringExtra(SearchActivity.EXTRA_RETURN_USER_HANDLE)
+                else -> result.getStringArrayListExtra(SearchActivity.RESULT_NAMES)?.firstOrNull()
             } ?: return
             update()
         }

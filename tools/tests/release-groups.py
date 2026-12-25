@@ -34,7 +34,7 @@ def open_group(phone, name):
 def search_for(phone, words, full_name):
     """Picks a community that the account does not follow."""
     phone.element("Search for other communities", tap=True)
-    phone.element("search_edit_text_search_activity", tap=True)
+    phone.element("query", tap=True)
     phone.adb("shell", "input", "text", words)
     phone.await_text(full_name)
     phone.element(full_name, tap=True)

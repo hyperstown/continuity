@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Wyślij komentarz</string>
     <string name="comment_activity_label_is_replying">Odpowiedz</string>
     <string name="community_selection_activity_label">Wybierz subreddit</string>
-    <string name="search_community_activity_label">Subreddity</string>
     <string name="edit_post_activity_label">Edytuj post</string>
     <string name="edit_comment_activity_label">Edytuj komentarz</string>
     <string name="view_message_activity_label">Skrzynka odbiorcza</string>
@@ -627,7 +626,6 @@
     <string name="customize_post_filter_activity_label">Dostosuj Filtr Posta</string>
     <string name="filtered_posts_activity_subtitle">Przefiltrowane posty</string>
     <string name="post_filter_preference_activity_label">Filtr postów</string>
-    <string name="search_users_result_activity_label">Użytkownicy</string>
     <string name="multireddit_selection_activity_label">Wybierz Multireddit</string>
     <string name="action_read_all_messages">Przeczytaj wszystkie wiadomości</string>
     <string name="search_only_communities_hint">Przeszukaj subreddity</string>

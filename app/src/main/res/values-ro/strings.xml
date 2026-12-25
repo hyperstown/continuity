@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Trimite Comentariu</string>
     <string name="comment_activity_label_is_replying">Răspunde</string>
     <string name="community_selection_activity_label">Alege un Subreddit</string>
-    <string name="search_community_activity_label">Subreddit-uri</string>
     <string name="edit_post_activity_label">Editare Postare</string>
     <string name="edit_comment_activity_label">Editare Comentariu</string>
     <string name="view_message_activity_label">Mesaje</string>
@@ -639,7 +638,6 @@
     <string name="customize_post_filter_activity_label">Personalizează Filtrul de Postări</string>
     <string name="filtered_posts_activity_subtitle">Posturi Filtrate</string>
     <string name="post_filter_preference_activity_label">Filtru de Postări</string>
-    <string name="search_users_result_activity_label">Utilizatori</string>
     <string name="multireddit_selection_activity_label">Selectează un Multireddit</string>
     <string name="action_read_all_messages">Citește Toate Mesajele</string>
     <string name="search_only_communities_hint">Caută subreddit-uri</string>

@@ -5,7 +5,6 @@
     <string name="comment_activity_label_is_replying">Répondre</string>
     <string name="community_selection_activity_label">Sélectionner une communauté</string>
     <!-- Everyone in france uses the english word for subreddits -->
-    <string name="search_community_activity_label">Communautés</string>
     <string name="edit_post_activity_label">Modifier la publication</string>
     <string name="edit_comment_activity_label">Modifier le commentaire</string>
     <string name="view_message_activity_label">Boîte de réception</string>
@@ -678,7 +677,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="customize_post_filter_activity_label">Personnaliser le filtre de publication</string>
     <string name="filtered_posts_activity_subtitle">Publications filtrées</string>
     <string name="post_filter_preference_activity_label">Filtre des publications</string>
-    <string name="search_users_result_activity_label">Utilisateurs</string>
     <string name="multireddit_selection_activity_label">Sélectionnez une multi-communauté</string>
     <string name="action_read_all_messages">Lire tous les messages</string>
     <string name="search_only_communities_hint">Chercher des communautés</string>

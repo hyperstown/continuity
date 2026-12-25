@@ -6,7 +6,7 @@ import java.util.List;
 import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.SortType;
-import eu.toldi.infinityforlemmy.activities.SearchUsersResultActivity;
+import eu.toldi.infinityforlemmy.activities.SearchPickerActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.adapters.ListingAdapter;
 import eu.toldi.infinityforlemmy.adapters.UserListingRecyclerViewAdapter;
@@ -19,8 +19,6 @@ import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 /** The people found by a search. */
 public class UserListingFragment extends ListingFragment<UserData> {
     public static final String EXTRA_QUERY = "EQ";
-    /** Whether a tap hands the person to {@link SearchUsersResultActivity} instead of opening the profile. */
-    public static final String EXTRA_IS_GETTING_USER_INFO = "EIGUI";
     public static final String EXTRA_IS_MULTI_SELECTION = "EIMS";
 
     private UserListingRecyclerViewAdapter adapter;
@@ -43,8 +41,8 @@ public class UserListingFragment extends ListingFragment<UserData> {
     @Override
     protected ListingAdapter<UserData, ?> createAdapter(Runnable retryLoadingMore) {
         adapter = new UserListingRecyclerViewAdapter(activity, theme, getArguments().getBoolean(EXTRA_IS_MULTI_SELECTION), user -> {
-            if (getArguments().getBoolean(EXTRA_IS_GETTING_USER_INFO)) {
-                ((SearchUsersResultActivity) activity).getSelectedUser(user.getName(), user.getIconUrl(), user.getFullName());
+            if (activity instanceof SearchPickerActivity) {
+                ((SearchPickerActivity) activity).pick(user);
             } else {
                 activity.startActivity(ViewUserDetailActivity.intent(activity, user.getFullName()));
             }

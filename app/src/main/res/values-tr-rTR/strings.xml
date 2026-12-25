@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Yorum Gönder</string>
     <string name="comment_activity_label_is_replying">Cevapla</string>
     <string name="community_selection_activity_label">Subreddit Seç</string>
-    <string name="search_community_activity_label">Subredditler</string>
     <string name="edit_post_activity_label">Gönderiyi Düzenle</string>
     <string name="edit_comment_activity_label">Yorumu Düzenle</string>
     <string name="view_message_activity_label">Gelen Kutusu</string>
@@ -636,7 +635,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="customize_post_filter_activity_label">Gönderi Filtresini Özelleştir</string>
     <string name="filtered_posts_activity_subtitle">Filtrelenen Gönderiler</string>
     <string name="post_filter_preference_activity_label">Gönderi Filtresi</string>
-    <string name="search_users_result_activity_label">Kullanıcılar</string>
     <string name="multireddit_selection_activity_label">Bir Multireddit Seç</string>
     <string name="action_read_all_messages">Tümünü Okundu Olarak İşaretle</string>
     <string name="search_only_communities_hint">Subredditleri ara</string>

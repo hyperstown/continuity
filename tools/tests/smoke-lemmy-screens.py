@@ -181,12 +181,12 @@ def main():
             screen(phone, args.shots, "post", "ComposePostActivity", "Language: Automatic")
             screen(phone, args.shots, "settings", "SettingsActivity", "Interface")
             phone.start("SearchActivity")
-            phone.element("search_edit_text_search_activity", tap=True)
+            phone.element("query", tap=True)
             phone.adb("shell", "input", "text", "gar")
             community_suggestion(phone)
             shot(phone, args.shots, "search-suggestions")
             # Clearing the text goes back to recent searches; the suggestions must not stay.
-            phone.element("clear_search_edit_view_search_activity", tap=True)
+            phone.element("clear_query", tap=True)
             deadline = time.monotonic() + 15
             while any("gardens" in text.lower() for text in phone.texts()):
                 if time.monotonic() > deadline:

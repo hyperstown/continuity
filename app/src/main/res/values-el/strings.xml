@@ -594,7 +594,6 @@
     <string name="customize_post_filter_activity_label">"Παραμετροποίηση Φίλτρου Ανάρτησης"</string>
     <string name="filtered_posts_activity_subtitle">"Φιλτραρισμένες Αναρτήσεις"</string>
     <string name="post_filter_preference_activity_label">"Φίλτρο Ανάρτησης"</string>
-    <string name="search_users_result_activity_label">"Χρήστες"</string>
     <string name="multireddit_selection_activity_label">Επέλεξε μια Πολυκοινότητα</string>
     <string name="action_read_all_messages">"Ανάγνωση Όλων των Μηνυμάτων"</string>
     <string name="search_only_users_hint">Αναζήτησε χρήστες</string>
@@ -824,7 +823,6 @@
     <string name="edited_time">"Επεξεργάστηκε στις %s"</string>
     <!-- Fuzzy -->
     <string name="community_selection_activity_label">Επέλεξε μια Κοινότητα</string>
-    <string name="search_community_activity_label">Κοινότητες</string>
     <string name="community_multiselection_activity_label">Επέλεξε Κοινότητες</string>
     <string name="comment_filter_preference_activity_label">Φίλτρο Σχολίου</string>
     <string name="action_add_to_home_screen">Προσθήκη στην Αρχική οθόνη</string>

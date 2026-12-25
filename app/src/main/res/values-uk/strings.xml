@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Надіслати коментар</string>
     <string name="comment_activity_label_is_replying">Відповісти</string>
     <string name="community_selection_activity_label">Виберіть спільноту</string>
-    <string name="search_community_activity_label">Спільноти</string>
     <string name="edit_post_activity_label">Змінити допис</string>
     <string name="edit_comment_activity_label">Змінити коментар</string>
     <string name="view_message_activity_label">Вхідні</string>
@@ -617,7 +616,6 @@
     <string name="customize_post_filter_activity_label">Налаштувати фільтр дописів</string>
     <string name="filtered_posts_activity_subtitle">Відфільтровані дописи</string>
     <string name="post_filter_preference_activity_label">Фільтр дописів</string>
-    <string name="search_users_result_activity_label">Користувачі</string>
     <string name="multireddit_selection_activity_label">Вибрати мультиспільноту</string>
     <string name="action_read_all_messages">Прочитати всі повідомлення</string>
     <string name="search_only_communities_hint">Пошук спільнот</string>

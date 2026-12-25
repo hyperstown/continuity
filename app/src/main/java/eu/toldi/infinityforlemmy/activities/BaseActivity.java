@@ -47,12 +47,14 @@ import androidx.core.util.Consumer;
 import androidx.core.view.MenuItemCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.CollapsingToolbarLayout;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.shape.RelativeCornerSize;
 import com.google.android.material.snackbar.Snackbar;
@@ -391,6 +393,11 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     public void applyEdgeToEdgeInsets(@NonNull View root, @Nullable View toolbar, boolean includeIME) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
             return;
+        }
+        if (toolbar == null && !isForcedImmersiveInterface()) {
+            // The status bar's icons lie on the screen's own background then.
+            WindowCompat.getInsetsController(getWindow(), root).setAppearanceLightStatusBars(
+                    MaterialColors.isColorLight(customThemeWrapper.getBackgroundColor()));
         }
         int left = root.getPaddingLeft();
         int top = root.getPaddingTop();

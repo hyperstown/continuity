@@ -9,16 +9,13 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
 import eu.toldi.infinityforlemmy.adapters.AcknowledgementRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.databinding.FragmentAcknowledgementBinding;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
@@ -30,8 +27,6 @@ import androidx.core.graphics.Insets;
  */
 public class AcknowledgementFragment extends Fragment {
 
-    @BindView(R.id.recycler_view_acknowledgement_fragment)
-    RecyclerView recyclerView;
     private SettingsActivity activity;
 
     public AcknowledgementFragment() {
@@ -41,9 +36,8 @@ public class AcknowledgementFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        View rootView = inflater.inflate(R.layout.fragment_acknowledgement, container, false);
-        ButterKnife.bind(this, rootView);
-
+        FragmentAcknowledgementBinding binding = FragmentAcknowledgementBinding.inflate(inflater, container, false);
+        View rootView = binding.getRoot();
         if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
             ViewCompat.setOnApplyWindowInsetsListener(rootView, new OnApplyWindowInsetsListener() {
                 @NonNull
@@ -69,24 +63,12 @@ public class AcknowledgementFragment extends Fragment {
         acknowledgements.add(new Acknowledgement("Dagger",
                 "A fast dependency injector for Java and Android.",
                 Uri.parse("https://github.com/google/dagger")));
-        acknowledgements.add(new Acknowledgement("Butter Knife",
-                "Field and method binding for Android views",
-                Uri.parse("https://github.com/JakeWharton/butterknife")));
         acknowledgements.add(new Acknowledgement("Markwon",
                 "A markdown library for Android",
                 Uri.parse("https://github.com/noties/Markwon")));
-        acknowledgements.add(new Acknowledgement("android-gif-drawable",
-                "Views and Drawable for animated GIFs in Android.",
-                Uri.parse("https://github.com/koral--/android-gif-drawable")));
-        acknowledgements.add(new Acknowledgement("SimpleSearchView",
-                "A simple SearchView for Android based on Material Design",
-                Uri.parse("https://github.com/Ferfalk/SimpleSearchView")));
         acknowledgements.add(new Acknowledgement("EventBus",
                 "A publish/subscribe event bus for Android and Java",
                 Uri.parse("https://github.com/greenrobot/EventBus")));
-        acknowledgements.add(new Acknowledgement("Customized and Expandable TextView",
-                "Simple library to change the Textview as rectangle, circle and square shapes",
-                Uri.parse("https://github.com/Rajagopalr3/CustomizedTextView")));
         acknowledgements.add(new Acknowledgement("Bridge",
                 "A library for avoiding TransactionTooLargeException during state saving and restoration",
                 Uri.parse("https://github.com/livefront/bridge")));
@@ -116,9 +98,34 @@ public class AcknowledgementFragment extends Fragment {
                 "Attempts to improve how clickable links are detected, highlighted and handled in TextView.",
                 Uri.parse("https://github.com/saket/Better-Link-Movement-Method")));
 
+        acknowledgements.add(new Acknowledgement("AndroidX and Material Components",
+                "The libraries of Android for user interfaces, databases, background work and more, by Google",
+                Uri.parse("https://github.com/androidx/androidx")));
+        acknowledgements.add(new Acknowledgement("OkHttp",
+                "An HTTP client for Android and Java by Square, Inc.",
+                Uri.parse("https://github.com/square/okhttp")));
+        acknowledgements.add(new Acknowledgement("Glide Transformations",
+                "Transformations of pictures for Glide, such as blurring",
+                Uri.parse("https://github.com/wasabeef/glide-transformations")));
+        acknowledgements.add(new Acknowledgement("Lottie",
+                "Shows animations that were made with Adobe After Effects",
+                Uri.parse("https://github.com/airbnb/lottie-android")));
+        acknowledgements.add(new Acknowledgement("Toro",
+                "Plays the videos in a list while it is scrolled",
+                Uri.parse("https://github.com/eneim/toro")));
+        acknowledgements.add(new Acknowledgement("Zip4j",
+                "A Java library for zip files, also for encrypted ones",
+                Uri.parse("https://github.com/srikanth-lingala/zip4j")));
+        acknowledgements.add(new Acknowledgement("Apache Commons IO",
+                "Helpers for reading and writing files",
+                Uri.parse("https://github.com/apache/commons-io")));
+        acknowledgements.add(new Acknowledgement("Crashy",
+                "Keeps a report when the app crashes, on the device only",
+                Uri.parse("https://github.com/FunkyMuse/Crashy")));
+
         AcknowledgementRecyclerViewAdapter adapter = new AcknowledgementRecyclerViewAdapter(activity, acknowledgements);
-        recyclerView.setLayoutManager(new LinearLayoutManagerBugFixed(activity));
-        recyclerView.setAdapter(adapter);
+        binding.recyclerViewAcknowledgementFragment.setLayoutManager(new LinearLayoutManagerBugFixed(activity));
+        binding.recyclerViewAcknowledgementFragment.setAdapter(adapter);
 
         rootView.setBackgroundColor(activity.customThemeWrapper.getBackgroundColor());
 

@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Komentiraj</string>
     <string name="comment_activity_label_is_replying">Odgovori</string>
     <string name="community_selection_activity_label">Odaberi podreddit</string>
-    <string name="search_community_activity_label">Podredditi</string>
     <string name="edit_post_activity_label">Uredi objavu</string>
     <string name="edit_comment_activity_label">Uredi komentar</string>
     <string name="view_message_activity_label">Inbox</string>
@@ -648,7 +647,6 @@
     <string name="customize_post_filter_activity_label">Uredi filter objava</string>
     <string name="filtered_posts_activity_subtitle">Filtrirane objave</string>
     <string name="post_filter_preference_activity_label">Filter objava</string>
-    <string name="search_users_result_activity_label">Korisnici</string>
     <string name="multireddit_selection_activity_label">Izaberi multireddit</string>
     <string name="action_read_all_messages">Procitaj sve poruke</string>
     <string name="search_only_communities_hint">Pretrazi subreddite</string>

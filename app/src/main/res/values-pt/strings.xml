@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Enviar Comentário</string>
     <string name="comment_activity_label_is_replying">Responder</string>
     <string name="community_selection_activity_label">Selecione uma Comunidade</string>
-    <string name="search_community_activity_label">Comunidades</string>
     <string name="edit_post_activity_label">Editar publicação</string>
     <string name="edit_comment_activity_label">Editar Comentário</string>
     <string name="view_message_activity_label">Caixa de Entrada</string>
@@ -610,7 +609,6 @@
     <string name="customize_post_filter_activity_label">Personalizar Filtro de Publicações</string>
     <string name="filtered_posts_activity_subtitle">Publicações Filtradas</string>
     <string name="post_filter_preference_activity_label">Filtro de Publicações</string>
-    <string name="search_users_result_activity_label">Utilizadores</string>
     <string name="multireddit_selection_activity_label">Escolher uma Multi-comunidade</string>
     <string name="action_read_all_messages">Ler Todas as Mensagens</string>
     <string name="search_only_communities_hint">Pesquisar comunidades</string>

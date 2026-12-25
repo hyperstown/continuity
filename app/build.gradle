@@ -190,13 +190,6 @@ dependencies {
     implementation "com.google.dagger:dagger:$daggerVersion"
     annotationProcessor "com.google.dagger:dagger-compiler:$daggerVersion"
 
-
-    // Binding
-    // NOTE: Deprecated in favor of viewbinding
-    def butterknifeVersion = "10.2.3"
-    implementation "com.jakewharton:butterknife:$butterknifeVersion"
-    annotationProcessor "com.jakewharton:butterknife-compiler:$butterknifeVersion"
-
     // Events
     def eventbusVersion = "3.3.1"
     implementation "org.greenrobot:eventbus:$eventbusVersion"
@@ -233,7 +226,6 @@ dependencies {
     annotationProcessor "com.github.bumptech.glide:compiler:$glideVersion"
     implementation "com.github.bumptech.glide:okhttp3-integration:$glideVersion"
     implementation 'jp.wasabeef:glide-transformations:4.3.0'
-    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.29'
     implementation 'com.davemorrissey.labs:subsampling-scale-image-view-androidx:3.10.0'
 
     // Markdown

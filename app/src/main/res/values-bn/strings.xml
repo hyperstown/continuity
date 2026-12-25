@@ -7,7 +7,6 @@
     <string name="edit_post_activity_label">পোস্ট সম্পাদনা করুন</string>
     <string name="edit_comment_activity_label">মন্তব্য সম্পাদনা করুন</string>
     <string name="view_message_activity_label">ইনবক্স</string>
-    <string name="search_community_activity_label">কম্যুনিটিসমূহ</string>
     <string name="settings_activity_label">পছন্দসমূহ</string>
     <string name="create_multi_reddit_activity_label">কম্যুনিটিগুচ্ছ বানান</string>
     <string name="community_multiselection_activity_label">কম্যুনিটিসমূহ বেছে নিন</string>

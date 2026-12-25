@@ -7,7 +7,6 @@
     <string name="comment_activity_label">Send Comment</string>
     <string name="comment_activity_label_is_replying">Reply</string>
     <string name="community_selection_activity_label">Select a Community</string>
-    <string name="search_community_activity_label">Communities</string>
     <string name="edit_post_activity_label">Edit Post</string>
     <string name="edit_comment_activity_label">Edit Comment</string>
     <string name="view_message_activity_label">Inbox</string>
@@ -24,7 +23,6 @@
     <string name="customize_post_filter_activity_label">Customize Post Filter</string>
     <string name="filtered_posts_activity_subtitle">Filtered Posts</string>
     <string name="post_filter_preference_activity_label">Post Filters</string>
-    <string name="search_users_result_activity_label">Users</string>
     <string name="multireddit_selection_activity_label">Select a Multicommunity</string>
     <string name="comment_filter_preference_activity_label">Comment Filters</string>
     <string name="customize_comment_filter_activity_label">Customize Comment Filter</string>
@@ -241,6 +239,8 @@
     <string name="post_unsaved_success">Post unsaved</string>
     <string name="post_unsaved_failed">Unable to unsave post</string>
     <string name="undo">Undo</string>
+    <string name="recent_searches">Recent searches</string>
+    <string name="delete_all_recent_searches">Delete all recent searches</string>
     <string name="all_recent_searches_deleted">All recent searches deleted</string>
     <string name="recent_search_deleted">Recent search deleted</string>
     <string name="post_hide_success">Post hidden</string>
@@ -857,6 +857,10 @@
     <string name="this_post_contains_sensitive_content">This post contains sensitive content.</string>
     <string name="go_to_community">Go to Community</string>
     <string name="go_to_user">Go to User</string>
+    <!-- %1$s is a name such as tea or tea@example.org -->
+    <string name="go_to_named_community">Go to community “%1$s”</string>
+    <string name="go_to_named_user">Go to user “%1$s”</string>
+    <string name="not_a_name">This is not a name</string>
     <string name="go_to_thing_hint">Name</string>
     <string name="go_to_top">Go To Top</string>
     <string name="random">Random</string>
@@ -1367,7 +1371,6 @@
     <string name="deselect_community">Deselect</string>
     <string name="content_description_create_post_filter">Create post filter</string>
     <string name="content_description_delete_texts">Delete texts</string>
-    <string name="content_description_handle_link">Handle link</string>
     <string name="content_description_next_result">Go to next result</string>
     <string name="content_description_post_filter_add_subreddit">Add a community to post filter</string>
     <string name="content_description_post_filter_add_user">Add a user to post filter</string>

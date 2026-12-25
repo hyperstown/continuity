@@ -6,23 +6,14 @@ import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.text.Editable;
-import android.util.Log;
-import android.view.InflateException;
 import android.view.MenuItem;
-import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.AppCompatAutoCompleteTextView;
-import androidx.appcompat.widget.Toolbar;
-import androidx.coordinatorlayout.widget.CoordinatorLayout;
 
-import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
 import org.json.JSONException;
@@ -35,8 +26,6 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Named;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
@@ -48,6 +37,7 @@ import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.databinding.ActivityLoginBinding;
 import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
 import eu.toldi.infinityforlemmy.lemmyverse.FetchInstancesListener;
 import eu.toldi.infinityforlemmy.lemmyverse.LemmyInstance;
@@ -74,43 +64,7 @@ public class LoginActivity extends BaseActivity {
     public static final String EXTRA_INPUT_USERNAME = "INPUT_USERNAME";
     public static final String EXTRA_INPUT_INSTANCE = "INPUT_INSTANCE";
 
-    @BindView(R.id.coordinator_layout_login_activity)
-    CoordinatorLayout coordinatorLayout;
-    @BindView(R.id.appbar_layout_login_activity)
-    AppBarLayout appBarLayout;
-    @BindView(R.id.toolbar_login_activity)
-    Toolbar toolbar;
-    @BindView(R.id.two_fa_infO_text_view_login_activity)
-    TextView twoFAInfoTextView;
-
-    @BindView(R.id.instance_url_input)
-    AppCompatAutoCompleteTextView instance_input;
-    @BindView(R.id.username_input)
-    TextInputEditText username_input;
-    @BindView(R.id.user_password_input)
-    TextInputEditText password_input;
-    @BindView(R.id.user_2fa_token_input)
-    TextInputEditText token_2fa_input;
-
-    @BindView(R.id.user_login_button)
-    Button loginButton;
-
-    @BindView(R.id.login_progress)
-    ProgressBar progressBar;
-    @BindView(R.id.login_title)
-    TextView titleTextView;
-    @BindView(R.id.instance_layout)
-    TextInputLayout instanceLayout;
-    @BindView(R.id.username_layout)
-    TextInputLayout usernameLayout;
-    @BindView(R.id.password_layout)
-    TextInputLayout passwordLayout;
-    @BindView(R.id.token_layout)
-    TextInputLayout tokenLayout;
-    @BindView(R.id.register_on_instance)
-    Button registerButton;
-    @BindView(R.id.forgot_password)
-    Button forgotPasswordButton;
+    private ActivityLoginBinding binding;
 
     /** Large general-purpose instances, offered before the full list from Lemmyverse loads. */
     private static final String[] POPULAR_INSTANCES = {
@@ -146,33 +100,24 @@ public class LoginActivity extends BaseActivity {
 
         super.onCreate(savedInstanceState);
 
-        try {
-            setContentView(R.layout.activity_login);
-        } catch (InflateException ie) {
-            Log.e("LoginActivity", "Failed to inflate LoginActivity: " + ie.getMessage());
-            Toast.makeText(LoginActivity.this, R.string.no_system_webview_error, Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        ButterKnife.bind(this);
-
+        binding = ActivityLoginBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         applyCustomTheme();
 
         if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-            ViewCompat.setOnApplyWindowInsetsListener(coordinatorLayout, new OnApplyWindowInsetsListener() {
+            ViewCompat.setOnApplyWindowInsetsListener(binding.coordinatorLayoutLoginActivity, new OnApplyWindowInsetsListener() {
                 @NonNull
                 @Override
                 public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
                     Insets allInsets = Utils.getInsets(insets, true, isForcedImmersiveInterface());
 
-                    setMargins(toolbar,
+                    setMargins(binding.toolbarLoginActivity,
                             allInsets.left,
                             allInsets.top,
                             allInsets.right,
                             BaseActivity.IGNORE_MARGIN);
 
-                    findViewById(R.id.nested_scroll_view_login_activity).setPadding(
+                    binding.nestedScrollViewLoginActivity.setPadding(
                             allInsets.left,
                             0,
                             allInsets.right,
@@ -186,7 +131,7 @@ public class LoginActivity extends BaseActivity {
 
         enableSwipeRightToGoBack();
 
-        setSupportActionBar(toolbar);
+        setSupportActionBar(binding.toolbarLoginActivity);
 
         getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
@@ -195,15 +140,15 @@ public class LoginActivity extends BaseActivity {
         String username_intent = intent.getStringExtra(EXTRA_INPUT_USERNAME);
         String instance_intent = intent.getStringExtra(EXTRA_INPUT_INSTANCE);
         if (username_intent != null) {
-            username_input.setText(username_intent);
+            binding.usernameInput.setText(username_intent);
         }
         if (instance_intent != null) {
-            instance_input.setText(instance_intent);
+            binding.instanceUrlInput.setText(instance_intent);
         }
 
         showInstances(java.util.Collections.emptyList());
-        instance_input.setOnClickListener(view -> showInstanceListIfEmpty());
-        instance_input.setOnFocusChangeListener((view, hasFocus) -> {
+        binding.instanceUrlInput.setOnClickListener(view -> showInstanceListIfEmpty());
+        binding.instanceUrlInput.setOnFocusChangeListener((view, hasFocus) -> {
             if (hasFocus) showInstanceListIfEmpty();
         });
         LemmyVerseFetchInstances.INSTANCE.fetchInstances(mLemmyVerseRetrofit, new FetchInstancesListener() {
@@ -219,16 +164,16 @@ public class LoginActivity extends BaseActivity {
         });
 
 
-        loginButton.setOnClickListener(view -> login());
-        registerButton.setOnClickListener(v -> {
+        binding.userLoginButton.setOnClickListener(view -> login());
+        binding.registerOnInstance.setOnClickListener(v -> {
             String origin = instanceOrigin();
             if (origin != null) SignupDialog.forInstance(origin).show(getSupportFragmentManager(), "registration");
         });
-        forgotPasswordButton.setOnClickListener(v -> askForEmail(false));
+        binding.forgotPassword.setOnClickListener(v -> askForEmail(false));
         getSupportFragmentManager().setFragmentResultListener("registration", this, (key, result) -> {
             String origin = result.getString("origin");
-            instance_input.setText(origin);
-            username_input.setText(result.getString("username"));
+            binding.instanceUrlInput.setText(origin);
+            binding.usernameInput.setText(result.getString("username"));
             String token = result.getString("jwt");
             if (token != null) {
                 setLoginInProgress(true);
@@ -244,13 +189,13 @@ public class LoginActivity extends BaseActivity {
     private void showInstances(List<String> more) {
         java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>(java.util.Arrays.asList(POPULAR_INSTANCES));
         names.addAll(more);
-        instance_input.setAdapter(new CustomArrayAdapter(this, android.R.layout.simple_dropdown_item_1line,
+        binding.instanceUrlInput.setAdapter(new CustomArrayAdapter(this, android.R.layout.simple_dropdown_item_1line,
                 new ArrayList<>(names), mCustomThemeWrapper));
     }
 
     private void showInstanceListIfEmpty() {
-        if (instance_input.getText().length() == 0 && !isFinishing()) {
-            instance_input.showDropDown();
+        if (binding.instanceUrlInput.getText().length() == 0 && !isFinishing()) {
+            binding.instanceUrlInput.showDropDown();
         }
     }
 
@@ -259,16 +204,18 @@ public class LoginActivity extends BaseActivity {
 
         String instance = instanceOrigin();
         if (instance == null) return;
-        String username = username_input.getText().toString().trim();
-        String twoFactorCode = token_2fa_input.getText().toString().trim();
-        AccountLoginDTO credentials = new AccountLoginDTO(username, password_input.getText().toString(),
+        String username = binding.usernameInput.getText().toString().trim();
+        String twoFactorCode = binding.user2faTokenInput.getText().toString().trim();
+        AccountLoginDTO credentials = new AccountLoginDTO(username, binding.userPasswordInput.getText().toString(),
                 twoFactorCode.isEmpty() ? null : twoFactorCode);
         setLoginInProgress(true);
         LemmyAPI api = mRetrofit.forAccount(instance, null).create(LemmyAPI.class);
         api.userLogin(credentials).enqueue(new Callback<String>() {
             @Override
             public void onResponse(@NonNull Call<String> call, @NonNull Response<String> response) {
-                if (!response.isSuccessful()) {
+                if (isLeft()) {
+                    return;
+                } else if (!response.isSuccessful()) {
                     showLoginError(response.errorBody());
                     return;
                 }
@@ -285,19 +232,21 @@ public class LoginActivity extends BaseActivity {
 
             @Override
             public void onFailure(@NonNull Call<String> call, @NonNull Throwable failure) {
-                setLoginInProgress(false);
-                Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
+                if (!isLeft()) {
+                    setLoginInProgress(false);
+                    Toast.makeText(LoginActivity.this, R.string.cannot_fetch_user_info, Toast.LENGTH_SHORT).show();
+                }
             }
         });
     }
 
     private String instanceOrigin() {
-        String text = instance_input.getText().toString();
+        String text = binding.instanceUrlInput.getText().toString();
         String instance = LemmyUtils.instanceUrl(text);
         if (instance == null) {
-            instance_input.setError(getString(text.trim().isEmpty()
+            binding.instanceUrlInput.setError(getString(text.trim().isEmpty()
                     ? R.string.instance_cannot_be_empty : R.string.invalid_instance_address));
-            instance_input.requestFocus();
+            binding.instanceUrlInput.requestFocus();
         }
         return instance;
     }
@@ -310,6 +259,9 @@ public class LoginActivity extends BaseActivity {
         FetchSiteInfo.fetchSiteInfo(mRetrofit, instance, token, new ApiCall.Listener<>() {
             @Override
             public void onSuccess(SiteInfo siteInfo) {
+                if (isLeft()) {
+                    return;
+                }
                 MyUserInfo user = siteInfo.getUser();
                 if (user == null) {
                     onFailure(new LoadFailure(200, null));
@@ -336,11 +288,18 @@ public class LoginActivity extends BaseActivity {
 
             @Override
             public void onFailure(LoadFailure failure) {
-                setLoginInProgress(false);
-                Toast.makeText(LoginActivity.this, getString(R.string.cannot_fetch_user_info) + "\n"
-                        + failure.describe(LoginActivity.this), Toast.LENGTH_LONG).show();
+                if (!isLeft()) {
+                    setLoginInProgress(false);
+                    Toast.makeText(LoginActivity.this, getString(R.string.cannot_fetch_user_info) + "\n"
+                            + failure.describe(LoginActivity.this), Toast.LENGTH_LONG).show();
+                }
             }
         });
+    }
+
+    /** Whether the user has changed their mind. An account must not become the current one after that. */
+    private boolean isLeft() {
+        return isFinishing() || isDestroyed();
     }
 
     private void showLoginError(ResponseBody errorBody) {
@@ -370,8 +329,8 @@ public class LoginActivity extends BaseActivity {
                 } else if ("rate_limit_error".equals(error)) {
                     message = getString(R.string.account_settings_rate_limited);
                 } else if ("missing_totp_token".equals(error) || "incorrect_totp_token".equals(error)) {
-                    token_2fa_input.setError(getString(R.string.login_activity_2fa_prompt));
-                    token_2fa_input.requestFocus();
+                    binding.user2faTokenInput.setError(getString(R.string.login_activity_2fa_prompt));
+                    binding.user2faTokenInput.requestFocus();
                     return;
                 }
             } catch (JSONException | IOException ignored) {
@@ -388,7 +347,7 @@ public class LoginActivity extends BaseActivity {
         EditText email = new EditText(this);
         email.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         email.setHint(R.string.account_settings_email);
-        String typed = username_input.getText().toString().trim();
+        String typed = binding.usernameInput.getText().toString().trim();
         if (typed.contains("@")) email.setText(typed);
         android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
         int padding = (int) (20 * getResources().getDisplayMetrics().density);
@@ -422,27 +381,27 @@ public class LoginActivity extends BaseActivity {
     }
 
     private void setLoginInProgress(boolean inProgress) {
-        loginButton.setEnabled(!inProgress);
-        registerButton.setEnabled(!inProgress);
-        forgotPasswordButton.setEnabled(!inProgress);
-        progressBar.setVisibility(inProgress ? ProgressBar.VISIBLE : ProgressBar.GONE);
+        binding.userLoginButton.setEnabled(!inProgress);
+        binding.registerOnInstance.setEnabled(!inProgress);
+        binding.forgotPassword.setEnabled(!inProgress);
+        binding.loginProgress.setVisibility(inProgress ? View.VISIBLE : View.GONE);
     }
 
     private boolean checkFields() {
         boolean result = true;
-        Editable username = username_input.getText();
-        Editable password = password_input.getText();
-        Editable instance = instance_input.getText();
+        Editable username = binding.usernameInput.getText();
+        Editable password = binding.userPasswordInput.getText();
+        Editable instance = binding.instanceUrlInput.getText();
         if(instance == null || instance.toString().trim().isEmpty()) {
-            instance_input.setError(getString(R.string.instance_cannot_be_empty));
+            binding.instanceUrlInput.setError(getString(R.string.instance_cannot_be_empty));
             result = false;
         }
         if(username == null || username.toString().trim().isEmpty()) {
-            username_input.setError(getString(R.string.username_cannot_be_empty));
+            binding.usernameInput.setError(getString(R.string.username_cannot_be_empty));
             result = false;
         }
         if(password == null || password.toString().isEmpty()) {
-            password_input.setError(getString(R.string.password_cannot_be_empty));
+            binding.userPasswordInput.setError(getString(R.string.password_cannot_be_empty));
             result = false;
         }
         return result;
@@ -460,30 +419,30 @@ public class LoginActivity extends BaseActivity {
 
     @Override
     protected void applyCustomTheme() {
-        coordinatorLayout.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
-        applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(appBarLayout, null, toolbar);
+        binding.coordinatorLayoutLoginActivity.setBackgroundColor(mCustomThemeWrapper.getBackgroundColor());
+        applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbarLayoutLoginActivity, null, binding.toolbarLoginActivity);
         int primary = mCustomThemeWrapper.getPrimaryTextColor();
         int secondary = mCustomThemeWrapper.getSecondaryTextColor();
         int accent = mCustomThemeWrapper.getColorAccent();
-        titleTextView.setTextColor(primary);
-        twoFAInfoTextView.setTextColor(secondary);
+        binding.loginTitle.setTextColor(primary);
+        binding.twoFaInfOTextViewLoginActivity.setTextColor(secondary);
         Drawable infoDrawable = Utils.getTintedDrawable(this, R.drawable.ic_info_preference_24dp, secondary);
-        twoFAInfoTextView.setCompoundDrawablesWithIntrinsicBounds(infoDrawable, null, null, null);
-        for (TextInputLayout layout : new TextInputLayout[]{instanceLayout, usernameLayout, passwordLayout, tokenLayout}) {
+        binding.twoFaInfOTextViewLoginActivity.setCompoundDrawablesWithIntrinsicBounds(infoDrawable, null, null, null);
+        for (TextInputLayout layout : new TextInputLayout[]{binding.instanceLayout, binding.usernameLayout, binding.passwordLayout, binding.tokenLayout}) {
             layout.setBoxStrokeColor(accent);
             layout.setHintTextColor(android.content.res.ColorStateList.valueOf(accent));
             layout.setDefaultHintTextColor(android.content.res.ColorStateList.valueOf(secondary));
             layout.setHelperTextColor(android.content.res.ColorStateList.valueOf(secondary));
             layout.setEndIconTintList(android.content.res.ColorStateList.valueOf(secondary));
         }
-        for (TextView field : new TextView[]{instance_input, username_input, password_input, token_2fa_input}) {
+        for (TextView field : new TextView[]{binding.instanceUrlInput, binding.usernameInput, binding.userPasswordInput, binding.user2faTokenInput}) {
             field.setTextColor(primary);
         }
-        applyButtonTheme(loginButton);
-        registerButton.setTextColor(accent);
-        forgotPasswordButton.setTextColor(accent);
+        applyButtonTheme(binding.userLoginButton);
+        binding.registerOnInstance.setTextColor(accent);
+        binding.forgotPassword.setTextColor(accent);
         if (typeface != null) {
-            Utils.setFontToAllTextViews(coordinatorLayout, typeface);
+            Utils.setFontToAllTextViews(binding.coordinatorLayoutLoginActivity, typeface);
         }
     }
 

@@ -16,19 +16,14 @@ import eu.toldi.infinityforlemmy.activities.AccountSettingsActivity;
 import eu.toldi.infinityforlemmy.activities.CommunityBrowserActivity;
 import eu.toldi.infinityforlemmy.activities.CommunityEditorActivity;
 import eu.toldi.infinityforlemmy.activities.UploadedMediaActivity;
-import eu.toldi.infinityforlemmy.activities.FetchRandomSubredditOrPostActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.FiltersActivity;
 import eu.toldi.infinityforlemmy.activities.InstanceInfoActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
-import eu.toldi.infinityforlemmy.activities.LockScreenActivity;
 import eu.toldi.infinityforlemmy.activities.LoginActivity;
 import eu.toldi.infinityforlemmy.activities.MainActivity;
 import eu.toldi.infinityforlemmy.activities.GroupSelectionActivity;
-import eu.toldi.infinityforlemmy.activities.SearchActivity;
 import eu.toldi.infinityforlemmy.activities.SearchResultActivity;
-import eu.toldi.infinityforlemmy.activities.SearchSubredditsResultActivity;
-import eu.toldi.infinityforlemmy.activities.SearchUsersResultActivity;
 import eu.toldi.infinityforlemmy.activities.SettingsActivity;
 import eu.toldi.infinityforlemmy.activities.CommunityPickerActivity;
 import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity;
@@ -37,13 +32,17 @@ import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
 import eu.toldi.infinityforlemmy.activities.ConversationActivity;
 import eu.toldi.infinityforlemmy.activities.EditFilterActivity;
 import eu.toldi.infinityforlemmy.activities.EditThemeActivity;
+import eu.toldi.infinityforlemmy.activities.FetchRandomSubredditOrPostActivity;
 import eu.toldi.infinityforlemmy.activities.SubredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
-import eu.toldi.infinityforlemmy.activities.SuicidePreventionActivity;
 import eu.toldi.infinityforlemmy.activities.GroupActivity;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
+import eu.toldi.infinityforlemmy.activities.LockScreenActivity;
 import eu.toldi.infinityforlemmy.activities.MarkdownActivity;
 import eu.toldi.infinityforlemmy.activities.MediaActivity;
+import eu.toldi.infinityforlemmy.activities.SearchActivity;
+import eu.toldi.infinityforlemmy.activities.SearchPickerActivity;
+import eu.toldi.infinityforlemmy.activities.SuicidePreventionActivity;
 import eu.toldi.infinityforlemmy.activities.ThemePreviewActivity;
 import eu.toldi.infinityforlemmy.activities.ThemesActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
@@ -121,7 +120,7 @@ public interface AppComponent {
 
     void inject(SearchResultActivity searchResultActivity);
 
-    void inject(SearchSubredditsResultActivity searchSubredditsResultActivity);
+    void inject(SearchPickerActivity searchPickerActivity);
 
     void inject(SubredditSelectionActivity subredditSelectionActivity);
 
@@ -197,8 +196,6 @@ public interface AppComponent {
     void inject(PostHistoryPreferenceFragment postHistoryPreferenceFragment);
 
     void inject(FiltersActivity filtersActivity);
-
-    void inject(SearchUsersResultActivity searchUsersResultActivity);
 
     void inject(GroupSelectionActivity groupSelectionActivity);
 

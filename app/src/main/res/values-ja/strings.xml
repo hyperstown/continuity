@@ -4,7 +4,6 @@
     <string name="comment_activity_label">コメントを送信</string>
     <string name="comment_activity_label_is_replying">返信</string>
     <string name="community_selection_activity_label">コミュニティーを選択</string>
-    <string name="search_community_activity_label">コミュニティー</string>
     <string name="edit_post_activity_label">投稿を編集</string>
     <string name="edit_comment_activity_label">コメントを編集</string>
     <string name="view_message_activity_label">受信トレイ</string>
@@ -670,7 +669,6 @@
     <string name="customize_post_filter_activity_label">投稿フィルターをカスタマイズ</string>
     <string name="filtered_posts_activity_subtitle">フィルタリングされた投稿</string>
     <string name="post_filter_preference_activity_label">投稿フィルター</string>
-    <string name="search_users_result_activity_label">ユーザー</string>
     <string name="multireddit_selection_activity_label">Multiredditを選択</string>
     <string name="action_read_all_messages">全てのメッセージを既読にする</string>
     <string name="search_only_communities_hint">Subredditを検索</string>

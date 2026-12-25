@@ -9,7 +9,7 @@
     android:orientation="horizontal"
     android:padding="16dp">
 
-    <pl.droidsonroids.gif.GifImageView
+    <ImageView
         android:id="@+id/user_icon_gif_image_view_item_user_listing"
         android:layout_width="36dp"
         android:layout_height="36dp" />

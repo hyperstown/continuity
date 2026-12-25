@@ -48,9 +48,7 @@ public class SubredditSelectionActivity extends ThingListActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.action_search_subreddit_selection_activity) {
-            Intent intent = new Intent(this, SearchActivity.class);
-            intent.putExtra(SearchActivity.EXTRA_SEARCH_ONLY_SUBREDDITS, true);
-            startActivityForResult(intent, SUBREDDIT_SEARCH_REQUEST_CODE);
+            startActivityForResult(SearchActivity.pick(this, SearchActivity.Pick.COMMUNITY), SUBREDDIT_SEARCH_REQUEST_CODE);
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -65,7 +63,7 @@ public class SubredditSelectionActivity extends ThingListActivity {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == SUBREDDIT_SEARCH_REQUEST_CODE && resultCode == RESULT_OK && data != null) {
-            getSelectedSubreddit(data.getParcelableExtra(SearchActivity.EXTRA_RETURN_SUBREDDIT_NAME));
+            getSelectedSubreddit(data.getParcelableExtra(SearchActivity.RESULT_COMMUNITY));
         }
     }
 }

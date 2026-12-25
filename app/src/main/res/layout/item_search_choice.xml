@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:drawablePadding="38dp"
+    android:ellipsize="end"
+    android:fontFamily="?attr/font_family"
+    android:gravity="center_vertical"
+    android:maxLines="2"
+    android:minHeight="56dp"
+    android:paddingStart="22dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
+    android:textSize="?attr/font_default" />

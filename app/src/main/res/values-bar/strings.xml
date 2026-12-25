@@ -3,6 +3,5 @@
     <string name="comment_activity_label">Kommentar senden</string>
     <string name="comment_activity_label_is_replying">Antwoadn</string>
     <string name="community_selection_activity_label">Wähle a Community</string>
-    <string name="search_community_activity_label">Communitis</string>
     <string name="login_activity_label">Omeldn</string>
 </resources>

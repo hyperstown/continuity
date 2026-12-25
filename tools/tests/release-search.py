@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Check searching: suggestions, all four kinds of results, long lists, subscribing from the results, and searches that
-stay inside a community or a profile. The names of the results lead to other instances, so they have to stay complete."""
+"""Check searching: suggestions, typed names and links, all four kinds of results, long lists, subscribing from the results,
+searches that stay inside a community or a profile, and the latest searches. The names of the results lead to other instances,
+so they have to stay complete."""
 
 import time
 
@@ -10,16 +11,20 @@ from forum_fixture import ForumFixture
 GUEST_PORT = 19151
 
 
+def enter_words(phone, words):
+    phone.element("query", tap=True)
+    phone.adb("shell", "input", "text", f"'{words.replace(' ', '%s')}'")
+
+
 def search(phone, words):
-    phone.element("search_edit_text_search_activity", tap=True)
-    phone.adb("shell", "input", "text", words.replace(" ", "%s"))
+    enter_words(phone, words)
     phone.adb("shell", "input", "keyevent", "66")
     phone.await_activity("SearchResultActivity")
 
 
 def check_suggestions(phone, fixture):
     phone.start("SearchActivity", "--activity-clear-top")
-    phone.element("search_edit_text_search_activity", tap=True)
+    phone.element("query", tap=True)
     phone.adb("shell", "input", "text", "teagar")
     phone.await_text("teagarden@other.test")
     fixture.asked.clear()
@@ -27,6 +32,34 @@ def check_suggestions(phone, fixture):
     fixture.await_request("A suggestion", "community", name="teagarden@other.test")
     phone.await_text("Tea garden")
     print("Suggestions open the right community.", flush=True)
+
+
+def check_names(phone, fixture):
+    """A name or a link can lead to its place without a search."""
+    offers = (("second", "Go to user “second”", "user", {"username": f"second@{fixture.host}"}),
+              ("linux@other.test", "Go to community “linux@other.test”", "community", {"name": "linux@other.test"}),
+              ("teafan@other.test", "Go to user “teafan@other.test”", "user", {"username": "teafan@other.test"}))
+    for typed, offer, path, values in offers:
+        phone.start("SearchActivity", "--activity-clear-top")
+        fixture.asked.clear()
+        enter_words(phone, typed)
+        phone.element(offer, tap=True)
+        fixture.await_request(f"{offer!r}", path, **values)
+    # With its sign it can only be the one or the other, so nothing has to be chosen.
+    for typed, path, values in (("!linux@other.test", "community", {"name": "linux@other.test"}),
+                                ("@teafan@other.test", "user", {"username": "teafan@other.test"})):
+        phone.start("SearchActivity", "--activity-clear-top")
+        fixture.asked.clear()
+        enter_words(phone, typed)
+        phone.adb("shell", "input", "keyevent", "66")
+        fixture.await_request(f"{typed!r}", path, **values)
+    phone.start("SearchActivity", "--activity-clear-top")
+    enter_words(phone, fixture.origin + "/post/21")
+    phone.element("Open Link", tap=True)
+    phone.await_activity("ViewPostDetailActivity")
+    phone.await_text("Tea in the garden")
+    assert not fixture.asked_for("search", type_="Posts"), "A name was searched for as well"
+    print("Typed names and links lead to their places.", flush=True)
 
 
 def search_everything(phone):
@@ -102,9 +135,34 @@ def check_inside_profile(phone, fixture):
 
 
 def check_recent(phone, fixture):
+    """The latest searches can be repeated and forgotten, which can be undone."""
+    for words in ("tea", "garden"):
+        phone.start("SearchActivity", "--activity-clear-top")
+        search(phone, words)
+
+    def await_recent(*wanted):
+        deadline = time.monotonic() + 20
+        while (found := [text for text in phone.texts() if text in ("tea", "garden")]) != list(wanted):
+            assert time.monotonic() < deadline, f"The latest searches are {found}, not {wanted}"
+            time.sleep(0.5)
+
     phone.start("SearchActivity", "--activity-clear-top")
-    phone.await_text("tea")
-    print("Recent searches are kept.", flush=True)
+    phone.element("Recent searches")
+    await_recent("garden", "tea")
+    with phone.patient_messages():
+        phone.tap_beside("garden", "button_item_thing")
+        await_recent("tea")
+        phone.element("Undo", tap=True)
+        await_recent("garden", "tea")
+        phone.element("Delete all recent searches", tap=True)
+        phone.element("android:id/button1", tap=True)
+        await_recent()
+        phone.element("Undo", tap=True)
+        await_recent("garden", "tea")
+    fixture.asked.clear()
+    phone.element("tea", tap=True)
+    fixture.await_request("A search again", "search", type_="Posts", q="tea")
+    print("The latest searches can be repeated, forgotten and brought back.", flush=True)
 
 
 def check_signed_out(phone, fixture):
@@ -112,6 +170,11 @@ def check_signed_out(phone, fixture):
     phone.clear_data()
     phone.set_preferences(anonymous_account_instance=fixture.origin + "/")
     check_suggestions(phone, fixture)
+    phone.start("SearchActivity", "--activity-clear-top")
+    search(phone, "tea")
+    phone.start("SearchActivity", "--activity-clear-top")
+    phone.element("query")
+    assert "Recent searches" not in phone.texts(), "Searches are kept although nobody is signed in"
 
 
 def main():
@@ -120,7 +183,7 @@ def main():
         with serve_fixture(phone, ForumFixture(GUEST_PORT), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             time.sleep(3)
-            run_steps(args, (phone, fixture), check_suggestions, check_long_list, check_communities, check_people,
+            run_steps(args, (phone, fixture), check_suggestions, check_names, check_long_list, check_communities, check_people,
                       check_inside_community, check_inside_profile, check_recent, check_signed_out)
 
 

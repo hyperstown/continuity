@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Отправить комментарий</string>
     <string name="comment_activity_label_is_replying">Ответить</string>
     <string name="community_selection_activity_label">Выберите сообщество</string>
-    <string name="search_community_activity_label">Сообщества</string>
     <string name="edit_post_activity_label">Изменить пост</string>
     <string name="edit_comment_activity_label">Изменить комментарий</string>
     <string name="view_message_activity_label">Входящие</string>
@@ -626,7 +625,6 @@
     <string name="customize_post_filter_activity_label">Настроить фильтр постов</string>
     <string name="filtered_posts_activity_subtitle">Фильтрованные посты</string>
     <string name="post_filter_preference_activity_label">Фильтр постов</string>
-    <string name="search_users_result_activity_label">Пользователи</string>
     <string name="multireddit_selection_activity_label">Выберите мультисообщество</string>
     <string name="action_read_all_messages">Прочитать все сообщения</string>
     <string name="search_only_communities_hint">Искать сообщества</string>

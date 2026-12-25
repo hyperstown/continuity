@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Enviar comentario</string>
     <string name="comment_activity_label_is_replying">Responder</string>
     <string name="community_selection_activity_label">Elige un subreddit</string>
-    <string name="search_community_activity_label">Subreddits</string>
     <string name="edit_post_activity_label">Editar publicación</string>
     <string name="edit_comment_activity_label">Editar comentario</string>
     <!-- Bandeja de Entrada -->
@@ -646,7 +645,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="customize_post_filter_activity_label">Personalizar filtro de publicaciones</string>
     <string name="filtered_posts_activity_subtitle">Publicaciones filtradas</string>
     <string name="post_filter_preference_activity_label">Filtro de publicaciones</string>
-    <string name="search_users_result_activity_label">Usuarios</string>
     <string name="multireddit_selection_activity_label">Seleccionar multireddit</string>
     <string name="action_read_all_messages">Leer todos los mensajes</string>
     <string name="search_only_communities_hint">Buscar subreddits</string>

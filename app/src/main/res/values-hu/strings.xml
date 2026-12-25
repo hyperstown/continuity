@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Hozzászólás küldése</string>
     <string name="comment_activity_label_is_replying">Válasz</string>
     <string name="community_selection_activity_label">Válassz egy közösséget</string>
-    <string name="search_community_activity_label">Közösségek</string>
     <string name="edit_post_activity_label">Bejegyzés szerkesztése</string>
     <string name="edit_comment_activity_label">Hozzászólás szerkesztése</string>
     <string name="view_message_activity_label">Postaláda</string>
@@ -627,7 +626,6 @@
     <string name="customize_post_filter_activity_label">Poszt szűrő testreszabása</string>
     <string name="filtered_posts_activity_subtitle">Szűrt posztok</string>
     <string name="post_filter_preference_activity_label">Poszt szűrő</string>
-    <string name="search_users_result_activity_label">Felhasználók</string>
     <string name="multireddit_selection_activity_label">Multireddit kiválasztása</string>
     <string name="action_read_all_messages">Összes üzenet olvasása</string>
     <string name="search_only_communities_hint">Közösségek keresése</string>

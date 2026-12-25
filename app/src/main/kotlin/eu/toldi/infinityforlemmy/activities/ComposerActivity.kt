@@ -228,10 +228,8 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         }
     }
 
-    override fun onAccountSelected(account: Account?) {
-        if (account != null) {
-            model.author.value = account
-        }
+    override fun onAccountSelected(account: Account) {
+        model.author.value = account
     }
 
     // Files

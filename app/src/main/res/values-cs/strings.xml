@@ -4,7 +4,6 @@
     <string name="comment_activity_label">Poslat komentář</string>
     <string name="comment_activity_label_is_replying">Odpovědět</string>
     <string name="community_selection_activity_label">Vybrat subreddit</string>
-    <string name="search_community_activity_label">Subreddity</string>
     <string name="edit_post_activity_label">Upravit příspěvek</string>
     <string name="edit_comment_activity_label">Upravit komentář</string>
     <string name="view_message_activity_label">Pošta</string>
@@ -620,7 +619,6 @@
     <string name="customize_post_filter_activity_label">Přizpůsobit filtr příspěvků</string>
     <string name="filtered_posts_activity_subtitle">Filtrované příspěvky</string>
     <string name="post_filter_preference_activity_label">Filtr příspěvků</string>
-    <string name="search_users_result_activity_label">Uživatelé</string>
     <string name="multireddit_selection_activity_label">Vybrat multireddit</string>
     <string name="action_read_all_messages">Přečíst všechny zprávy</string>
     <string name="search_only_communities_hint">Hledat subreddity</string>

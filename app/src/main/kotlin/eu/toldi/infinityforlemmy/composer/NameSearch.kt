@@ -12,6 +12,7 @@ import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData
 import eu.toldi.infinityforlemmy.subreddit.SubredditData
 import eu.toldi.infinityforlemmy.user.ParseUserData
 import eu.toldi.infinityforlemmy.user.UserData
+import eu.toldi.infinityforlemmy.utils.TypedName
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Retrofit
@@ -31,7 +32,7 @@ class NameSearch<T> private constructor(
 
     /** Searches for whatever is typed into this field. */
     fun attach(field: EditText, clients: RetrofitHolder, token: String?) {
-        field.doAfterTextChanged { text -> look(clients.retrofit, token, text.toString().trim().removePrefix("!")) }
+        field.doAfterTextChanged { text -> look(clients.retrofit, token, TypedName.read(text.toString())?.fullName ?: text.toString()) }
     }
 
     private val main = Handler(Looper.getMainLooper())

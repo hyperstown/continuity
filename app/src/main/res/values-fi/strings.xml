@@ -97,7 +97,6 @@
     <string name="no">Ei</string>
     <string name="mentions">Maininnat</string>
     <string name="settings_sort_type_title">Lajittelun tyyppi</string>
-    <string name="search_community_activity_label">Yhteisöt</string>
     <string name="normal">Normaali</string>
     <string name="settings_volume_keys_navigate_posts_title">Käytä äänenvoimakkuuspainikkeita viestien välillä liikkumiseen</string>
     <string name="all">Kaikki</string>
@@ -332,7 +331,6 @@
     <string name="share_links_on_your_local_instance">Jaa linkkejä paikallisessa instanssissa</string>
     <string name="view_message_activity_label">Saapuneet</string>
     <string name="lazy_mode_stop">Laiskuustila pysäytetty</string>
-    <string name="search_users_result_activity_label">Käyttäjät</string>
     <string name="settings_show_top_level_comments_first_title">Näytä ylätason kommentit ensin</string>
     <string name="instance_cannot_be_empty">Instanssi-kenttää ei voi jättää tyhjäksi.</string>
     <string name="no_comments">Kommentteja ei löytynyt</string>

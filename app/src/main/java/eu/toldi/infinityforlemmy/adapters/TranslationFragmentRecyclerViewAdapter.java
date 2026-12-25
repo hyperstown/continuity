@@ -3,22 +3,17 @@ package eu.toldi.infinityforlemmy.adapters;
 import android.content.Intent;
 import android.net.Uri;
 import android.view.LayoutInflater;
-import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 
-import butterknife.BindView;
-import butterknife.ButterKnife;
-import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.databinding.ItemTranslationContributorBinding;
 import eu.toldi.infinityforlemmy.settings.Translation;
 import eu.toldi.infinityforlemmy.utils.ProjectLinks;
 
@@ -38,21 +33,20 @@ public class TranslationFragmentRecyclerViewAdapter extends RecyclerView.Adapter
     @NonNull
     @Override
     public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        return new TranslationContributorViewHolder(LayoutInflater.from(parent.getContext()).inflate(R.layout.item_translation_contributor, parent, false));
+        return new TranslationContributorViewHolder(ItemTranslationContributorBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false));
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-        if (holder instanceof TranslationContributorViewHolder) {
-            Translation translation = translationContributors.get(position);
-            if (translation.flagDrawableId < 0) {
-                ((TranslationContributorViewHolder) holder).countryFlagImageView.setImageDrawable(null);
-            } else {
-                ((TranslationContributorViewHolder) holder).countryFlagImageView.setImageResource(translation.flagDrawableId);
-            }
-            ((TranslationContributorViewHolder) holder).languageNameTextView.setText(translation.language);
-            ((TranslationContributorViewHolder) holder).contributorNamesTextView.setText(translation.contributors);
+        ItemTranslationContributorBinding row = ((TranslationContributorViewHolder) holder).binding;
+        Translation translation = translationContributors.get(position);
+        if (translation.flagDrawableId < 0) {
+            row.countryFlagImageViewItemTranslationContributor.setImageDrawable(null);
+        } else {
+            row.countryFlagImageViewItemTranslationContributor.setImageResource(translation.flagDrawableId);
         }
+        row.languageNameTextViewItemTranslationContributor.setText(translation.language);
+        row.contributorNamesTextViewItemTranslationContributor.setText(translation.contributors);
     }
 
     @Override
@@ -62,25 +56,19 @@ public class TranslationFragmentRecyclerViewAdapter extends RecyclerView.Adapter
 
     class TranslationContributorViewHolder extends RecyclerView.ViewHolder {
 
-        @BindView(R.id.country_flag_image_view_item_translation_contributor)
-        ImageView countryFlagImageView;
-        @BindView(R.id.language_name_text_view_item_translation_contributor)
-        TextView languageNameTextView;
-        @BindView(R.id.contributor_names_text_view_item_translation_contributor)
-        TextView contributorNamesTextView;
+        private final ItemTranslationContributorBinding binding;
 
-        public TranslationContributorViewHolder(@NonNull View itemView) {
-            super(itemView);
-
-            ButterKnife.bind(this, itemView);
+        TranslationContributorViewHolder(ItemTranslationContributorBinding binding) {
+            super(binding.getRoot());
+            this.binding = binding;
 
             if (activity.typeface != null) {
-                languageNameTextView.setTypeface(activity.typeface);
-                contributorNamesTextView.setTypeface(activity.typeface);
+                binding.languageNameTextViewItemTranslationContributor.setTypeface(activity.typeface);
+                binding.contributorNamesTextViewItemTranslationContributor.setTypeface(activity.typeface);
             }
 
-            languageNameTextView.setTextColor(primaryTextColor);
-            contributorNamesTextView.setTextColor(secondaryTextColor);
+            binding.languageNameTextViewItemTranslationContributor.setTextColor(primaryTextColor);
+            binding.contributorNamesTextViewItemTranslationContributor.setTextColor(secondaryTextColor);
 
             itemView.setOnClickListener(view -> {
                 Intent intent = new Intent(activity, LinkResolverActivity.class);

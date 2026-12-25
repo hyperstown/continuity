@@ -4,7 +4,6 @@
     <string name="comment_activity_label">发送评论</string>
     <string name="comment_activity_label_is_replying">回复</string>
     <string name="community_selection_activity_label">选择版块</string>
-    <string name="search_community_activity_label">版块</string>
     <string name="edit_post_activity_label">编辑帖子</string>
     <string name="edit_comment_activity_label">编辑评论</string>
     <string name="view_message_activity_label">收件箱</string>
@@ -655,7 +654,6 @@
     <string name="customize_post_filter_activity_label">自定义帖子过滤器</string>
     <string name="filtered_posts_activity_subtitle">过滤的帖子</string>
     <string name="post_filter_preference_activity_label">帖子过滤器</string>
-    <string name="search_users_result_activity_label">用户</string>
     <string name="multireddit_selection_activity_label">选择一个聚合版块</string>
     <string name="action_read_all_messages">标记所有消息为已读</string>
     <string name="search_only_communities_hint">搜索版块</string>
@@ -978,7 +976,6 @@
     <string name="content_description_create_comment_filter">创建评论过滤器</string>
     <string name="content_description_create_post_filter">创建帖子过滤器</string>
     <string name="content_description_delete_texts">删除文本</string>
-    <string name="content_description_handle_link">管理链接</string>
     <string name="content_description_next_result">跳转至下一个结果</string>
     <string name="content_description_post_filter_add_user">向帖子过滤器添加用户</string>
     <string name="content_description_previous_result">跳转至上一个结果</string>

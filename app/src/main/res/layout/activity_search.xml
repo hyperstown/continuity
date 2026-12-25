@@ -2,13 +2,13 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/coordinator_layout_search_activity"
-    tools:application="eu.toldi.infinityforlemmy.activities.SearchActivity">
+    tools:context=".activities.SearchActivity">
 
     <com.google.android.material.appbar.AppBarLayout
-        android:id="@+id/appbar_layout_search_activity"
+        android:id="@+id/appbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:theme="@style/AppTheme.AppBarOverlay">
@@ -18,48 +18,36 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="?attr/actionBarSize"
-            app:popupTheme="@style/AppTheme.PopupOverlay"
-            app:navigationIcon="?attr/homeAsUpIndicator">
+            app:navigationIcon="?attr/homeAsUpIndicator"
+            app:popupTheme="@style/AppTheme.PopupOverlay">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp">
+                android:gravity="center_vertical">
 
                 <EditText
-                    android:id="@+id/search_edit_text_search_activity"
+                    android:id="@+id/query"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="#00000000"
-                    android:hint="@string/search"
-                    android:maxLines="1"
-                    android:textSize="?attr/font_20"
+                    android:background="@null"
                     android:fontFamily="?attr/font_family"
+                    android:hint="@string/search"
+                    android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
                     android:inputType="textNoSuggestions"
-                    android:imeOptions="actionSearch" />
+                    android:maxLines="1"
+                    android:textSize="?attr/font_20" />
 
-                <ImageView
-                    android:id="@+id/clear_search_edit_view_search_activity"
+                <ImageButton
+                    android:id="@+id/clear_query"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/actionBarItemBackground"
                     android:contentDescription="@string/content_description_delete_texts"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_cancel_24dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:background="?attr/actionBarItemBackground" />
-
-                <ImageView
-                    android:id="@+id/link_handler_image_view_search_activity"
-                    android:contentDescription="@string/content_description_handle_link"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="8dp"
-                    android:src="@drawable/ic_open_link_24dp"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:background="?attr/actionBarItemBackground" />
+                    android:scaleType="center"
+                    android:src="@drawable/ic_close_24dp" />
 
             </LinearLayout>
 
@@ -68,7 +56,7 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
-        android:id="@+id/nested_scroll_view_search_activity"
+        android:id="@+id/scroller"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
@@ -78,66 +66,79 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <RelativeLayout
-                android:id="@+id/subreddit_name_relative_layout_search_activity"
+            <LinearLayout
+                android:id="@+id/place"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true">
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
 
                 <TextView
-                    android:id="@+id/search_in_text_view_search_activity"
+                    android:id="@+id/place_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
                     android:layout_marginEnd="16dp"
-                    android:layout_marginBottom="16dp"
-                    android:layout_centerVertical="true"
                     android:fontFamily="?attr/font_family"
                     android:text="@string/search_in"
-                    android:textColor="?attr/colorAccent"
                     android:textSize="?attr/font_default" />
 
                 <TextView
-                    android:id="@+id/subreddit_name_text_view_search_activity"
-                    android:layout_width="wrap_content"
+                    android:id="@+id/place_name"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="32dp"
-                    android:layout_marginEnd="16dp"
-                    android:layout_toEndOf="@id/search_in_text_view_search_activity"
-                    android:text="@string/all_communities"
-                    android:textColor="?attr/primaryTextColor"
-                    android:textSize="?attr/font_default"
-                    android:fontFamily="?attr/font_family" />
+                    android:layout_weight="1"
+                    android:ellipsize="middle"
+                    android:fontFamily="?attr/font_family"
+                    android:singleLine="true"
+                    android:textSize="?attr/font_default" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/delete_all_recent_searches_button_search_activity"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    app:strokeWidth="0dp"
-                    app:icon="@drawable/ic_delete_all_24"
-                    app:iconSize="24dp"
-                    style="?attr/materialIconButtonOutlinedStyle" />
+            </LinearLayout>
 
-            </RelativeLayout>
-
-            <View
-                android:id="@+id/divider_search_activity"
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:visibility="gone" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recycler_view_search_activity"
+            <LinearLayout
+                android:id="@+id/choices"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                app:layoutManager="eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed" />
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/recent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="4dp">
+
+                <TextView
+                    android:id="@+id/recent_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:accessibilityHeading="true"
+                    android:fontFamily="?attr/font_family"
+                    android:text="@string/recent_searches"
+                    android:textSize="?attr/font_12"
+                    tools:targetApi="p" />
+
+                <ImageButton
+                    android:id="@+id/forget_all"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/delete_all_recent_searches"
+                    android:scaleType="center"
+                    android:src="@drawable/ic_delete_all_24" />
+
+            </LinearLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
         </LinearLayout>
 

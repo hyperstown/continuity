@@ -458,7 +458,6 @@
     <string name="settings_language_title">"மொழி"</string>
     <string name="filtered_posts_activity_subtitle">"வடிக்கப்பட்ட இடுகைகள்"</string>
     <string name="post_filter_preference_activity_label">"இடுகை வடிகட்டி"</string>
-    <string name="search_users_result_activity_label">"பயனர்கள்"</string>
     <string name="multireddit_selection_activity_label">"பல்ரெட்டிட்டைத் தேர்ந்தெடு"</string>
     <string name="action_read_all_messages">"எல்லா தகவல்களையும் வாசி"</string>
     <string name="search_only_users_hint">"பயனர்களைத் தேடு"</string>
