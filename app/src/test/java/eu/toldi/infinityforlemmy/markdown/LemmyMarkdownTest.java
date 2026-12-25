@@ -141,4 +141,14 @@ public class LemmyMarkdownTest {
         assertEquals("", LemmyMarkdown.toPreviewText(null));
         assertEquals("", LemmyMarkdown.toPreviewText("  \n"));
     }
+
+    @Test
+    public void plainTextIsWhatOneReads() {
+        assertEquals("Title\n\nFirst line and second\nthird link\n\nEnding\n\nThe butler did it\n\nTwice\n\n• one\n• two\n\nLast words",
+                LemmyMarkdown.toPlainText("# Title\n\nFirst *line*\nand second  \nthird [link](https://x.y)\n\n::: spoiler Ending\n"
+                        + "The butler did it\n\nTwice\n:::\n\n- one\n- two\n\n> Last **words**"));
+        assertEquals("if (a) {\n\n\n    b\n}", LemmyMarkdown.toPlainText("```\nif (a) {\n\n\n    b\n}\n```"));
+        assertEquals("a train", LemmyMarkdown.toPlainText("![a train](https://x.y/z.png)"));
+        assertEquals("", LemmyMarkdown.toPlainText("![](https://x.y/z.png)"));
+    }
 }

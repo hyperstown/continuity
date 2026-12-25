@@ -128,7 +128,6 @@
     <string name="sort_time_month">Μήνας</string>
     <string name="sort_time_year">"Έτος"</string>
     <string name="sort_time_all_time">"Ανεξαρτήτως χρόνου"</string>
-    <string name="no_activity_found_for_share">"Δεν υπάρχει εφαρμογή διαμοιρασμού"</string>
     <string name="locked_post_comment_unavailable">Κλειδωμένη ανάρτηση. Χωρίς δυνατότητα σχολιασμού.</string>
     <string name="locked_post_reply_unavailable">Κλειδωμένη ανάρτηση. Χωρίς δυνατότητα απάντησης.</string>
     <string name="text">"ΚΕΙΜΕΝΟ"</string>
@@ -309,7 +308,6 @@
     <string name="copy_video_link">"Αντιγραφή Συνδέσμου Βίντεο"</string>
     <string name="copy_link">"Αντιγραφή Συνδέσμου"</string>
     <string name="copy_success">"Αντιγράφηκε"</string>
-    <string name="copy_link_failed">"Αδυναμία αντιγραφής συνδέσμου"</string>
     <string name="copy_text">"Αντιγραφή"</string>
     <string name="copy_all">"Αντιγραφή Όλων"</string>
     <string name="copy_markdown">"Αντιγραφή Markdown"</string>

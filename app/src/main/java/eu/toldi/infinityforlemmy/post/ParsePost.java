@@ -52,7 +52,6 @@ public final class ParsePost {
         result.postTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "published", null));
         result.editedTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "updated", null));
         result.selfText = body;
-        result.setSelfTextPlain(body);
         // Feeds show this as plain text, so drop the Markdown syntax and anything a spoiler hides.
         result.setSelfTextPlainTrimmed(LemmyMarkdown.toPreviewText(body));
 

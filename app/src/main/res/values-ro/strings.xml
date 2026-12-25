@@ -149,7 +149,6 @@
     <string name="sort_time_month">Luna</string>
     <string name="sort_time_year">Anul</string>
     <string name="sort_time_all_time">Din Toate Timpurile</string>
-    <string name="no_activity_found_for_share">Nu există nicio aplicație pentru distribuire</string>
     <string name="locked_post_comment_unavailable">Postare închisă. Comentariu indisponibil.</string>
     <string name="locked_post_reply_unavailable">Postare închisă. Răspuns indisponibil.</string>
     <string name="text">TEXT</string>
@@ -340,7 +339,6 @@
     <string name="copy_video_link">Copie Link-ul Videoclipului</string>
     <string name="copy_link">Copie Link-ul</string>
     <string name="copy_success">Copiat</string>
-    <string name="copy_link_failed">Nu se poate copia link-ul</string>
     <string name="copy_text">Copie</string>
     <string name="copy_all">Copie toate</string>
     <string name="copy_markdown">Copie Formatarea</string>

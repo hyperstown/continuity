@@ -144,7 +144,6 @@
     <string name="sort_time_month">"மாதம்"</string>
     <string name="sort_time_year">"வருடம்"</string>
     <string name="sort_time_all_time">"எல்லா நேரமும்"</string>
-    <string name="no_activity_found_for_share">"பகிர் செயலை "</string>
     <string name="locked_post_comment_unavailable">"பூட்டப்பட்ட இடுகை. கருத்து கிடையாது."</string>
     <string name="locked_post_reply_unavailable">"பூட்டப்பட்ட இடுகை. பதிலளிப்பு கிடையாது."</string>
     <string name="text">"சொற்சரம்"</string>
@@ -306,7 +305,6 @@
     <string name="copy_video_link">"காணொளி தொடுப்பைப் நகலெடு"</string>
     <string name="copy_link">"தொடுப்பைப் நகலெடு"</string>
     <string name="copy_success">"நகலெடுக்கட்டது"</string>
-    <string name="copy_link_failed">"தொடுப்பை நகலெடுக்க முடியவில்லை"</string>
     <string name="copy_text">"நகலெடு"</string>
     <string name="copy_all">"அனைத்தையும் நகலெடு"</string>
     <string name="exit_app">"வெளியேறவா?"</string>

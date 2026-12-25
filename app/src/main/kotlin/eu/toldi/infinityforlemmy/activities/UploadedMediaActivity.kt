@@ -103,11 +103,7 @@ class UploadedMediaActivity : BaseActivity() {
                         val kind = MediaKind.of(null, url).takeIf { it != MediaKind.NONE } ?: MediaKind.IMAGE
                         startActivity(MediaActivity.intent(this, Media(url, kind, image.alias, ""), published))
                     }
-                    1 -> {
-                        val clipboard = getSystemService(android.content.ClipboardManager::class.java)
-                        clipboard?.setPrimaryClip(android.content.ClipData.newPlainText(image.alias, url))
-                        Toast.makeText(this, R.string.copy_success, Toast.LENGTH_SHORT).show()
-                    }
+                    1 -> copyText(url)
                     else -> MaterialAlertDialogBuilder(this)
                         .setTitle(R.string.uploaded_media_delete)
                         .setMessage(R.string.uploaded_media_delete_message)

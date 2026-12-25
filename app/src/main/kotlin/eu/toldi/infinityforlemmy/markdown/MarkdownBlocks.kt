@@ -32,7 +32,7 @@ class MarkdownBlocks(
 ) {
     private val rows = MarkdownUtils.createTablesAdapter()
     private val markwon = MarkdownUtils.createTablesAdapterMarkwon(activity, Look(), Glide.with(activity), { _, address ->
-        UrlMenuBottomSheetFragment.newInstance(address).show(activity.supportFragmentManager, null)
+        UrlMenuBottomSheetFragment.show(activity, address)
         true
     }, SharedPreferencesUtils.showsPicturesAsLinks(activity, settings))
     private var text = ""
@@ -54,7 +54,7 @@ class MarkdownBlocks(
             textView.setTextColor(textColor)
             textView.setOnLongClickListener {
                 if (!textView.hasSelection()) {
-                    CopyTextBottomSheetFragment.show(activity.supportFragmentManager, null, text)
+                    CopyTextBottomSheetFragment.show(activity, text)
                 }
                 true
             }

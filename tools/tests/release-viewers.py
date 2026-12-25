@@ -360,13 +360,9 @@ def check_sharing(phone, fixture):
     await_copy()
     # It gets the date of a part of Android.
     phone.adb("shell", f"cd {folder} && mv sample-51.png old.png && touch -r /system/build.prop old.png")
-    phone.adb("logcat", "-c")
-    phone.menu("Share Picture")
-    await_copy()
-    deadline = time.monotonic() + 20
-    while "android.intent.action.CHOOSER" not in (log := phone.adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I")):
-        assert time.monotonic() < deadline, f"Nothing asks where to share the picture: {log}"
-        time.sleep(0.5)
+    with phone.share_sheet():
+        phone.menu("Share Picture")
+        await_copy()
     print("Pictures can be copied and shared, and older copies are cleaned up.", flush=True)
 
 

@@ -1,7 +1,5 @@
 package eu.toldi.infinityforlemmy.comment
 
-import android.content.ActivityNotFoundException
-import android.content.Intent
 import android.content.SharedPreferences
 import android.widget.Toast
 import androidx.annotation.StringRes
@@ -181,19 +179,11 @@ class CommentActions(private val activity: BaseActivity) {
         if (settings.getBoolean(SharedPreferencesUtils.SHARE_LINK_ON_LOCAL_INSTANCE, false)) "${retrofit.baseURL}/comment/${comment.id}"
         else comment.link
 
-    fun share(comment: Comment) {
-        val share = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, getLink(comment))
-        try {
-            activity.startActivity(Intent.createChooser(share, activity.getString(R.string.share)))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(activity, R.string.no_activity_found_for_share, Toast.LENGTH_SHORT).show()
-        }
-    }
+    fun share(comment: Comment) = activity.shareText(getLink(comment))
 
-    fun copyLink(comment: Comment) = activity.copyLink(getLink(comment))
+    fun copyLink(comment: Comment) = activity.copyText(getLink(comment))
 
-    fun copyText(comment: Comment) =
-        CopyTextBottomSheetFragment.show(activity.supportFragmentManager, comment.text, comment.text)
+    fun copyText(comment: Comment) = CopyTextBottomSheetFragment.show(activity, comment.text)
 
     /** Lets the user leave out everything that the author writes. */
     fun addToFilter(comment: Comment) =

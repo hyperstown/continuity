@@ -144,7 +144,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="sort_time_month">Ay</string>
     <string name="sort_time_year">Yıl</string>
     <string name="sort_time_all_time">Tüm Zamanlar</string>
-    <string name="no_activity_found_for_share">Paylaşma eylemini gerçekleştirebilecek uygulama yok</string>
     <string name="locked_post_comment_unavailable">Kilitli gönderi. Yorum kullanım dışı.</string>
     <string name="locked_post_reply_unavailable">Kilitli gönderi. Yanıt kullanım dışı.</string>
     <string name="text">METİN</string>
@@ -334,7 +333,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="copy_video_link">Video Bağlantısını Kopyala</string>
     <string name="copy_link">Bağlantıyı Kopyala</string>
     <string name="copy_success">Kopyalandı</string>
-    <string name="copy_link_failed">Bağlantı kopyalanamıyor</string>
     <string name="copy_text">Kopyala</string>
     <string name="copy_all">Tümünü Kopyala</string>
     <string name="copy_markdown">Markdown\'u Kopyala</string>

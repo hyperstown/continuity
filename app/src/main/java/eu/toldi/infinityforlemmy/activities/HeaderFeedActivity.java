@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.activities;
 
-import android.content.Intent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -119,8 +118,7 @@ abstract class HeaderFeedActivity extends FeedActivity {
 
     /** @param path to this community or person on the instance, such as /c/android@lemmy.world */
     void share(String path) {
-        Intent share = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, mRetrofit.getBaseURL() + path);
-        startActivity(Intent.createChooser(share, getString(R.string.share)));
+        shareText(mRetrofit.getBaseURL() + path);
     }
 
     /** @return whether the user is signed in; if not, they are told that they have to be */

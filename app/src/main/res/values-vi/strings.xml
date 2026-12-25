@@ -135,7 +135,6 @@
     <string name="sort_time_month">Tháng</string>
     <string name="sort_time_year">Năm</string>
     <string name="sort_time_all_time">Mọi thời điểm</string>
-    <string name="no_activity_found_for_share">Không có ứng dụng nào có thể chia sẻ được</string>
     <string name="locked_post_comment_unavailable">Bài đăng đang bị khóa. Không thể bình luận</string>
     <string name="locked_post_reply_unavailable">Bài đăng đang bị khóa. Không thể trả lời</string>
     <string name="text">VĂN BẢN</string>
@@ -325,7 +324,6 @@
     <string name="copy_video_link">Sao chép liên kết video</string>
     <string name="copy_link">Sao chép liên kết</string>
     <string name="copy_success">Đã sao chép</string>
-    <string name="copy_link_failed">Không thể sao chép liên kết</string>
     <string name="copy_text">Sao chép</string>
     <string name="copy_all">Sao chép tất cả</string>
     <string name="copy_markdown">Sao chép Markdown</string>

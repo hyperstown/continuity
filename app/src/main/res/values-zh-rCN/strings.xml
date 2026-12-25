@@ -137,7 +137,6 @@
     <string name="sort_time_month">一月</string>
     <string name="sort_time_year">一年</string>
     <string name="sort_time_all_time">有史以来</string>
-    <string name="no_activity_found_for_share">未找到可处理共享操作的应用</string>
     <string name="locked_post_comment_unavailable">帖子已锁定，无法评论。</string>
     <string name="locked_post_reply_unavailable">帖子已锁定，无法回复。</string>
     <string name="text">文字</string>
@@ -329,7 +328,6 @@
     <string name="copy_video_link">复制视频链接</string>
     <string name="copy_link">复制链接</string>
     <string name="copy_success">已复制</string>
-    <string name="copy_link_failed">无法复制链接</string>
     <string name="copy_text">复制</string>
     <string name="copy_all">全部复制</string>
     <string name="copy_markdown">复制 Markdown</string>

@@ -71,7 +71,7 @@ def bring_up_whole(phone, title, resource_id, is_above=False):
     for _ in range(8):
         found = phone.nodes()
         _, top, _, bottom = next(bounds(node) for node in found if node.get("resource-id", "").endswith("/recycler_view_post_fragment"))
-        node = phone.above(title, resource_id) if is_above else phone.below(title, resource_id)
+        node = phone.above(title, resource_id) if is_above else phone.below(title, resource_id, waits=False)
         # What is cut off ends exactly where the list does.
         if node is not None and (bounds(node)[1] > top if is_above else bounds(node)[3] < bottom):
             return node
@@ -209,6 +209,30 @@ def check_other_posts(phone, fixture):
     print("Posts by others can be marked, reported and blocked.", flush=True)
 
 
+def check_sharing(phone, fixture):
+    """The address of the post, and that of what it shows if that is one thing."""
+    media = f"{fixture.origin}/pictrs/image/640x360.png"
+    for title, wanted in (("Two pictures", [f"{fixture.origin}/post/32"]), ("A page", [f"{fixture.origin}/post/33", "https://www.example.org/page"]),
+                          ("A wide picture", [f"{fixture.origin}/post/31", media])):
+        open_home(phone)
+        phone.tap(bring_up_whole(phone, title, "post_share"))
+        phone.await_text("Share Post Link")
+        found = [text for text in phone.texts() if re.match("https?://", text)]
+        assert found == wanted, f"{title!r} can be shared as {found}, not {wanted}"
+        if title == "A wide picture":
+            phone.element("Copy Image Link", tap=True)
+        else:
+            back(phone)
+        phone.await_text("Share Post Link", gone=True)
+    copied = phone.copied()
+    assert copied == media, f"This was copied: {copied!r}"
+    open_home(phone)
+    phone.tap(bring_up_whole(phone, "A wide picture", "post_share"))
+    with phone.share_sheet():
+        phone.element("Share Post Link", tap=True)
+    print("A post's address and that of its picture can be copied and shared.", flush=True)
+
+
 def check_screen(phone, fixture):
     """What happens on a post's own screen shows in the list, and the other way around."""
     open_home(phone)
@@ -300,8 +324,8 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_layouts, check_own_post, check_other_posts, check_screen, check_new_comments,
-                      check_labels, check_signed_out)
+            run_steps(args, (phone, fixture), check_layouts, check_own_post, check_other_posts, check_sharing, check_screen,
+                      check_new_comments, check_labels, check_signed_out)
 
 
 if __name__ == "__main__":

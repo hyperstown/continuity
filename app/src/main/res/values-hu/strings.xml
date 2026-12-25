@@ -134,7 +134,6 @@
     <string name="sort_time_month">Hónap</string>
     <string name="sort_time_year">Év</string>
     <string name="sort_time_all_time">Mindenkori</string>
-    <string name="no_activity_found_for_share">Van egy app ami nem tudja kezelni a megosztás műveletet</string>
     <string name="locked_post_comment_unavailable">Lezárt poszt. Komment nem elérhető.</string>
     <string name="locked_post_reply_unavailable">Lezárt poszt. Válasz nem lehetséges</string>
     <string name="text">SZÖVEG</string>
@@ -326,7 +325,6 @@
     <string name="copy_video_link">Videó link másolása</string>
     <string name="copy_link">Link másolása</string>
     <string name="copy_success">Kimásolva</string>
-    <string name="copy_link_failed">Nem lehet kimásolni a linket</string>
     <string name="copy_text">Másolás</string>
     <string name="copy_all">Összes másolása</string>
     <string name="copy_markdown">Markdown másolása</string>

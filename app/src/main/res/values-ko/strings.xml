@@ -147,7 +147,6 @@
     <string name="sort_time_month">"월"</string>
     <string name="sort_time_year">"년"</string>
     <string name="sort_time_all_time">"전체"</string>
-    <string name="no_activity_found_for_share">"공유를 할 수 있는 어플이 없습니다"</string>
     <string name="locked_post_comment_unavailable">"잠긴 글. 댓글을 달 수 없습니다."</string>
     <string name="locked_post_reply_unavailable">"잠긴 글. 답장할 수 없습니다."</string>
     <string name="text">"텍스트"</string>
@@ -295,7 +294,6 @@
     <string name="copy_video_link">"둥영상 링크 복사"</string>
     <string name="copy_link">"링크 복사"</string>
     <string name="copy_success">"복사됨"</string>
-    <string name="copy_link_failed">"링크를 복사할 수 없습니다"</string>
     <string name="copy_text">"복사"</string>
     <string name="copy_all">"모두 복사"</string>
     <string name="copy_markdown">"Markdown 복사"</string>

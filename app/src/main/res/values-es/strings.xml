@@ -143,7 +143,6 @@
     <string name="sort_time_month">Mes</string>
     <string name="sort_time_year">Año</string>
     <string name="sort_time_all_time">Todo el tiempo</string>
-    <string name="no_activity_found_for_share">No se encontró ninguna aplicación para compartir</string>
     <string name="locked_post_comment_unavailable">Publicación bloqueada. Comentar no disponible.</string>
     <string name="locked_post_reply_unavailable">Publicación bloqueada. Responder no disponible.</string>
     <string name="text">TEXTO</string>
@@ -337,7 +336,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="copy_video_link">Copiar enlace del vídeo</string>
     <string name="copy_link">Copiar enlace</string>
     <string name="copy_success">Copiado</string>
-    <string name="copy_link_failed">No fue posible copiar el enlace</string>
     <string name="copy_text">Copiar</string>
     <string name="copy_all">Copiar Todo</string>
     <string name="copy_markdown">Copiar usando Markdown</string>

@@ -151,7 +151,6 @@
     <string name="sort_time_year">année</string>
     <string name="sort_time_all_time">depuis la nuit des temps</string>
     <!-- Fuzzy -->
-    <string name="no_activity_found_for_share">Il n\'y a pas d\'application qui peut gérer l\'action de partage</string>
     <string name="locked_post_comment_unavailable">post verrouillée. Impossible de commenter.</string>
     <string name="locked_post_reply_unavailable">post verrouillée. Impossible de répondre.</string>
     <string name="text">TEXTE</string>
@@ -360,7 +359,6 @@
     <string name="copy_video_link">Copier le lien vidéo</string>
     <string name="copy_link">Copier le lien</string>
     <string name="copy_success">Copié</string>
-    <string name="copy_link_failed">Impossible de copier le lien</string>
     <string name="copy_text">Copier</string>
     <string name="copy_all">Tout copier</string>
     <string name="copy_markdown">Copier le markdown</string>

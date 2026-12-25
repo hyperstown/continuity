@@ -143,7 +143,6 @@
     <string name="sort_time_month">Месяц</string>
     <string name="sort_time_year">Год</string>
     <string name="sort_time_all_time">За всё время</string>
-    <string name="no_activity_found_for_share">Нет приложения, способного обработать действие «Поделиться»</string>
     <string name="locked_post_comment_unavailable">Заблокированный пост. Комментирование недоступно.</string>
     <string name="locked_post_reply_unavailable">Заблокированный пост. Ответ недоступен.</string>
     <string name="text">ТЕКСТ</string>
@@ -331,7 +330,6 @@
     <string name="copy_video_link">Скопировать ссылку на видео</string>
     <string name="copy_link">Скопировать ссылку</string>
     <string name="copy_success">Скопировано</string>
-    <string name="copy_link_failed">Невозможно скопировать ссылку</string>
     <string name="copy_text">Скопировать</string>
     <string name="copy_all">Скопировать всё</string>
     <string name="copy_markdown">Скопировать Markdown</string>

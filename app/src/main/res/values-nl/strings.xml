@@ -137,7 +137,6 @@
     <string name="sort_time_month">Maand</string>
     <string name="sort_time_year">Jaar</string>
     <string name="sort_time_all_time">Beste aller tijden</string>
-    <string name="no_activity_found_for_share">Er is geen app om dit mee te delen</string>
     <string name="locked_post_comment_unavailable">Dit bericht is vergrendeld.</string>
     <string name="locked_post_reply_unavailable">Het antwoord is niet beschikbaar omdat dit bericht is vergrendeld.</string>
     <string name="text">TEKST</string>
@@ -328,7 +327,6 @@ not: "5 uren" -->
     <string name="copy_video_link">Videolink kopiëren</string>
     <string name="copy_link">Link kopiëren</string>
     <string name="copy_success">Gekopieerd</string>
-    <string name="copy_link_failed">Kan de link niet kopiëren</string>
     <string name="copy_text">Kopiëren</string>
     <string name="copy_all">Alles kopiëren</string>
     <string name="copy_markdown">Markdown kopiëren</string>

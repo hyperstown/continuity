@@ -147,7 +147,6 @@ Behavior -->
     <string name="sort_time_year">वर्ष</string>
     <!-- I translated it to 'timeless' or 'irrelevant of time'. -->
     <string name="sort_time_all_time">असामयिक</string>
-    <string name="no_activity_found_for_share">कोई ऐसी एप्प उपलब्ध नहीं है जो साझा कर सके</string>
     <!-- Can someone tell me the context of the term 'locked'? -->
     <string name="locked_post_comment_unavailable">बंद पोस्ट। मतामत उपलब्ध नहि है।</string>
     <string name="locked_post_reply_unavailable">पोस्ट बन्ध है। मतमात नहि भेज सकते।</string>
@@ -345,7 +344,6 @@ Behavior -->
     <string name="copy_video_link">वीडियो लिंक कॉपी करें</string>
     <string name="copy_link">लिंक कॉपी करें</string>
     <string name="copy_success">कॉपी हो गया</string>
-    <string name="copy_link_failed">लिंक कॉपी नहीं कर सकता</string>
     <string name="copy_text">कॉपी</string>
     <string name="copy_all">सब कुछ कॉपी करें</string>
     <!-- What's markdown though? -->

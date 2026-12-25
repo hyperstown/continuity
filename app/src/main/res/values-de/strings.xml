@@ -142,7 +142,6 @@
     <string name="sort_time_month">Monat</string>
     <string name="sort_time_year">Jahr</string>
     <string name="sort_time_all_time">Gesamter Zeitraum</string>
-    <string name="no_activity_found_for_share">Es gibt keine App, die diese Teilen-Aktion unterstützt</string>
     <string name="locked_post_comment_unavailable">Gesperrter Beitrag. Kommentieren nicht verfügbar.</string>
     <string name="locked_post_reply_unavailable">Gesperrter Beitrag. Antworten nicht verfügbar.</string>
     <string name="text">TEXT</string>
@@ -340,7 +339,6 @@
     <string name="copy_video_link">Video-Link kopieren</string>
     <string name="copy_link">Link kopieren</string>
     <string name="copy_success">Kopiert</string>
-    <string name="copy_link_failed">Kann den Link nicht kopieren</string>
     <string name="copy_text">Kopieren</string>
     <string name="copy_all">Alles kopieren</string>
     <string name="copy_markdown">Markdown kopieren</string>

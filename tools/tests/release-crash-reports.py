@@ -105,7 +105,12 @@ def check_about(phone):
     time.sleep(3)
     link = opened_link(phone)
     assert link and link.startswith("https://github.com/"), f"Report a Problem opened {link}"
-    print("About leads to Continuity's repository and issue tracker.", flush=True)
+    close_question(phone)
+    phone.open_setting("About")
+    phone.scroll_to("Share")
+    with phone.share_sheet():
+        phone.element("Share", tap=True)
+    print("About leads to Continuity's repository and issue tracker, and lets the user share them.", flush=True)
     close_question(phone)
 
 

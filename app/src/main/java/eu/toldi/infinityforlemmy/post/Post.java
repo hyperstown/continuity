@@ -38,7 +38,6 @@ public class Post implements Parcelable, Cloneable {
     String title;
     String altText;
     String selfText;
-    private String selfTextPlain;
     private String selfTextPlainTrimmed;
     String url;
     /** The file of the video or GIF. For a video on a page, it is null until somebody has looked it up. */
@@ -102,7 +101,6 @@ public class Post implements Parcelable, Cloneable {
         title = in.readString();
         altText = in.readString();
         selfText = in.readString();
-        selfTextPlain = in.readString();
         selfTextPlainTrimmed = in.readString();
         url = in.readString();
         videoUrl = in.readString();
@@ -190,14 +188,6 @@ public class Post implements Parcelable, Cloneable {
 
     public void setSelfText(String selfText) {
         this.selfText = selfText;
-    }
-
-    public String getSelfTextPlain() {
-        return selfTextPlain;
-    }
-
-    public void setSelfTextPlain(String selfTextPlain) {
-        this.selfTextPlain = selfTextPlain;
     }
 
     public String getSelfTextPlainTrimmed() {
@@ -411,7 +401,6 @@ public class Post implements Parcelable, Cloneable {
         title = newer.title;
         altText = newer.altText;
         selfText = newer.selfText;
-        selfTextPlain = newer.selfTextPlain;
         selfTextPlainTrimmed = newer.selfTextPlainTrimmed;
         url = newer.url;
         // Only this device looks for the files of some videos and the sizes of their pictures.
@@ -501,7 +490,6 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeString(title);
         parcel.writeString(altText);
         parcel.writeString(selfText);
-        parcel.writeString(selfTextPlain);
         parcel.writeString(selfTextPlainTrimmed);
         parcel.writeString(url);
         parcel.writeString(videoUrl);

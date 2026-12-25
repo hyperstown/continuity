@@ -143,7 +143,6 @@
     <string name="sort_time_month">Mjesec</string>
     <string name="sort_time_year">Godina</string>
     <string name="sort_time_all_time">Svo vrijeme</string>
-    <string name="no_activity_found_for_share">Nema aplikacije koja može podijeliti ovo</string>
     <string name="locked_post_comment_unavailable">Zaključana objava. Komentiranje nedostupno.</string>
     <string name="locked_post_reply_unavailable">Zaključana objava. Odgovaranje nedostupno.</string>
     <string name="text">TEKST</string>
@@ -337,7 +336,6 @@
     <string name="copy_video_link">Kopiraj poveznicu videozapisa</string>
     <string name="copy_link">Kopiraj poveznicu</string>
     <string name="copy_success">Kopirano</string>
-    <string name="copy_link_failed">Nije moguće kopirati poveznicu</string>
     <string name="copy_text">Kopiraj</string>
     <string name="copy_all">Kopiraj sve</string>
     <string name="copy_markdown">Kopiraj Markdown</string>

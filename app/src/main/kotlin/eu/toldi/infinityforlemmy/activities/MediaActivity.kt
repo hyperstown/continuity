@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.activities
 
 import android.Manifest
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -122,7 +121,7 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
     private val page get() = supportFragmentManager.findFragmentByTag("f" + views.mediaPages.currentItem) as? MediaPageFragment
 
     private val askForStorage = registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-        if (isGranted) download() else say(R.string.no_storage_permission)
+        if (isGranted) download() else Toast.makeText(this, R.string.no_storage_permission, Toast.LENGTH_SHORT).show()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -148,7 +147,7 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
         })
         views.mediaCaption.setOnClickListener { setCaptionOpen(views.mediaCaption.ellipsize != null) }
         views.mediaCaption.setOnLongClickListener {
-            copyLink(views.mediaCaption.text.toString())
+            copyText(views.mediaCaption.text.toString())
             true
         }
         if (model.areBarsShown.value == null) {
@@ -452,9 +451,9 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
                     download()
                 }
             }
-            R.id.action_share_media -> if (media != null && media.kind != MediaKind.VIDEO) actions.share(media) else shareLink()
+            R.id.action_share_media -> if (media != null && media.kind != MediaKind.VIDEO) actions.share(media) else getLink()?.let(::shareText)
             R.id.action_copy_picture -> media?.let(actions::copy)
-            R.id.action_copy_link -> getLink()?.let(::copyLink)
+            R.id.action_copy_link -> getLink()?.let(::copyText)
             R.id.action_open_in_browser -> getLink()?.let { startActivity(LinkResolverActivity.browserIntent(this, it)) }
             R.id.action_set_wallpaper -> media?.let {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) WallpaperBottomSheetFragment().show(supportFragmentManager, null) else setWallpaper(0)
@@ -469,15 +468,6 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
         media?.let { Downloads.start(this, it, model.post.value?.communityInfo?.name, model.isNsfw) }
     }
 
-    private fun shareLink() {
-        val intent = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, getLink() ?: return)
-        try {
-            startActivity(Intent.createChooser(intent, getString(R.string.share)))
-        } catch (e: ActivityNotFoundException) {
-            say(R.string.no_app)
-        }
-    }
-
     /** @param screens those of [android.app.WallpaperManager] that get it */
     fun setWallpaper(screens: Int) {
         media?.let { actions.setAsWallpaper(it, screens) }
@@ -485,5 +475,4 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
 
     val video: VideoModel? get() = model.video.value
 
-    private fun say(text: Int) = Toast.makeText(this, text, Toast.LENGTH_SHORT).show()
 }

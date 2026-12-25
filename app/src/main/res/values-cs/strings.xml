@@ -140,7 +140,6 @@
     <string name="sort_time_month">Měsíc</string>
     <string name="sort_time_year">Rok</string>
     <string name="sort_time_all_time">Za celou dobu</string>
-    <string name="no_activity_found_for_share">Nemáte žádnou aplikaci, která by zvládla akci sdílení</string>
     <string name="locked_post_comment_unavailable">Uzamčený příspěvek. Komentování nedostupné.</string>
     <string name="locked_post_reply_unavailable">Uzamčený příspěvek. Odpovídání nedostupné.</string>
     <string name="text">TEXT</string>
@@ -325,7 +324,6 @@
     <string name="copy_video_link">Zkopírovat odkaz videa</string>
     <string name="copy_link">Zkopírovat odkaz</string>
     <string name="copy_success">Zkopírováno</string>
-    <string name="copy_link_failed">Nelze zkopírovat odkaz</string>
     <string name="copy_text">Zkopírovat</string>
     <string name="copy_all">Zkopírovat vše</string>
     <string name="copy_markdown">Zkopírovat markdown</string>

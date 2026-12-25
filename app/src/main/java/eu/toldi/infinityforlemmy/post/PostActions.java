@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.post;
 
 import android.content.SharedPreferences;
-import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
 
@@ -308,27 +307,18 @@ public final class PostActions {
     }
 
     public void share(Post post) {
-        Bundle arguments = new Bundle();
-        arguments.putString(ShareLinkBottomSheetFragment.EXTRA_POST_LINK, getLink(post));
         int type = post.getPostType();
-        if (type != Post.TEXT_TYPE) {
-            arguments.putInt(ShareLinkBottomSheetFragment.EXTRA_MEDIA_TYPE, type);
-            if (type != Post.GALLERY_TYPE) {
-                arguments.putString(ShareLinkBottomSheetFragment.EXTRA_MEDIA_LINK,
-                        type == Post.VIDEO_TYPE && post.getVideoPage() == null ? post.getVideoUrl() : post.getUrl());
-            }
-        }
-        ShareLinkBottomSheetFragment sheet = new ShareLinkBottomSheetFragment();
-        sheet.setArguments(arguments);
-        sheet.show(activity.getSupportFragmentManager(), null);
+        boolean isAboutOneAddress = type != Post.TEXT_TYPE && type != Post.GALLERY_TYPE;
+        String address = type == Post.VIDEO_TYPE && post.getVideoPage() == null ? post.getVideoUrl() : post.getUrl();
+        ShareLinkBottomSheetFragment.show(activity, getLink(post), isAboutOneAddress ? address : null, type);
     }
 
     public void copyLink(Post post) {
-        activity.copyLink(getLink(post));
+        activity.copyText(getLink(post));
     }
 
     public void copyText(Post post) {
-        CopyTextBottomSheetFragment.show(activity.getSupportFragmentManager(), post.getSelfTextPlain(), post.getSelfText());
+        CopyTextBottomSheetFragment.show(activity, post.getSelfText());
     }
 
     public void crosspost(Post post) {

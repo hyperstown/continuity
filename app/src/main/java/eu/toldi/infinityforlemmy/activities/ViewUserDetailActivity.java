@@ -132,7 +132,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
                 builder.linkColor(mCustomThemeWrapper.getLinkColor());
             }
         }, (textView, url) -> {
-            UrlMenuBottomSheetFragment.newInstance(url).show(getSupportFragmentManager(), null);
+            UrlMenuBottomSheetFragment.show(this, url);
             return true;
         }, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
     }
@@ -187,7 +187,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         markwon.setMarkdown(binding.descriptionTextView, data.getBio());
         binding.descriptionTextView.setOnLongClickListener(view -> {
             if (!binding.descriptionTextView.hasSelection()) {
-                CopyTextBottomSheetFragment.show(getSupportFragmentManager(), data.getBio(), null);
+                CopyTextBottomSheetFragment.show(this, data.getBio());
             }
             return true;
         });

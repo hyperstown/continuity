@@ -28,9 +28,7 @@ class RowMarkdown(
     private class Shown(val markdown: String, val isNsfw: Boolean)
 
     private val markwon = MarkdownUtils.createFullRedditMarkwon(activity, Look(), color, color or 0xFF000000.toInt(), glide, { _, address ->
-        if (!activity.isFinishing && !activity.isDestroyed) {
-            UrlMenuBottomSheetFragment.newInstance(address).show(activity.supportFragmentManager, null)
-        }
+        UrlMenuBottomSheetFragment.show(activity, address)
         true
     }, showsPicturesAsLinks)
 

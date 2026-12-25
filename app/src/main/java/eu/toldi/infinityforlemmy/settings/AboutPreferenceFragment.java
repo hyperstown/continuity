@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.settings;
 
-
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -50,14 +49,7 @@ public class AboutPreferenceFragment extends CustomFontPreferenceFragmentCompat 
 
         if (sharePreference != null) {
             sharePreference.setOnPreferenceClickListener(preference -> {
-                Intent intent = new Intent(Intent.ACTION_SEND);
-                intent.setType("text/plain");
-                intent.putExtra(Intent.EXTRA_TEXT, getString(R.string.share_this_app));
-                if (intent.resolveActivity(activity.getPackageManager()) != null) {
-                    activity.startActivity(intent);
-                } else {
-                    Toast.makeText(activity, R.string.no_app, Toast.LENGTH_SHORT).show();
-                }
+                activity.shareText(getString(R.string.share_this_app));
                 return true;
             });
         }

@@ -139,7 +139,6 @@
     <string name="sort_time_month">За місяцем</string>
     <string name="sort_time_year">За роком</string>
     <string name="sort_time_all_time">Увесь час</string>
-    <string name="no_activity_found_for_share">Нема програми для обробки поширення</string>
     <string name="locked_post_comment_unavailable">Допис замкнено. Коментувати неможливо.</string>
     <string name="locked_post_reply_unavailable">Допис замкнено. Відповідати неможливо.</string>
     <string name="text">ТЕКСТ</string>
@@ -322,7 +321,6 @@
     <string name="copy_video_link">Копіювати посилання на відео</string>
     <string name="copy_link">Копіювати посилання</string>
     <string name="copy_success">Скопійовано</string>
-    <string name="copy_link_failed">Неможливо скопіювати посилання</string>
     <string name="copy_text">Копіювати</string>
     <string name="copy_all">Копіювати все</string>
     <string name="copy_markdown">Копіювати з розміткою</string>

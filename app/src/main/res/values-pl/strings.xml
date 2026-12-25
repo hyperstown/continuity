@@ -139,7 +139,6 @@
     <string name="sort_time_month">Miesiąc</string>
     <string name="sort_time_year">Rok</string>
     <string name="sort_time_all_time">Od początku</string>
-    <string name="no_activity_found_for_share">Brak aplikacji zdolnej do udostępnienia</string>
     <string name="locked_post_comment_unavailable">Post zablokowany. Nie można skomentować.</string>
     <string name="locked_post_reply_unavailable">Post zablokowany. Nie można odpowiedzieć.</string>
     <string name="text">TEKST</string>
@@ -327,7 +326,6 @@
     <string name="copy_video_link">Kopiuj link do filmu</string>
     <string name="copy_link">Kopiuj link</string>
     <string name="copy_success">Skopiowano</string>
-    <string name="copy_link_failed">Nie można skopiować linku</string>
     <string name="copy_text">Kopiuj</string>
     <string name="copy_all">Kopiuj wszystko</string>
     <string name="copy_markdown">Kopiuj zaznaczone</string>

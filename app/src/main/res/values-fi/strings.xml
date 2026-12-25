@@ -385,7 +385,6 @@
     <string name="disable_nsfw">Poista NSFW käytöstä</string>
     <string name="save_comment">Tallenna</string>
     <string name="choose_a_communities">Valitse yhteisö</string>
-    <string name="copy_link_failed">Linkkiä ei voi kopioida</string>
     <string name="share_theme">Jaa teema</string>
     <string name="comment_continue_thread">Jatka ketjua</string>
     <string name="no_communities">Yhteisöjä ei löytynyt</string>
@@ -504,7 +503,6 @@
     <string name="comment_content_required">Missä on kiinnostava ajatuksesi?</string>
     <string name="title_required">Viesti tarvitsee hyvän otsikon</string>
     <string name="download_started">Lataus aloitettu. Katso ilmoitus edistyksestä.</string>
-    <string name="no_activity_found_for_share">Ei ole olemassa sovellusta, joka pystyisi käsittelemään tämän jakotoiminnon</string>
     <string name="posting_gallery">Lähetetään galleriaa</string>
     <string name="mark_nsfw_failed">NSFW:ksi merkitseminen epäonnistui</string>
     <string name="unmark_nsfw_success">Poistettiin NSFW-merkintä onnistuneesti</string>

@@ -5,7 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.annotation.StringRes
+import androidx.core.view.ViewCompat
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment
@@ -32,6 +34,14 @@ abstract class OptionsBottomSheetFragment : LandscapeExpandedRoundedBottomSheetD
         addOptions()
     }
 
+    /** Adds a line that says what the options below it are about. */
+    protected fun addHeading(text: String) {
+        val row = addRow(text)
+        row.setTextColor((activity as BaseActivity).customThemeWrapper.secondaryTextColor)
+        row.background = null
+        ViewCompat.setAccessibilityHeading(row, true)
+    }
+
     /**
      * @param icon 0 for none
      * @param isCurrent whether this is what applies now
@@ -42,9 +52,7 @@ abstract class OptionsBottomSheetFragment : LandscapeExpandedRoundedBottomSheetD
     }
 
     protected fun addOption(icon: Int, title: String, isCurrent: Boolean = false, closes: Boolean = true, onChosen: () -> Unit) {
-        val row = ItemOptionBinding.inflate(LayoutInflater.from(list.context), list, true).root
-        row.text = title
-        (activity as BaseActivity).typeface?.let(row::setTypeface)
+        val row = addRow(title)
         row.isSelected = isCurrent
         row.setCompoundDrawablesRelativeWithIntrinsicBounds(icon, 0,
             if (isCurrent) R.drawable.ic_round_check_circle_day_night_24dp else 0, 0)
@@ -54,5 +62,12 @@ abstract class OptionsBottomSheetFragment : LandscapeExpandedRoundedBottomSheetD
                 dismiss()
             }
         }
+    }
+
+    private fun addRow(text: String): TextView {
+        val row = ItemOptionBinding.inflate(LayoutInflater.from(list.context), list, true).root
+        row.text = text
+        (activity as BaseActivity).typeface?.let(row::setTypeface)
+        return row
     }
 }

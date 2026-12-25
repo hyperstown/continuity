@@ -1,8 +1,6 @@
 package eu.toldi.infinityforlemmy.activities
 
 import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -336,14 +334,14 @@ class AccountSettingsActivity : BaseActivity() {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     } catch (e: ActivityNotFoundException) {
-                        copy(url)
+                        copyText(url, true)
                     }
                     Handler(Looper.getMainLooper()).postDelayed({
                         if (!isFinishing) askTotpCode(R.string.account_settings_enable_2fa, true)
                     }, 500)
                 }
                 .setNegativeButton(R.string.copy_text) { _, _ ->
-                    copy(url)
+                    copyText(url, true)
                     askTotpCode(R.string.account_settings_enable_2fa, true)
                 }
                 .show()
@@ -364,12 +362,6 @@ class AccountSettingsActivity : BaseActivity() {
             .setPositiveButton(title) { _, _ -> model.updateTotp(code.text.toString().trim(), enable) }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
-    }
-
-    private fun copy(text: String) {
-        val clipboard = getSystemService(ClipboardManager::class.java)
-        clipboard?.setPrimaryClip(ClipData.newPlainText(getString(R.string.account_settings_2fa_code), text))
-        Toast.makeText(this, R.string.copy_success, Toast.LENGTH_SHORT).show()
     }
 
     private fun confirmImport(uri: Uri) {

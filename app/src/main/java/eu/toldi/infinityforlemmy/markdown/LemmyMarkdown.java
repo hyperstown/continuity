@@ -12,6 +12,7 @@ import org.commonmark.node.BlockQuote;
 import org.commonmark.node.BulletList;
 import org.commonmark.node.Code;
 import org.commonmark.node.CustomBlock;
+import org.commonmark.node.Document;
 import org.commonmark.node.FencedCodeBlock;
 import org.commonmark.node.HardLineBreak;
 import org.commonmark.node.Heading;
@@ -74,12 +75,21 @@ public final class LemmyMarkdown {
      * shows what a spoiler hides.
      */
     public static String toPreviewText(String markdown) {
+        return write(markdown, false).replaceAll("[ \\t]+\\n", "\n").replaceAll("\\n{3,}", "\n\n");
+    }
+
+    /** What is left to read without the signs of Markdown. Nothing is hidden. */
+    public static String toPlainText(String markdown) {
+        return write(markdown, true);
+    }
+
+    private static String write(String markdown, boolean isWhole) {
         if (markdown == null || markdown.trim().isEmpty()) {
             return "";
         }
-        PreviewText preview = new PreviewText();
-        PREVIEW_PARSER.parse(markdown).accept(preview);
-        return preview.text.toString().replaceAll("[ \\t]+\\n", "\n").replaceAll("\\n{3,}", "\n\n").trim();
+        PlainText plain = new PlainText(isWhole);
+        PREVIEW_PARSER.parse(markdown).accept(plain);
+        return plain.text.toString().trim();
     }
 
     /** A picture that a text shows. */
@@ -109,7 +119,7 @@ public final class LemmyMarkdown {
                 if (isEmoji || url == null) {
                     return;
                 }
-                PreviewText description = new PreviewText();
+                PlainText description = new PlainText(false);
                 description.visitChildren(node);
                 String altText = description.text.toString().trim();
                 pictures.add(new Picture(url.toString(), altText.isEmpty() ? null : altText));
@@ -205,12 +215,33 @@ public final class LemmyMarkdown {
         }
     }
 
-    private static class PreviewText extends AbstractVisitor {
+    private static class PlainText extends AbstractVisitor {
         final StringBuilder text = new StringBuilder();
+        /** Whether to write what spoilers hide, and to leave an empty line between paragraphs. */
+        private final boolean isWhole;
+
+        PlainText(boolean isWhole) {
+            this.isWhole = isWhole;
+        }
 
         @Override
         protected void visitChildren(Node parent) {
-            super.visitChildren(parent);
+            boolean hasParagraphs = isWhole
+                    && (parent instanceof Document || parent instanceof BlockQuote || parent instanceof SpoilerBlock);
+            for (Node node = parent.getFirstChild(); node != null; node = node.getNext()) {
+                node.accept(this);
+                if (hasParagraphs) {
+                    endParagraph();
+                }
+            }
+        }
+
+        private void endParagraph() {
+            endBlock();
+            int length = text.length();
+            if (length > 1 && text.charAt(length - 2) != '\n') {
+                text.append('\n');
+            }
         }
 
         private void endBlock() {
@@ -304,7 +335,7 @@ public final class LemmyMarkdown {
 
         @Override
         public void visit(CustomBlock node) {
-            if (node instanceof SpoilerBlock) {
+            if (node instanceof SpoilerBlock && !isWhole) {
                 endBlock();
                 text.append(COLLAPSED).append(' ');
                 Node title = node.getFirstChild();

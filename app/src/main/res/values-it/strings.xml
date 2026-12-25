@@ -137,7 +137,6 @@
     <string name="sort_time_month">Mese</string>
     <string name="sort_time_year">Anno</string>
     <string name="sort_time_all_time">Sempre</string>
-    <string name="no_activity_found_for_share">Nessun\'app in grado di condividere</string>
     <string name="locked_post_comment_unavailable">Impossibile commentare, il post è bloccato.</string>
     <string name="locked_post_reply_unavailable">Impossibile rispondere, il post è bloccato.</string>
     <string name="text">TESTO</string>
@@ -318,7 +317,6 @@
     <string name="copy_video_link">Copia il link al video</string>
     <string name="copy_link">Copia il link</string>
     <string name="copy_success">Copiato</string>
-    <string name="copy_link_failed">Impossibile copiare il link</string>
     <string name="copy_text">Copia</string>
     <string name="copy_all">Copia Tutto</string>
     <string name="copy_markdown">Copia Markdown</string>

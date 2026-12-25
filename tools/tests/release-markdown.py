@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that Lemmy Markdown shows as it does on Lemmy: spoiler blocks, ^superscript^ and ~subscript~, HTML as typed,
-tables with working links, feed previews that keep spoilers hidden, and a Markdown toolbar that writes Lemmy's syntax."""
+tables with working links, feed previews that keep spoilers hidden, a Markdown toolbar that writes Lemmy's syntax, and that
+texts can be copied with it and without it."""
 
 import os
 import subprocess
@@ -27,6 +28,23 @@ First hidden
 :::
 
 {SCRIPTS}
+
+{LITERAL}
+
+{HTML}
+
+After the spoilers"""
+PLAIN_POST = f"""Plot twist
+
+The butler did it
+
+Two parts
+
+First hidden
+
+• Second hidden
+
+Water is H2O and E = mc2.
 
 {LITERAL}
 
@@ -210,6 +228,23 @@ def check_post(phone):
     tap_title(phone, "▶ Plot twist", "The butler did it")
 
 
+def check_copying(phone):
+    """A long press on the text offers it as it was written and as one reads it."""
+    def choose(option):
+        phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", "22")
+        left, top, _, bottom = bounds(find_text(phone, "After the spoilers"))
+        place = str(left + 60), str((top + bottom) // 2)
+        phone.adb("shell", "input", "swipe", *place, *place, "900")
+        phone.element(option, tap=True)
+    choose("Copy Raw Text")
+    phone.element("android:id/button1", tap=True)
+    for wanted in (PLAIN_POST, POST_BODY):
+        copied = phone.copied()
+        require(copied == wanted, f"This was copied: {copied!r}")
+        if wanted is PLAIN_POST:
+            choose("Copy All Markdown")
+
+
 def check_comment(phone):
     comment = find_text(phone, "Comment spoiler").get("text")
     require("Hidden in comment" not in comment and "After the comment spoiler" in comment,
@@ -297,6 +332,7 @@ def check_table_links(phone):
     require(any("Also here" in t for t in texts(phone)), "Opening a link in a comment's table must not collapse the comment")
     phone.adb("shell", "input", "swipe", str(x), str(y), str(x), str(y), "900")
     phone.element("Copy Link")
+    require(any(re.fullmatch(r"http://\S+/c/sample", text) for text in texts(phone)), f"The menu does not name the link: {texts(phone)}")
     phone.adb("shell", "input", "keyevent", "4")
 
 
@@ -355,8 +391,8 @@ def main():
             phone.sign_in("tester", fixture.origin)
             if args.no_immersive:
                 set_immersive_interface(phone, False)
-            run_steps(args, (phone,), check_feed_preview, check_post, check_comment, check_table_links, check_table_screens,
-                      check_toolbar, check_messages)
+            run_steps(args, (phone,), check_feed_preview, check_post, check_comment, check_copying, check_table_links,
+                      check_table_screens, check_toolbar, check_messages)
 
 
 if __name__ == "__main__":

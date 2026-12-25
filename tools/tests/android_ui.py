@@ -297,8 +297,8 @@ class Emulator:
             time.sleep(0.5)
         self.tap(node)
 
-    def below(self, label, resource_id):
-        """The first view with this id below a label, such as a button of the post with this title."""
+    def below(self, label, resource_id, waits=True):
+        """The first view with this id below a label, such as a button of the post with this title. Without waiting, None if there is none yet."""
         deadline = time.monotonic() + 20
         while True:
             found = self.nodes()
@@ -306,6 +306,8 @@ class Emulator:
             for node in found if labels else []:
                 if node.get("resource-id", "").removeprefix(self.app + ":id/") == resource_id and bounds(node)[1] >= labels[0][3]:
                     return node
+            if not waits:
+                return None
             if time.monotonic() > deadline:
                 raise AssertionError(f"No {resource_id} below {label!r}: {self.texts()}")
             time.sleep(0.5)
@@ -426,6 +428,31 @@ class Emulator:
         self.adb("shell", "input", "text", text)
         if "mInputShown=true" in self.adb("shell", "dumpsys", "input_method"):
             self.adb("shell", "input", "keyevent", "4")
+
+    def copied(self):
+        """The text that the app has copied. Only the app in front may read the clipboard, so this puts it into a text field."""
+        def clear():
+            self.adb("shell", "input", "keycombination", "113", "29")  # Ctrl and A
+            self.adb("shell", "input", "keyevent", "67")
+        self.start("ComposePostActivity")
+        self.element("text", tap=True)
+        time.sleep(1)
+        clear()
+        self.adb("shell", "input", "keyevent", "279")
+        time.sleep(1)
+        text = next(node.get("text", "") for node in self.nodes() if node.get("resource-id", "").endswith("/text"))
+        clear()  # Nothing is left to keep as a draft.
+        return text
+
+    @contextmanager
+    def share_sheet(self):
+        """Expects that Android is asked to let the user choose an app to share something with."""
+        self.adb("logcat", "-c")
+        yield
+        deadline = time.monotonic() + 20
+        while "android.intent.action.CHOOSER" not in (log := self.adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I")):
+            assert time.monotonic() < deadline, f"Nothing asks where to share this: {log}"
+            time.sleep(0.5)
 
     def sign_in(self, name, origin):
         for attempt in range(3):

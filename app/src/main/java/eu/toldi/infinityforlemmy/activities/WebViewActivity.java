@@ -1,9 +1,6 @@
 package eu.toldi.infinityforlemmy.activities;
 
 import android.content.ActivityNotFoundException;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
@@ -184,26 +181,10 @@ public class WebViewActivity extends BaseActivity {
             webView.reload();
             return true;
         } else if (item.getItemId() == R.id.action_share_link_web_view_activity) {
-            try {
-                Intent intent = new Intent(Intent.ACTION_SEND);
-                intent.setType("text/plain");
-                intent.putExtra(Intent.EXTRA_TEXT, url);
-                startActivity(Intent.createChooser(intent, getString(R.string.share)));
-            } catch (ActivityNotFoundException e) {
-                Toast.makeText(this, R.string.no_activity_found_for_share, Toast.LENGTH_SHORT).show();
-            }
+            shareText(url);
             return true;
         } else if (item.getItemId() == R.id.action_copy_link_web_view_activity) {
-            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null) {
-                ClipData clip = ClipData.newPlainText("simple text", url);
-                clipboard.setPrimaryClip(clip);
-                if (android.os.Build.VERSION.SDK_INT < 33) {
-                    Toast.makeText(this, R.string.copy_success, Toast.LENGTH_SHORT).show();
-                }
-            } else {
-                Toast.makeText(this, R.string.copy_link_failed, Toast.LENGTH_SHORT).show();
-            }
+            copyText(url);
             return true;
         } else if (item.getItemId() == R.id.action_open_external_browser_web_view_activity) {
             try {

@@ -141,7 +141,6 @@
     <string name="sort_time_month">Mês</string>
     <string name="sort_time_year">Ano</string>
     <string name="sort_time_all_time">Desde sempre</string>
-    <string name="no_activity_found_for_share">Não há nenhuma aplicação que possa lidar com a ação de partilha</string>
     <string name="locked_post_comment_unavailable">Publicação bloqueada. Comentários indisponíveis.</string>
     <string name="locked_post_reply_unavailable">Publicação bloqueada. Respostas indisponíveis.</string>
     <string name="text">TEXTO</string>
@@ -328,7 +327,6 @@
     <string name="copy_video_link">Copiar Endereço do Vídeo</string>
     <string name="copy_link">Copiar Endereço</string>
     <string name="copy_success">Copiado</string>
-    <string name="copy_link_failed">Não foi possível copiar a ligação</string>
     <string name="copy_text">Copiar</string>
     <string name="copy_all">Copiar Tudo</string>
     <string name="copy_markdown">Copiar Markdown</string>

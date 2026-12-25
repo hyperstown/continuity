@@ -84,8 +84,7 @@ class MessageActions(private val activity: BaseActivity) {
             ChangeReport(activity, 0, if (isDeleted) R.string.message_delete_failed else R.string.message_restore_failed))
     }
 
-    fun copyText(message: PrivateMessage) =
-        CopyTextBottomSheetFragment.show(activity.supportFragmentManager, message.text, message.text)
+    fun copyText(message: PrivateMessage) = CopyTextBottomSheetFragment.show(activity, message.text)
 
     /** Reports the message to the administrators of the instance. */
     fun report(message: PrivateMessage) {
