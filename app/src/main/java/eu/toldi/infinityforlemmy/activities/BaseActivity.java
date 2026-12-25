@@ -584,6 +584,38 @@ public abstract class BaseActivity extends AppCompatActivity {
                 BaseActivity.this.onPageSelected(position);
             }
         });
+        ((RecyclerView) pages.getChildAt(0)).addOnChildAttachStateChangeListener(new RecyclerView.OnChildAttachStateChangeListener() {
+            @Override
+            public void onChildViewAttachedToWindow(@NonNull View page) {
+                if (page instanceof ViewGroup) {
+                    renewLayoutRequests((ViewGroup) page);
+                }
+            }
+
+            @Override
+            public void onChildViewDetachedFromWindow(@NonNull View page) {
+            }
+        });
+    }
+
+    /**
+     * Lets the views of a page that still wait for their layout ask for it again. Android only remembers them, but not their
+     * parents, if the page leaves the screen during a layout and something else on it asks for one at that moment, as the
+     * circle that shows the loading does. What has just been loaded would then stay invisible.
+     */
+    private static void renewLayoutRequests(ViewGroup parent) {
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i);
+            if (child.getVisibility() == View.GONE) {
+                continue;
+            }
+            if (child.isLayoutRequested() && !parent.isLayoutRequested()) {
+                child.requestLayout();
+            }
+            if (child instanceof ViewGroup) {
+                renewLayoutRequests((ViewGroup) child);
+            }
+        }
     }
 
     protected void onPageSelected(int position) {
