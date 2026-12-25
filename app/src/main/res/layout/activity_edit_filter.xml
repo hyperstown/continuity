@@ -312,7 +312,7 @@
                             android:fontFamily="?attr/font_family"
                             android:minHeight="48dp"
                             android:saveEnabled="false"
-                            android:text="@string/bottom_sheet_post_image"
+                            android:text="@string/post_type_image"
                             android:textSize="?attr/font_16" />
 
                     </LinearLayout>
@@ -340,7 +340,7 @@
                             android:fontFamily="?attr/font_family"
                             android:minHeight="48dp"
                             android:saveEnabled="false"
-                            android:text="@string/bottom_sheet_post_video"
+                            android:text="@string/post_type_video"
                             android:textSize="?attr/font_16" />
 
                         <com.google.android.material.checkbox.MaterialCheckBox

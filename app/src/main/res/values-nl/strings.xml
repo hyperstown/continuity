@@ -117,8 +117,8 @@
     <string name="multi_reddits">MultiCommunity</string>
     <string name="bottom_sheet_post_text">Tekst</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Afbeelding</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Afbeelding</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Er is geen camera-app beschikbaar</string>
     <string name="error_creating_temp_file">Het tijdelijke bestand kan niet worden aangemaakt</string>
     <string name="spoiler">Leeswaarschuwing</string>

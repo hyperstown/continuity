@@ -98,6 +98,22 @@ public class LemmyPostMediaTest {
         assertEquals("https://a.test/a.gif", post.getVideoUrl());
     }
 
+    @Test public void aTextCanShowVideos() throws Exception {
+        JSONObject view = view();
+        JSONObject item = view.getJSONObject("post").put("url", JSONObject.NULL).put("body", "![A](https://a.test/a.mp4)");
+        Post post = ParsePost.parseBasicData(view);
+        assertEquals(Post.VIDEO_TYPE, post.getPostType());
+        assertEquals("https://a.test/a.mp4", post.getVideoUrl());
+        assertEquals("A", post.getAltText());
+        assertTrue(post.getPreviews().isEmpty());
+        item.put("body", "![A](https://a.test/a.mp4) ![](https://a.test/b.jpg)");
+        post = ParsePost.parseBasicData(view);
+        assertEquals(Post.GALLERY_TYPE, post.getPostType());
+        assertEquals(Arrays.asList(new Media("https://a.test/a.mp4", MediaKind.VIDEO, "a.mp4", "A"),
+                new Media("https://a.test/b.jpg", MediaKind.IMAGE, "b.jpg", "")), post.getGallery());
+        assertTrue(post.getPreviews().isEmpty());
+    }
+
     @Test public void imgursVideosAreLinkedByTheirPages() throws Exception {
         JSONObject view = view();
         view.getJSONObject("post").put("url", "https://i.imgur.com/AbC123.gifv");

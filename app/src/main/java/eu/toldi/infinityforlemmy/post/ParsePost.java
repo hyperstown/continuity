@@ -6,7 +6,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
 import eu.toldi.infinityforlemmy.markdown.LemmyMarkdown;
@@ -94,35 +93,32 @@ public final class ParsePost {
         String thumbnail = result.thumbnailUrl;
         if (url.isEmpty()) {
             result.postType = Post.TEXT_TYPE;
-            List<LemmyMarkdown.Picture> pictures = LemmyMarkdown.getPictures(body);
-            if (pictures.size() == 1) {
-                LemmyMarkdown.Picture picture = pictures.get(0);
-                result.postType = Post.IMAGE_TYPE;
-                result.url = picture.url;
-                result.altText = picture.altText;
-                if (MediaKind.of(null, picture.url) == MediaKind.GIF) {
-                    result.postType = Post.GIF_TYPE;
-                    result.setVideoUrl(picture.url);
-                }
-            } else if (pictures.size() > 1) {
-                result.postType = Post.GALLERY_TYPE;
-                ArrayList<Media> gallery = new ArrayList<>();
-                for (LemmyMarkdown.Picture picture : pictures) {
-                    gallery.add(Media.inText(picture.url, picture.altText));
-                }
-                result.setGallery(gallery);
+            ArrayList<Media> media = new ArrayList<>();
+            for (LemmyMarkdown.Picture picture : LemmyMarkdown.getPictures(body)) {
+                media.add(Media.inText(picture.url, picture.altText));
             }
-            result.mediaInText = !pictures.isEmpty();
-            if (thumbnail.isEmpty() && !pictures.isEmpty()) {
-                thumbnail = pictures.get(0).url;
+            if (media.size() == 1) {
+                Media only = media.get(0);
+                result.postType = getType(only);
+                result.url = only.getAddress();
+                result.altText = only.getCaption();
+                if (result.postType != Post.IMAGE_TYPE) {
+                    result.setVideoUrl(only.getAddress());
+                }
+            } else if (media.size() > 1) {
+                result.postType = Post.GALLERY_TYPE;
+                result.setGallery(media);
+            }
+            result.mediaInText = !media.isEmpty();
+            if (thumbnail.isEmpty() && !media.isEmpty() && media.get(0).getKind() != MediaKind.VIDEO) {
+                thumbnail = media.get(0).getAddress();
             }
         } else {
             HttpUrl address = HttpUrl.parse(url);
             MediaLink link = address == null ? null : MediaLink.read(address, JSONUtils.text(post, "url_content_type", null));
             if (link instanceof MediaLink.File) {
                 Media media = ((MediaLink.File) link).getMedia();
-                result.postType = media.getKind() == MediaKind.VIDEO ? Post.VIDEO_TYPE
-                        : media.getKind() == MediaKind.GIF ? Post.GIF_TYPE : Post.IMAGE_TYPE;
+                result.postType = getType(media);
                 if (result.postType != Post.IMAGE_TYPE) {
                     result.setVideoUrl(media.getAddress());
                 }
@@ -141,5 +137,9 @@ public final class ParsePost {
             result.getPreviews().add(new Post.Preview(thumbnail, isDescribed ? details.optInt("width") : 0,
                     isDescribed ? details.optInt("height") : 0));
         }
+    }
+
+    private static int getType(Media media) {
+        return media.getKind() == MediaKind.VIDEO ? Post.VIDEO_TYPE : media.getKind() == MediaKind.GIF ? Post.GIF_TYPE : Post.IMAGE_TYPE;
     }
 }

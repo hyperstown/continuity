@@ -47,20 +47,6 @@ public class LemmyUtils {
         return url.newBuilder().encodedPath("/").query(null).fragment(null).build().toString();
     }
 
-    public static String qualifiedCommunityName2ActorId(String qualifiedName) {
-        String[] splitQualifiedName = qualifiedName.split("@");
-        String userName = splitQualifiedName[0];
-        String domain = splitQualifiedName[1];
-        return "https://" + domain + "/c/" + userName;
-    }
-
-    public static String qualifiedUserName2ActorId(String qualifiedName) {
-        String[] splitQualifiedName = qualifiedName.split("@");
-        String userName = splitQualifiedName[0];
-        String domain = splitQualifiedName[1];
-        return "https://" + domain + "/u/" + userName;
-    }
-
     /** Splits a full name such as android@lemmy.world into the name and the host, which is empty when it is missing. */
     public static String[] splitFullName(String fullName) {
         int at = fullName.indexOf('@');

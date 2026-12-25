@@ -47,7 +47,7 @@ class ConversationAdapter(
     }
 
     /** Links are only underlined, because their own colour could hardly be read on that of a message. */
-    private fun markdown(color: Int) = RowMarkdown(activity, glide, color, settings.picturesAsLinks, color)
+    private fun markdown(color: Int) = RowMarkdown(activity, glide, color, settings.picturesAsLinks, linkColor = color)
 
     override fun onCurrentListChanged(previousList: List<Line>, currentList: List<Line>) {
         if (currentList.any { it is Line.Message }) {

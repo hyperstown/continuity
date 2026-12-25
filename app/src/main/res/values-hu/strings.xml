@@ -114,8 +114,8 @@
     <string name="multi_reddits">Multiredditek</string>
     <string name="bottom_sheet_post_text">Szöveg</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Kép</string>
-    <string name="bottom_sheet_post_video">Videó</string>
+    <string name="post_type_image">Kép</string>
+    <string name="post_type_video">Videó</string>
     <string name="no_camera_available">Nincs rendelkezésre álló kamera app</string>
     <string name="error_creating_temp_file">Hiba temp fájl létrehozása közben</string>
     <string name="spoiler">Spoiler</string>

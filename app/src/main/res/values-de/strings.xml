@@ -121,8 +121,8 @@
     <string name="multi_reddits">MultiCommunity</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Bild</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Bild</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Keine Kamera-App verfügbar</string>
     <string name="error_creating_temp_file">Fehler beim Erstellen der temporären Datei</string>
     <string name="spoiler">Spoiler</string>

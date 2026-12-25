@@ -117,8 +117,8 @@
     <string name="multi_reddits">聚合版块</string>
     <string name="bottom_sheet_post_text">文字</string>
     <string name="bottom_sheet_post_link">链接</string>
-    <string name="bottom_sheet_post_image">图片</string>
-    <string name="bottom_sheet_post_video">视频</string>
+    <string name="post_type_image">图片</string>
+    <string name="post_type_video">视频</string>
     <string name="no_camera_available">未找到可用相机应用</string>
     <string name="error_creating_temp_file">创建临时文件错误</string>
     <string name="spoiler">剧透</string>

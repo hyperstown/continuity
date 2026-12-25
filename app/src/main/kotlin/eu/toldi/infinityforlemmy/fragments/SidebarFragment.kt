@@ -59,7 +59,7 @@ class SidebarFragment : Fragment(), ListPage {
         val moderators = ThingListAdapter.people(activity, theme, theme.moderator)
         views.moderators.layoutManager = LinearLayoutManagerBugFixed(activity)
         views.moderators.adapter = moderators
-        val description = MarkdownBlocks(activity, views.description, settings, theme)
+        val description = MarkdownBlocks(activity, views.description, settings)
 
         val community = activity.communityViewModel
         community.data.observe(viewLifecycleOwner) { shown ->

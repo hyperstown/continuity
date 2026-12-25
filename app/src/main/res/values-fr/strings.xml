@@ -128,8 +128,8 @@
     <string name="multi_reddits">Multi-communautés</string>
     <string name="bottom_sheet_post_text">Texte</string>
     <string name="bottom_sheet_post_link">Lien</string>
-    <string name="bottom_sheet_post_image">Image</string>
-    <string name="bottom_sheet_post_video">Vidéo</string>
+    <string name="post_type_image">Image</string>
+    <string name="post_type_video">Vidéo</string>
     <string name="no_camera_available">Aucune application d’appareil photo disponible</string>
     <string name="error_creating_temp_file">Erreur de création d\'un fichier temporaire</string>
     <string name="spoiler">Spoiler</string>

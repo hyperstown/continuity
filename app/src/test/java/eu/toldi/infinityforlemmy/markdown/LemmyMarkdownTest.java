@@ -5,6 +5,7 @@ import static org.junit.Assert.assertEquals;
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
 import org.commonmark.node.Code;
+import org.commonmark.node.Link;
 import org.commonmark.node.Node;
 import org.commonmark.node.Text;
 import org.commonmark.parser.Parser;
@@ -16,7 +17,7 @@ public class LemmyMarkdownTest {
     private static final Parser PARSER = LemmyMarkdown.configure(Parser.builder()
             .extensions(Arrays.asList(StrikethroughExtension.create(), TablesExtension.create()))).build();
 
-    /** The document as nested node names, with the text of Text and Code nodes in parentheses. */
+    /** The document as nested node names, with the text of Text and Code nodes and the destinations of links in parentheses. */
     private static String tree(String markdown) {
         StringBuilder out = new StringBuilder();
         dump(PARSER.parse(markdown), out);
@@ -40,6 +41,9 @@ public class LemmyMarkdownTest {
             } else if (node instanceof Code) {
                 out.append('(').append(((Code) node).getLiteral()).append(')');
             } else if (node.getFirstChild() != null) {
+                if (node instanceof Link) {
+                    out.append('(').append(((Link) node).getDestination()).append(')');
+                }
                 out.append('[');
                 dump(node, out);
                 out.append(']');
@@ -125,6 +129,22 @@ public class LemmyMarkdownTest {
         assertEquals("Paragraph[Code(a^b^) Text( and)] FencedCodeBlock", tree("`a^b^` and\n\n```\nc~d~\n```"));
         assertEquals("Paragraph[Text(https://git.sr.ht/~sircmpwn/hare~x and www.example.com/~a~ and example.org/~b~)]",
                 tree("https://git.sr.ht/~sircmpwn/hare~x and www.example.com/~a~ and example.org/~b~"));
+    }
+
+    @Test
+    public void namesAreLinks() {
+        assertEquals("Paragraph[Text(Ask ) Link(/c/tea@a.test)[Text(!tea@a.test)] Text( or ) StrongEmphasis[Link(/u/ann@b.test)[Text(@ann@b.test)]]"
+                + " Text(.)]", tree("Ask !tea@a.test or **@ann@b.test**."));
+        assertEquals("Paragraph[Link(/c/tea@a.test)[Text(/c/tea@a.test)] Text(, ) Link(/c/tea@a.test)[Text(/m/tea@a.test)] Text( or )"
+                + " Link(/u/ann@b.test)[Text(/u/ann@b.test)]]", tree("/c/tea@a.test, /m/tea@a.test or /u/ann@b.test"));
+        assertEquals("Paragraph[Link(/c/\u0447\u0430\u0439@a.test)[Text(!\u0447\u0430\u0439@a.test)]]", tree("!\u0447\u0430\u0439@a.test"));
+    }
+
+    @Test
+    public void namesAreNotFoundInWordsCodeOrLinks() {
+        String text = "me@a.test, wow!tea@a.test, !tea, @ann and https://a.test/c/tea@b.test?to=@ann@b.test";
+        assertEquals("Paragraph[Text(" + text + ")]", tree(text));
+        assertEquals("Paragraph[Code(!tea@a.test) Text( and ) Link(https://a.test)[Text(!tea@a.test)]]", tree("`!tea@a.test` and [!tea@a.test](https://a.test)"));
     }
 
     @Test

@@ -119,8 +119,8 @@
     <string name="multi_reddits">Multireddity</string>
     <string name="bottom_sheet_post_text">Tekst</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Obraz</string>
-    <string name="bottom_sheet_post_video">Film</string>
+    <string name="post_type_image">Obraz</string>
+    <string name="post_type_video">Film</string>
     <string name="no_camera_available">Brak aplikacji aparatu</string>
     <string name="error_creating_temp_file">Wystąpił błąd podczas tworzenia pliku tymczasowego</string>
     <string name="spoiler">Spoiler</string>

@@ -120,8 +120,8 @@
     <string name="multi_reddits">Multireddity</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Odkaz</string>
-    <string name="bottom_sheet_post_image">Obrázek</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Obrázek</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Není dostupná aplikace na focení</string>
     <string name="error_creating_temp_file">Chyba při vytváření dočasného souboru</string>
     <string name="spoiler">Spoiler</string>

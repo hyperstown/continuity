@@ -196,8 +196,8 @@
     <string name="about">About</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Image</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Image</string>
+    <string name="post_type_video">Video</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Gallery</string>
     <string name="no_camera_available">No camera app available</string>
@@ -1374,7 +1374,6 @@
     <string name="content_description_previous_result">Go to previous result</string>
     <string name="settings_comment_images_as_links">Show images in comments as links</string>
     <string name="settings_comment_images_as_links_summary">Images load only when you tap them</string>
-    <string name="markdown_image_link">Image</string>
     <string name="show_parent_comments">Show parent comments</string>
     <string name="view_all_comments_short">View all comments</string>
     <string name="login_title">Sign in with your Lemmy account</string>

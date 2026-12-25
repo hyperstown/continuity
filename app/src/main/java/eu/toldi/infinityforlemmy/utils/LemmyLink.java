@@ -77,11 +77,9 @@ public final class LemmyLink {
     @Nullable
     public static LemmyLink read(HttpUrl url) {
         String host = url.host() + (url.port() == HttpUrl.defaultPort(url.scheme()) ? "" : ":" + url.port());
-        String path = url.encodedPath();
-        if (path.length() > 1 && path.endsWith("/")) {
-            path = path.substring(0, path.length() - 1);
-        }
-        String address = url.newBuilder().encodedPath(path).query(null).fragment(null).build().toString();
+        String address = url.newBuilder().encodedPath(withoutLastSlash(url.encodedPath())).query(null).fragment(null).build().toString();
+        // An address writes most letters of a name such as чай in another way.
+        String path = withoutLastSlash("/" + String.join("/", url.pathSegments()));
 
         Matcher name = NAME.matcher(path);
         if (name.matches()) {
@@ -109,6 +107,10 @@ public final class LemmyLink {
             // More digits than an id can have
         }
         return null;
+    }
+
+    private static String withoutLastSlash(String path) {
+        return path.length() > 1 && path.endsWith("/") ? path.substring(0, path.length() - 1) : path;
     }
 
     private static LemmyLink comment(HttpUrl url, String host, String id, @Nullable String address) {

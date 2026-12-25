@@ -124,8 +124,8 @@
     <string name="multi_reddits">"பல்ரெட்டிட்டுகள்"</string>
     <string name="bottom_sheet_post_text">"சொற்சரம்"</string>
     <string name="bottom_sheet_post_link">"தொடுப்பு"</string>
-    <string name="bottom_sheet_post_image">"படம்"</string>
-    <string name="bottom_sheet_post_video">"காணொளி"</string>
+    <string name="post_type_image">"படம்"</string>
+    <string name="post_type_video">"காணொளி"</string>
     <string name="no_camera_available">"படக்கருவி செயலி ஏதுமில்லை"</string>
     <string name="error_creating_temp_file">"தற்காலிக கோப்பை உருவாக்குவதில் பிழை"</string>
     <string name="spoiler">"கெடுப்பி"</string>

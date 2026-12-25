@@ -37,12 +37,11 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
-import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewUserDetailBinding;
 import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
-import eu.toldi.infinityforlemmy.markdown.MarkdownUtils;
+import eu.toldi.infinityforlemmy.markdown.RowMarkdown;
 import eu.toldi.infinityforlemmy.moderation.AdminActions;
 import eu.toldi.infinityforlemmy.post.PostFeed;
 import eu.toldi.infinityforlemmy.user.UserData;
@@ -51,10 +50,6 @@ import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.user.UserVoteHistory;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import io.noties.markwon.AbstractMarkwonPlugin;
-import io.noties.markwon.Markwon;
-import io.noties.markwon.MarkwonConfiguration;
-import io.noties.markwon.core.MarkwonTheme;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
 import okhttp3.HttpUrl;
 
@@ -64,7 +59,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
     private static final String EXTRA_USER_FULL_NAME = "EQUNK";
 
     private ActivityViewUserDetailBinding binding;
-    private Markwon markwon;
+    private RowMarkdown bio;
     private LoadingViewModel<UserData> userViewModel;
     /** What the instance answered; null until then. */
     @Nullable
@@ -89,7 +84,8 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
 
         fullName = addOwnHost(getIntent().getStringExtra(EXTRA_USER_FULL_NAME));
         showName(LemmyUtils.splitFullName(fullName)[0]);
-        markwon = createMarkwon();
+        bio = new RowMarkdown(this, Glide.with(this), mCustomThemeWrapper.getPrimaryTextColor(),
+                SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
         userViewModel = LoadingViewModel.of(this, mExecutor, new UserSource(mRedditDataRoomDatabase,
                 mRetrofit.getRetrofit(), mAccessToken, fullName));
         userViewModel.getData().observe(this, this::showUser);
@@ -119,35 +115,13 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         return comments;
     }
 
-    private Markwon createMarkwon() {
-        return MarkdownUtils.createDescriptionMarkwon(this, new AbstractMarkwonPlugin() {
-            @Override
-            public void configureConfiguration(@NonNull MarkwonConfiguration.Builder builder) {
-                builder.linkResolver((view, link) -> startActivity(
-                        new Intent(ViewUserDetailActivity.this, LinkResolverActivity.class).setData(Uri.parse(link))));
-            }
-
-            @Override
-            public void configureTheme(@NonNull MarkwonTheme.Builder builder) {
-                builder.linkColor(mCustomThemeWrapper.getLinkColor());
-            }
-        }, (textView, url) -> {
-            UrlMenuBottomSheetFragment.show(this, url);
-            return true;
-        }, SharedPreferencesUtils.showsPicturesAsLinks(this, mSharedPreferences));
-    }
-
     @Override
     protected void applyCustomTheme() {
         super.applyCustomTheme();
         binding.titleTextView.setTextColor(mCustomThemeWrapper.getUsername());
         binding.badgesTextView.setTextColor(mCustomThemeWrapper.getSecondaryTextColor());
-        binding.descriptionTextView.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
         if (typeface != null) {
             binding.badgesTextView.setTypeface(typeface);
-        }
-        if (contentTypeface != null) {
-            binding.descriptionTextView.setTypeface(contentTypeface);
         }
     }
 
@@ -184,7 +158,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
                     .format(new Date(LemmyUtils.dateStringToMills(data.getPublished())))));
         }
         binding.descriptionTextView.setVisibility(data.getBio().isEmpty() ? View.GONE : View.VISIBLE);
-        markwon.setMarkdown(binding.descriptionTextView, data.getBio());
+        bio.show(binding.descriptionTextView, data.getBio(), false);
         binding.descriptionTextView.setOnLongClickListener(view -> {
             if (!binding.descriptionTextView.hasSelection()) {
                 CopyTextBottomSheetFragment.show(this, data.getBio());

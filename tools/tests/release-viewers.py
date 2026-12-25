@@ -59,7 +59,14 @@ def add_posts(fixture):
         fixture.post(55, "A late picture", fixture.fan, 2, thumbnail_url=picture("300x200"), **file("late.png", "image/png")),
         fixture.post(56, "A lost video", fixture.fan, 2, thumbnail_url=picture("300x201"), url="https://streamable.com/gone1"),
         fixture.post(57, "A film", fixture.fan, 2, thumbnail_url=picture("300x202"), **file("film.mp4", "video/mp4")),
-        fixture.post(58, "A text", fixture.fan, 2, body=f"Some words\n\n![A cat]({picture('200x100')})\n\nThat was it.")] + fixture.posts
+        fixture.post(58, "A text", fixture.fan, 2, body=f"Some words\n\n![A cat]({picture('200x100')})\n\nThat was it."),
+        fixture.post(59, "A film in a text", fixture.fan, 2, body=f"Look\n\n![A train]({fixture.origin}/media/film.mp4)"),
+        fixture.post(60, "Small ones", fixture.fan, 2), fixture.post(61, "A tower", fixture.fan, 2),
+        fixture.post(62, "A table", fixture.fan, 2)] + fixture.posts
+    fixture.discuss(60, ("601", f"![A dot]({picture('40x40')})", fixture.fan), ("602", f"![Two dots]({picture('40x80')})", fixture.fan),
+                    ("603", f"![An emoji]({picture('300x300')} 'emoji tea')", fixture.fan))
+    fixture.discuss(61, ("611", f"![So high]({picture('40x1000')})", fixture.fan))
+    fixture.discuss(62, ("621", f"Animal|Place\n:-:|:-:\n![A dog]({picture('200x101')})|Here", fixture.fan))
 
 
 def back(phone):
@@ -366,18 +373,78 @@ def check_sharing(phone, fixture):
     print("Pictures can be copied and shared, and older copies are cleaned up.", flush=True)
 
 
-def check_text(phone, fixture):
-    """A picture in a text opens with its description."""
-    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", "58")
-    phone.await_text("Some words")
-    text = next(node for node in phone.nodes() if "Some words" in node.get("text", ""))
-    left, top, right, bottom = bounds(text)
-    phone.adb("shell", "input", "tap", str(left + (right - left) // 4), str((top + bottom) // 2))
+def open_post(phone, ident, text):
+    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(ident))
+    phone.await_text(text)
+
+
+def await_caption(phone, caption):
+    """Waits for a picture or a video that a text shows."""
     phone.await_activity("MediaActivity")
     phone.element("media_caption")
-    assert view(phone, "media_caption").get("text") == "A cat", f"The caption is {phone.texts()}"
-    assert view(phone, "post_upvote") is None, "A picture in a text has no buttons for votes"
-    print("A picture in a text opens with its description.", flush=True)
+    assert view(phone, "media_caption").get("text") == caption, f"The caption is not {caption!r}: {phone.texts()}"
+    assert view(phone, "post_upvote") is None, "What a text shows has no buttons for votes"
+
+
+def check_text(phone, fixture):
+    """What a text shows opens with its description."""
+    open_post(phone, 58, "Some words")
+    text = next(node for node in phone.nodes() if "Some words" in node.get("text", ""))
+    left, top, right, bottom = bounds(text)
+    phone.adb("shell", "input", "tap", str(left + 60), str((top + bottom) // 2))
+    await_caption(phone, "A cat")
+
+    # The video is not there, so its description is.
+    open_post(phone, 59, "Look")
+    text = next(node for node in phone.nodes() if "A train" in node.get("text", ""))
+    left, top, right, bottom = bounds(text)
+    phone.adb("shell", "input", "tap", str(left + 40), str(bottom - 30))
+    await_caption(phone, "A train")
+    phone.element("video_failure")
+    open_home(phone)
+    phone.bring_up("A film in a text")
+    phone.tap(phone.below("A film in a text", "post_picture"))
+    phone.await_activity("MediaActivity")
+    phone.element("video_failure")
+
+    # The text draws its tables itself.
+    open_post(phone, 62, "Animal")
+    left, top, right, bottom = bounds(view(phone, "comment_text"))
+    place = str(left + (right - left) // 4), str(bottom - 40)
+    phone.adb("shell", "input", "swipe", *place, *place, "900")
+    phone.element(f"{fixture.origin}/pictrs/image/200x101.png")
+    back(phone)
+    phone.await_text("Copy Link", gone=True)
+    phone.adb("shell", "input", "tap", *place)
+    await_caption(phone, "A dog")
+    print("Pictures and videos in a text open with their descriptions.", flush=True)
+
+
+def check_sizes(phone, fixture):
+    """Pictures in comments are as large as on Lemmy's website: two fifths of the screen high at most, and an emoji of the instance no
+    wider than four letters are high."""
+    def height(text):
+        _, top, _, bottom = bounds(phone.element(text))
+        return bottom - top
+
+    def await_height(text, wanted):
+        deadline = time.monotonic() + 15
+        while abs((found := height(text)) - wanted) > 3:
+            assert time.monotonic() < deadline, f"{text!r} is {found} pixels high, not {wanted}"
+            time.sleep(0.5)
+    unit = int(re.findall(r"\d+", phone.adb("shell", "wm", "density"))[-1]) / 160
+    screen = bounds(phone.nodes()[0])[3]
+    open_post(phone, 60, "Small ones")
+    phone.element("Two dots")
+    time.sleep(2)
+    space = height("A dot") - 40 * unit
+    assert 0 <= space < 20 * unit, f"'A dot' has {space} pixels around it"
+    await_height("Two dots", space + 80 * unit)
+    emoji = height("An emoji") - space
+    assert 40 * unit < emoji < 80 * unit, f"The emoji is {emoji} pixels high"
+    open_post(phone, 61, "A tower")
+    await_height("So high", space + 0.4 * screen)
+    print(f"Pictures in comments have the right size; an emoji is {emoji:.0f} pixels high.", flush=True)
 
 
 def drawn(phone):
@@ -468,8 +535,8 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             steps = (check_drawing, check_shade) if args.complete_image else (
-                check_picture, check_closing, check_gallery, check_moving, check_failures, check_settings, check_text, check_sharing,
-                check_downloads)
+                check_picture, check_closing, check_gallery, check_moving, check_failures, check_settings, check_text, check_sizes,
+                check_sharing, check_downloads)
             run_steps(args, (phone, fixture), *steps)
 
 

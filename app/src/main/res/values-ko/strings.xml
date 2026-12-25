@@ -127,8 +127,8 @@
     <string name="multi_reddits">"멀티레딧들"</string>
     <string name="bottom_sheet_post_text">"텍스트"</string>
     <string name="bottom_sheet_post_link">"링크"</string>
-    <string name="bottom_sheet_post_image">"사진"</string>
-    <string name="bottom_sheet_post_video">"둥영상"</string>
+    <string name="post_type_image">"사진"</string>
+    <string name="post_type_video">"둥영상"</string>
     <string name="no_camera_available">"사용 가능한 카메라 어플이 없습니다"</string>
     <string name="error_creating_temp_file">"임시 파일을 생성하는데 오류가 발생했습니다"</string>
     <string name="spoiler">"스포일러"</string>

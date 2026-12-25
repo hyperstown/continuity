@@ -314,7 +314,7 @@
     <string name="refresh">Päivitä</string>
     <string name="action_unmark_nsfw">Poista NSFW-merkintä</string>
     <string name="random">Satunnainen</string>
-    <string name="bottom_sheet_post_image">Kuva</string>
+    <string name="post_type_image">Kuva</string>
     <string name="delete_multi_reddit_dialog_message">Oletko varma\?</string>
     <string name="lazy_mode_start">Laiskuustila käynnistyy %1$.1f s kuluttua</string>
     <string name="settings_require_authentication_to_show_accounts">Vaadi tunnistautuminen ennen tilien näyttämistä</string>
@@ -397,7 +397,7 @@
     <string name="text">TEKSTI</string>
     <string name="create_multi_reddit_activity_label">Luo moniyhteisö</string>
     <string name="go_to_user">Siirry käyttäjään</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_video">Video</string>
     <string name="go_to_settings">Asetukset</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Poista kaikki viestiasettelut tietokannasta</string>
     <string name="send_message_success">Viesti lähetetty</string>

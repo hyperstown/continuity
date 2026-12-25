@@ -120,8 +120,8 @@
     <string name="multi_reddits">Multi-Comunidade</string>
     <string name="bottom_sheet_post_text">Texto</string>
     <string name="bottom_sheet_post_link">Ligação</string>
-    <string name="bottom_sheet_post_image">Imagem</string>
-    <string name="bottom_sheet_post_video">Vídeo</string>
+    <string name="post_type_image">Imagem</string>
+    <string name="post_type_video">Vídeo</string>
     <string name="no_camera_available">Nenhuma aplicação de câmara disponível</string>
     <string name="error_creating_temp_file">Erro ao criar ficheiro temporário</string>
     <string name="spoiler">Spoiler</string>

@@ -124,8 +124,8 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="multi_reddits">MultiRedditlr</string>
     <string name="bottom_sheet_post_text">Metin</string>
     <string name="bottom_sheet_post_link">Bağlantı</string>
-    <string name="bottom_sheet_post_image">Fotoğraf</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Fotoğraf</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Hiç kamera uygulaması yok</string>
     <string name="error_creating_temp_file">Geçici dosya oluşturulurken hata oluştu</string>
     <string name="spoiler">Spoiler</string>

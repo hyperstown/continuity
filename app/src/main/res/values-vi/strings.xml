@@ -115,8 +115,8 @@
     <string name="multi_reddits">Các MultiReddit</string>
     <string name="bottom_sheet_post_text">Văn bản</string>
     <string name="bottom_sheet_post_link">Liên kết</string>
-    <string name="bottom_sheet_post_image">Hình ảnh</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Hình ảnh</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Không ứng dụng camera nào có sẵn</string>
     <string name="error_creating_temp_file">Lỗi khi tạo tệp tạm thời</string>
     <string name="spoiler">Spoiler</string>

@@ -1,37 +1,40 @@
 package eu.toldi.infinityforlemmy.markdown
 
-import android.content.Intent
 import android.graphics.Color
-import android.net.Uri
 import android.text.Spanned
+import android.view.View
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import com.bumptech.glide.RequestManager
 import eu.toldi.infinityforlemmy.activities.BaseActivity
-import eu.toldi.infinityforlemmy.activities.LinkResolverActivity
-import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment
-import io.noties.markwon.AbstractMarkwonPlugin
-import io.noties.markwon.MarkwonConfiguration
-import io.noties.markwon.core.MarkwonTheme
+import io.noties.markwon.ext.tables.TablePlugin
 
 /**
- * Shows Markdown texts in the rows of a list. A tap on a link opens it, and a long press shows what else can be done with it.
+ * Shows Markdown texts in single views, such as the rows of a list.
  *
  * @param showsPicturesAsLinks whether pictures are only loaded once the user opens them
+ * @param limitsPictures whether pictures are not higher than on Lemmy's website, which gives them two fifths of the screen
  */
-class RowMarkdown(
-    private val activity: BaseActivity,
+class RowMarkdown @JvmOverloads constructor(
+    activity: BaseActivity,
     glide: RequestManager,
-    @ColorInt private val color: Int,
+    @ColorInt color: Int,
     showsPicturesAsLinks: Boolean,
-    @ColorInt private val linkColor: Int = activity.customThemeWrapper.linkColor,
+    limitsPictures: Boolean = true,
+    @ColorInt linkColor: Int = activity.customThemeWrapper.linkColor,
 ) {
     private class Shown(val markdown: String, val isNsfw: Boolean)
 
-    private val markwon = MarkdownUtils.createFullRedditMarkwon(activity, Look(), color, color or 0xFF000000.toInt(), glide, { _, address ->
-        UrlMenuBottomSheetFragment.show(activity, address)
-        true
-    }, showsPicturesAsLinks)
+    private val look = object : MarkdownRenderer.Look(activity, color, linkColor) {
+        override fun isNsfw(view: View) = (view.tag as? Shown)?.isNsfw == true
+
+        override fun beforeSetText(view: TextView, text: Spanned) {
+            super.beforeSetText(view, text)
+            view.highlightColor = Color.TRANSPARENT
+        }
+    }
+    private val markwon = MarkdownRenderer.build(look, glide, TablePlugin.create(activity), showsPicturesAsLinks,
+        if (limitsPictures) activity.resources.displayMetrics.heightPixels * 2 / 5 else 0)
 
     /** @param isNsfw whether the pictures in the text may be, too */
     fun show(view: TextView, markdown: String, isNsfw: Boolean) {
@@ -40,24 +43,5 @@ class RowMarkdown(
             markwon.setMarkdown(view, markdown)
         }
         view.tag = Shown(markdown, isNsfw)
-    }
-
-    private inner class Look : AbstractMarkwonPlugin() {
-        override fun beforeSetText(textView: TextView, markdown: Spanned) {
-            activity.contentTypeface?.let(textView::setTypeface)
-            textView.setTextColor(color)
-            textView.highlightColor = Color.TRANSPARENT
-        }
-
-        override fun configureTheme(builder: MarkwonTheme.Builder) {
-            builder.linkColor(linkColor)
-        }
-
-        override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
-            builder.linkResolver { view, address ->
-                activity.startActivity(Intent(activity, LinkResolverActivity::class.java).setData(Uri.parse(address))
-                    .putExtra(LinkResolverActivity.EXTRA_IS_NSFW, (view.tag as? Shown)?.isNsfw == true))
-            }
-        }
     }
 }

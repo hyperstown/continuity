@@ -20,6 +20,7 @@ import org.commonmark.node.HtmlBlock;
 import org.commonmark.node.HtmlInline;
 import org.commonmark.node.Image;
 import org.commonmark.node.IndentedCodeBlock;
+import org.commonmark.node.Link;
 import org.commonmark.node.ListBlock;
 import org.commonmark.node.ListItem;
 import org.commonmark.node.Node;
@@ -36,6 +37,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -53,6 +55,9 @@ public final class LemmyMarkdown {
     // markdown-it-sup and -sub: the text between the markers can't contain whitespace. A run of two or more tildes is
     // strikethrough, so a single tilde opens a subscript only when no other tilde touches it.
     private static final Pattern SCRIPT = Pattern.compile("(?<!~)~(?!~)([^\\s~]+)~|\\^([^\\s^]+)\\^");
+    // What Lemmy's website turns into links, unless it is a part of a word or an address: !tea@example.org, @ann@example.org
+    private static final Pattern NAME = Pattern.compile(
+            "(?<![\\p{L}\\p{N}_@!/.:%+-])(/[cmu]/|!|@)([\\p{L}\\p{N}._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})");
     private static final Pattern DOMAIN_PATH = Pattern.compile("[A-Za-z0-9-]\\.[A-Za-z]{2,}/");
     private static final Parser PREVIEW_PARSER = configure(Parser.builder()
             .extensions(Arrays.asList(StrikethroughExtension.create(), TablesExtension.create()))).build();
@@ -60,7 +65,10 @@ public final class LemmyMarkdown {
     private LemmyMarkdown() {
     }
 
-    /** Teaches a commonmark parser Lemmy's spoilers, superscript and subscript, and shows raw HTML as text. */
+    /**
+     * Teaches a commonmark parser Lemmy's spoilers, superscript and subscript, and the names of communities and people. Raw HTML
+     * shows as text.
+     */
     public static Parser.Builder configure(Parser.Builder builder) {
         // Every block type except HtmlBlock: Lemmy shows HTML as typed.
         Set<Class<? extends Block>> blocks = new HashSet<>(Arrays.asList(BlockQuote.class, Heading.class,
@@ -104,7 +112,12 @@ public final class LemmyMarkdown {
         }
     }
 
-    /** The pictures in a text, without custom emoji and without those that a spoiler hides. */
+    /** Whether a picture is one of an instance's own emoji: ![a cup](address "emoji tea") */
+    static boolean isEmoji(Image picture) {
+        return picture.getTitle() != null && picture.getTitle().split(" ")[0].equals("emoji");
+    }
+
+    /** The pictures and videos in a text, without emoji and without those that a spoiler hides. */
     public static List<Picture> getPictures(String markdown) {
         List<Picture> pictures = new ArrayList<>();
         if (!markdown.contains("![")) {
@@ -113,10 +126,8 @@ public final class LemmyMarkdown {
         PREVIEW_PARSER.parse(markdown).accept(new AbstractVisitor() {
             @Override
             public void visit(Image node) {
-                // Lemmy writes a custom emoji as ![name](address "emoji name").
-                boolean isEmoji = node.getTitle() != null && node.getTitle().split(" ")[0].equals("emoji");
                 HttpUrl url = HttpUrl.parse(node.getDestination());
-                if (isEmoji || url == null) {
+                if (isEmoji(node) || url == null) {
                     return;
                 }
                 PlainText description = new PlainText(false);
@@ -139,6 +150,7 @@ public final class LemmyMarkdown {
         @Override
         public Node process(Node document) {
             process(document, false);
+            linkNames(document);
             return document;
         }
 
@@ -172,35 +184,56 @@ public final class LemmyMarkdown {
             }
         }
 
-        private void splitScripts(Text node) {
+        private static void splitScripts(Text node) {
+            replace(node, SCRIPT, found -> {
+                boolean superscript = found.group(2) != null;
+                ScriptNode script = new ScriptNode(superscript);
+                script.appendChild(new Text(superscript ? found.group(2) : found.group(1)));
+                return script;
+            });
+        }
+
+        private static void linkNames(Node parent) {
+            Node node = parent.getFirstChild();
+            while (node != null) {
+                Node next = node.getNext();
+                if (node instanceof Text) {
+                    replace((Text) node, NAME, found -> {
+                        boolean isPerson = found.group(1).equals("@") || found.group(1).equals("/u/");
+                        Link link = new Link((isPerson ? "/u/" : "/c/") + found.group(2), null);
+                        link.appendChild(new Text(found.group()));
+                        return link;
+                    });
+                } else if (!(node instanceof Link) && !(node instanceof Image)) {
+                    linkNames(node);
+                }
+                node = next;
+            }
+        }
+
+        /** Puts something else in the place of all that a pattern finds in a text. */
+        private static void replace(Text node, Pattern pattern, Function<Matcher, Node> replacement) {
             String literal = node.getLiteral();
-            Matcher matcher = SCRIPT.matcher(literal);
-            List<Node> parts = new ArrayList<>();
+            Matcher matcher = pattern.matcher(literal);
             int copied = 0;
             int from = 0;
             while (from < literal.length() && matcher.find(from)) {
                 if (insideUrl(literal, matcher.start())) {
-                    // markdown-it links URLs before it looks for scripts, so a tilde in a URL is part of the URL.
+                    // markdown-it looks for addresses first, so what they contain is a part of them.
                     from = matcher.start() + 1;
                     continue;
                 }
                 if (matcher.start() > copied) {
-                    parts.add(new Text(literal.substring(copied, matcher.start())));
+                    node.insertBefore(new Text(literal.substring(copied, matcher.start())));
                 }
-                boolean superscript = matcher.group(2) != null;
-                ScriptNode script = new ScriptNode(superscript);
-                script.appendChild(new Text(superscript ? matcher.group(2) : matcher.group(1)));
-                parts.add(script);
+                node.insertBefore(replacement.apply(matcher));
                 copied = from = matcher.end();
             }
-            if (parts.isEmpty()) {
+            if (copied == 0) {
                 return;
             }
             if (copied < literal.length()) {
-                parts.add(new Text(literal.substring(copied)));
-            }
-            for (Node part : parts) {
-                node.insertBefore(part);
+                node.insertBefore(new Text(literal.substring(copied)));
             }
             node.unlink();
         }

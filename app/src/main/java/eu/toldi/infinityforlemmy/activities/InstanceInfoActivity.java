@@ -102,7 +102,7 @@ public class InstanceInfoActivity extends BaseActivity {
         binding.recyclerViewAdminsInstanceInfoActivity.setLayoutManager(new LinearLayoutManagerBugFixed(this));
         binding.recyclerViewAdminsInstanceInfoActivity.setAdapter(adminAdapter);
         sidebar = new MarkdownBlocks(this, binding.markdownRecyclerViewInstanceInfoActivity, mSharedPreferences,
-                mCustomThemeWrapper, mCustomThemeWrapper.getPostContentColor());
+                mCustomThemeWrapper.getPostContentColor());
         observeBlock();
 
         Retrofit instance = domain == null ? mRetrofit.getRetrofit() : mRetrofit.forAccount("https://" + domain, null);

@@ -123,8 +123,8 @@
     <string name="multi_reddits">МультиСообщества</string>
     <string name="bottom_sheet_post_text">Текст</string>
     <string name="bottom_sheet_post_link">Ссылка</string>
-    <string name="bottom_sheet_post_image">Изображение</string>
-    <string name="bottom_sheet_post_video">Видео</string>
+    <string name="post_type_image">Изображение</string>
+    <string name="post_type_video">Видео</string>
     <string name="no_camera_available">Нет доступных приложений камеры</string>
     <string name="error_creating_temp_file">Невозможно создать временный файл</string>
     <string name="spoiler">Спойлер</string>

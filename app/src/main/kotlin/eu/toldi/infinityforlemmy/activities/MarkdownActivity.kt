@@ -51,7 +51,7 @@ class MarkdownActivity : BaseActivity() {
         applyCustomTheme()
         addOnOffsetChangedListener(page.appbar)
         enableSwipeRightToGoBack()
-        MarkdownBlocks(this, page.blocks, settings, theme).show(intent.getStringExtra(EXTRA_TEXT).orEmpty())
+        MarkdownBlocks(this, page.blocks, settings).show(intent.getStringExtra(EXTRA_TEXT).orEmpty())
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

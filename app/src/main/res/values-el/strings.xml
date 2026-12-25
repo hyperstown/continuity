@@ -110,8 +110,8 @@
     <string name="multi_reddits">ΠολυΚοινότητα</string>
     <string name="bottom_sheet_post_text">"Κείμενο"</string>
     <string name="bottom_sheet_post_link">"Σύνδεσμος"</string>
-    <string name="bottom_sheet_post_image">"Εικόνα"</string>
-    <string name="bottom_sheet_post_video">"Βίντεο"</string>
+    <string name="post_type_image">"Εικόνα"</string>
+    <string name="post_type_video">"Βίντεο"</string>
     <string name="no_camera_available">"Δεν βρέθηκε εφαρμογή κάμερας"</string>
     <string name="error_creating_temp_file">"Αποτυχία δημιουργίας προσωρινού αρχείου"</string>
     <string name="spoiler">Σπόιλερ</string>

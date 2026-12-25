@@ -116,8 +116,8 @@
     <string name="multi_reddits">MultiCommunity</string>
     <string name="bottom_sheet_post_text">Testo</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Immagine</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Immagine</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Nessuna app disponibile per la fotocamera</string>
     <string name="error_creating_temp_file">Errore creazione file temporaneo</string>
     <string name="spoiler">Spoiler</string>

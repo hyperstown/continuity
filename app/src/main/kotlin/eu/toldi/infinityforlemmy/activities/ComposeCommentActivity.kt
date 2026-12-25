@@ -81,7 +81,7 @@ class ComposeCommentActivity : ComposerActivity() {
         (if (comment == 0) titleTypeface else typeface)?.let(parent.heading::setTypeface)
         parent.blocks.isVisible = text.isNotBlank()
         parent.blocks.isNestedScrollingEnabled = false
-        MarkdownBlocks(this, parent.blocks, settings, theme, if (comment == 0) theme.postContentColor else theme.commentColor).show(text)
+        MarkdownBlocks(this, parent.blocks, settings, if (comment == 0) theme.postContentColor else theme.commentColor).show(text)
         parent.quote.isVisible = text.isNotBlank()
         parent.quote.setTextColor(theme.colorAccent)
         typeface?.let(parent.quote::setTypeface)

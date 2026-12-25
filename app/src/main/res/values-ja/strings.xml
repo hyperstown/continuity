@@ -128,8 +128,8 @@
     <string name="multi_reddits">カスタムフィード</string>
     <string name="bottom_sheet_post_text">テキスト</string>
     <string name="bottom_sheet_post_link">リンク</string>
-    <string name="bottom_sheet_post_image">画像</string>
-    <string name="bottom_sheet_post_video">動画</string>
+    <string name="post_type_image">画像</string>
+    <string name="post_type_video">動画</string>
     <string name="no_camera_available">カメラアプリがありません</string>
     <string name="error_creating_temp_file">一時ファイル作成中にエラーが発生しました</string>
     <string name="spoiler">ネタバレ</string>

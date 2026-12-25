@@ -40,6 +40,8 @@ public class LemmyLinkTest {
         assertName(LemmyLink.Kind.PERSON, "ann.b-c@other.test", "https://other.test/u/ann.b-c");
         assertName(LemmyLink.Kind.PERSON, "ann@masto.test", "https://masto.test/users/ann");
         assertName(LemmyLink.Kind.PERSON, "ann@masto.test", "https://mbin.test/u/@ann@masto.test");
+        assertName(LemmyLink.Kind.COMMUNITY, "\u0447\u0430\u0439@other.test", "https://other.test/c/%D1%87%D0%B0%D0%B9");
+        assertName(LemmyLink.Kind.PERSON, "ann@third.test", "https://other.test/u/ann%40third.test");
     }
 
     @Test

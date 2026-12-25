@@ -10,15 +10,16 @@ import eu.toldi.infinityforlemmy.CustomTextView
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.customviews.ShapedRecyclerView
 import eu.toldi.infinityforlemmy.post.Post
+import eu.toldi.infinityforlemmy.utils.MediaKind
 import kotlin.math.roundToInt
 
-/** The pictures of a post, next to each other. */
+/** The pictures and videos of a post, next to each other. */
 internal class PostGallery(private val rows: PostRows, frame: ViewGroup) : PostMedia {
     private val pages: ShapedRecyclerView = frame.findViewById(R.id.post_gallery_pages)
     private val position: CustomTextView = frame.findViewById(R.id.post_gallery_position)
     private val adapter = Pages()
     private var post: Post? = null
-    private var pictures: List<Picture> = emptyList()
+    private var pictures: List<Picture?> = emptyList()
     override var isTouched = false
         private set
 
@@ -100,7 +101,9 @@ internal class PostGallery(private val rows: PostRows, frame: ViewGroup) : PostM
                     }
                 }
             } else null
-            page.frame.show(pictures[position], 0, R.drawable.ic_image_24dp)
+            val isVideo = post?.gallery?.getOrNull(position)?.kind == MediaKind.VIDEO
+            page.frame.show(pictures[position], if (isVideo) R.drawable.ic_play_circle_36dp else 0,
+                if (isVideo) R.drawable.ic_outline_video_24dp else R.drawable.ic_image_24dp)
         }
 
         override fun onViewRecycled(page: Page) = page.frame.recycle()

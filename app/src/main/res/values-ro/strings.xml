@@ -128,8 +128,8 @@
     <string name="multi_reddits">MultiReddit-uri</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Link</string>
-    <string name="bottom_sheet_post_image">Imagine</string>
-    <string name="bottom_sheet_post_video">Video</string>
+    <string name="post_type_image">Imagine</string>
+    <string name="post_type_video">Video</string>
     <string name="no_camera_available">Nu este disponibilă nicio aplicație de cameră foto</string>
     <string name="error_creating_temp_file">Eroare la crearea unui fișier temporar</string>
     <string name="spoiler">Spoiler</string>

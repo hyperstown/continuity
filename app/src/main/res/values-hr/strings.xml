@@ -123,8 +123,8 @@
     <string name="multi_reddits">MultiRedditi</string>
     <string name="bottom_sheet_post_text">Tekst</string>
     <string name="bottom_sheet_post_link">Poveznica</string>
-    <string name="bottom_sheet_post_image">Slika</string>
-    <string name="bottom_sheet_post_video">Videozapis</string>
+    <string name="post_type_image">Slika</string>
+    <string name="post_type_video">Videozapis</string>
     <string name="no_camera_available">Nema dostupne aplikacije kamere</string>
     <string name="error_creating_temp_file">Pogreška pri stvaranju temp datoteke</string>
     <string name="spoiler">Spojler</string>

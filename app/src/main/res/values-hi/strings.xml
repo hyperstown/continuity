@@ -123,8 +123,8 @@
     <string name="multi_reddits">मल्टीरैडिट्स</string>
     <string name="bottom_sheet_post_text">लेख</string>
     <string name="bottom_sheet_post_link">लिंक</string>
-    <string name="bottom_sheet_post_image">चित्र</string>
-    <string name="bottom_sheet_post_video">वीडियो</string>
+    <string name="post_type_image">चित्र</string>
+    <string name="post_type_video">वीडियो</string>
     <string name="no_camera_available">कोई भी कैमरा एप्प उपलब्ध नहीं</string>
     <string name="error_creating_temp_file">अस्थाई फाइल बनाने में दिक्कत</string>
     <!-- Using For??

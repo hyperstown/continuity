@@ -119,8 +119,8 @@
     <string name="multi_reddits">Мультиспільноти</string>
     <string name="bottom_sheet_post_text">Текст</string>
     <string name="bottom_sheet_post_link">Посилання</string>
-    <string name="bottom_sheet_post_image">Зображення</string>
-    <string name="bottom_sheet_post_video">Відео</string>
+    <string name="post_type_image">Зображення</string>
+    <string name="post_type_video">Відео</string>
     <string name="no_camera_available">Не доступна програма камери</string>
     <string name="error_creating_temp_file">Помилка створення тимчасового файлу</string>
     <string name="spoiler">Спойлер</string>

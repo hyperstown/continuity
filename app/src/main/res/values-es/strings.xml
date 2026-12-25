@@ -123,8 +123,8 @@
     <string name="multi_reddits">Multireddits</string>
     <string name="bottom_sheet_post_text">Texto</string>
     <string name="bottom_sheet_post_link">Enlace</string>
-    <string name="bottom_sheet_post_image">Imagen</string>
-    <string name="bottom_sheet_post_video">Vídeo</string>
+    <string name="post_type_image">Imagen</string>
+    <string name="post_type_video">Vídeo</string>
     <string name="no_camera_available">No se encontró una aplicación de cámara</string>
     <string name="error_creating_temp_file">Error creando el archivo temporal</string>
     <string name="spoiler">Spoiler</string>

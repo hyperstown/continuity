@@ -8,7 +8,8 @@ import eu.toldi.infinityforlemmy.post.Post
 /** The whole text of a post. */
 internal class PostBody(private val row: PostRow, private val view: TextView) {
     private val rows = row.rows
-    private val markdown = RowMarkdown(rows.activity, rows.glide, rows.look.content, rows.settings.dataSaving && rows.settings.disablePreviews)
+    private val markdown = RowMarkdown(rows.activity, rows.glide, rows.look.content,
+        rows.settings.dataSaving && rows.settings.disablePreviews, limitsPictures = false)
 
     init {
         view.setOnLongClickListener {

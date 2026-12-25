@@ -4,7 +4,7 @@ pictures and videos, and to a web page for everything else. Also check the brows
 
 import time
 
-from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
+from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
 from forum_fixture import ForumFixture, ForumHandler
 
 GUEST_PORT = 19153
@@ -65,6 +65,28 @@ def check_names(phone, fixture):
     follow(phone, "https://video.test/c/cats")
     fixture.await_request("A site that may be an instance", "resolve_object", q="https://video.test/c/cats")
     phone.await_activity("WebViewActivity")
+
+
+def check_texts(phone, fixture):
+    """The name of a community or a person in a text is a link, as on Lemmy's website, although nobody has made one of it."""
+    fixture.posts.insert(0, fixture.post(60, "Names", fixture.fan, 2, body="!linux@other.test has the best kernels"))
+    fixture.discuss(60, ("601", "@teafan@other.test knows more", fixture.fan))
+
+    def touch(ident, millis=50):
+        phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", "60")
+        phone.await_text("knows more")
+        text = next(node for node in phone.nodes() if node.get("resource-id", "").endswith("/" + ident))
+        left, top, _, bottom = bounds(text)
+        place = str(left + 60), str((top + bottom) // 2)
+        phone.adb("shell", "input", "swipe", *place, *place, str(millis))
+    touch("post_body")
+    phone.await_text("Linux lovers")
+    touch("comment_text")
+    phone.await_text("Likes tea")
+    touch("comment_text", 900)
+    phone.element(f"{fixture.origin}/u/teafan@other.test")
+    phone.element("Open Link", tap=True)
+    phone.await_text("Likes tea")
 
 
 def check_copy(phone, fixture):
@@ -164,8 +186,8 @@ def main():
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
             phone.set_preferences(link_handler="2")
-            run_steps(args, (phone, fixture), check_own_instance, check_other_instances, check_names, check_copy, check_dialog,
-                      check_viewers, check_shared_text, check_browser, check_other_pages, check_signed_out)
+            run_steps(args, (phone, fixture), check_own_instance, check_other_instances, check_names, check_texts, check_copy,
+                      check_dialog, check_viewers, check_shared_text, check_browser, check_other_pages, check_signed_out)
 
 
 if __name__ == "__main__":

@@ -1,41 +1,50 @@
 package eu.toldi.infinityforlemmy.markdown
 
-import android.content.Intent
 import android.content.SharedPreferences
-import android.net.Uri
 import android.text.Spanned
 import android.widget.TextView
 import androidx.annotation.ColorInt
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.activities.BaseActivity
-import eu.toldi.infinityforlemmy.activities.LinkResolverActivity
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment
-import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import io.noties.markwon.AbstractMarkwonPlugin
-import io.noties.markwon.MarkwonConfiguration
-import io.noties.markwon.core.MarkwonTheme
+import io.noties.markwon.recycler.MarkwonAdapter
+import io.noties.markwon.recycler.table.TableEntry
+import io.noties.markwon.recycler.table.TableEntryPlugin
+import org.commonmark.ext.gfm.tables.TableBlock
 
 /**
  * Shows a long Markdown text in [list], with one row for each of its paragraphs, pictures and tables. A long press on it
- * offers to copy the text, and one on a link shows what can be done with that.
+ * offers to copy the text.
  */
-class MarkdownBlocks(
-    private val activity: BaseActivity,
+class MarkdownBlocks @JvmOverloads constructor(
+    activity: BaseActivity,
     list: RecyclerView,
     settings: SharedPreferences,
-    private val theme: CustomThemeWrapper,
-    @ColorInt private val textColor: Int = theme.primaryTextColor,
+    @ColorInt textColor: Int = activity.customThemeWrapper.primaryTextColor,
 ) {
-    private val rows = MarkdownUtils.createTablesAdapter()
-    private val markwon = MarkdownUtils.createTablesAdapterMarkwon(activity, Look(), Glide.with(activity), { _, address ->
-        UrlMenuBottomSheetFragment.show(activity, address)
-        true
-    }, SharedPreferencesUtils.showsPicturesAsLinks(activity, settings))
-    private var text = ""
+    private var markdown = ""
+    private val rows = MarkwonAdapter.builder(R.layout.adapter_default_entry, R.id.markdown_text)
+        .include(TableBlock::class.java, TableEntry.create {
+            it.tableLayout(R.layout.adapter_table_block, R.id.table_layout).textLayoutIsRoot(R.layout.view_table_entry_cell)
+        }).build()
+    private val look = object : MarkdownRenderer.Look(activity, textColor) {
+        override fun beforeSetText(view: TextView, text: Spanned) {
+            super.beforeSetText(view, text)
+            view.setOnLongClickListener {
+                if (!view.hasSelection()) {
+                    CopyTextBottomSheetFragment.show(activity, markdown)
+                }
+                true
+            }
+        }
+    }
+    // These rows need tables as views: they crash if a table is a part of the text.
+    private val markwon = MarkdownRenderer.build(look, Glide.with(activity), TableEntryPlugin.create(activity),
+        SharedPreferencesUtils.showsPicturesAsLinks(activity, settings), 0)
 
     init {
         list.layoutManager = LinearLayoutManagerBugFixed(activity)
@@ -43,31 +52,8 @@ class MarkdownBlocks(
     }
 
     fun show(markdown: String) {
-        text = markdown
+        this.markdown = markdown
         rows.setMarkdown(markwon, markdown)
         rows.notifyDataSetChanged()
-    }
-
-    private inner class Look : AbstractMarkwonPlugin() {
-        override fun beforeSetText(textView: TextView, markdown: Spanned) {
-            activity.contentTypeface?.let(textView::setTypeface)
-            textView.setTextColor(textColor)
-            textView.setOnLongClickListener {
-                if (!textView.hasSelection()) {
-                    CopyTextBottomSheetFragment.show(activity, text)
-                }
-                true
-            }
-        }
-
-        override fun configureTheme(builder: MarkwonTheme.Builder) {
-            builder.linkColor(theme.linkColor)
-        }
-
-        override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {
-            builder.linkResolver { _, address ->
-                activity.startActivity(Intent(activity, LinkResolverActivity::class.java).setData(Uri.parse(address)))
-            }
-        }
     }
 }

@@ -27,10 +27,10 @@ data class Media(val address: String, val kind: MediaKind, val fileName: String,
     override fun describeContents() = 0
 
     companion object {
-        /** A picture in a text, where something else cannot be. */
+        /** What a text shows, which is a picture unless the address says something else. */
         @JvmStatic
         fun inText(address: String, description: String?): Media {
-            val kind = if (MediaKind.of(null, address) == MediaKind.GIF) MediaKind.GIF else MediaKind.IMAGE
+            val kind = MediaKind.of(null, address).takeIf { it != MediaKind.NONE } ?: MediaKind.IMAGE
             return Media(address, kind, DownloadFileName.fromUrl(address, "image.jpg"), description.orEmpty())
         }
 
