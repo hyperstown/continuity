@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.activities
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.view.isVisible
@@ -52,6 +53,7 @@ class ComposeCommentActivity : ComposerActivity() {
         @JvmStatic
         fun edit(context: Context, comment: Comment): Intent = Intent(context, ComposeCommentActivity::class.java)
             .putExtra(EXTRA_COMMENT, comment.id).putExtra(EXTRA_IS_CHANGE, true).putExtra(EXTRA_TEXT, comment.text)
+            .putExtra(EXTRA_LANGUAGE, comment.language)
     }
 
     override fun inject() = (application as Infinity).appComponent.inject(this)
@@ -91,6 +93,12 @@ class ComposeCommentActivity : ComposerActivity() {
         parent.divider.dividerColor = theme.dividerColor
     }
 
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.action_language).setVisible(true).title =
+            getLanguageName()?.let { getString(R.string.composer_language, it) } ?: getString(R.string.settings_language_title)
+        return super.onPrepareOptionsMenu(menu)
+    }
+
     override fun readContent() = page.text.text.toString()
 
     override fun showContent(content: String) {
@@ -112,12 +120,12 @@ class ComposeCommentActivity : ComposerActivity() {
     override fun send(draft: String?) {
         val text = readContent().trimEnd()
         if (isChange) {
-            model.change(comment, text, draft)
+            model.change(comment, text, language, draft)
         } else {
             val target = CommentComposerModel.Target(post, comment, intent.getStringExtra(EXTRA_PERMALINK).orEmpty(), origin,
                 currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null),
                 currentAccount.getString(SharedPreferencesUtils.ACCESS_TOKEN, null))
-            model.answer(target, text, draft)
+            model.answer(target, text, language, draft)
         }
     }
 

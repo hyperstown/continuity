@@ -5,8 +5,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.lifecycle.MutableLiveData
 import eu.toldi.infinityforlemmy.R
-import eu.toldi.infinityforlemmy.account.LemmyAccountSettings
-import eu.toldi.infinityforlemmy.account.LemmyLanguage
 import eu.toldi.infinityforlemmy.apis.ApiCall
 import eu.toldi.infinityforlemmy.apis.LoadFailure
 import eu.toldi.infinityforlemmy.post.Crosspost
@@ -16,7 +14,6 @@ import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher
 import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData
 import eu.toldi.infinityforlemmy.subreddit.SubredditData
-import org.json.JSONArray
 import org.json.JSONObject
 import retrofit2.Call
 
@@ -29,9 +26,6 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
 
     /** Why it is not known. */
     val communityFailure = MutableLiveData<LoadFailure?>()
-
-    /** The languages of the instance; those that the author reads come first. */
-    val languages = MutableLiveData<List<LemmyLanguage>>(emptyList())
 
     /** The title of the linked page, until the screen has taken it. */
     val suggestedTitle = MutableLiveData<String?>()
@@ -49,13 +43,12 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
     private var lookUp: Call<String>? = null
     /** Who asked for which community. */
     private var asked: Pair<String, String>? = null
-    private var knownLanguages: String? = null
     private var onCommunityKnown: (() -> Unit)? = null
 
     /** Asks for a community by its full name, unless that is known already. */
     fun lookUp(name: String) {
         val account = author.value ?: return
-        loadLanguages(account.accountName)
+        loadLanguages()
         val question = account.accountName to name
         if (asked == question && communityFailure.value == null) {
             return
@@ -88,32 +81,6 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
                         tell(failure.describe(getApplication()))
                     }
                 }
-            }
-        })
-    }
-
-    private fun loadLanguages(account: String) {
-        if (knownLanguages == account) {
-            return
-        }
-        knownLanguages = account
-        languages.value = emptyList()
-        ApiCall.start(api()!!.getSiteInfo(author.value!!.accessToken), { body ->
-            val site = JSONObject(body)
-            val own = site.optJSONObject("my_user")?.optJSONArray("discussion_languages") ?: JSONArray()
-            // An account that never chose any reads all of them.
-            val chosen = (0 until own.length()).map(own::getInt).takeIf { it.size < MANY }.orEmpty()
-            LemmyAccountSettings.languages(site).sortedByDescending { it.id in chosen }
-        }, object : ApiCall.Listener<List<LemmyLanguage>> {
-            override fun onSuccess(result: List<LemmyLanguage>) {
-                if (knownLanguages == account) {
-                    languages.value = result
-                }
-            }
-
-            override fun onFailure(failure: LoadFailure) {
-                // The next look at the community asks again.
-                knownLanguages = null
             }
         })
     }
@@ -207,7 +174,6 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
     }
 
     private companion object {
-        const val MANY = 100
         /** How long the author does not type before the app looks for the link, in milliseconds. */
         const val PAUSE = 500L
     }

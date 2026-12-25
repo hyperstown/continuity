@@ -97,7 +97,7 @@ public class PostFormTest {
     @Test
     public void changesBeginWithThePostAsItIs() throws JSONException {
         PostForm form = PostForm.edit(post("Cat", PICTURE, "Look"));
-        assertEquals(new PostForm(5, "tea@home.test", "Cat", PICTURE, "A cat", "https://home.test/pictrs/image/small.png", "Look", true, 37), form);
+        assertEquals(new PostForm(5, "tea@home.test", "Cat", PICTURE, "A cat", "https://home.test/pictrs/image/small.png", "Look", true, null), form);
         // Otherwise the instance would look for another one.
         assertEquals("https://home.test/pictrs/image/small.png", form.toRequest(0).get("custom_thumbnail"));
 
@@ -114,6 +114,7 @@ public class PostFormTest {
         assertEquals("", form.getCommunity());
         assertEquals("Cat", form.getTitle());
         assertEquals(PICTURE, form.getLink());
+        assertEquals(37, (int) form.getLanguageId());
         assertEquals("cross-posted from: https://home.test/post/5\n\n> Look\n> \n> at it", form.getText());
         assertEquals("cross-posted from: https://home.test/post/5", PostForm.crosspost(post("Cat", PICTURE, null)).getText());
         // The origin of another one stays the origin.

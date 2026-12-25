@@ -20,7 +20,7 @@ data class PostForm(
     val thumbnail: String = "",
     val text: String = "",
     val isNsfw: Boolean = false,
-    /** The instance's number for the language; null lets the instance choose. */
+    /** The instance's number for the language that the author chose. With null, the instance chooses for a new post, and a change keeps the language. */
     val languageId: Int? = null,
 ) {
     val isNew get() = postId == 0
@@ -111,14 +111,15 @@ data class PostForm(
         @JvmStatic
         fun edit(post: Post) = PostForm(postId = post.id, community = post.subredditNamePrefixed, title = post.title, link = post.link,
             altText = if (post.link.isEmpty()) "" else post.altText.orEmpty(), thumbnail = post.thumbnailUrl, text = post.selfText,
-            isNsfw = post.isMarkedAsNSFW, languageId = post.languageId)
+            isNsfw = post.isMarkedAsNSFW)
 
         /** The same post for another community. What repeats another post already goes back to that one. */
         @JvmStatic
         fun crosspost(post: Post): PostForm {
             val text = CROSSPOST.find(post.selfText)?.value
                 ?: ("cross-posted from: ${post.permalink}\n\n" + post.selfText.trim().replace(Regex("^", RegexOption.MULTILINE), "> "))
-            return edit(post).copy(postId = 0, community = "", text = text.removeSuffix("> ").trim())
+            // The other community may not allow posts without a language, which have the number 0.
+            return edit(post).copy(postId = 0, community = "", text = text.removeSuffix("> ").trim(), languageId = post.languageId.takeIf { it != 0 })
         }
 
         /** What another app shares: an address becomes the link, and other words the title if they can be one. */

@@ -160,17 +160,20 @@ def check_link(phone, fixture):
     pick(phone, "Linux lovers")
     fixture.asked.clear()
     send(phone)
-    expect(fixture, "Crossposting", "post", {"community_id": 3, **post, "body": origin, "language_id": 0})
+    expect(fixture, "Crossposting", "post", {"community_id": 3, **post, "body": origin})
     phone.await_activity("ViewPostDetailActivity")
     phone.element("post_more", tap=True)
     choose(phone, "Edit Post")
     phone.await_activity("ComposePostActivity")
     phone.element("Remove the link", tap=True)
     fixture.asked.clear()
+    # The post has no language, which would be refused now.
+    allowed, fixture.languages[3] = fixture.languages[3], [37]
     send(phone)
     expect(fixture, "Taking the link away", "post", {"post_id": fixture.posts[0]["id"], "name": "An example page", "nsfw": False,
-                                                     "language_id": 0, "url": "", "body": origin, "alt_text": ""})
+                                                     "url": "", "body": origin, "alt_text": ""})
     phone.await_activity("ViewPostDetailActivity")
+    fixture.languages[3] = allowed
     phone.await_text("example.org", gone=True)
     print("Links can be shared, crossposted and taken away again.", flush=True)
 
@@ -258,6 +261,45 @@ def check_comments(phone, fixture):
     print("Comments are kept as drafts, quoted and changed, and the discussion shows it.", flush=True)
 
 
+def check_language(phone, fixture):
+    """A comment can have a language. A change only names it when the author chooses another one."""
+    phone.restart("ViewPostDetailActivity", "--ei", "EPI", "21")
+    phone.await_text("Tea comment 1")
+    phone.element("action_comment_view_post_detail_fragment", tap=True)
+    phone.await_activity("ComposeCommentActivity")
+    fixture.refused["site"] = "rate_limit_error"
+    phone.menu("Language: Automatic")
+    phone.await_text("Could not load the instance's languages")
+    fixture.refused.clear()
+    phone.menu("Language: Automatic")
+    phone.element("Deutsch", tap=True)
+    write(phone, "text", "Ein Gedanke")
+    with phone.landscape():
+        phone.element("action_send")
+    phone.menu("Language: Deutsch")
+    phone.element("Cancel", tap=True)
+    fixture.asked.clear()
+    send(phone)
+    expect(fixture, "Commenting in German", "comment", {"post_id": 21, "content": "Ein Gedanke", "language_id": 32})
+    phone.await_activity("ViewPostDetailActivity")
+    phone.element("Ein Gedanke")
+    comment = fixture.comments[-1]
+    phone.tap_beside("Ein Gedanke", "comment_more")
+    choose(phone, "Edit")
+    phone.await_activity("ComposeCommentActivity")
+    phone.menu("Language")
+    phone.element("English")
+    assert "Automatic" not in phone.texts(), "A comment with a language can lose it"
+    phone.element("English", tap=True)
+    write(phone, "text", " more")
+    fixture.asked.clear()
+    send(phone)
+    expect(fixture, "Another language", "comment", {"comment_id": comment["id"], "content": "Ein Gedanke more", "language_id": 37})
+    phone.await_activity("ViewPostDetailActivity")
+    phone.element("Ein Gedanke more")
+    print("The language of a comment can be chosen.", flush=True)
+
+
 def check_text(phone, fixture):
     """Names are completed, the buttons write Markdown, and the Enter key goes on with a list."""
     phone.restart("ComposePostActivity")
@@ -324,8 +366,8 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_new_post, check_link, check_pictures, check_comments, check_text, check_message,
-                      check_other_account)
+            run_steps(args, (phone, fixture), check_new_post, check_link, check_pictures, check_comments, check_language, check_text,
+                      check_message, check_other_account)
 
 
 if __name__ == "__main__":

@@ -11,7 +11,6 @@ import android.os.Environment
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -31,6 +30,7 @@ import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase
 import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.account.Account
+import eu.toldi.infinityforlemmy.account.LemmyLanguage
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment
 import eu.toldi.infinityforlemmy.bottomsheetfragments.MediaSourceBottomSheetFragment
 import eu.toldi.infinityforlemmy.composer.ComposerModel
@@ -132,6 +132,12 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
 
     protected open fun onAuthorChanged(author: Account) = Unit
 
+    /**
+     * The number of the language that the author chose. With null, the instance chooses for something new, and a change keeps the
+     * language.
+     */
+    protected open var language: Int? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         inject()
         setImmersiveModeNotApplicableBelowAndroid16()
@@ -151,6 +157,9 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         formatting = FormattingBar(page.text, page.formatting, theme.primaryIconColor) { chooseFile(ComposerModel.Purpose.TEXT) }
         listenToMentions()
         onCreateContent(page.above, page.below, savedInstanceState)
+        if (savedInstanceState != null) {
+            language = savedInstanceState.getInt(LANGUAGE_STATE, NO_LANGUAGE).takeIf { it != NO_LANGUAGE }
+        }
         applyCustomTheme()
 
         original = savedInstanceState?.getString(ORIGINAL_STATE) ?: readContent()
@@ -160,6 +169,12 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         if (savedInstanceState != null) findAuthor(savedInstanceState.getString(AUTHOR_STATE))
         else findAuthor(restoreDraft()?.takeIf(String::isNotEmpty))
         listenToUploads()
+        model.languages.observe(this) { languages ->
+            invalidateOptionsMenu()
+            if (languages.isNotEmpty() && model.isLanguageWanted) {
+                chooseLanguage()
+            }
+        }
         model.isSending.observe(this) { isSending ->
             page.progress.isVisible = isSending
             invalidateOptionsMenu()
@@ -229,7 +244,48 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
     }
 
     override fun onAccountSelected(account: Account) {
+        if (account.instance_url.trimEnd('/') != (model.author.value?.instance_url ?: origin).trimEnd('/')) {
+            // Each instance has its own numbers for the languages.
+            language = null
+        }
         model.author.value = account
+    }
+
+    // The language
+
+    /** The language of what is changed here, or null for something new. */
+    private val presentLanguage get() = intent.getIntExtra(EXTRA_LANGUAGE, NO_LANGUAGE).takeIf { it != NO_LANGUAGE }
+
+    /** Those that can be chosen, as far as they are known. */
+    protected open fun getLanguages(): List<LemmyLanguage> = model.languages.value.orEmpty()
+
+    /** What the language is called that this will have, or null while only the instance could tell. */
+    protected fun getLanguageName(): String? {
+        val number = language ?: presentLanguage ?: return getString(R.string.composer_language_automatic)
+        return model.languages.value.orEmpty().find { it.id == number }?.name
+    }
+
+    /** Lets the author choose a language as soon as they are known. */
+    protected fun chooseLanguage() {
+        val languages = getLanguages()
+        model.isLanguageWanted = languages.isEmpty()
+        if (languages.isEmpty()) {
+            model.loadLanguages()
+            return
+        }
+        // What has a language keeps one.
+        val choices = (if (presentLanguage == null) listOf(null) else emptyList()) + languages
+        val names = choices.map { it?.name ?: getString(R.string.composer_language_automatic) }
+        val current = choices.indexOfFirst { it?.id == (language ?: presentLanguage) }
+        MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+            .setTitle(R.string.settings_language_title)
+            .setSingleChoiceItems(names.toTypedArray(), current) { dialog, index ->
+                language = choices[index]?.id
+                invalidateOptionsMenu()
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     // Files
@@ -499,6 +555,7 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         outState.putString(AUTHOR_STATE, model.author.value?.accountName)
         outState.putParcelable(CAMERA_FILE_STATE, cameraFile)
         outState.putInt(PURPOSE_STATE, purpose.ordinal)
+        outState.putInt(LANGUAGE_STATE, language ?: NO_LANGUAGE)
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -525,6 +582,10 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         }
         R.id.action_send -> {
             submit()
+            true
+        }
+        R.id.action_language -> {
+            chooseLanguage()
             true
         }
         else -> super.onOptionsItemSelected(item)
@@ -573,14 +634,18 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
         }
     }
 
-    private companion object {
-        const val ORIGIN_STATE = "origin"
-        const val DRAFT_KEY_STATE = "draft_key"
-        const val ORIGINAL_STATE = "original"
-        const val DRAFT_STATE = "draft"
-        const val PLACE_TAKEN_STATE = "place_taken"
-        const val AUTHOR_STATE = "author"
-        const val CAMERA_FILE_STATE = "camera_file"
-        const val PURPOSE_STATE = "purpose"
+    protected companion object {
+        /** The number of the language that something has which is changed. */
+        const val EXTRA_LANGUAGE = "language"
+        private const val NO_LANGUAGE = -1
+        private const val ORIGIN_STATE = "origin"
+        private const val DRAFT_KEY_STATE = "draft_key"
+        private const val ORIGINAL_STATE = "original"
+        private const val DRAFT_STATE = "draft"
+        private const val PLACE_TAKEN_STATE = "place_taken"
+        private const val AUTHOR_STATE = "author"
+        private const val CAMERA_FILE_STATE = "camera_file"
+        private const val PURPOSE_STATE = "purpose"
+        private const val LANGUAGE_STATE = "language"
     }
 }

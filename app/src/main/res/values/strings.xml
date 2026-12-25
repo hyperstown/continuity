@@ -1384,10 +1384,9 @@
     <string name="moderation_banned">Banned users</string>
     <string name="admin_banned_until">Banned until %1$s</string>
     <string name="admin_banned_permanently">Banned permanently</string>
-    <string name="post_language">Language: %1$s</string>
-    <string name="post_language_title">Post language</string>
-    <string name="post_language_automatic">Automatic</string>
-    <string name="post_language_unavailable">Could not load the instance\'s languages</string>
+    <string name="composer_language">Language: %1$s</string>
+    <string name="composer_language_automatic">Automatic</string>
+    <string name="composer_language_unavailable">Could not load the instance\'s languages</string>
     <string name="uploaded_media">Uploaded images</string>
     <string name="uploaded_media_item">Image uploaded %1$s</string>
     <string name="uploaded_media_view">View</string>

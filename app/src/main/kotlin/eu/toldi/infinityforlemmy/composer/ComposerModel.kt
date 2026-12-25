@@ -8,11 +8,16 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
+import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.account.Account
+import eu.toldi.infinityforlemmy.account.LemmyAccountSettings
+import eu.toldi.infinityforlemmy.account.LemmyLanguage
 import eu.toldi.infinityforlemmy.apis.ApiCall
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.apis.LoadFailure
+import org.json.JSONArray
+import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -62,6 +67,13 @@ open class ComposerModel(application: Application) : AndroidViewModel(applicatio
 
     /** Something to tell the user once. */
     val message = MutableLiveData<String?>()
+
+    /** The languages of the author's instance, or none while they are not known; those that the author reads come first. */
+    val languages = MutableLiveData<List<LemmyLanguage>>(emptyList())
+
+    /** Whether the user waits for them. */
+    var isLanguageWanted = false
+    private var languagesOf: String? = null
 
     /** Everything that was uploaded here. */
     val uploaded = mutableListOf<UploadedMedia>()
@@ -158,6 +170,42 @@ open class ComposerModel(application: Application) : AndroidViewModel(applicatio
         })
     }
 
+    /** Asks for the languages, unless they are known or on their way. */
+    fun loadLanguages() {
+        val account = author.value ?: return
+        val name = account.accountName
+        if (languagesOf == name) {
+            return
+        }
+        languagesOf = name
+        languages.value = emptyList()
+        ApiCall.start(api()!!.getSiteInfo(account.accessToken), { body ->
+            val site = JSONObject(body)
+            val own = site.optJSONObject("my_user")?.optJSONArray("discussion_languages") ?: JSONArray()
+            // An account that never chose any reads all of them.
+            val chosen = (0 until own.length()).map(own::getInt).takeIf { it.size < MANY }.orEmpty()
+            LemmyAccountSettings.languages(site).sortedByDescending { it.id in chosen }
+        }, object : ApiCall.Listener<List<LemmyLanguage>> {
+            override fun onSuccess(result: List<LemmyLanguage>) {
+                if (languagesOf == name) {
+                    languages.value = result
+                }
+            }
+
+            override fun onFailure(failure: LoadFailure) {
+                if (languagesOf != name) {
+                    return
+                }
+                // The next look at them asks again.
+                languagesOf = null
+                if (isLanguageWanted) {
+                    isLanguageWanted = false
+                    tell(getApplication<Application>().getString(R.string.composer_language_unavailable))
+                }
+            }
+        })
+    }
+
     /**
      * Sends a request, which goes on when the user leaves the screen.
      *
@@ -208,4 +256,8 @@ open class ComposerModel(application: Application) : AndroidViewModel(applicatio
     }
 
     protected fun api(): LemmyAPI? = client()?.create(LemmyAPI::class.java)
+
+    private companion object {
+        const val MANY = 100
+    }
 }

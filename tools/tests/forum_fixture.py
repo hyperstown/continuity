@@ -587,9 +587,18 @@ class ForumHandler(Handler):
         post.update(values)
         return 200, {"post_view": fx.post_view(post, account)}
 
+    def is_language_allowed(self, data, community_id):
+        """Lemmy only looks at a language that the app names, also when that is the one that something has already."""
+        allowed = self.server.languages.get(community_id)
+        return not allowed or data.get("language_id") in (None, *allowed)
+
     def post_post(self, data, account):
         """Creates a post, or changes one: what the app leaves out stays as it is, and what it sends empty goes."""
         fx = self.server
+        community_id = data["community_id"] if self.command == "POST" else next(
+            post["community_id"] for post in fx.posts if post["id"] == data["post_id"])
+        if not self.is_language_allowed(data, community_id):
+            return 400, {"error": "language_not_allowed"}
         names = {"name": "name", "url": "url", "body": "body", "alt_text": "alt_text", "nsfw": "nsfw", "language_id": "language_id",
                  "custom_thumbnail": "thumbnail_url"}
         values = {names[name]: None if value == "" else value for name, value in data.items() if name in names}
@@ -609,13 +618,15 @@ class ForumHandler(Handler):
             comment = next(row for row in fx.comments if row["id"] == data["comment_id"])
             if comment["creator"] is not account:
                 return 400, {"error": "no_comment_edit_allowed"}
-            comment.update(content=data["content"], updated=now())
+            comment.update(content=data["content"], updated=now(), language_id=data.get("language_id", comment["language_id"]))
         else:
             post = next(post for post in fx.posts if post["id"] == data["post_id"])
             if post["locked"] and post["community_id"] not in fx.moderated.get(account["id"], []):
                 return 400, {"error": "locked"}
+            if not self.is_language_allowed(data, post["community_id"]):
+                return 400, {"error": "language_not_allowed"}
             comment = fx.comment(max(row["id"] for row in fx.comments) + 1, data["content"], account, data["post_id"])
-            comment["published"] = now()
+            comment.update(published=now(), language_id=data.get("language_id", 0))
             if parent := next((row for row in fx.comments if row["id"] == data.get("parent_id")), None):
                 comment["path"] = f"{parent['path']}.{comment['id']}"
                 for row in fx.notices:

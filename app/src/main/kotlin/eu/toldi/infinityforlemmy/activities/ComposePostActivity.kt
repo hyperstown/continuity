@@ -15,7 +15,6 @@ import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.Account
@@ -80,7 +79,8 @@ class ComposePostActivity : ComposerActivity() {
             intent(context, form, NEW, R.string.submit_post).setData(file).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
         @JvmStatic
-        fun edit(context: Context, post: Post): Intent = intent(context, PostForm.edit(post), "edit:${post.id}", R.string.edit_post_activity_label)
+        fun edit(context: Context, post: Post): Intent =
+            intent(context, PostForm.edit(post), "edit:${post.id}", R.string.edit_post_activity_label).putExtra(EXTRA_LANGUAGE, post.languageId)
 
         @JvmStatic
         fun crosspost(context: Context, post: Post): Intent =
@@ -193,42 +193,27 @@ class ComposePostActivity : ComposerActivity() {
 
     // The language
 
+    override var language: Int?
+        get() = form.languageId
+        set(value) {
+            form = form.copy(languageId = value)
+            showLanguage()
+        }
+
     /** Those that the community allows. */
-    private fun getLanguages(): List<LemmyLanguage> {
+    override fun getLanguages(): List<LemmyLanguage> {
         val allowed = model.community.value?.languages.orEmpty()
-        return model.languages.value.orEmpty().filter { allowed.isEmpty() || it.id in allowed }
+        return super.getLanguages().filter { allowed.isEmpty() || it.id in allowed }
     }
 
     private fun showLanguage() {
         val languages = getLanguages()
-        if (languages.isNotEmpty() && form.isNew && languages.none { it.id == form.languageId }) {
+        if (languages.isNotEmpty() && languages.none { it.id == form.languageId }) {
             form = form.copy(languageId = null)
         }
-        val name = languages.find { it.id == form.languageId }?.name
-        fields.language.text = getString(R.string.post_language, name ?: getString(R.string.post_language_automatic))
-        // Only the instance knows what to call it.
-        fields.language.isVisible = form.languageId == null || name != null
-    }
-
-    private fun chooseLanguage() {
-        val languages = getLanguages()
-        if (languages.isEmpty()) {
-            say(getString(R.string.post_language_unavailable))
-            model.lookUp(form.community)
-            return
-        }
-        // A post that has a language keeps one.
-        val choices = (if (form.isNew) listOf(null) else emptyList()) + languages
-        val names = choices.map { it?.name ?: getString(R.string.post_language_automatic) }
-        MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
-            .setTitle(R.string.post_language_title)
-            .setSingleChoiceItems(names.toTypedArray(), choices.indexOfFirst { it?.id == form.languageId }) { dialog, index ->
-                form = form.copy(languageId = choices[index]?.id)
-                showLanguage()
-                dialog.dismiss()
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+        val name = getLanguageName()
+        fields.language.text = getString(R.string.composer_language, name.orEmpty())
+        fields.language.isVisible = name != null
     }
 
     // The fields
