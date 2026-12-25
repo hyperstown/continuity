@@ -73,7 +73,8 @@ public final class ParsePost {
         result.moderator = view.optBoolean("creator_is_moderator");
         result.admin = view.optBoolean("creator_is_admin") || creator.optBoolean("admin");
         result.authorBot = creator.optBoolean("bot_account");
-        result.authorBanned = view.optBoolean("creator_banned_from_community") || creator.optBoolean("banned");
+        result.authorBannedFromCommunity = view.optBoolean("creator_banned_from_community");
+        result.authorBannedFromInstance = creator.optBoolean("banned");
 
         int upvotes = counts.getInt("upvotes");
         int downvotes = counts.getInt("downvotes");

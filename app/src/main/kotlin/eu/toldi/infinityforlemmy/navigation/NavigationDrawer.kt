@@ -21,6 +21,7 @@ import eu.toldi.infinityforlemmy.account.Account
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.activities.BlockedThingListingActivity
 import eu.toldi.infinityforlemmy.activities.InstanceInfoActivity
+import eu.toldi.infinityforlemmy.activities.ModerationActivity
 import eu.toldi.infinityforlemmy.activities.SettingsActivity
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
@@ -71,6 +72,7 @@ class NavigationDrawer(
 
     private var isChoosingAccount = false
     private var inboxCount = 0
+    private var openCases: Int? = null
     private var account: Account? = null
     private var otherAccounts = emptyList<Account>()
     private var communities = emptyList<SubscribedSubredditData>()
@@ -109,9 +111,14 @@ class NavigationDrawer(
 
     fun close() = views.drawerLayout.close()
 
-    /** Shows what the settings say now. */
-    fun update(inboxCount: Int) {
+    /**
+     * Shows what the settings say now.
+     *
+     * @param openCases how much waits for the user as a moderator, or null if they are none
+     */
+    fun update(inboxCount: Int, openCases: Int?) {
         this.inboxCount = inboxCount
+        this.openCases = openCases
         update()
     }
 
@@ -170,10 +177,19 @@ class NavigationDrawer(
         return accounts + ways
     }
 
-    private fun listPages() = (if (accountName == null) PAGES_WITHOUT_ACCOUNT else PAGES).map { page ->
-        val title = if (page == FeedAction.INBOX && inboxCount > 0) activity.getString(R.string.inbox_with_count, inboxCount)
-            else activity.getString(page.title)
-        entry(title, page.icon) { listener.run(page) }
+    private fun listPages(): List<DrawerEntry> {
+        val pages = (if (accountName == null) PAGES_WITHOUT_ACCOUNT else PAGES).map { page ->
+            entry(describe(page.title, if (page == FeedAction.INBOX) inboxCount else 0), page.icon) { listener.run(page) }
+        }
+        val cases = openCases ?: return pages
+        val moderation = entry(describe(R.string.moderation, cases), R.drawable.ic_verified_user_24dp) { start(ModerationActivity::class.java) }
+        return pages.toMutableList().apply { add(PAGES.indexOf(FeedAction.INBOX) + 1, moderation) }
+    }
+
+    /** @param count how much waits for the user there */
+    private fun describe(@StringRes title: Int, count: Int): String {
+        val text = activity.getString(title)
+        return if (count > 0) activity.getString(R.string.title_with_count, text, count) else text
     }
 
     private fun listAboutInstance() = listOf(

@@ -212,6 +212,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         menu.findItem(R.id.action_unblock_user).setVisible(!isOwn && user != null && isBlocked);
         menu.findItem(R.id.view_instance).setVisible(user != null);
         menu.findItem(R.id.open_original_profile).setVisible(user != null);
+        menu.findItem(R.id.open_moderation_log).setVisible(user != null);
         menu.findItem(R.id.administer_user).setVisible(!isOwn && user != null && mAccessToken != null
                 && mCurrentAccountSharedPreferences.getBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, false));
         return true;
@@ -249,8 +250,9 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         } else if (itemId == R.id.view_instance) {
             startActivity(InstanceInfoActivity.intent(this, LemmyUtils.host(user.getActorId()), user.getInstanceId()));
         } else if (itemId == R.id.administer_user) {
-            AdminActions.show(this, mRetrofit.getRetrofit(), user.getId(), fullName, user.isBanned(), user.isAdmin(),
-                    userViewModel::refresh);
+            AdminActions.show(this, mRetrofit.getRetrofit(), user, userViewModel::refresh);
+        } else if (itemId == R.id.open_moderation_log) {
+            startActivity(ModerationActivity.forPerson(this, user.getId(), fullName));
         } else {
             return super.onOptionsItemSelected(item);
         }

@@ -719,7 +719,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="suggest_title">Başlık Öner</string>
     <string name="suggest_title_failed">Bir başlık önerilemedi</string>
     <string name="action_delete_logs">Seyir Defterini Sil</string>
-    <string name="inbox_with_count">Gelen Kutusu (%1$,d)</string>
     <string name="comment_continue_thread">Konuya devam et</string>
     <!-- Fuzzy -->
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Resim ve GIF\'ten Geri Dönmek İçin Dikey Kaydır</string>

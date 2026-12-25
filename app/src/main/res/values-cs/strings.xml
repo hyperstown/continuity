@@ -699,7 +699,6 @@
     <string name="suggest_title">Navrhnout název</string>
     <string name="suggest_title_failed">Nepodařilo se navrhnout název</string>
     <string name="action_delete_logs">Smazat protokol</string>
-    <string name="inbox_with_count">Pošta (%1$,d)</string>
     <string name="comment_continue_thread">Pokračovat ve vlákně</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Posunout vertikálně pro návrat zpět z obrázku a GIFu</string>
     <string name="settings_crash_reports_title">Hlášení o pádech</string>

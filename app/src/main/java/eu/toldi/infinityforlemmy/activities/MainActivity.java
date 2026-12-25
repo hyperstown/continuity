@@ -52,6 +52,7 @@ import eu.toldi.infinityforlemmy.asynctasks.SwitchAccount;
 import eu.toldi.infinityforlemmy.asynctasks.SwitchToAnonymousMode;
 import eu.toldi.infinityforlemmy.databinding.ActivityMainBinding;
 import eu.toldi.infinityforlemmy.databinding.DialogGoToThingEditTextBinding;
+import eu.toldi.infinityforlemmy.events.InboxCountEvent;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
 import eu.toldi.infinityforlemmy.events.SwitchAccountEvent;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
@@ -191,7 +192,12 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
         super.onStart();
         // The user may come back from the settings.
         showTabs();
-        drawer.update(inboxCount.get());
+        updateDrawer();
+    }
+
+    private void updateDrawer() {
+        boolean isModerator = SharedPreferencesUtils.isModerator(mCurrentAccountSharedPreferences);
+        drawer.update(inboxCount.get(), isModerator ? inboxCount.getCases().getAll() : null);
     }
 
     @Override
@@ -232,9 +238,9 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     }
 
     @Override
-    protected void showInboxCount(int count) {
-        super.showInboxCount(count);
-        drawer.update(count);
+    public void onInboxCountChanged(InboxCountEvent event) {
+        super.onInboxCountChanged(event);
+        updateDrawer();
     }
 
     @Override

@@ -479,24 +479,6 @@
         <item>default_icon</item>
         <item>original_icon</item>
     </string-array>
-    <string-array name="mod_action_values" translatable="false">
-        <item>All</item>
-        <item>ModRemovePost</item>
-        <item>ModLockPost</item>
-        <item>ModFeaturePost</item>
-        <item>ModRemoveComment</item>
-        <item>ModRemoveCommunity</item>
-        <item>ModBanFromCommunity</item>
-        <item>ModAddCommunity</item>
-        <item>ModTransferCommunity</item>
-        <item>ModAdd</item>
-        <item>ModBan</item>
-        <item>ModHideCommunity</item>
-        <item>AdminPurgePerson</item>
-        <item>AdminPurgeCommunity</item>
-        <item>AdminPurgePost</item>
-        <item>AdminPurgeComment</item>
-    </string-array>
     <string-array name="mod_action_labels">
         <item>All actions</item>
         <item>Post removals and restorations</item>

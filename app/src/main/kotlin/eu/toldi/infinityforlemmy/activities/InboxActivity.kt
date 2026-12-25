@@ -161,7 +161,7 @@ class InboxActivity : BaseActivity(), ActivityToolbarInterface, RecyclerViewCont
                 settings.edit().putBoolean(SharedPreferencesUtils.INBOX_UNREAD_ONLY, item.isChecked).apply()
                 lists.forEach(ListPage::refresh)
             }
-            R.id.action_moderation -> startActivity(Intent(this, ModerationActivity::class.java))
+            R.id.action_moderation -> startActivity(ModerationActivity.intent(this))
             else -> return super.onOptionsItemSelected(item)
         }
         return true

@@ -700,7 +700,6 @@
     <string name="suggest_title">Sugerir Título</string>
     <string name="suggest_title_failed">Erro ao sugerir título</string>
     <string name="action_delete_logs">Apagar registros</string>
-    <string name="inbox_with_count">Inbox (%1$,d)</string>
     <string name="comment_continue_thread">Continuar thread</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Deslize verticalmente para voltar da imagem e GIF</string>
     <string name="settings_crash_reports_title">Relatório de erros</string>

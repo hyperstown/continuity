@@ -745,7 +745,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="suggest_title">Suggérer un titre</string>
     <string name="suggest_title_failed">Échec de la suggestion de titre</string>
     <string name="action_delete_logs">Supprimer les journaux</string>
-    <string name="inbox_with_count">Boîte de réception (%1$,d)</string>
     <string name="comment_continue_thread">Continuer le fil</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Balayez verticalement pour revenir à l\'image et au gif</string>
     <string name="settings_crash_reports_title">Rapports de plantage</string>

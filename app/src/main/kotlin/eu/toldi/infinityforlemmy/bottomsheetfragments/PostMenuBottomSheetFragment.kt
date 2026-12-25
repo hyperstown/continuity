@@ -90,7 +90,7 @@ class PostMenuBottomSheetFragment : OptionsBottomSheetFragment() {
             addOption(R.drawable.ic_block_24dp, R.string.block_community) { actions.blockCommunity(post) }
         }
         if (actions.canModerate(post)) {
-            addOption(R.drawable.ic_verified_user_24dp, R.string.moderation) { actions.moderate(post) }
+            addOption(R.drawable.ic_verified_user_24dp, R.string.moderation) { ModeratorBottomSheetFragment.show(requireParentFragment(), post) }
         }
     }
 }

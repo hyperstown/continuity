@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.comment
 
+import eu.toldi.infinityforlemmy.moderation.ModeratorAction
 import eu.toldi.infinityforlemmy.user.BasicUserInfo
 import eu.toldi.infinityforlemmy.utils.JSONUtils
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
@@ -17,7 +18,6 @@ import org.json.JSONObject
  * @property vote the user's own: 1, 0 or -1
  * @property replies how many comments are below it, deleted ones too
  * @property isDistinguished whether its author speaks as a moderator
- * @property isAuthorBanned from the community or from their instance
  * @property language the id of the language that it is in, or 0 if nobody said so
  * @property link its address on the instance that it is from
  */
@@ -28,6 +28,7 @@ data class Comment(
     val postTitle: String,
     val isPostLocked: Boolean,
     val isPostNsfw: Boolean,
+    val communityId: Int,
     val community: String,
     val author: BasicUserInfo,
     val text: String,
@@ -45,7 +46,8 @@ data class Comment(
     val isByModerator: Boolean,
     val isByAdmin: Boolean,
     val isByBot: Boolean,
-    val isAuthorBanned: Boolean,
+    val isAuthorBannedFromCommunity: Boolean,
+    val isAuthorBannedFromInstance: Boolean,
     val language: Int,
     val link: String,
 ) {
@@ -60,6 +62,8 @@ data class Comment(
     /** Whether nobody can read it any more, except perhaps its author and the moderators. */
     val isGone: Boolean get() = isDeleted || isRemoved
 
+    val isAuthorBanned: Boolean get() = isAuthorBannedFromCommunity || isAuthorBannedFromInstance
+
     /** Whether the account with this full name wrote it; null stands for no account. */
     fun isBy(account: String?) = author.qualifiedName.equals(account, ignoreCase = true)
 
@@ -69,6 +73,23 @@ data class Comment(
         upvotes = upvotes - count(this.vote, 1) + count(vote, 1),
         downvotes = downvotes - count(this.vote, -1) + count(vote, -1),
     )
+
+    /**
+     * The comment once a moderator has done something with it or its author.
+     *
+     * @param isOn false if it was undone
+     * @param isWithContent whether a ban has removed everything that the author has written, too
+     */
+    fun moderated(action: ModeratorAction, isOn: Boolean, isWithContent: Boolean) = when (action) {
+        ModeratorAction.REMOVE -> copy(isRemoved = isOn)
+        ModeratorAction.PURGE -> copy(isRemoved = true)
+        ModeratorAction.DISTINGUISH -> copy(isDistinguished = isOn)
+        ModeratorAction.BAN -> copy(isAuthorBannedFromCommunity = isOn, isRemoved = isRemoved || isOn && isWithContent)
+        ModeratorAction.BAN_FROM_INSTANCE -> copy(isAuthorBannedFromInstance = isOn, isRemoved = isRemoved || isOn && isWithContent)
+        ModeratorAction.APPOINT -> copy(isByModerator = isOn)
+        // Only for posts.
+        ModeratorAction.LOCK, ModeratorAction.PIN, ModeratorAction.PIN_ON_INSTANCE -> this
+    }
 
     companion object {
         private fun count(vote: Int, kind: Int) = if (vote == kind) 1 else 0
@@ -90,6 +111,7 @@ data class Comment(
                 postTitle = JSONUtils.text(post, "name"),
                 isPostLocked = post.optBoolean("locked"),
                 isPostNsfw = post.optBoolean("nsfw"),
+                communityId = community.getInt("id"),
                 community = LemmyUtils.fullName(community.getString("name"), community.getString("actor_id")),
                 author = BasicUserInfo.read(creator),
                 text = comment.getString("content"),
@@ -107,7 +129,8 @@ data class Comment(
                 isByModerator = view.optBoolean("creator_is_moderator"),
                 isByAdmin = view.optBoolean("creator_is_admin"),
                 isByBot = creator.optBoolean("bot_account"),
-                isAuthorBanned = view.optBoolean("creator_banned_from_community") || creator.optBoolean("banned"),
+                isAuthorBannedFromCommunity = view.optBoolean("creator_banned_from_community"),
+                isAuthorBannedFromInstance = creator.optBoolean("banned"),
                 language = comment.optInt("language_id"),
                 link = comment.getString("ap_id"),
             )

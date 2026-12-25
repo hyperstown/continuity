@@ -123,7 +123,6 @@
     <string name="subscriptions">Subscriptions</string>
     <string name="multi_reddit">Multicommunity</string>
     <string name="inbox">Inbox</string>
-    <string name="inbox_with_count">Inbox (%1$,d)</string>
     <string name="upvoted">Upvoted</string>
     <string name="downvoted">Downvoted</string>
     <string name="hidden">Hidden</string>
@@ -1121,11 +1120,46 @@
     <string name="moderation_unresolved">Unresolved only</string>
     <string name="moderation_retry">Could not load moderation data. Tap to retry.</string>
     <string name="moderation_empty">No entries</string>
-    <string name="previous_page">Previous page</string>
-    <string name="next_page">Next page</string>
+    <string name="moderation_votes">Votes</string>
+    <string name="moderation_no_reports">No reports</string>
+    <string name="moderation_no_applications">No applications</string>
+    <string name="moderation_nobody_banned">Nobody is banned</string>
+    <!-- Such as "Inbox (3)": a title with how much waits for the user there -->
+    <string name="title_with_count" translatable="false">%1$s (%2$,d)</string>
+    <string name="report_by">Reported by %1$s</string>
+    <string name="report_resolved">Resolved</string>
+    <string name="report_resolved_by">Resolved by %1$s</string>
+    <string name="application_approved_by">Approved by %1$s</string>
+    <string name="application_denied_by">Denied by %1$s</string>
+    <string name="mod_appoint">Appoint as moderator</string>
+    <string name="mod_appoint_message">%1$s will be able to moderate %2$s.</string>
+    <string name="log_remove_post">Removed a post</string>
+    <string name="log_restore_post">Restored a post</string>
+    <string name="log_lock_post">Locked a post</string>
+    <string name="log_unlock_post">Unlocked a post</string>
+    <string name="log_pin_post">Pinned a post</string>
+    <string name="log_unpin_post">Unpinned a post</string>
+    <string name="log_remove_comment">Removed a comment</string>
+    <string name="log_restore_comment">Restored a comment</string>
+    <string name="log_remove_community">Removed a community</string>
+    <string name="log_restore_community">Restored a community</string>
+    <string name="log_ban_from_community">Banned from the community</string>
+    <string name="log_unban_from_community">Unbanned from the community</string>
+    <string name="log_appoint_moderator">Appointed as moderator</string>
+    <string name="log_dismiss_moderator">Removed as moderator</string>
+    <string name="log_transfer_community">Became the top moderator</string>
+    <string name="log_appoint_admin">Appointed as administrator</string>
+    <string name="log_dismiss_admin">Removed as administrator</string>
+    <string name="log_ban">Banned from the instance</string>
+    <string name="log_unban">Unbanned from the instance</string>
+    <string name="log_hide_community">Hid a community</string>
+    <string name="log_show_community">Stopped hiding a community</string>
+    <string name="log_purge_person">Purged a person</string>
+    <string name="log_purge_community">Purged a community</string>
+    <string name="log_purge_post">Purged a post</string>
+    <string name="log_purge_comment">Purged a comment</string>
     <string name="reopen_report">Reopen report</string>
     <string name="resolve_report">Resolve report</string>
-    <string name="open_reported_post">Open post</string>
     <string name="user_tag">User tag</string>
     <string name="edit_user_tag">Edit user tag</string>
     <string name="show_user_tags">Show user tags</string>
@@ -1138,7 +1172,6 @@
     <integer-array name="user_tag_colors">
         <item>0</item><item>0xff4584ca</item><item>0xff368a84</item><item>0xff9876c6</item><item>0xffbd7232</item>
     </integer-array>
-    <string name="mod_actions">Moderator actions</string>
     <string name="mod_remove">Remove from community</string>
     <string name="mod_restore">Restore to community</string>
     <string name="mod_lock">Lock post</string>
@@ -1149,7 +1182,6 @@
     <string name="mod_unban">Unban author from community</string>
     <string name="mod_ban_subject">User %1$s in community %2$s</string>
     <string name="mod_optional_reason">Reason (optional)</string>
-    <string name="mod_change_unknown">Could not confirm the change. Tap to refresh.</string>
     <string name="mod_filter_action">Filter the moderation log by action</string>
     <string name="jump_to_parent_comment">Jump to parent comment</string>
     <string name="account_settings">Account settings</string>
@@ -1219,7 +1251,7 @@
     <string name="account_settings_saved">Account settings saved</string>
     <string name="account_settings_no_changes">Nothing has changed</string>
     <string name="account_settings_load_failed">Could not load your account settings. Tap to retry.</string>
-    <string name="account_settings_failed">The request failed</string>
+    <string name="request_failed">The request failed</string>
     <string name="account_settings_wrong_password">The password is incorrect.</string>
     <string name="account_settings_wrong_code">The authenticator code is incorrect.</string>
     <string name="account_settings_email_taken">Another account already uses this email address.</string>
@@ -1279,11 +1311,7 @@
     <string name="admin_ban_subject">%1$s will be banned from the whole instance.</string>
     <string name="admin_purge">Purge permanently</string>
     <string name="admin_purge_warning">This deletes the item and its data from the database. It cannot be undone.\n\n%1$s</string>
-    <string name="admin_purged">Purged</string>
     <string name="mod_view_votes">View votes</string>
-    <string name="mod_votes_page">Votes (page %1$d)</string>
-    <string name="mod_vote_up">▲ %1$s</string>
-    <string name="mod_vote_down">▼ %1$s</string>
     <string name="mod_no_votes">No votes, or the instance does not let you see them.</string>
     <string name="login_forgot_password">Forgot password?</string>
     <string name="login_email_prompt">Enter the email address of your account on %1$s.</string>

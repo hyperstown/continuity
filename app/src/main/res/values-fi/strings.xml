@@ -430,7 +430,6 @@
     <string name="settings_link_handler_title">Linkkikäsittelijä</string>
     <string name="settings_category_community_and_user_pages_title">Yhteisö- ja käyttäjäsivut</string>
     <string name="settings_video_download_location_title">Videolatausten sijainti</string>
-    <string name="inbox_with_count">Saapuneet (%1$,d)</string>
     <string name="light_theme">Vaalea teema</string>
     <string name="settings_post_history_title">Viestihistoria</string>
     <string name="go_to_thing_hint">Nimi</string>

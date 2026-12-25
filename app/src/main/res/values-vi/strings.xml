@@ -702,7 +702,6 @@
     <string name="suggest_title">Đề xuất tiêu đề</string>
     <string name="suggest_title_failed">Đề xuất tiêu đề thất bại</string>
     <string name="action_delete_logs">Xoá nhật ký</string>
-    <string name="inbox_with_count">Hộp thư đến (%1$,d)</string>
     <string name="comment_continue_thread">Tiếp tục thread</string>
     <!-- Fuzzy -->
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Vuốt dọc để quay lại từ phương tiện</string>

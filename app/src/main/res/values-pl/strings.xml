@@ -690,7 +690,6 @@
     <string name="suggest_title">Zasugeruj tytuł</string>
     <string name="suggest_title_failed">Nie można zasugerować tytułu</string>
     <string name="action_delete_logs">Usuń logi</string>
-    <string name="inbox_with_count">Skrzynka odbiorcza (%1$,d)</string>
     <string name="comment_continue_thread">Kontynuuj wątek</string>
     <string name="settings_crash_reports_title">Crash reporty</string>
     <string name="settings_nsfw_and_spoiler_dangerous_group_title">Niebezpieczne</string>

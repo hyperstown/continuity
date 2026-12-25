@@ -718,7 +718,6 @@
     <string name="suggest_title_failed">Nu s-a putut sugera un titlu</string>
     <string name="action_delete_logs">Șterge Registrul</string>
     <!-- Fuzzy -->
-    <string name="inbox_with_count">Mesaje (%1$,d)</string>
     <string name="comment_continue_thread">Continuă firul</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Glisează pe Vertical pentru a vă Întoarce de la Imagine și Gif</string>
     <string name="settings_crash_reports_title">Rapoarte de Eroare</string>

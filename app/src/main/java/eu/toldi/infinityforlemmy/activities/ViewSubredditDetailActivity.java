@@ -304,7 +304,7 @@ public class ViewSubredditDetailActivity extends HeaderFeedActivity {
         } else if (itemId == R.id.view_instance) {
             startActivity(InstanceInfoActivity.intent(this, LemmyUtils.host(community.getActorId()), community.getInstanceId()));
         } else if (itemId == R.id.open_moderation) {
-            startActivity(new Intent(this, ModerationActivity.class).putExtra("community", community.getId()));
+            startActivity(ModerationActivity.forCommunity(this, community.getId(), fullName));
         } else if (itemId == R.id.edit_community) {
             startActivity(CommunityEditorActivity.edit(this, community.getId()));
         } else {

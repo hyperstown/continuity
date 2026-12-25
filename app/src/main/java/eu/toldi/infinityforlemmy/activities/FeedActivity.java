@@ -426,13 +426,9 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
 
     // Events
 
-    protected void showInboxCount(int count) {
-        navigation.showInboxCount(count);
-    }
-
     @Subscribe
     public void onInboxCountChanged(InboxCountEvent event) {
-        showInboxCount(event.count);
+        navigation.showInboxCount(inboxCount.get());
     }
 
     @Subscribe

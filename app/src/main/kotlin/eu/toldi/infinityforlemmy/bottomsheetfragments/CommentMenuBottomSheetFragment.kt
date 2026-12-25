@@ -112,7 +112,9 @@ class CommentMenuBottomSheetFragment : OptionsBottomSheetFragment() {
             addOption(R.drawable.ic_block_24dp, R.string.block_user) { actions.blockAuthor(comment) }
         }
         if (actions.canModerate(comment)) {
-            addOption(R.drawable.ic_verified_user_24dp, R.string.moderation) { actions.moderate(comment) }
+            addOption(R.drawable.ic_verified_user_24dp, R.string.moderation) {
+                ModeratorBottomSheetFragment.show(requireParentFragment(), comment)
+            }
         }
     }
 }

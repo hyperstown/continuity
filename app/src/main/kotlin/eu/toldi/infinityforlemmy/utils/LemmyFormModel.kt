@@ -117,7 +117,7 @@ open class LemmyFormModel : ViewModel() {
         @JvmStatic
         fun describe(context: Context, message: Message): String = when {
             message.text != 0 -> context.getString(message.text)
-            message.status == 0 -> message.detail ?: context.getString(R.string.account_settings_failed)
+            message.status == 0 -> message.detail ?: context.getString(R.string.request_failed)
             else -> ERRORS[message.detail]?.let(context::getString)
                 ?: context.getString(R.string.account_settings_rejected, message.detail ?: "HTTP ${message.status}")
         }

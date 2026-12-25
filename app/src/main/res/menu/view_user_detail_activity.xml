@@ -69,8 +69,14 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/administer_user"
+        android:id="@+id/open_moderation_log"
         android:orderInCategory="13"
+        android:title="@string/moderation_log"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/administer_user"
+        android:orderInCategory="14"
         android:title="@string/admin_administer_user"
         app:showAsAction="never" />
 

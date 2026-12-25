@@ -691,7 +691,6 @@ not: "5 uren" -->
     <string name="suggest_title">Titel voorstellen</string>
     <string name="suggest_title_failed">Mislukt om titel voor te stellen</string>
     <string name="action_delete_logs">Verwijder logs</string>
-    <string name="inbox_with_count">Postvak IN</string>
     <string name="comment_continue_thread">Ga verder met draad</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Omhoog swipen om terug te gaan van foto\'s en gif\'s</string>
     <string name="settings_crash_reports_title">Crashrapporten</string>

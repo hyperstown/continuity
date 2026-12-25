@@ -36,6 +36,7 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.databinding.ActivityInstanceInfoBinding;
 import eu.toldi.infinityforlemmy.markdown.MarkdownBlocks;
+import eu.toldi.infinityforlemmy.moderation.ModerationList;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteStatistics;
@@ -181,6 +182,7 @@ public class InstanceInfoActivity extends BaseActivity {
         menu.findItem(R.id.action_block_instance_info).setVisible(canBlock && !isBlocked);
         menu.findItem(R.id.action_unblock_instance_info).setVisible(canBlock && isBlocked);
         menu.findItem(R.id.action_linked_instances_instance_info).setVisible(domain == null);
+        menu.findItem(R.id.action_moderation_log_instance_info).setVisible(domain == null);
         return true;
     }
 
@@ -197,6 +199,9 @@ public class InstanceInfoActivity extends BaseActivity {
             return true;
         } else if (item.getItemId() == R.id.action_linked_instances_instance_info) {
             startActivity(new Intent(this, LinkedInstancesActivity.class));
+            return true;
+        } else if (item.getItemId() == R.id.action_moderation_log_instance_info) {
+            startActivity(ModerationActivity.intent(this, ModerationList.LOG));
             return true;
         } else if (item.getItemId() == R.id.action_open_website_instance_info) {
             startActivity(LinkResolverActivity.browserIntent(this, domain == null ? mRetrofit.getBaseURL() : "https://" + domain));

@@ -139,6 +139,8 @@ public interface AppComponent {
 
     void inject(eu.toldi.infinityforlemmy.activities.ModerationActivity moderationActivity);
 
+    void inject(eu.toldi.infinityforlemmy.fragments.ModerationListFragment moderationListFragment);
+
     void inject(NotificationPreferenceFragment notificationPreferenceFragment);
 
     void inject(LinkResolverActivity linkResolverActivity);

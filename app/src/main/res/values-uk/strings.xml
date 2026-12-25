@@ -696,7 +696,6 @@
     <string name="suggest_title">Пропонований заголовок</string>
     <string name="suggest_title_failed">Не вдалося запропонувати заголовок</string>
     <string name="action_delete_logs">Видалити журнали</string>
-    <string name="inbox_with_count">Вхідні (%1$,d)</string>
     <string name="comment_continue_thread">Продовжити гілку</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Ковзніть вертикально, щоб вернутися назад від зображення або GIF</string>
     <string name="settings_crash_reports_title">Звіти про збої</string>

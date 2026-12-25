@@ -11,7 +11,6 @@ import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity
 import eu.toldi.infinityforlemmy.activities.FiltersActivity
-import eu.toldi.infinityforlemmy.activities.ModerationActivity
 import eu.toldi.infinityforlemmy.apis.ApiCall
 import eu.toldi.infinityforlemmy.apis.ChangeReport
 import eu.toldi.infinityforlemmy.apis.Changes
@@ -27,12 +26,17 @@ import eu.toldi.infinityforlemmy.dto.ReportCommentDTO
 import eu.toldi.infinityforlemmy.dto.SaveCommentDTO
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent
 import eu.toldi.infinityforlemmy.filter.CommentFilter
+import eu.toldi.infinityforlemmy.moderation.DecisionDialog
+import eu.toldi.infinityforlemmy.moderation.ModeratedContent
+import eu.toldi.infinityforlemmy.moderation.ModerationAPI
+import eu.toldi.infinityforlemmy.moderation.ModeratorAction
 import eu.toldi.infinityforlemmy.user.UserTags
 import eu.toldi.infinityforlemmy.user.UserVoteHistory
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import javax.inject.Inject
 import javax.inject.Named
 import org.greenrobot.eventbus.EventBus
+import org.json.JSONObject
 import retrofit2.Call
 
 /**
@@ -89,6 +93,9 @@ class CommentActions(private val activity: BaseActivity) {
 
     fun canModerate(comment: Comment) = SharedPreferencesUtils.isModerator(currentAccount, comment.community)
 
+    /** Whether the user can also do what only the administrators of the instance can. */
+    val isAdmin get() = currentAccount.getBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, false)
+
     /** Whether the instance takes answers to the comment. In a locked post, only moderators can write any. */
     fun canReply(comment: Comment) = !comment.isPostLocked || canModerate(comment)
 
@@ -101,6 +108,7 @@ class CommentActions(private val activity: BaseActivity) {
         change(comment, { it.withVote(current) }, 0, R.string.vote_failed,
             { api, token -> api.commentLike(CommentVoteDTO(comment.id, current, token)) }) { body ->
             UserVoteHistory.record(activity, owner, "comment", comment.id, body)
+            Comment.readAnswer(body)
         }
     }
 
@@ -126,10 +134,23 @@ class CommentActions(private val activity: BaseActivity) {
         if (isDeleted) R.string.delete_post_failed else R.string.comment_restore_failed,
         { api, token -> api.commentDelete(DeleteCommentDTO(comment.id, isDeleted, token)) })
 
-    /** @param onAnswer is called with the answer of the instance, off the main thread */
+    /** Does something as a moderator, or undoes it if it has been done. The user can say what belongs to it first. */
+    fun moderate(comment: Comment, action: ModeratorAction) {
+        val content = ModeratedContent.of(comment, isOwn(comment))
+        DecisionDialog.ask(activity, content, action) { decision ->
+            val request = content.write(action, decision, System.currentTimeMillis())
+            change(comment, { it.moderated(action, action !in content.done, decision.isWithContent) }, R.string.admin_action_done,
+                R.string.request_failed, { _, _ -> retrofit.retrofit.create(ModerationAPI::class.java).change(request.path, request.form) }) { body ->
+                // After a change of the author, the answer is about them.
+                if (JSONObject(body).has("comment_view")) Comment.readAnswer(body) else null
+            }
+        }
+    }
+
+    /** @param read gets the comment from the answer of the instance, off the main thread, or null if it is not there */
     private fun change(
         comment: Comment, effect: Changes.Effect<Comment>, @StringRes successText: Int, @StringRes failureText: Int,
-        request: (LemmyAPI, String) -> Call<String>, onAnswer: (String) -> Unit = {},
+        request: (LemmyAPI, String) -> Call<String>, read: (String) -> Comment? = Comment.Companion::readAnswer,
     ) {
         val token = accessToken
         if (token == null) {
@@ -137,12 +158,7 @@ class CommentActions(private val activity: BaseActivity) {
             return
         }
         val call = request(getApi(), token)
-        changes.make(comment, effect, { listener ->
-            ApiCall.start(call, { body ->
-                onAnswer(body)
-                Comment.readAnswer(body)
-            }, listener)
-        }, ChangeReport(activity, successText, failureText))
+        changes.make(comment, effect, { listener -> ApiCall.start(call, read, listener) }, ChangeReport(activity, successText, failureText))
     }
 
     // Everything else
@@ -188,8 +204,6 @@ class CommentActions(private val activity: BaseActivity) {
     /** Lets the user leave out everything that the author writes. */
     fun addToFilter(comment: Comment) =
         activity.startActivity(FiltersActivity.add(activity, CommentFilter().apply { excludedPeople = comment.author.qualifiedName }))
-
-    fun moderate(comment: Comment) = activity.startActivity(ModerationActivity.forContent(activity, "comment", comment.id, comment.link))
 
     private fun getApi() = retrofit.retrofit.create(LemmyAPI::class.java)
 

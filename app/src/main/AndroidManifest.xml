@@ -210,9 +210,8 @@
             android:theme="@style/PreferenceActivityTheme" />
         <activity
             android:name=".activities.ModerationActivity"
-            android:exported="false"
             android:label="@string/moderation"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.Slidable" />
         <activity
             android:name=".activities.InboxActivity"
             android:label="@string/view_message_activity_label"

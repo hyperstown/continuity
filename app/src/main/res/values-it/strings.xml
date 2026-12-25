@@ -691,7 +691,6 @@
     <string name="suggest_title">Suggerisci titolo</string>
     <string name="suggest_title_failed">Impossibile suggerire un titolo</string>
     <string name="action_delete_logs">Cancella i log</string>
-    <string name="inbox_with_count">Posta (%1$,d)</string>
     <string name="comment_continue_thread">Continua thread</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Scorri verticalmente per tornare indietro dai media</string>
     <string name="settings_crash_reports_title">Rapporti sui crash</string>

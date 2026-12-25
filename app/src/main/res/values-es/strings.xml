@@ -726,7 +726,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="suggest_title">Sugerir título</string>
     <string name="suggest_title_failed">Sugerencia de título fallida</string>
     <string name="action_delete_logs">Eliminar registros</string>
-    <string name="inbox_with_count">Bandeja de Entrada (%1$,d)</string>
     <string name="comment_continue_thread">Continuar hilo</string>
     <!-- Fuzzy -->
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Deslizar verticalmente para regresar desde imágenes o GIF</string>

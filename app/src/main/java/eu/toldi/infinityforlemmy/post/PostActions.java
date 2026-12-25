@@ -12,6 +12,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import org.greenrobot.eventbus.EventBus;
+import org.json.JSONObject;
 
 import java.util.Collections;
 import java.util.Map;
@@ -26,7 +27,6 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity;
 import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
-import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.ChangeReport;
 import eu.toldi.infinityforlemmy.apis.Changes;
@@ -45,6 +45,11 @@ import eu.toldi.infinityforlemmy.dto.ReportPostDTO;
 import eu.toldi.infinityforlemmy.dto.SavePostDTO;
 import eu.toldi.infinityforlemmy.events.PostChangedEvent;
 import eu.toldi.infinityforlemmy.filter.AddToFilterDialog;
+import eu.toldi.infinityforlemmy.moderation.DecisionDialog;
+import eu.toldi.infinityforlemmy.moderation.ModeratedContent;
+import eu.toldi.infinityforlemmy.moderation.ModerationAPI;
+import eu.toldi.infinityforlemmy.moderation.ModerationRequest;
+import eu.toldi.infinityforlemmy.moderation.ModeratorAction;
 import eu.toldi.infinityforlemmy.user.UserTags;
 import eu.toldi.infinityforlemmy.user.UserVoteHistory;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -131,6 +136,11 @@ public final class PostActions {
     /** Whether the user can do with the post what moderators can, such as commenting on it when it is locked. */
     public boolean canModerate(Post post) {
         return SharedPreferencesUtils.isModerator(currentAccount, post.getSubredditNamePrefixed());
+    }
+
+    /** Whether the user can also do what only the administrators of the instance can. */
+    public boolean isAdmin() {
+        return currentAccount.getBoolean(SharedPreferencesUtils.ACCOUNT_IS_ADMIN, false);
     }
 
     /** Tells every screen what the instance has just sent about a post. */
@@ -266,6 +276,19 @@ public final class PostActions {
         }, NOBODY);
     }
 
+    /** Does something as a moderator, or undoes it if it has been done. The user can say what belongs to it first. */
+    public void moderate(Post post, ModeratorAction action) {
+        ModeratedContent content = ModeratedContent.of(post, isOwn(post));
+        DecisionDialog.ask(activity, content, action, decision -> {
+            ModerationRequest request = content.write(action, decision, System.currentTimeMillis());
+            change(post, copy -> copy.moderate(action, !content.getDone().contains(action), decision.isWithContent()),
+                    retrofit.getRetrofit().create(ModerationAPI.class).change(request.getPath(), request.getForm()),
+                    // After a change of the author, the answer is about them.
+                    body -> new JSONObject(body).has("post_view") ? ParsePost.readAnswer(body) : null,
+                    R.string.admin_action_done, R.string.request_failed);
+        });
+    }
+
     private void change(Post post, Consumer<Post> effect, Call<String> call, ApiCall.Reader<Post> reader, int successText, int failureText) {
         make(post, effect, listener -> ApiCall.start(call, body -> {
             Post answer = reader.read(body);
@@ -340,10 +363,6 @@ public final class PostActions {
 
     public void addToFilter(Post post) {
         AddToFilterDialog.show(activity, post);
-    }
-
-    public void moderate(Post post) {
-        activity.startActivity(ModerationActivity.forContent(activity, "post", post.getId(), post.getPermalink()));
     }
 
     private LemmyAPI getApi() {

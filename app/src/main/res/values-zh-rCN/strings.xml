@@ -735,7 +735,6 @@
     <string name="suggest_title">推荐标题</string>
     <string name="suggest_title_failed">推荐标题失败</string>
     <string name="action_delete_logs">删除日志</string>
-    <string name="inbox_with_count">收件箱 (%1$,d)</string>
     <string name="comment_continue_thread">继续帖子</string>
     <!-- Fuzzy -->
     <string name="settings_swipe_vertically_to_go_back_from_media_title">垂直滑动离开媒体界面</string>

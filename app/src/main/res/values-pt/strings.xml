@@ -691,7 +691,6 @@
     <string name="suggest_title">Sugerir Título</string>
     <string name="suggest_title_failed">Falha ao sugerir título</string>
     <string name="action_delete_logs">Eliminar Logs</string>
-    <string name="inbox_with_count">Caixa de Entrada (%1$,d)</string>
     <string name="comment_continue_thread">Continuar</string>
     <!-- Fuzzy -->
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Deslizar Verticalmente para sair de Imagens e Gifs</string>

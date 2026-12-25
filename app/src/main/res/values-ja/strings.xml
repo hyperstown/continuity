@@ -711,7 +711,6 @@
     <string name="exclude_community">このコミュニティーを除外</string>
     <string name="exclude_user">このユーザーを除外</string>
     <string name="exclude_domain">このドメインを除外</string>
-    <string name="inbox_with_count">受信トレイ (%1$,d)</string>
     <string name="settings_swipe_vertically_to_go_back_from_media_title">縦方向にスワイプして画像やGIF動画の画面から戻る</string>
     <string name="settings_crash_reports_title">クラッシュレポート</string>
     <string name="settings_disable_nsfw_forever_title">NSFWを永久に無効にする</string>

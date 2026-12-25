@@ -706,7 +706,6 @@
     <string name="suggest_title">Предложить название</string>
     <string name="suggest_title_failed">Невозможно предложить название</string>
     <string name="action_delete_logs">Удалить журнал</string>
-    <string name="inbox_with_count">Входящие (%1$,d)</string>
     <string name="comment_continue_thread">Продолжить обсуждение</string>
     <!-- Fuzzy -->
     <string name="settings_swipe_vertically_to_go_back_from_media_title">Смахивать вертикально для закрытия изображения или GIF</string>

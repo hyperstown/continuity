@@ -19,7 +19,12 @@
         android:title="@string/linked_instances" />
 
     <item
-        android:id="@+id/action_open_website_instance_info"
+        android:id="@+id/action_moderation_log_instance_info"
         android:orderInCategory="9"
+        android:title="@string/moderation_log" />
+
+    <item
+        android:id="@+id/action_open_website_instance_info"
+        android:orderInCategory="10"
         android:title="@string/open_in_browser" />
 </menu>

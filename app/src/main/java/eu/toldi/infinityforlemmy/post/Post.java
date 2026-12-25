@@ -13,6 +13,7 @@ import java.util.Objects;
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
 import eu.toldi.infinityforlemmy.media.Media;
 import eu.toldi.infinityforlemmy.media.MediaLink;
+import eu.toldi.infinityforlemmy.moderation.ModeratorAction;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 
 public class Post implements Parcelable, Cloneable {
@@ -77,8 +78,8 @@ public class Post implements Parcelable, Cloneable {
     boolean moderator;
     boolean admin;
     boolean authorBot;
-    /** Whether the author is banned from the community or the whole instance. */
-    boolean authorBanned;
+    boolean authorBannedFromCommunity;
+    boolean authorBannedFromInstance;
     /** Whether to show that the user follows the community. */
     private boolean communityMarked;
     /** Whether the picture or the gallery comes from the text of the post. */
@@ -135,7 +136,8 @@ public class Post implements Parcelable, Cloneable {
         moderator = in.readByte() != 0;
         admin = in.readByte() != 0;
         authorBot = in.readByte() != 0;
-        authorBanned = in.readByte() != 0;
+        authorBannedFromCommunity = in.readByte() != 0;
+        authorBannedFromInstance = in.readByte() != 0;
         communityMarked = in.readByte() != 0;
         mediaInText = in.readByte() != 0;
         thumbnailUrl = in.readString();
@@ -378,8 +380,17 @@ public class Post implements Parcelable, Cloneable {
         return authorBot;
     }
 
+    /** Whether the author is banned from the community or the whole instance. */
     public boolean isAuthorBanned() {
-        return authorBanned;
+        return authorBannedFromCommunity || authorBannedFromInstance;
+    }
+
+    public boolean isAuthorBannedFromCommunity() {
+        return authorBannedFromCommunity;
+    }
+
+    public boolean isAuthorBannedFromInstance() {
+        return authorBannedFromInstance;
     }
 
     public boolean isCommunityMarked() {
@@ -486,7 +497,47 @@ public class Post implements Parcelable, Cloneable {
         moderator = newer.moderator;
         admin = newer.admin;
         authorBot = newer.authorBot;
-        authorBanned = newer.authorBanned;
+        authorBannedFromCommunity = newer.authorBannedFromCommunity;
+        authorBannedFromInstance = newer.authorBannedFromInstance;
+    }
+
+    /**
+     * Takes note of what a moderator has done with the post or its author.
+     *
+     * @param isOn          false if it was undone
+     * @param isWithContent whether a ban has removed everything that the author has written, too
+     */
+    void moderate(ModeratorAction action, boolean isOn, boolean isWithContent) {
+        switch (action) {
+            case REMOVE:
+                removed = isOn;
+                break;
+            case PURGE:
+                removed = true;
+                break;
+            case LOCK:
+                locked = isOn;
+                break;
+            case PIN:
+                featuredInCommunity = isOn;
+                break;
+            case PIN_ON_INSTANCE:
+                featuredOnInstance = isOn;
+                break;
+            case BAN:
+                authorBannedFromCommunity = isOn;
+                removed |= isOn && isWithContent;
+                break;
+            case BAN_FROM_INSTANCE:
+                authorBannedFromInstance = isOn;
+                removed |= isOn && isWithContent;
+                break;
+            case APPOINT:
+                moderator = isOn;
+                break;
+            case DISTINGUISH:
+                // Only for comments.
+        }
     }
 
     /** Another object with the same state. */
@@ -565,7 +616,8 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeByte((byte) (moderator ? 1 : 0));
         parcel.writeByte((byte) (admin ? 1 : 0));
         parcel.writeByte((byte) (authorBot ? 1 : 0));
-        parcel.writeByte((byte) (authorBanned ? 1 : 0));
+        parcel.writeByte((byte) (authorBannedFromCommunity ? 1 : 0));
+        parcel.writeByte((byte) (authorBannedFromInstance ? 1 : 0));
         parcel.writeByte((byte) (communityMarked ? 1 : 0));
         parcel.writeByte((byte) (mediaInText ? 1 : 0));
         parcel.writeString(thumbnailUrl);
