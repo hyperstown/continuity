@@ -188,10 +188,16 @@ def check_swiping_on(phone, fixture):
 
     def shown_post():
         return next(int(text[5:]) for text in phone.texts() if re.fullmatch(r"Post \d+", text))
+
+    def await_post(number):
+        deadline = time.monotonic() + 10
+        while (shown := shown_post()) != number:
+            assert time.monotonic() < deadline, f"The screen shows post {shown} instead of {number}"
+            time.sleep(0.5)
     phone.swipe((0.9, 0.5), (0.1, 0.5), 150)
-    assert shown_post() == 3, f"The next post is {shown_post()}"
+    await_post(3)
     phone.swipe((0.1, 0.5), (0.9, 0.5), 150)
-    assert shown_post() == 2, f"The previous post is {shown_post()}"
+    await_post(2)
     fixture.asked.clear()
     width, height = map(int, re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1])
     swipe = f"input swipe {width * 9 // 10} {height // 2} {width // 10} {height // 2} 120"
@@ -201,7 +207,7 @@ def check_swiping_on(phone, fixture):
     assert before > 30, f"40 swipes led to post {before}"
     fixture.await_request("More posts", "post/list", type_="All", sort="New")
     phone.swipe((0.9, 0.5), (0.1, 0.5), 150)
-    assert shown_post() == before + 1, f"After post {before} comes {shown_post()}"
+    await_post(before + 1)
     print(f"Swiping goes from post to post, here up to {before + 1}.", flush=True)
 
 

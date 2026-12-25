@@ -406,6 +406,8 @@ class Emulator:
         """Restarts the app in its settings and follows the given entries."""
         self.adb("shell", "am", "force-stop", self.app)
         self.start("SettingsActivity")
+        # Looking for an entry only scrolls down, so the first look must not come before the list is there.
+        self.await_text("Settings")
         for label in path:
             self.scroll_to(label)
             self.element(label, tap=True)

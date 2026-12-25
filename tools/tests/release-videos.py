@@ -125,6 +125,8 @@ def check_box(phone, box, name, screen):
 def open_full_screen(phone):
     tap(phone, find(phone, "post_video_player"))
     phone.await_activity("MediaActivity", timeout=10)
+    # The bars are there from the start. Until then, the screen has not been drawn.
+    find(phone, "media_bars")
 
 
 def pause_full_screen(phone):
@@ -205,7 +207,8 @@ def is_heard(phone):
 
 
 def check_sound(phone, fixture, screen):
-    show_feed(phone, fixture, "square", default_post_layout=LAYOUTS["card"], mute_autoplaying_videos=True)
+    # The round button lies over the lower right corner of the video, where its sound button is.
+    show_feed(phone, fixture, "square", default_post_layout=LAYOUTS["card"], mute_autoplaying_videos=True, hide_fab_in_post_feed=True)
     button = find(phone, "post_video_sound")
     if is_heard(phone):
         raise AssertionError("A muted video interrupts other apps")
