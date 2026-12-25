@@ -9,6 +9,7 @@ import androidx.annotation.StringRes
 import com.nex3z.flowlayout.FlowLayout
 import eu.toldi.infinityforlemmy.CustomTextView
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.bottomsheetfragments.CrosspostsBottomSheetFragment
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.utils.Utils
 import java.text.NumberFormat
@@ -25,6 +26,7 @@ internal class PostLabels(private val row: PostRow, view: View, isCompact: Boole
     private val nsfw: CustomTextView = chips.findViewById(R.id.post_nsfw)
     private val state: CustomTextView = chips.findViewById(R.id.post_state)
     private val ratio: TextView = chips.findViewById(R.id.post_ratio)
+    private val crossposts: TextView = chips.findViewById(R.id.post_crossposts)
     private val lock: ImageView = chips.findViewById(R.id.post_lock)
 
     init {
@@ -36,6 +38,10 @@ internal class PostLabels(private val row: PostRow, view: View, isCompact: Boole
         look.apply(ratio, look.secondary)
         ratio.setCompoundDrawablesRelativeWithIntrinsicBounds(
             Utils.getTintedDrawable(rows.activity, R.drawable.ic_upvote_ratio, look.ratio), null, null, null)
+        look.apply(crossposts, look.secondary)
+        crossposts.setCompoundDrawablesRelativeWithIntrinsicBounds(
+            Utils.getTintedDrawable(rows.activity, R.drawable.ic_crosspost_18dp, look.secondary), null, null, null)
+        crossposts.setOnClickListener { row.post?.let { CrosspostsBottomSheetFragment.show(rows.activity, it.crossposts) } }
         lock.setColorFilter(look.lock)
         if (rows.isFilteredByLabels) {
             type.setOnClickListener { row.post?.let { post -> rows.listener.showOnly(post.postType) } }
@@ -52,7 +58,7 @@ internal class PostLabels(private val row: PostRow, view: View, isCompact: Boole
             chips.childSpacing = rows.pixels(8)
             val size = TypedValue()
             rows.activity.theme.resolveAttribute(R.attr.font_10, size, true)
-            for (chip in listOf(type, nsfw, state, ratio)) {
+            for (chip in listOf(type, nsfw, state, ratio, crossposts)) {
                 chip.setTextSize(TypedValue.COMPLEX_UNIT_PX, size.getDimension(rows.activity.resources.displayMetrics))
             }
         }
@@ -69,9 +75,13 @@ internal class PostLabels(private val row: PostRow, view: View, isCompact: Boole
         show(state, post.isRemoved || post.isDeleted)
         ratio.text = NumberFormat.getPercentInstance().format(post.upvoteRatio / 100.0)
         show(ratio, hasAllChips && !settings.hideRatio)
+        val others = post.crossposts.size
+        crossposts.text = NumberFormat.getInstance().format(others)
+        crossposts.contentDescription = rows.activity.resources.getQuantityString(R.plurals.n_crossposts, others, others)
+        show(crossposts, others > 0)
         show(lock, post.isLocked)
         if (!hasAllChips) {
-            show(chips, post.isNSFW || post.isRemoved || post.isDeleted || post.isLocked)
+            show(chips, post.isNSFW || post.isRemoved || post.isDeleted || post.isLocked || others > 0)
         }
 
         val written = rows.describeTime(post.postTimeMillis)

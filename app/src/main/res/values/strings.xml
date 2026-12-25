@@ -55,6 +55,11 @@
     <string name="action_preview">Preview</string>
     <string name="action_report">Report</string>
     <string name="action_crosspost">Crosspost</string>
+    <string name="crossposted_to">Cross-posted to</string>
+    <plurals name="n_crossposts">
+        <item quantity="one">%1$d crosspost</item>
+        <item quantity="other">%1$d crossposts</item>
+    </plurals>
     <string name="action_set_wallpaper">Set as Wallpaper</string>
     <string name="action_send_private_message">Send Private Message</string>
     <string name="action_block_user">Block User</string>
@@ -1272,6 +1277,8 @@
     <string name="login_banned">This account is banned on the instance.</string>
     <string name="login_account_deleted">This account has been deleted.</string>
     <string name="settings_upvote_on_save">Upvote posts when saving them</string>
+    <string name="settings_merge_crossposts">Show Crossposts Once</string>
+    <string name="settings_merge_crossposts_summary">If several posts in a feed have the same link, only the first one is shown. It leads to the others.</string>
     <string name="settings_upvote_on_save_summary">Saving a post that you have not voted on also upvotes it</string>
     <string name="community_browser">Explore communities</string>
     <string name="community_browser_listing">Which communities to show</string>

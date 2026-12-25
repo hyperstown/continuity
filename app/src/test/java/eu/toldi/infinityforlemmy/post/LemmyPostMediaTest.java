@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.post;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
 
@@ -112,6 +113,23 @@ public class LemmyPostMediaTest {
         assertEquals(Arrays.asList(new Media("https://a.test/a.mp4", MediaKind.VIDEO, "a.mp4", "A"),
                 new Media("https://a.test/b.jpg", MediaKind.IMAGE, "b.jpg", "")), post.getGallery());
         assertTrue(post.getPreviews().isEmpty());
+    }
+
+    @Test public void aPostKnowsThePageItLinksToAndItsCrossposts() throws Exception {
+        JSONObject view = view();
+        view.getJSONObject("post").put("embed_title", "A page").put("embed_description", JSONObject.NULL);
+        JSONObject other = view();
+        other.getJSONObject("post").put("id", 77);
+        other.getJSONObject("counts").put("comments", 5);
+        Post post = ParsePost.readAnswer(new JSONObject().put("post_view", view).put("cross_posts", new JSONArray().put(other)).toString());
+        assertEquals("A page", post.getPageTitle());
+        assertEquals("", post.getPageDescription());
+        assertEquals(1, post.getCrossposts().size());
+        assertEquals(77, post.getCrossposts().get(0).id);
+        assertEquals(5, post.getCrossposts().get(0).comments);
+        // The answer to a vote does not name them.
+        post.update(ParsePost.readAnswer(new JSONObject().put("post_view", view).toString()));
+        assertEquals(1, post.getCrossposts().size());
     }
 
     @Test public void imgursVideosAreLinkedByTheirPages() throws Exception {

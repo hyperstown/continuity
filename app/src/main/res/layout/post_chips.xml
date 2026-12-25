@@ -46,6 +46,16 @@
         android:gravity="center_vertical"
         android:textSize="?attr/font_12" />
 
+    <!-- How many other posts have the same link. -->
+    <TextView
+        android:id="@+id/post_crossposts"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="4dp"
+        android:fontFamily="?attr/font_family"
+        android:gravity="center_vertical"
+        android:textSize="?attr/font_12" />
+
     <ImageView
         android:id="@+id/post_lock"
         android:layout_width="24dp"

@@ -555,7 +555,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
 
     /**
      * Has to be called whenever the user sees the post. Tells the instance about it, unless that is switched off, and
-     * remembers which comments are new.
+     * remembers which comments are new. Lists do not have all there is to know about a post, so the rest is loaded then.
      */
     fun recordVisit(actions: PostActions) {
         val post = post.value ?: return
@@ -565,10 +565,20 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
                 currentAccount.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, retrofit.baseURL), postId, System.currentTimeMillis())
             show()
         }
-        if (!isVisitCounted && post.newComments > 0 && actions.remembersReadPosts()) {
+        if (!isVisitCounted) {
             isVisitCounted = true
-            FetchPost.fetchPost(retrofit.retrofit, postId, token, enricher, object : ApiCall.Listener<Post> {
-                override fun onSuccess(result: Post) = renew(result)
+            // With the token, the instance counts the post as read.
+            val isKnownReader = token != null && actions.remembersReadPosts()
+            FetchPost.fetchPost(retrofit.retrofit, postId, if (isKnownReader) token else null, enricher, object : ApiCall.Listener<Post> {
+                override fun onSuccess(result: Post) {
+                    if (isKnownReader || token == null) {
+                        renew(result)
+                    } else {
+                        // Without it, the answer does not know about the user's votes and so on.
+                        post.crossposts = result.crossposts
+                        shownPost.value = post
+                    }
+                }
 
                 // What the list had is enough to go on with.
                 override fun onFailure(failure: LoadFailure) = Unit

@@ -43,6 +43,37 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
+    <!-- What the linked page says about itself. -->
+    <LinearLayout
+        android:id="@+id/post_page"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/post_page_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="3"
+            android:textSize="?attr/font_default"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/post_page_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="6"
+            android:textSize="?attr/font_12" />
+
+    </LinearLayout>
+
     <TextView
         android:id="@+id/post_body"
         android:layout_width="match_parent"

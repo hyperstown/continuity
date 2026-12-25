@@ -129,6 +129,51 @@ public class FeedLoaderTest {
         return loader(PostFeed.group("tea"), sortType, options -> options.communities = Arrays.asList(communities));
     }
 
+    private JSONObject addLink(int id, String community, String link) throws JSONException {
+        JSONObject view = instance.add(id, community, id, 1);
+        view.getJSONObject("post").put("url", link);
+        return view;
+    }
+
+    private static String crosspostsOf(Post post) {
+        StringBuilder all = new StringBuilder();
+        for (Crosspost crosspost : post.getCrossposts()) {
+            all.append(crosspost.id).append(' ').append(crosspost.community).append(' ').append(crosspost.comments).append(';');
+        }
+        return all.toString();
+    }
+
+    @Test
+    public void aLinkIsThereOnce() throws Exception {
+        addLink(1, "tea", "https://a.test/page");
+        addLink(2, "tea", "https://a.test/other");
+        addLink(3, "coffee", "https://a.test/page").getJSONObject("counts").put("comments", 7);
+        addLink(4, "milk", "https://a.test/page").getJSONObject("post").put("deleted", true);
+        instance.add(5, "tea", 5, 1);
+        instance.add(6, "tea", 6, 1);
+        for (int id = 7; id < 40; id++) {
+            instance.add(id, "tea", id, 1);
+        }
+        addLink(40, "milk", "https://a.test/page");
+        FeedLoader loader = loader(PostFeed.home(PostFeed.ALL), SortType.Type.NEW, options -> options.mergeCrossposts = true);
+        List<Integer> ids = readAll(loader);
+        assertEquals(Arrays.asList(1, 2, 4, 5, 6, 7), ids.subList(0, 6));
+        assertFalse(ids.contains(40));
+        assertEquals("3 coffee@home.test 7;40 milk@home.test 0;", crosspostsOf(loader.getLoaded().get(0)));
+        assertEquals("", crosspostsOf(loader.getLoaded().get(1)));
+        assertEquals(40, readAll(loader(PostFeed.home(PostFeed.ALL))).size());
+    }
+
+    @Test
+    public void whatTheScreenHasAlreadyKnowsItsCrossposts() throws Exception {
+        Post known = ParsePost.parseBasicData(addLink(1, "tea", "https://a.test/page"));
+        addLink(2, "coffee", "https://a.test/page");
+        instance.add(3, "tea", 3, 1);
+        FeedLoader loader = loader(PostFeed.home(PostFeed.ALL), SortType.Type.NEW, options -> options.mergeCrossposts = true, known);
+        assertEquals(Arrays.asList(3), readAll(loader));
+        assertEquals("2 coffee@home.test 0;", crosspostsOf(known));
+    }
+
     private static List<Integer> ids(List<Post> posts) {
         List<Integer> ids = new ArrayList<>();
         for (Post post : posts) {

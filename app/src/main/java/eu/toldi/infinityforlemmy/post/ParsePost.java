@@ -22,9 +22,12 @@ public final class ParsePost {
     private ParsePost() {
     }
 
-    /** Reads Lemmy's answer to a change of a post. */
+    /** Reads Lemmy's answer to a change of a post or to the question for it, which also has the other posts with the same link. */
     public static Post readAnswer(String body) throws JSONException {
-        return parseBasicData(new JSONObject(body).getJSONObject("post_view"));
+        JSONObject answer = new JSONObject(body);
+        Post post = parseBasicData(answer.getJSONObject("post_view"));
+        post.setCrossposts(Crosspost.readAll(answer.optJSONArray("cross_posts")));
+        return post;
     }
 
     /** Reads a post as it is in Lemmy's lists of posts. */
@@ -47,6 +50,8 @@ public final class ParsePost {
         result.altText = JSONUtils.text(post, "alt_text", null);
         result.permalink = post.getString("ap_id");
         result.thumbnailUrl = JSONUtils.text(post, "thumbnail_url", "");
+        result.pageTitle = JSONUtils.text(post, "embed_title", "");
+        result.pageDescription = JSONUtils.text(post, "embed_description", "");
         result.languageId = post.optInt("language_id");
         result.postTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "published", null));
         result.editedTimeMillis = LemmyUtils.dateStringToMills(JSONUtils.text(post, "updated", null));

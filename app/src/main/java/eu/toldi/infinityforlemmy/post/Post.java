@@ -6,6 +6,8 @@ import android.os.Parcelable;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
@@ -83,6 +85,11 @@ public class Post implements Parcelable, Cloneable {
     String thumbnailUrl = "";
     /** The instance's number for the language of the post, 0 if nobody said which it is. */
     int languageId;
+    /** What the page that the post links to says about itself, "" for nothing. */
+    String pageTitle = "";
+    String pageDescription = "";
+    /** Other posts with the same link, as far as they are known. The list never changes, but another one can take its place. */
+    private volatile List<Crosspost> crossposts = Collections.emptyList();
     private ArrayList<Preview> previews = new ArrayList<>();
     private ArrayList<Media> gallery = new ArrayList<>();
 
@@ -130,6 +137,9 @@ public class Post implements Parcelable, Cloneable {
         mediaInText = in.readByte() != 0;
         thumbnailUrl = in.readString();
         languageId = in.readInt();
+        pageTitle = in.readString();
+        pageDescription = in.readString();
+        crossposts = in.createTypedArrayList(Crosspost.CREATOR);
         in.readTypedList(previews, Preview.CREATOR);
         in.readTypedList(gallery, Media.CREATOR);
     }
@@ -334,6 +344,29 @@ public class Post implements Parcelable, Cloneable {
         return languageId;
     }
 
+    public String getPageTitle() {
+        return pageTitle;
+    }
+
+    public String getPageDescription() {
+        return pageDescription;
+    }
+
+    public List<Crosspost> getCrossposts() {
+        return crossposts;
+    }
+
+    public void setCrossposts(List<Crosspost> crossposts) {
+        this.crossposts = crossposts;
+    }
+
+    /** Takes note of another post with the same link. */
+    void addCrosspost(Post other) {
+        List<Crosspost> all = new ArrayList<>(crossposts);
+        all.add(new Crosspost(other.id, other.getSubredditNamePrefixed(), other.nComments));
+        crossposts = all;
+    }
+
     public long getEditedTimeMillis() {
         return editedTimeMillis;
     }
@@ -410,6 +443,12 @@ public class Post implements Parcelable, Cloneable {
         if (!isSameLink || !newer.previews.isEmpty()) {
             previews = newer.previews;
         }
+        // Lemmy only names them when it is asked for the post itself.
+        if (!isSameLink || !newer.crossposts.isEmpty()) {
+            crossposts = newer.crossposts;
+        }
+        pageTitle = newer.pageTitle;
+        pageDescription = newer.pageDescription;
         gallery = newer.gallery;
         mediaInText = newer.mediaInText;
         thumbnailUrl = newer.thumbnailUrl;
@@ -519,6 +558,9 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeByte((byte) (mediaInText ? 1 : 0));
         parcel.writeString(thumbnailUrl);
         parcel.writeInt(languageId);
+        parcel.writeString(pageTitle);
+        parcel.writeString(pageDescription);
+        parcel.writeTypedList(crossposts);
         parcel.writeTypedList(previews);
         parcel.writeTypedList(gallery);
     }

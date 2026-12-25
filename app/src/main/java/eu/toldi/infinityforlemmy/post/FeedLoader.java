@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -53,6 +54,8 @@ public final class FeedLoader {
         String accessToken;
         boolean nsfw;
         boolean leaveOutRead;
+        /** Whether to hand out only the first of several posts with the same link. It then knows about the others. */
+        boolean mergeCrossposts;
         Set<String> hiddenPosts = Collections.emptySet();
         List<PostFilter> filters = Collections.emptyList();
     }
@@ -122,6 +125,8 @@ public final class FeedLoader {
     /** Pinned posts come first in the listing of their community. In a mixed feed, they wait for their turn here. */
     private final List<RankedPost> pinned = new ArrayList<>();
     private final Set<Integer> seen = new HashSet<>();
+    /** The posts that were handed out, by their links. */
+    private final Map<String, Post> byLink = new HashMap<>();
     private final List<Integer> hiddenIds = new ArrayList<>();
     private int leftOut;
     @Nullable
@@ -140,6 +145,7 @@ public final class FeedLoader {
         this.known = new HashSet<>();
         for (Post post : known) {
             this.known.add(post.getId());
+            byLink.put(post.getLink(), post);
         }
     }
 
@@ -240,7 +246,9 @@ public final class FeedLoader {
                     }
                     break;
                 }
-                page.add(next);
+                if (!isKnownLink(next)) {
+                    page.add(next);
+                }
                 leftOut = 0;
             } else if (page.size() >= (isMixed() ? SHORT_PAGE_SIZE : 1)) {
                 break;
@@ -261,6 +269,18 @@ public final class FeedLoader {
             }
         }
         return page;
+    }
+
+    private boolean isKnownLink(Post post) {
+        String link = post.getLink();
+        if (!options.mergeCrossposts || link.isEmpty() || post.isDeleted() || post.isRemoved()) {
+            return false;
+        }
+        Post first = byLink.putIfAbsent(link, post);
+        if (first != null) {
+            first.addCrosspost(post);
+        }
+        return first != null;
     }
 
     private boolean isMixed() {

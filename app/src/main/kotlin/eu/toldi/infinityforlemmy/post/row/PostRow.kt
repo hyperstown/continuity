@@ -35,6 +35,7 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
     private val labels = if (isGallery) null else PostLabels(this, view, isCompact)
     private val buttons = if (isGallery) null else
         PostButtons(view.findViewById(R.id.post_buttons), look, look.button, settings, rows.actions, rows.listener::openComments)
+    private val page = if (isScreen) PostPage(this, view.findViewById(R.id.post_page)) else null
     private val body = if (isScreen) PostBody(this, view.findViewById(R.id.post_body)) else null
 
     init {
@@ -86,6 +87,7 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
         setBackground(isRead)
         header?.bind(post)
         labels?.bind(post)
+        page?.bind(post)
         body?.bind(post)
         buttons?.bind(post)
         if (isCompact && isOther) {

@@ -81,6 +81,12 @@ public final class PostFeed implements Parcelable {
         return kind == Kind.PERSON && list.equals(this.list);
     }
 
+    /** Whether the same link should not be there again and again, as on Lemmy's website. */
+    public boolean canMergeCrossposts() {
+        // Moderators have to see every post.
+        return (kind == Kind.HOME || kind == Kind.COMMUNITY || kind == Kind.GROUP) && !isHome(MODERATED);
+    }
+
     /** Whether the user can choose the order. Saved posts always come in the order of saving, for example. */
     public boolean isSortable() {
         return kind != Kind.PERSON || SUBMITTED.equals(list);

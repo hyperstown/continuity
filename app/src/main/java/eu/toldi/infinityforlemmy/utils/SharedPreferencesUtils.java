@@ -32,6 +32,7 @@ public class SharedPreferencesUtils {
     public static final String IMMERSIVE_INTERFACE_KEY = "immersive_interface";
     public static final String DISABLE_IMMERSIVE_INTERFACE_IN_LANDSCAPE_MODE = "disable_immersive_interface_in_landscape_mode";
     public static final String BOTTOM_APP_BAR_KEY = "bottom_app_bar";
+    public static final String MERGE_CROSSPOSTS = "merge_crossposts";
     public static final String UPVOTE_ON_SAVE = "upvote_on_save";
     public static final String HIGHLIGHT_NEW_COMMENTS = "highlight_new_comments";
     public static final String COMMENT_IMAGES_AS_LINKS = "comment_images_as_links";

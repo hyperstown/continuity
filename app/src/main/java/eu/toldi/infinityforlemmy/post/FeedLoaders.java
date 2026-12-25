@@ -71,6 +71,7 @@ public final class FeedLoaders {
         options.communities = findCommunities(feed, account == null ? SIGNED_OUT : account, options.accessToken != null);
         options.nsfw = SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account);
         options.leaveOutRead = feed.leavesOutReadPosts(history, account == null ? "" : account);
+        options.mergeCrossposts = feed.canMergeCrossposts() && settings.getBoolean(SharedPreferencesUtils.MERGE_CROSSPOSTS, true);
         options.hiddenPosts = HidePost.getHiddenIds(settings, account, instance);
         List<PostFilter> filters = new ArrayList<>();
         if (filter != null) {
