@@ -58,6 +58,7 @@ public class AccountSync {
     private static final long FRESH_FOR_MILLIS = 15 * 60 * 1000;
     private static final String SYNC_TIME = "account_sync_time:";
     private static final String SORT_TYPE = "account_sort_type:";
+    private static final String CREATES_COMMUNITIES = "account_creates_communities:";
     /** How Lemmy explains that a token does not work, or that its owner may not sign in. */
     private static final Set<String> TOKEN_REJECTED = new HashSet<>(Arrays.asList("not_logged_in", "incorrect_login",
             "couldnt_find_local_user", "couldnt_find_person", "site_ban", "deleted"));
@@ -90,6 +91,11 @@ public class AccountSync {
     @Nullable
     public String getDefaultSortType(@Nullable String accountName) {
         return internal.getString(SORT_TYPE + accountName, null);
+    }
+
+    /** Whether the account can create communities, as far as that is known. Some instances leave it to their administrators. */
+    public boolean mayCreateCommunities(String accountName) {
+        return internal.getBoolean(CREATES_COMMUNITIES + accountName, true);
     }
 
     /** A sync that a screen shows. It starts at once if one is due, and again whenever the user refreshes the screen. */
@@ -221,7 +227,11 @@ public class AccountSync {
             database.blockDao().deleteAll(name);
             database.blockDao().insertAll(user.getBlocks(name));
         });
-        internal.edit().putLong(SYNC_TIME + name, System.currentTimeMillis()).putString(SORT_TYPE + name, user.getDefaultSortType()).apply();
+        internal.edit()
+                .putLong(SYNC_TIME + name, System.currentTimeMillis())
+                .putString(SORT_TYPE + name, user.getDefaultSortType())
+                .putBoolean(CREATES_COMMUNITIES + name, user.isAdmin() || !site.isCommunity_creation_admin_only())
+                .apply();
     }
 
     /** Writes only what differs, because every change rebuilds the navigation drawer and the tabs of the home screen. */

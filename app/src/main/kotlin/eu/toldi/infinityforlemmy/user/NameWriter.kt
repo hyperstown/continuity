@@ -17,6 +17,7 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.Utils
+import java.time.LocalDate
 
 /** What sets somebody apart. The first one that applies gives the name its colour. */
 enum class Role(@DrawableRes val icon: Int, @StringRes val title: Int) {
@@ -34,19 +35,32 @@ enum class Role(@DrawableRes val icon: Int, @StringRes val title: Int) {
 }
 
 /** Writes the names of people and communities into rows, the way the settings want them. */
-class NameWriter(private val activity: BaseActivity, private val showsDisplayNames: Boolean, private val hidesInstances: Boolean) {
+class NameWriter(
+    private val activity: BaseActivity,
+    private val showsDisplayNames: Boolean,
+    private val hidesInstances: Boolean,
+    private val marksNewAccounts: Boolean,
+) {
     private val theme = activity.customThemeWrapper
     private val longest = 170 * activity.resources.displayMetrics.density
 
-    fun writeCommunity(view: TextView, displayName: String, fullName: String) {
+    /** @param isMarked whether to show that the user follows the community */
+    fun writeCommunity(view: TextView, displayName: String, fullName: String, isMarked: Boolean = false) {
         view.setTextColor(theme.subreddit)
-        view.text = describe(view, displayName, fullName)
+        val name = describe(view, displayName, fullName)
+        view.text = if (isMarked) TextUtils.concat(name, HEART) else name
+        view.contentDescription = if (isMarked) TextUtils.concat(name, ", ", activity.getString(R.string.subscribed)) else null
     }
 
     /** Also writes what sets the person apart. */
-    fun writeAuthor(view: TextView, displayName: String, fullName: String, roles: List<Role>, isBot: Boolean, isBanned: Boolean) {
+    fun writeAuthor(view: TextView, author: BasicUserInfo, roles: List<Role>, isBot: Boolean, isBanned: Boolean) {
         val color = roles.firstOrNull()?.colorIn(theme) ?: theme.username
-        val text = SpannableStringBuilder(UserTags.display(activity, describe(view, displayName, fullName), fullName))
+        val fullName = author.qualifiedName
+        val text = SpannableStringBuilder(UserTags.display(activity, describe(view, author.displayName, fullName), fullName))
+        val age = AccountAge.describe(author.joined, marksNewAccounts, LocalDate.now())
+        if (age.isNotEmpty()) {
+            text.append(' ').append(age)
+        }
         if (isBot) {
             text.append(" · ").append(activity.getString(R.string.badge_bot))
         }
@@ -74,6 +88,11 @@ class NameWriter(private val activity: BaseActivity, private val showsDisplayNam
         text.append("@").append(instance)
         text.setSpan(ForegroundColorSpan(theme.secondaryTextColor), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         return text
+    }
+
+    private companion object {
+        /** Not the colourful one. */
+        const val HEART = " \u2665\uFE0E"
     }
 
     /** Small pictures side by side. */

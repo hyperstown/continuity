@@ -56,7 +56,7 @@ class CommentRows(
     }
 
     private val theme = activity.customThemeWrapper
-    internal val names = NameWriter(activity, settings.displayNames, settings.hideInstances)
+    internal val names = NameWriter(activity, settings.displayNames, settings.hideInstances, settings.marksNewAccounts)
     internal val markdown = RowMarkdown(activity, glide, theme.commentColor, settings.picturesAsLinks)
     internal val times = TimeWriter(activity, settings.elapsedTime, settings.timeFormat)
     internal val votes = VoteButtons.Look(
@@ -94,7 +94,7 @@ class CommentRows(
             Role.MODERATOR.takeIf { comment.isByModerator },
             Role.SELF.takeIf { actions.isOwn(comment) },
         )
-        names.writeAuthor(view, comment.author.displayName, comment.author.qualifiedName, roles, comment.isByBot, comment.isAuthorBanned)
+        names.writeAuthor(view, comment.author, roles, comment.isByBot, comment.isAuthorBanned)
     }
 
     /** @param hasScore whether to say how others voted, unless the user does not want to know */

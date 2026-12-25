@@ -79,6 +79,8 @@ public class Post implements Parcelable, Cloneable {
     boolean authorBot;
     /** Whether the author is banned from the community or the whole instance. */
     boolean authorBanned;
+    /** Whether to show that the user follows the community. */
+    private boolean communityMarked;
     /** Whether the picture or the gallery comes from the text of the post. */
     boolean mediaInText;
     /** The address of the picture that the instance keeps for the link, "" without one. */
@@ -134,6 +136,7 @@ public class Post implements Parcelable, Cloneable {
         admin = in.readByte() != 0;
         authorBot = in.readByte() != 0;
         authorBanned = in.readByte() != 0;
+        communityMarked = in.readByte() != 0;
         mediaInText = in.readByte() != 0;
         thumbnailUrl = in.readString();
         languageId = in.readInt();
@@ -379,6 +382,14 @@ public class Post implements Parcelable, Cloneable {
         return authorBanned;
     }
 
+    public boolean isCommunityMarked() {
+        return communityMarked;
+    }
+
+    void setCommunityMarked(boolean marked) {
+        communityMarked = marked;
+    }
+
     public boolean isRemoved() {
         return removed;
     }
@@ -555,6 +566,7 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeByte((byte) (admin ? 1 : 0));
         parcel.writeByte((byte) (authorBot ? 1 : 0));
         parcel.writeByte((byte) (authorBanned ? 1 : 0));
+        parcel.writeByte((byte) (communityMarked ? 1 : 0));
         parcel.writeByte((byte) (mediaInText ? 1 : 0));
         parcel.writeString(thumbnailUrl);
         parcel.writeInt(languageId);

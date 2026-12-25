@@ -7,9 +7,12 @@ import android.view.MenuItem;
 
 import androidx.annotation.NonNull;
 
+import javax.inject.Inject;
+
 import eu.toldi.infinityforlemmy.AppComponent;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
+import eu.toldi.infinityforlemmy.account.AccountSync;
 import eu.toldi.infinityforlemmy.fragments.GroupListingFragment;
 import eu.toldi.infinityforlemmy.fragments.SubscribedSubredditsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.ThingListFragment;
@@ -18,6 +21,9 @@ import eu.toldi.infinityforlemmy.fragments.ThingListFragment;
 public class SubscribedThingListingActivity extends ThingListActivity implements RecyclerViewContentScrollingInterface {
     public static final String EXTRA_SHOW_MULTIREDDITS = "ESM";
     private static final int GROUPS = 1;
+
+    @Inject
+    AccountSync accountSync;
 
     @Override
     void inject(AppComponent component) {
@@ -71,7 +77,8 @@ public class SubscribedThingListingActivity extends ThingListActivity implements
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         super.onCreateOptionsMenu(menu);
-        menu.findItem(R.id.action_create_community_subscribed_thing_listing_activity).setVisible(accountName != null);
+        menu.findItem(R.id.action_create_community_subscribed_thing_listing_activity)
+                .setVisible(accountName != null && accountSync.mayCreateCommunities(accountName));
         return true;
     }
 

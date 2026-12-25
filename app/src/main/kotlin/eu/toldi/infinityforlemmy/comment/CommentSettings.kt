@@ -11,6 +11,7 @@ import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 data class CommentSettings(
     val hasAvatars: Boolean,
     val displayNames: Boolean,
+    val marksNewAccounts: Boolean,
     val hideInstances: Boolean,
     val elapsedTime: Boolean,
     val timeFormat: String,
@@ -45,6 +46,7 @@ data class CommentSettings(
             return CommentSettings(
                 hasAvatars = settings.getBoolean(SharedPreferencesUtils.SHOW_AUTHOR_AVATAR, false),
                 displayNames = settings.getBoolean(SharedPreferencesUtils.COMMENT_DISPLAY_NAME_INSTEAD_OF_USERNAME, true),
+                marksNewAccounts = settings.getBoolean(SharedPreferencesUtils.MARK_NEW_ACCOUNTS, true),
                 hideInstances = settings.getBoolean(SharedPreferencesUtils.COMMENT_HIDE_USER_INSTANCE, false),
                 elapsedTime = settings.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false),
                 timeFormat = settings.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE)!!,

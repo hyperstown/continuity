@@ -56,6 +56,8 @@ public final class FeedLoader {
         boolean leaveOutRead;
         /** Whether a search does not look into the texts of the posts. */
         boolean onlyInTitles;
+        /** The full names of communities that the user follows, if their posts are to show that. */
+        Set<String> markedCommunities = Collections.emptySet();
         /** The full names of communities whose posts to leave out. */
         Set<String> unwantedCommunities = Collections.emptySet();
         /** Whether to hand out only the first of several posts with the same link. It then knows about the others. */
@@ -449,6 +451,7 @@ public final class FeedLoader {
             // The instance does not know whether the user hid it, but the app remembers.
             post.setHidden(options.hiddenPosts.contains(String.valueOf(post.getId())));
         }
+        post.setCommunityMarked(options.markedCommunities.contains(post.getSubredditNamePrefixed()));
         return post;
     }
 

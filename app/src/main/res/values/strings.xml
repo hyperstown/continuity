@@ -1292,6 +1292,10 @@
     <string name="settings_open_by_default">Links of Lemmy Instances</string>
     <string name="settings_open_by_default_summary">Choose in the settings of Android which of them open in this app</string>
     <string name="action_only_in_titles">Search Only in Titles</string>
+    <string name="settings_mark_new_accounts">Mark New Accounts</string>
+    <string name="settings_mark_new_accounts_summary">With 👶 and their age in days during the first 30 days</string>
+    <string name="settings_mark_followed_communities">Mark Subscribed Communities</string>
+    <string name="settings_mark_followed_communities_summary">With a heart, wherever there are posts of other communities, too</string>
     <string name="settings_merge_crossposts">Show Crossposts Once</string>
     <string name="settings_merge_crossposts_summary">If several posts in a feed have the same link, only the first one is shown. It leads to the others.</string>
     <string name="settings_upvote_on_save_summary">Saving a post that you have not voted on also upvotes it</string>

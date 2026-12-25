@@ -7,15 +7,21 @@ import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import org.json.JSONException
 import org.json.JSONObject
 
-/** Who has written something, as far as the instance says so along with it. */
-data class BasicUserInfo(
+/**
+ * Who has written something, as far as the instance says so along with it.
+ *
+ * @property joined the day on which they came to Lemmy, as in "2023-06-30", or "" if that is not known
+ */
+data class BasicUserInfo @JvmOverloads constructor(
     val id: Int,
     val username: String,
     val qualifiedName: String,
     val avatar: String?,
     val displayName: String,
+    val joined: String = "",
 ) : Parcelable {
-    constructor(parcel: Parcel) : this(parcel.readInt(), parcel.readString()!!, parcel.readString()!!, parcel.readString(), parcel.readString()!!)
+    constructor(parcel: Parcel) : this(parcel.readInt(), parcel.readString()!!, parcel.readString()!!, parcel.readString(), parcel.readString()!!,
+        parcel.readString()!!)
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(id)
@@ -23,6 +29,7 @@ data class BasicUserInfo(
         parcel.writeString(qualifiedName)
         parcel.writeString(avatar)
         parcel.writeString(displayName)
+        parcel.writeString(joined)
     }
 
     override fun describeContents() = 0
@@ -38,7 +45,7 @@ data class BasicUserInfo(
         fun read(person: JSONObject): BasicUserInfo {
             val name = person.getString("name")
             return BasicUserInfo(person.getInt("id"), name, LemmyUtils.fullName(name, person.getString("actor_id")),
-                JSONUtils.text(person, "avatar"), JSONUtils.text(person, "display_name", name))
+                JSONUtils.text(person, "avatar"), JSONUtils.text(person, "display_name", name), JSONUtils.text(person, "published", "").take(10))
         }
 
         /** Reads the person whom the instance was asked for. */
