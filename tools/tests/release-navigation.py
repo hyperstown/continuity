@@ -64,9 +64,10 @@ def check_drawer(phone, fixture):
 
 
 def check_accounts(phone, fixture):
+    # This account follows nobody, so it starts with "Local".
     phone.sign_in("second", fixture.origin)
     open_home(phone)
-    phone.await_text("No posts found")
+    phone.await_text("Post 3")
     phone.element(DRAWER, tap=True)
     phone.element("second@" + fixture.host, tap=True)
     phone.await_text("Log out")
@@ -134,6 +135,7 @@ def check_round_button(phone, fixture):
     phone.element("Change Sort Type", tap=True)
     phone.await_text("Controversial")
     phone.adb("shell", "input", "keyevent", "4")
+    phone.await_text("Controversial", gone=True)
     phone.swipe((0.5, 0.8), (0.5, 0.3), 300)
     assert not any(node.get("content-desc") == "Submit Post" for node in phone.nodes()), "The button does not make room for the posts"
     phone.swipe((0.5, 0.4), (0.5, 0.6), 300)

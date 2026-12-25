@@ -31,6 +31,11 @@ def open_home(phone):
     phone.element("post_title")  # Scrolling before the posts are there would skip the first ones.
 
 
+def cat(fixture):
+    """The name of the user's post with a picture in its text. Another step changes it."""
+    return next(post["name"] for post in fixture.posts if post["id"] == 35)
+
+
 def back(phone):
     phone.adb("shell", "input", "keyevent", "4")
 
@@ -211,7 +216,7 @@ def check_other_posts(phone, fixture):
     phone.element("android:id/button1", tap=True)
     fixture.await_request("Blocking", "community/block", community_id=3, block=True)
     phone.await_text("A page", gone=True)
-    phone.bring_up("My catX" if any(post["name"] == "My catX" for post in fixture.posts) else "My cat")
+    phone.bring_up(cat(fixture))
     fixture.blocked["community"].remove(3)
     print("Posts by others can be marked, reported and blocked.", flush=True)
 
@@ -265,7 +270,7 @@ def check_picture(phone, fixture):
     heights = []
     for has_text in (True, False):
         open_home(phone)
-        assert "Share as Image" in open_menu(phone, "My cat")
+        assert "Share as Image" in open_menu(phone, cat(fixture))
         phone.element("Share as Image", tap=True)
         phone.element("Text of the post", tap=not has_text)
         assert {"Community", "Usernames"} <= set(phone.texts()), f"The sheet has {phone.texts()}"

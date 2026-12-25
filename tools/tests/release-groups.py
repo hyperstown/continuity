@@ -126,7 +126,8 @@ def check_account(phone, fixture):
     for name in ("Open navigation drawer", "tester@" + fixture.host, "Log out"):
         phone.element(name, tap=True)
         time.sleep(1)
-    phone.await_text("You do not follow any communities yet")
+    # Without subscriptions, the app starts with "Local".
+    phone.await_text("Post 3")
     open_groups(phone)
     phone.await_text("No Multicommunities found")
     phone.sign_in("tester", fixture.origin)

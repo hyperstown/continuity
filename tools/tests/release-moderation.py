@@ -452,7 +452,7 @@ def check_administration(phone, fixture):
     phone.await_text("Likes tea")
     phone.menu("Administer user")
     phone.element("Ban from instance", tap=True)
-    phone.await_text("Days (leave empty for a permanent ban)")
+    phone.await_text("Days (empty: permanent)")
     phone.element("OK", tap=True)
     fixture.await_request("Banning from the instance", "user/ban", person_id=7, ban=True, remove_data=False)
     phone.restart("ModerationActivity")

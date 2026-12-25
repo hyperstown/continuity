@@ -174,13 +174,13 @@ def check_link(phone, fixture):
                                                      "url": "", "body": origin, "alt_text": ""})
     phone.await_activity("ViewPostDetailActivity")
     fixture.languages[3] = allowed
-    phone.await_text("example.org", gone=True)
+    # The original below still has it.
+    phone.await_text("TEXT")
+    found = phone.texts()
+    assert found.count("example.org") == 1 and found.index("Cross-posted from") < found.index("example.org"), f"The link is still there: {found}"
     print("Links can be shared, crossposted and taken away again.", flush=True)
 
 
-def check_pictures(phone, fixture):
-    picture = add_picture(phone, 1600, 900)
-    fixture.upload_seconds = 20
 def check_magnet_link(phone, fixture):
     """A link of BitTorrent names no website, but what it downloads."""
     link = "magnet:?xt=urn:btih:c9e15763f722f23e98a29decdfae341b98d53056&dn=Tea+film.mp4"
@@ -200,6 +200,9 @@ def check_magnet_link(phone, fixture):
     print("A magnet link names its download.", flush=True)
 
 
+def check_pictures(phone, fixture):
+    picture = add_picture(phone, 1600, 900)
+    fixture.upload_seconds = 20
     share(phone, "image/png", "STREAM", picture)
     phone.await_text("Waiting for the instance")
     send(phone)
@@ -286,17 +289,18 @@ def check_language(phone, fixture):
     phone.await_text("Tea comment 1")
     phone.element("action_comment_view_post_detail_fragment", tap=True)
     phone.await_activity("ComposeCommentActivity")
-    fixture.refused["site"] = "rate_limit_error"
+    handler = fixture.RequestHandlerClass
+    usual, handler.get_site = handler.get_site, lambda self, query, account: (429, {"error": "rate_limit_error"})
     phone.menu("Language: Automatic")
     phone.await_text("Could not load the instance's languages")
-    fixture.refused.clear()
+    handler.get_site = usual
     phone.menu("Language: Automatic")
+    phone.element("Deutsch")
+    assert "Français" not in phone.texts(), "A language is offered that the instance does not allow"
     phone.element("Deutsch", tap=True)
     write(phone, "text", "Ein Gedanke")
     with phone.landscape():
         phone.element("action_send")
-    phone.element("Deutsch")
-    assert "Français" not in phone.texts(), "A language is offered that the instance does not allow"
     phone.menu("Language: Deutsch")
     phone.element("Cancel", tap=True)
     fixture.asked.clear()

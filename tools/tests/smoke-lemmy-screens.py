@@ -95,6 +95,8 @@ class ScreensHandler(Handler):
             return
         if uri.path == "/api/v3/modlog":
             return self.send_json(200, {})
+        if uri.path.endswith("/report/list"):
+            return self.send_json(200, {uri.path.split("/")[3] + "_reports": []})
         if uri.path == "/api/v3/post" and query.get("id") == [str(NSFW_POST)]:
             # An NSFW post, opened directly while the account hides sensitive content.
             view = fx.vote_view("post", "Upvoted")
@@ -177,7 +179,7 @@ def main():
             screen(phone, args.shots, "community-create", "CommunityEditorActivity", "name", resource_id=args.app + ":id/name")
             screen(phone, args.shots, "community-edit", "CommunityEditorActivity",
                    f"tester@127.0.0.1:{GUEST_PORT} (top moderator)", "--ei", "community", "2")
-            screen(phone, args.shots, "moderation", "ModerationActivity", "kind", resource_id=args.app + ":id/kind")
+            screen(phone, args.shots, "moderation", "ModerationActivity", "No reports")
             screen(phone, args.shots, "post", "ComposePostActivity", "Language: Automatic")
             screen(phone, args.shots, "settings", "SettingsActivity", "Interface")
             phone.start("SearchActivity")
