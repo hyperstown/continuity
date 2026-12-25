@@ -228,11 +228,66 @@ def check_failure(phone, fixture):
     print("After a failure the list can be loaded again.", flush=True)
 
 
+def check_marks(phone, fixture):
+    """Where there are posts of all communities, a heart can show which of them the user follows."""
+    with phone.preferences(mark_followed_communities=True):
+        open_home(phone)
+        phone.element("post_title")
+        assert not any("♥" in text for text in phone.texts()), "The hearts are in the feed of the followed communities, too"
+        open_tab(phone, "All")
+        phone.await_text("♥")
+        places = phone.read_list(lambda text: "@" in text and "♥" in text or text.startswith("Tea garden"), screens=4)
+        assert places and all("♥" not in text for text in places if text.startswith("Tea garden")), f"The marked communities are {places}"
+        assert any(text.startswith("Linux lovers@") for text in places), f"The marked communities are {places}"
+    print("Followed communities have a mark among all others.", flush=True)
+
+
+def check_account_order(phone, fixture):
+    """The feeds start in the order that the account has chosen, until the user chooses another one here."""
+    fixture.choices[1]["default_sort_type"] = "New"
+    try:
+        phone.clear_data()
+        phone.sign_in("tester", fixture.origin)
+        time.sleep(4)
+        fixture.asked.clear()
+        open_home(phone)
+        fixture.await_request("The account's order", "post/list", type_="Subscribed", sort="New")
+        sort_by(phone, "Hot")
+        fixture.await_request("The user's order", "post/list", type_="Subscribed", sort="Hot")
+        fixture.asked.clear()
+        open_home(phone)
+        fixture.await_request("The user's order again", "post/list", type_="Subscribed", sort="Hot")
+        open_tab(phone, "All")
+        fixture.await_request("The other feeds", "post/list", type_="All", sort="New")
+    finally:
+        fixture.choices[1].clear()
+    print("Feeds start in the order of the account.", flush=True)
+
+
+def check_no_subscriptions(phone, fixture):
+    """The app starts where there is something to see."""
+    followed, fixture.followed[1] = fixture.followed[1], []
+    try:
+        phone.clear_data()
+        phone.sign_in("tester", fixture.origin)
+        time.sleep(4)
+        fixture.asked.clear()
+        phone.restart("MainActivity")
+        phone.await_text("Tea in the garden")
+        fixture.await_request("The local posts", "post/list", type_="Local")
+        open_tab(phone, "Subscribed")
+        phone.await_text("You do not follow any communities yet")
+    finally:
+        fixture.followed[1] = followed
+    print("Without subscriptions, the app starts with the local posts.", flush=True)
+
+
 def check_signed_out(phone, fixture):
     """Without an account the app puts the feed of the followed communities together by itself."""
     phone.clear_data()
     phone.set_preferences(anonymous_account_instance=fixture.origin + "/")
     open_home(phone)
+    open_tab(phone, "Subscribed")
     phone.await_text("You do not follow any communities yet")
     for name in ("linux@other.test", "teagarden@other.test"):
         phone.start("ViewSubredditDetailActivity", "--es", "ECFNK", name)
@@ -259,7 +314,8 @@ def main():
             time.sleep(4)
             with phone.preferences(swipe_between_posts=True):
                 run_steps(args, (phone, fixture), check_paging, check_order, check_buttons, check_account_lists, check_reading,
-                          check_hiding, check_position, check_swiping_on, check_failure, check_signed_out)
+                          check_hiding, check_position, check_swiping_on, check_failure, check_marks, check_account_order,
+                          check_no_subscriptions, check_signed_out)
 
 
 if __name__ == "__main__":

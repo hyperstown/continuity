@@ -6,7 +6,7 @@ import re
 import time
 
 from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
-from forum_fixture import ForumFixture
+from forum_fixture import ForumFixture, picture_colours, picture_size
 
 GUEST_PORT = 19157
 CARDS = {"card": "0", "card 2": "3", "card 3": "4"}
@@ -209,6 +209,26 @@ def check_other_posts(phone, fixture):
     print("Posts by others can be marked, reported and blocked.", flush=True)
 
 
+def check_swipes(phone, fixture):
+    """A short way and a long way have their own actions."""
+    def swipe(title, end):
+        node = phone.bring_up(title)
+        height = bounds(phone.nodes()[0])[3]
+        y = (bounds(node)[1] + bounds(node)[3]) / 2 / height
+        phone.swipe((0.9, y), (end, y), 600)
+
+    with phone.preferences(enable_swipe_action=True, swipe_left_action="save", long_swipe_left_action="reply"):
+        open_home(phone)
+        fixture.asked.clear()
+        swipe("A page", 0.5)
+        fixture.await_request("A short way", "post/save", post_id=33, save=True)
+        time.sleep(1)
+        swipe("A page", 0.1)
+        phone.await_activity("ComposeCommentActivity")
+        assert len(fixture.asked_for("post/save")) == 1, "The long way also saves"
+    print("Posts can be swiped a short way and a long way.", flush=True)
+
+
 def check_sharing(phone, fixture):
     """The address of the post, and that of what it shows if that is one thing."""
     media = f"{fixture.origin}/pictrs/image/640x360.png"
@@ -231,6 +251,25 @@ def check_sharing(phone, fixture):
     with phone.share_sheet():
         phone.element("Share Post Link", tap=True)
     print("A post's address and that of its picture can be copied and shared.", flush=True)
+
+
+def check_picture(phone, fixture):
+    """A post as a picture for other apps, which only has what the user wants to be in it."""
+    heights = []
+    for has_text in (True, False):
+        open_home(phone)
+        assert "Share as Image" in open_menu(phone, "My cat")
+        phone.element("Share as Image", tap=True)
+        phone.element("Text of the post", tap=not has_text)
+        assert {"Community", "Usernames"} <= set(phone.texts()), f"The sheet has {phone.texts()}"
+        time.sleep(3)  # The picture in the text has to be there.
+        with phone.share_sheet():
+            phone.element("Share", tap=True)
+        png = phone.shared_file("post-35.png")
+        heights.append(picture_size(png)[1])
+        assert ((0x31, 0x70, 0xAB) in picture_colours(png)) == has_text, f"With the text: {has_text}. This does not fit the picture"
+    assert heights[1] < heights[0], f"With and without the text, the picture is so high: {heights}"
+    print("A post can be shared as a picture, with or without its text.", flush=True)
 
 
 def check_screen(phone, fixture):
@@ -324,8 +363,8 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_layouts, check_own_post, check_other_posts, check_sharing, check_screen,
-                      check_new_comments, check_labels, check_signed_out)
+            run_steps(args, (phone, fixture), check_layouts, check_own_post, check_other_posts, check_swipes, check_sharing,
+                      check_picture, check_screen, check_new_comments, check_labels, check_signed_out)
 
 
 if __name__ == "__main__":

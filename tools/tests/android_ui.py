@@ -78,7 +78,7 @@ class ScreenReader:
     ON_DEVICE = "/data/local/tmp/continuity-screen-reader.jar"
 
     def __init__(self, adb, sdk):
-        self.adb, self.sdk, self.connection, self.has_answered = adb, sdk, None, False
+        self.adb, self.sdk, self.connection, self.has_answered, self.refusals = adb, sdk, None, False, 0
 
     def compile(self):
         source = Path(__file__).with_name("ScreenReader.java")
@@ -124,10 +124,14 @@ class ScreenReader:
             return b""
         if not size:
             self.stop()
-            # Android allows one connection at a time.
             if not self.has_answered:
-                raise RuntimeError("The screen cannot be read. Is another check or uiautomator still connected to the device?")
-        self.has_answered = True
+                # Android allows one connection at a time, and needs a moment to end the one before.
+                self.refusals += 1
+                if self.refusals > 5:
+                    raise RuntimeError("The screen cannot be read. Is another check or uiautomator still connected to the device?")
+                time.sleep(1)
+            return b""
+        self.has_answered, self.refusals = True, 0
         if not views:
             time.sleep(0.2)
         return views
@@ -455,6 +459,10 @@ class Emulator:
         while "android.intent.action.CHOOSER" not in (log := self.adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I")):
             assert time.monotonic() < deadline, f"Nothing asks where to share this: {log}"
             time.sleep(0.5)
+
+    def shared_file(self, name):
+        """What the app has made for other apps."""
+        return subprocess.check_output(self.command + ["exec-out", "cat", f"/data/data/{self.app}/cache/shared/{name}"])
 
     def sign_in(self, name, origin):
         for attempt in range(3):

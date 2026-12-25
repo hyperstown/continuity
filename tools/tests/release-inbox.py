@@ -121,6 +121,18 @@ def check_reading(phone, fixture):
     phone.menu("Unread only")
     phone.await_text("An answer for you")
     await_unread(phone, "Are you coming?", False)
+    fixture.asked.clear()
+    phone.tap(phone.below("An answer for you", "comment_more"))
+    phone.element("Mark as Unread", tap=True)
+    fixture.await_request("Marking as unread", "comment/mark_as_read", comment_reply_id=71, read=False)
+    with phone.preferences(enable_swipe_action=True, comment_swipe_right_action="2"):
+        open_inbox(phone)
+        await_unread(phone, "An answer for you")
+        _, top, _, bottom = bounds(next(node for node in phone.nodes() if node.get("text") == "An answer for you"))
+        y = (top + bottom) / 2 / bounds(phone.nodes()[0])[3]
+        phone.swipe((0.1, y), (0.9, y), 600)
+        fixture.await_request("Swiping", "comment/mark_as_read", comment_reply_id=71, read=True)
+        await_unread(phone, "An answer for you", False)
     found = count_in_drawer(phone)
     assert found == "Inbox", f"Everything is read, but the drawer has {found!r}"
     print("What the user opens or marks is read, and the number of unread things follows.", flush=True)

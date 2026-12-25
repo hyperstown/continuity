@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check the screens around the feed: blocks and their undo, an instance's details, a profile, picking a community for a
-post, the community browser, and the own comments in a list."""
+"""Check the screens around the feed: blocks, their undo and blocking by name, an instance's details and those that it knows, a
+profile, picking a community for a post, the community browser, and the own comments in a list."""
 
 import time
 
@@ -35,11 +35,78 @@ def check_instance(phone, fixture):
     print("An instance shows its details, or why it cannot.", flush=True)
 
 
+def pick(phone, words, name):
+    """Looks for something by its name, and takes a suggestion."""
+    phone.element("query", tap=True)
+    phone.adb("shell", "input", "text", words)
+    phone.element(name, tap=True)
+
+
+def search_list(phone, text):
+    phone.element("action_search_thing_list_activity", tap=True)
+    time.sleep(1)
+    phone.adb("shell", "input", "text", text)
+
+
+def check_other_instances(phone, fixture):
+    """The page about the own instance leads to those that it knows."""
+    phone.start("InstanceInfoActivity")
+    phone.await_text("About this instance")
+    phone.menu("Linked Instances")
+    phone.await_text("other.test")
+    found = phone.texts()
+    assert "loud.test" in found and "lemmy 0.19.21" in found and "cut-off.test" not in found, f"The linked instances are {found}"
+    search_list(phone, "OTH")
+    phone.await_text("loud.test", gone=True)
+    phone.element("other.test", tap=True)
+    phone.await_activity("InstanceInfoActivity")
+    phone.adb("shell", "input", "keyevent", "4")
+    phone.await_activity("LinkedInstancesActivity")
+    phone.element("Blocked", tap=True)
+    phone.element("Navigate up", tap=True)  # Ends the search.
+    phone.await_text("cut-off.test")
+    print("The instances that the own one knows and those that it blocks are listed.", flush=True)
+
+
+def check_blocking_by_name(phone, fixture):
+    """Whatever the user wants to block can be found from the list of what they have blocked already."""
+    phone.restart("BlockedThingListingActivity")
+    phone.element("Block Community", tap=True)
+    pick(phone, "teagar", "teagarden@other.test")
+    phone.element("Yes", tap=True)
+    fixture.await_request("Blocking a community", "community/block", community_id=4, block=True)
+    phone.await_text("Tea garden")
+    phone.element("Users", tap=True)
+    phone.element("Block User", tap=True)
+    pick(phone, "teaf", "teafan@other.test")
+    phone.element("Yes", tap=True)
+    fixture.await_request("Blocking a person", "user/block", person_id=8, block=True)
+    phone.await_text("teafan@other.test")
+    phone.element("Instances", tap=True)
+    phone.element("Block Instance", tap=True)
+    phone.await_activity("LinkedInstancesActivity")
+    assert "Blocked" not in phone.texts(), "Instances that are cut off are offered, too"
+    phone.element("other.test", tap=True)
+    phone.await_text("You will not see posts in its communities.")
+    phone.element("Yes", tap=True)
+    fixture.await_request("Blocking an instance", "site/block", instance_id=11, block=True)
+    phone.await_text("other.test")
+    print("Communities, people and instances can be blocked by their names.", flush=True)
+
+
 def check_profile(phone, fixture):
+    fixture.fan["matrix_user_id"] = "@teafan:other.test"
+    fixture.moderated[8] = [4]
     phone.start("ViewUserDetailActivity", "--es", "EQUNK", "teafan@other.test")
     phone.await_text("Likes tea")
     found = phone.texts()
     assert "teafan@other.test" in found and any("Bot" in text for text in found) and any("Joined" in text for text in found), f"The profile shows {found}"
+    phone.menu("Moderated Communities")
+    phone.await_text("teagarden@other.test")
+    phone.adb("shell", "input", "keyevent", "4")
+    phone.element("More options", tap=True)
+    phone.await_text("Send Secure Message on Matrix")
+    phone.adb("shell", "input", "keyevent", "4")
     fixture.asked.clear()
     phone.menu("Block User")
     phone.element("Yes", tap=True)
@@ -48,7 +115,7 @@ def check_profile(phone, fixture):
     fixture.await_request("Unblocking", "user/block", person_id=8, block=False)
     with phone.landscape():
         phone.await_text("Likes tea")
-    print("A profile shows its biography, blocks and turns.", flush=True)
+    print("A profile shows its biography and what the person moderates, blocks and turns.", flush=True)
 
 
 def check_picking(phone, fixture):
@@ -93,9 +160,9 @@ def main():
         with serve_fixture(phone, ForumFixture(GUEST_PORT), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_blocks, check_instance, check_profile, check_picking, check_browser,
-                      check_own_comment)
-    
+            run_steps(args, (phone, fixture), check_blocks, check_instance, check_other_instances, check_profile, check_picking,
+                      check_browser, check_own_comment, check_blocking_by_name)
+
 
 if __name__ == "__main__":
     main()

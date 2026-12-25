@@ -68,6 +68,23 @@ def search_everything(phone):
     phone.await_text("Tea in the garden")
 
 
+def check_titles(phone, fixture):
+    """Words are looked for in the texts of posts, too, unless the user says otherwise. The app remembers that."""
+    fixture.posts.append(fixture.post(24, "Cups", fixture.fan, 2, body="For tea of all kinds"))
+    search_everything(phone)
+    phone.await_text("Cups")
+    fixture.asked.clear()
+    phone.menu("Search Only in Titles")
+    fixture.await_request("Only titles", "search", type_="Posts", post_title_only="true")
+    phone.await_text("Cups", gone=True)
+    phone.await_text("Tea in the garden")
+    search_everything(phone)
+    assert "Cups" not in phone.texts(), "The next search does not know that only titles count"
+    phone.menu("Search Only in Titles")
+    phone.await_text("Cups")
+    print("A search can leave out the texts of posts.", flush=True)
+
+
 def check_long_list(phone, fixture):
     fixture.asked.clear()
     search_everything(phone)
@@ -183,8 +200,8 @@ def main():
         with serve_fixture(phone, ForumFixture(GUEST_PORT), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             time.sleep(3)
-            run_steps(args, (phone, fixture), check_suggestions, check_names, check_long_list, check_communities, check_people,
-                      check_inside_community, check_inside_profile, check_recent, check_signed_out)
+            run_steps(args, (phone, fixture), check_suggestions, check_names, check_titles, check_long_list, check_communities,
+                      check_people, check_inside_community, check_inside_profile, check_recent, check_signed_out)
 
 
 if __name__ == "__main__":

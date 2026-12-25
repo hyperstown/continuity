@@ -6,7 +6,7 @@ import re
 import time
 
 from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
-from forum_fixture import ForumFixture
+from forum_fixture import ForumFixture, now, picture_size
 
 GUEST_PORT = 19130
 TALK, LOCKED, LONG, ELSEWHERE = 40, 41, 42, 43
@@ -268,9 +268,9 @@ def check_locked(phone, fixture):
     open_talk(phone, post=LOCKED, wanted="Before it was closed")
     open_menu(phone, "Before it was closed")
     choose(phone, "Moderation")
-    phone.await_activity("ModerationActivity")
+    phone.element("Remove from community")
     go_back(phone)
-    phone.await_activity("ViewPostDetailActivity")
+    phone.await_text("Remove from community", gone=True)
     tap_button(phone, "Before it was closed", "comment_reply")
     phone.await_activity("ComposeCommentActivity")
     go_back(phone)
@@ -351,7 +351,38 @@ def check_swipes(phone, fixture):
         fixture.asked.clear()
         swipe_across(phone, "First thought")
         expect_vote(fixture, 201, -1, "A swipe on a screen that can go to the next post")
-    print("Comments get votes by swiping, also where a swipe could turn the page.", flush=True)
+    # Comments have actions of their own, and a long way can have another one than a short way.
+    with phone.preferences(enable_swipe_action=True, swipe_right_action="2", comment_swipe_right_action="save",
+                           comment_long_swipe_right_action="fold_thread"):
+        open_talk(phone)
+        fixture.asked.clear()
+        swipe_across(phone, "An answer", end=0.52)
+        fixture.await_request("A short way", "comment/save", comment_id=203, save=True)
+        swipe_across(phone, "An answer")
+        phone.await_text("An answer", gone=True)
+        assert "First thought" in phone.texts() and len(fixture.asked_for("comment/save")) == 1, "The long way also saves"
+    print("Comments can be swiped, also where a swipe could turn the page, and a long way does something else.", flush=True)
+
+
+def check_signs(phone, fixture):
+    """A sign tells who is new here, and who joined on this day of another year."""
+    year, day = phone.adb("shell", "date", "+%Y"), phone.adb("shell", "date", "+%m-%d").strip()
+    fixture.second["published"] = f"{int(year) - 2}-{day}T10:00:00Z"
+    fixture.fan["published"] = now(days=3)
+    try:
+        open_talk(phone)
+        scroll_to(phone, "Hidden word")
+        phone.await_text(" 👶 3 d")
+        found = phone.texts()
+        assert any(text.startswith("second@") and text.endswith(" 🍰") for text in found), f"Nothing says that somebody has their day: {found}"
+        with phone.preferences(mark_new_accounts=False):
+            open_talk(phone)
+            scroll_to(phone, "Hidden word")
+            phone.await_text("🍰")
+            assert not any("👶" in text for text in phone.texts()), "New accounts have a sign although it is turned off"
+    finally:
+        del fixture.second["published"], fixture.fan["published"]
+    print("Names have a sign for new accounts and for their day.", flush=True)
 
 
 def check_lists(phone, fixture):
@@ -378,6 +409,25 @@ def check_lists(phone, fixture):
     print("Comments in lists lead to their threads.", flush=True)
 
 
+def check_picture(phone, fixture):
+    """A comment as a picture for other apps, alone or below what it answers."""
+    heights = []
+    for others in ((), ("One more comment above", "One more comment above", "Post")):
+        open_talk(phone)
+        open_menu(phone, "Hidden word")
+        choose(phone, "Share as Image")
+        phone.await_text("In the image")
+        for name in others:
+            choose(phone, name)
+        found = phone.texts()
+        assert ("One more comment above" in found) != bool(others) and ("Community" in found) == bool(others), f"The sheet has {found}"
+        with phone.share_sheet():
+            choose(phone, "Share")
+        heights.append(picture_size(phone.shared_file("comment-205.png"))[1])
+    assert heights[1] > heights[0] * 3, f"Alone and with the others, the picture is so high: {heights}"
+    print("A comment can be shared as a picture, with what it answers.", flush=True)
+
+
 def check_signed_out(phone, fixture):
     phone.clear_data()
     phone.set_preferences(anonymous_account_instance=fixture.origin + "/")
@@ -385,7 +435,7 @@ def check_signed_out(phone, fixture):
     fixture.asked.clear()
     open_menu(phone, "First thought")
     found = phone.texts()
-    assert found == ["Share", "Copy Link", "Copy", "Collapse thread", "teafan@other.test", "Add author to a comment filter"], \
+    assert found == ["Share", "Share as Image", "Copy Link", "Copy", "Collapse thread", "teafan@other.test", "Add author to a comment filter"], \
         f"Signed out, the menu has {found}"
     go_back(phone)
     for name in ("comment_upvote", "comment_save", "comment_reply"):
@@ -406,7 +456,8 @@ def main():
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
             run_steps(args, (phone, fixture), check_threads, check_folding, check_search, check_sorting, check_single_thread, check_replies,
-                      check_locked, check_failures, check_long_discussion, check_swipes, check_lists, check_signed_out)
+                      check_locked, check_failures, check_long_discussion, check_swipes, check_signs, check_lists, check_picture,
+                      check_signed_out)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ import re
 import struct
 import time
 from urllib.parse import parse_qsl, urlsplit
+import zlib
 
 from inbox_fixture import Handler, InboxFixture, message, person
 
@@ -39,6 +40,32 @@ def picture_size(data):
     return None
 
 
+def picture_colours(png):
+    """The colours in a PNG as Android writes it, as (red, green, blue)."""
+    width, _, _, kind = struct.unpack(">IIBB", png[16:26])
+    step = {2: 3, 6: 4}[kind]
+    packed, place = b"", 8
+    while place < len(png):
+        size, tag = struct.unpack(">I4s", png[place:place + 8])
+        if tag == b"IDAT":
+            packed += png[place + 8:place + 8 + size]
+        place += size + 12
+    rows, colours, line = zlib.decompress(packed), set(), bytes(width * step)
+    for start in range(0, len(rows), width * step + 1):
+        above, line = line, bytearray(rows[start + 1:start + 1 + width * step])
+        for n in range(len(line)):
+            left, corner = (line[n - step], above[n - step]) if n >= step else (0, 0)
+            line[n] = (line[n] + {
+                0: lambda: 0,
+                1: lambda: left,
+                2: lambda: above[n],
+                3: lambda: (left + above[n]) // 2,
+                4: lambda: min((left, above[n], corner), key=lambda value: abs(left + above[n] - corner - value)),
+            }[rows[start]]()) & 255
+        colours.update(zip(line[::step], line[1::step], line[2::step]))
+    return colours
+
+
 class ForumFixture(InboxFixture):
     def __init__(self, guest_port, handler=None):
         super().__init__(guest_port, handler or ForumHandler)
@@ -56,6 +83,8 @@ class ForumFixture(InboxFixture):
         self.moderated = {}
         self.blocked = {"person": [7], "community": [], "instance": [5]}
         self.instances = {5: "loud.test", 11: "other.test"}
+        self.cut_off = {12: "cut-off.test"}            # the instances that this one does not want to know
+        self.choices = {1: {}, 9: {}}                  # the settings of the accounts, such as "default_sort_type"
         self.posts = [self.post(21, "Tea in the garden", self.fan, 2), self.post(23, "Sensitive tea", self.fan, 2, nsfw=True)]
         self.comments = [self.comment(100 + n, f"Tea comment {n}", self.owner if n == 1 else self.fan, 21) for n in range(1, 61)]
         self.discussions = set()                       # the posts that have comments of their own, instead of these
@@ -162,6 +191,10 @@ class ForumFixture(InboxFixture):
         if vote:
             view["my_vote"] = vote
         return view
+
+    def with_link(self, address, account, but=None):
+        """The posts with exactly this link, without the one with this id."""
+        return [self.post_view(post, account) for post in self.posts if address and post.get("url") == address and post["id"] != but]
 
     def is_listed(self, post, query, account):
         """Whether Lemmy lists the post for these parameters. See PostQuery in crates/db_views/src/post_view.rs."""
@@ -274,13 +307,20 @@ class ForumHandler(Handler):
         if account:
             instances = [{"instance": {"id": ident, "domain": fx.instances[ident]}} for ident in fx.blocked["instance"]]
             site["my_user"] = {
-                "local_user_view": {"person": account, "local_user": {"id": account["id"], "admin": False}, "counts": {"post_count": 1, "comment_count": 1}},
+                "local_user_view": {"person": account, "local_user": {"id": account["id"], "admin": False, **fx.choices[account["id"]]},
+                                    "counts": {"post_count": 1, "comment_count": 1}},
                 "follows": [{"community": fx.communities[ident], "follower": account} for ident in fx.followed[account["id"]]],
                 "moderates": [{"community": fx.communities[ident], "moderator": account} for ident in fx.moderated.get(account["id"], [])],
                 "discussion_languages": [], "instance_blocks": instances,
                 "person_blocks": [{"person": account, "target": who} for who in fx.people if who["id"] in fx.blocked["person"]],
                 "community_blocks": [{"person": account, "community": fx.communities[ident]} for ident in fx.blocked["community"]]}
         return 200, site
+
+    def get_federated_instances(self, query, account):
+        fx = self.server
+        linked, blocked = ([{"id": ident, "domain": domain, "published": PUBLISHED, "software": "lemmy", "version": "0.19.21"}
+                            for ident, domain in instances.items()] for instances in (fx.instances, fx.cut_off))
+        return 200, {"federated_instances": {"linked": linked, "allowed": [], "blocked": blocked}}
 
     def get_community(self, query, account):
         fx, name = self.server, query.get("name", "")
@@ -303,7 +343,8 @@ class ForumHandler(Handler):
                 view = fx.person_view(who)
                 view["person"].update(bio="Likes **tea**", bot_account=who is fx.fan)
                 own = [fx.comment_view(comment, account) for comment in fx.comments if comment["creator"] is who]
-                return 200, {"person_view": view, "moderates": [], "comments": self.page(own, query),
+                moderates = [{"community": fx.communities[ident], "moderator": who} for ident in fx.moderated.get(who["id"], [])]
+                return 200, {"person_view": view, "moderates": moderates, "comments": self.page(own, query),
                              "posts": self.page([fx.post_view(post, account) for post in fx.posts if post["creator"] is who], query)}
         return 404, {"error": "couldnt_find_person"}
 
@@ -337,7 +378,7 @@ class ForumHandler(Handler):
         if account:
             key = account["id"], found[0]["id"]
             fx.read[key], fx.seen[key] = True, len(fx.comments_on(found[0]["id"]))
-        return 200, {"post_view": view, "moderators": [], "cross_posts": []}
+        return 200, {"post_view": view, "moderators": [], "cross_posts": fx.with_link(found[0].get("url"), account, found[0]["id"])}
 
     def get_post_site_metadata(self, query, account):
         title = self.server.pages.get(query.get("url"))
@@ -392,7 +433,11 @@ class ForumHandler(Handler):
         fx, words, kind = self.server, query.get("q", "").lower(), query.get("type_", "All")
         found = {"type_": kind, "posts": [], "comments": [], "communities": [], "users": []}
         if kind in ("All", "Posts"):
-            found["posts"] = self.page([fx.post_view(post, account) for post in fx.posts if words in post["name"].lower()], query)
+            is_in_text = query.get("post_title_only") != "true"
+            found["posts"] = self.page([fx.post_view(post, account) for post in fx.posts if words in post["name"].lower()
+                                        or is_in_text and words in post.get("body", "").lower()], query)
+        if kind == "Url":
+            found["posts"] = self.page(fx.with_link(query.get("q"), account), query)
         if kind in ("All", "Comments"):
             found["comments"] = self.page([fx.comment_view(row, account) for row in fx.comments if words in row["content"].lower()], query)
         if kind in ("All", "Communities"):

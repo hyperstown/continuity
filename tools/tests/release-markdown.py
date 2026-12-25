@@ -55,6 +55,15 @@ COMMENT_BODY = "::: spoiler Comment spoiler\nHidden in comment\n\n- Hidden list 
 MESSAGE_BODY = "::: spoiler Message spoiler\nHidden in message\n:::"
 # A post, its comment and its community's sidebar all end with a table that links to the community.
 TABLE_POST = 24
+# Its title has signs, too, and its footnotes are in another order than they are mentioned.
+NOTES_POST = 25
+NOTES = """Tea is old[^age], and it is grown in many places.^[In *most* warm ones]
+
+[^age]: Almost **five thousand** years
+
+{Cha|cha}
+
+![A whistling kettle](https://sounds.test/kettle.mp3)"""
 TABLE = "Episode|Link\n:-:|:-:\n1|[Watch]({origin}/c/sample)"
 
 
@@ -80,6 +89,12 @@ class MarkdownHandler(Handler):
             view = self.server.vote_view("post", "Downvoted")
             view["post"].update(id=TABLE_POST, name="Episode list", body="All episodes\n\n" + table)
             return self.send_json(200, {"post_view": view, "moderators": [], "cross_posts": []})
+        if uri.path == "/api/v3/post" and query.get("id") == [str(NOTES_POST)]:
+            view = self.server.vote_view("post", "Downvoted")
+            view["post"].update(id=NOTES_POST, name="The **whole** story of ~~coffee~~ `tea`", body=NOTES)
+            return self.send_json(200, {"post_view": view, "moderators": [], "cross_posts": []})
+        if uri.path == "/api/v3/comment/list" and query.get("post_id") == [str(NOTES_POST)]:
+            return self.send_json(200, {"comments": []})
         if uri.path == "/api/v3/comment/list" and query.get("post_id") == [str(TABLE_POST)]:
             view = self.server.vote_view("comment", "Downvoted")
             view["comment"].update(post_id=TABLE_POST, content="Also here\n\n" + table)
@@ -365,6 +380,33 @@ def check_table_screens(phone):
     shot(phone, "table-preview")
 
 
+def check_notes(phone):
+    """Footnotes come at the end, and one where it is mentioned tells what it says. A title only shows what its signs mean."""
+    phone.start("ViewPostDetailActivity", "--activity-clear-task", "--ei", "EPI", str(NOTES_POST))
+    # Code has a little space around it.
+    phone.await_text("The whole story of coffee \xa0tea\xa0")
+    text = find_text(phone, "Tea is old")
+    shot(phone, "notes")
+    shown = text.get("text")
+    for part in ("Tea is old[1], and it is grown in many places.[2]", "Almost five thousand years", "In most warm ones", "Cha(cha)",
+                 "🔊 A whistling kettle"):
+        require(part in shown, f"The text should show {part!r}: {shown!r}")
+    for part in ("[^", "^[", "{Cha|"):
+        require(part not in shown, f"The text should not show {part!r}: {shown!r}")
+    require(shown.index("kettle") < shown.index("Almost") < shown.index("In most"), f"The footnotes are not at the end: {shown!r}")
+    # The first mention is about ten letters from the start of the first line.
+    left, top, _, _ = bounds(text)
+    for way in range(50, 150, 5):
+        phone.adb("shell", "input", "tap", str(left + round(way * density(phone))), str(top + round(12 * density(phone))))
+        time.sleep(0.5)
+        found = " ".join(texts(phone))
+        if "Almost five thousand years" in found and "Tea is old" not in found:
+            break
+    else:
+        raise AssertionError(f"No tap on the first line shows what the footnote says: {texts(phone)}")
+    phone.adb("shell", "input", "keyevent", "4")
+
+
 def check_messages(phone):
     phone.start("InboxActivity", "--es", "kind", "MESSAGE")
     row = find_text(phone, "Message spoiler", scrolls=0).get("text")
@@ -392,7 +434,7 @@ def main():
             if args.no_immersive:
                 set_immersive_interface(phone, False)
             run_steps(args, (phone,), check_feed_preview, check_post, check_comment, check_copying, check_table_links,
-                      check_table_screens, check_toolbar, check_messages)
+                      check_table_screens, check_notes, check_toolbar, check_messages)
 
 
 if __name__ == "__main__":
