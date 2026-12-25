@@ -1,9 +1,14 @@
 package eu.toldi.infinityforlemmy.user;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import eu.toldi.infinityforlemmy.utils.JSONUtils;
+import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 public final class ParseUserData {
 
@@ -12,7 +17,16 @@ public final class ParseUserData {
 
     /** Reads the answer of GET /user. */
     public static UserData readUser(String body) throws JSONException {
-        return readPerson(new JSONObject(body).getJSONObject("person_view"));
+        JSONObject answer = new JSONObject(body);
+        UserData user = readPerson(answer.getJSONObject("person_view"));
+        JSONArray moderated = answer.optJSONArray("moderates");
+        List<String> names = new ArrayList<>();
+        for (int i = 0; moderated != null && i < moderated.length(); i++) {
+            JSONObject community = moderated.getJSONObject(i).getJSONObject("community");
+            names.add(LemmyUtils.fullName(community.getString("name"), community.getString("actor_id")));
+        }
+        user.setModeratedCommunities(names);
+        return user;
     }
 
     /** Reads a person view, as in a profile or in the results of a search. */
@@ -29,6 +43,7 @@ public final class ParseUserData {
                 person.getInt("instance_id"), stats);
         user.setBanner(JSONUtils.text(person, "banner"));
         user.setBio(JSONUtils.text(person, "bio"));
+        user.setMatrixId(JSONUtils.text(person, "matrix_user_id"));
         return user;
     }
 }

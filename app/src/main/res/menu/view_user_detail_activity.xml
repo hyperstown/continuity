@@ -15,6 +15,18 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_matrix"
+        android:orderInCategory="6"
+        android:title="@string/action_matrix"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/moderated_communities"
+        android:orderInCategory="6"
+        android:title="@string/moderated_communities"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_block_user"
         android:orderInCategory="7"
         android:title="@string/action_block_user"

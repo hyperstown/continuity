@@ -6,6 +6,9 @@ import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
+import java.util.Collections;
+import java.util.List;
+
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 
 @Entity(tableName = "users")
@@ -54,7 +57,13 @@ public class UserData {
     @Ignore
     private UserStats stats;
 
-    // Only a fresh answer of the instance has these two.
+    // Only a fresh answer of the instance has the rest.
+    @Ignore
+    private String matrixId = "";
+
+    @Ignore
+    private List<String> moderatedCommunities = Collections.emptyList();
+
     @Ignore
     private String banner = "";
 
@@ -229,5 +238,23 @@ public class UserData {
 
     public void setBio(String bio) {
         this.bio = bio;
+    }
+
+    /** Where to write to them on Matrix, for example @user:example.org, or "". */
+    public String getMatrixId() {
+        return matrixId;
+    }
+
+    public void setMatrixId(String matrixId) {
+        this.matrixId = matrixId;
+    }
+
+    /** The full names of the communities that they moderate. */
+    public List<String> getModeratedCommunities() {
+        return moderatedCommunities;
+    }
+
+    public void setModeratedCommunities(List<String> fullNames) {
+        moderatedCommunities = fullNames;
     }
 }

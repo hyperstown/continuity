@@ -1,10 +1,8 @@
 package eu.toldi.infinityforlemmy.activities;
 
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.Drawable;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Menu;
@@ -13,13 +11,11 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.browser.customtabs.CustomTabsIntent;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
@@ -37,6 +33,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.ModeratedCommunitiesBottomSheetFragment;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewUserDetailBinding;
 import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
@@ -51,7 +48,6 @@ import eu.toldi.infinityforlemmy.user.UserVoteHistory;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import jp.wasabeef.glide.transformations.RoundedCornersTransformation;
-import okhttp3.HttpUrl;
 
 /** A person: their posts and comments, and what they say about themselves. */
 public class ViewUserDetailActivity extends HeaderFeedActivity {
@@ -210,6 +206,8 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         boolean isOwn = fullName.equalsIgnoreCase(mAccountName);
         menu.findItem(R.id.account_settings).setVisible(isOwn);
         menu.findItem(R.id.action_send_private_message).setVisible(!isOwn);
+        menu.findItem(R.id.action_matrix).setVisible(!isOwn && user != null && !user.getMatrixId().isEmpty());
+        menu.findItem(R.id.moderated_communities).setVisible(user != null && !user.getModeratedCommunities().isEmpty());
         menu.findItem(R.id.action_block_user).setVisible(!isOwn && user != null && !isBlocked);
         menu.findItem(R.id.action_unblock_user).setVisible(!isOwn && user != null && isBlocked);
         menu.findItem(R.id.view_instance).setVisible(user != null);
@@ -243,7 +241,11 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         } else if (itemId == R.id.action_share) {
             share("/u/" + fullName);
         } else if (itemId == R.id.open_original_profile) {
-            openOriginalProfile();
+            startActivity(LinkResolverActivity.browserIntent(this, user.getActorId()));
+        } else if (itemId == R.id.action_matrix) {
+            startActivity(LinkResolverActivity.browserIntent(this, "https://matrix.to/#/" + user.getMatrixId()));
+        } else if (itemId == R.id.moderated_communities) {
+            ModeratedCommunitiesBottomSheetFragment.show(this, user.getModeratedCommunities());
         } else if (itemId == R.id.view_instance) {
             startActivity(InstanceInfoActivity.intent(this, LemmyUtils.host(user.getActorId()), user.getInstanceId()));
         } else if (itemId == R.id.administer_user) {
@@ -253,18 +255,6 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
             return super.onOptionsItemSelected(item);
         }
         return true;
-    }
-
-    private void openOriginalProfile() {
-        HttpUrl address = HttpUrl.parse(user.getActorId());
-        if (address == null) {
-            return;
-        }
-        try {
-            new CustomTabsIntent.Builder().build().launchUrl(this, Uri.parse(address.toString()));
-        } catch (ActivityNotFoundException e) {
-            Toast.makeText(this, R.string.no_app, Toast.LENGTH_SHORT).show();
-        }
     }
 
     private void editUserTag() {

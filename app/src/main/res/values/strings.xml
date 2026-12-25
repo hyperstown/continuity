@@ -66,6 +66,8 @@
         <item quantity="other">%1$d crossposts</item>
     </plurals>
     <string name="action_set_wallpaper">Set as Wallpaper</string>
+    <string name="action_matrix">Send Secure Message on Matrix</string>
+    <string name="moderated_communities">Moderated Communities</string>
     <string name="action_send_private_message">Send Private Message</string>
     <string name="action_block_user">Block User</string>
     <string name="action_read_all_messages">Read All Messages</string>
