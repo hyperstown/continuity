@@ -29,7 +29,6 @@ import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.SortType
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback
-import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity
 import eu.toldi.infinityforlemmy.apis.LoadFailure
@@ -43,6 +42,7 @@ import eu.toldi.infinityforlemmy.comment.DiscussionLine
 import eu.toldi.infinityforlemmy.comment.row.CommentRow
 import eu.toldi.infinityforlemmy.comment.row.CommentRows
 import eu.toldi.infinityforlemmy.comment.row.DiscussionAdapter
+import eu.toldi.infinityforlemmy.customviews.SwipeAction
 import eu.toldi.infinityforlemmy.customviews.SwipeActions
 import eu.toldi.infinityforlemmy.databinding.FragmentPostPageBinding
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent
@@ -169,7 +169,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
         swipeActions = SwipeActions(list, settings, screen.customThemeWrapper, false, object : SwipeActions.Target {
             override fun canSwipe(holder: RecyclerView.ViewHolder) = holder is CommentRow
 
-            override fun run(holder: RecyclerView.ViewHolder, action: Int) = (holder as CommentRow).runSwipeAction(action)
+            override fun run(holder: RecyclerView.ViewHolder, action: SwipeAction) = (holder as CommentRow).runSwipeAction(action)
         })
         EventBus.getDefault().register(this)
         return views.root
@@ -295,8 +295,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
 
     /** Takes over what the user has changed in the settings. */
     private fun updateSettings() {
-        swipeActions.readSettings(settings)
-        swipeActions.setEnabled(settings.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false))
+        swipeActions.applySettings(true)
         val content = content ?: return
         if (readPostSettings() != content.posts.settings || readCommentSettings() != content.comments.settings) {
             val lists = listOf(views.postList, views.commentList)
@@ -480,12 +479,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     override fun sortTypeSelected(sortType: SortType) = model.sortBy(sortType.type)
 
     private fun writeComment() {
-        val post = model.post.value ?: return
-        if (post.isLocked && !postActions.canModerate(post)) {
-            Toast.makeText(screen, R.string.locked_post_comment_unavailable, Toast.LENGTH_SHORT).show()
-        } else {
-            startActivity(ComposeCommentActivity.comment(screen, post))
-        }
+        model.post.value?.let(postActions::comment)
     }
 
     // Taps
@@ -528,6 +522,8 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
         override fun openMenu(comment: Comment) = CommentMenuBottomSheetFragment.show(this@PostPageFragment, comment)
 
         override fun toggle(comment: Comment) = model.toggle(comment.id, content!!.comments.settings.foldCompletely)
+
+        override fun foldThread(comment: Comment) = model.foldThread(comment.id)
     }
 
     private inner class NoticeListener : DiscussionAdapter.Listener {

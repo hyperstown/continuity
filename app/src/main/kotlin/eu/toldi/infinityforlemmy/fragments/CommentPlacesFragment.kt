@@ -17,10 +17,10 @@ import eu.toldi.infinityforlemmy.comment.CommentSettings
 import eu.toldi.infinityforlemmy.comment.row.CommentPlacesAdapter
 import eu.toldi.infinityforlemmy.comment.row.CommentRow
 import eu.toldi.infinityforlemmy.comment.row.CommentRows
+import eu.toldi.infinityforlemmy.customviews.SwipeAction
 import eu.toldi.infinityforlemmy.customviews.SwipeActions
 import eu.toldi.infinityforlemmy.events.CommentChangedEvent
 import eu.toldi.infinityforlemmy.post.PostPageModel
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
 import javax.inject.Inject
@@ -59,9 +59,9 @@ abstract class CommentPlacesFragment<T : Any> : ListingFragment<T>(), CommentRow
         commentActions = CommentActions(activity)
         val view = super.onCreateView(inflater, container, savedInstanceState)
         swipeActions = SwipeActions(binding.recyclerViewListingFragment, settings, theme, false, object : SwipeActions.Target {
-            override fun canSwipe(row: RecyclerView.ViewHolder) = row is CommentRow
+            override fun canSwipe(holder: RecyclerView.ViewHolder) = holder is CommentRow
 
-            override fun run(row: RecyclerView.ViewHolder, action: Int) = (row as CommentRow).runSwipeAction(action)
+            override fun run(holder: RecyclerView.ViewHolder, action: SwipeAction) = (holder as CommentRow).runSwipeAction(action)
         })
         EventBus.getDefault().register(this)
         return view
@@ -69,8 +69,7 @@ abstract class CommentPlacesFragment<T : Any> : ListingFragment<T>(), CommentRow
 
     override fun onStart() {
         super.onStart()
-        swipeActions.readSettings(settings)
-        swipeActions.setEnabled(settings.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false))
+        swipeActions.applySettings(true)
         if (readSettings() != comments.rows.settings) {
             rebuildRows()
         }

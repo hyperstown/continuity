@@ -53,6 +53,9 @@ class CommentRows(
 
         /** Folds the comment, or unfolds it. */
         fun toggle(comment: Comment)
+
+        /** Folds the whole thread that the comment is in. */
+        fun foldThread(comment: Comment) = Unit
     }
 
     private val theme = activity.customThemeWrapper

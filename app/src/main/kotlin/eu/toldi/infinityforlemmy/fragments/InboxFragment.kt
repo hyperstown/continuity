@@ -95,6 +95,9 @@ class InboxFragment : CommentPlacesFragment<InboxItem>(), MessageRows.Listener, 
         super.open(comment)
     }
 
+    /** There is nothing to fold, so this is the other thing that puts a comment aside. */
+    override fun toggle(comment: Comment) = setRead(comment, isUnread(comment))
+
     override fun isUnread(comment: Comment) = adapter.findNotices(comment.id).any { !it.isRead }
 
     override fun setRead(comment: Comment, isRead: Boolean) {

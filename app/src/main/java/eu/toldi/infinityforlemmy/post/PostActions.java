@@ -24,6 +24,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.activities.ComposeCommentActivity;
 import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
 import eu.toldi.infinityforlemmy.activities.ModerationActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
@@ -319,6 +320,14 @@ public final class PostActions {
 
     public void copyText(Post post) {
         CopyTextBottomSheetFragment.show(activity, post.getSelfText());
+    }
+
+    public void comment(Post post) {
+        if (post.isLocked() && !canModerate(post)) {
+            Toast.makeText(activity, R.string.locked_post_comment_unavailable, Toast.LENGTH_SHORT).show();
+        } else {
+            activity.startActivity(ComposeCommentActivity.comment(activity, post));
+        }
     }
 
     public void crosspost(Post post) {

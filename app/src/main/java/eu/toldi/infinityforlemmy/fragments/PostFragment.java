@@ -56,6 +56,7 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragmen
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.LazyMode;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
+import eu.toldi.infinityforlemmy.customviews.SwipeAction;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
 import eu.toldi.infinityforlemmy.databinding.FragmentPostBinding;
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent;
@@ -237,18 +238,13 @@ public class PostFragment extends Fragment
         list.setAdapter(listAdapter);
         swipeActions = new SwipeActions(list, settings, theme, true, new SwipeActions.Target() {
             @Override
-            public boolean canSwipe(RecyclerView.ViewHolder holder) {
+            public boolean canSwipe(@NonNull RecyclerView.ViewHolder holder) {
                 return holder instanceof PostRow && ((PostRow) holder).canSwipe();
             }
 
             @Override
-            public void run(RecyclerView.ViewHolder holder, int action) {
-                Post post = ((PostRow) holder).getPost();
-                if (action == SharedPreferencesUtils.SWIPE_ACITON_HIDE) {
-                    actions.setHidden(post, !post.isHidden());
-                } else {
-                    actions.vote(post, action == SharedPreferencesUtils.SWIPE_ACITON_UPVOTE ? 1 : -1);
-                }
+            public void run(@NonNull RecyclerView.ViewHolder holder, @NonNull SwipeAction action) {
+                ((PostRow) holder).runSwipeAction(action);
             }
         });
         binding.swipeRefreshLayoutPostFragment.setOnRefreshListener(this::refresh);
@@ -353,8 +349,7 @@ public class PostFragment extends Fragment
             rows.setSettings(newSettings);
             makeRowsAgain();
         }
-        swipeActions.readSettings(settings);
-        swipeActions.setEnabled(columns == 1 && settings.getBoolean(SharedPreferencesUtils.ENABLE_SWIPE_ACTION, false));
+        swipeActions.applySettings(columns == 1);
     }
 
     private void makeRowsAgain() {

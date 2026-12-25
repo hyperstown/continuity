@@ -18,10 +18,10 @@ import eu.toldi.infinityforlemmy.comment.Comment
 import eu.toldi.infinityforlemmy.comment.DiscussionLine
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Fold
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Mark
+import eu.toldi.infinityforlemmy.customviews.SwipeAction
 import eu.toldi.infinityforlemmy.customviews.VoteButtons
 import eu.toldi.infinityforlemmy.databinding.ItemCommentBinding
 import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
-import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
 
 /** A comment in a discussion, or in a list of comments from several of them. */
@@ -203,12 +203,17 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
         showButtons(comment)
     }
 
-    /** @param action one of the actions for swiping in [SharedPreferencesUtils] */
-    fun runSwipeAction(action: Int) {
+    fun runSwipeAction(action: SwipeAction) {
+        val comment = comment ?: return
         when (action) {
-            SharedPreferencesUtils.SWIPE_ACITON_UPVOTE -> vote(1)
-            SharedPreferencesUtils.SWIPE_ACITON_DOWNVOTE -> if (!settings.hideDownvotes) vote(-1)
-            SharedPreferencesUtils.SWIPE_ACITON_HIDE -> if (isInDiscussion) comment?.let(::toggle)
+            SwipeAction.UPVOTE -> vote(1)
+            SwipeAction.DOWNVOTE -> if (!settings.hideDownvotes) vote(-1)
+            SwipeAction.REPLY -> if (!comment.isGone) rows.actions.reply(comment)
+            SwipeAction.SAVE -> rows.actions.setSaved(comment, !comment.isSaved)
+            SwipeAction.SHARE -> rows.actions.share(comment)
+            SwipeAction.HIDE -> if (isInDiscussion) toggle(comment) else rows.listener.toggle(comment)
+            SwipeAction.FOLD_THREAD -> rows.listener.foldThread(comment)
+            SwipeAction.NONE -> Unit
         }
     }
 }

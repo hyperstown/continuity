@@ -10,6 +10,7 @@ import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.google.android.material.card.MaterialCardView
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.customviews.SwipeAction
 import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
 import eu.toldi.infinityforlemmy.post.Post
 
@@ -118,6 +119,20 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
         if (isGallery) {
             title.visibility = if (media == null) View.VISIBLE else View.GONE
             itemView.contentDescription = if (media == null) null else title.text
+        }
+    }
+
+    fun runSwipeAction(action: SwipeAction) {
+        val post = post ?: return
+        val actions = rows.actions
+        when (action) {
+            SwipeAction.UPVOTE -> actions.vote(post, 1)
+            SwipeAction.DOWNVOTE -> if (actions.canDownvote()) actions.vote(post, -1)
+            SwipeAction.REPLY -> actions.comment(post)
+            SwipeAction.SAVE -> actions.setSaved(post, !post.isSaved)
+            SwipeAction.SHARE -> actions.share(post)
+            SwipeAction.HIDE -> actions.setHidden(post, !post.isHidden)
+            SwipeAction.FOLD_THREAD, SwipeAction.NONE -> Unit
         }
     }
 

@@ -445,6 +445,8 @@
     <string name="settings_only_disable_preview_in_video_and_gif_posts_title">Only Disable Preview in Video and Gif Posts</string>
     <string name="settings_swipe_action_swipe_left_title">Swipe Left</string>
     <string name="settings_swipe_action_swipe_right_title">Swipe Right</string>
+    <string name="settings_swipe_action_far_left_title">Swipe Further Left</string>
+    <string name="settings_swipe_action_far_right_title">Swipe Further Right</string>
     <string name="settings_swipe_action_info_summary">Not applicable to post feed with more than 1 column or post detail.</string>
     <string name="settings_language_title">Language</string>
     <string name="settings_enable_search_history_title">Enable Search History</string>
@@ -1329,7 +1331,8 @@
     <string name="application_deny">Deny</string>
     <string name="settings_highlight_new_comments">Highlight new comments</string>
     <string name="settings_highlight_new_comments_summary">Tint comments posted since you last opened the post</string>
-    <string name="swipe_action_hide">Hide post / collapse comment</string>
+    <string name="swipe_action_fold">Collapse, or mark as read in the inbox</string>
+    <string name="swipe_action_none">Nothing</string>
     <string name="admin_administer_user">Administer user</string>
     <string name="admin_ban_person">Ban from instance</string>
     <string name="admin_unban_person">Unban from instance</string>
