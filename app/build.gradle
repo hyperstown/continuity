@@ -2,18 +2,6 @@ plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
 }
-def getCommitVersionCode = { ->
-    try {
-        def stdout = new ByteArrayOutputStream()
-        exec {
-            commandLine 'git', 'rev-list', 'HEAD', '--count'
-            standardOutput = stdout
-        }
-        return Integer.valueOf(stdout.toString().trim())
-    } catch (ignored) {
-        return null
-    }
-}
 
 android {
     compileSdk 35
@@ -23,7 +11,6 @@ android {
         targetSdk 35
         versionCode 12
         versionName "0.2.0-alpha5"
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments = [eventBusIndex: 'eu.toldi.infinityforlemmy.EventBusIndex']
@@ -37,39 +24,10 @@ android {
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
-
-        minifiedRelease {
-            initWith buildTypes.release
-            zipAlignEnabled true
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
         debug {
             applicationIdSuffix '.debug'
             versionNameSuffix ' (DEBUG)'
         }
-
-        nightly {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            applicationIdSuffix '.nightly'
-            versionNameSuffix ' (NIGHTLY)'
-        }
-        applicationVariants.all { variant ->
-            variant.resValue "string", "applicationId", variant.applicationId
-
-
-            if (variant.buildType.name == 'nightly') {
-                variant.outputs.all {
-                    setVersionCodeOverride(getCommitVersionCode())
-
-                    setVersionNameOverride(variant.versionName)
-                    outputFileName = "${applicationId}.apk"
-                }
-            }
-        }
-
     }
 
     sourceSets {
@@ -95,10 +53,6 @@ android {
     buildFeatures {
         viewBinding true
         buildConfig true
-    }
-
-    packagingOptions {
-        doNotStrip '**/*.so'
     }
 
     // Kotlin jvm target
@@ -141,7 +95,7 @@ dependencies {
     implementation 'androidx.biometric:biometric:1.2.0-alpha05'
     implementation 'androidx.browser:browser:1.4.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
-    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.documentfile:documentfile:1.0.0'
 
     def lifecycleVersion = "2.5.1"
     implementation "androidx.lifecycle:lifecycle-common-java8:$lifecycleVersion"
@@ -158,6 +112,7 @@ dependencies {
     def roomVersion = "2.6.1"
     implementation "androidx.room:room-runtime:$roomVersion"
     annotationProcessor "androidx.room:room-compiler:$roomVersion"
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.0.0'
     implementation 'androidx.viewpager2:viewpager2:1.1.0-beta01'
     // Lets the in-app browser follow the proxy setting
     implementation 'androidx.webkit:webkit:1.14.0'
@@ -246,10 +201,6 @@ dependencies {
 
     implementation 'androidx.core:core-splashscreen:1.0.1'
 
-
-/**** Builds and flavors ****/
-    // debugImplementation because LeakCanary should only run in debug builds.
-    //debugImplementation 'com.squareup.leakcanary:leakcanary-android:x.y'
 }
 
 // NB: Android Studio can't find the imports; this does not affect the
