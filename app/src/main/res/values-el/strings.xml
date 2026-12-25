@@ -589,7 +589,6 @@
     <string name="settings_sort_type_title">"Τύπος Ταξινόμησης"</string>
     <string name="settings_save_sort_type_title">"Αποθήκευση Τύπου Ταξινόμησης"</string>
     <string name="settings_user_default_sort_type_title">"Προεπιλεγμένος Τύπος Ταξινόμησης Χρήστη"</string>
-    <string name="settings_user_default_sort_time_title">Προεπιλεγμένη Χρονική Ταξινόμηση Χρήστη</string>
     <string name="open_link">"Άνοιγμα Συνδέσμου"</string>
     <string name="theme_item_read_post_title_color">"Χρώμα Τίτλου Αναγνωσμένης Ανάρτησης"</string>
     <string name="theme_item_read_post_title_color_detail">"Εφαρμόστηκε σε: Τίτλος Αναγνωσμένης Ανάρτησης"</string>
@@ -882,7 +881,6 @@
     <string name="settings_more_tabs_show_subscribed_communities_title">Εμφάνιση Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_community_default_sort_type_title">Προεπιλεγμένος Τύπος Ταξινόμησης Κοινότητας</string>
     <string name="post_layout_card_3">Διάταξη Καρτών 3</string>
-    <string name="settings_community_default_sort_time_title">Προεπιλεγμένη Χρονική Ταξινόμηση Κοινότητας</string>
     <string name="sort_new_comments">Νέα Σχόλια</string>
     <string name="settings_collapse_favorite_communities_section_title">Σύμπτυξη Τμήματος Αγαπημένων Κοινοτήτων</string>
     <string name="theme_item_community_color_detail">Εφαρμόστηκε σε: Όνομα κοινότητας</string>

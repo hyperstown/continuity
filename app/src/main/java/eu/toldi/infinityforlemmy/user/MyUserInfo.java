@@ -28,6 +28,7 @@ public class MyUserInfo {
     private final String name;
     private final String qualifiedName;
     private final boolean admin;
+    private final String defaultSortType;
 
     private MyUserInfo(JSONObject user) throws JSONException {
         this.user = user;
@@ -38,6 +39,7 @@ public class MyUserInfo {
         // Lemmy 0.19 reports the role on the local user; older versions put it on the person.
         JSONObject localUser = view.optJSONObject("local_user");
         admin = localUser != null && localUser.optBoolean("admin") || person.optBoolean("admin");
+        defaultSortType = localUser == null ? null : JSONUtils.text(localUser, "default_sort_type", null);
     }
 
     @Nullable
@@ -48,6 +50,12 @@ public class MyUserInfo {
     /** Whether the signed-in user administers their instance. */
     public boolean isAdmin() {
         return admin;
+    }
+
+    /** The order that the account has chosen for lists of posts, as Lemmy names it, or null. */
+    @Nullable
+    public String getDefaultSortType() {
+        return defaultSortType;
     }
 
     public String getQualifiedName() {

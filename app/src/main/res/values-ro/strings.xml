@@ -634,9 +634,7 @@
     <string name="settings_sort_type_title">Tip de Sortare</string>
     <string name="settings_save_sort_type_title">Salvează Tipul de Sortare</string>
     <string name="settings_community_default_sort_type_title">Tip de sortare implicit pentru comunități</string>
-    <string name="settings_community_default_sort_time_title">Timp de sortare implicit pentru comunități</string>
     <string name="settings_user_default_sort_type_title">Tip de Sortare Implicit pentru Utilizator</string>
-    <string name="settings_user_default_sort_time_title">Timp de Sortare Implicit pentru utilizator</string>
     <string name="open_link">Deschide Link</string>
     <string name="theme_item_read_post_title_color">Culoarea Titlului Postărilor Citite</string>
     <string name="theme_item_read_post_title_color_detail">Aplicat pe: Titlul Postărilor Citite</string>

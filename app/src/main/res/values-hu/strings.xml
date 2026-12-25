@@ -621,9 +621,7 @@
     <string name="settings_sort_type_title">Rendezési típus</string>
     <string name="settings_save_sort_type_title">Rendezési típus mentése</string>
     <string name="settings_community_default_sort_type_title">Közösség alapértelmezett rendezésí típus</string>
-    <string name="settings_community_default_sort_time_title">Közösség alapértelmezett rendezésí idő</string>
     <string name="settings_user_default_sort_type_title">Felhasználó alapértelmezett rendezésí típus</string>
-    <string name="settings_user_default_sort_time_title">Felhasználó alapértelmezett rendezésí idő</string>
     <string name="open_link">Link megnyitása</string>
     <string name="theme_item_read_post_title_color">Olvasott poszt cím színe</string>
     <string name="theme_item_read_post_title_color_detail">Beállítva: Olvasott poszt címére</string>

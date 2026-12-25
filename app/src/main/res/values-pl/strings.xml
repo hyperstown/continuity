@@ -622,9 +622,7 @@
     <string name="settings_sort_type_title">Typ Sortu</string>
     <string name="settings_save_sort_type_title">Zapisz typ sortowania</string>
     <string name="settings_community_default_sort_type_title">Domyślny typ sortowania społeczności</string>
-    <string name="settings_community_default_sort_time_title">Domyślny czas sortowania społeczności</string>
     <string name="settings_user_default_sort_type_title">Domyślny typ sortowania użytkowników</string>
-    <string name="settings_user_default_sort_time_title">Domyślny typ sortowania czasu użytkowników</string>
     <string name="open_link">Otwórz link</string>
     <string name="theme_item_read_post_title_color">Kolor tytułu przeczytanego postu</string>
     <string name="theme_item_read_post_title_color_detail">Używane do: tytuł przeczytanego postu</string>

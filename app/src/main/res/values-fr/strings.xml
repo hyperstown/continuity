@@ -805,9 +805,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="app_lock_timeout_24_hours">24 heures</string>
     <string name="block_user">Bloquer le compte</string>
     <string name="settings_backup_settings_summary">Le mot de passe du fichier de secours est \"123321\".</string>
-    <string name="settings_user_default_sort_time_title">Durée de tri des comptes par défaut</string>
     <string name="app_lock_timeout_30_mins">30 minutes</string>
-    <string name="settings_community_default_sort_time_title">Temps par défaut de tri de la communauté</string>
     <string name="title_excludes_strings_hint">Titre : exclut des mots-clés (mot1, mot2)</string>
     <string name="theme_item_upvote_ratio_icon_tint_detail">Appliqué à : icône de ratio des votes</string>
     <string name="display_name_text">Nom d\'affichage</string>

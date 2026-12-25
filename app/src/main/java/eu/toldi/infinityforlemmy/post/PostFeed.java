@@ -29,6 +29,9 @@ public final class PostFeed implements Parcelable {
     public static final String HIDDEN = "hidden";
     public static final String SAVED = "saved";
 
+    /** In the settings for default orders: the one that the account has chosen on its instance. */
+    private static final String SORT_OF_ACCOUNT = "account";
+
     @NonNull
     public final Kind kind;
     /**
@@ -104,26 +107,25 @@ public final class PostFeed implements Parcelable {
             case SEARCH:
                 return SharedPreferencesUtils.SORT_TYPE_SEARCH_POST;
             default:
-                return SUBSCRIBED.equals(name) ? SharedPreferencesUtils.SORT_TYPE_BEST_POST
-                        : SharedPreferencesUtils.SORT_TYPE_BEST_POST + "_" + name;
+                return SharedPreferencesUtils.SORT_TYPE_BEST_POST + "_" + name;
         }
     }
 
-    /** The order chosen for this feed, or the default for feeds of its kind. */
+    /**
+     * The order chosen for this feed, or the default for feeds of its kind.
+     *
+     * @param ofAccount what the account has chosen on its instance, or null if that is not known
+     */
     @NonNull
-    public SortType readSortType(SharedPreferences sortTypes, SharedPreferences settings) {
+    public SortType readSortType(SharedPreferences sortTypes, SharedPreferences settings, @Nullable String ofAccount) {
         if (!isSortable()) {
             return new SortType(SortType.Type.NEW);
         }
         SortType.Type otherwise;
         switch (kind) {
             case COMMUNITY:
-                otherwise = defaultSort(settings, SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TYPE,
-                        SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TIME, SortType.Type.HOT);
-                break;
             case PERSON:
-                otherwise = defaultSort(settings, SharedPreferencesUtils.USER_DEFAULT_SORT_TYPE,
-                        SharedPreferencesUtils.USER_DEFAULT_SORT_TIME, SortType.Type.NEW);
+                otherwise = readDefaultSort(kind, settings);
                 break;
             case GROUP:
                 otherwise = SortType.Type.HOT;
@@ -133,13 +135,30 @@ public final class PostFeed implements Parcelable {
                 break;
             default:
                 // All home feeds shared one order in older versions.
-                otherwise = SortType.Type.read(sortTypes.getString(SharedPreferencesUtils.SORT_TYPE_BEST_POST, null), SortType.Type.ACTIVE);
+                otherwise = SortType.Type.read(sortTypes.getString(SharedPreferencesUtils.SORT_TYPE_BEST_POST, null), null);
+        }
+        if (otherwise == null) {
+            otherwise = SortType.Type.read(ofAccount, SortType.Type.ACTIVE);
         }
         return new SortType(withPeriod(SortType.Type.read(sortTypes.getString(sortKey(), null), otherwise), null));
     }
 
-    private static SortType.Type defaultSort(SharedPreferences settings, String typeKey, String periodKey, SortType.Type otherwise) {
-        return withPeriod(SortType.Type.read(settings.getString(typeKey, null), otherwise), settings.getString(periodKey, null));
+    /** The order for communities or people that the user has not sorted yet; null for the one that the account has chosen. */
+    @Nullable
+    public static SortType.Type readDefaultSort(Kind kind, SharedPreferences settings) {
+        boolean isPerson = kind == Kind.PERSON;
+        String stored = settings.getString(isPerson ? SharedPreferencesUtils.USER_DEFAULT_SORT_TYPE : SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TYPE, null);
+        if (SORT_OF_ACCOUNT.equals(stored)) {
+            return null;
+        }
+        // Older versions stored the period of "top" on its own.
+        String period = settings.getString(isPerson ? SharedPreferencesUtils.USER_DEFAULT_SORT_TIME : SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TIME, null);
+        return withPeriod(SortType.Type.read(stored, isPerson ? SortType.Type.NEW : SortType.Type.HOT), period);
+    }
+
+    public static void saveDefaultSort(Kind kind, SharedPreferences settings, @Nullable SortType.Type type) {
+        settings.edit().putString(kind == Kind.PERSON ? SharedPreferencesUtils.USER_DEFAULT_SORT_TYPE : SharedPreferencesUtils.SUBREDDIT_DEFAULT_SORT_TYPE,
+                type == null ? SORT_OF_ACCOUNT : type.value).apply();
     }
 
     /** Lemmy only knows "top" together with a period. */

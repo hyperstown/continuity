@@ -615,9 +615,7 @@
     <string name="settings_sort_type_title">Typ řazení</string>
     <string name="settings_save_sort_type_title">Uložit typ řazení</string>
     <string name="settings_community_default_sort_type_title">Výchozí typ řazení komunit</string>
-    <string name="settings_community_default_sort_time_title">Výchozí čas řazení komunit</string>
     <string name="settings_user_default_sort_type_title">Výchozí typ řazení uživatelů</string>
-    <string name="settings_user_default_sort_time_title">Výchozí čas řazení uživatelů</string>
     <string name="open_link">Otevřít odkaz</string>
     <string name="theme_item_read_post_title_color">Barva názvu přečteného příspěvku</string>
     <string name="theme_item_read_post_title_color_detail">Použito na: název přečteného příspěvku</string>

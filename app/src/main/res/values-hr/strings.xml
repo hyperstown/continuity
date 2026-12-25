@@ -643,10 +643,8 @@
     <string name="settings_sort_type_title">Vrsta sortiranja</string>
     <string name="settings_save_sort_type_title">Spremi vrstu sortiranja</string>
     <string name="settings_community_default_sort_type_title">Zadana vrsta sortiranja zajednica</string>
-    <string name="settings_community_default_sort_time_title">Zadano vrijeme sortiranja zajednica</string>
     <!-- Fuzzy -->
     <string name="settings_user_default_sort_type_title">Zadana tip sortiranja korisnika</string>
-    <string name="settings_user_default_sort_time_title">Zadano vrijeme sortiranja korisnika</string>
     <string name="open_link">Otvori link</string>
     <string name="theme_item_read_post_title_color">Boja naslova pročitane objave</string>
     <string name="theme_item_read_post_title_color_detail">Primijenjeno na: Naslov pročitane objave</string>

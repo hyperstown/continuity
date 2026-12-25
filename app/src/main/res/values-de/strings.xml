@@ -653,9 +653,7 @@
     <string name="settings_sort_type_title">Art der Sortierung</string>
     <string name="settings_save_sort_type_title">Art der Sortierung speichern</string>
     <string name="settings_community_default_sort_type_title">Standard Art der Sortierung für Communities</string>
-    <string name="settings_community_default_sort_time_title">Standard Sortierzeit für Communities</string>
     <string name="settings_user_default_sort_type_title">Standard Art der Sortierung für Benutzer</string>
-    <string name="settings_user_default_sort_time_title">Standard Sortierzeit für Benutzer</string>
     <string name="open_link">Link öffnen</string>
     <string name="theme_item_read_post_title_color">Titelfarbe für gelesene Beiträge</string>
     <string name="theme_item_read_post_title_color_detail">Wird angewendet auf: Titel von gelesenen Beiträgen</string>

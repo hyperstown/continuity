@@ -607,9 +607,7 @@
     <string name="settings_sort_type_title">Tipo di ordinamento</string>
     <string name="settings_save_sort_type_title">Salva tipo di ordinamento</string>
     <string name="settings_community_default_sort_type_title">Tipo di ordinamento predefinito delle comunità</string>
-    <string name="settings_community_default_sort_time_title">Tempo di ordinamento predefinito delle comunità</string>
     <string name="settings_user_default_sort_type_title">Tipo di ordinamento predefinito Utente</string>
-    <string name="settings_user_default_sort_time_title">Tempo di ordinamento predefinito Utente</string>
     <string name="open_link">Apri il collegamento</string>
     <string name="theme_item_read_post_title_color">Colore titolo dei post letti</string>
     <string name="theme_item_read_post_title_color_detail">Applicato a: Titolo dei post letti</string>

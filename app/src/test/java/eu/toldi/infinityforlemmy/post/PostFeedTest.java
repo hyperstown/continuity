@@ -15,15 +15,18 @@ public class PostFeedTest {
     private final FakePreferences settings = new FakePreferences();
 
     private SortType.Type sortType(PostFeed feed) {
-        return feed.readSortType(sortTypes, settings).getType();
+        return feed.readSortType(sortTypes, settings, null).getType();
     }
 
     @Test
     public void everyFeedKeepsItsOwnOrder() {
+        PostFeed subscribed = PostFeed.home(PostFeed.SUBSCRIBED);
         PostFeed all = PostFeed.home(PostFeed.ALL);
         PostFeed tea = PostFeed.community("tea@home.test");
+        subscribed.saveSortType(sortTypes, new SortType(SortType.Type.NEW));
         all.saveSortType(sortTypes, new SortType(SortType.Type.TOP_WEEK));
         tea.saveSortType(sortTypes, new SortType(SortType.Type.OLD));
+        assertEquals(SortType.Type.NEW, sortType(subscribed));
         assertEquals(SortType.Type.TOP_WEEK, sortType(all));
         assertEquals(SortType.Type.OLD, sortType(tea));
         assertEquals(SortType.Type.ACTIVE, sortType(PostFeed.home(PostFeed.LOCAL)));
@@ -37,6 +40,21 @@ public class PostFeedTest {
                 .putString(SharedPreferencesUtils.USER_DEFAULT_SORT_TYPE, "Hot");
         assertEquals(SortType.Type.TOP_MONTH, sortType(PostFeed.community("tea@home.test")));
         assertEquals(SortType.Type.HOT, sortType(PostFeed.person("alice@home.test", PostFeed.SUBMITTED)));
+    }
+
+    @Test
+    public void theAccountHasChosenAnOrderOnItsInstance() {
+        PostFeed local = PostFeed.home(PostFeed.LOCAL);
+        PostFeed tea = PostFeed.community("tea@home.test");
+        assertEquals(SortType.Type.SCALED, local.readSortType(sortTypes, settings, "Scaled").getType());
+        assertEquals("The app has an order for communities", SortType.Type.HOT, tea.readSortType(sortTypes, settings, "Scaled").getType());
+        PostFeed.saveDefaultSort(PostFeed.Kind.COMMUNITY, settings, null);
+        assertEquals(SortType.Type.SCALED, tea.readSortType(sortTypes, settings, "Scaled").getType());
+        assertEquals("Lemmy's own default", SortType.Type.ACTIVE, tea.readSortType(sortTypes, settings, null).getType());
+        PostFeed.saveDefaultSort(PostFeed.Kind.COMMUNITY, settings, SortType.Type.TOP_DAY);
+        assertEquals(SortType.Type.TOP_DAY, tea.readSortType(sortTypes, settings, "Scaled").getType());
+        local.saveSortType(sortTypes, new SortType(SortType.Type.OLD));
+        assertEquals("What the user picked here counts", SortType.Type.OLD, local.readSortType(sortTypes, settings, "Scaled").getType());
     }
 
     /** Older versions had one order for all home feeds, and kept the period of "Top" elsewhere. */

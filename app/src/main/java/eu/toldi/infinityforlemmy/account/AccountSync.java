@@ -57,6 +57,7 @@ public class AccountSync {
 
     private static final long FRESH_FOR_MILLIS = 15 * 60 * 1000;
     private static final String SYNC_TIME = "account_sync_time:";
+    private static final String SORT_TYPE = "account_sort_type:";
     /** How Lemmy explains that a token does not work, or that its owner may not sign in. */
     private static final Set<String> TOKEN_REJECTED = new HashSet<>(Arrays.asList("not_logged_in", "incorrect_login",
             "couldnt_find_local_user", "couldnt_find_person", "site_ban", "deleted"));
@@ -83,6 +84,12 @@ public class AccountSync {
     public boolean isDue(@Nullable String accountName) {
         long age = System.currentTimeMillis() - internal.getLong(SYNC_TIME + accountName, 0);
         return accountName != null && (age < 0 || age > FRESH_FOR_MILLIS);
+    }
+
+    /** The order that the account has chosen on its instance, as Lemmy names it, or null if that is not known. */
+    @Nullable
+    public String getDefaultSortType(@Nullable String accountName) {
+        return internal.getString(SORT_TYPE + accountName, null);
     }
 
     /** A sync that a screen shows. It starts at once if one is due, and again whenever the user refreshes the screen. */
@@ -214,7 +221,7 @@ public class AccountSync {
             database.blockDao().deleteAll(name);
             database.blockDao().insertAll(user.getBlocks(name));
         });
-        internal.edit().putLong(SYNC_TIME + name, System.currentTimeMillis()).apply();
+        internal.edit().putLong(SYNC_TIME + name, System.currentTimeMillis()).putString(SORT_TYPE + name, user.getDefaultSortType()).apply();
     }
 
     /** Writes only what differs, because every change rebuilds the navigation drawer and the tabs of the home screen. */

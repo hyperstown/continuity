@@ -455,9 +455,8 @@
     <string name="remember_community_comment_sort">Remember comment sorting for each community</string>
     <string name="settings_save_sort_type_title">Save Sort Type</string>
     <string name="settings_community_default_sort_type_title">Community Default Sort Type</string>
-    <string name="settings_community_default_sort_time_title">Community Default Sort Time</string>
+    <string name="sort_type_of_account">As in the settings of the account</string>
     <string name="settings_user_default_sort_type_title">User Default Sort Type</string>
-    <string name="settings_user_default_sort_time_title">User Default Sort Time</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Click to Show Media in Gallery Layout</string>
     <string name="settings_hide_post_type">Hide Post Type</string>
     <string name="settings_hide_the_number_of_votes">Hide the Number of Votes</string>

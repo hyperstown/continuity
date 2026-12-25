@@ -617,9 +617,7 @@
     <string name="settings_sort_type_title">Loại sắp xếp</string>
     <string name="settings_save_sort_type_title">Lưu loại sắp xếp</string>
     <string name="settings_community_default_sort_type_title">Loại sắp xếp cộng đồng mặc định</string>
-    <string name="settings_community_default_sort_time_title">Thời gian sắp xếp cộng đồng mặc định</string>
     <string name="settings_user_default_sort_type_title">Loại sắp xếp người dùng mặc định</string>
-    <string name="settings_user_default_sort_time_title">Thời gian sắp xếp người dùng mặc định</string>
     <string name="open_link">Mở liên kết</string>
     <string name="theme_item_read_post_title_color">Màu tiêu đề bài đăng đã đọc</string>
     <string name="theme_item_read_post_title_color_detail">Áp dụng cho: Tiêu đề bài đăng đã đọc</string>

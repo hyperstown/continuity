@@ -649,9 +649,7 @@
     <string name="settings_sort_type_title">排序类型</string>
     <string name="settings_save_sort_type_title">保存排序类型</string>
     <string name="settings_community_default_sort_type_title">版块默认排序类型</string>
-    <string name="settings_community_default_sort_time_title">版块默认排序时间</string>
     <string name="settings_user_default_sort_type_title">用户默认排序类型</string>
-    <string name="settings_user_default_sort_time_title">用户默认排序时间</string>
     <string name="open_link">打开链接</string>
     <string name="theme_item_read_post_title_color">已读帖子标题颜色</string>
     <string name="theme_item_read_post_title_color_detail">应用于：已读帖子的标题</string>

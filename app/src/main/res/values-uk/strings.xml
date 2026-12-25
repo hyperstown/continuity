@@ -613,9 +613,7 @@
     <string name="settings_sort_type_title">Тип сортування</string>
     <string name="settings_save_sort_type_title">Зберегти тип сортування</string>
     <string name="settings_community_default_sort_type_title">Типовий для спільноти тип сортування</string>
-    <string name="settings_community_default_sort_time_title">Типовий для спільноти час сортування</string>
     <string name="settings_user_default_sort_type_title">Користувацький типовий тип сортування</string>
-    <string name="settings_user_default_sort_time_title">Користувацький типовий час сортування</string>
     <string name="open_link">Відкрити посилання</string>
     <string name="theme_item_read_post_title_color">Колір заголовка прочитаного допису</string>
     <string name="theme_item_read_post_title_color_detail">Задіяно до: Заголовок прочитаного допису</string>

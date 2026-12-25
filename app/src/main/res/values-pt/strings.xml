@@ -606,9 +606,7 @@
     <string name="settings_sort_type_title">Tipo de Ordenação</string>
     <string name="settings_save_sort_type_title">Guardar Tipo de Ordenação</string>
     <string name="settings_community_default_sort_type_title">Ordenação Padrão das Comunidades</string>
-    <string name="settings_community_default_sort_time_title">Ordenação Temporal Padrão das Comunidades</string>
     <string name="settings_user_default_sort_type_title">Ordenação Padrão de Utilizador</string>
-    <string name="settings_user_default_sort_time_title">Ordenação Temporal Padrão do Utilizador</string>
     <string name="open_link">Abrir Ligação</string>
     <string name="theme_item_read_post_title_color">Cor do Título de Publicação Lida</string>
     <string name="theme_item_read_post_title_color_detail">Aplicado a: Título de publicação lida</string>

@@ -42,6 +42,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
 import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
+import eu.toldi.infinityforlemmy.account.AccountSync;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.FeedActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
@@ -115,6 +116,8 @@ public class PostFragment extends Fragment
     @Named("post_history")
     SharedPreferences history;
     @Inject
+    AccountSync accountSync;
+    @Inject
     FeedLoaders loaders;
     @Inject
     MediaLookup videos;
@@ -185,7 +188,7 @@ public class PostFragment extends Fragment
         accessToken = currentAccount.getString(SharedPreferencesUtils.ACCESS_TOKEN, null);
 
         feed = requireArguments().getParcelable(EXTRA_FEED);
-        SortType sortType = feed.readSortType(sortTypes, settings);
+        SortType sortType = feed.readSortType(sortTypes, settings, accountSync.getDefaultSortType(account));
         PostFilter filter = (PostFilter) requireArguments().getSerializable(EXTRA_FILTER);
         if (savedInstanceState == null) {
             id = new Random().nextLong();

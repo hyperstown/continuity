@@ -59,6 +59,7 @@ import eu.toldi.infinityforlemmy.navigation.HomeTab;
 import eu.toldi.infinityforlemmy.navigation.HomeTabSettings;
 import eu.toldi.infinityforlemmy.navigation.HomeViewModel;
 import eu.toldi.infinityforlemmy.navigation.NavigationDrawer;
+import eu.toldi.infinityforlemmy.post.PostFeed;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -96,6 +97,8 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     private long tabToRestore;
     /** Whether this screen was just opened, instead of started again by Android, for example after a rotation. */
     private boolean justOpened;
+    /** Whether the user has not seen this screen yet and it still waits for the communities. */
+    private boolean justCreated;
     private AlertDialog tokenExpiredDialog;
 
     private final ActivityResultLauncher<Intent> signIn = registerForActivityResult(
@@ -119,6 +122,7 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
         // This page starts again whenever the user has changed the account or the instance.
         mRetrofit.useCurrentAccount(mSharedPreferences, mCurrentAccountSharedPreferences);
         justOpened = savedInstanceState == null;
+        justCreated = justOpened;
         tabToRestore = justOpened ? 0 : savedInstanceState.getLong(OPEN_TAB_STATE);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
@@ -158,6 +162,10 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
         home.getCommunities().observe(this, communities -> {
             drawer.showCommunities(communities);
             showTabs();
+            if (justCreated && communities.isEmpty()) {
+                tabsAdapter.leaveEmptyFeed();
+            }
+            justCreated = false;
         });
     }
 
@@ -409,6 +417,19 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
             if (home.getGroups().getValue() != null && home.getCommunities().getValue() != null) {
                 // All tabs are there, so that one is gone.
                 tabToRestore = 0;
+            }
+        }
+
+        /** Goes on to the local posts if the first tab has nothing, because the user has not subscribed to any community. */
+        void leaveEmptyFeed() {
+            if (pages.getCurrentItem() != 0 || !tabs.get(0).getFeed().isHome(PostFeed.SUBSCRIBED)) {
+                return;
+            }
+            for (int i = 0; i < tabs.size(); i++) {
+                if (tabs.get(i).getFeed().isHome(PostFeed.LOCAL)) {
+                    pages.setCurrentItem(i, false);
+                    return;
+                }
             }
         }
 

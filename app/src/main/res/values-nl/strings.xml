@@ -626,7 +626,6 @@ not: "5 uren" -->
     <string name="settings_sort_type_title">Sorteertype</string>
     <string name="settings_save_sort_type_title">Sla sorteertype op</string>
     <string name="settings_community_default_sort_type_title">Standaard sorteertype voor Gemeenschap</string>
-    <string name="settings_community_default_sort_time_title">Standaard sorteertijd voor Gemeenschap</string>
     <string name="settings_user_default_sort_type_title">Gebruiker standaard sorteertype</string>
     <string name="open_link">Open Link</string>
     <string name="hide_read_posts">Verberg Gelezen Posts</string>
@@ -748,7 +747,6 @@ not: "5 uren" -->
     <string name="settings_save_nsfw_media_in_different_folder_title">Sla NSFW media op in een andere locatie</string>
     <string name="settings_backup_settings_summary">Het wachtwoord voor het backup-bestand is \"123321\".</string>
     <string name="apply_to">"Toepassen op"</string>
-    <string name="settings_user_default_sort_time_title">"Standaard sorteertijd gebruiken"</string>
     <string name="theme_item_read_post_content_color">"Kleur van gelezen reactie-inhoud"</string>
     <string name="theme_item_read_post_content_color_detail">"Van toepassing op: gelezen reactie-inhoud"</string>
     <string name="theme_item_read_post_title_color">"Kleur van gelezen reactietitel"</string>

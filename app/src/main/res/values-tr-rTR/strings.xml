@@ -632,9 +632,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_sort_type_title">Sıralama Türü</string>
     <string name="settings_save_sort_type_title">Sıralama Türünü Kaydet</string>
     <string name="settings_community_default_sort_type_title">Topluluk Varsayılan Sıralama Türü</string>
-    <string name="settings_community_default_sort_time_title">Topluluk Varsayılan Sıralama Zamanı</string>
     <string name="settings_user_default_sort_type_title">Kullanıcı Varsayılan Sıralama Türü</string>
-    <string name="settings_user_default_sort_time_title">Kullanıcı Varsayılan Sıralama Zamanı</string>
     <string name="open_link">Bağlantıyı Aç</string>
     <string name="theme_item_read_post_title_color">Görüntülenmiş Gönderi Başlığı</string>
     <string name="theme_item_read_post_title_color_detail">Uygulandığı yer: Görüntülenmiş Gönderi Başlığı</string>

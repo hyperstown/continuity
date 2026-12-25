@@ -361,64 +361,6 @@
         <item>vi</item>
     </string-array>
 
-    <string-array name="settings_subreddit_default_sort_type">
-        <item>Hot</item>
-        <item>New</item>
-        <item>Active</item>
-        <item>Top</item>
-        <item>Most Comments</item>
-        <item>New Comments</item>
-    </string-array>
-
-    <string-array name="settings_subreddit_default_sort_type_values">
-        <item>HOT</item>
-        <item>NEW</item>
-        <item>ACTIVE</item>
-        <item>TOP</item>
-        <item>MOSTCOMMENTS</item>
-        <item>NEWCOMMENTS</item>
-    </string-array>
-
-    <string-array name="settings_user_default_sort_type">
-        <item>New</item>
-        <item>Old</item>
-        <item>Top</item>
-    </string-array>
-
-    <string-array name="settings_user_default_sort_type_values">
-        <item>NEW</item>
-        <item>OLD</item>
-        <item>TOP</item>
-    </string-array>
-
-    <string-array name="settings_default_sort_time">
-        <item>Hour</item>
-        <item>6 Hours</item>
-        <item>12 Hours</item>
-        <item>Day</item>
-        <item>Week</item>
-        <item>Month</item>
-        <item>3 Months</item>
-        <item>6 Months</item>
-        <item>9 Months</item>
-        <item>Year</item>
-        <item>All Time</item>
-    </string-array>
-
-    <string-array name="settings_default_sort_time_values">
-        <item>hour</item>
-        <item>SixHour</item>
-        <item>TwelveHour</item>
-        <item>day</item>
-        <item>week</item>
-        <item>month</item>
-        <item>ThreeMonths</item>
-        <item>SixMonths</item>
-        <item>NineMonths</item>
-        <item>year</item>
-        <item>all</item>
-    </string-array>
-
     <string-array name="settings_default_search_result_tab">
         <item>@string/posts</item>
         <item>@string/communities</item>

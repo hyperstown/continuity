@@ -641,9 +641,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_sort_type_title">Orden de publicaciones</string>
     <string name="settings_save_sort_type_title">Guardar ordenación</string>
     <string name="settings_community_default_sort_type_title">Ordenación por defecto de comunidades</string>
-    <string name="settings_community_default_sort_time_title">Ordenación de tiempo por defecto de comunidades</string>
     <string name="settings_user_default_sort_type_title">Ordenación por defecto del usuario</string>
-    <string name="settings_user_default_sort_time_title">Orden de tiempo por defecto del usuario</string>
     <string name="open_link">Abrir enlace</string>
     <string name="theme_item_read_post_title_color">Color del título de posts leídos</string>
     <string name="theme_item_read_post_title_color_detail">Aplicado a: Título de publicación leída</string>
