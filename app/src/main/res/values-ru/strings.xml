@@ -45,7 +45,6 @@
     <string name="action_report">Пожаловаться</string>
     <string name="action_set_wallpaper">Установить как обои</string>
     <string name="action_send_private_message">Отправить личное сообщение</string>
-    <string name="parse_user_info_error">Произошла ошибка во время обработки информации о пользователе</string>
     <string name="no_system_webview_error">Ошибка открытия системного WebView</string>
     <string name="error_loading_image_tap_to_retry">Произошла ошибка при загрузке изображения. Нажмите, чтобы повторить попытку.</string>
     <string name="load_posts_error">Произошла ошибка при загрузке постов.
@@ -84,19 +83,12 @@
     <string name="subscribers_number_detail">%1$,d подписчиков</string>
     <string name="cannot_fetch_community_info">Невозможно получить информацию о сообществе</string>
     <string name="cannot_fetch_user_info">Невозможно получить информацию о пользователе</string>
-    <string name="cannot_fetch_sidebar">Невозможно получить боковую панель</string>
     <string name="subscribe">Подписаться</string>
     <string name="unsubscribe">Отписаться</string>
     <string name="subscribed">Вы подписаны</string>
     <string name="subscribe_failed">Не удалось подписаться</string>
     <string name="unsubscribed">Вы отписались</string>
     <string name="unsubscribe_failed">Не удалось отписаться</string>
-    <string name="follow">Следить</string>
-    <string name="unfollow">Не следить</string>
-    <string name="followed">Вы следите</string>
-    <string name="follow_failed">Невозможно начать следить</string>
-    <string name="unfollowed">Вы не следите</string>
-    <string name="unfollow_failed">Невозможно отписаться</string>
     <string name="content_description_banner_imageview">Изображение баннера сообщества</string>
     <string name="no_posts_no_lazy_mode">Нет доступных постов</string>
     <string name="lazy_mode_start">Ленивый режим начнётся через %1$.1fc</string>
@@ -120,7 +112,7 @@
     <string name="rules">Правила</string>
     <string name="communities">Сообщества</string>
     <string name="users">Пользователи</string>
-    <string name="multi_reddits">МультиСообщества</string>
+    <string name="multi_reddits">Мультисообщества</string>
     <string name="bottom_sheet_post_text">Текст</string>
     <string name="bottom_sheet_post_link">Ссылка</string>
     <string name="post_type_image">Изображение</string>
@@ -282,7 +274,6 @@
     <string name="settings_tab_post_type">Тип</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Здесь нет настроек для разработчика</string>
-    <string name="no_link_available">Не могу получить ссылку</string>
     <string name="discard">Удалить\?</string>
     <string name="yes">Да</string>
     <string name="no">Нет</string>
@@ -311,7 +302,6 @@
     <string name="elapsed_time_years_ago">%1$d лет</string>
     <string name="share_this_app">Попробуйте Continuity - отличный клиент для Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Ошибка при получении названия сообщества</string>
     <string name="share_post_link">Поделиться ссылкой на пост</string>
     <string name="share_image_link">Поделиться ссылкой на изображение</string>
     <string name="share_gif_link">Поделиться ссылкой на GIF</string>
@@ -505,7 +495,7 @@
     <string name="parse_theme_failed">Ошибка синтаксического анализа темы</string>
     <string name="duplicate_theme_name_dialog_title">Обнаружен дубликат темы</string>
     <string name="override">Переопределить</string>
-    <string name="delete_all_communities_success">Все сабреддиты успешно удалены</string>
+    <string name="delete_all_communities_success">Все сообщества успешно удалены</string>
     <string name="delete_all_users_success">Все пользователи успешно удалены</string>
     <string name="delete_all_sort_types_success">Все типы сортировки успешно удалены</string>
     <string name="delete_all_post_layouts_success">Все макеты постов успешно удалены</string>
@@ -541,8 +531,7 @@
     <string name="settings_tab_count">Количество вкладок</string>
     <string name="settings_show_tab_names">Показать заголовок вкладок</string>
     <string name="settings_more_tabs_summary">Больше вкладок</string>
-    <string name="settings_more_tabs_info_summary">Включение следующих параметров вызовет непредвиденное поведение:
-\nВкладки могут потерять всё содержимое после переключения на другие. Это то же самое, что и обновление страницы.</string>
+    <string name="settings_more_tabs_info_summary">Каждый из этих параметров добавляет после первых вкладок вкладки сообществ или мультисообществ. Если вкладок много, вкладка загружает свои посты заново, когда вы к ней возвращаетесь.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Показать избранные сообщества из подписок</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Показывать сообщества из подписок</string>
     <string name="settings_download_location_title">Папка для загрузок</string>
@@ -568,7 +557,7 @@
     <string name="settings_bottom_app_bar_option_4">Действие 4</string>
     <string name="settings_bottom_app_bar_fab">Плавающая кнопка действий</string>
     <string name="settings_data_saving_mode">Режим экономии трафика</string>
-    <string name="settings_data_saving_mode_info_summary">В режиме экономии трафика: Предпросмотр изображений – уменьшенное разрешение. Видео Lemmy – уменьшенное разрешение. Автовоспроизведение видео отключено.</string>
+    <string name="settings_data_saving_mode_info_summary">В режиме экономии трафика: Предпросмотр изображений – уменьшенное разрешение. Автовоспроизведение видео отключено.</string>
     <string name="settings_translation_title">Перевод</string>
     <string name="settings_credits_national_flags">Национальные флаги</string>
     <string name="settings_credits_national_flags_summary">Значок создан Freepik из www.flaticon.com</string>
@@ -589,7 +578,6 @@
     <string name="change_post_layout">Изменить макет поста</string>
     <string name="warning">Предупреждение</string>
     <string name="this_is_a_nsfw_community">Это NSFW-сообщество.</string>
-    <string name="this_user_has_nsfw_content">У пользователя есть NSFW-контент</string>
     <string name="dismiss">Отклонить</string>
     <string name="leave">Покинуть</string>
     <string name="go_to_community">Перейти к сообществу</string>
@@ -605,7 +593,6 @@
     <string name="settings_miscellaneous_title">Прочее</string>
     <string name="settings_credits_ufo_capturing_animation_title">Анимация захвата НЛО</string>
     <string name="settings_swipe_action_haptic_feedback_title">Тактильная отдача</string>
-    <string name="settings_hide_community_description_title">Скрыть описание сообществ</string>
     <string name="settings_disable_image_preview_title">Отключить предпросмотр изображения в режиме экономии трафика</string>
     <string name="settings_swipe_action_swipe_left_title">Жест влево</string>
     <string name="settings_swipe_action_swipe_right_title">Жест вправо</string>
@@ -650,8 +637,8 @@
     <string name="only_nsfw">Только NSFW</string>
     <string name="title_excludes_strings_hint">Заголовок: исключая ключевые слова (key1,key2)</string>
     <string name="title_excludes_regex_hint">Заголовок: исключая регулярное выражение</string>
-    <string name="exclude_communities_hint">Исключить сообщества (например: memes,AskLemmy)</string>
-    <string name="exclude_users_hint">Исключить пользователей (например: Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Исключить сообщества (например: memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Исключить пользователей (например: alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Название фильтра постов</string>
     <string name="post_filter_requires_a_name">Как называется этот фильтр постов\?</string>
     <string name="duplicate_post_filter_dialog_title">«%1$s» уже существует</string>
@@ -664,7 +651,6 @@
     <string name="user">Пользователь</string>
     <string name="read_all_messages_success">Все сообщения успешно прочтены</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s добавлен в мультисообщество %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Невозможно добавить %1$s в мультисообщество %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Открывать мультимедиа нажатием в режиме галереи</string>
     <string name="settings_hide_post_type">Скрыть тип поста</string>
     <string name="settings_hide_the_number_of_votes">Скрыть количество голосов</string>
@@ -737,7 +723,6 @@
 \n
 \nВсё ещё хотите включить его\?</string>
     <string name="reply">Ответ</string>
-    <string name="posting_gallery">Галерея постов</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Вид поста со ссылками по умолчанию</string>
     <string name="settings_category_material_you_title">Material You</string>
@@ -811,7 +796,6 @@
     <string name="app_lock_timeout_6_hours">6 часов</string>
     <string name="app_lock_timeout_12_hours">12 часов</string>
     <string name="app_lock_timeout_24_hours">24 часа</string>
-    <string name="action_contact_mods">Связь с модераторами</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Сохранять NSFW-материалы отдельно</string>
     <string name="settings_nsfw_download_location_title">Папка для NSFW</string>
     <!-- EditProfileService Notification -->
@@ -867,10 +851,8 @@
     <string name="username_cannot_be_empty">Поле логина не может быть пустым.</string>
     <string name="password_cannot_be_empty">Поле пароля не может быть пустым.</string>
     <string name="separate_down_and_up_votes">Разделить голоса + и -</string>
-    <string name="url_cannot_be_null_or_empty">Ссылка не может быть пустой</string>
     <string name="action_create_github_issue">Создать задачу на GitHub</string>
-    <string name="block_community">Заблокировать сообщество
-\n</string>
+    <string name="block_community">Заблокировать сообщество</string>
     <string name="denied_notification_permission">Разрешение на уведомления не выдано</string>
     <string name="instance_cannot_be_empty">Поле сервера не может быть пустым.</string>
     <string name="moderators">Модераторы</string>
@@ -881,7 +863,6 @@
     <string name="unblock_community_failed">Не удалось разблокировать сообщество</string>
     <string name="instance_info">О сервере</string>
     <string name="theme_name_nightfox">Ночной лис</string>
-    <string name="exo_controls_volume_off_description">Выкл. звук</string>
     <string name="admins">Администраторы</string>
     <string name="user_number_detail">%1$,d пользователей</string>
     <string name="community_number_detail">%1$,d сообществ</string>
@@ -893,7 +874,6 @@
     <string name="handle_link">Обработать ссылку</string>
     <string name="report_post">Пожаловаться на запись</string>
     <string name="send_report">Отправить жалобу</string>
-    <string name="exo_controls_volume_up_description">Ув. громкость</string>
     <string name="settings_category_community_and_user_pages_title">Страницы пользователей и сообществ</string>
     <string name="settings_show_statistics">Показывать статистику</string>
     <string name="settings_hide_user_instance">Скрыть сервер пользователя</string>
@@ -901,7 +881,6 @@
     <string name="share_links_on_your_local_instance">Делиться ссылками на своём сервере</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Удобнее просматривать в полном экране</string>
     <string name="theme_name_carbonfox">Углеродный лис</string>
-    <string name="i_understand">Понятно</string>
     <string name="settings_hide_community_and_user_instance">Не показывать сообщество и сервер пользователя</string>
     <string name="settings_show_display_name_instead_of_user_name">Показывать сообщество и отображать имена пользователей</string>
     <string name="active_users_number_detail">%1$,d активных пользователей</string>

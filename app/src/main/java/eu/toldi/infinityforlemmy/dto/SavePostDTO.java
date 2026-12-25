@@ -12,16 +12,4 @@ public class SavePostDTO {
         this.save = save;
         this.auth = auth;
     }
-
-    public int getPost_id() {
-        return post_id;
-    }
-
-    public boolean isSave() {
-        return save;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

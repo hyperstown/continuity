@@ -22,9 +22,6 @@ public class APIUtils {
     public static final String USER_AGENT = "Continuity/" + BuildConfig.VERSION_NAME + " (+" + ProjectLinks.REPOSITORY + ")";
 
     public static final String ID_KEY = "id";
-    public static final String DIR_UPVOTE = "1";
-    public static final String DIR_UNVOTE = "0";
-    public static final String DIR_DOWNVOTE = "-1";
 
     public static final String TEXT_KEY = "text";
     public static final String URL_KEY = "url";

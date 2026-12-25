@@ -84,10 +84,6 @@ public class SiteInfo {
         return siteStatistics;
     }
 
-    public String getVersion() {
-        return version;
-    }
-
     public boolean supportsBearerAuth() {
         String[] parts = version == null ? new String[0] : version.split("\\.", 3);
         if (parts.length < 2) return false;

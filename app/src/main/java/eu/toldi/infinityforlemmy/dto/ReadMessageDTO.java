@@ -11,16 +11,4 @@ public class ReadMessageDTO {
         this.read = read;
         this.auth = auth;
     }
-
-    public int getPerson_mention_id() {
-        return person_mention_id;
-    }
-
-    public boolean isRead() {
-        return read;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

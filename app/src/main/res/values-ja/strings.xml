@@ -9,7 +9,7 @@
     <string name="view_message_activity_label">受信トレイ</string>
     <string name="settings_activity_label">設定</string>
     <string name="create_multi_reddit_activity_label">カスタムフィードを作成</string>
-    <string name="community_multiselection_activity_label">カスタムフィードを選択</string>
+    <string name="community_multiselection_activity_label">コミュニティーを選択</string>
     <string name="custom_theme_listing_activity_label">カスタムテーマ</string>
     <string name="customize_theme_activity_label">テーマを編集</string>
     <string name="customize_theme_activity_create_theme_label">テーマを作成</string>
@@ -44,20 +44,18 @@
     <string name="action_report">通報</string>
     <string name="action_set_wallpaper">壁紙に設定</string>
     <string name="action_send_private_message">個人メッセージを送信</string>
-    <string name="parse_user_info_error">ユーザー情報を解析中にエラーが発生しました</string>
     <string name="no_system_webview_error">システムのWebViewを起動中にエラーが発生しました</string>
     <string name="error_loading_image_tap_to_retry">画像をロード中にエラーが発生しました。タップでリトライします。</string>
     <string name="load_posts_error">投稿をロード中にエラーが発生しました。
 \nタップでリトライします。</string>
     <string name="load_post_error">投稿をロード中にエラーが発生しました。
 \nタップでリトライします。</string>
-    <string name="search_communities_error">Subredditを検索中にエラーが発生しました。
-\nタップでリトライします。</string>
+    <string name="search_communities_error">コミュニティーを検索中にエラーが発生しました。\nタップでリトライします。</string>
     <string name="search_users_error">ユーザーを検索中にエラーが発生しました。
 \nタップでリトライします。</string>
     <string name="no_posts">投稿が見つかりませんでした</string>
     <string name="no_comments">コメントが見つかりませんでした</string>
-    <string name="no_communities">Subredditが見つかりませんでした</string>
+    <string name="no_communities">コミュニティーが見つかりませんでした</string>
     <string name="no_users">ユーザーが見つかりませんでした</string>
     <string name="no_multi_reddits">カスタムフィードが見つかりませんでした</string>
     <string name="no_storage_permission">ファイルを保存するためのストレージアクセス許可がありません</string>
@@ -87,22 +85,15 @@
 (2) Someone's posts that I gave (gold or better only?) rewards for them. -->
     <string name="settings">設定</string>
     <string name="subscribers_number_detail">登録者数: %1$,d</string>
-    <string name="cannot_fetch_community_info">Subredditの情報が取得できませんでした</string>
+    <string name="cannot_fetch_community_info">コミュニティーの情報が取得できませんでした</string>
     <string name="cannot_fetch_user_info">ユーザー情報が取得できませんでした</string>
-    <string name="cannot_fetch_sidebar">サイドバー情報が取得できませんでした</string>
     <string name="subscribe">登録する</string>
     <string name="unsubscribe">登録を解除する</string>
     <string name="subscribed">登録済み</string>
     <string name="subscribe_failed">登録に失敗しました</string>
     <string name="unsubscribed">登録を解除しました</string>
     <string name="unsubscribe_failed">登録の解除に失敗しました</string>
-    <string name="follow">フォローする</string>
-    <string name="unfollow">フォローを解除</string>
-    <string name="followed">フォローしました</string>
-    <string name="follow_failed">フォローに失敗しました</string>
-    <string name="unfollowed">フォローを解除しました</string>
-    <string name="unfollow_failed">フォローの解除に失敗しました</string>
-    <string name="content_description_banner_imageview">Subredditのバナー画像</string>
+    <string name="content_description_banner_imageview">コミュニティーのバナー画像</string>
     <string name="no_posts_no_lazy_mode">投稿がありません</string>
     <string name="lazy_mode_start">%1$.1f秒後に自動スクロールが始まります</string>
     <string name="lazy_mode_stop">自動スクロールを停止しました</string>
@@ -114,16 +105,16 @@
     <string name="message_username_required">宛先が必要です</string>
     <string name="message_content_required">メッセージ内容が必要です</string>
     <string name="send_message_success">送信しました</string>
-    <string name="select_a_community">Subredditを選択してください</string>
+    <string name="select_a_community">コミュニティーを選択してください</string>
     <!-- Fuzzy -->
     <string name="title_required">タイトルが必要です</string>
     <string name="download_started">ダウンロードを開始しました。進捗は通知で確認してください。</string>
     <string name="comment_load_more_comments_failed">ロードに失敗しました。タップでリトライします。</string>
     <string name="loading">ロード中</string>
     <string name="post_title_hint">タイトル</string>
-    <string name="choose_a_communities">Subredditを選択</string>
+    <string name="choose_a_communities">コミュニティーを選択</string>
     <string name="rules">ルール</string>
-    <string name="communities">Subreddit</string>
+    <string name="communities">コミュニティー</string>
     <string name="users">ユーザー</string>
     <string name="multi_reddits">カスタムフィード</string>
     <string name="bottom_sheet_post_text">テキスト</string>
@@ -134,7 +125,7 @@
     <string name="error_creating_temp_file">一時ファイル作成中にエラーが発生しました</string>
     <string name="spoiler">ネタバレ</string>
     <string name="search_in">検索範囲</string>
-    <string name="all_communities">全てのSubreddit</string>
+    <string name="all_communities">全てのコミュニティー</string>
     <string name="sort_best">ベスト</string>
     <string name="sort_hot">ホット</string>
     <string name="sort_new">新しい</string>
@@ -292,7 +283,7 @@
     <string name="settings_customize_amoled_theme_title">AMOLEDテーマ</string>
     <string name="settings_manage_themes_title">テーマの管理</string>
     <string name="settings_advanced_master_title">高度な設定</string>
-    <string name="settings_delete_all_communities_data_in_database_title">データベース中の全てのSubreddit情報を削除</string>
+    <string name="settings_delete_all_communities_data_in_database_title">データベース中の全てのコミュニティー情報を削除</string>
     <string name="settings_delete_all_users_data_in_database_title">データベース中の全てのユーザー情報を削除</string>
     <string name="settings_delete_all_sort_type_data_in_database_title">データベース中の全ての並べ替え情報を削除</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">データベース中の全ての表示レイアウト情報を削除</string>
@@ -305,7 +296,6 @@
     <string name="settings_tab_post_type">表示内容</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">開発者オプションはありません</string>
-    <string name="no_link_available">リンクを取得できませんでした</string>
     <string name="discard">キャンセルしますか？</string>
     <string name="yes">はい</string>
     <string name="no">いいえ</string>
@@ -332,7 +322,6 @@
     <string name="elapsed_time_months_ago">%1$dヶ月</string>
     <string name="elapsed_time_a_year_ago">1年</string>
     <string name="elapsed_time_years_ago">%1$d年</string>
-    <string name="error_getting_community_name">Subreddit名を取得中にエラーが発生しました</string>
     <string name="share_post_link">投稿リンクを共有</string>
     <string name="share_image_link">画像リンクを共有</string>
     <string name="share_gif_link">GIFリンクを共有</string>
@@ -461,8 +450,8 @@
     <string name="theme_item_unsubscribed_color_detail">適用先: 登録ボタン</string>
     <string name="theme_item_username_color">ユーザー名</string>
     <string name="theme_item_username_color_detail">適用先: ユーザー名</string>
-    <string name="theme_item_community_color">Subreddit</string>
-    <string name="theme_item_community_color_detail">適用先: Subreddit名</string>
+    <string name="theme_item_community_color">コミュニティー</string>
+    <string name="theme_item_community_color_detail">適用先: コミュニティー名</string>
     <string name="theme_item_submitter_color">投稿主</string>
     <string name="theme_item_submitter_color_detail">適用先: コメント内の投稿主名</string>
     <string name="theme_item_moderator_color">管理者</string>
@@ -533,7 +522,7 @@
     <string name="override">上書き</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="delete_all_communities_success">全てのSubreddit情報を削除しました</string>
+    <string name="delete_all_communities_success">全てのコミュニティー情報を削除しました</string>
     <!-- Fuzzy -->
     <string name="delete_all_users_success">全てのユーザー情報を削除しました</string>
     <!-- Fuzzy -->
@@ -578,16 +567,14 @@
     <string name="settings_tab_count">タブ数</string>
     <string name="settings_show_tab_names">タブ名を表示</string>
     <string name="settings_more_tabs_summary">追加タブ</string>
-    <string name="settings_more_tabs_info_summary">以下の設定を有効にすると予期せぬ動作をすることがあります:
-\n表示タブを切り替える際、ページを更新する動作が行われます。そのためタブの内容がリセットされます。
-\n変更を適用するにはアプリを再起動してください。</string>
-    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">お気に入りの登録済みSubredditをタブとして表示</string>
-    <string name="settings_more_tabs_show_subscribed_communities_title">登録済みSubredditをタブとして表示</string>
+    <string name="settings_more_tabs_info_summary">これらの設定は、最初のタブの後にコミュニティーまたはカスタムフィードのタブを追加します。タブが多い場合、タブに戻ると投稿が再読み込みされます。</string>
+    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">お気に入りの登録済みコミュニティーをタブとして表示</string>
+    <string name="settings_more_tabs_show_subscribed_communities_title">登録済みコミュニティーをタブとして表示</string>
     <string name="settings_download_location_title">ダウンロード先のフォルダー</string>
     <string name="settings_image_download_location_title">画像ダウンロード先のフォルダー</string>
     <string name="settings_gif_download_location_title">GIFダウンロード先のフォルダー</string>
     <string name="settings_video_download_location_title">動画ダウンロード先のフォルダー</string>
-    <string name="settings_separate_folder_for_each_community">Subreddit毎にフォルダーを分ける</string>
+    <string name="settings_separate_folder_for_each_community">コミュニティー毎にフォルダーを分ける</string>
     <string name="settings_swipe_action_title">スワイプアクション</string>
     <string name="settings_disable_swiping_between_tabs_title">スワイプによるタブ切り替えを無効化</string>
     <string name="settings_enable_swipe_action_title">スワイプアクションを有効化</string>
@@ -609,7 +596,7 @@
     <string name="settings_bottom_app_bar_fab">アクションボタン</string>
     <string name="settings_data_saving_mode">データ節約モード</string>
     <!-- Fuzzy -->
-    <string name="settings_data_saving_mode_info_summary">データ節約モードではプレビュー画像の解像度が下がります。</string>
+    <string name="settings_data_saving_mode_info_summary">データ節約モードではプレビュー画像の解像度が下がり、動画は自動再生されません。</string>
     <string name="settings_translation_title">翻訳</string>
     <string name="settings_credits_national_flags">国旗アイコン</string>
     <string name="settings_credits_national_flags_summary">Freepikにより作成されたアイコンを使用しています - www.flaticon.com</string>
@@ -630,18 +617,17 @@
     <string name="change_post_layout">表示レイアウトを変更</string>
     <!-- Fuzzy -->
     <string name="warning">警告</string>
-    <string name="this_is_a_nsfw_community">このSubredditはNSFWです</string>
-    <string name="this_user_has_nsfw_content">このユーザーはNSFWの投稿を含んでいます</string>
+    <string name="this_is_a_nsfw_community">このコミュニティーはNSFWです</string>
     <string name="dismiss">無視する</string>
     <string name="leave">離れる</string>
     <!-- Fuzzy -->
-    <string name="go_to_community">Subredditに移動</string>
+    <string name="go_to_community">コミュニティーに移動</string>
     <!-- Fuzzy -->
     <string name="go_to_user">ユーザーに移動</string>
     <string name="go_to_thing_hint">名前</string>
     <string name="random">ランダム</string>
-    <string name="random_community">ランダムなSubredditに移動</string>
-    <string name="random_nsfw_community">ランダムなNSFW Subredditに移動</string>
+    <string name="random_community">ランダムなコミュニティーに移動</string>
+    <string name="random_nsfw_community">ランダムなNSFWコミュニティーに移動</string>
     <string name="random_post">ランダムな投稿に移動</string>
     <string name="random_nsfw_post">ランダムなNSFW投稿に移動</string>
     <string name="fetch_random_thing_failed">後ほど再度お試しください</string>
@@ -649,7 +635,6 @@
     <string name="settings_miscellaneous_title">その他の設定</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO捕獲アニメーション</string>
     <string name="settings_swipe_action_haptic_feedback_title">触覚フィードバック</string>
-    <string name="settings_hide_community_description_title">Subredditの説明文を非表示にする</string>
     <string name="settings_disable_image_preview_title">データ節約モードでは画像プレビューを無効化</string>
     <string name="settings_swipe_action_swipe_left_title">左にスワイプ</string>
     <string name="settings_swipe_action_swipe_right_title">右にスワイプ</string>
@@ -662,9 +647,9 @@
     <string name="customize_post_filter_activity_label">投稿フィルターをカスタマイズ</string>
     <string name="filtered_posts_activity_subtitle">フィルタリングされた投稿</string>
     <string name="post_filter_preference_activity_label">投稿フィルター</string>
-    <string name="multireddit_selection_activity_label">Multiredditを選択</string>
+    <string name="multireddit_selection_activity_label">カスタムフィードを選択</string>
     <string name="action_read_all_messages">全てのメッセージを既読にする</string>
-    <string name="search_only_communities_hint">Subredditを検索</string>
+    <string name="search_only_communities_hint">コミュニティーを検索</string>
     <string name="search_only_users_hint">ユーザーを検索</string>
     <string name="post_type_gif">GIF</string>
     <string name="settings_disable_immersive_interface_in_landscape_mode">横画面では没入型インターフェースを無効にする</string>
@@ -682,15 +667,14 @@
     <string name="only_nsfw">NSFWのみ</string>
     <string name="title_excludes_strings_hint">タイトル: 除外するキーワード (key1,key2)</string>
     <string name="title_excludes_regex_hint">タイトル: 除外する正規表現</string>
-    <string name="exclude_communities_hint">除外するSubreddit (例: funny,AskReddit)</string>
-    <string name="exclude_users_hint">除外するユーザー（例: Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">除外するコミュニティー (例: memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">除外するユーザー (例: alice,bob@lemmy.world)</string>
     <string name="duplicate_post_filter_dialog_title">「%1$s 」は既に存在します</string>
     <string name="home">ホーム</string>
     <string name="post_filter_usage_user">ユーザー: %1$s</string>
     <string name="user">ユーザー</string>
     <string name="read_all_messages_success">全てのメッセージを正常に既読にしました</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s は Multireddit「%2$s」に追加されました</string>
-    <string name="add_community_or_user_to_multireddit_failed">%1$s を Multireddit「%2$s」に追加できません</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s はカスタムフィード「%2$s」に追加されました</string>
     <string name="settings_hide_post_type">投稿の種類を非表示にする</string>
     <string name="settings_hide_the_number_of_comments">コメント数を非表示にする</string>
     <string name="post_layout_card_2">カードレイアウト2</string>
@@ -698,7 +682,7 @@
     <string name="action_share_link">リンクを共有</string>
     <string name="action_copy_link">リンクをコピー</string>
     <string name="action_add_to_post_filter">投稿フィルターに追加</string>
-    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">NSFWのSubredditではNSFW画像をぼかさない</string>
+    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">NSFWのコミュニティーではNSFW画像をぼかさない</string>
     <string name="settings_show_avatar_on_the_right">アバターを右側に表示</string>
     <string name="settings_backup_settings_title">設定をバックアップ</string>
     <string name="settings_restore_settings_title">設定を復元</string>
@@ -706,8 +690,8 @@
     <string name="settings_navigation_drawer_title">ナビゲーションドロワー</string>
     <string name="settings_collapse_account_section_title">「アカウント」セクションを折り畳む</string>
     <string name="settings_collapse_preferences_section_title">「環境設定」セクションを折り畳む</string>
-    <string name="settings_collapse_favorite_communities_section_title">「お気に入りのSubreddit」セクションを折り畳む</string>
-    <string name="settings_collapse_subscribed_communities_section_title">「登録済みSubreddit」セクションを折り畳む</string>
+    <string name="settings_collapse_favorite_communities_section_title">「お気に入りのコミュニティー」セクションを折り畳む</string>
+    <string name="settings_collapse_subscribed_communities_section_title">「登録済みコミュニティー」セクションを折り畳む</string>
     <string name="settings_default_search_result_tab">検索時デフォルトで表示するタブ</string>
     <string name="device_default">デバイスの設定に従う</string>
     <string name="exclude_domains_hint">除外するドメイン</string>
@@ -724,7 +708,7 @@
     <string name="default_in_array">デフォルト</string>
     <string name="off">オフ</string>
     <string name="only_on_cellular_data">モバイルデータ通信時のみ</string>
-    <string name="exclude_community">このSubredditを除外</string>
+    <string name="exclude_community">このコミュニティーを除外</string>
     <string name="exclude_user">このユーザーを除外</string>
     <string name="exclude_domain">このドメインを除外</string>
     <string name="inbox_with_count">受信トレイ (%1$,d)</string>
@@ -736,7 +720,7 @@
 \n
 \nそれでも有効にしますか？</string>
     <string name="reply">返信</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">デフォルトのリンク付き投稿のレイアウト</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">「Material You」
@@ -747,9 +731,9 @@
     <string name="settings_enable_material_you_title">Material Youを有効化</string>
     <string name="settings_enable_material_you_summary">壁紙に基いてContinuityをパーソナライズ</string>
     <string name="settings_apply_material_you_title">Material Youを適用</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">「お気に入りのMultireddit」を表示する</string>
-    <string name="settings_more_tabs_show_multireddits_title">Multiredditを表示</string>
-    <string name="settings_collapse_reddit_section_title">「Reddit」セクションを折り畳む</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">「お気に入りのカスタムフィード」を表示する</string>
+    <string name="settings_more_tabs_show_multireddits_title">カスタムフィードを表示</string>
+    <string name="settings_collapse_reddit_section_title">「Lemmy」セクションを折り畳む</string>
     <string name="settings_video_player_automatic_landscape_orientation">ビデオプレーヤーで自動で横画面に切り替える</string>
     <string name="link_post_layout_auto">自動</string>
     <string name="search_comments">コメントを検索</string>
@@ -794,7 +778,6 @@
     <string name="user_number_detail">%1$,d 名のユーザー</string>
     <string name="community_number_detail">%1$,d コミュニティー</string>
     <string name="action_block_user">ユーザーをブロック</string>
-    <string name="action_contact_mods">"モデレーターに連絡"</string>
     <string name="apply_to">"適用"</string>
     <string name="continue_suicide_prevention_activity">"続ける"</string>
     <string name="do_not_show_this_again">"再度表示しない"</string>
@@ -804,7 +787,6 @@
     <string name="post_filter_usage_search">"検索"</string>
     <string name="post_layout_gallery">"ギャラリーレイアウト"</string>
     <string name="post_type_gallery">"ギャラリー"</string>
-    <string name="posting_gallery">"ギャラリーを投稿"</string>
     <string name="save_comment">"保存"</string>
     <string name="set_by_battery_saver">"バッテリーセーバーが設定されました"</string>
     <string name="settings_click_to_show_media_in_gallery_layout">"クリックしてギャラリービューでメディアを見る"</string>

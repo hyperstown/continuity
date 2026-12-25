@@ -10,7 +10,7 @@
     <string name="view_message_activity_label">Posteingang</string>
     <string name="settings_activity_label">Einstellungen</string>
     <string name="create_multi_reddit_activity_label">Multicommunity erstellen</string>
-    <string name="community_multiselection_activity_label">Multicommunity auswählen</string>
+    <string name="community_multiselection_activity_label">Communities auswählen</string>
     <string name="custom_theme_listing_activity_label">Benutzerdefinierte Themen</string>
     <string name="customize_theme_activity_label">Thema anpassen</string>
     <string name="customize_theme_activity_create_theme_label">Thema erstellen</string>
@@ -43,7 +43,6 @@
     <string name="action_report">Melden</string>
     <string name="action_set_wallpaper">Als Hintergrundbild benutzen</string>
     <string name="action_send_private_message">Private Nachricht senden</string>
-    <string name="parse_user_info_error">Beim Abruf der Benutzerinformationen ist ein Fehler aufgetreten</string>
     <string name="no_system_webview_error">Fehler beim Öffnen des System-WebView</string>
     <string name="error_loading_image_tap_to_retry">Fehler beim Laden des Bildes. Tippen für Neuversuch.</string>
     <string name="load_posts_error">Fehler beim Laden der Beiträge.
@@ -82,19 +81,12 @@
     <string name="subscribers_number_detail">%1$,d Abonnenten</string>
     <string name="cannot_fetch_community_info">Kann Community-Info nicht abrufen</string>
     <string name="cannot_fetch_user_info">Kann Benutzer-Info nicht abrufen</string>
-    <string name="cannot_fetch_sidebar">Kann Seitenleiste nicht abrufen</string>
     <string name="subscribe">Abonnieren</string>
     <string name="unsubscribe">Deabonnieren</string>
     <string name="subscribed">Abonniert</string>
     <string name="subscribe_failed">Abonnieren fehlgeschlagen</string>
     <string name="unsubscribed">Deabonniert</string>
     <string name="unsubscribe_failed">Deabonnieren fehlgeschlagen</string>
-    <string name="follow">Folgen</string>
-    <string name="unfollow">Entfolgen</string>
-    <string name="followed">Gefolgt</string>
-    <string name="follow_failed">Folgen fehlgeschlagen</string>
-    <string name="unfollowed">Entfolgt</string>
-    <string name="unfollow_failed">Entfolgen fehlgeschlagen</string>
     <string name="content_description_banner_imageview">Community-Banner</string>
     <string name="no_posts_no_lazy_mode">Keine Beiträge verfügbar</string>
     <string name="lazy_mode_start">Faulheitsmodus startet in %1$.1fs</string>
@@ -114,11 +106,11 @@
     <string name="comment_load_more_comments_failed">Laden fehlgeschlagen. Tippen für Neuversuch.</string>
     <string name="loading">Lade</string>
     <string name="post_title_hint">Titel</string>
-    <string name="choose_a_communities">Wähle ein Subreddit</string>
+    <string name="choose_a_communities">Wähle eine Community</string>
     <string name="rules">Regeln</string>
     <string name="communities">Communities</string>
     <string name="users">Benutzer</string>
-    <string name="multi_reddits">MultiCommunity</string>
+    <string name="multi_reddits">Multicommunities</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Link</string>
     <string name="post_type_image">Bild</string>
@@ -127,7 +119,7 @@
     <string name="error_creating_temp_file">Fehler beim Erstellen der temporären Datei</string>
     <string name="spoiler">Spoiler</string>
     <string name="search_in">Suchen in</string>
-    <string name="all_communities">Alle Subreddits</string>
+    <string name="all_communities">Alle Communities</string>
     <string name="sort_best">Aktiv</string>
     <string name="sort_hot">Beliebt</string>
     <string name="sort_new">Neu</string>
@@ -279,7 +271,7 @@
     <string name="settings_customize_amoled_theme_title">AMOLED-Thema</string>
     <string name="settings_manage_themes_title">Themen verwalten</string>
     <string name="settings_advanced_master_title">Erweitert</string>
-    <string name="settings_delete_all_communities_data_in_database_title">Alle Subreddits aus der Datenbank löschen</string>
+    <string name="settings_delete_all_communities_data_in_database_title">Alle Communities aus der Datenbank löschen</string>
     <string name="settings_delete_all_users_data_in_database_title">Alle Benutzer aus der Datenbank löschen</string>
     <string name="settings_delete_all_sort_type_data_in_database_title">Alle Sortierungsarten aus der Datenbank löschen</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Alle Beitragslayouts aus der Datenbank löschen</string>
@@ -292,7 +284,6 @@
     <string name="settings_tab_post_type">Typ</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Es gibt hier keine Entwickleroptionen</string>
-    <string name="no_link_available">Konnte den Link nicht abrufen</string>
     <string name="discard">Verwerfen\?</string>
     <string name="yes">Ja</string>
     <string name="no">Nein</string>
@@ -320,7 +311,6 @@
     <string name="elapsed_time_years_ago">%1$d Jahre</string>
     <string name="share_this_app">Probier Continuity aus, ein fantastischer Lemmy-Client!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Fehler beim Abrufen des Subreddit-Namens</string>
     <string name="share_post_link">Beitrags-Link teilen</string>
     <string name="share_image_link">Bild-Link teilen</string>
     <string name="share_gif_link">GIF-Link teilen</string>
@@ -451,8 +441,8 @@
     <string name="theme_item_unsubscribed_color_detail">Angewandt auf: Abonnieren-Knopf</string>
     <string name="theme_item_username_color">Farbe für Benutzername</string>
     <string name="theme_item_username_color_detail">Angewandt auf: Benutzername</string>
-    <string name="theme_item_community_color">Farbe für Subreddit</string>
-    <string name="theme_item_community_color_detail">Angewandt auf: Name von Subreddit</string>
+    <string name="theme_item_community_color">Farbe für Community</string>
+    <string name="theme_item_community_color_detail">Angewandt auf: Name der Community</string>
     <string name="theme_item_submitter_color">Einreicher</string>
     <string name="theme_item_submitter_color_detail">Angewandt auf: Einreicher in den Kommentaren</string>
     <string name="theme_item_moderator_color">Moderator</string>
@@ -520,7 +510,7 @@
     <string name="duplicate_theme_name_dialog_title">Doppeltes Thema gefunden</string>
     <string name="override">Überschreiben</string>
     <!-- Fuzzy -->
-    <string name="delete_all_communities_success">Alle Subreddits erfolgreich gelöscht</string>
+    <string name="delete_all_communities_success">Alle Communities erfolgreich gelöscht</string>
     <!-- Fuzzy -->
     <string name="delete_all_users_success">Alle Benutzer erfolgreich gelöscht</string>
     <!-- Fuzzy -->
@@ -565,15 +555,14 @@
     <string name="settings_tab_count">Anzahl an Reitern</string>
     <string name="settings_show_tab_names">Namen der Reiter anzeigen</string>
     <string name="settings_more_tabs_summary">Mehr Reiter</string>
-    <string name="settings_more_tabs_info_summary">Die folgenden Optionen zu aktivieren, kann zu ungewollten Verhalten führen:
-\nReiter könnten den Inhalt verlieren, wenn zu anderen gewechselt wird. Selbes Verhalten wie beim Neuladen der Seite.</string>
+    <string name="settings_more_tabs_info_summary">Jede dieser Optionen fügt hinter den ersten Reitern weitere für Communities oder Multicommunities hinzu. Bei vielen Reitern lädt ein Reiter seine Beiträge neu, wenn du zu ihm zurückkehrst.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Favoriten der abonnierten Communities anzeigen</string>
-    <string name="settings_more_tabs_show_subscribed_communities_title">Abonnierte Subreddits anzeigen</string>
+    <string name="settings_more_tabs_show_subscribed_communities_title">Abonnierte Communities anzeigen</string>
     <string name="settings_download_location_title">Downloadpfad</string>
     <string name="settings_image_download_location_title">Downloadpfad für Bilder</string>
     <string name="settings_gif_download_location_title">Downloadpfad für GIFs</string>
     <string name="settings_video_download_location_title">Downloadpfad für Videos</string>
-    <string name="settings_separate_folder_for_each_community">Separater Ordner pro Subreddit</string>
+    <string name="settings_separate_folder_for_each_community">Separater Ordner pro Community</string>
     <string name="settings_swipe_action_title">Aktion beim Wischen</string>
     <string name="settings_disable_swiping_between_tabs_title">Wischen zwischen den Reitern deaktivieren</string>
     <string name="settings_enable_swipe_action_title">Wisch-Aktion aktivieren</string>
@@ -595,7 +584,7 @@
     <string name="settings_bottom_app_bar_fab">Schwebender Aktionsknopf</string>
     <string name="settings_data_saving_mode">Datensparmodus</string>
     <!-- Fuzzy -->
-    <string name="settings_data_saving_mode_info_summary">Im Datensparmodus: Vorschaubilder haben eine geringere Auflösung. Lemmy-Videos haben eine geringere Auflösung. Automatische Videowiedergabe ist deaktiviert.</string>
+    <string name="settings_data_saving_mode_info_summary">Im Datensparmodus: Vorschaubilder haben eine geringere Auflösung. Automatische Videowiedergabe ist deaktiviert.</string>
     <string name="settings_translation_title">Übersetzung</string>
     <string name="settings_credits_national_flags">Nationalflaggen</string>
     <string name="settings_credits_national_flags_summary">Symbol erstellt von Freepik von www.freepik.com</string>
@@ -616,18 +605,17 @@
     <string name="change_post_layout">Beitragslayout ändern</string>
     <!-- Fuzzy -->
     <string name="warning">Warnung</string>
-    <string name="this_is_a_nsfw_community">Dies ist ein NSFW-Subreddit.</string>
-    <string name="this_user_has_nsfw_content">Dieser Nutzer hat NSFW-Inhalte</string>
+    <string name="this_is_a_nsfw_community">Dies ist eine NSFW-Community.</string>
     <string name="dismiss">Verwerfen</string>
     <string name="leave">Verlassen</string>
     <!-- Fuzzy -->
-    <string name="go_to_community">Zum Subreddit gehen</string>
+    <string name="go_to_community">Zur Community gehen</string>
     <!-- Fuzzy -->
     <string name="go_to_user">Zum Benutzer gehen</string>
     <string name="go_to_thing_hint">Name</string>
     <string name="random">Zufällig</string>
-    <string name="random_community">Zufälliges Subreddit</string>
-    <string name="random_nsfw_community">Zufälliger NSFW-Subreddit</string>
+    <string name="random_community">Zufällige Community</string>
+    <string name="random_nsfw_community">Zufällige NSFW-Community</string>
     <string name="random_post">Zufälliger Beitrag</string>
     <string name="random_nsfw_post">Zufälliger NSFW-Beitrag</string>
     <string name="fetch_random_thing_failed">Versuche es später erneut</string>
@@ -636,7 +624,6 @@
     <string name="settings_miscellaneous_title">Sonstiges</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO-Aufnahmeanimation</string>
     <string name="settings_swipe_action_haptic_feedback_title">haptisches Feedback</string>
-    <string name="settings_hide_community_description_title">Verstecke Subredditbeschreibung</string>
     <string name="settings_disable_image_preview_title">Bildvorschau im Datensparmodus deaktivieren</string>
     <string name="settings_swipe_action_swipe_left_title">Wische nach links</string>
     <string name="settings_swipe_action_swipe_right_title">Wische nach rechts</string>
@@ -651,7 +638,7 @@
     <string name="post_filter_preference_activity_label">Beitragsfilter</string>
     <string name="multireddit_selection_activity_label">Wähle eine Multicommunity</string>
     <string name="action_read_all_messages">Alle Nachrichten als gelesen markieren</string>
-    <string name="search_only_communities_hint">Subreddits durchsuchen</string>
+    <string name="search_only_communities_hint">Communities durchsuchen</string>
     <string name="search_only_users_hint">Benutzer durchsuchen</string>
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Galerie</string>
@@ -665,8 +652,8 @@
     <string name="settings_hide_read_posts_automatically_title">Gelesene Beiträge automatisch verstecken</string>
     <string name="settings_sort_type_title">Art der Sortierung</string>
     <string name="settings_save_sort_type_title">Art der Sortierung speichern</string>
-    <string name="settings_community_default_sort_type_title">Standard Art der Sortierung für Subreddits</string>
-    <string name="settings_community_default_sort_time_title">Standard Sortierzeit für Subreddits</string>
+    <string name="settings_community_default_sort_type_title">Standard Art der Sortierung für Communities</string>
+    <string name="settings_community_default_sort_time_title">Standard Sortierzeit für Communities</string>
     <string name="settings_user_default_sort_type_title">Standard Art der Sortierung für Benutzer</string>
     <string name="settings_user_default_sort_time_title">Standard Sortierzeit für Benutzer</string>
     <string name="open_link">Link öffnen</string>
@@ -681,13 +668,13 @@
     <string name="only_nsfw">Nur NSFW</string>
     <string name="title_excludes_strings_hint">Titel: schließt Schlüsselwörter aus (Wort 1, Wort 2)</string>
     <string name="title_excludes_regex_hint">Titel: Schließt RegEx aus</string>
-    <string name="exclude_communities_hint">Schließt Subreddits aus (z. B. funny, AskReddit)</string>
-    <string name="exclude_users_hint">Schließt Benutzer aus (z. B. Hostileenemy, random)</string>
+    <string name="exclude_communities_hint">Schließt Communities aus (z. B. memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Schließt Benutzer aus (z. B. alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Name des Beitragsfilters</string>
     <string name="post_filter_requires_a_name">Wie lautet der Name des Beitragsfilters\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' existiert bereits</string>
     <string name="home">Home</string>
-    <string name="post_filter_usage_community">Subreddit: %1$s</string>
+    <string name="post_filter_usage_community">Community: %1$s</string>
     <string name="post_filter_usage_user">Benutzer: %1$s</string>
     <!-- This is inconsistant. Sometimes we call it Multireddit, other times MultiReddit. -->
     <string name="post_filter_usage_multireddit">Multicommunity: %1$s</string>
@@ -697,7 +684,6 @@
     <string name="user">Benutzer</string>
     <string name="read_all_messages_success">Alle Nachrichten erfolgreich als gelesen markiert</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s wurde zu Multicommunity %2$s hinzugefügt</string>
-    <string name="add_community_or_user_to_multireddit_failed">Konnte %1$s nicht zu Multicommunity %2$s hinzufügen</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Antippen, um die Medien in der Galerie-Ansicht anzuzeigen</string>
     <string name="settings_hide_post_type">Beitragsart verstecken</string>
     <string name="settings_hide_the_number_of_votes">Anzahl der Abstimmungen verstecken</string>
@@ -708,7 +694,7 @@
     <string name="action_share_link">Link teilen</string>
     <string name="action_copy_link">Link kopieren</string>
     <string name="action_add_to_post_filter">Zum Beitrags-Filter hinzufügen</string>
-    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">NSFW-Bilder in NSFW-Subreddits nicht verwischen</string>
+    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">NSFW-Bilder in NSFW-Communities nicht verwischen</string>
     <!-- Fuzzy -->
     <string name="settings_show_avatar_on_the_right">Avatar links anzeigen</string>
     <string name="settings_backup_settings_title">Einstellungen sichern</string>
@@ -718,10 +704,10 @@
     <string name="settings_navigation_drawer_title">Navigationsmenü</string>
     <string name="settings_collapse_account_section_title">Accountbereich zuklappen</string>
     <string name="settings_collapse_preferences_section_title">Sektion für Einstellungen zusammenklappen</string>
-    <string name="settings_collapse_favorite_communities_section_title">Sektion für favorisierte Subreddits zusammenklappen</string>
-    <string name="settings_collapse_subscribed_communities_section_title">Sektion für abonnierte Subreddits zusammenklappen</string>
-    <string name="settings_hide_favorite_communities_sections_title">Sektion für favorisierte Subreddits verstecken</string>
-    <string name="settings_hide_subscribed_communities_sections_title">Sektion für abonnierte Subreddits verstecken</string>
+    <string name="settings_collapse_favorite_communities_section_title">Sektion für favorisierte Communities zusammenklappen</string>
+    <string name="settings_collapse_subscribed_communities_section_title">Sektion für abonnierte Communities zusammenklappen</string>
+    <string name="settings_hide_favorite_communities_sections_title">Sektion für favorisierte Communities verstecken</string>
+    <string name="settings_hide_subscribed_communities_sections_title">Sektion für abonnierte Communities verstecken</string>
     <string name="settings_default_search_result_tab">Standard-Reiter für Suchergebnisse</string>
     <string name="device_default">Gerätestandard</string>
     <string name="set_by_battery_saver">Durch Akkuspar-Dienst gesetzt</string>
@@ -750,7 +736,7 @@
     <string name="only_on_cellular_data">Nur bei mobilen Daten</string>
     <string name="upvote">Upvoten</string>
     <string name="downvote">Downvoten</string>
-    <string name="exclude_community">Dieses Subreddit ausschließen</string>
+    <string name="exclude_community">Diese Community ausschließen</string>
     <string name="exclude_user">Diesen Benutzer ausschließen</string>
     <!-- Fuzzy -->
     <string name="exclude_domain">Diese Domain ausschließen</string>
@@ -772,8 +758,7 @@
 \n
 \nMöchtest du trotzdem fortfahren\?</string>
     <string name="reply">Antworten</string>
-    <string name="posting_gallery">Posts Galerie</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Standard Link Beitragslayout</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Stelle sicher, dass keine Themen die Namen
@@ -829,7 +814,7 @@
     <string name="title_contains_strings_hint">Titel: enthält Schlüsselwörter (key1,key2)</string>
     <string name="title_contains_regex_hint">Titel: enthält Regex</string>
     <string name="contain_domains_hint">Domains cont</string>
-    <string name="anonymous_multireddit_no_community">Dieses Multicommunity hat kein Subreddit!</string>
+    <string name="anonymous_multireddit_no_community">Diese Multicommunity hat keine Community!</string>
     <string name="contain_domain">Diese Domain containen</string>
     <string name="lock_screen_text">Ruhig Brauner!!!</string>
     <string name="app_lock_timeout_immediately">Sofort</string>
@@ -848,7 +833,6 @@
     <string name="app_lock_timeout_6_hours">6 Stunden</string>
     <string name="app_lock_timeout_12_hours">12 Stunden</string>
     <string name="app_lock_timeout_24_hours">24 Stunden</string>
-    <string name="action_contact_mods">Moderator kontaktieren</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">NSFW-Medien an anderem Speicherort</string>
     <string name="settings_nsfw_download_location_title">NSFW Speicherort</string>
     <!-- EditProfileService Notification -->
@@ -883,13 +867,10 @@
     <string name="block_user">Nutzer blockieren</string>
     <string name="extra_small">Extra klein</string>
     <string name="invalid_link">Ungültiger Link</string>
-    <string name="exo_controls_volume_up_description">Lauter</string>
-    <string name="exo_controls_volume_off_description">Lautlos</string>
-    <string name="url_cannot_be_null_or_empty">Die URL darf nicht leer oder ungültig sein</string>
     <string name="block_community_success">Community blockiert!</string>
     <string name="block_community_failed">Community konnte nicht blockiert werden</string>
     <string name="unblock_community">Community entsperren</string>
-    <string name="unblock_community_failed">Community konnte nicht ensperrt werden</string>
+    <string name="unblock_community_failed">Community konnte nicht entsperrt werden</string>
     <string name="instance_info">Infos zur Instanz</string>
     <string name="action_unblock_user">Benutzer-Block aufheben</string>
     <string name="post_count_detail">%1$,d Beiträge</string>
@@ -908,8 +889,7 @@
     <string name="could_not_resolve_link">URL konnte nicht aufgelöst werden :(</string>
     <string name="mentions">Erwähnungen</string>
     <string name="replies">Antworten</string>
-    <string name="block_community">Community Blockieren
-\n</string>
+    <string name="block_community">Community blockieren</string>
     <string name="instance_cannot_be_empty">Das Feld Instanz kann nicht leer gelassen werden.</string>
     <string name="username_cannot_be_empty">Das Feld Benutzername kann nicht leer gelassen werden.</string>
     <string name="password_cannot_be_empty">Das Feld Password kann nicht leer gelassen werden.</string>
@@ -932,7 +912,6 @@
     <string name="community_number_detail">%1$,d Communities</string>
     <string name="theme_name_dayfox">Dayfox</string>
     <string name="handle_link">Link öffnen</string>
-    <string name="i_understand">Ich verstehe</string>
     <string name="report_post">Beitrag melden</string>
     <string name="settings_hide_community_and_user_instance">Community- und Nutzerinstanz verbergen</string>
     <string name="unblock_user_failed">Aufheben des Blocks fehlgeschlagen</string>
@@ -956,9 +935,9 @@
     <string name="sort_most_comments">Meistkommentiert</string>
     <string name="theme_item_filled_card_view_background_color">Ausgefüllte Kartenansicht Hintergrundfarbe</string>
     <string name="apply_to">Anwenden auf</string>
-    <string name="post_filter_usage_embedded_subreddit_all">Alle Communitys</string>
+    <string name="post_filter_usage_embedded_subreddit_all">Alle Communities</string>
     <string name="post_filter_usage_embedded_user_all">Alle Benutzer</string>
-    <string name="post_filter_usage_embedded_multireddit_all">Alle Multicommunitys</string>
+    <string name="post_filter_usage_embedded_multireddit_all">Alle Multicommunities</string>
     <string name="confirm_delete_all_recent_searches">Bist du sicher, dass du alle vorherigen Suchanfragen löschen möchtest?</string>
     <string name="settings_comment_filter_title">Kommentarfilter</string>
     <string name="post_layout_card_3">Kartenlayout 3</string>
@@ -975,7 +954,6 @@
     <string name="theme_item_filled_card_view_background_color_detail">Angewendet auf: Hintergrund eines Beitrags in einer ausgefüllten Kartenansicht, einige Textfelder</string>
     <string name="instances">Instanzen</string>
     <string name="no_blocked_instances">Keine Instanzen blockiert</string>
-    <string name="failed_to_check_token_validity">Validierung des Tokens fehlgeschlagen: %s</string>
     <string name="view_instance">Instanz ansehen</string>
     <string name="action_block_instance">Instanz blockieren</string>
     <string name="block_instance_failed">Blockieren der Instanz fehlgeschlagen</string>

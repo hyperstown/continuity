@@ -40,7 +40,6 @@
     <string name="action_report">"Αναφορά"</string>
     <string name="action_set_wallpaper">Ορισμός ως Ταπετσαρία</string>
     <string name="action_send_private_message">Αποστολή Προσωπικού Μηνύματος</string>
-    <string name="parse_user_info_error">"Σφάλμα κατά την ανάλυση πληροφοριών χρήστη"</string>
     <string name="no_system_webview_error">"Σφάλμα κατα το άνοιγμα System's WebView"</string>
     <string name="error_loading_image_tap_to_retry">Σφάλμα φόρτωσης της εικόνας. Πάτα για επανάληψη.</string>
     <string name="load_posts_error">Σφάλμα φόρτωσης αναρτήσεων.
@@ -75,19 +74,12 @@
     <string name="settings">Ρυθμίσεις</string>
     <string name="subscribers_number_detail">%1$,d Εγγεγραμμένοι</string>
     <string name="cannot_fetch_user_info">"Δεν είναι δυνατή η ανάκτηση πληροφοριών χρήστη"</string>
-    <string name="cannot_fetch_sidebar">"Δεν είναι δυνατή η ανάκτηση της πλευρικής μπάρας"</string>
     <string name="subscribe">"Εγγραφή"</string>
     <string name="unsubscribe">"Απεγγραφή"</string>
     <string name="subscribed">"Εγγεγραμμένος"</string>
     <string name="subscribe_failed">Η εγγραφή Απέτυχε</string>
     <string name="unsubscribed">"Απογεγραμμένος"</string>
     <string name="unsubscribe_failed">Η απεγγραφή Απέτυχε</string>
-    <string name="follow">Ακολούθησε</string>
-    <string name="unfollow">Άρση ακολούθησης</string>
-    <string name="followed">Ακολουθείς</string>
-    <string name="follow_failed">Η Ακολούθηση Απέτυχε</string>
-    <string name="unfollowed">Έγινε άρση ακολούθησης</string>
-    <string name="unfollow_failed">Η Άρση Ακολούθησης Απέτυχε</string>
     <string name="content_description_banner_imageview">Εικόνα Μπάνερ Κοινότητας</string>
     <string name="no_posts_no_lazy_mode">Καμία ανάρτηση διαθέσιμη</string>
     <string name="lazy_mode_start">Το Lazy Mode ξεκινάει σε %1$.1fδ</string>
@@ -107,7 +99,7 @@
     <string name="post_title_hint">"Τίτλος"</string>
     <string name="rules">"Κανόνες"</string>
     <string name="users">"Χρήστες"</string>
-    <string name="multi_reddits">ΠολυΚοινότητα</string>
+    <string name="multi_reddits">Πολυκοινότητες</string>
     <string name="bottom_sheet_post_text">"Κείμενο"</string>
     <string name="bottom_sheet_post_link">"Σύνδεσμος"</string>
     <string name="post_type_image">"Εικόνα"</string>
@@ -263,7 +255,6 @@
     <string name="settings_tab_title">"Τίτλος"</string>
     <string name="settings_tab_post_type">"Τύπος"</string>
     <string name="no_developer_easter_egg">"Δεν υπάρχουν λειτουργίες προγραμματιστή εδώ"</string>
-    <string name="no_link_available">Δεν είναι δυνατή η ανάκτηση του συνδέσμου</string>
     <string name="discard">"Απόρριψη;"</string>
     <string name="yes">"Ναι"</string>
     <string name="no">"Όχι"</string>
@@ -515,8 +506,7 @@
     <string name="settings_tab_count">"Αριθμός Καρτελών"</string>
     <string name="settings_show_tab_names">"Εμφάνιση Ονομάτων Καρτελών"</string>
     <string name="settings_more_tabs_summary">"Περισσότερες Καρτέλες"</string>
-    <string name="settings_more_tabs_info_summary">"Η ενεργοποίηση των παρακάτω ρυθμίσεων ίσως προκαλεί ανεπιθύμητη συμπεριφορά:
-Οι καρτέλες μπορεί να χάσουν όλο το περιεχόμενό τους μόλις γίνει εναλλαγή σε άλλα. Είναι το ίδιο με την ανανέωση της σελίδας."</string>
+    <string name="settings_more_tabs_info_summary">Καθεμία από αυτές τις ρυθμίσεις προσθέτει καρτέλες για κοινότητες ή πολυκοινότητες μετά τις πρώτες καρτέλες. Με πολλές καρτέλες, μια καρτέλα φορτώνει ξανά τις αναρτήσεις της όταν επιστρέφεις σε αυτήν.</string>
     <string name="settings_download_location_title">"Τοποθεσία Λήψης"</string>
     <string name="settings_image_download_location_title">"Τοποθεσία Λήψης Εικόνας"</string>
     <string name="settings_gif_download_location_title">"Τοποθεσία Λήψης Gif"</string>
@@ -539,10 +529,7 @@
     <string name="settings_bottom_app_bar_option_4">"Επιλογή 4"</string>
     <string name="settings_bottom_app_bar_fab">"Αιωρούμενο Κουμπί Ενέργειας"</string>
     <string name="settings_data_saving_mode">"Λειτουργία Εξοικονόμησης Δεδομένων"</string>
-    <string name="settings_data_saving_mode_info_summary">Σε λειτουργία εξοικονόμησης δεδομένων:
-\nΟι προεπισκοπήσεις εικόνες θα είναι σε χαμηλότερη ανάλυση.
-\nΤα βίντεο στο Lemmy θα είναι σε χαμηλότερη ανάλυση.
-\nΗ αυτόματη αναπαραγωγή βίντεο είναι ανενεργή.</string>
+    <string name="settings_data_saving_mode_info_summary">Σε λειτουργία εξοικονόμησης δεδομένων:\nΟι εικόνες προεπισκόπησης θα είναι σε χαμηλότερη ανάλυση.\nΗ αυτόματη αναπαραγωγή βίντεο είναι ανενεργή.</string>
     <string name="settings_translation_title">"Μετάφραση"</string>
     <string name="settings_credits_national_flags">"Εθνικές Σημαίες"</string>
     <string name="settings_credits_national_flags_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
@@ -562,7 +549,6 @@
     <string name="change_sort_type">Αλλαγή Τύπου Ταξινόμησης</string>
     <string name="change_post_layout">"Αλλαγή Διάταξης Ανάρτησης"</string>
     <string name="warning">"Προειδοποίηση"</string>
-    <string name="this_user_has_nsfw_content">"Αυτός ο χρήστης έχει περιεχόμενο NSFW"</string>
     <string name="dismiss">"Απόρριψη"</string>
     <string name="leave">"Αποχώρηση"</string>
     <string name="go_to_user">Πήγαινε στον Χρήστη</string>
@@ -616,7 +602,7 @@
     <string name="only_nsfw">"Μόνο NSFW"</string>
     <string name="title_excludes_strings_hint">"Τίτλος: εκτός λέξεις-κλειδιά(κλειδι1,κλειδι2)"</string>
     <string name="title_excludes_regex_hint">"Τίτλος: εκτός regex"</string>
-    <string name="exclude_users_hint">"Εξαίρεση χρηστών (πχ. Hostilenemy, random)"</string>
+    <string name="exclude_users_hint">Εξαίρεση χρηστών (πχ. alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">"Όνομα Φίλτρου Ανάρτησης"</string>
     <string name="post_filter_requires_a_name">"Ποιο είναι το όνομα αυτού του φίλτρου ανάρτησης;"</string>
     <string name="duplicate_post_filter_dialog_title">«%1$s»Υπάρχει Ήδη</string>
@@ -692,7 +678,6 @@
 \n
 \nΘες σίγουρα να το ενεργοποιήσεις;</string>
     <string name="reply">"Απάντηση"</string>
-    <string name="posting_gallery">Δημοσιεύεται Συλλογή</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">"Προεπιλεγμένη Διάταξη Συνδέσμου Ανάρτησης"</string>
     <string name="settings_category_material_you_title">"Material You"</string>
@@ -765,7 +750,6 @@
     <string name="app_lock_timeout_6_hours">"6 ώρες"</string>
     <string name="app_lock_timeout_12_hours">"12 ώρες"</string>
     <string name="app_lock_timeout_24_hours">"24 ώρες"</string>
-    <string name="action_contact_mods">"Επικοινωνία με Συντονιστές"</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">"Αποθήκευση NSFW Πολυμέσων σε Άλλη Τοποθεσία"</string>
     <string name="settings_nsfw_download_location_title">"Τοποθεσία Λήψης NSFW"</string>
     <!-- EditProfileService Notification -->
@@ -793,8 +777,6 @@
     <string name="extra_small">"Πολύ Μικρό"</string>
     <string name="handle_link">Χειρισμός Συνδέσμου</string>
     <string name="invalid_link">"Μη έγκυρος σύνδεσμος"</string>
-    <string name="exo_controls_volume_up_description">"Αύξηση Έντασης"</string>
-    <string name="exo_controls_volume_off_description">"Χωρίς Ένταση"</string>
     <string name="action_block_user">"Αποκλεισμός Χρήστη"</string>
     <string name="action_create_github_issue">Δημιουργία GitHub Issue</string>
     <string name="action_more_options">Περισσότερες Επιλογές</string>
@@ -847,12 +829,10 @@
     <string name="settings_delete_all_communities_data_in_database_title">Διαγραφή Όλων των Κοινοτήτων στην Βάση Δεδομένων</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Εμφάνιση Αγαπημένων Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_separate_folder_for_each_community">Ξεχωριστός Φάκελος για Κάθε Κοινότητα</string>
-    <string name="settings_hide_community_description_title">Απόκρυψη Περιγραφής Κοινότητας</string>
     <string name="settings_collapse_subscribed_communities_section_title">Σύμπτυξη Τμήματος Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_hide_favorite_communities_sections_title">Απόκρυψη Τμήματος Αγαπημένων Κοινοτήτων</string>
     <string name="settings_hide_subscribed_communities_sections_title">Απόκρυψη Τμήματος Εγγεγραμμένων Κοινοτήτων</string>
     <string name="settings_comment_filter_title">Φίλτρο Σχολίου</string>
-    <string name="error_getting_community_name">Σφάλμα ανάκτησης ονόματος κοινότητας</string>
     <string name="theme_item_read_post_filled_card_view_background_color">Χρώμα Παρασκηνίου Αναγνωσμένης Ανάρτησης Με Προβολή Γεμισμένης Κάρτας</string>
     <string name="theme_name_dayfox">Dayfox</string>
     <string name="theme_name_nightfox">Nightfox</string>
@@ -861,7 +841,7 @@
     <string name="this_is_a_nsfw_community">Αυτή είναι μια NSFW κοινότητα.</string>
     <string name="random_community">Τυχαία Κοινότητα</string>
     <string name="random_nsfw_community">Τυχαία NSFW Κοινότητα</string>
-    <string name="exclude_communities_hint">Εκτός κοινότητες (πχ. memes,AskLemmy)</string>
+    <string name="exclude_communities_hint">Εκτός κοινότητες (πχ. memes,news@lemmy.world)</string>
     <string name="post_filter_usage_community">Κοινότητα: %1$s</string>
     <string name="post_filter_usage_embedded_subreddit_all">Όλες οι Κοινότητες</string>
     <string name="post_filter_usage_embedded_multireddit_all">Όλες οι πολυκοινότητες</string>
@@ -884,8 +864,7 @@
     <string name="could_not_resolve_link">Το URL δε μπόρεσε να επιλυθεί :(</string>
     <string name="mentions">Αναφορές</string>
     <string name="replies">Απαντήσεις</string>
-    <string name="block_community">Αποκλεισμός Κοινότητας
-\n</string>
+    <string name="block_community">Αποκλεισμός Κοινότητας</string>
     <string name="username_cannot_be_empty">Το πεδίο ονόματος χρήστη δε μπορεί να είναι κενό.</string>
     <string name="password_cannot_be_empty">Το πεδίο κωδικού πρόσβασης δε μπορεί να είναι κενό.</string>
     <string name="report_post">Αναφορά Ανάρτησης</string>
@@ -907,7 +886,6 @@
     <string name="sort_new_comments">Νέα Σχόλια</string>
     <string name="settings_collapse_favorite_communities_section_title">Σύμπτυξη Τμήματος Αγαπημένων Κοινοτήτων</string>
     <string name="theme_item_community_color_detail">Εφαρμόστηκε σε: Όνομα κοινότητας</string>
-    <string name="add_community_or_user_to_multireddit_failed">Αδυναμία προσθήκης της %1$s στην πολυκοινότητα %2$s</string>
     <string name="theme_item_filled_card_view_background_color_detail">Εφαρμόστηκε σε: Παρασκήνιο μιας ανάρτησης σε προβολή γεμισμένης κάρτας, κάποια πεδία επεξεργασίας κειμένου</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">Εφαρμόστηκε σε: Παρασκήνιο μιας αναγνωσμένης ανάρτησης σε προβολή γεμισμένης κάρτας</string>
     <string name="theme_item_filled_card_view_background_color">Χρώμα Παρασκηνίου Προβολής Γεμισμένης Κάρτας</string>
@@ -921,7 +899,6 @@
     <string name="unblock_user_success">Έγινε άρση αποκλεισμού</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Κοινοποίησε συνδέσμους στη τοπική σου οντότητα αντί για την αρχική οντότητα δημιουργίας.</string>
     <string name="sort_most_comments">Περισσότερα Σχόλια</string>
-    <string name="url_cannot_be_null_or_empty">Το URL δε μπορεί να είναι null ή κενό</string>
     <string name="separate_down_and_up_votes">Διαχωρισμός Θετικής και Αρνητικής ψήφου</string>
     <string name="sort_scaled">Κλιμακωμένο</string>
     <string name="token_expired">Ληγμένο Διακριτικό</string>
@@ -939,5 +916,4 @@
     <string name="settings_dont_hide_saved_read_posts_automatically">Να μην γίνεται αυτόματη απόκρυψη αναγνωσμένων αναρτήσεων</string>
     <string name="deleted_by_creator">διαγράφηκε από τον δημιουργό</string>
     <string name="removed_by_moderator">Αφαιρέθηκε από συντονιστή</string>
-    <string name="failed_to_check_token_validity">Αποτυχία ελέγχου εγκυρότητας αναγνωριστικού: %s</string>
 </resources>

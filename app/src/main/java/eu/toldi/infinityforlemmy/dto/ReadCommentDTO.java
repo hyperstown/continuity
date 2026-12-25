@@ -11,16 +11,4 @@ public class ReadCommentDTO {
         this.read = read;
         this.auth = auth;
     }
-
-    public int getComment_reply_id() {
-        return comment_reply_id;
-    }
-
-    public boolean isRead() {
-        return read;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

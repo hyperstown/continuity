@@ -8,13 +8,13 @@
     <string name="edit_comment_activity_label">Hozzászólás szerkesztése</string>
     <string name="view_message_activity_label">Postaláda</string>
     <string name="settings_activity_label">Beállítások</string>
-    <string name="create_multi_reddit_activity_label">Multireddit létrehozása</string>
+    <string name="create_multi_reddit_activity_label">Multiközösség létrehozása</string>
     <string name="community_multiselection_activity_label">Közösségek kiválasztása</string>
     <string name="custom_theme_listing_activity_label">Egyedi témák</string>
     <string name="customize_theme_activity_label">Téma szerkesztése</string>
     <string name="customize_theme_activity_create_theme_label">Téma létrehozása</string>
     <string name="theme_preview_activity_label">Téma előnézet</string>
-    <string name="edit_multi_reddit_activity_label">Multireddit szerkesztése</string>
+    <string name="edit_multi_reddit_activity_label">Multiközösség szerkesztése</string>
     <string name="send_private_message_activity_label">PM küldése</string>
     <string name="navigation_drawer_open">Navigációs fiók megnyitása</string>
     <string name="navigation_drawer_close">Navigációs fiók bezárása</string>
@@ -35,14 +35,13 @@
     <string name="action_unmark_nsfw">NSFW-nek jelölés visszavonása</string>
     <string name="action_change_post_layout">Bejegyzések elrendezése</string>
     <string name="action_save">Mentés</string>
-    <string name="action_edit_multi_reddit">Multireddit szerkesztése</string>
-    <string name="action_delete_multi_reddit">Multireddit törlése</string>
+    <string name="action_edit_multi_reddit">Multiközösség szerkesztése</string>
+    <string name="action_delete_multi_reddit">Multiközösség törlése</string>
     <string name="action_share">Megosztás</string>
     <string name="action_preview">Előnézet</string>
     <string name="action_report">Bejelentés</string>
     <string name="action_set_wallpaper">Beállítás háttérképként</string>
     <string name="action_send_private_message">Privát üzenet küldése</string>
-    <string name="parse_user_info_error">Felhasználó adat elemzési hiba</string>
     <string name="no_system_webview_error">Hiba a rendszer WebView szolgáltatásának megnyitása közben</string>
     <string name="error_loading_image_tap_to_retry">Hiba a kép megjelenítésekor. Koppints az újrapróbálkozáshoz.</string>
     <string name="load_posts_error">Hiba a poszt megjelenítésekor. Koppints az újrapróbálkozáshoz.</string>
@@ -53,7 +52,7 @@
     <string name="no_comments">Nem található komment</string>
     <string name="no_communities">Nem található közösség</string>
     <string name="no_users">Nem található felhasználó</string>
-    <string name="no_multi_reddits">Nem található multireddit</string>
+    <string name="no_multi_reddits">Nem található multiközösség</string>
     <string name="no_storage_permission">Nincs tárhely engedély a fájl mentéséhez</string>
     <string name="load_comments_failed">Hiba a kommentek betöltése közben. Koppints az újraprbálkozáshoz.</string>
     <string name="retry">Próbáld újra</string>
@@ -65,7 +64,7 @@
     <string name="nsfw">NSFW</string>
     <string name="profile">Profil</string>
     <string name="subscriptions">Feliratkozások</string>
-    <string name="multi_reddit">MultiKözösség</string>
+    <string name="multi_reddit">Multiközösség</string>
     <string name="inbox">Postaláda</string>
     <string name="upvoted">Upvoteolt</string>
     <string name="downvoted">Downvoteolt</string>
@@ -75,19 +74,12 @@
     <string name="subscribers_number_detail">%1$,d Feliratkozó</string>
     <string name="cannot_fetch_community_info">Közösség infó nem szerezhető meg</string>
     <string name="cannot_fetch_user_info">Felhasználó infó nem megszerezhető</string>
-    <string name="cannot_fetch_sidebar">Oldalsáv infó nem megszerezhető</string>
     <string name="subscribe">Feliratkozás</string>
     <string name="unsubscribe">Leiratkozás</string>
     <string name="subscribed">Feliratkozva</string>
     <string name="subscribe_failed">Feliratkozás sikertelen</string>
     <string name="unsubscribed">Leiratkozott</string>
     <string name="unsubscribe_failed">Leiratkozás sikertelen</string>
-    <string name="follow">Követés</string>
-    <string name="unfollow">Követés megszüntetése</string>
-    <string name="followed">Követett</string>
-    <string name="follow_failed">Követés sikertelen</string>
-    <string name="unfollowed">Követés megszüntetve</string>
-    <string name="unfollow_failed">Követés megszüntetése sikertelen</string>
     <string name="content_description_banner_imageview">Közösség banner kép</string>
     <string name="no_posts_no_lazy_mode">Nincs rendelkezésre álló poszt</string>
     <string name="lazy_mode_start">Lusta mód kezdődik: %1$.1fs</string>
@@ -109,9 +101,9 @@
     <string name="post_title_hint">Cím</string>
     <string name="choose_a_communities">Válassz közösséget</string>
     <string name="rules">Szabályok</string>
-    <string name="communities">Közösségeg</string>
+    <string name="communities">Közösségek</string>
     <string name="users">Felhasználók</string>
-    <string name="multi_reddits">Multiredditek</string>
+    <string name="multi_reddits">Multiközösségek</string>
     <string name="bottom_sheet_post_text">Szöveg</string>
     <string name="bottom_sheet_post_link">Link</string>
     <string name="post_type_image">Kép</string>
@@ -278,7 +270,6 @@
     <!-- what does /m/ refer to here? -->
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Itt nincsenek fejlesztői beállítésok</string>
-    <string name="no_link_available">Nem lehet megszerezni a linker</string>
     <string name="discard">Elveted\?</string>
     <string name="yes">Igen</string>
     <string name="no">Nem</string>
@@ -306,7 +297,6 @@
     <string name="elapsed_time_years_ago">%1$d év</string>
     <string name="share_this_app">Nézz rá a Continuityre, ami egy remek Lemmy kliens!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Hiba a közösség nevének megszerzésekor</string>
     <string name="share_post_link">Poszt link megosztása</string>
     <string name="share_image_link">Kép link megosztása</string>
     <string name="share_gif_link">Gif link megosztása</string>
@@ -436,10 +426,10 @@
     <string name="theme_item_community_color">Közösség szín</string>
     <string name="theme_item_community_color_detail">Beállítva: Közösség névre</string>
     <string name="theme_item_submitter_color">Beküldő</string>
-    <string name="theme_item_submitter_color_detail">Beállítva: Beküldő flairre a kommentekben</string>
+    <string name="theme_item_submitter_color_detail">Beállítva: Beküldő a kommentekben</string>
     <string name="theme_item_moderator_color">Moderátor</string>
     <!-- Instead of "Moderator in comments" imo it should be "Moderator flair in comments". -->
-    <string name="theme_item_moderator_color_detail">Beállítva: Moderátor flairre a kommentekben</string>
+    <string name="theme_item_moderator_color_detail">Beállítva: Moderátor a kommentekben</string>
     <string name="theme_item_single_comment_thread_background_color">Egyedülálló komment thread háttérszín</string>
     <string name="theme_item_single_comment_thread_background_color_detail">Beállítva: Egyedülálló kommentekre</string>
     <string name="theme_item_unread_message_background_color">Olvasatlan üzenet háttérszín</string>
@@ -511,8 +501,8 @@
     <string name="secondary_text_preview">Másodlagos szöveg</string>
     <string name="post_title_preview">Ez egy poszt</string>
     <string name="post_content_preview">Ez a gravitáció poén kezd egy kicsit öreg lenni, de mindig bedőlök neki.</string>
-    <string name="edit_multi_reddit">Multireddit szerkeztése</string>
-    <string name="delete_multi_reddit">Multireddit törlése</string>
+    <string name="edit_multi_reddit">Multiközösség szerkesztése</string>
+    <string name="delete_multi_reddit">Multiközösség törlése</string>
     <string name="report_successful">Jelentve</string>
     <string name="report_failed">Jelentés nem sikerült</string>
     <string name="subscribed_feed">Home</string>
@@ -537,7 +527,7 @@
     <string name="settings_tab_count">Fülek száma</string>
     <string name="settings_show_tab_names">Fülek nevének megjelenítése</string>
     <string name="settings_more_tabs_summary">Több fül</string>
-    <string name="settings_more_tabs_info_summary">A következő opció engedélyezése nemkívánt működést fog okozni: A fülek lehet lehet, hogy minden tartalmukat elvesztik, ha váltanak köztük. Ez olyan, mint frissíteni egy oldalt.</string>
+    <string name="settings_more_tabs_info_summary">Ezek mindegyike közösségek vagy multiközösségek füleit adja hozzá az első fülek után. Sok fül esetén egy fül újra betölti a posztjait, amikor visszatérsz hozzá.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Kedvenc feliratkozott közösségek megjelenítése</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Feliratkozott közösségek megjelenítése</string>
     <string name="settings_download_location_title">Letöltés hely</string>
@@ -566,10 +556,7 @@
     <string name="settings_bottom_app_bar_option_4">4. opció</string>
     <string name="settings_bottom_app_bar_fab">Lebegő művelet gomb</string>
     <string name="settings_data_saving_mode">Adatcsökkentő mód</string>
-    <string name="settings_data_saving_mode_info_summary">Adatcsökkentő módban:
-\nElőnézeti képek alacsonyabb felbontásban lesznek.
-\nReddit videók alacsonyabb felbontásban lesznek.
-\nVideó autómatikus lejátszása le van tiltva.</string>
+    <string name="settings_data_saving_mode_info_summary">Adatcsökkentő módban:\nAz előnézeti képek alacsonyabb felbontásban lesznek.\nA videók automatikus lejátszása le van tiltva.</string>
     <string name="settings_translation_title">Fordítás</string>
     <string name="settings_credits_national_flags">Nemzeti zászlók</string>
     <string name="settings_credits_national_flags_summary">Az ikont a Freepik készítette a www.flaticon.com-ról</string>
@@ -590,7 +577,6 @@
     <string name="change_post_layout">Poszt elrendezése megváltoztatása</string>
     <string name="warning">Figyelem</string>
     <string name="this_is_a_nsfw_community">Ez egy NSFW közösség.</string>
-    <string name="this_user_has_nsfw_content">Ennek a felhasználónak van NSFW tartlama</string>
     <string name="dismiss">Elutasít</string>
     <string name="leave">Elhagy</string>
     <string name="go_to_community">Közösséghez</string>
@@ -606,7 +592,6 @@
     <string name="settings_miscellaneous_title">Egyéb</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO elfogás animáció</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptikus visszajelzés</string>
-    <string name="settings_hide_community_description_title">Közösség leírás elrejtése</string>
     <string name="settings_disable_image_preview_title">Kép előnézet tiltása adatcsökkentő módban</string>
     <string name="settings_swipe_action_swipe_left_title">Csúsztass balra</string>
     <string name="settings_swipe_action_swipe_right_title">Csúsztass jobbra</string>
@@ -619,7 +604,7 @@
     <string name="customize_post_filter_activity_label">Poszt szűrő testreszabása</string>
     <string name="filtered_posts_activity_subtitle">Szűrt posztok</string>
     <string name="post_filter_preference_activity_label">Poszt szűrő</string>
-    <string name="multireddit_selection_activity_label">Multireddit kiválasztása</string>
+    <string name="multireddit_selection_activity_label">Multiközösség kiválasztása</string>
     <string name="action_read_all_messages">Összes üzenet olvasása</string>
     <string name="search_only_communities_hint">Közösségek keresése</string>
     <string name="search_only_users_hint">Felhasználók keresése</string>
@@ -651,8 +636,8 @@
     <string name="only_nsfw">Csak NSFW</string>
     <string name="title_excludes_strings_hint">Cím: kulcsszavak (kulcs1,kulcs2) kizárása</string>
     <string name="title_excludes_regex_hint">Cím: regex kizárása</string>
-    <string name="exclude_communities_hint">Közösségek (pl. memes,AskLemmy) kizárása</string>
-    <string name="exclude_users_hint">Felhasználók (pl. Hostileenemy,random) kizárása</string>
+    <string name="exclude_communities_hint">Közösségek (pl. memes,news@lemmy.world) kizárása</string>
+    <string name="exclude_users_hint">Felhasználók (pl. alice,bob@lemmy.world) kizárása</string>
     <string name="post_filter_name_hint">Poszt szűrő neve</string>
     <string name="post_filter_requires_a_name">Mi a neve ennek a poszt szűrőnek\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' már létezik</string>
@@ -660,13 +645,12 @@
     <string name="home">Home</string>
     <string name="post_filter_usage_community">Közösség: %1$s</string>
     <string name="post_filter_usage_user">Felhasználó: %1$s</string>
-    <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
+    <string name="post_filter_usage_multireddit">Multiközösség: %1$s</string>
     <string name="post_filter_usage_search">Keresés</string>
     <string name="community">Közösség</string>
     <string name="user">Felhasználó</string>
     <string name="read_all_messages_success">Összes üzenet törlése sikeres</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s hozzáadva multireddithez %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Nem lehet hozáadni %1$s-t a %2$s multireddithez</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s hozzáadva a következő multiközösséghez: %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Koppints a média megjelenítéséhez gallléria elrendezésben.</string>
     <string name="settings_hide_post_type">Poszt típus elrejtése</string>
     <string name="settings_hide_the_number_of_votes">Szavazások számának elrejtése</string>
@@ -721,7 +705,7 @@
     <string name="settings_enable_material_you_summary">Személyre szabhatja a Continuity-t a háttérképe alapján</string>
     <string name="settings_apply_material_you_title">Alkalmazza a Material You témát</string>
     <string name="settings_apply_material_you_summary">Abban az esetben, ha a Continuity nem változtatta meg a témát</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">Kedvenc MultiKözösségek mutatása</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">Kedvenc multiközösségek mutatása</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">NSFW média mentése más helyre</string>
     <string name="settings_nsfw_download_location_title">NSFW Letültési hely</string>
     <string name="comment_continue_thread">Száll folytatása</string>
@@ -733,19 +717,17 @@
 \nEllenkező esetben nevezze át őket, mielőtt engedélyezné az Material You témát.</string>
     <string name="settings_more_tabs_show_multireddits_title">Multiközösségek mutatása</string>
     <string name="instance_info">Példány információ</string>
-    <string name="unblock_community_success">Közösségi tiltása feloldva!</string>
-    <string name="unblock_community">Közösségi tiltásának feloldása</string>
+    <string name="unblock_community_success">Közösség tiltása feloldva!</string>
+    <string name="unblock_community">Közösség tiltásának feloldása</string>
     <string name="block_community_success">Közösség tiltva!</string>
     <string name="blocks">Tiltások</string>
     <string name="instance_cannot_be_empty">A példány mező nem hagyható üresen.</string>
     <string name="username_cannot_be_empty">A felhasználónév mező nem hagyható üresen.</string>
-    <string name="block_community">Közösség tilása
-\n</string>
+    <string name="block_community">Közösség tiltása</string>
     <string name="use_circular_fab">Kör alakú FAB használata</string>
     <string name="replies">Válaszok</string>
     <string name="mentions">Megemlítések</string>
     <string name="could_not_resolve_link">URL feloldása sikertelen :(</string>
-    <string name="url_cannot_be_null_or_empty">Az URL nem lehet null vagy üres</string>
     <string name="anonymous_account_instance">Anonymous Fiók példánya</string>
     <string name="sort_time_9months">9 hónap</string>
     <string name="sort_time_6months">6 hónap</string>
@@ -755,10 +737,9 @@
     <string name="user_login">Bejelentkezés</string>
     <string name="user_password">Jelszó</string>
     <string name="user_username">Felhasználónév vagy email cím</string>
-    <string name="i_understand">Megértettem</string>
     <string name="go_to_settings">Beállítások</string>
     <string name="denied_notification_permission">Az értesítési engedélyt nem lett megadva</string>
-    <string name="block_community_failed">Közösség tilása sikertelen</string>
+    <string name="block_community_failed">A közösség tiltása sikertelen</string>
     <string name="password_cannot_be_empty">A jelszó mező nem hagyható üresen.</string>
     <string name="user_2fa_token">2FA token (ha szükséges)</string>
     <string name="settings_category_community_and_user_pages_title">Közösségi és Felhasználói oldalak</string>
@@ -768,7 +749,6 @@
     <string name="settings_hide_user_instance">Felhasználó példányának elrejtése</string>
     <string name="report_post">Poszt jelentése</string>
     <string name="community_number_detail">%1$,d Közösség</string>
-    <string name="posting_gallery">Poszt galéria</string>
     <string name="settings_number_of_columns_in_post_feed_unfolded_landscape_title">Döntve (kihajtva)</string>
     <string name="settings_backup_settings_summary">A mentési fájl jelszava \"123321\".</string>
     <string name="settings_collapse_account_section_title">Fiók rész összecsukása</string>
@@ -793,7 +773,6 @@
     <string name="settings_app_lock_timeout_title">Alkalmazás zár időkorlátja</string>
     <string name="settings_enable_fold_support_title">Összecsukható telefon támogatás engedélyezése</string>
     <string name="settings_link_handler_value_external_browser">Külső alkalmazás</string>
-    <string name="action_contact_mods">Kapcsolatfelvétel moderátorokkal</string>
     <string name="settings_loop_video_title">Videók ismétlése</string>
     <string name="post_count_detail">%1$,d Poszt</string>
     <string name="comment_count_detail">%1$,d Komment</string>

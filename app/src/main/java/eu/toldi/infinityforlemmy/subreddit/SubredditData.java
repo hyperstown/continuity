@@ -360,10 +360,6 @@ public class SubredditData implements Parcelable {
         return subscribers;
     }
 
-    public String getCreatedUTC() {
-        return published;
-    }
-
     public String getSidebarDescription() {
         return description;
     }

@@ -3,18 +3,18 @@
     <string name="login_activity_label">Autentificare</string>
     <string name="comment_activity_label">Trimite Comentariu</string>
     <string name="comment_activity_label_is_replying">Răspunde</string>
-    <string name="community_selection_activity_label">Alege un Subreddit</string>
+    <string name="community_selection_activity_label">Alege o comunitate</string>
     <string name="edit_post_activity_label">Editare Postare</string>
     <string name="edit_comment_activity_label">Editare Comentariu</string>
     <string name="view_message_activity_label">Mesaje</string>
     <string name="settings_activity_label">Setări</string>
-    <string name="create_multi_reddit_activity_label">Creează Multireddit</string>
-    <string name="community_multiselection_activity_label">Selectează Subreddit-uri</string>
+    <string name="create_multi_reddit_activity_label">Creează multicomunitate</string>
+    <string name="community_multiselection_activity_label">Selectează comunități</string>
     <string name="custom_theme_listing_activity_label">Teme Personalizate</string>
     <string name="customize_theme_activity_label">Personalizează Tema</string>
     <string name="customize_theme_activity_create_theme_label">Creează Temă</string>
     <string name="theme_preview_activity_label">Previzulizează Tema</string>
-    <string name="edit_multi_reddit_activity_label">Editează Multireddit</string>
+    <string name="edit_multi_reddit_activity_label">Editează multicomunitatea</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
     <string name="send_private_message_activity_label">Trimite PM</string>
@@ -40,29 +40,27 @@
     <string name="action_unmark_nsfw">Anulare marcaj NSFW</string>
     <string name="action_change_post_layout">Modifică Aspectul Postării</string>
     <string name="action_save">Salvează</string>
-    <string name="action_edit_multi_reddit">Modifică Multireddit</string>
-    <string name="action_delete_multi_reddit">Șterge Multireddit</string>
+    <string name="action_edit_multi_reddit">Modifică multicomunitatea</string>
+    <string name="action_delete_multi_reddit">Șterge multicomunitatea</string>
     <string name="action_share">Distribuie</string>
     <string name="action_preview">Previzualizează</string>
     <string name="action_report">Raportează</string>
     <string name="action_set_wallpaper">Setează ca Fundal</string>
     <string name="action_send_private_message">Trimite Mesaj Privat</string>
-    <string name="parse_user_info_error">Eroare la afișarea informației utilizatorului</string>
     <string name="no_system_webview_error">Eroare la deschiderea WebView-ului sistemului</string>
     <string name="error_loading_image_tap_to_retry">Eroare la încărcarea imaginii. Atinge pentru a reîncerca.</string>
     <string name="load_posts_error">Eroare la încărcarea postărilor.
 \nAtinge pentru a reîncerca.</string>
     <string name="load_post_error">Eroare la încărcarea postării.
 \nAtinge pentru a reîncerca.</string>
-    <string name="search_communities_error">Eroare la căutarea subreddit-urilor.
-\nAtinge pentru a reîncerca.</string>
+    <string name="search_communities_error">Eroare la căutarea comunităților.\nAtinge pentru a reîncerca.</string>
     <string name="search_users_error">Eroare la căutarea utilizatorilor.
 \nAtinge pentru a reîncerca.</string>
     <string name="no_posts">Nicio postare găsită</string>
     <string name="no_comments">Niciun comentariu găsit</string>
-    <string name="no_communities">Niciun subreddit găsit</string>
+    <string name="no_communities">Nicio comunitate găsită</string>
     <string name="no_users">Niciun utilizator găsit</string>
-    <string name="no_multi_reddits">Niciun Multireddit găsit</string>
+    <string name="no_multi_reddits">Nicio multicomunitate găsită</string>
     <string name="no_storage_permission">Nu există permisiunea de stocare pentru a salva acest fișier</string>
     <string name="load_comments_failed">Eroare la încărcarea comentariilor.
 \nAtinge pentru a reîncerca.</string>
@@ -88,22 +86,15 @@
     <!-- Fuzzy -->
     <string name="subscribers_number_detail">%1$,d Abonați</string>
     <!-- Fuzzy -->
-    <string name="cannot_fetch_community_info">Nu s-au găsit informații despre subreddit</string>
+    <string name="cannot_fetch_community_info">Nu s-au găsit informații despre comunitate</string>
     <string name="cannot_fetch_user_info">Nu s-au găsit informații despre utilizator</string>
-    <string name="cannot_fetch_sidebar">Nu s-a putut prelua bara laterală</string>
     <string name="subscribe">Abonare</string>
     <string name="unsubscribe">Dezabonare</string>
     <string name="subscribed">Abonat</string>
     <string name="subscribe_failed">Abonare eșuată</string>
     <string name="unsubscribed">Dezabonat</string>
     <string name="unsubscribe_failed">Dezabonare eșuată</string>
-    <string name="follow">Urmărește</string>
-    <string name="unfollow">Nu mai urmări</string>
-    <string name="followed">Urmărit</string>
-    <string name="follow_failed">Eșuare urmărire</string>
-    <string name="unfollowed">Nu îl mai urmărești</string>
-    <string name="unfollow_failed">Eșuare scoaterea din urmăriri</string>
-    <string name="content_description_banner_imageview">Imagine Banner a Subreddit-ului</string>
+    <string name="content_description_banner_imageview">Imagine banner a comunității</string>
     <string name="no_posts_no_lazy_mode">Nicio postare disponibilă</string>
     <string name="lazy_mode_start">Mod Leneș începe în %1$.1fs</string>
     <string name="lazy_mode_stop">Mod Leneș oprit</string>
@@ -115,17 +106,17 @@
     <string name="message_username_required">Hei, cui vrei să trimiți acest mesaj\?</string>
     <string name="message_content_required">Trebuie să spui destinatarului ceva</string>
     <string name="send_message_success">Mesaj trimis</string>
-    <string name="select_a_community">Alege un subreddit mai întâi</string>
+    <string name="select_a_community">Alege o comunitate mai întâi</string>
     <string name="title_required">Postarea are nevoie de un titlu bun</string>
     <string name="download_started">Descărcarea a început. Verifică notificarea pentru progres.</string>
     <string name="comment_load_more_comments_failed">Încărcarea a eșuat. Atinge pentru a reîncerca.</string>
     <string name="loading">Se încarcă</string>
     <string name="post_title_hint">Titlu</string>
-    <string name="choose_a_communities">Selectează un subreddit</string>
+    <string name="choose_a_communities">Selectează o comunitate</string>
     <string name="rules">Reguli</string>
-    <string name="communities">Subreddit-uri</string>
+    <string name="communities">Comunități</string>
     <string name="users">Utilizatori</string>
-    <string name="multi_reddits">MultiReddit-uri</string>
+    <string name="multi_reddits">Multicomunități</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Link</string>
     <string name="post_type_image">Imagine</string>
@@ -135,7 +126,7 @@
     <string name="spoiler">Spoiler</string>
     <!-- Fuzzy -->
     <string name="search_in">Caută în</string>
-    <string name="all_communities">Toate subreddit-urile</string>
+    <string name="all_communities">Toate comunitățile</string>
     <string name="sort_best">Cel mai bun</string>
     <string name="sort_hot">Popular</string>
     <string name="sort_new">Nou</string>
@@ -275,7 +266,7 @@
     <string name="settings_customize_amoled_theme_title">Temă Amoled</string>
     <string name="settings_manage_themes_title">Gestionează Temele</string>
     <string name="settings_advanced_master_title">Avansat</string>
-    <string name="settings_delete_all_communities_data_in_database_title">Șterge Toate Subreddit-urile din Baza de Date</string>
+    <string name="settings_delete_all_communities_data_in_database_title">Șterge toate comunitățile din baza de date</string>
     <string name="settings_delete_all_users_data_in_database_title">Șterge Toți Utilizatorii din Baza de Date</string>
     <string name="settings_delete_all_sort_type_data_in_database_title">Șterge Toate Tipurile de Sortare din Baza de Date</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Șterge Toate Aspectele de Postare din Baza de Date</string>
@@ -287,7 +278,6 @@
     <string name="settings_tab_title">Titlu</string>
     <string name="settings_tab_post_type">Tip</string>
     <string name="no_developer_easter_egg">Aici nu există opțiuni pentru dezvoltatori</string>
-    <string name="no_link_available">Nu s-a putut obține link-ul</string>
     <string name="discard">Renunți\?</string>
     <string name="yes">Da</string>
     <string name="no">Nu</string>
@@ -320,7 +310,6 @@
     <string name="elapsed_time_years_ago">%1$d Ani</string>
     <string name="share_this_app">Aruncați o privire la Continuity, un client Lemmy grozav!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Eroare la obținerea numelui subreddit-ului</string>
     <string name="share_post_link">Distribuie Link-ul Postării</string>
     <string name="share_image_link">Distribuie Link-ul Imaginii</string>
     <string name="share_gif_link">Distribuie Link-ul Gif-ului</string>
@@ -448,8 +437,8 @@
     <string name="theme_item_unsubscribed_color_detail">Aplicat pe: Butonul de abonare</string>
     <string name="theme_item_username_color">Culoarea Numelui de Utilizator</string>
     <string name="theme_item_username_color_detail">Aplicat pe: Nume de utilizator</string>
-    <string name="theme_item_community_color">Culoare Subreddit</string>
-    <string name="theme_item_community_color_detail">Aplicat pe: Numele subreddit-ului</string>
+    <string name="theme_item_community_color">Culoarea comunității</string>
+    <string name="theme_item_community_color_detail">Aplicat pe: Numele comunității</string>
     <string name="theme_item_submitter_color">Autor</string>
     <string name="theme_item_submitter_color_detail">Aplicat pe: Autor în comentarii</string>
     <string name="theme_item_moderator_color">Moderator</string>
@@ -516,7 +505,7 @@
     <string name="parse_theme_failed">Afișarea Temei a Eșuat</string>
     <string name="duplicate_theme_name_dialog_title">Există o Temă Duplicată</string>
     <string name="override">Înlocuiește</string>
-    <string name="delete_all_communities_success">Toate subreddit-urile au fost șterse cu succes</string>
+    <string name="delete_all_communities_success">Toate comunitățile au fost șterse cu succes</string>
     <string name="delete_all_users_success">Toți utilizatorii au fost șterși cu succes</string>
     <string name="delete_all_sort_types_success">Toate tipurile de sortare au fost șterse cu succes</string>
     <string name="delete_all_post_layouts_success">Toate aspectele de postare au fost șterse cu succes</string>
@@ -526,8 +515,8 @@
     <string name="secondary_text_preview">Text Secundar</string>
     <string name="post_title_preview">Aceasta este o postare</string>
     <string name="post_content_preview">Această glumă despre gravitație puțin a învechit, dar mereu mă face să pic de râs.</string>
-    <string name="edit_multi_reddit">Editează Multireddit</string>
-    <string name="delete_multi_reddit">Șterge Multireddit</string>
+    <string name="edit_multi_reddit">Editează multicomunitatea</string>
+    <string name="delete_multi_reddit">Șterge multicomunitatea</string>
     <!-- Fuzzy -->
     <string name="report_successful">Raportat</string>
     <string name="report_failed">Raport eșuat</string>
@@ -553,15 +542,14 @@
     <string name="settings_tab_count">Număr de File</string>
     <string name="settings_show_tab_names">Afișează Numele Filelor</string>
     <string name="settings_more_tabs_summary">Mai Multe File</string>
-    <string name="settings_more_tabs_info_summary">Activarea următoarelor opțiuni va cauza un comportament neintenționat:
-\nEste posibil ca filele să piardă tot conținutul după trecerea la altele. Acest lucru se aseamănă cu reîmprospătarea paginii.</string>
-    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Afișează Subreddit-urile Abonate Favorite</string>
-    <string name="settings_more_tabs_show_subscribed_communities_title">Afișează Subreddit-urile Abonate</string>
+    <string name="settings_more_tabs_info_summary">Fiecare dintre aceste opțiuni adaugă file pentru comunități sau multicomunități după primele file. Cu multe file, o filă își reîncarcă postările când revii la ea.</string>
+    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Afișează comunitățile abonate favorite</string>
+    <string name="settings_more_tabs_show_subscribed_communities_title">Afișează comunitățile abonate</string>
     <string name="settings_download_location_title">Locație de Descărcare</string>
     <string name="settings_image_download_location_title">Locația de Descărcare a Imaginilor</string>
     <string name="settings_gif_download_location_title">Locația de Descărcare a Gif-urilor</string>
     <string name="settings_video_download_location_title">Locația de Descărcare a Videoclipurilor</string>
-    <string name="settings_separate_folder_for_each_community">Dosar Separat pentru Fiecare Subreddit</string>
+    <string name="settings_separate_folder_for_each_community">Dosar separat pentru fiecare comunitate</string>
     <string name="settings_swipe_action_title">Acțiune de Glilsare</string>
     <string name="settings_disable_swiping_between_tabs_title">Dezactivează Glisarea între File</string>
     <string name="settings_enable_swipe_action_title">Activează Acțiunea de Glisare</string>
@@ -580,7 +568,7 @@
     <string name="settings_bottom_app_bar_option_4">Opțiunea 4</string>
     <string name="settings_bottom_app_bar_fab">Buton de Acțiune Plutitor</string>
     <string name="settings_data_saving_mode">Regim de Economisire a Datelor</string>
-    <string name="settings_data_saving_mode_info_summary">În regimul de economisire a datelor: Imaginile de previzualizare au o rezoluție mai mică. Videoclipurile Lemmy au o rezoluție mai mică. Redarea automată a videoclipurilor este dezactivată.</string>
+    <string name="settings_data_saving_mode_info_summary">În regimul de economisire a datelor: Imaginile de previzualizare au o rezoluție mai mică. Redarea automată a videoclipurilor este dezactivată.</string>
     <string name="settings_translation_title">Traducere</string>
     <string name="settings_credits_national_flags">Steaguri Naționale</string>
     <string name="settings_credits_national_flags_summary">Pictogramă realizată de Freepik din www.flaticon.com</string>
@@ -601,16 +589,15 @@
     <string name="change_post_layout">Schimbă Aspectul Postării</string>
     <!-- Fuzzy -->
     <string name="warning">Avertisment</string>
-    <string name="this_is_a_nsfw_community">Acesta este un subreddit NSFW.</string>
-    <string name="this_user_has_nsfw_content">Acest utilizator are conținut NSFW</string>
+    <string name="this_is_a_nsfw_community">Aceasta este o comunitate NSFW.</string>
     <string name="dismiss">Respinge</string>
     <string name="leave">Ieși</string>
-    <string name="go_to_community">Merge la Subreddit</string>
+    <string name="go_to_community">Mergi la comunitate</string>
     <string name="go_to_user">Mergi la Utilizator</string>
     <string name="go_to_thing_hint">Nume</string>
     <string name="random">Aleatoriu</string>
-    <string name="random_community">Subreddit aleatoriu</string>
-    <string name="random_nsfw_community">Subreddit NSFW Aleatoriu</string>
+    <string name="random_community">Comunitate aleatorie</string>
+    <string name="random_nsfw_community">Comunitate NSFW aleatorie</string>
     <string name="random_post">Postare Aleatorie</string>
     <string name="random_nsfw_post">Postare NSFW Aleatorie</string>
     <string name="fetch_random_thing_failed">Încearcă din nou mai târziu</string>
@@ -618,7 +605,6 @@
     <string name="settings_miscellaneous_title">Diverse</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animație de Capturare a OZN-urilor</string>
     <string name="settings_swipe_action_haptic_feedback_title">Răspuns Tactil</string>
-    <string name="settings_hide_community_description_title">Ascunde Descrierea Subreddit-ului</string>
     <string name="settings_disable_image_preview_title">Dezactivarea Previzualizării Imaginilor în Regimul de Economisire a Datelor</string>
     <string name="settings_swipe_action_swipe_left_title">Glisează spre Stânga</string>
     <string name="settings_swipe_action_swipe_right_title">Glisează spre Dreapta</string>
@@ -631,9 +617,9 @@
     <string name="customize_post_filter_activity_label">Personalizează Filtrul de Postări</string>
     <string name="filtered_posts_activity_subtitle">Posturi Filtrate</string>
     <string name="post_filter_preference_activity_label">Filtru de Postări</string>
-    <string name="multireddit_selection_activity_label">Selectează un Multireddit</string>
+    <string name="multireddit_selection_activity_label">Selectează o multicomunitate</string>
     <string name="action_read_all_messages">Citește Toate Mesajele</string>
-    <string name="search_only_communities_hint">Caută subreddit-uri</string>
+    <string name="search_only_communities_hint">Caută comunități</string>
     <string name="search_only_users_hint">Caută utilizatori</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galerie</string>
@@ -647,8 +633,8 @@
     <string name="settings_hide_read_posts_automatically_title">Ascunde Automat Mesajele Citite</string>
     <string name="settings_sort_type_title">Tip de Sortare</string>
     <string name="settings_save_sort_type_title">Salvează Tipul de Sortare</string>
-    <string name="settings_community_default_sort_type_title">Tip de Sortare Implicit pentru Subreddit</string>
-    <string name="settings_community_default_sort_time_title">Timp de Sortare Implicit pentru Subreddit</string>
+    <string name="settings_community_default_sort_type_title">Tip de sortare implicit pentru comunități</string>
+    <string name="settings_community_default_sort_time_title">Timp de sortare implicit pentru comunități</string>
     <string name="settings_user_default_sort_type_title">Tip de Sortare Implicit pentru Utilizator</string>
     <string name="settings_user_default_sort_time_title">Timp de Sortare Implicit pentru utilizator</string>
     <string name="open_link">Deschide Link</string>
@@ -663,21 +649,20 @@
     <string name="only_nsfw">Doar NSFW</string>
     <string name="title_excludes_strings_hint">Titlu: exclude cuvintele cheie (cheie1,cheie2)</string>
     <string name="title_excludes_regex_hint">Titlu: exclude regex</string>
-    <string name="exclude_communities_hint">Exclude subreddit-uri (de ex. funny, AskReddit)</string>
-    <string name="exclude_users_hint">Exclude utilizatori (de ex. Hostilenemy, random)</string>
+    <string name="exclude_communities_hint">Exclude comunități (de ex. memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Exclude utilizatori (de ex. alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Numele Filtrului de Postări</string>
     <string name="post_filter_requires_a_name">Care este numele acestui filtru de post\?</string>
     <string name="duplicate_post_filter_dialog_title">%1$s\' Există Deja</string>
     <string name="home">Acasă</string>
-    <string name="post_filter_usage_community">Subreddit: %1$s</string>
+    <string name="post_filter_usage_community">Comunitate: %1$s</string>
     <string name="post_filter_usage_user">Utilizator: %1$s</string>
-    <string name="post_filter_usage_multireddit">MultiReddit: %1$s</string>
+    <string name="post_filter_usage_multireddit">Multicomunitate: %1$s</string>
     <string name="post_filter_usage_search">Căutare</string>
-    <string name="community">Subreddit</string>
+    <string name="community">Comunitate</string>
     <string name="user">Utilizator</string>
     <string name="read_all_messages_success">Toate mesajele au fost citite cu succes</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s a fost adăugat la multireddit-ul %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Nu s-a putut adăuga %1$s la multireddit-ul %2$s</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s a fost adăugat la multicomunitatea %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Apăsă pentru a Afișa Fișierele Media din Galerie</string>
     <string name="settings_hide_post_type">Ascunde Tipul de Postare</string>
     <string name="settings_hide_the_number_of_votes">Ascunde Numărul de Voturi</string>
@@ -688,7 +673,7 @@
     <string name="action_share_link">Distribuie Link-ul</string>
     <string name="action_copy_link">Copie Link-ul</string>
     <string name="action_add_to_post_filter">Adaugă la Filtrul de Postări</string>
-    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Nu estompa imaginile NSFW în subreddit-urile NSFW</string>
+    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Nu estompa imaginile NSFW în comunitățile NSFW</string>
     <string name="settings_show_avatar_on_the_right">Afișează Avatarul în Dreapta</string>
     <string name="settings_backup_settings_title">Setări pentru Copie de Rezervă</string>
     <string name="settings_restore_settings_title">Restabilirea Setărilor</string>
@@ -697,10 +682,10 @@
     <string name="settings_navigation_drawer_title">Panou de Navigare</string>
     <string name="settings_collapse_account_section_title">Restrânge Secția de Cont</string>
     <string name="settings_collapse_preferences_section_title">Restrânge Secția de Preferințe</string>
-    <string name="settings_collapse_favorite_communities_section_title">Restrânge Secția Subreddit-urilor Favorite</string>
-    <string name="settings_collapse_subscribed_communities_section_title">Restrânge Secția Subreddit-urilor Abonate</string>
-    <string name="settings_hide_favorite_communities_sections_title">Ascunde Secțiunea Subreddit-urilor Favorite</string>
-    <string name="settings_hide_subscribed_communities_sections_title">Ascunde Secțiunea Subreddit-urilor Abonate</string>
+    <string name="settings_collapse_favorite_communities_section_title">Restrânge secțiunea comunităților favorite</string>
+    <string name="settings_collapse_subscribed_communities_section_title">Restrânge secțiunea comunităților abonate</string>
+    <string name="settings_hide_favorite_communities_sections_title">Ascunde secțiunea comunităților favorite</string>
+    <string name="settings_hide_subscribed_communities_sections_title">Ascunde secțiunea comunităților abonate</string>
     <string name="settings_default_search_result_tab">Fila Implicită a Rezultatelor Căutării</string>
     <string name="device_default">Setare Implicită a Dispozitivului</string>
     <string name="set_by_battery_saver">Setat pe Regim de Economisire Baterie</string>
@@ -728,7 +713,7 @@
     <string name="only_on_cellular_data">Numai pe date celulare</string>
     <string name="upvote">Vot în sus</string>
     <string name="downvote">Vot în jos</string>
-    <string name="exclude_community">Exclude acest subreddit</string>
+    <string name="exclude_community">Exclude această comunitate</string>
     <string name="exclude_user">Exclude acest utilizator</string>
     <string name="exclude_domain">Exclude acest domeniu</string>
     <string name="suggest_title">Sugerează un Titlul</string>
@@ -751,8 +736,7 @@
 \n
 \nÎncă dorești să-l activezi\?</string>
     <string name="reply">Răspunde</string>
-    <string name="posting_gallery">Galeria de Postări</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Aspect Implicit al Postărilor de Tip Link</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Asigură-te că nu ai teme numite
@@ -764,9 +748,9 @@
     <string name="settings_enable_material_you_summary">Personalizează Continuity pe baza Fundalului Tău</string>
     <string name="settings_apply_material_you_title">Aplică Materialul You</string>
     <string name="settings_apply_material_you_summary">În cazul în care Continuity nu a schimbat tema</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">Afișează Multireddit-urile Favorite</string>
-    <string name="settings_more_tabs_show_multireddits_title">Afișează Multireddit-urile</string>
-    <string name="settings_collapse_reddit_section_title">Restrânge Secția Reddit</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">Afișează multicomunitățile favorite</string>
+    <string name="settings_more_tabs_show_multireddits_title">Afișează multicomunitățile</string>
+    <string name="settings_collapse_reddit_section_title">Restrânge secțiunea Lemmy</string>
     <string name="settings_video_player_automatic_landscape_orientation">Treci Automat la Orientarea Peisaj în Player-ul Video</string>
     <string name="settings_remember_muting_option_in_post_feed">Ține Minte Opțiunea de Amuțire în Fluxul de Postări</string>
     <string name="link_post_layout_auto">Auto</string>
@@ -807,7 +791,7 @@
     <string name="title_contains_strings_hint">Titlu: conține cuvinte cheie (cheie1,cheie2)</string>
     <string name="title_contains_regex_hint">Titlu: conține regex</string>
     <string name="contain_domains_hint">Conține domeniile</string>
-    <string name="anonymous_multireddit_no_community">Acest multireddit nu are un subreddit!</string>
+    <string name="anonymous_multireddit_no_community">Această multicomunitate nu are nicio comunitate!</string>
     <string name="contain_domain">Conține acest domeniu</string>
     <!-- when does this come up? -->
     <string name="lock_screen_text">Mai încet!!!</string>
@@ -827,7 +811,6 @@
     <string name="app_lock_timeout_6_hours">6 ore</string>
     <string name="app_lock_timeout_12_hours">12 ore</string>
     <string name="app_lock_timeout_24_hours">24 ore</string>
-    <string name="action_contact_mods">Contactează Moderatorii</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Salvează fișierele NSFW într-o Locație Diferită</string>
     <string name="settings_nsfw_download_location_title">Locația Descărcărilor NSFW</string>
     <!-- EditProfileService Notification -->
@@ -862,17 +845,14 @@
     <string name="block_user_success">Blocat</string>
     <string name="moderators">Moderatori</string>
     <string name="anonymous_account_instance">Instanță Cont Anonim</string>
-    <string name="exo_controls_volume_off_description">Volum Oprit</string>
     <string name="user_username">Nume de utilizator</string>
     <string name="settings_comment_divider_type">Tip Divizor Comentarii</string>
     <string name="denied_notification_permission">Permisiunea pentru notificări nu este acordată</string>
     <string name="community_number_detail">%1$,d Comunități</string>
     <string name="block_user">Blocați Utilizator</string>
     <string name="mentions">Mențiuni</string>
-    <string name="url_cannot_be_null_or_empty">URL nu poate fi nul sau liber</string>
     <string name="block_user_failed">Eroare la blocarea utilizatorului</string>
-    <string name="block_community">Blocați Comunitate
-\n</string>
+    <string name="block_community">Blochează comunitatea</string>
     <string name="report_post">Raportați postare</string>
     <string name="action_more_options">Mai multe opțiuni</string>
     <string name="unblock_community_failed">Eșec la deblocarea comunității</string>
@@ -883,7 +863,6 @@
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="could_not_resolve_link">URL nu a putut fi rezolvat :(</string>
     <string name="settings_hide_fab_in_post_feed">Ascundeți FAB în fluxul de postări</string>
-    <string name="i_understand">Înțeleg</string>
     <string name="extra_small">Extra Mic</string>
     <string name="admins">Admini</string>
     <string name="unblock_user_failed">Eșec la deblocarea utilizatorului</string>
@@ -906,7 +885,6 @@
     <string name="share_links_on_your_local_instance">Partajați link-uri pe instanța dvs. locală</string>
     <string name="settings_show_display_name_instead_of_user_name">Afișați comunitate și numele afișat de utilizator</string>
     <string name="instance_cannot_be_empty">Câmpul instanței nu poate fi lăsat liber.</string>
-    <string name="exo_controls_volume_up_description">Volum Înalt</string>
     <string name="block_community_failed">Eșec la blocarea comunității</string>
     <string name="unblock_community">Deblocați Comunitate</string>
     <string name="action_unblock_user">Deblocați utilizator</string>

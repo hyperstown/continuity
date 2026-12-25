@@ -42,7 +42,6 @@
     <string name="action_report">举报</string>
     <string name="action_set_wallpaper">设为壁纸</string>
     <string name="action_send_private_message">发送私信</string>
-    <string name="parse_user_info_error">解析用户信息错误</string>
     <string name="no_system_webview_error">打开系统 WebView 错误</string>
     <string name="error_loading_image_tap_to_retry">图片加载错误，请点击重试。</string>
     <string name="load_posts_error">帖子加载错误，请点击重试。</string>
@@ -75,19 +74,12 @@
     <string name="subscribers_number_detail">关注者：%1$d</string>
     <string name="cannot_fetch_community_info">无法获取版块信息</string>
     <string name="cannot_fetch_user_info">无法获取用户信息</string>
-    <string name="cannot_fetch_sidebar">无法获取侧边栏</string>
     <string name="subscribe">订阅</string>
     <string name="unsubscribe">取消订阅</string>
     <string name="subscribed">已订阅</string>
     <string name="subscribe_failed">订阅失败</string>
     <string name="unsubscribed">已取消订阅</string>
     <string name="unsubscribe_failed">取消订阅失败</string>
-    <string name="follow">关注</string>
-    <string name="unfollow">取消关注</string>
-    <string name="followed">已关注</string>
-    <string name="follow_failed">关注失败</string>
-    <string name="unfollowed">已取消关注</string>
-    <string name="unfollow_failed">取消关注失败</string>
     <!-- 参考国内一些评论，将“Subreddit”翻译为“社区” -->
     <string name="content_description_banner_imageview">版块横幅图片</string>
     <!-- 这个感觉不必翻译 -->
@@ -281,7 +273,6 @@
     <string name="settings_tab_post_type">类型</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">这里没有开发者选项</string>
-    <string name="no_link_available">无法获取链接</string>
     <string name="discard">放弃编辑吗？</string>
     <string name="yes">是</string>
     <string name="no">否</string>
@@ -309,7 +300,6 @@
     <string name="elapsed_time_years_ago">%1$d 年前</string>
     <string name="share_this_app">快来试试 Continuity，一个很棒的 Lemmy 客户端！
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">获取版块名称错误</string>
     <string name="share_post_link">分享帖子链接</string>
     <string name="share_image_link">分享图片链接</string>
     <string name="share_gif_link">分享动图链接</string>
@@ -559,8 +549,7 @@
     <string name="settings_tab_count">标签页数量</string>
     <string name="settings_show_tab_names">显示标签页名称</string>
     <string name="settings_more_tabs_summary">更多标签页</string>
-    <string name="settings_more_tabs_info_summary">启用以下选项将导致意外的行为：
-\n切换到其他标签页后，可能会丢失标签页上的所有内容。此行为与刷新页面相同。</string>
+    <string name="settings_more_tabs_info_summary">这些选项会在前几个标签页之后添加版块或聚合版块的标签页。标签页较多时，返回某个标签页会重新加载其中的帖子。</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">显示收藏的订阅版块</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">显示已订阅版块</string>
     <string name="settings_download_location_title">下载内容保存位置</string>
@@ -590,10 +579,7 @@
     <string name="settings_bottom_app_bar_option_4">选项 4</string>
     <string name="settings_bottom_app_bar_fab">悬浮动作按钮</string>
     <string name="settings_data_saving_mode">省流模式</string>
-    <string name="settings_data_saving_mode_info_summary">在省流模式下：
-\n预览图分辨率较低。
-\n视频分辨率较低。
-\n禁用视频自动播放。</string>
+    <string name="settings_data_saving_mode_info_summary">在省流模式下：\n预览图分辨率较低。\n禁用视频自动播放。</string>
     <string name="settings_translation_title">翻译</string>
     <string name="settings_credits_national_flags">国旗</string>
     <string name="settings_credits_national_flags_summary">图标由来自 www.flaticon.com 的 Freepik 制作</string>
@@ -616,7 +602,6 @@
     <!-- Fuzzy -->
     <string name="warning">警告</string>
     <string name="this_is_a_nsfw_community">这是一个 NSFW 版块。</string>
-    <string name="this_user_has_nsfw_content">该用户有 NSFW 内容</string>
     <string name="dismiss">忽略</string>
     <string name="leave">离开</string>
     <!-- Fuzzy -->
@@ -634,7 +619,6 @@
     <string name="settings_miscellaneous_title">杂项</string>
     <string name="settings_credits_ufo_capturing_animation_title">开屏 UFO 动画</string>
     <string name="settings_swipe_action_haptic_feedback_title">触觉反馈</string>
-    <string name="settings_hide_community_description_title">隐藏版块描述</string>
     <string name="settings_disable_image_preview_title">省流模式下禁用图像预览</string>
     <string name="settings_swipe_action_swipe_left_title">向左滑动</string>
     <string name="settings_swipe_action_swipe_right_title">向右滑动</string>
@@ -680,8 +664,8 @@
     <string name="only_nsfw">仅 NSFW</string>
     <string name="title_excludes_strings_hint">标题：排除关键词（关键词1,关键词2）</string>
     <string name="title_excludes_regex_hint">标题：排除正则表达式</string>
-    <string name="exclude_communities_hint">排除版块（例如 funny,AskReddit）</string>
-    <string name="exclude_users_hint">排除用户（例如 Hostilenemy,random）</string>
+    <string name="exclude_communities_hint">排除版块（例如 memes,news@lemmy.world）</string>
+    <string name="exclude_users_hint">排除用户（例如 alice,bob@lemmy.world）</string>
     <string name="post_filter_name_hint">帖子过滤器名称</string>
     <string name="post_filter_requires_a_name">该帖子过滤器的名称是什么？</string>
     <string name="duplicate_post_filter_dialog_title">“%1$s”已经存在</string>
@@ -694,7 +678,6 @@
     <string name="user">用户</string>
     <string name="read_all_messages_success">成功标记所有消息为已读</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s 已添加到聚合版块 %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">无法将 %1$s 添加到聚合版块 %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">点击在相册布局中显示媒体</string>
     <string name="settings_hide_post_type">隐藏帖子类型</string>
     <string name="settings_hide_the_number_of_votes">隐藏投票数</string>
@@ -769,8 +752,7 @@
 \n
 \n仍然要继续吗？</string>
     <string name="reply">回复</string>
-    <string name="posting_gallery">相册发布中</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">默认链接帖布局</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">请确保您没有以下名称的主题：
@@ -784,7 +766,7 @@
     <string name="settings_apply_material_you_summary">如果 Continuity 未更改主题</string>
     <string name="settings_more_tabs_show_favorite_multireddits_title">显示收藏的聚合版块</string>
     <string name="settings_more_tabs_show_multireddits_title">显示聚合版块</string>
-    <string name="settings_collapse_reddit_section_title">折叠 Reddit 区域</string>
+    <string name="settings_collapse_reddit_section_title">折叠 Lemmy 区域</string>
     <string name="settings_video_player_automatic_landscape_orientation">播放视频时自动切换到横屏</string>
     <string name="settings_remember_muting_option_in_post_feed">在帖子列表中记住静音</string>
     <string name="link_post_layout_auto">自动</string>
@@ -844,7 +826,6 @@
     <string name="app_lock_timeout_6_hours">6 小时</string>
     <string name="app_lock_timeout_12_hours">12 小时</string>
     <string name="app_lock_timeout_24_hours">24 小时</string>
-    <string name="action_contact_mods">联系管理员</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">在不同的位置保存 NSFW 媒体</string>
     <string name="settings_nsfw_download_location_title">NSFW 下载位置</string>
     <!-- EditProfileService Notification -->
@@ -858,17 +839,17 @@
     <string name="settings_show_author_avatar_title">显示作者头像</string>
     <string name="settings_miscellaneous_dangerous_group_title">危险</string>
     <string name="theme_name_dayfox">Dayfox</string>
-    <string name="settings_category_community_and_user_pages_title">板块与用户页面</string>
+    <string name="settings_category_community_and_user_pages_title">版块与用户页面</string>
     <string name="action_block_user">屏蔽用户</string>
     <string name="action_more_options">更多选项</string>
     <string name="invalid_response">来自服务器的无效响应</string>
     <string name="confirm_delete_all_recent_searches">确定要删除所有最近的搜索记录吗？</string>
     <string name="block_user">屏蔽用户</string>
-    <string name="post_filter_usage_embedded_subreddit_all">所有板块</string>
+    <string name="post_filter_usage_embedded_subreddit_all">所有版块</string>
     <string name="comment_filter_requires_a_name">此评论过滤器的名称是什么？</string>
     <string name="unblock_user_failed">取消屏蔽用户失败</string>
     <string name="instance_cannot_be_empty">实例字段不能为空。</string>
-    <string name="community_number_detail">%1$,d 个板块</string>
+    <string name="community_number_detail">%1$,d 个版块</string>
     <string name="confirm">确认</string>
     <string name="invalid_link">无效链接</string>
     <string name="settings_show_statistics">显示统计信息</string>
@@ -878,12 +859,12 @@
     <string name="excludes_strings_hint">排除关键字（例如 关键字1,关键字2）</string>
     <string name="settings_require_authentication_to_show_accounts">需要身份验证才能显示账户</string>
     <string name="share_links_on_your_local_instance">在本地实例上分享链接</string>
-    <string name="settings_hide_community_and_user_instance">隐藏板块与用户实例</string>
+    <string name="settings_hide_community_and_user_instance">隐藏版块与用户实例</string>
     <string name="settings_post_feed_max_resolution_warning_title">增大该值可显示更高分辨率的预览，但应用程序可能会意外崩溃。</string>
     <string name="extra_small">超小</string>
-    <string name="unblock_community">取消屏蔽板块</string>
-    <string name="block_community_failed">屏蔽板块失败</string>
-    <string name="block_community_success">屏蔽板块成功！</string>
+    <string name="unblock_community">取消屏蔽版块</string>
+    <string name="block_community_failed">屏蔽版块失败</string>
+    <string name="block_community_success">屏蔽版块成功！</string>
     <string name="user_number_detail">%1$,d 位用户</string>
     <string name="report_post">举报帖子</string>
     <string name="send_report">发送报告</string>
@@ -909,12 +890,11 @@
     <string name="edited_time">编辑于 %s</string>
     <string name="post_filter_usage_embedded_user_all">所有用户</string>
     <string name="comment_filter_name_hint">评论过滤器名称</string>
-    <string name="post_filter_usage_embedded_multireddit_all">所有聚合板块</string>
+    <string name="post_filter_usage_embedded_multireddit_all">所有聚合版块</string>
     <string name="unable_to_load_font">无法加载自定义字体</string>
     <string name="unable_to_copy_font_file">无法复制字体</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="go_to_settings">设置</string>
-    <string name="exo_controls_volume_up_description">增大音量</string>
     <string name="invalid_regex">正则表达式模式无效</string>
     <string name="no_more_posts">没有更多帖子了</string>
     <string name="not_a_valid_number">不是有效数字</string>
@@ -924,14 +904,12 @@
     <string name="moderators">版主</string>
     <string name="action_unblock_user">取消屏蔽用户</string>
     <string name="instance_info">实例信息</string>
-    <string name="unblock_community_failed">取消屏蔽板块失败</string>
+    <string name="unblock_community_failed">取消屏蔽版块失败</string>
     <string name="password_cannot_be_empty">密码字段不能为空。</string>
     <string name="username_cannot_be_empty">用户名字段不能为空。</string>
-    <string name="block_community">屏蔽板块
-\n</string>
+    <string name="block_community">屏蔽版块</string>
     <string name="replies">回复</string>
     <string name="could_not_resolve_link">无法解析 URL :(</string>
-    <string name="url_cannot_be_null_or_empty">URL 不能为空</string>
     <string name="sort_time_9months">9 个月</string>
     <string name="sort_time_6months">6 个月</string>
     <string name="sort_time_3months">3 个月</string>
@@ -940,7 +918,7 @@
     <string name="user_login">登录</string>
     <string name="user_password">密码</string>
     <string name="anonymous_account_instance">匿名账户实例</string>
-    <string name="unblock_community_success">取消屏蔽板块成功！</string>
+    <string name="unblock_community_success">取消屏蔽版块成功！</string>
     <string name="token_expired">令牌已过期</string>
     <string name="token_expired_message">"令牌已过期。由于 Continuity 不存储密码，您需要手动重新登录！ "</string>
     <string name="sort_new_comments">新评论</string>
@@ -954,9 +932,8 @@
     <string name="settings_easier_to_watch_in_full_screen_title">更易于全屏观看</string>
     <string name="theme_item_read_post_filled_card_view_background_color">已读帖子填充卡片视图背景色</string>
     <string name="theme_item_filled_card_view_background_color_detail">应用于：填充卡片视图中帖子的背景、某些可编辑的文本字段</string>
-    <string name="exo_controls_volume_off_description">关闭音频</string>
     <string name="user_2fa_token">两步验证令牌（如需要）</string>
-    <string name="settings_show_display_name_instead_of_user_name">展示板块和用户的显示名称</string>
+    <string name="settings_show_display_name_instead_of_user_name">展示版块和用户的显示名称</string>
     <string name="original_app">原版 Reddit 应用</string>
     <string name="all_recent_searches_deleted">所有近期搜索记录已删除</string>
     <string name="apply_to">"应用于"</string>
@@ -968,7 +945,6 @@
     <string name="content_description_next_result">跳转至下一个结果</string>
     <string name="content_description_post_filter_add_user">向帖子过滤器添加用户</string>
     <string name="content_description_previous_result">跳转至上一个结果</string>
-    <string name="i_understand">我已了解</string>
     <string name="moderation">管理</string>
     <string name="settings_proxy_port">端口</string>
     <string name="settings_proxy_title">代理</string>

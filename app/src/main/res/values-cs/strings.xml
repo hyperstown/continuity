@@ -3,18 +3,18 @@
     <string name="login_activity_label">Přihlásit se</string>
     <string name="comment_activity_label">Poslat komentář</string>
     <string name="comment_activity_label_is_replying">Odpovědět</string>
-    <string name="community_selection_activity_label">Vybrat subreddit</string>
+    <string name="community_selection_activity_label">Vybrat komunitu</string>
     <string name="edit_post_activity_label">Upravit příspěvek</string>
     <string name="edit_comment_activity_label">Upravit komentář</string>
     <string name="view_message_activity_label">Pošta</string>
     <string name="settings_activity_label">Nastavení</string>
-    <string name="create_multi_reddit_activity_label">Vytvořit multireddit</string>
-    <string name="community_multiselection_activity_label">Vybrat subreddity</string>
+    <string name="create_multi_reddit_activity_label">Vytvořit multikomunitu</string>
+    <string name="community_multiselection_activity_label">Vybrat komunity</string>
     <string name="custom_theme_listing_activity_label">Vlastní motivy</string>
     <string name="customize_theme_activity_label">Přizpůsobit motiv</string>
     <string name="customize_theme_activity_create_theme_label">Vytvořit motiv</string>
     <string name="theme_preview_activity_label">Náhled motivu</string>
-    <string name="edit_multi_reddit_activity_label">Upravit multireddit</string>
+    <string name="edit_multi_reddit_activity_label">Upravit multikomunitu</string>
     <string name="send_private_message_activity_label">Poslat SZ</string>
     <string name="navigation_drawer_open">Otevřít navigační panel</string>
     <string name="navigation_drawer_close">Zavřít navigační panel</string>
@@ -35,29 +35,27 @@
     <string name="action_unmark_nsfw">Zrušit označení jako NSFW</string>
     <string name="action_change_post_layout">Změnit rozložení příspěvků</string>
     <string name="action_save">Uložit</string>
-    <string name="action_edit_multi_reddit">Upravit multireddit</string>
-    <string name="action_delete_multi_reddit">Odstranit multireddit</string>
+    <string name="action_edit_multi_reddit">Upravit multikomunitu</string>
+    <string name="action_delete_multi_reddit">Odstranit multikomunitu</string>
     <string name="action_share">Sdílet</string>
     <string name="action_preview">Náhled</string>
     <string name="action_report">Nahlásit</string>
     <string name="action_set_wallpaper">Nastavit jako pozadí</string>
     <string name="action_send_private_message">Poslat soukromou zprávu</string>
-    <string name="parse_user_info_error">Při parsování informací o uživateli se vyskytla chyba</string>
     <string name="no_system_webview_error">Chyba při otevírání systémového WebView</string>
     <string name="error_loading_image_tap_to_retry">Chyba při načítání obrázku. Ťukněte pro opakování.</string>
     <string name="load_posts_error">Chyba při načítání příspěvků.
 \nŤukněte pro opakování.</string>
     <string name="load_post_error">Chyba při načítání příspěvků.
 \nŤukněte pro opakování.</string>
-    <string name="search_communities_error">Chyba při hledání subredditů.
-\nŤukněte pro opakování.</string>
+    <string name="search_communities_error">Chyba při hledání komunit.\nŤukněte pro opakování.</string>
     <string name="search_users_error">Chyba při hledání uživatelů.
 \nŤukněte pro opakování.</string>
     <string name="no_posts">Nenalezeny žádné příspěvky</string>
     <string name="no_comments">Nenalezeny žádné komentáře</string>
-    <string name="no_communities">Nenalezeny žádné subreddity</string>
+    <string name="no_communities">Nenalezeny žádné komunity</string>
     <string name="no_users">Nenalezeni žádní uživatelé</string>
-    <string name="no_multi_reddits">Nenalezeny žádné multireddity</string>
+    <string name="no_multi_reddits">Nenalezeny žádné multikomunity</string>
     <string name="no_storage_permission">Chybí oprávnění k přístupu k úložišti pro uložení tohoto souboru</string>
     <string name="load_comments_failed">Chyba při načítání komentářů.
 \nŤukněte pro opakování.</string>
@@ -79,22 +77,15 @@
     <string name="saved">Uložené</string>
     <string name="settings">Nastavení</string>
     <string name="subscribers_number_detail">%1$,d odběratelů</string>
-    <string name="cannot_fetch_community_info">Nepodařilo se získat informace o subredditu</string>
+    <string name="cannot_fetch_community_info">Nepodařilo se získat informace o komunitě</string>
     <string name="cannot_fetch_user_info">Nepodařilo se získat informace o uživateli</string>
-    <string name="cannot_fetch_sidebar">Nepodařilo se získat postranní menu</string>
     <string name="subscribe">Odebírat</string>
     <string name="unsubscribe">Zrušit odběr</string>
     <string name="subscribed">Odebíráno</string>
     <string name="subscribe_failed">Odebírání selhalo</string>
     <string name="unsubscribed">Odběr zrušen</string>
     <string name="unsubscribe_failed">Rušení odběru selhalo</string>
-    <string name="follow">Sledovat</string>
-    <string name="unfollow">Zrušit sledování</string>
-    <string name="followed">Sledován</string>
-    <string name="follow_failed">Sledování selhalo</string>
-    <string name="unfollowed">Sledování zrušeno</string>
-    <string name="unfollow_failed">Rušení sledování selhalo</string>
-    <string name="content_description_banner_imageview">Bannerový obrázek subredditu</string>
+    <string name="content_description_banner_imageview">Bannerový obrázek komunity</string>
     <string name="no_posts_no_lazy_mode">Nejsou dostupné žádné příspěvky</string>
     <string name="lazy_mode_start">Líný režim bude spuštěn za %1$.1fs</string>
     <string name="lazy_mode_stop">Líný režim zastaven</string>
@@ -106,18 +97,18 @@
     <string name="message_username_required">Hej, komu chcete poslat tuhle zprávu\?</string>
     <string name="message_content_required">Musíte příjemci něco říct</string>
     <string name="send_message_success">Zpráva odeslána</string>
-    <string name="select_a_community">Nejprve prosím vyberte subreddit</string>
+    <string name="select_a_community">Nejprve prosím vyberte komunitu</string>
     <!-- Fuzzy -->
     <string name="title_required">Příspěvek potřebuje dobrý název</string>
     <string name="download_started">Stahování začalo. Pro postup sledujte oznámení.</string>
     <string name="comment_load_more_comments_failed">Načtení selhalo. Ťukněte pro opakování.</string>
     <string name="loading">Načítání</string>
     <string name="post_title_hint">Název</string>
-    <string name="choose_a_communities">Vyberte subreddit</string>
+    <string name="choose_a_communities">Vyberte komunitu</string>
     <string name="rules">Pravidla</string>
-    <string name="communities">Subreddity</string>
+    <string name="communities">Komunity</string>
     <string name="users">Uživatelé</string>
-    <string name="multi_reddits">Multireddity</string>
+    <string name="multi_reddits">Multikomunity</string>
     <string name="bottom_sheet_post_text">Text</string>
     <string name="bottom_sheet_post_link">Odkaz</string>
     <string name="post_type_image">Obrázek</string>
@@ -126,7 +117,7 @@
     <string name="error_creating_temp_file">Chyba při vytváření dočasného souboru</string>
     <string name="spoiler">Spoiler</string>
     <string name="search_in">Hledat v</string>
-    <string name="all_communities">Všechny subreddity</string>
+    <string name="all_communities">Všechny komunity</string>
     <string name="sort_best">Aktivní</string>
     <string name="sort_hot">Žhavé</string>
     <string name="sort_new">Nové</string>
@@ -264,7 +255,7 @@
     <string name="settings_customize_amoled_theme_title">Amoled</string>
     <string name="settings_manage_themes_title">Spravovat motivy</string>
     <string name="settings_advanced_master_title">Pokročilé</string>
-    <string name="settings_delete_all_communities_data_in_database_title">Odstranit všechny subreddity v databázi</string>
+    <string name="settings_delete_all_communities_data_in_database_title">Odstranit všechny komunity v databázi</string>
     <string name="settings_delete_all_users_data_in_database_title">Odstranit všechny uživatele v databázi</string>
     <string name="settings_delete_all_sort_type_data_in_database_title">Odstranit všechny typy řazení v databázi</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Odstranit všechna rozložení příspěvků v databázi</string>
@@ -277,7 +268,6 @@
     <string name="settings_tab_post_type">Typ</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Tady nejsou žádné vývojářské možnosti</string>
-    <string name="no_link_available">Nelze získat odkaz</string>
     <string name="discard">Zrušit\?</string>
     <string name="yes">Ano</string>
     <string name="no">Ne</string>
@@ -305,7 +295,6 @@
     <string name="elapsed_time_years_ago">%1$d let</string>
     <string name="share_this_app">Mrkni na Continuity, úžasný klient pro síť Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Chyba při získávání názvu subredditu</string>
     <string name="share_post_link">Sdílet odkaz příspěvku</string>
     <string name="share_image_link">Sdílet odkaz obrázku</string>
     <string name="share_gif_link">Sdílet odkaz GIFu</string>
@@ -432,8 +421,8 @@
     <string name="theme_item_unsubscribed_color_detail">Použito na: tlačítko odběru</string>
     <string name="theme_item_username_color">Barva uživatelského jména</string>
     <string name="theme_item_username_color_detail">Použito na: uživatelské jméno</string>
-    <string name="theme_item_community_color">Barva subredditu</string>
-    <string name="theme_item_community_color_detail">Použito na: název subredditu</string>
+    <string name="theme_item_community_color">Barva komunity</string>
+    <string name="theme_item_community_color_detail">Použito na: název komunity</string>
     <string name="theme_item_submitter_color">Odesílatel</string>
     <string name="theme_item_submitter_color_detail">Použito na: odesílatel v komentářích</string>
     <string name="theme_item_moderator_color">Modetáror</string>
@@ -499,7 +488,7 @@
     <string name="parse_theme_failed">Parsování motivu selhalo</string>
     <string name="duplicate_theme_name_dialog_title">Nalezen duplicitní motiv</string>
     <string name="override">Nahradit</string>
-    <string name="delete_all_communities_success">Všechny subreddity úspěšně odstraněny</string>
+    <string name="delete_all_communities_success">Všechny komunity úspěšně odstraněny</string>
     <string name="delete_all_users_success">Všichni uživatelé úspěšně odstraněni</string>
     <string name="delete_all_sort_types_success">Všechny typy řazení úspěšně odstraněny</string>
     <string name="delete_all_post_layouts_success">Všechna rozložení příspěvků úspěšně odstraněna</string>
@@ -509,8 +498,8 @@
     <string name="secondary_text_preview">Sekundární text</string>
     <string name="post_title_preview">Toto je příspěvek</string>
     <string name="post_content_preview">Římský voják přijde s přáteli do baru a zvedne dva prsty: „Pět piv, prosím!“</string>
-    <string name="edit_multi_reddit">Upravit multireddit</string>
-    <string name="delete_multi_reddit">Odstranit multireddit</string>
+    <string name="edit_multi_reddit">Upravit multikomunitu</string>
+    <string name="delete_multi_reddit">Odstranit multikomunitu</string>
     <string name="report_successful">Nahlášeno</string>
     <string name="report_failed">Nahlašování selhalo</string>
     <string name="subscribed_feed">Odebíráno</string>
@@ -535,15 +524,14 @@
     <string name="settings_tab_count">Počet karet</string>
     <string name="settings_show_tab_names">Zobrazit názvy karet</string>
     <string name="settings_more_tabs_summary">Více karet</string>
-    <string name="settings_more_tabs_info_summary">Povolení následujících možností způsobí nechtěné chování:
-\nKarty mohou po přepnutí na jiné ztratit veškerý obsah. To je stejné jako obnovení stránky.</string>
-    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Zobrazit oblíbené odebírané subreddity</string>
-    <string name="settings_more_tabs_show_subscribed_communities_title">Zobrazit odebírané subreddity</string>
+    <string name="settings_more_tabs_info_summary">Každá z těchto možností přidá za první karty další karty pro komunity nebo multikomunity. Při mnoha kartách se příspěvky karty po návratu na ni načtou znovu.</string>
+    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Zobrazit oblíbené odebírané komunity</string>
+    <string name="settings_more_tabs_show_subscribed_communities_title">Zobrazit odebírané komunity</string>
     <string name="settings_download_location_title">Lokace stahování</string>
     <string name="settings_image_download_location_title">Lokace stahování obrázků</string>
     <string name="settings_gif_download_location_title">Lokace stahování GIFů</string>
     <string name="settings_video_download_location_title">Lokace stahování videí</string>
-    <string name="settings_separate_folder_for_each_community">Různé složky pro každý subreddit</string>
+    <string name="settings_separate_folder_for_each_community">Různé složky pro každou komunitu</string>
     <string name="settings_swipe_action_title">Akce posouvání</string>
     <string name="settings_disable_swiping_between_tabs_title">Zakázat posouvání mezi kartami</string>
     <string name="settings_enable_swipe_action_title">Povolit akci posouvání</string>
@@ -562,7 +550,7 @@
     <string name="settings_bottom_app_bar_option_4">Možnost 4</string>
     <string name="settings_bottom_app_bar_fab">Létající akční tlačítko</string>
     <string name="settings_data_saving_mode">Režim úspory dat</string>
-    <string name="settings_data_saving_mode_info_summary">V režimu úspory dat: Náhledové obrázky mají nižší rozlišení. Videa Lemmy mají nižší rozlišení. Automatické přehrávání videí je zakázáno.</string>
+    <string name="settings_data_saving_mode_info_summary">V režimu úspory dat: Náhledové obrázky mají nižší rozlišení. Automatické přehrávání videí je zakázáno.</string>
     <string name="settings_translation_title">Překlad</string>
     <string name="settings_credits_national_flags">Národní vlajky</string>
     <string name="settings_credits_national_flags_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
@@ -582,16 +570,15 @@
     <string name="change_sort_type">Změnit typ řazení</string>
     <string name="change_post_layout">Změnit rozložení příspěvků</string>
     <string name="warning">Varování</string>
-    <string name="this_is_a_nsfw_community">Toto je NSFW subreddit.</string>
-    <string name="this_user_has_nsfw_content">Tento uživatel má NSFW obsah</string>
+    <string name="this_is_a_nsfw_community">Toto je NSFW komunita.</string>
     <string name="dismiss">Zavřít</string>
     <string name="leave">Opustit</string>
-    <string name="go_to_community">Navštívit subreddit</string>
+    <string name="go_to_community">Navštívit komunitu</string>
     <string name="go_to_user">Navštívit uživatele</string>
     <string name="go_to_thing_hint">Název</string>
     <string name="random">Náhodný</string>
-    <string name="random_community">Náhodný subreddit</string>
-    <string name="random_nsfw_community">Náhodný NSFW subreddit</string>
+    <string name="random_community">Náhodná komunita</string>
+    <string name="random_nsfw_community">Náhodná NSFW komunita</string>
     <string name="random_post">Náhodný příspěvek</string>
     <string name="random_nsfw_post">Náhodný NSFW příspěvek</string>
     <string name="fetch_random_thing_failed">Zkuste to znovu později</string>
@@ -599,7 +586,6 @@
     <string name="settings_miscellaneous_title">Různé</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animace chycení UFO</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptická zpětná vazba</string>
-    <string name="settings_hide_community_description_title">Skrýt popis subredditu</string>
     <string name="settings_disable_image_preview_title">Skrýt náhled obrázků v režimu úspory dat</string>
     <string name="settings_swipe_action_swipe_left_title">Posouvání doleva</string>
     <string name="settings_swipe_action_swipe_right_title">Posouvání doprava</string>
@@ -612,9 +598,9 @@
     <string name="customize_post_filter_activity_label">Přizpůsobit filtr příspěvků</string>
     <string name="filtered_posts_activity_subtitle">Filtrované příspěvky</string>
     <string name="post_filter_preference_activity_label">Filtr příspěvků</string>
-    <string name="multireddit_selection_activity_label">Vybrat multireddit</string>
+    <string name="multireddit_selection_activity_label">Vybrat multikomunitu</string>
     <string name="action_read_all_messages">Přečíst všechny zprávy</string>
-    <string name="search_only_communities_hint">Hledat subreddity</string>
+    <string name="search_only_communities_hint">Hledat komunity</string>
     <string name="search_only_users_hint">Hledat uživatele</string>
     <string name="post_type_gif">GIF</string>
     <string name="post_type_gallery">Galerie</string>
@@ -628,8 +614,8 @@
     <string name="settings_hide_read_posts_automatically_title">Automaticky skrývat přečtené příspěvky</string>
     <string name="settings_sort_type_title">Typ řazení</string>
     <string name="settings_save_sort_type_title">Uložit typ řazení</string>
-    <string name="settings_community_default_sort_type_title">Výchozí typ řazení subredditů</string>
-    <string name="settings_community_default_sort_time_title">Výchozí čas řazení subredditů</string>
+    <string name="settings_community_default_sort_type_title">Výchozí typ řazení komunit</string>
+    <string name="settings_community_default_sort_time_title">Výchozí čas řazení komunit</string>
     <string name="settings_user_default_sort_type_title">Výchozí typ řazení uživatelů</string>
     <string name="settings_user_default_sort_time_title">Výchozí čas řazení uživatelů</string>
     <string name="open_link">Otevřít odkaz</string>
@@ -644,21 +630,20 @@
     <string name="only_nsfw">Pouze NSFW</string>
     <string name="title_excludes_strings_hint">Název: vyloučení klíčových slov (slovo1,slovo2)</string>
     <string name="title_excludes_regex_hint">Název: vyloučení regexu</string>
-    <string name="exclude_communities_hint">Vyloučit subreddity (např. funny,AskReddit)</string>
-    <string name="exclude_users_hint">Vyloučit uživatele (např. Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Vyloučit komunity (např. memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Vyloučit uživatele (např. alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Název filtru příspěvků</string>
     <string name="post_filter_requires_a_name">Jak se jmenuje tento filtr příspěvků\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' již existuje</string>
     <string name="home">Domů</string>
-    <string name="post_filter_usage_community">Subreddit: %1$s</string>
+    <string name="post_filter_usage_community">Komunita: %1$s</string>
     <string name="post_filter_usage_user">Uživatel: %1$s</string>
-    <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
+    <string name="post_filter_usage_multireddit">Multikomunita: %1$s</string>
     <string name="post_filter_usage_search">Hledat</string>
-    <string name="community">Subreddit</string>
+    <string name="community">Komunita</string>
     <string name="user">Uživatel</string>
     <string name="read_all_messages_success">Všechny zprávy úspěšně přečteny</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s byl přidán do multiredditu %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Nepodařilo se přidat %1$s do multiredditu %2$s</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s přidáno do multikomunity %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klikněte pro zobrazení médií v rozložení galerie</string>
     <string name="settings_hide_post_type">Skrýt typ příspěvků</string>
     <string name="settings_hide_the_number_of_votes">Skrýt počet hlasů</string>
@@ -669,7 +654,7 @@
     <string name="action_share_link">Sdílet odkaz</string>
     <string name="action_copy_link">Zkopírovat odkaz</string>
     <string name="action_add_to_post_filter">Přidat do filtru příspěvků</string>
-    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Nerozmazávat NSFW obrázky v NSFW subredditech</string>
+    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Nerozmazávat NSFW obrázky v NSFW komunitách</string>
     <string name="settings_show_avatar_on_the_right">Zobrazit avatar napravo</string>
     <string name="settings_backup_settings_title">Nastavení zálohování</string>
     <string name="settings_restore_settings_title">Obnovit nastavení</string>
@@ -678,10 +663,10 @@
     <string name="settings_navigation_drawer_title">Navigační panel</string>
     <string name="settings_collapse_account_section_title">Sbalit sekci účtů</string>
     <string name="settings_collapse_preferences_section_title">Sbalit sekci možností</string>
-    <string name="settings_collapse_favorite_communities_section_title">Sbalit sekci oblíbených subredditů</string>
-    <string name="settings_collapse_subscribed_communities_section_title">Sbalit sekci odebíraných subredditů</string>
-    <string name="settings_hide_favorite_communities_sections_title">Skrýt sekci oblíbených subredditů</string>
-    <string name="settings_hide_subscribed_communities_sections_title">Skrýt sekci odebíraných subredditů</string>
+    <string name="settings_collapse_favorite_communities_section_title">Sbalit sekci oblíbených komunit</string>
+    <string name="settings_collapse_subscribed_communities_section_title">Sbalit sekci odebíraných komunit</string>
+    <string name="settings_hide_favorite_communities_sections_title">Skrýt sekci oblíbených komunit</string>
+    <string name="settings_hide_subscribed_communities_sections_title">Skrýt sekci odebíraných komunit</string>
     <string name="settings_default_search_result_tab">Výchozí karta výsledků hledání</string>
     <string name="device_default">Dle zařízení</string>
     <string name="set_by_battery_saver">Nastaveno spořičem baterie</string>
@@ -709,7 +694,7 @@
     <string name="only_on_cellular_data">Pouze na mobilních datech</string>
     <string name="upvote">Hlas pro</string>
     <string name="downvote">Hlas proti</string>
-    <string name="exclude_community">Vyloučit tento subreddit</string>
+    <string name="exclude_community">Vyloučit tuto komunitu</string>
     <string name="exclude_user">Vyloučit tohoto uživatele</string>
     <!-- Fuzzy -->
     <string name="exclude_domain">Vyloučit doménu</string>
@@ -730,8 +715,7 @@
 \n
 \nStále chcete tuto možnost povolit\?</string>
     <string name="reply">Odpovědět</string>
-    <string name="posting_gallery">Galerie příspěvků</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Výchozí rozložení příspěvků</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Ujistěte se, že nemáte motivy pojmenované
@@ -743,9 +727,9 @@
     <string name="settings_enable_material_you_summary">Personalizovat Continuity podle pozadí</string>
     <string name="settings_apply_material_you_title">Použít Material You</string>
     <string name="settings_apply_material_you_summary">Pokud Continuity nezměnil motiv</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">Zobrazit oblíbené multireddity</string>
-    <string name="settings_more_tabs_show_multireddits_title">Zobrazit multireddity</string>
-    <string name="settings_collapse_reddit_section_title">Sbalit sekci Redditu</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">Zobrazit oblíbené multikomunity</string>
+    <string name="settings_more_tabs_show_multireddits_title">Zobrazit multikomunity</string>
+    <string name="settings_collapse_reddit_section_title">Sbalit sekci Lemmy</string>
     <string name="settings_video_player_automatic_landscape_orientation">Automaticky přepnout na režim na šířku ve video přehrávači</string>
     <string name="settings_remember_muting_option_in_post_feed">Zapamatovat stav ztlumení v příspěvcích</string>
     <string name="link_post_layout_auto">Automaticky</string>
@@ -785,7 +769,7 @@
     <string name="title_contains_strings_hint">Název: obsahuje klíčová slova (slovo1,slovo2)</string>
     <string name="title_contains_regex_hint">Název: obsahuje regex</string>
     <string name="contain_domains_hint">Obsahuje domény</string>
-    <string name="anonymous_multireddit_no_community">Tento multireddit nemá subreddit!</string>
+    <string name="anonymous_multireddit_no_community">Tato multikomunita nemá žádnou komunitu!</string>
     <string name="contain_domain">Obsahovat tuto doménu</string>
     <string name="lock_screen_text">Dávej pozor!!!</string>
     <string name="app_lock_timeout_immediately">Ihned</string>
@@ -804,7 +788,6 @@
     <string name="app_lock_timeout_6_hours">6 hodin</string>
     <string name="app_lock_timeout_12_hours">12 hodin</string>
     <string name="app_lock_timeout_24_hours">24 hodin</string>
-    <string name="action_contact_mods">Kontaktovat moderátory</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Uložit NSFW média do jiné lokace</string>
     <string name="settings_nsfw_download_location_title">Lokace NSFW stahování</string>
     <!-- EditProfileService Notification -->
@@ -837,7 +820,7 @@
     <string name="action_open_external_browser">Otevřít v prohlížeči</string>
     <string name="action_more_options">Další možnosti</string>
     <string name="block_user">Zablokovat uživatele</string>
-    <string name="settings_show_display_name_instead_of_user_name">Skrýt zobrazovaná jména komunity a uživatelů</string>
+    <string name="settings_show_display_name_instead_of_user_name">Ukazovat zobrazovaná jména komunit a uživatelů</string>
     <string name="settings_hide_community_and_user_instance">Skrýt instanci komunity a uživatelů</string>
     <string name="active_users_number_detail">%1$,d aktivních uživatelů</string>
     <string name="post_count_detail">%1$,d příspěvků</string>
@@ -860,13 +843,10 @@
     <string name="not_a_valid_number">Není platné číslo</string>
     <string name="handle_link">Zpracovat odkaz</string>
     <string name="invalid_link">Neplatný odkaz</string>
-    <string name="exo_controls_volume_up_description">Zvýšení hlasitosti</string>
-    <string name="exo_controls_volume_off_description">Vypnutí hlasitosti</string>
     <string name="invalid_regex">Neplatný vzor regex</string>
     <string name="no_more_posts">Žádné další příspěvky</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="go_to_settings">Nastavení</string>
-    <string name="i_understand">Chápu</string>
     <string name="user_username">Uživatelské jméno nebo e-mail</string>
     <string name="user_password">Heslo</string>
     <string name="user_2fa_token">Token 2FA (pokud je potřeba)</string>
@@ -877,13 +857,11 @@
     <string name="sort_time_6months">6 měsíců</string>
     <string name="sort_time_9months">9 měsíců</string>
     <string name="anonymous_account_instance">Instance s anonymním účtem</string>
-    <string name="url_cannot_be_null_or_empty">Adresa URL nesmí být nulová nebo prázdná</string>
     <string name="could_not_resolve_link">Nepodařilo se rozpoznat URL :(</string>
     <string name="mentions">Zmínky</string>
     <string name="replies">Odpovědi</string>
     <string name="use_circular_fab">Použít kulaté akční tlačítko</string>
-    <string name="block_community">Zablokovat komunitu
-\n</string>
+    <string name="block_community">Zablokovat komunitu</string>
     <string name="instance_cannot_be_empty">Pole instance nesmí být prázdné.</string>
     <string name="username_cannot_be_empty">Pole uživatelského jména nesmí být prázdné.</string>
     <string name="password_cannot_be_empty">Pole hesla nesmí být prázdné.</string>
@@ -941,5 +919,4 @@
     <string name="settings_dont_hide_saved_read_posts_automatically">Automaticky neskrývat uložené přečtené příspěvky</string>
     <string name="removed_by_moderator">odstraněno moderátorem</string>
     <string name="deleted_by_creator">odstraněno tvůrcem</string>
-    <string name="failed_to_check_token_validity">Nepodařilo se ověřit platnost tokenu: %s</string>
 </resources>

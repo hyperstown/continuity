@@ -10,16 +10,4 @@ public class CommentVoteDTO {
         this.score = score;
         this.auth = auth;
     }
-
-    public int getComment_id() {
-        return comment_id;
-    }
-
-    public int getScore() {
-        return score;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

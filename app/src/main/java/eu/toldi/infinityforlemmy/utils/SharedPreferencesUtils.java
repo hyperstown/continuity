@@ -17,14 +17,6 @@ public class SharedPreferencesUtils {
     public static final String NOTIFICATION_INTERVAL_KEY = "notificaiton_interval";
     public static final String LAZY_MODE_INTERVAL_KEY = "lazy_mode_interval";
     public static final String THEME_KEY = "theme";
-    public static final String ICON_FOREGROUND_KEY = "icon_foreground";
-    public static final String ICON_BACKGROUND_KEY = "icon_background";
-    public static final String ERROR_IMAGE_KEY = "error_image";
-    public static final String GILDED_ICON_KEY = "gilded_icon";
-    public static final String CROSSPOST_ICON_KEY = "crosspost_icon";
-    public static final String THUMBTACK_ICON_KEY = "thumbtack_icon";
-    public static final String BEST_ROCKET_ICON_KEY = "best_rocket_icon";
-    public static final String MATERIAL_ICONS_KEY = "material_icons";
     public static final String OPEN_SOURCE_KEY = "open_source";
     public static final String REPORT_ISSUE_KEY = "report_issue";
     public static final String SHARE_KEY = "share";
@@ -168,8 +160,6 @@ public class SharedPreferencesUtils {
     public static final String DATA_SAVING_MODE_OFF = "0";
     public static final String DATA_SAVING_MODE_ONLY_ON_CELLULAR_DATA = "1";
     public static final String DATA_SAVING_MODE_ALWAYS = "2";
-    public static final String NATIONAL_FLAGS = "national_flags";
-    public static final String UFO_CAPTURING_ANIMATION = "ufo_capturing_animation";
     public static final String DISABLE_IMAGE_PREVIEW = "disable_image_preview";
 
     /** Whether to load less at the moment. */
@@ -212,7 +202,6 @@ public class SharedPreferencesUtils {
     public static final String BACKUP_SETTINGS = "backup_settings";
     public static final String RESTORE_SETTINGS = "restore_settings";
     public static final String SHOW_SUICIDE_PREVENTION_ACTIVITY = "show_suicide_prevention_activity";
-    public static final String LOVE_ANIMATION = "love_animation";
     public static final String SWIPE_BETWEEN_POSTS = "swipe_between_posts";
     public static final String NUMBER_OF_COLUMNS_IN_POST_FEED_PORTRAIT_CARD_LAYOUT_2 = "number_of_columns_in_post_feed_portrait_card_layout_2";
     public static final String NUMBER_OF_COLUMNS_IN_POST_FEED_LANDSCAPE_CARD_LAYOUT_2 = "number_of_columns_in_post_feed_landscape_card_layout_2";
@@ -226,10 +215,7 @@ public class SharedPreferencesUtils {
     public static final String REMEMBER_MUTING_OPTION_IN_POST_FEED = "remember_muting_option_in_post_feed";
     public static final String DEFAULT_LINK_POST_LAYOUT_KEY = "default_link_post_layout";
     public static final String USE_BOTTOM_TOOLBAR_IN_MEDIA_VIEWER = "use_bottom_toolbar_in_media_viewer";
-    public static final String LOCK_SCREEN_ANIMATION = "lock_screen_animation";
 
-    public static final String ORIGINAL_APP = "original_app";
-    public static final String ETERNITY_APP = "eternity_app";
     public static final String ENABLE_FOLD_SUPPORT = "enable_fold_support";
     public static final String LOOP_VIDEO = "loop_video";
     public static final String DEFAULT_PLAYBACK_SPEED = "default_playback_speed";
@@ -238,7 +224,6 @@ public class SharedPreferencesUtils {
     public static final String HIDE_MEDIA_CAPTIONS = "hide_media_captions";
     public static final String FIXED_HEIGHT_PREVIEW_IN_CARD = "fixed_height_preview_in_card";
     public static final String HIDE_TEXT_POST_CONTENT = "hide_text_post_content";
-    public static final String HIDE_COMMENT_AWARDS = "hide_comment_awards";
     public static final String SHOW_FEWER_TOOLBAR_OPTIONS_THRESHOLD = "show_fewer_toolbar_options_threshold";
     public static final String SHOW_AUTHOR_AVATAR = "show_author_avatar";
     public static final String ALWAYS_SHOW_CHILD_COMMENT_COUNT = "always_show_child_comment_count";

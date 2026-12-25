@@ -8,13 +8,13 @@
     <string name="edit_comment_activity_label">Reactie aanpassen</string>
     <string name="view_message_activity_label">Postvak IN</string>
     <string name="settings_activity_label">Instellingen</string>
-    <string name="create_multi_reddit_activity_label">Multireddit aanmaken</string>
+    <string name="create_multi_reddit_activity_label">Multigemeenschap aanmaken</string>
     <string name="community_multiselection_activity_label">Selecteer gemeenschappen</string>
     <string name="custom_theme_listing_activity_label">Aangepaste thema\'s</string>
     <string name="customize_theme_activity_label">Thema aanpassen</string>
     <string name="customize_theme_activity_create_theme_label">Thema maken</string>
     <string name="theme_preview_activity_label">Thema voorvertonen</string>
-    <string name="edit_multi_reddit_activity_label">Multireddit aanpassen</string>
+    <string name="edit_multi_reddit_activity_label">Multigemeenschap aanpassen</string>
     <string name="send_private_message_activity_label">Privébericht versturen</string>
     <string name="navigation_drawer_open">Navigatiemenu openen</string>
     <string name="navigation_drawer_close">Navigatiemenu sluiten</string>
@@ -35,14 +35,13 @@
     <string name="action_unmark_nsfw">Demarkeren als NSFW</string>
     <string name="action_change_post_layout">Andere berichtindeling kiezen</string>
     <string name="action_save">Opslaan</string>
-    <string name="action_edit_multi_reddit">MultiReddit bewerken</string>
-    <string name="action_delete_multi_reddit">Multireddit verwijderen</string>
+    <string name="action_edit_multi_reddit">Multigemeenschap bewerken</string>
+    <string name="action_delete_multi_reddit">Multigemeenschap verwijderen</string>
     <string name="action_share">Delen</string>
     <string name="action_preview">Voorvertoning</string>
     <string name="action_report">Melden</string>
     <string name="action_set_wallpaper">Instellen als startschermachtergrond</string>
     <string name="action_send_private_message">Privebericht versturen</string>
-    <string name="parse_user_info_error">De gebruikersinformatie kan niet worden verwerkt</string>
     <string name="no_system_webview_error">WebView kan niet worden geopend</string>
     <string name="error_loading_image_tap_to_retry">De afbeelding kan niet worden geladen. Druk om opnieuw te proberen.</string>
     <string name="load_posts_error">De berichten kunnen niet worden geladen. Druk om opnieuw te proberen.</string>
@@ -54,7 +53,7 @@
     <string name="no_comments">Geen reacties gevonden</string>
     <string name="no_communities">Geen gemeenschappen gevonden</string>
     <string name="no_users">Geen gebruikers gevonden</string>
-    <string name="no_multi_reddits">Geen multireddits gevonden</string>
+    <string name="no_multi_reddits">Geen multigemeenschappen gevonden</string>
     <string name="no_storage_permission">Geen toestemming om bestand op te slaan</string>
     <string name="load_comments_failed">De reacties kunnen niet worden geladen.
 \nDruk om opnieuw te proberen.</string>
@@ -68,7 +67,7 @@
     <string name="nsfw">NSFW</string>
     <string name="profile">Profiel</string>
     <string name="subscriptions">Abonnementen</string>
-    <string name="multi_reddit">Multireddit</string>
+    <string name="multi_reddit">Multigemeenschap</string>
     <string name="inbox">Postvak IN</string>
     <string name="upvoted">Omhoogstemmen</string>
     <string name="downvoted">Omlaagstemmen</string>
@@ -78,19 +77,12 @@
     <string name="subscribers_number_detail">Aantal abonnees: %1$d</string>
     <string name="cannot_fetch_community_info">De gemeenschap-informatie kan niet worden opgehaald</string>
     <string name="cannot_fetch_user_info">De gebruikersinformatie kan niet worden opgehaald</string>
-    <string name="cannot_fetch_sidebar">De zijbalk kan niet worden geopend</string>
     <string name="subscribe">Abonneren</string>
     <string name="unsubscribe">Deabonneren</string>
     <string name="subscribed">Geabonneerd</string>
     <string name="subscribe_failed">Het abonneren is mislukt</string>
     <string name="unsubscribed">Gedeabonneerd</string>
     <string name="unsubscribe_failed">Het deabonneren is mislukt</string>
-    <string name="follow">Volgen</string>
-    <string name="unfollow">Ontvolgen</string>
-    <string name="followed">Volgend</string>
-    <string name="follow_failed">Het volgen is mislukt</string>
-    <string name="unfollowed">Ontvolgd</string>
-    <string name="unfollow_failed">Het ontvolgen is mislukt</string>
     <string name="content_description_banner_imageview">Omslagfoto van gemeenschap</string>
     <string name="no_posts_no_lazy_mode">Geen berichten beschikbaar</string>
     <string name="lazy_mode_start">De luie modus start over %1$.1fs</string>
@@ -114,7 +106,7 @@
     <string name="rules">Regels</string>
     <string name="communities">Communities</string>
     <string name="users">Gebruikers</string>
-    <string name="multi_reddits">MultiCommunity</string>
+    <string name="multi_reddits">Multigemeenschappen</string>
     <string name="bottom_sheet_post_text">Tekst</string>
     <string name="bottom_sheet_post_link">Link</string>
     <string name="post_type_image">Afbeelding</string>
@@ -277,7 +269,6 @@
     <string name="settings_tab_post_type">Type</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Er zijn hier geen ontwikkelaarsopties</string>
-    <string name="no_link_available">De link kan niet worden opgehaald</string>
     <string name="discard">Verwerpen\?</string>
     <string name="yes">Ja</string>
     <string name="no">Nee</string>
@@ -308,7 +299,6 @@ not: "5 uren" -->
     <string name="elapsed_time_months_ago">%1$d maanden</string>
     <string name="elapsed_time_a_year_ago">1 jaar</string>
     <string name="elapsed_time_years_ago">%1$d jaar</string>
-    <string name="error_getting_community_name">De gemeenschapsnaam kan niet worden opgehaald</string>
     <string name="share_post_link">Berichtlink delen</string>
     <string name="share_image_link">Afbeeldingslink delen</string>
     <string name="share_gif_link">GIF-link delen</string>
@@ -512,8 +502,8 @@ not: "5 uren" -->
     <string name="secondary_text_preview">Secundaire Tekst</string>
     <string name="post_title_preview">Dit is een post</string>
     <string name="post_content_preview">Deze zwaartekrachtgrap wordt een beetje oud, maar ik trap er elke keer in.</string>
-    <string name="edit_multi_reddit">Wijzig Multireddit</string>
-    <string name="delete_multi_reddit">Verwijder Multireddit</string>
+    <string name="edit_multi_reddit">Wijzig multigemeenschap</string>
+    <string name="delete_multi_reddit">Verwijder multigemeenschap</string>
     <string name="report_successful">Gemeld</string>
     <string name="report_failed">Melden mislukt</string>
     <string name="subscribed_feed">Thuis</string>
@@ -540,7 +530,7 @@ not: "5 uren" -->
     <string name="settings_tab_count">Aantal Tabbladen</string>
     <string name="settings_show_tab_names">Tabbladnamen Weergeven</string>
     <string name="settings_more_tabs_summary">Meer Tabbladen</string>
-    <string name="settings_more_tabs_info_summary">Het inschakelen van de volgende opties zal onbedoeld gedrag veroorzaken: Tabbladen kunnen alle inhoud verliezen nadat ze naar andere zijn overgeschakeld. Dit is hetzelfde als het vernieuwen van de pagina.</string>
+    <string name="settings_more_tabs_info_summary">Elk van deze opties voegt na de eerste tabbladen tabbladen voor gemeenschappen of multigemeenschappen toe. Bij veel tabbladen laadt een tabblad zijn berichten opnieuw als je ernaar terugkeert.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Toon Favoriete Geabonneerde Gemeenschappen</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Toon Geabonneerde Gemeenschappen</string>
     <string name="settings_download_location_title">Download Locatie</string>
@@ -568,10 +558,7 @@ not: "5 uren" -->
     <string name="settings_bottom_app_bar_option_4">Optie 4</string>
     <string name="settings_bottom_app_bar_fab">Zwevende actieknop</string>
     <string name="settings_data_saving_mode">Databesparingsmodus</string>
-    <string name="settings_data_saving_mode_info_summary">In gegevensbesparingsmodus:
-\nVoorbeeldafbeeldingen hebben een lagere resolutie.
-\nReddit-video\'s hebben een lagere resolutie.
-\nAutomatisch afspelen van video is uitgeschakeld.</string>
+    <string name="settings_data_saving_mode_info_summary">In gegevensbesparingsmodus:\nVoorbeeldafbeeldingen hebben een lagere resolutie.\nAutomatisch afspelen van video is uitgeschakeld.</string>
     <string name="settings_translation_title">Vetaling</string>
     <string name="settings_credits_national_flags">Nationale Vlaggen</string>
     <string name="settings_credits_national_flags_summary">Icoon gemaakt door Freepik van www.flaticon.com</string>
@@ -593,7 +580,6 @@ not: "5 uren" -->
     <!-- Fuzzy -->
     <string name="warning">Waarschuwing</string>
     <string name="this_is_a_nsfw_community">Dit is een NSFW gemeenschap.</string>
-    <string name="this_user_has_nsfw_content">Deze gebruiker heeft NSFW inhoud</string>
     <string name="dismiss">Afwijzgen</string>
     <string name="leave">Verlaten</string>
     <!-- Fuzzy -->
@@ -611,7 +597,6 @@ not: "5 uren" -->
     <string name="settings_miscellaneous_title">Diversen</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO ontvoering animatie</string>
     <string name="settings_swipe_action_haptic_feedback_title">Haptische Feedback</string>
-    <string name="settings_hide_community_description_title">Verberg Gemeenschap Omschrijving</string>
     <string name="settings_disable_image_preview_title">Schakel Afbeeldingsvoorbeeld uit in de Gegevensbesparingsmodus</string>
     <string name="settings_swipe_action_swipe_left_title">Swipe naar links</string>
     <string name="settings_swipe_action_swipe_right_title">Swipe naar rechts</string>
@@ -624,7 +609,7 @@ not: "5 uren" -->
     <string name="customize_post_filter_activity_label">Berichtenfilter aanpassen</string>
     <string name="filtered_posts_activity_subtitle">Gefilterde Posts</string>
     <string name="post_filter_preference_activity_label">Post Filter</string>
-    <string name="multireddit_selection_activity_label">Selecteer een Multireddit</string>
+    <string name="multireddit_selection_activity_label">Selecteer een multigemeenschap</string>
     <string name="action_read_all_messages">Lees Alle Berichten</string>
     <string name="search_only_communities_hint">Zoek gemeenschappen</string>
     <string name="search_only_users_hint">Zoek gebruikers</string>
@@ -653,13 +638,12 @@ not: "5 uren" -->
     <string name="home">Thuis</string>
     <string name="post_filter_usage_community">Gemeenschap: %1$s</string>
     <string name="post_filter_usage_user">Gebruiker: %1$s</string>
-    <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
+    <string name="post_filter_usage_multireddit">Multigemeenschap: %1$s</string>
     <string name="post_filter_usage_search">Zoeken</string>
     <string name="community">Gemeenschap</string>
     <string name="user">Gebruiker</string>
     <string name="read_all_messages_success">Alle berichten succesvol gelezen</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s is toegevoegd aan multireddit %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Niet in staat %1$s toe te voegen aan multireddit %2$s</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s is toegevoegd aan multigemeenschap %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Klik om Media in Gallerij Lay-Out te Tonen</string>
     <string name="settings_hide_post_type">Verberg Post Type</string>
     <string name="settings_hide_the_number_of_votes">Verberg het Aantal Stemmen</string>
@@ -678,7 +662,7 @@ not: "5 uren" -->
     <string name="settings_swipe_between_posts_title">Swipen Tussen Posts</string>
     <string name="settings_navigation_drawer_title">Navigatielade</string>
     <string name="settings_hide_favorite_communities_sections_title">Verberg favoriete gemeenschappen sectie</string>
-    <string name="settings_hide_subscribed_communities_sections_title">Verberg geabboneerde gemeenschappen sectie</string>
+    <string name="settings_hide_subscribed_communities_sections_title">Verberg geabonneerde gemeenschappen sectie</string>
     <string name="device_default">Apparaatstandaard</string>
     <string name="set_by_battery_saver">Ingesteld door batterijbesparing</string>
     <string name="theme_item_current_user_color">Huidige Gebruiker</string>
@@ -722,8 +706,7 @@ not: "5 uren" -->
 \n
 \nWil je het nog steeds activeren\?</string>
     <string name="reply">Antwoord</string>
-    <string name="posting_gallery">Post gallerij</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Standaard link post layout</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Zorg dat je geen thema\'s hebt met de namen
@@ -734,8 +717,8 @@ not: "5 uren" -->
     <string name="settings_enable_material_you_title">Schakel Material You in</string>
     <string name="settings_enable_material_you_summary">Personaliseer Continuity op basis van je wallpaper</string>
     <string name="settings_apply_material_you_title">Material You Toepassen</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">Laat Favoriete Multireddits zien</string>
-    <string name="settings_more_tabs_show_multireddits_title">Laat Multireddits zien</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">Laat favoriete multigemeenschappen zien</string>
+    <string name="settings_more_tabs_show_multireddits_title">Laat multigemeenschappen zien</string>
     <string name="link_post_layout_auto">Auto</string>
     <string name="search_comments">Zoek reacties</string>
     <string name="settings_post_details_title">Post Details</string>
@@ -751,15 +734,14 @@ not: "5 uren" -->
     <string name="action_open_external_browser">Open in browser</string>
     <string name="action_create_github_issue">Creëer GitHub issue</string>
     <string name="action_playback_speed">Afspeelsnelheid</string>
-    <string name="action_contact_mods">Contacteer moderators</string>
     <string name="action_more_options">Meer Opties</string>
     <string name="invalid_response">Ongeldig antwoord van server ontvangen</string>
     <string name="settings_link_handler_title">Link Handler</string>
     <string name="settings_apply_material_you_summary">Indien Continuity het thema niet kon aanpassen</string>
     <string name="settings_nsfw_download_location_title">NSFW Download Locatie</string>
     <string name="settings_require_authentication_to_show_accounts">Vereis authenticatie om accounts te tonen</string>
-    <string name="exclude_communities_hint">Sluit gemeenschap uit (bijv. memes, AskLemmy)</string>
-    <string name="exclude_users_hint">Sluit gebruikers uit (bijv. Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Sluit gemeenschappen uit (bijv. memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Sluit gebruikers uit (bijv. alice,bob@lemmy.world)</string>
     <string name="contain_domain">Bevat dit domein</string>
     <string name="invalid_username_or_password">Ongeldige gebruikersnaam of wachtwoord</string>
     <string name="title_contains_regex_hint">Titel: bevat regex</string>

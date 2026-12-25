@@ -50,7 +50,6 @@
     <string name="action_report">Signaler</string>
     <string name="action_set_wallpaper">Définir comme fond d’écran</string>
     <string name="action_send_private_message">Envoyer un message privé</string>
-    <string name="parse_user_info_error">Une erreur s’est produite lors de l’analyse des informations d’utilisateur</string>
     <string name="no_system_webview_error">Erreur lors de l\'ouverture du WebView Système</string>
     <string name="error_loading_image_tap_to_retry">Erreur de chargement de l\'image. Appuyez pour réessayer.</string>
     <string name="load_posts_error">Erreur de chargement des publications.
@@ -89,19 +88,12 @@
     <string name="subscribers_number_detail">%1$,d abonnés</string>
     <string name="cannot_fetch_community_info">Impossible d\'obtenir des informations sur la communauté</string>
     <string name="cannot_fetch_user_info">Impossible d\'obtenir des informations sur le compte</string>
-    <string name="cannot_fetch_sidebar">Impossible d\'obtenir la barre latérale</string>
     <string name="subscribe">S\'abonner</string>
     <string name="unsubscribe">Se désabonner</string>
     <string name="subscribed">Abonné·e</string>
     <string name="subscribe_failed">Échec de l\'abonnement</string>
     <string name="unsubscribed">Désabonné·e</string>
     <string name="unsubscribe_failed">Échec du désabonnement</string>
-    <string name="follow">Suivre</string>
-    <string name="unfollow">Annuler le suivi</string>
-    <string name="followed">Suivi</string>
-    <string name="follow_failed">Échec du suivi</string>
-    <string name="unfollowed">Suivi annulé</string>
-    <string name="unfollow_failed">Échec de l\'annulation du suivi</string>
     <string name="content_description_banner_imageview">Bannière de la communauté</string>
     <string name="no_posts_no_lazy_mode">Aucune post disponible</string>
     <string name="lazy_mode_start">Le mode automatique commence dans %1$.1fs</string>
@@ -311,7 +303,6 @@
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Il n\'y a pas d\'options pour développeur ici</string>
     <!-- When is this shown ? -->
-    <string name="no_link_available">Lien indisponible</string>
     <!-- What exactly is "here" ? -->
     <string name="discard">Abandonner \?</string>
     <string name="yes">Oui</string>
@@ -340,7 +331,6 @@
     <string name="elapsed_time_years_ago">%1$d ans</string>
     <string name="share_this_app">Essaie Continuity, un super client Lemmy !
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Impossible de récupérer le nom de la communauté</string>
     <string name="share_post_link">Partager le lien du post</string>
     <string name="share_image_link">Partager le lien de l\'image</string>
     <string name="share_gif_link">Partager le lien du GIF</string>
@@ -587,8 +577,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_tab_count">Nombre d\'onglets</string>
     <string name="settings_show_tab_names">Montrer le nom des onglets</string>
     <string name="settings_more_tabs_summary">Plus d\'onglets</string>
-    <string name="settings_more_tabs_info_summary">L’activation des options suivantes entraînera un comportement inattendu :
-\nLes onglets peuvent perdre tout leur contenu après le passage à d’autres onglets. Cela revient à rafraîchir la page.</string>
+    <string name="settings_more_tabs_info_summary">Chacune de ces options ajoute des onglets de communautés ou de multi-communautés après les premiers onglets. Avec beaucoup d’onglets, un onglet recharge ses publications quand vous y revenez.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Montrer les communautés favories suivies</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Montrer les communautés suivies</string>
     <string name="settings_download_location_title">Chemin du téléchargement</string>
@@ -617,7 +606,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_bottom_app_bar_fab">Action du bouton flottant</string>
     <string name="settings_data_saving_mode">Mode économie de données</string>
     <!-- Fuzzy -->
-    <string name="settings_data_saving_mode_info_summary">Dans le mode économie de données, les aperçus d\'image et les vidéos sont en plus petite résolution.</string>
+    <string name="settings_data_saving_mode_info_summary">Dans le mode économie de données, les aperçus d\'image sont en plus petite résolution et les vidéos ne démarrent pas automatiquement.</string>
     <string name="settings_translation_title">Traduction</string>
     <string name="settings_credits_national_flags">Drapeaux nationaux</string>
     <string name="settings_credits_national_flags_summary">Icône réalisée par Freepik de www.flaticon.com</string>
@@ -639,7 +628,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <!-- Fuzzy -->
     <string name="warning">Avertissement</string>
     <string name="this_is_a_nsfw_community">Cette communauté est NSFW.</string>
-    <string name="this_user_has_nsfw_content">Cet compte poste du contenu NSFW</string>
     <string name="dismiss">Annuler</string>
     <string name="leave">Quitter</string>
     <!-- Fuzzy -->
@@ -657,7 +645,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_miscellaneous_title">Divers</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animation de capture de l\'OVNI</string>
     <string name="settings_swipe_action_haptic_feedback_title">Retour haptique</string>
-    <string name="settings_hide_community_description_title">Cacher la description des communautés</string>
     <string name="settings_disable_image_preview_title">Désactiver l\'aperçu de l\'image en mode économie de données</string>
     <string name="settings_swipe_action_swipe_left_title">Glisser à gauche</string>
     <string name="settings_swipe_action_swipe_right_title">Glisser à droite</string>
@@ -694,8 +681,8 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="hide_read_posts">Cacher les posts lus</string>
     <string name="filter_posts">Filtrer les posts</string>
     <string name="only_nsfw">Seulement NSFW</string>
-    <string name="exclude_communities_hint">Exclure des communautés (e.g. !memes@lemmy.ml)</string>
-    <string name="exclude_users_hint">Exclure des comptes (e.g. Hostilenemy, random)</string>
+    <string name="exclude_communities_hint">Exclure des communautés (p. ex. memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Exclure des comptes (p. ex. alice,bob@lemmy.world)</string>
     <string name="post_filter_requires_a_name">Quel est le nom de ce filtre de post \?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' existe déjà</string>
     <string name="home">Accueil</string>
@@ -707,7 +694,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="user">compte</string>
     <string name="read_all_messages_success">Lecture de tous les messages avec succès</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s est ajouté à la multi-communauté %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Impossible d\'ajouter %1$s à la multi-communauté %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Cliquez pour afficher les médias dans la disposition de la galerie</string>
     <string name="settings_hide_post_type">Masquer le type de post</string>
     <string name="settings_hide_the_number_of_votes">Cacher le nombre de votes</string>
@@ -773,8 +759,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
 \n
 \nVoulez-vous toujours l\'activer \?</string>
     <string name="reply">Répondre</string>
-    <string name="posting_gallery">Galerie de post</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Disposition de post de lien par défaut</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Assurez-vous que vous n\'avez pas de thèmes nommés
@@ -834,7 +819,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="action_block_user">Bloquer l’utilisateur</string>
     <string name="action_open_external_browser">Ouvrir dans le navigateur</string>
     <string name="action_playback_speed">Vitesse de lecture</string>
-    <string name="action_contact_mods">Contacter les modérateurs</string>
     <string name="action_more_options">Plus d’options</string>
     <string name="invalid_response">Réponse invalide du serveur</string>
     <string name="settings_main_page_back_button_action">Action du bouton Retour sur la page d\'accueil</string>
@@ -913,13 +897,11 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="sort_time_12hours">12 heures</string>
     <string name="sort_time_9months">9 mois</string>
     <string name="anonymous_account_instance">Instance de compte anonyme</string>
-    <string name="url_cannot_be_null_or_empty">L’URL ne peut pas être nulle ou vide</string>
     <string name="could_not_resolve_link">Impossible de résoudre l’URL :(</string>
     <string name="mentions">Mentions</string>
     <string name="replies">Réponses</string>
     <string name="use_circular_fab">Utiliser un FAB circulaire</string>
-    <string name="block_community">Bloquer communauté
-\n</string>
+    <string name="block_community">Bloquer la communauté</string>
     <string name="instance_cannot_be_empty">Le champ instance ne peut pas être vide.</string>
     <string name="password_cannot_be_empty">Le champ mot de passe ne peut être vide.</string>
     <string name="separate_down_and_up_votes">Séparer les plussage et les moinsage</string>
@@ -943,7 +925,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Partager les liens sur votre instance locale plutôt que sur l’instance de création originelle.</string>
     <string name="sort_time_3months">3 mois</string>
     <string name="username_cannot_be_empty">Le champ nom d’utilisateur ne peut être vide.</string>
-    <string name="i_understand">Je comprends</string>
     <string name="send_report">Envoyer le rapport</string>
     <string name="report_post">Signaler la publication</string>
     <string name="settings_hide_fab_in_post_feed">Masquer FAB dans le flux de publications</string>
@@ -955,8 +936,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="denied_notification_permission">L’autorisation de notification n’a pas été accordée</string>
     <string name="handle_link">Gestion du lien</string>
     <string name="invalid_link">Lien non valide</string>
-    <string name="exo_controls_volume_up_description">Volume +</string>
-    <string name="exo_controls_volume_off_description">Volume −</string>
     <string name="invalid_regex">Motif d’expression rationnelle non valide</string>
     <string name="apply_to">"Appliquer à"</string>
 </resources>

@@ -407,7 +407,7 @@ class AccountSettingsActivity : BaseActivity() {
         holder.setAccount(instance, if (bearer) jwt else null)
         intent.putExtra("owner", owner())
         model.start(holder.forAccount(instance, jwt), jwt, restart = true)
-        executor.execute { database.accountDao().updateAccessTokenAndRefreshToken(name, jwt) }
+        executor.execute { database.accountDao().updateAccessToken(name, jwt) }
     }
 
     private fun signOut() {

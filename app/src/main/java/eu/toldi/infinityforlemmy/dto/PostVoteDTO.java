@@ -11,16 +11,4 @@ public class PostVoteDTO {
         this.score = vote;
         this.auth = auth;
     }
-
-    public int getPost_id() {
-        return post_id;
-    }
-
-    public int getScore() {
-        return score;
-    }
-
-    public String getAccess_token() {
-        return auth;
-    }
 }

@@ -44,7 +44,6 @@
     <string name="login_first">Kirjaudu ensin</string>
     <string name="settings_disable_nsfw_forever_title">Poista NSFW pysyvästi</string>
     <string name="enable_nsfw">Ota NSFW käyttöön</string>
-    <string name="cannot_fetch_sidebar">Sivupalkkia ei voi noutaa</string>
     <string name="settings_download_location_title">Latausten sijainti</string>
     <string name="subscribed">Tilattu</string>"
     <string name="settings_image_download_location_title">Kuvalatausten sijainti</string>
@@ -113,15 +112,13 @@
     <string name="settings_customize_amoled_theme_title">Amoled-teema</string>
     <string name="set_to_lock_screen">Aseta lukitusnäytölle</string>
     <string name="settings_tab_count">Välilehtien määrä</string>
-    <string name="settings_hide_community_description_title">Piilota yhteisön kuvaus</string>
     <string name="edit_post_activity_label">Muokkaa viestiä</string>
     <string name="anonymous_account">Anonyymi</string>
     <string name="settings_mark_posts_as_read_title">Merkitse viestit luetuiksi</string>
     <string name="post_filter_preference_activity_label">Viestin suodatus</string>
     <string name="post_title_preview">Tämä on viesti</string>
     <string name="settings_mute_video_title">Mykistä videot</string>
-    <string name="block_community">Estä yhteisö
-\n</string>
+    <string name="block_community">Estä yhteisö</string>
     <string name="action_more_options">Lisää valintoja</string>
     <string name="settings_post_filter_title">Viestien suodatus</string>
     <string name="unblock_community_failed">Yhteisön estämisen lopettaminen epäonnistui</string>
@@ -131,7 +128,6 @@
     <string name="edit">Muokkaa</string>
     <string name="sort_time_day">Päivä</string>
     <string name="copy_success">Kopioitu</string>
-    <string name="unfollow">Lopeta seuraaminen</string>
     <string name="gif">GIF</string>
     <string name="inbox">Saapuneet</string>
     <string name="settings_tab_2_summary">Välilehti 2</string>
@@ -167,7 +163,7 @@
     <string name="image">KUVA</string>
     <string name="error_set_wallpaper">Taustakuvaa ei voitu asettaa</string>
     <string name="device_default">Laitteen oletus</string>
-    <string name="multi_reddits">Moniyhteisö</string>
+    <string name="multi_reddits">Moniyhteisöt</string>
     <string name="action_copy_link">Kopioi linkki</string>
     <string name="settings_pull_to_refresh_title">Vedä päivittääksesi</string>
     <string name="post_type_gif">Gif</string>
@@ -189,8 +185,6 @@
     <string name="secondary_text_preview">Toissijainen teksti</string>
     <string name="action_preview">Esikatsele</string>
     <string name="settings_data_saving_mode">Datan säästötila</string>
-    <string name="this_user_has_nsfw_content">Tällä käyttäjällä on NSFW-sisältöä</string>
-    <string name="i_understand">Ymmärrän</string>
     <string name="theme_item_button_text_color">Painikkeen tekstin väri</string>
     <string name="ok">OK</string>
     <string name="open_link">Avaa linkki</string>
@@ -270,7 +264,6 @@
     <string name="customize_theme_activity_label">Mukauta teemaa</string>
     <string name="error_loading_image_tap_to_retry">Virhe ladatessa kuvaa. Napauta yrittääksesi uudelleen.</string>
     <string name="message_content_required">Kerro jotain vastaanottajalle</string>
-    <string name="unfollow_failed">Seuraamisen lopettaminen epäonnistui</string>
     <string name="no_more_posts">Ei enempää viestejä</string>
     <string name="user_themes">Omat teemat</string>
     <string name="sort_time_6months">6 kuukautta</string>
@@ -320,7 +313,6 @@
     <string name="settings_require_authentication_to_show_accounts">Vaadi tunnistautuminen ennen tilien näyttämistä</string>
     <string name="settings_link_handler_value_internal_browser">Sisäinen selain</string>
     <string name="large">Suuri</string>
-    <string name="action_contact_mods">Ota yhteys modeihin</string>
     <string name="primary_text_preview">Ensisijainen teksti</string>
     <string name="theme_item_is_light_theme">Aseta vaaleaksi teemaksi</string>
     <string name="load_post_error">Virhe ladatessa tätä viestiä.
@@ -365,7 +357,6 @@
     <string name="video">VIDEO</string>
     <string name="settings_mute_autoplaying_videos_title">Mykistä automaattisesti toistettavat videot</string>
     <string name="comment_saved_success">Kommentti tallennettu</string>
-    <string name="unfollowed">Seuraaminen lopetettu</string>
     <string name="cannot_save_image">Kuvaa ei voi tallentaa</string>
     <string name="notification_new_messages">%1$d uutta viestiä</string>
     <string name="downloading_media_failed_cannot_download_media">Lataus epäonnistui</string>
@@ -431,7 +422,6 @@
     <string name="elapsed_time_just_now">Juuri nyt</string>
     <string name="settings_font_size_title">Fontin koko</string>
     <string name="posts">Viestit</string>
-    <string name="followed">Seurattu</string>
     <string name="action_send_private_message">Lähetä yksityisviesti</string>
     <string name="add_account">Lisää tili</string>
     <string name="sort_time_hour">Tunti</string>
@@ -441,13 +431,11 @@
     <string name="settings_category_community_and_user_pages_title">Yhteisö- ja käyttäjäsivut</string>
     <string name="settings_video_download_location_title">Videolatausten sijainti</string>
     <string name="inbox_with_count">Saapuneet (%1$,d)</string>
-    <string name="follow_failed">Seuraaminen epäonnistui</string>
     <string name="light_theme">Vaalea teema</string>
     <string name="settings_post_history_title">Viestihistoria</string>
     <string name="go_to_thing_hint">Nimi</string>
     <string name="comments">Kommentit</string>
     <string name="unsubscribe">Lopeta tilaus</string>
-    <string name="follow">Seuraa</string>
     <string name="elapsed_time_a_month_ago">1 kuukausi</string>
     <string name="text_hint">Teksti</string>
     <string name="edited_time">Muokattu %s</string>
@@ -493,7 +481,6 @@
     <string name="comment_content_required">Missä on kiinnostava ajatuksesi?</string>
     <string name="title_required">Viesti tarvitsee hyvän otsikon</string>
     <string name="download_started">Lataus aloitettu. Katso ilmoitus edistyksestä.</string>
-    <string name="posting_gallery">Lähetetään galleriaa</string>
     <string name="mark_nsfw_failed">NSFW:ksi merkitseminen epäonnistui</string>
     <string name="unmark_nsfw_success">Poistettiin NSFW-merkintä onnistuneesti</string>
     <string name="unmark_nsfw_failed">NSFW-merkinnän poisto epäonnistui</string>

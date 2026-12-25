@@ -11,16 +11,4 @@ public class SaveCommentDTO {
         this.save = save;
         this.auth = auth;
     }
-
-    public int getComment_id() {
-        return comment_id;
-    }
-
-    public boolean isSave() {
-        return save;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

@@ -42,7 +42,6 @@
     <string name="action_report">Denunciar</string>
     <string name="action_set_wallpaper">Definir como Imagem de Fundo</string>
     <string name="action_send_private_message">Enviar Mensagem Privada</string>
-    <string name="parse_user_info_error">Ocorreu um erro ao analisar as informações do utilizador</string>
     <string name="no_system_webview_error">Ocorreu um erro ao abrir \'WebView\' do Sistema</string>
     <string name="error_loading_image_tap_to_retry">Ocorreu um erro ao carregar a imagem. Toque para tentar novamente.</string>
     <string name="load_posts_error">Erro ao carregar publicações.
@@ -81,19 +80,12 @@
     <string name="subscribers_number_detail">%1$,d Membros</string>
     <string name="cannot_fetch_community_info">Não é possível obter informações da comunidade</string>
     <string name="cannot_fetch_user_info">Não é possível obter informações do utilizador</string>
-    <string name="cannot_fetch_sidebar">Não é possível obter informações da barra lateral</string>
     <string name="subscribe">Subscrever</string>
     <string name="unsubscribe">Cancelar subscrição</string>
     <string name="subscribed">Subscrito</string>
     <string name="subscribe_failed">Adesão Falhou</string>
     <string name="unsubscribed">Subscrição cancelada</string>
     <string name="unsubscribe_failed">Falha ao Cancelar Subscrição</string>
-    <string name="follow">Seguir</string>
-    <string name="unfollow">Deixar de Seguir</string>
-    <string name="followed">Seguido</string>
-    <string name="follow_failed">Falhou ao Seguir</string>
-    <string name="unfollowed">Deixado de Seguir</string>
-    <string name="unfollow_failed">Falhou ao Deixar de Seguir</string>
     <string name="content_description_banner_imageview">Imagem Estandarte da Comunidade</string>
     <string name="no_posts_no_lazy_mode">Sem publicações disponíveis</string>
     <string name="lazy_mode_start">Modo Preguiça inicia em %1$.1fs</string>
@@ -117,7 +109,7 @@
     <string name="rules">Regras</string>
     <string name="communities">Comunidades</string>
     <string name="users">Utilizadores</string>
-    <string name="multi_reddits">Multi-Comunidade</string>
+    <string name="multi_reddits">Multi-comunidades</string>
     <string name="bottom_sheet_post_text">Texto</string>
     <string name="bottom_sheet_post_link">Ligação</string>
     <string name="post_type_image">Imagem</string>
@@ -280,7 +272,6 @@
     <string name="settings_tab_post_type">Tipo</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Aqui não existem opções de programador</string>
-    <string name="no_link_available">Não foi possível obter a ligação</string>
     <string name="discard">Descartar\?</string>
     <string name="yes">Sim</string>
     <string name="no">Não</string>
@@ -308,7 +299,6 @@
     <string name="elapsed_time_years_ago">%1$d Anos</string>
     <string name="share_this_app">Veja o Continuity, um cliente fantástico do Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Erro ao obter o nome da comunidade</string>
     <string name="share_post_link">Partilhar Endereço da Publicação</string>
     <string name="share_image_link">Partilhar Endereço da Imagem</string>
     <string name="share_gif_link">Partilhar Endereço do Gif</string>
@@ -527,8 +517,7 @@
     <string name="settings_tab_count">Número de Separadores</string>
     <string name="settings_show_tab_names">Mostrar o Nome dos Separadores</string>
     <string name="settings_more_tabs_summary">Mais Separadores</string>
-    <string name="settings_more_tabs_info_summary">Ativar as seguintes opções poderá causar um comportamento inesperado:
-\nOs separadores poderão perder todo o conteúdo após alternar entre outros. É o mesmo que recarregar a página.</string>
+    <string name="settings_more_tabs_info_summary">Cada uma destas opções adiciona separadores de comunidades ou multi-comunidades a seguir aos primeiros separadores. Com muitos separadores, um separador volta a carregar as suas publicações quando regressa a ele.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Mostrar Comunidades Subscritas Favoritas</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Mostrar Comunidades Subscritas</string>
     <string name="settings_download_location_title">Localização para Transferências</string>
@@ -554,7 +543,7 @@
     <string name="settings_bottom_app_bar_option_4">Opção 4</string>
     <string name="settings_bottom_app_bar_fab">Botão de Ação Flutuante</string>
     <string name="settings_data_saving_mode">Modo de Poupança de Dados</string>
-    <string name="settings_data_saving_mode_info_summary">No modo de poupança de dados: Pré-visualização de imagens em baixa resolução. Vídeos do Lemmy em baixa resolução. Reprodução automática de vídeos desativada.</string>
+    <string name="settings_data_saving_mode_info_summary">No modo de poupança de dados: Pré-visualização de imagens em baixa resolução. Reprodução automática de vídeos desativada.</string>
     <string name="settings_translation_title">Tradução</string>
     <string name="settings_credits_national_flags">Bandeiras Nacionais</string>
     <string name="settings_credits_national_flags_summary">Ícone criado por Freepik da www.flaticon.com</string>
@@ -575,7 +564,6 @@
     <string name="change_post_layout">Alterar Visualização de Publicações</string>
     <string name="warning">Aviso</string>
     <string name="this_is_a_nsfw_community">Esta é uma comunidade 18+.</string>
-    <string name="this_user_has_nsfw_content">Este utilizador tem conteúdo 18+</string>
     <string name="dismiss">Descartar</string>
     <string name="leave">Sair</string>
     <string name="go_to_community">Ir para a Comunidade</string>
@@ -591,7 +579,6 @@
     <string name="settings_miscellaneous_title">Diversos</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animação UFO Capturing</string>
     <string name="settings_swipe_action_haptic_feedback_title">Feedback táctil</string>
-    <string name="settings_hide_community_description_title">Esconder Descrição da Comunidade</string>
     <string name="settings_disable_image_preview_title">Desativar Pré-visualização de Imagens no Modo de Poupança de Dados</string>
     <string name="settings_swipe_action_swipe_left_title">Deslizar para a Esquerda</string>
     <string name="settings_swipe_action_swipe_right_title">Deslizar para a Direita</string>
@@ -634,8 +621,8 @@
     <string name="only_nsfw">Apenas 18+</string>
     <string name="title_excludes_strings_hint">Título: excluir palavras-chave (palavra1,palavra2)</string>
     <string name="title_excludes_regex_hint">Título: excluir expressões regulares</string>
-    <string name="exclude_communities_hint">Excluir comunidades (ex.: funny,Asklemmy)</string>
-    <string name="exclude_users_hint">Excluir utilizadores (ex.: Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Excluir comunidades (ex.: memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Excluir utilizadores (ex.: alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Nome do Filtro de Publicação</string>
     <string name="post_filter_requires_a_name">Qual é o nome deste Filtro de Publicações\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' já existe</string>
@@ -648,7 +635,6 @@
     <string name="user">Utilizador</string>
     <string name="read_all_messages_success">Todas as mensagens lidas com sucesso</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s foi adicionado à multi-comunidade %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Não é possível adicionar %1$s à multi-comunidade %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Clicar para Mostrar Media na Visualização Galeria</string>
     <string name="settings_hide_post_type">Esconder Tipo de Publicação</string>
     <string name="settings_hide_the_number_of_votes">Esconder Número de Votos</string>
@@ -722,7 +708,6 @@
 \n
 \nAinda deseja ativar esta opção\?</string>
     <string name="reply">Responder</string>
-    <string name="posting_gallery">A Publicar Galeria</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Disposição predefinida de Publicações de Ligação</string>
     <string name="settings_category_material_you_title">Material You</string>
@@ -776,7 +761,6 @@
     <string name="action_playback_speed">Velocidade de reprodução</string>
     <string name="action_open_external_browser">Abrir no navegador</string>
     <string name="invalid_response">Resposta inválida do servidor</string>
-    <string name="action_contact_mods">Contactar Moderadores</string>
     <string name="settings_number_of_columns_in_post_feed_unfolded_portrait_title">Retrato (Desdobrado)</string>
     <string name="action_more_options">Mais opções</string>
     <string name="settings_number_of_columns_in_post_feed_unfolded_landscape_title">Paisagem (Desdobrado)</string>
@@ -805,7 +789,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Perigoso</string>
     <string name="block_user_success">Bloqueado</string>
     <string name="edited_time">Editado em %s</string>
-    <string name="i_understand">Entendi</string>
     <string name="sort_time_6hours">6 Horas</string>
     <string name="sort_time_12hours">12 Horas</string>
     <string name="sort_time_3months">3 Meses</string>
@@ -858,8 +841,6 @@
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="not_a_valid_number">Não é um número válido</string>
     <string name="invalid_link">Link invalido</string>
-    <string name="exo_controls_volume_up_description">Aumentar volume</string>
-    <string name="exo_controls_volume_off_description">Baixar Volume</string>
     <string name="invalid_regex">Padrão de regex inválido</string>
     <string name="no_more_posts">Sem mais publicações</string>
     <string name="denied_notification_permission">A autorização de notificação não foi concedida</string>
@@ -868,13 +849,11 @@
     <string name="user_2fa_token">Token 2FA (se necessário)</string>
     <string name="user_login">Iniciar sessão</string>
     <string name="anonymous_account_instance">Instância de Conta Anónima</string>
-    <string name="url_cannot_be_null_or_empty">URL não pode ser nulo ou vazio</string>
     <string name="could_not_resolve_link">Não foi possível resolver o URL :(</string>
     <string name="mentions">Menções</string>
     <string name="replies">Respostas</string>
     <string name="use_circular_fab">Utilizar FAB circular</string>
-    <string name="block_community">Bloquear Comunidade
-\n</string>
+    <string name="block_community">Bloquear Comunidade</string>
     <string name="instance_cannot_be_empty">O campo de instância não pode ficar vazio.</string>
     <string name="username_cannot_be_empty">O campo de utilizador não pode ficar vazio.</string>
     <string name="password_cannot_be_empty">O campo de palavra-passe não pode ficar vazio.</string>

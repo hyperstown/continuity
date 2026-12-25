@@ -5,12 +5,9 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.net.ConnectivityManager;
-import android.net.Network;
 import android.net.NetworkCapabilities;
-import android.net.NetworkInfo;
 import android.os.Build;
 import android.os.Handler;
-import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.style.TypefaceSpan;
 import android.util.DisplayMetrics;
@@ -24,7 +21,6 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.Toolbar;
-import androidx.core.text.HtmlCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.WindowInsetsCompat;
 
@@ -131,100 +127,20 @@ public final class Utils {
         }
     }
 
-    public static void setHTMLWithImageToTextView(TextView textView, String content, boolean enlargeImage) {
-        GlideImageGetter glideImageGetter = new GlideImageGetter(textView, enlargeImage);
-        Spannable html = (Spannable) HtmlCompat.fromHtml(
-                content, HtmlCompat.FROM_HTML_MODE_LEGACY, glideImageGetter, null);
-
-        textView.setText(html);
-    }
-
+    /** @return one of the {@code NETWORK_TYPE_} constants */
     public static int getConnectedNetwork(Context context) {
-        ConnectivityManager connMgr = (ConnectivityManager) context.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (connMgr != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                Network nw = connMgr.getActiveNetwork();
-                if (nw == null) return NETWORK_TYPE_OTHER;
-                try {
-                    NetworkCapabilities actNw = connMgr.getNetworkCapabilities(nw);
-                    if (actNw != null) {
-                        if (actNw.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
-                            return NETWORK_TYPE_WIFI;
-                        }
-                        if (actNw.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
-                            return NETWORK_TYPE_CELLULAR;
-                        }
-                    }
-                } catch (SecurityException ignore) {
-                }
-            } else {
-                boolean isWifi = false;
-                boolean isCellular = false;
-                for (Network network : connMgr.getAllNetworks()) {
-                    NetworkInfo networkInfo = connMgr.getNetworkInfo(network);
-                    if (networkInfo != null && networkInfo.getType() == ConnectivityManager.TYPE_WIFI) {
-                        isWifi = true;
-                    }
-                    if (networkInfo != null && networkInfo.getType() == ConnectivityManager.TYPE_MOBILE) {
-                        isCellular = true;
-                    }
-                }
-
-                if (isWifi) {
-                    return NETWORK_TYPE_WIFI;
-                }
-
-                if (isCellular) {
-                    return NETWORK_TYPE_CELLULAR;
-                }
-
+        ConnectivityManager manager = (ConnectivityManager) context.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
+        try {
+            NetworkCapabilities network = manager == null ? null : manager.getNetworkCapabilities(manager.getActiveNetwork());
+            if (network != null && network.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)) {
+                return NETWORK_TYPE_WIFI;
+            } else if (network != null && network.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) {
+                return NETWORK_TYPE_CELLULAR;
             }
-            return NETWORK_TYPE_OTHER;
+        } catch (SecurityException ignored) {
+            // Some devices with Android 11 refuse to answer.
         }
-
         return NETWORK_TYPE_OTHER;
-    }
-
-    public static boolean isConnectedToWifi(Context context) {
-        ConnectivityManager connMgr = (ConnectivityManager) context.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (connMgr != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                Network nw = connMgr.getActiveNetwork();
-                if (nw == null) return false;
-                NetworkCapabilities actNw = connMgr.getNetworkCapabilities(nw);
-                return actNw != null && actNw.hasTransport(NetworkCapabilities.TRANSPORT_WIFI);
-            } else {
-                for (Network network : connMgr.getAllNetworks()) {
-                    NetworkInfo networkInfo = connMgr.getNetworkInfo(network);
-                    if (networkInfo != null && networkInfo.getType() == ConnectivityManager.TYPE_WIFI) {
-                        return networkInfo.isConnected();
-                    }
-                }
-            }
-        }
-
-        return false;
-    }
-
-    public static boolean isConnectedToCellularData(Context context) {
-        ConnectivityManager connMgr = (ConnectivityManager) context.getApplicationContext().getSystemService(Context.CONNECTIVITY_SERVICE);
-        if (connMgr != null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                Network nw = connMgr.getActiveNetwork();
-                if (nw == null) return false;
-                NetworkCapabilities actNw = connMgr.getNetworkCapabilities(nw);
-                return actNw != null && actNw.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR);
-            } else {
-                for (Network network : connMgr.getAllNetworks()) {
-                    NetworkInfo networkInfo = connMgr.getNetworkInfo(network);
-                    if (networkInfo != null && networkInfo.getType() == ConnectivityManager.TYPE_MOBILE) {
-                        return networkInfo.isConnected();
-                    }
-                }
-            }
-        }
-
-        return false;
     }
 
     /** Shows the round icon of a community or a person, or the default icon if there is none. */

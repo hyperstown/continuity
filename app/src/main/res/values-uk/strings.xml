@@ -42,7 +42,6 @@
     <string name="action_report">Повідомити</string>
     <string name="action_set_wallpaper">Зробити шпалерами</string>
     <string name="action_send_private_message">Надіслати приватне повідомлення</string>
-    <string name="parse_user_info_error">Сталася помилка під час аналізу інформації користувача</string>
     <string name="no_system_webview_error">Помилка відкривання системного вебперегляду</string>
     <string name="error_loading_image_tap_to_retry">Помилка завантаження зображення. Натисніть, щоб повторити.</string>
     <string name="load_posts_error">Помилка завантаження дописів.
@@ -81,19 +80,12 @@
     <string name="subscribers_number_detail">%1$,d підписників</string>
     <string name="cannot_fetch_community_info">Не вдалося отримати інформацію про спільноту</string>
     <string name="cannot_fetch_user_info">Не вдалося отримати інформацію про користувача</string>
-    <string name="cannot_fetch_sidebar">Не вдалося отримати бічну панель</string>
     <string name="subscribe">Підписатися</string>
     <string name="unsubscribe">Відписатися</string>
     <string name="subscribed">Підписано</string>
     <string name="subscribe_failed">Не вдалося підписатися</string>
     <string name="unsubscribed">Відписано</string>
     <string name="unsubscribe_failed">Не вдалося відписатися</string>
-    <string name="follow">Стежити</string>
-    <string name="unfollow">Не стежити</string>
-    <string name="followed">Відстежується</string>
-    <string name="follow_failed">Не вдалося стежити</string>
-    <string name="unfollowed">Не відстежується</string>
-    <string name="unfollow_failed">Не вдалося не відстежувати</string>
     <string name="content_description_banner_imageview">Зображення банера спільноти</string>
     <string name="no_posts_no_lazy_mode">Нема доступних дописів</string>
     <string name="lazy_mode_start">Лінивий режим розпочато %1$.1fс</string>
@@ -274,7 +266,6 @@
     <string name="settings_tab_title">Назва</string>
     <string name="settings_tab_post_type">Тип</string>
     <string name="no_developer_easter_egg">Тут нема опцій розробника</string>
-    <string name="no_link_available">Неможливо отримати посилання</string>
     <string name="discard">Відхилити\?</string>
     <string name="yes">Так</string>
     <string name="no">Ні</string>
@@ -302,7 +293,6 @@
     <string name="elapsed_time_years_ago">%1$d років</string>
     <string name="share_this_app">Спробуйте Continuity — чудовий клієнт для Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Помилка отримання назви спільноти</string>
     <string name="share_post_link">Поділитися посиланням на допис</string>
     <string name="share_image_link">Поділитися посиланням на зображення</string>
     <string name="share_gif_link">Поділитися посиланням на GIF</string>
@@ -532,8 +522,7 @@
     <string name="settings_tab_count">Кількість вкладок</string>
     <string name="settings_show_tab_names">Показувати назви вкладок</string>
     <string name="settings_more_tabs_summary">Більше вкладок</string>
-    <string name="settings_more_tabs_info_summary">Увімкнення наступних параметрів призведе до ненавмисної поведінки:
-\nВкладки можуть втратити весь вміст після перемикання на інші. Це те саме що оновлення сторінки.</string>
+    <string name="settings_more_tabs_info_summary">Кожен із цих параметрів додає після перших вкладок вкладки спільнот або мультиспільнот. Якщо вкладок багато, вкладка завантажує свої дописи знову, коли ви до неї повертаєтеся.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Показувати вибрані підписані спільноти</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Показувати підписані спільноти</string>
     <string name="settings_download_location_title">Розташування завантажень</string>
@@ -559,7 +548,7 @@
     <string name="settings_bottom_app_bar_option_4">Параметр 4</string>
     <string name="settings_bottom_app_bar_fab">Плаваюча кнопка дії</string>
     <string name="settings_data_saving_mode">Режим заощадження трафіку</string>
-    <string name="settings_data_saving_mode_info_summary">У режимі заощадження трафіку: Попередній перегляд зображень має низьку роздільність. Відеозаписи Lemmy мають низьку роздільність. Вимкнено самовідтворення відеозаписів.</string>
+    <string name="settings_data_saving_mode_info_summary">У режимі заощадження трафіку: Попередній перегляд зображень має низьку роздільність. Вимкнено самовідтворення відеозаписів.</string>
     <string name="settings_translation_title">Переклад</string>
     <string name="settings_credits_national_flags">Міжнародні прапори</string>
     <string name="settings_credits_national_flags_summary">Автор значка Freepik із www.flaticon.com</string>
@@ -580,7 +569,6 @@
     <string name="change_post_layout">Змінити вигляд дописів</string>
     <string name="warning">Попередження</string>
     <string name="this_is_a_nsfw_community">Це спільнота НБДР.</string>
-    <string name="this_user_has_nsfw_content">У цього користувача є вміст НБДР</string>
     <string name="dismiss">Відхилити</string>
     <string name="leave">Залишити</string>
     <string name="go_to_community">Перейти до спільноти</string>
@@ -596,7 +584,6 @@
     <string name="settings_miscellaneous_title">Різне</string>
     <string name="settings_credits_ufo_capturing_animation_title">Анімація захоплення НЛО</string>
     <string name="settings_swipe_action_haptic_feedback_title">Тактильний відгук</string>
-    <string name="settings_hide_community_description_title">Ховати опис спільноти</string>
     <string name="settings_disable_image_preview_title">Вимкнути передперегляд зображень у режимі заощадження трафіку</string>
     <string name="settings_swipe_action_swipe_left_title">Ковзнути ліворуч</string>
     <string name="settings_swipe_action_swipe_right_title">Ковзнути праворуч</string>
@@ -641,8 +628,8 @@
     <string name="only_nsfw">Лише НБДР</string>
     <string name="title_excludes_strings_hint">Заголовок: виключати ключові слова (слово1,слово2)</string>
     <string name="title_excludes_regex_hint">Заголовок: виключати регулярний вираз</string>
-    <string name="exclude_communities_hint">Не враховувати спільноти (напр., memes,AskLemmy)</string>
-    <string name="exclude_users_hint">Не враховувати користувачів (напр., Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Не враховувати спільноти (напр., memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Не враховувати користувачів (напр., alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Назва фільтру дописів</string>
     <string name="post_filter_requires_a_name">Яка назва для цього фільтру дописів\?</string>
     <string name="duplicate_post_filter_dialog_title">«%1$s» вже існує</string>
@@ -655,7 +642,6 @@
     <string name="user">Користувач</string>
     <string name="read_all_messages_success">Усі повідомлення успішно прочитано</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s додано до мультиспільноти %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Неможливо додати %1$s до мультиспільноти %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Клацнути, щоб показати медіа у вигляді галереї</string>
     <string name="settings_hide_post_type">Ховати тип дописів</string>
     <string name="settings_hide_the_number_of_votes">Ховати кількість голосів</string>
@@ -726,7 +712,6 @@
 \n
 \nУсе ще бажаєте ввімкнути це\?</string>
     <string name="reply">Відповісти</string>
-    <string name="posting_gallery">Публікування галереї</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Типовий вигляд посилань дописів</string>
     <string name="settings_category_material_you_title">Material You</string>
@@ -800,7 +785,6 @@
     <string name="app_lock_timeout_6_hours">6 годин</string>
     <string name="app_lock_timeout_12_hours">12 годин</string>
     <string name="app_lock_timeout_24_hours">24 години</string>
-    <string name="action_contact_mods">Написати модераторам</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Зберігати НБДР-медіа в інше місце</string>
     <string name="settings_nsfw_download_location_title">Місце завантаження НБДР</string>
     <!-- EditProfileService Notification -->
@@ -835,7 +819,6 @@
     <string name="go_to_settings">Налаштування</string>
     <string name="password_cannot_be_empty">Пароль не може бути порожнім.</string>
     <string name="settings_comment_divider_type">Роздільник коментарів</string>
-    <string name="url_cannot_be_null_or_empty">URL не може бути порожнім</string>
     <string name="unblock_community">Розблокувати спільноту</string>
     <string name="block_community_failed">Не вдалося заблокувати спільноту</string>
     <string name="block_community_success">Спільноту заблоковано!</string>
@@ -859,7 +842,6 @@
     <string name="edited_time">Змінено о %s</string>
     <string name="extra_small">Дуже малий</string>
     <string name="invalid_link">Неправильне посилання</string>
-    <string name="i_understand">Зрозуміло</string>
     <string name="user_password">Пароль</string>
     <string name="sort_time_12hours">12 годин</string>
     <string name="sort_time_3months">3 місяці</string>
@@ -874,13 +856,10 @@
     <string name="blocks">Заблоковане</string>
     <string name="username_cannot_be_empty">Ім\'я користувача не може бути порожнім.</string>
     <string name="instance_cannot_be_empty">Сервер не може бути порожнім.</string>
-    <string name="block_community">Заблокувати спільноту
-\n</string>
+    <string name="block_community">Заблокувати спільноту</string>
     <string name="mentions">Згадки</string>
     <string name="invalid_regex">Неправильний регулярний вираз</string>
     <string name="denied_notification_permission">Дозволу на сповіщення не надано</string>
-    <string name="exo_controls_volume_up_description">Гучніше</string>
-    <string name="exo_controls_volume_off_description">Без звуку</string>
     <string name="could_not_resolve_link">Не вдалося визначити URL :(</string>
     <string name="separate_down_and_up_votes">Розділяти голоси вгору і вниз</string>
     <string name="settings_show_statistics">Показувати статистику</string>
@@ -937,5 +916,4 @@
     <string name="settings_dont_hide_saved_read_posts_automatically">Не ховати збережені прочитані дописи автоматично</string>
     <string name="deleted_by_creator">видалено автором</string>
     <string name="removed_by_moderator">видалено модератором</string>
-    <string name="failed_to_check_token_validity">Не вдалося перевірити дійсність токена: %s</string>
 </resources>

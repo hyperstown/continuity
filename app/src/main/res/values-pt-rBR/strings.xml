@@ -43,7 +43,6 @@
     <string name="action_report">Reportar</string>
     <string name="action_set_wallpaper">Definir como papel de parede</string>
     <string name="action_send_private_message">Enviar mensagem privada</string>
-    <string name="parse_user_info_error">Ocorreu uma falha ao analisar a informação do usuário</string>
     <string name="no_system_webview_error">Falha ao abrir o WebView do Sistema</string>
     <string name="error_loading_image_tap_to_retry">Falha ao carregar a imagem. Toque para tentar novamente.</string>
     <string name="load_posts_error">Falha ao carregar posts.
@@ -84,19 +83,12 @@
     <string name="subscribers_number_detail">%1$,d Inscritos</string>
     <string name="cannot_fetch_community_info">Não foi possível obter informações da comunidade</string>
     <string name="cannot_fetch_user_info">Não foi possível obter informações do usuário</string>
-    <string name="cannot_fetch_sidebar">Não foi possível obter a descrição</string>
     <string name="subscribe">Inscrever-se</string>
     <string name="unsubscribe">Cancelar Inscrição</string>
     <string name="subscribed">Inscrito</string>
     <string name="subscribe_failed">Erro ao inscrever-se</string>
     <string name="unsubscribed">Inscrição cancelada</string>
     <string name="unsubscribe_failed">Falha ao cancelar inscrição</string>
-    <string name="follow">Seguir</string>
-    <string name="unfollow">Parar de Seguir</string>
-    <string name="followed">Seguindo</string>
-    <string name="follow_failed">Erro ao Seguir</string>
-    <string name="unfollowed">Parou de seguir</string>
-    <string name="unfollow_failed">Erro ao parar de seguir</string>
     <string name="content_description_banner_imageview">Imagem do banner da comunidade</string>
     <string name="no_posts_no_lazy_mode">Nenhum post disponível</string>
     <string name="lazy_mode_start">Modo Preguiçoso inicia em %1$.1fs</string>
@@ -119,7 +111,7 @@
     <string name="rules">Regras</string>
     <string name="communities">Comunidades</string>
     <string name="users">Usuários</string>
-    <string name="multi_reddits">Multicomunidade</string>
+    <string name="multi_reddits">Multicomunidades</string>
     <string name="bottom_sheet_post_text">Texto</string>
     <string name="bottom_sheet_post_link">Link</string>
     <string name="post_type_image">Imagem</string>
@@ -277,7 +269,6 @@
     <string name="settings_tab_title">Título</string>
     <string name="settings_tab_post_type">Tipo</string>
     <string name="no_developer_easter_egg">Não existem opções de desenvolvedor aqui</string>
-    <string name="no_link_available">Link não disponível</string>
     <string name="discard">Descartar\?</string>
     <string name="yes">Sim</string>
     <string name="no">Não</string>
@@ -305,7 +296,6 @@
     <string name="elapsed_time_years_ago">%1$d Anos</string>
     <string name="share_this_app">Conheça o Continuity, um cliente incrível para o Lemmy!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Erro ao obter o nome da comunidade</string>
     <string name="share_post_link">Compartilhar Link do Post</string>
     <string name="share_image_link">Compartilhar Link da Imagem</string>
     <string name="share_gif_link">Compartilhar Link do Gif</string>
@@ -536,8 +526,7 @@
     <string name="settings_tab_count">Contador de abas</string>
     <string name="settings_show_tab_names">Mostrar nome de abas</string>
     <string name="settings_more_tabs_summary">Mais abas</string>
-    <string name="settings_more_tabs_info_summary">Ativar as seguintes opções causará um comportamento indesejado:
-\nAs abas podem perder todo o conteúdo após alternar para outras. Isso é o mesmo que atualizar a página.</string>
+    <string name="settings_more_tabs_info_summary">Cada uma destas opções adiciona abas de comunidades ou multicomunidades depois das primeiras abas. Com muitas abas, uma aba carrega suas publicações novamente quando você volta a ela.</string>
     <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Mostrar comunidades favoritas que estou inscrito</string>
     <string name="settings_more_tabs_show_subscribed_communities_title">Mostrar comunidades que estou inscrito</string>
     <string name="settings_download_location_title">Local de download</string>
@@ -563,7 +552,7 @@
     <string name="settings_bottom_app_bar_option_4">Opção 4</string>
     <string name="settings_bottom_app_bar_fab">Botão de ação flutuante</string>
     <string name="settings_data_saving_mode">Modo economia de dados</string>
-    <string name="settings_data_saving_mode_info_summary">No modo de economia de dados: a visualização das imagens está em resolução mais baixa. Os vídeos do Lemmy estão em resolução mais baixa. A reprodução automática de vídeo está desativada.</string>
+    <string name="settings_data_saving_mode_info_summary">No modo de economia de dados: a visualização das imagens está em resolução mais baixa. A reprodução automática de vídeo está desativada.</string>
     <string name="settings_translation_title">Tradução</string>
     <string name="settings_credits_national_flags">Bandeiras nacionais</string>
     <string name="settings_credits_national_flags_summary">Ícone feito por Freepik em www.flaticon.com</string>
@@ -584,7 +573,6 @@
     <string name="change_post_layout">Alterar aparência do post</string>
     <string name="warning">Aviso</string>
     <string name="this_is_a_nsfw_community">Esta é uma comunidade NSFW.</string>
-    <string name="this_user_has_nsfw_content">Este usuário tem conteúdo NSFW</string>
     <string name="dismiss">Dispensar</string>
     <string name="leave">Sair</string>
     <string name="go_to_community">Ir para a Comunidade</string>
@@ -600,7 +588,6 @@
     <string name="settings_miscellaneous_title">Miscelânea</string>
     <string name="settings_credits_ufo_capturing_animation_title">Animação de captura de OVNIs</string>
     <string name="settings_swipe_action_haptic_feedback_title">Resposta tátil</string>
-    <string name="settings_hide_community_description_title">Ocultar descrição da comunidade</string>
     <string name="settings_disable_image_preview_title">Desativar pré-visualização de imagem no modo de economia de dados</string>
     <string name="settings_swipe_action_swipe_left_title">Deslizar para a esquerda</string>
     <string name="settings_swipe_action_swipe_right_title">Deslizar para a direita</string>
@@ -645,8 +632,8 @@
     <string name="only_nsfw">Apenas NSFW</string>
     <string name="title_excludes_strings_hint">Título: excluir palavras-chave (chave1,chave2)</string>
     <string name="title_excludes_regex_hint">Título: excluir expressão regular</string>
-    <string name="exclude_communities_hint">Excluir comunidades (por exemplo, memes, AskLemmy)</string>
-    <string name="exclude_users_hint">Excluir usuários (e.g. Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Excluir comunidades (por exemplo, memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Excluir usuários (por exemplo, alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Nome do Filtro de Post</string>
     <string name="post_filter_requires_a_name">Qual é o nome deste filtro de post\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' Já existe</string>
@@ -659,7 +646,6 @@
     <string name="user">Usuário</string>
     <string name="read_all_messages_success">Sucesso ao ler todas as mensagens</string>
     <string name="add_community_or_user_to_multireddit_success">%1$s foi adicionado à multicomunidade %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Não foi possível adicionar %1$s à multicomunidade %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Clicar para exibir mídia no Modo Galeria</string>
     <string name="settings_hide_post_type">Ocultar tipo de post</string>
     <string name="settings_hide_the_number_of_votes">Ocultar o número de votos</string>
@@ -730,7 +716,6 @@
 \n
 \nAinda deseja ativá-lo\?</string>
     <string name="reply">Responder</string>
-    <string name="posting_gallery">Postando galeria</string>
     <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Aparência padrão de posts com link</string>
     <string name="settings_category_material_you_title">Material You</string>
@@ -805,7 +790,6 @@
     <string name="app_lock_timeout_6_hours">6 horas</string>
     <string name="app_lock_timeout_12_hours">12 horas</string>
     <string name="app_lock_timeout_24_hours">24 horas</string>
-    <string name="action_contact_mods">Contate os moderadores</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Salvar mídia NSFW em um local diferente</string>
     <string name="settings_nsfw_download_location_title">Local de download de NSFW</string>
     <!-- EditProfileService Notification -->
@@ -844,8 +828,6 @@
     <string name="edited_time">Editado em %s</string>
     <string name="extra_small">Muito pequeno</string>
     <string name="invalid_link">Link inválido</string>
-    <string name="exo_controls_volume_up_description">Aumentar o volume</string>
-    <string name="exo_controls_volume_off_description">Volume desligado</string>
     <string name="invalid_regex">Padrão regex inválido</string>
     <string name="no_more_posts">Não há mais publicações</string>
     <string name="go_to_settings">Configurações</string>
@@ -858,12 +840,10 @@
     <string name="sort_time_6months">6 meses</string>
     <string name="sort_time_9months">9 meses</string>
     <string name="anonymous_account_instance">Instância de conta anônima</string>
-    <string name="url_cannot_be_null_or_empty">O URL não pode ser nulo ou vazio</string>
     <string name="could_not_resolve_link">Não foi possível resolver o URL :(</string>
     <string name="mentions">Menções</string>
     <string name="replies">Respostas</string>
-    <string name="block_community">Bloquear comunidade
-\n</string>
+    <string name="block_community">Bloquear comunidade</string>
     <string name="instance_cannot_be_empty">O campo de instância não pode ficar vazio.</string>
     <string name="unblock_user_failed">Falha ao desbloquear usuário</string>
     <string name="report_post">Denunciar publicação</string>

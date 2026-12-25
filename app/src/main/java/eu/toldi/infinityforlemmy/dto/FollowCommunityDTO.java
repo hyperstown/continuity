@@ -11,16 +11,4 @@ public class FollowCommunityDTO {
         this.follow = follow;
         this.auth = auth;
     }
-
-    public int getCommunity_id() {
-        return community_id;
-    }
-
-    public boolean isFollow() {
-        return follow;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

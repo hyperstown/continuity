@@ -259,7 +259,7 @@ public abstract class BaseActivity extends AppCompatActivity {
                 window.setNavigationBarColor(Color.TRANSPARENT);
                 window.setStatusBarColor(Color.TRANSPARENT);
             }
-        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        } else {
             if (isLightStatusbar) {
                 decorView.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
                 systemVisibilityToolbarExpanded = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
@@ -345,10 +345,6 @@ public abstract class BaseActivity extends AppCompatActivity {
      */
     public boolean isForcedImmersiveInterface() {
         return Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && !immersiveInterface;
-    }
-
-    public boolean isImmersiveInterfaceEnabled() {
-        return immersiveInterface;
     }
 
     protected void setToolbarGoToTop(Toolbar toolbar) {

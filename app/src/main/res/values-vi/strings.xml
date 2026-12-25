@@ -3,18 +3,18 @@
     <string name="login_activity_label">Đăng nhập</string>
     <string name="comment_activity_label">Gửi bình luận</string>
     <string name="comment_activity_label_is_replying">Trả lời</string>
-    <string name="community_selection_activity_label">Chọn một Subreddit</string>
+    <string name="community_selection_activity_label">Chọn một cộng đồng</string>
     <string name="edit_post_activity_label">Sửa bài đăng</string>
     <string name="edit_comment_activity_label">Sửa bình luận</string>
     <string name="view_message_activity_label">Hộp thư</string>
     <string name="settings_activity_label">Cài đặt</string>
-    <string name="create_multi_reddit_activity_label">Tạo Multireddit</string>
-    <string name="community_multiselection_activity_label">Chọn các Subreddit</string>
+    <string name="create_multi_reddit_activity_label">Tạo đa cộng đồng</string>
+    <string name="community_multiselection_activity_label">Chọn các cộng đồng</string>
     <string name="custom_theme_listing_activity_label">Chủ đề tùy chỉnh</string>
     <string name="customize_theme_activity_label">Tùy chỉnh chủ đề</string>
     <string name="customize_theme_activity_create_theme_label">Tạo chủ đề</string>
     <string name="theme_preview_activity_label">Xem trước chủ đề</string>
-    <string name="edit_multi_reddit_activity_label">Sửa Multireddit</string>
+    <string name="edit_multi_reddit_activity_label">Sửa đa cộng đồng</string>
     <string name="send_private_message_activity_label">Gửi tin nhắn riêng tư</string>
     <string name="navigation_drawer_open">Mở thanh điều hướng</string>
     <string name="navigation_drawer_close">Đóng thanh điều hướng</string>
@@ -35,25 +35,24 @@
     <string name="action_unmark_nsfw">Bỏ đánh dấu NSFW (18+)</string>
     <string name="action_change_post_layout">Thay đổi bố cục bài đăng</string>
     <string name="action_save">Lưu</string>
-    <string name="action_edit_multi_reddit">Sửa MultiReddit</string>
-    <string name="action_delete_multi_reddit">Xóa MultiReddit</string>
+    <string name="action_edit_multi_reddit">Sửa đa cộng đồng</string>
+    <string name="action_delete_multi_reddit">Xóa đa cộng đồng</string>
     <string name="action_share">Chia sẻ</string>
     <string name="action_preview">Xem trước</string>
     <string name="action_report">Báo cáo</string>
     <string name="action_set_wallpaper">Đặt làm hình nền</string>
     <string name="action_send_private_message">Gửi tin nhắn riêng tư</string>
-    <string name="parse_user_info_error">Lỗi khi phân tích thông tin người dùng</string>
     <string name="no_system_webview_error">Lỗi khi mở WebView của hệ thống</string>
     <string name="error_loading_image_tap_to_retry">Lỗi khi tải hình ảnh. Chạm để thử lại.</string>
     <string name="load_posts_error">Lỗi khi tải các bài đăng. Chạm để thử lại.</string>
     <string name="load_post_error">Lỗi khi tải bài đăng này. Chạm để thử lại.</string>
-    <string name="search_communities_error">Lỗi khi tìm kiếm các subreddit. Chạm để thử lại.</string>
+    <string name="search_communities_error">Lỗi khi tìm kiếm các cộng đồng. Chạm để thử lại.</string>
     <string name="search_users_error">Lỗi khi tìm kiếm các người dùng. Chạm để thử lại.</string>
     <string name="no_posts">Không tìm thấy bài đăng</string>
     <string name="no_comments">Không tìm thấy bình luận</string>
-    <string name="no_communities">Không tìm thấy subreddits</string>
+    <string name="no_communities">Không tìm thấy cộng đồng nào</string>
     <string name="no_users">Không tìm thấy người dùng</string>
-    <string name="no_multi_reddits">Không tìm thấy Multireddits</string>
+    <string name="no_multi_reddits">Không tìm thấy đa cộng đồng nào</string>
     <string name="no_storage_permission">Không có quyền truy cập bộ nhớ để lưu tệp này</string>
     <string name="load_comments_failed">Lỗi khi tải bình luận. Chạm để thử lại.</string>
     <string name="retry">Thử lại</string>
@@ -65,7 +64,7 @@
     <string name="nsfw">NSFW (18+)</string>
     <string name="profile">Trang cá nhân</string>
     <string name="subscriptions">Mục đã đăng kí</string>
-    <string name="multi_reddit">Multireddit</string>
+    <string name="multi_reddit">Đa cộng đồng</string>
     <string name="inbox">Hộp thư</string>
     <string name="upvoted">Đã thích</string>
     <string name="downvoted">Không thích</string>
@@ -73,9 +72,8 @@
     <string name="saved">Lưu</string>
     <string name="settings">Cài đặt</string>
     <string name="subscribers_number_detail">Người đăng ký: %1$d</string>
-    <string name="cannot_fetch_community_info">Không thể lấy thông tin subreddit</string>
+    <string name="cannot_fetch_community_info">Không thể lấy thông tin cộng đồng</string>
     <string name="cannot_fetch_user_info">Không thể lấy thông tin người dùng</string>
-    <string name="cannot_fetch_sidebar">Không thể lấy thanh bên</string>
     <string name="subscribe">Đăng ký</string>
     <string name="unsubscribe">Hủy đăng ký</string>
     <string name="subscribed">Đã đăng ký</string>
@@ -83,13 +81,7 @@
     <!-- what the different between Unsubscribe and Unsubscribed -->
     <string name="unsubscribed">Đã hủy đăng kí</string>
     <string name="unsubscribe_failed">Hủy đăng kí thất bại</string>
-    <string name="follow">Theo dõi</string>
-    <string name="unfollow">Hủy theo dõi</string>
-    <string name="followed">Đã theo dõi</string>
-    <string name="follow_failed">Theo dõi thất bại</string>
-    <string name="unfollowed">Đã hủy theo dõi</string>
-    <string name="unfollow_failed">Hủy theo dõi thất bại</string>
-    <string name="content_description_banner_imageview">Ảnh bìa của Subreddit</string>
+    <string name="content_description_banner_imageview">Ảnh bìa của cộng đồng</string>
     <string name="no_posts_no_lazy_mode">Không bài đăng nào có sẵn</string>
     <string name="lazy_mode_start">Chế độ lười biếng bắt đầu trong %1$.1fs</string>
     <string name="lazy_mode_stop">Chế độ lười biếng đã dừng</string>
@@ -101,18 +93,18 @@
     <string name="message_username_required">Này, bạn muốn gửi tin nhắn này cho ai\?</string>
     <string name="message_content_required">Bạn cần phải nói với người nhận điều gì đó</string>
     <string name="send_message_success">Tin nhắn đã được gửi thành công</string>
-    <string name="select_a_community">Hãy chọn một subreddit trước</string>
+    <string name="select_a_community">Hãy chọn một cộng đồng trước</string>
     <!-- Fuzzy -->
     <string name="title_required">Bài đăng cần một tiêu đề hay</string>
     <string name="download_started">Đã bắt đầu tải về. Hãy kiểm tra thông báo để xem tiến trình :)</string>
     <string name="comment_load_more_comments_failed">Tải thất bại. Chạm để thử lại.</string>
     <string name="loading">Đang tải</string>
     <string name="post_title_hint">Tiêu đề</string>
-    <string name="choose_a_communities">Chọn một subreddit</string>
+    <string name="choose_a_communities">Chọn một cộng đồng</string>
     <string name="rules">Luật</string>
-    <string name="communities">Các subreddit</string>
+    <string name="communities">Các cộng đồng</string>
     <string name="users">Các người dùng</string>
-    <string name="multi_reddits">Các MultiReddit</string>
+    <string name="multi_reddits">Các đa cộng đồng</string>
     <string name="bottom_sheet_post_text">Văn bản</string>
     <string name="bottom_sheet_post_link">Liên kết</string>
     <string name="post_type_image">Hình ảnh</string>
@@ -121,7 +113,7 @@
     <string name="error_creating_temp_file">Lỗi khi tạo tệp tạm thời</string>
     <string name="spoiler">Spoiler</string>
     <string name="search_in">Tìm kiếm trong</string>
-    <string name="all_communities">Tất cả các subreddit</string>
+    <string name="all_communities">Tất cả các cộng đồng</string>
     <string name="sort_best">Hay nhất</string>
     <string name="sort_hot">Nóng</string>
     <string name="sort_new">Mới nhất</string>
@@ -266,7 +258,7 @@
     <string name="settings_customize_amoled_theme_title">Chủ đề Amoled</string>
     <string name="settings_manage_themes_title">Quản lý chủ đề</string>
     <string name="settings_advanced_master_title">Nâng cao</string>
-    <string name="settings_delete_all_communities_data_in_database_title">Xoá tất cả subreddit trong cơ sở dữ liệu</string>
+    <string name="settings_delete_all_communities_data_in_database_title">Xoá tất cả cộng đồng trong cơ sở dữ liệu</string>
     <string name="settings_delete_all_users_data_in_database_title">Xoá tất cả người dùng trong cơ sở dữ liệu</string>
     <string name="settings_delete_all_sort_type_data_in_database_title">Xoá tất cả loại sắp xếp trong cơ sở dữ liệu</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Xoá tất cả bố cục bài đăng trong cơ sở dữ liệu</string>
@@ -279,7 +271,6 @@
     <string name="settings_tab_post_type">Loại</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Không có tuỳ chọn cho nhà phát triển nào ở đây</string>
-    <string name="no_link_available">Không thể lấy liên kết</string>
     <string name="discard">Bỏ đi\?</string>
     <string name="yes">Có</string>
     <string name="no">Không</string>
@@ -305,7 +296,6 @@
     <string name="elapsed_time_months_ago">%1$d tháng</string>
     <string name="elapsed_time_a_year_ago">1 năm</string>
     <string name="elapsed_time_years_ago">%1$d năm</string>
-    <string name="error_getting_community_name">Lỗi khi lấy tên subreddit</string>
     <string name="share_post_link">Chia sẻ liên kết bài đăng</string>
     <string name="share_image_link">Chia sẻ liên kết hình ảnh</string>
     <string name="share_gif_link">Chia sẻ liên kết Gif</string>
@@ -432,8 +422,8 @@
     <string name="theme_item_unsubscribed_color_detail">Áp dụng cho: Nút đăng ký</string>
     <string name="theme_item_username_color">Màu tên người dùng</string>
     <string name="theme_item_username_color_detail">Áp dụng cho: Tên người dùng</string>
-    <string name="theme_item_community_color">Màu subreddit</string>
-    <string name="theme_item_community_color_detail">Áp dụng cho: Tên subreddit</string>
+    <string name="theme_item_community_color">Màu cộng đồng</string>
+    <string name="theme_item_community_color_detail">Áp dụng cho: Tên cộng đồng</string>
     <string name="theme_item_submitter_color">Người gửi</string>
     <string name="theme_item_submitter_color_detail">Áp dụng cho: Người gửi trong mục bình luận</string>
     <string name="theme_item_moderator_color">Người điều hành</string>
@@ -499,7 +489,7 @@
     <string name="parse_theme_failed">Phân tích chủ đề thất bại</string>
     <string name="duplicate_theme_name_dialog_title">Đã tìm thấy chủ đề bản sao</string>
     <string name="override">Ghi đè</string>
-    <string name="delete_all_communities_success">Xoá tất cả subreddit thành công</string>
+    <string name="delete_all_communities_success">Xoá tất cả cộng đồng thành công</string>
     <string name="delete_all_users_success">Xoá tất cả người dùng thành công</string>
     <string name="delete_all_sort_types_success">Xoá tất cả loại sắp xếp thành công</string>
     <string name="delete_all_post_layouts_success">Xoá tất cả bố cục bài đăng thành công</string>
@@ -509,8 +499,8 @@
     <string name="secondary_text_preview">Văn bản phụ</string>
     <string name="post_title_preview">Đây là một bài đăng</string>
     <string name="post_content_preview">Chuyện cười về trọng lực này đang trở nên hơi cũ rồi, nhưng mọi lần tôi đều thấy buồn cười.</string>
-    <string name="edit_multi_reddit">Sửa Multireddit</string>
-    <string name="delete_multi_reddit">Xoá Multireddit</string>
+    <string name="edit_multi_reddit">Sửa đa cộng đồng</string>
+    <string name="delete_multi_reddit">Xoá đa cộng đồng</string>
     <string name="report_successful">Đã báo cáo</string>
     <string name="report_failed">Báo cáo thất bại</string>
     <string name="subscribed_feed">Trang chủ</string>
@@ -536,15 +526,14 @@
     <string name="settings_tab_count">Số tab</string>
     <string name="settings_show_tab_names">Hiện tên tab</string>
     <string name="settings_more_tabs_summary">Nhiều tab hơn</string>
-    <string name="settings_more_tabs_info_summary">Việc bật các tuỳ chọn sau sẽ gây ra một hành vi ngoài ý muốn:
-\nCác tab có thể sẽ mất tất cả nội dung sau khi chuyển sang các tab khác. Điều này cũng giống như tải lại trang.</string>
-    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Hiện subreddit yêu thích đã đăng ký</string>
-    <string name="settings_more_tabs_show_subscribed_communities_title">Hiện subreddit đã đăng ký</string>
+    <string name="settings_more_tabs_info_summary">Mỗi tuỳ chọn này thêm các tab cộng đồng hoặc đa cộng đồng sau các tab đầu tiên. Khi có nhiều tab, một tab sẽ tải lại các bài đăng khi bạn quay lại tab đó.</string>
+    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Hiện cộng đồng yêu thích đã đăng ký</string>
+    <string name="settings_more_tabs_show_subscribed_communities_title">Hiện cộng đồng đã đăng ký</string>
     <string name="settings_download_location_title">Vị trí tải xuống</string>
     <string name="settings_image_download_location_title">Vị trí tải xuống hình ảnh</string>
     <string name="settings_gif_download_location_title">Vị trí tải xuống Gif</string>
     <string name="settings_video_download_location_title">Vị trí tải xuống video</string>
-    <string name="settings_separate_folder_for_each_community">Thư mục riêng cho mỗi subreddit</string>
+    <string name="settings_separate_folder_for_each_community">Thư mục riêng cho mỗi cộng đồng</string>
     <string name="settings_swipe_action_title">Hành động vuốt</string>
     <string name="settings_disable_swiping_between_tabs_title">Tắt vuốt giữa các tab</string>
     <string name="settings_enable_swipe_action_title">Bật hành động vuốt</string>
@@ -563,10 +552,7 @@
     <string name="settings_bottom_app_bar_option_4">Tuỳ chọn 4</string>
     <string name="settings_bottom_app_bar_fab">Nút hành động nổi</string>
     <string name="settings_data_saving_mode">Chế độ tiết kiệm dữ liệu</string>
-    <string name="settings_data_saving_mode_info_summary">Trong chế độ tiết kiệm dữ liệu:
-\nCác hình ảnh xem trước có độ phân giải thấp hơn.
-\nCác video của Reddit có độ phân giải thấp hơn.
-\nTự động phát video bị tắt.</string>
+    <string name="settings_data_saving_mode_info_summary">Trong chế độ tiết kiệm dữ liệu:\nCác hình ảnh xem trước có độ phân giải thấp hơn.\nTự động phát video bị tắt.</string>
     <string name="settings_translation_title">Phiên dịch</string>
     <string name="settings_credits_national_flags">Cờ quốc gia</string>
     <string name="settings_credits_national_flags_summary">Biểu tượng được tạo bởi Freepik từ www.flaticon.com</string>
@@ -586,16 +572,15 @@
     <string name="change_sort_type">Thay đổi loại sắp xếp</string>
     <string name="change_post_layout">Thay đổi bố cục bài đăng</string>
     <string name="warning">Cảnh báo</string>
-    <string name="this_is_a_nsfw_community">Đây là một subreddit NSFW.</string>
-    <string name="this_user_has_nsfw_content">Người dùng này có nội dung NSFW</string>
+    <string name="this_is_a_nsfw_community">Đây là một cộng đồng NSFW.</string>
     <string name="dismiss">Bỏ qua</string>
     <string name="leave">Rời khỏi</string>
-    <string name="go_to_community">Đi đến subreddit</string>
+    <string name="go_to_community">Đi đến cộng đồng</string>
     <string name="go_to_user">Đi đến người dùng</string>
     <string name="go_to_thing_hint">Tên</string>
     <string name="random">Ngẫu nhiên</string>
-    <string name="random_community">Subreddit ngẫu nhiên</string>
-    <string name="random_nsfw_community">Subreddit NSFW ngẫu nhiên</string>
+    <string name="random_community">Cộng đồng ngẫu nhiên</string>
+    <string name="random_nsfw_community">Cộng đồng NSFW ngẫu nhiên</string>
     <string name="random_post">Bài đăng ngẫu nhiên</string>
     <string name="random_nsfw_post">Bài đăng NSFW ngẫu nhiên</string>
     <string name="fetch_random_thing_failed">Hãy thử lại sau</string>
@@ -603,7 +588,6 @@
     <string name="settings_miscellaneous_title">Khác</string>
     <string name="settings_credits_ufo_capturing_animation_title">Hoạt ảnh UFO đang bắt lấy</string>
     <string name="settings_swipe_action_haptic_feedback_title">Phản hồi xúc giác</string>
-    <string name="settings_hide_community_description_title">Ẩn mô tả subreddit</string>
     <string name="settings_disable_image_preview_title">Tắt xem trước hình ảnh trong chế độ tiết kiệm dữ liệu</string>
     <string name="settings_swipe_action_swipe_left_title">Vuốt trái</string>
     <string name="settings_swipe_action_swipe_right_title">Vuốt phải</string>
@@ -616,9 +600,9 @@
     <string name="customize_post_filter_activity_label">Tuỳ chỉnh bộ lọc bài đăng</string>
     <string name="filtered_posts_activity_subtitle">Bài đăng được lọc</string>
     <string name="post_filter_preference_activity_label">Bộ lọc bài đăng</string>
-    <string name="multireddit_selection_activity_label">Chọn một multireddit</string>
+    <string name="multireddit_selection_activity_label">Chọn một đa cộng đồng</string>
     <string name="action_read_all_messages">Đọc tất cả tin nhắn</string>
-    <string name="search_only_communities_hint">Tìm kiếm subreddit</string>
+    <string name="search_only_communities_hint">Tìm kiếm cộng đồng</string>
     <string name="search_only_users_hint">Tìm kiếm người dùng</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Bộ sưu tập</string>
@@ -632,8 +616,8 @@
     <string name="settings_hide_read_posts_automatically_title">Tự động ẩn các bài đăng đã đọc</string>
     <string name="settings_sort_type_title">Loại sắp xếp</string>
     <string name="settings_save_sort_type_title">Lưu loại sắp xếp</string>
-    <string name="settings_community_default_sort_type_title">Loại sắp xếp subreddit mặc định</string>
-    <string name="settings_community_default_sort_time_title">Thời gian sắp xếp subreddit mặc định</string>
+    <string name="settings_community_default_sort_type_title">Loại sắp xếp cộng đồng mặc định</string>
+    <string name="settings_community_default_sort_time_title">Thời gian sắp xếp cộng đồng mặc định</string>
     <string name="settings_user_default_sort_type_title">Loại sắp xếp người dùng mặc định</string>
     <string name="settings_user_default_sort_time_title">Thời gian sắp xếp người dùng mặc định</string>
     <string name="open_link">Mở liên kết</string>
@@ -648,21 +632,20 @@
     <string name="only_nsfw">Chỉ NSFW</string>
     <string name="title_excludes_strings_hint">Tiêu đề: loại trừ từ khoá (key1,key2)</string>
     <string name="title_excludes_regex_hint">Tiêu đề: loại trừ biểu thức tìm kiếm</string>
-    <string name="exclude_communities_hint">Loại trừ subreddit (vd: funny,AskReddit)</string>
-    <string name="exclude_users_hint">Loại trừ người dùng (vd: Hostilenemy,random)</string>
+    <string name="exclude_communities_hint">Loại trừ cộng đồng (vd: memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Loại trừ người dùng (vd: alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Tên bộ lọc bài đăng</string>
     <string name="post_filter_requires_a_name">Bộ lọc bài đăng này tên là gì\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' đã tồn tại</string>
     <string name="home">Trang chủ</string>
-    <string name="post_filter_usage_community">Subreddit: %1$s</string>
+    <string name="post_filter_usage_community">Cộng đồng: %1$s</string>
     <string name="post_filter_usage_user">Người dùng: %1$s</string>
-    <string name="post_filter_usage_multireddit">Multireddit: %1$s</string>
+    <string name="post_filter_usage_multireddit">Đa cộng đồng: %1$s</string>
     <string name="post_filter_usage_search">Tìm kiếm</string>
-    <string name="community">Subreddit</string>
+    <string name="community">Cộng đồng</string>
     <string name="user">Người dùng</string>
     <string name="read_all_messages_success">Đã đọc tất cả tin nhắn thành công</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s được thêm vào multireddit %2$s</string>
-    <string name="add_community_or_user_to_multireddit_failed">Không thể thêm %1$s vào multireddit %2$s</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s được thêm vào đa cộng đồng %2$s</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Nhấn để hiện phương tiện trong bố cục thư viện</string>
     <string name="settings_hide_post_type">Ẩn loại bài đăng</string>
     <string name="settings_hide_the_number_of_votes">Ẩn số lượng vote</string>
@@ -673,7 +656,7 @@
     <string name="action_share_link">Chia sẻ liên kết</string>
     <string name="action_copy_link">Sao chép liên kết</string>
     <string name="action_add_to_post_filter">Thêm vào bộ lọc bài đăng</string>
-    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Không làm mờ các hình ảnh NSFW trong các subreddit NSFW</string>
+    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">Không làm mờ các hình ảnh NSFW trong các cộng đồng NSFW</string>
     <!-- Fuzzy -->
     <string name="settings_show_avatar_on_the_right">Hiện ảnh đại diện ở bên trái</string>
     <string name="settings_backup_settings_title">Sao lưu cài đặt</string>
@@ -683,10 +666,10 @@
     <string name="settings_navigation_drawer_title">Ngăn điều hướng</string>
     <string name="settings_collapse_account_section_title">Thu gọn khu vực tài khoản</string>
     <string name="settings_collapse_preferences_section_title">Thu gọn khu vực cài đặt</string>
-    <string name="settings_collapse_favorite_communities_section_title">Thu gọn khu vực subreddit yêu thích</string>
-    <string name="settings_collapse_subscribed_communities_section_title">Thu gọn khu vực subreddit đã đăng ký</string>
-    <string name="settings_hide_favorite_communities_sections_title">Ẩn khu vực subreddit yêu thích</string>
-    <string name="settings_hide_subscribed_communities_sections_title">Ẩn khu vực subreddit đã đăng ký</string>
+    <string name="settings_collapse_favorite_communities_section_title">Thu gọn khu vực cộng đồng yêu thích</string>
+    <string name="settings_collapse_subscribed_communities_section_title">Thu gọn khu vực cộng đồng đã đăng ký</string>
+    <string name="settings_hide_favorite_communities_sections_title">Ẩn khu vực cộng đồng yêu thích</string>
+    <string name="settings_hide_subscribed_communities_sections_title">Ẩn khu vực cộng đồng đã đăng ký</string>
     <string name="settings_default_search_result_tab">Tab kết quả tìm kiếm mặc định</string>
     <string name="device_default">Mặc định thiết bị</string>
     <string name="set_by_battery_saver">Được Trình tiết kiệm pin đặt</string>
@@ -714,7 +697,7 @@
     <string name="only_on_cellular_data">Chỉ khi có dữ liệu di động</string>
     <string name="upvote">Upvote</string>
     <string name="downvote">Downvote</string>
-    <string name="exclude_community">Loại trừ subreddit này</string>
+    <string name="exclude_community">Loại trừ cộng đồng này</string>
     <string name="exclude_user">Loại trừ người dùng này</string>
     <!-- Fuzzy -->
     <string name="exclude_domain">Loại trừ miền</string>
@@ -736,8 +719,7 @@
 \n
 \nBạn có vẫn muốn bật tuỳ chọn này không\?</string>
     <string name="reply">Trả lời</string>
-    <string name="posting_gallery">Đăng bộ sưu tập</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Bố cục liên kết bài đăng mặc định</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Đảm bảo bạn không đặt tên chủ đề là
@@ -749,9 +731,9 @@
     <string name="settings_enable_material_you_summary">Cá nhân hóa Continuity dựa vào hình nền của bạn</string>
     <string name="settings_apply_material_you_title">Áp dụng Material You</string>
     <string name="settings_apply_material_you_summary">Trong trường hợp Continuity không thay đổi chủ đề</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">Hiện Multireddits yêu thích</string>
-    <string name="settings_more_tabs_show_multireddits_title">Show Multireddits</string>
-    <string name="settings_collapse_reddit_section_title">Thu gọn khu vực Reddit</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">Hiện đa cộng đồng yêu thích</string>
+    <string name="settings_more_tabs_show_multireddits_title">Hiện đa cộng đồng</string>
+    <string name="settings_collapse_reddit_section_title">Thu gọn khu vực Lemmy</string>
     <string name="settings_video_player_automatic_landscape_orientation">Tự động chuyển sang màn hình ngang trong trình phát video</string>
     <string name="settings_remember_muting_option_in_post_feed">Ghi nhớ tuỳ chọn tắt tiếng trong nguồn dữ liệu bài đăng</string>
     <string name="link_post_layout_auto">Tự động</string>
@@ -791,7 +773,7 @@
     <string name="title_contains_strings_hint">Tiêu đề: chứa từ khoá (từ 1, từ 2)</string>
     <string name="title_contains_regex_hint">Tiêu đề: chứa biểu thức thường</string>
     <string name="contain_domains_hint">Chứa đường dẫn</string>
-    <string name="anonymous_multireddit_no_community">Không có subreddit nào cho trình multireddit này!</string>
+    <string name="anonymous_multireddit_no_community">Đa cộng đồng này không có cộng đồng nào!</string>
     <string name="contain_domain">Chứa đường dẫn</string>
     <string name="lock_screen_text">Chào!</string>
     <string name="app_lock_timeout_immediately">Ngay lập tức</string>
@@ -810,7 +792,6 @@
     <string name="app_lock_timeout_6_hours">6 tiếng</string>
     <string name="app_lock_timeout_12_hours">12 tiếng</string>
     <string name="app_lock_timeout_24_hours">24 tiếng</string>
-    <string name="action_contact_mods">Liên hệ Quản trị viên</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Lưu Phương tiện NSFW trong thư mục khác</string>
     <string name="settings_nsfw_download_location_title">Vị trí tải xuống nội dung NSFW</string>
     <!-- EditProfileService Notification -->

@@ -22,20 +22,11 @@ public interface AccountDao {
     @Query("SELECT * FROM accounts WHERE username != '-'")
     List<Account> getAllAccounts();
 
-    @Query("SELECT * FROM accounts WHERE is_current_user = 0 AND username != '-'")
-    List<Account> getAllNonCurrentAccounts();
-
     @Query("UPDATE accounts SET is_current_user = 0 WHERE is_current_user = 1 AND username != '-'")
     void markAllAccountsNonCurrent();
 
     @Query("DELETE FROM accounts WHERE is_current_user = 1 AND username != '-'")
     void deleteCurrentAccount();
-
-    @Query("DELETE FROM accounts WHERE username != '-'")
-    void deleteAllAccounts();
-
-    @Query("SELECT * FROM accounts WHERE username = :username COLLATE NOCASE LIMIT 1")
-    LiveData<Account> getAccountLiveData(String username);
 
     @Query("SELECT * FROM accounts WHERE username = :username COLLATE NOCASE LIMIT 1")
     Account getAccountData(String username);
@@ -57,9 +48,6 @@ public interface AccountDao {
 
     @Query("UPDATE accounts SET is_current_user = 1 WHERE username = :username")
     void markAccountCurrent(String username);
-
-    @Query("UPDATE accounts SET access_token = :accessToken WHERE username = :username")
-    void updateAccessTokenAndRefreshToken(String username, String accessToken);
 
     @Query("UPDATE accounts SET access_token = :accessToken WHERE username = :username")
     void updateAccessToken(String username, String accessToken);

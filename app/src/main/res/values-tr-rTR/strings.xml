@@ -3,18 +3,18 @@
     <string name="login_activity_label">Giriş</string>
     <string name="comment_activity_label">Yorum Gönder</string>
     <string name="comment_activity_label_is_replying">Cevapla</string>
-    <string name="community_selection_activity_label">Subreddit Seç</string>
+    <string name="community_selection_activity_label">Topluluk Seç</string>
     <string name="edit_post_activity_label">Gönderiyi Düzenle</string>
     <string name="edit_comment_activity_label">Yorumu Düzenle</string>
     <string name="view_message_activity_label">Gelen Kutusu</string>
     <string name="settings_activity_label">Ayarlar</string>
-    <string name="create_multi_reddit_activity_label">Multireddit Oluştur</string>
-    <string name="community_multiselection_activity_label">Subredditleri Seç</string>
+    <string name="create_multi_reddit_activity_label">Çoklu Topluluk Oluştur</string>
+    <string name="community_multiselection_activity_label">Toplulukları Seç</string>
     <string name="custom_theme_listing_activity_label">Özel Temalar</string>
     <string name="customize_theme_activity_label">Temayı Özelleştir</string>
     <string name="customize_theme_activity_create_theme_label">Tema Oluştur</string>
     <string name="theme_preview_activity_label">Tema Önizlemesi</string>
-    <string name="edit_multi_reddit_activity_label">Multireddit\'i Düzenle</string>
+    <string name="edit_multi_reddit_activity_label">Çoklu Topluluğu Düzenle</string>
     <string name="send_private_message_activity_label">Özel Mesaj Gönder</string>
     <string name="navigation_drawer_open">Gezinme çekmecesini aç</string>
     <string name="navigation_drawer_close">Gezinme çekmecesini kapat</string>
@@ -35,29 +35,27 @@
     <string name="action_unmark_nsfw">NSFW Kaldır</string>
     <string name="action_change_post_layout">Gönderi Düzenini Değiştir</string>
     <string name="action_save">Kaydet</string>
-    <string name="action_edit_multi_reddit">MultirReddit\'i Düzenle</string>
-    <string name="action_delete_multi_reddit">Multireddit\'i Sil</string>
+    <string name="action_edit_multi_reddit">Çoklu Topluluğu Düzenle</string>
+    <string name="action_delete_multi_reddit">Çoklu Topluluğu Sil</string>
     <string name="action_share">Paylaş</string>
     <string name="action_preview">Önizleme</string>
     <string name="action_report">Bildir</string>
     <string name="action_set_wallpaper">Duvar Kağıdı Yap</string>
     <string name="action_send_private_message">Özel Mesaj Gönder</string>
-    <string name="parse_user_info_error">Kullanıcı bilgileri ayrıştırılırken hata oluştu</string>
     <string name="no_system_webview_error">Sistem Web Görünümü açılırken hata oluştu</string>
     <string name="error_loading_image_tap_to_retry">Görüntü yüklenirken hata oluştu. Tekrar denemek için tıklayın.</string>
     <string name="load_posts_error">Gönderiler yüklenirken hata oluştu.
 \nTekrar denemek için tıklayın.</string>
     <string name="load_post_error">Bu gönderi yüklenirken hata oluştu.
 \nTekrar denemek için tıklayın.</string>
-    <string name="search_communities_error">Subredditleri ararken hata oluştu.
-\nTekrar denemek için tıklayın.</string>
+    <string name="search_communities_error">Topluluklar aranırken hata oluştu.\nTekrar denemek için tıklayın.</string>
     <string name="search_users_error">Kullanıcıları ararken hata oluştu.
 \nTekrar denemek için tıklayın.</string>
     <string name="no_posts">Hiç gönderi bulunamadı</string>
     <string name="no_comments">Hiç yorum bulunamadı</string>
-    <string name="no_communities">Hiç subreddit bulunamadı</string>
+    <string name="no_communities">Hiç topluluk bulunamadı</string>
     <string name="no_users">Hiç kullanıcı bulunamadı</string>
-    <string name="no_multi_reddits">Hiç Multireddit bulunamadı</string>
+    <string name="no_multi_reddits">Hiç çoklu topluluk bulunamadı</string>
     <string name="no_storage_permission">Bu dosyayı kaydetmek için depolama izni yok</string>
     <string name="load_comments_failed">Yorumlar yüklenirken hata oluştu.
 \nTekrar denemek için tıklayın.</string>
@@ -83,22 +81,15 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="saved">Kaydedilenler</string>
     <string name="settings">Ayarlar</string>
     <string name="subscribers_number_detail">%1$,d Abone</string>
-    <string name="cannot_fetch_community_info">Subreddit bilgisi getirilemiyor</string>
+    <string name="cannot_fetch_community_info">Topluluk bilgisi getirilemiyor</string>
     <string name="cannot_fetch_user_info">Kullanıcı bilgisi getirilemiyor</string>
-    <string name="cannot_fetch_sidebar">Hakkındakiler getirilemiyor</string>
     <string name="subscribe">Abone ol</string>
     <string name="unsubscribe">Abonelikten çık</string>
     <string name="subscribed">Abone olundu</string>
     <string name="subscribe_failed">Abone olunamadı</string>
     <string name="unsubscribed">Abonelikten çıkıldı</string>
     <string name="unsubscribe_failed">Abonelikten çıkılamadı</string>
-    <string name="follow">Takip et</string>
-    <string name="unfollow">Takibi bırak</string>
-    <string name="followed">Takip edildi</string>
-    <string name="follow_failed">Takip edilemedi</string>
-    <string name="unfollowed">Takip bırakıldı</string>
-    <string name="unfollow_failed">Takip bırakılamadı</string>
-    <string name="content_description_banner_imageview">Subreddit Banner Resmi</string>
+    <string name="content_description_banner_imageview">Topluluk Banner Resmi</string>
     <string name="no_posts_no_lazy_mode">Hiç gönderi yok</string>
     <string name="lazy_mode_start">Uyuşuk Modu %1$.1fs\'da başlıyor</string>
     <string name="lazy_mode_stop">Uyuşuk Modu durdu</string>
@@ -110,18 +101,18 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="message_username_required">Hey, bu mesajı kime göndermek istiyorsunuz\?</string>
     <string name="message_content_required">Alıcıya bir şey söylemelisiniz</string>
     <string name="send_message_success">Mesaj gönderildi</string>
-    <string name="select_a_community">Lütfen önce bir subreddit seçin</string>
+    <string name="select_a_community">Lütfen önce bir topluluk seçin</string>
     <!-- Fuzzy -->
     <string name="title_required">Gönderinin iyi bir başlığa ihtiyacı var</string>
     <string name="download_started">İndirme Başladı. Gelişme için bildirimi kontrol edin.</string>
     <string name="comment_load_more_comments_failed">Yükleme başarısız. Tekrar denemek için tıklayın.</string>
     <string name="loading">Yükleniyor</string>
     <string name="post_title_hint">Başlık</string>
-    <string name="choose_a_communities">Bir subreddit seç</string>
+    <string name="choose_a_communities">Bir topluluk seç</string>
     <string name="rules">Kurallar</string>
-    <string name="communities">Subredditler</string>
+    <string name="communities">Topluluklar</string>
     <string name="users">Kullanıcılar</string>
-    <string name="multi_reddits">MultiRedditlr</string>
+    <string name="multi_reddits">Çoklu Topluluklar</string>
     <string name="bottom_sheet_post_text">Metin</string>
     <string name="bottom_sheet_post_link">Bağlantı</string>
     <string name="post_type_image">Fotoğraf</string>
@@ -130,7 +121,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="error_creating_temp_file">Geçici dosya oluşturulurken hata oluştu</string>
     <string name="spoiler">Spoiler</string>
     <string name="search_in">Arama</string>
-    <string name="all_communities">Tüm subredditler</string>
+    <string name="all_communities">Tüm topluluklar</string>
     <string name="sort_best">Aktif</string>
     <string name="sort_hot">Sıcak</string>
     <string name="sort_new">Yeni</string>
@@ -273,7 +264,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_customize_amoled_theme_title">Amoled Tema</string>
     <string name="settings_manage_themes_title">Temaları Yönetin</string>
     <string name="settings_advanced_master_title">Gelişmiş</string>
-    <string name="settings_delete_all_communities_data_in_database_title">Veritabanındaki Tüm Subredditleri Sil</string>
+    <string name="settings_delete_all_communities_data_in_database_title">Veritabanındaki Tüm Toplulukları Sil</string>
     <string name="settings_delete_all_users_data_in_database_title">Veritabanındaki Tüm Kullanıcıları Sil</string>
     <string name="settings_delete_all_sort_type_data_in_database_title">Veritabanındaki Tüm Sıralama Türlerini Sil</string>
     <string name="settings_delete_all_post_layout_data_in_database_title">Veritabanındaki Tüm Gönderi Düzenlerini Sil</string>
@@ -286,7 +277,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_tab_post_type">Tür</string>
     <!-- Fuzzy -->
     <string name="no_developer_easter_egg">Burada geliştirici seçeneği yok</string>
-    <string name="no_link_available">Bağlantı alınamıyor</string>
     <string name="discard">Kaldırılsın mı\?</string>
     <string name="yes">Evet</string>
     <string name="no">Hayır</string>
@@ -314,7 +304,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="elapsed_time_years_ago">%1$d Yıl</string>
     <string name="share_this_app">Harika bir Lemmy uygulaması olan Continuity\'e bir göz atın!
 \nhttps://github.com/hyperstown/continuity</string>
-    <string name="error_getting_community_name">Subreddit adı alınırken hata oluştu</string>
     <string name="share_post_link">Gönderi Bağlantısını Paylaş</string>
     <string name="share_image_link">Görüntü Bağlantısını Paylaş</string>
     <string name="share_gif_link">Gif Bağlantısını Paylaş</string>
@@ -441,8 +430,8 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="theme_item_unsubscribed_color_detail">Uygulandığı yer: Abone ol düğmesi</string>
     <string name="theme_item_username_color">Kullanıcı Adı Rengi</string>
     <string name="theme_item_username_color_detail">Uygulandığı yer: Kullanıcı adı</string>
-    <string name="theme_item_community_color">Subreddit Rengi</string>
-    <string name="theme_item_community_color_detail">Uygulandığı yer: Subreddit adı</string>
+    <string name="theme_item_community_color">Topluluk Rengi</string>
+    <string name="theme_item_community_color_detail">Uygulandığı yer: Topluluk adı</string>
     <string name="theme_item_submitter_color">Gönderen</string>
     <string name="theme_item_submitter_color_detail">Uygulandığı yer: Yorumlardaki gönderen</string>
     <string name="theme_item_moderator_color">Moderatör</string>
@@ -508,7 +497,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="parse_theme_failed">Tema Ayrıştırılamadı</string>
     <string name="duplicate_theme_name_dialog_title">Kopyalanan Tema Bulundu</string>
     <string name="override">Geçersizleştir</string>
-    <string name="delete_all_communities_success">Tüm subredditler başarıyla silindi</string>
+    <string name="delete_all_communities_success">Tüm topluluklar başarıyla silindi</string>
     <string name="delete_all_users_success">Tüm kullanıcılar başarıyla silindi</string>
     <string name="delete_all_sort_types_success">Tüm sıralama türleri başarıyla silindi</string>
     <string name="delete_all_post_layouts_success">Tüm gönderi düzenleri başarıyla silindi</string>
@@ -518,8 +507,8 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="secondary_text_preview">İkincil Metin</string>
     <string name="post_title_preview">Bu bir gönderidir</string>
     <string name="post_content_preview">Bu yerçekimi şakası biraz eskimeye başlasada ona her seferinde düşüyorum.</string>
-    <string name="edit_multi_reddit">Multireddit\'i Düzenle</string>
-    <string name="delete_multi_reddit">Multireddit\'i Sil</string>
+    <string name="edit_multi_reddit">Çoklu Topluluğu Düzenle</string>
+    <string name="delete_multi_reddit">Çoklu Topluluğu Sil</string>
     <string name="report_successful">Bildirildi</string>
     <string name="report_failed">Bildirme başarısız oldu</string>
     <string name="subscribed_feed">Ana Sayfa</string>
@@ -545,15 +534,14 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_tab_count">Sekme Sayısı</string>
     <string name="settings_show_tab_names">Sekme Adlarını Göster</string>
     <string name="settings_more_tabs_summary">Daha Fazla Sekme</string>
-    <string name="settings_more_tabs_info_summary">Aşağıdaki seçeneklerin etkinleştirilmesi şunun gibi istenmeyen bir davranışa neden olabilir:
-\nSekmeler, diğerlerine geçtikten sonra tüm içeriği kaybedebilir. Bu, sayfayı yenilemekle aynıdır.</string>
-    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Favori Subreddit Aboneliklerini Göster</string>
-    <string name="settings_more_tabs_show_subscribed_communities_title">Subreddit Aboneliklerini Göster</string>
+    <string name="settings_more_tabs_info_summary">Bu seçeneklerin her biri, ilk sekmelerden sonra topluluklar veya çoklu topluluklar için sekmeler ekler. Çok sayıda sekme varsa, geri döndüğünüz sekme gönderilerini yeniden yükler.</string>
+    <string name="settings_more_tabs_show_favorite_subscribed_communities_title">Favori Topluluk Aboneliklerini Göster</string>
+    <string name="settings_more_tabs_show_subscribed_communities_title">Topluluk Aboneliklerini Göster</string>
     <string name="settings_download_location_title">İndirme Konumu</string>
     <string name="settings_image_download_location_title">Fotoğraf İndirme Konumu</string>
     <string name="settings_gif_download_location_title">GIF İndirme Konumu</string>
     <string name="settings_video_download_location_title">Video İndirme Konumu</string>
-    <string name="settings_separate_folder_for_each_community">Her Subreddit için Ayrı Klasör</string>
+    <string name="settings_separate_folder_for_each_community">Her Topluluk için Ayrı Klasör</string>
     <string name="settings_swipe_action_title">Kaydırma İşlemi</string>
     <string name="settings_disable_swiping_between_tabs_title">Sekmelerdeki Kaydırmayı Devre Dışı Bırak</string>
     <string name="settings_enable_swipe_action_title">Kaydırma İşlemini Etkinleştir</string>
@@ -575,7 +563,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_bottom_app_bar_fab">Kayan İşlem Düğmesi</string>
     <string name="settings_data_saving_mode">Veri Tasarrufu Modu</string>
     <!-- Fuzzy -->
-    <string name="settings_data_saving_mode_info_summary">Veri tasarrufu modunda: Resim önizlemelerinin çözünürlüğü düşer. Reddit videolarının çözünürlüğü düşer. Otomatik video oynatma kapatılır.</string>
+    <string name="settings_data_saving_mode_info_summary">Veri tasarrufu modunda: Resim önizlemelerinin çözünürlüğü düşer. Otomatik video oynatma kapatılır.</string>
     <string name="settings_translation_title">Çeviri</string>
     <string name="settings_credits_national_flags">Ulusal Bayraklar</string>
     <string name="settings_credits_national_flags_summary">Freepik tarafından www.flaticon.com adresinden yapılan simge</string>
@@ -596,18 +584,17 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="change_post_layout">Gönderi Düzenini Değiştir</string>
     <!-- Fuzzy -->
     <string name="warning">Uyarı</string>
-    <string name="this_is_a_nsfw_community">Bu bir NSFW subredditidir.</string>
-    <string name="this_user_has_nsfw_content">Bu kullanıcının NSFW içeriği var</string>
+    <string name="this_is_a_nsfw_community">Bu bir NSFW topluluğudur.</string>
     <string name="dismiss">Reddet</string>
     <string name="leave">Ayrıl</string>
     <!-- Fuzzy -->
-    <string name="go_to_community">Subreddit\'e Git</string>
+    <string name="go_to_community">Topluluğa Git</string>
     <!-- Fuzzy -->
     <string name="go_to_user">Kullanıcıya Git</string>
     <string name="go_to_thing_hint">İsim</string>
     <string name="random">Rastgele</string>
-    <string name="random_community">Rastgele Subreddit</string>
-    <string name="random_nsfw_community">Rastgele NSFW Subreddit\'i</string>
+    <string name="random_community">Rastgele Topluluk</string>
+    <string name="random_nsfw_community">Rastgele NSFW Topluluğu</string>
     <string name="random_post">Rastgele Gönderi</string>
     <string name="random_nsfw_post">Rastgele NSFW Gönderisi</string>
     <string name="fetch_random_thing_failed">Daha sonra tekrar deneyin</string>
@@ -615,7 +602,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_miscellaneous_title">Diğer</string>
     <string name="settings_credits_ufo_capturing_animation_title">UFO Yakalama Animasyonu</string>
     <string name="settings_swipe_action_haptic_feedback_title">Dokunsal Geribildirim</string>
-    <string name="settings_hide_community_description_title">Subreddit Açıklamasını Gizle</string>
     <string name="settings_disable_image_preview_title">Veri Tasarrufu Modunda Görüntüleri Önizlemeyi Devre Dışı Bırak</string>
     <string name="settings_swipe_action_swipe_left_title">Sola Kaydır</string>
     <string name="settings_swipe_action_swipe_right_title">Sağa Kaydır</string>
@@ -628,9 +614,9 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="customize_post_filter_activity_label">Gönderi Filtresini Özelleştir</string>
     <string name="filtered_posts_activity_subtitle">Filtrelenen Gönderiler</string>
     <string name="post_filter_preference_activity_label">Gönderi Filtresi</string>
-    <string name="multireddit_selection_activity_label">Bir Multireddit Seç</string>
+    <string name="multireddit_selection_activity_label">Bir Çoklu Topluluk Seç</string>
     <string name="action_read_all_messages">Tümünü Okundu Olarak İşaretle</string>
-    <string name="search_only_communities_hint">Subredditleri ara</string>
+    <string name="search_only_communities_hint">Toplulukları ara</string>
     <string name="search_only_users_hint">Kullanıcıları ara</string>
     <string name="post_type_gif">Gif</string>
     <string name="post_type_gallery">Galeri</string>
@@ -645,8 +631,8 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_hide_read_posts_automatically_title">Görüntülenmiş Gönderileri Otomatik Olarak Gizle</string>
     <string name="settings_sort_type_title">Sıralama Türü</string>
     <string name="settings_save_sort_type_title">Sıralama Türünü Kaydet</string>
-    <string name="settings_community_default_sort_type_title">Subreddit Varsayılan Sıralama Türü</string>
-    <string name="settings_community_default_sort_time_title">Subreddit Varsayılan Sıralama Zamanı</string>
+    <string name="settings_community_default_sort_type_title">Topluluk Varsayılan Sıralama Türü</string>
+    <string name="settings_community_default_sort_time_title">Topluluk Varsayılan Sıralama Zamanı</string>
     <string name="settings_user_default_sort_type_title">Kullanıcı Varsayılan Sıralama Türü</string>
     <string name="settings_user_default_sort_time_title">Kullanıcı Varsayılan Sıralama Zamanı</string>
     <string name="open_link">Bağlantıyı Aç</string>
@@ -662,21 +648,20 @@ This translation does it work well in this kinda format. People use "since" in s
     <!-- What is it? -->
     <string name="title_excludes_strings_hint">Başlık: anahtar kelimeleri hariç tut (anahtar 1, anahtar 2)</string>
     <string name="title_excludes_regex_hint">Başlık: ifadeyi hariç tut</string>
-    <string name="exclude_communities_hint">Subredditleri hariç tut (örn: Burdurland, SorReddite)</string>
-    <string name="exclude_users_hint">Kullanıcıları hariç tut (örn: KerimDemirkaynak, rastgele)</string>
+    <string name="exclude_communities_hint">Toplulukları hariç tut (örn: memes,news@lemmy.world)</string>
+    <string name="exclude_users_hint">Kullanıcıları hariç tut (örn: alice,bob@lemmy.world)</string>
     <string name="post_filter_name_hint">Gönderi Filtresi Adı</string>
     <string name="post_filter_requires_a_name">Bu gönderi filtresinin adı nedir\?</string>
     <string name="duplicate_post_filter_dialog_title">\'%1$s\' Zaten Var</string>
     <string name="home">Ana Sayfa</string>
-    <string name="post_filter_usage_community">Subreddit: %1$s</string>
+    <string name="post_filter_usage_community">Topluluk: %1$s</string>
     <string name="post_filter_usage_user">Kullanıcı: %1$s</string>
-    <string name="post_filter_usage_multireddit">MultiReddit: %1$s</string>
+    <string name="post_filter_usage_multireddit">Çoklu Topluluk: %1$s</string>
     <string name="post_filter_usage_search">Ara</string>
-    <string name="community">Subreddit</string>
+    <string name="community">Topluluk</string>
     <string name="user">Kullanıcı</string>
     <string name="read_all_messages_success">Tüm mesajlar başarıyla okundu</string>
-    <string name="add_community_or_user_to_multireddit_success">%1$s, %2$s multireddit\'ine eklendi</string>
-    <string name="add_community_or_user_to_multireddit_failed">%1$s, %2$s multireddit\'ine eklenemedi</string>
+    <string name="add_community_or_user_to_multireddit_success">%1$s, %2$s çoklu topluluğuna eklendi</string>
     <string name="settings_click_to_show_media_in_gallery_layout">Medyayı Galeri Düzeninde Göstermek İçin Tıkla</string>
     <string name="settings_hide_post_type">Gönderi Türünü Gizle</string>
     <string name="settings_hide_the_number_of_votes">Oy Sayısını Gizle</string>
@@ -687,7 +672,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="action_share_link">Bağlantıyı Paylaş</string>
     <string name="action_copy_link">Bağlantıyı Kopyala</string>
     <string name="action_add_to_post_filter">Gönderi Filtresine Ekle</string>
-    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">NSFW Subredditlerindeki NSFW Görüntülerini bulanıklaştırma</string>
+    <string name="settings_do_not_blur_nsfw_in_nsfw_communities_title">NSFW Topluluklarındaki NSFW Görüntülerini bulanıklaştırma</string>
     <!-- Fuzzy -->
     <string name="settings_show_avatar_on_the_right">Avatarı Solda Göster</string>
     <string name="settings_backup_settings_title">Yedekleme Ayarları</string>
@@ -697,10 +682,10 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_navigation_drawer_title">Gezinme Çekmecesi</string>
     <string name="settings_collapse_account_section_title">Hesap Bölümünü Daralt</string>
     <string name="settings_collapse_preferences_section_title">Tercihler Bölümünü Daralt</string>
-    <string name="settings_collapse_favorite_communities_section_title">Favori Subredditler Bölümünü Daralt</string>
-    <string name="settings_collapse_subscribed_communities_section_title">Abone Olunan Subredditler Bölümünü Daralt</string>
-    <string name="settings_hide_favorite_communities_sections_title">Favori Subredditler Bölümünü Gizle</string>
-    <string name="settings_hide_subscribed_communities_sections_title">Abone Olunan Subredditler Bölümünü Gizle</string>
+    <string name="settings_collapse_favorite_communities_section_title">Favori Topluluklar Bölümünü Daralt</string>
+    <string name="settings_collapse_subscribed_communities_section_title">Abone Olunan Topluluklar Bölümünü Daralt</string>
+    <string name="settings_hide_favorite_communities_sections_title">Favori Topluluklar Bölümünü Gizle</string>
+    <string name="settings_hide_subscribed_communities_sections_title">Abone Olunan Topluluklar Bölümünü Gizle</string>
     <string name="settings_default_search_result_tab">Varsayılan Arama Sonucu Sekmesi</string>
     <string name="device_default">Cihaz Varsayılanı</string>
     <string name="set_by_battery_saver">Pil Tasarruflu Olarak Ayarla</string>
@@ -729,7 +714,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="only_on_cellular_data">Sadece Hücresel Veride</string>
     <string name="upvote">Olumlu oy</string>
     <string name="downvote">Olumsuz oy</string>
-    <string name="exclude_community">Bu subreddit\'i hariç tut</string>
+    <string name="exclude_community">Bu topluluğu hariç tut</string>
     <string name="exclude_user">Bu kullanıcıyı hariç tut</string>
     <!-- Fuzzy -->
     <string name="exclude_domain">Alan Adını Hariç Tut</string>
@@ -752,8 +737,7 @@ This translation does it work well in this kinda format. People use "since" in s
 \nYine de etkinleştirmek istiyor musunuz\?</string>
     <string name="reply">Yanıtla</string>
     <!-- What is RPAN? -->
-    <string name="posting_gallery">Galeri Paylaşma</string>
-    <string name="label_reddit">Reddit</string>
+    <string name="label_reddit">Lemmy</string>
     <string name="settings_default_link_post_layout">Varsayılan Bağlantı Gönderisi Düzeni</string>
     <string name="settings_category_material_you_title">Material You</string>
     <string name="settings_enable_material_you_warning_summary">Şu adda temalarınız olmadığından emin olun;
@@ -765,9 +749,9 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_enable_material_you_summary">Continuity\'yi Duvar Kağıdına Göre Kişiselleştir</string>
     <string name="settings_apply_material_you_title">Material You\'u Uygula</string>
     <string name="settings_apply_material_you_summary">Continuity\'nin temayı değiştirmemesi durumunda</string>
-    <string name="settings_more_tabs_show_favorite_multireddits_title">Favori Multiredditleri Göster</string>
-    <string name="settings_more_tabs_show_multireddits_title">Multiredditleri Göster</string>
-    <string name="settings_collapse_reddit_section_title">Reddit Bölümünü Daralt</string>
+    <string name="settings_more_tabs_show_favorite_multireddits_title">Favori Çoklu Toplulukları Göster</string>
+    <string name="settings_more_tabs_show_multireddits_title">Çoklu Toplulukları Göster</string>
+    <string name="settings_collapse_reddit_section_title">Lemmy Bölümünü Daralt</string>
     <string name="settings_video_player_automatic_landscape_orientation">Video Oynatırken Otomatik Olarak Yatay Ekrana Geç</string>
     <string name="settings_remember_muting_option_in_post_feed">Gönderi Akışında Sessize Alma Seçeneğini Hatırla</string>
     <string name="link_post_layout_auto">Otomatik</string>
@@ -807,7 +791,7 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="title_contains_strings_hint">Başlık: anahtar kelimeleri içer (key1,key2)</string>
     <string name="title_contains_regex_hint">Başlık: normal ifade içer</string>
     <string name="contain_domains_hint">Alan adlarını içer</string>
-    <string name="anonymous_multireddit_no_community">Bu multireddit\'in bir subreddit\'i yok!</string>
+    <string name="anonymous_multireddit_no_community">Bu çoklu toplulukta hiç topluluk yok!</string>
     <string name="contain_domain">Bu alan adını içer</string>
     <string name="lock_screen_text">Vay canına!!!</string>
     <string name="app_lock_timeout_immediately">Hemen</string>
@@ -826,7 +810,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="app_lock_timeout_6_hours">6 saat</string>
     <string name="app_lock_timeout_12_hours">12 saat</string>
     <string name="app_lock_timeout_24_hours">24 saat</string>
-    <string name="action_contact_mods">İletişim Modları</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">NSFW Medyasını Farklı Konumda Kaydet</string>
     <string name="settings_nsfw_download_location_title">NSFW İndirme Konumu</string>
     <!-- EditProfileService Notification -->
@@ -852,8 +835,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="block_user_success">"Engellendi"</string>
     <string name="denied_notification_permission">"Bildirim izni verilmemiştir"</string>
     <string name="edited_time">"%s tarihinde düzenlendi"</string>
-    <string name="exo_controls_volume_off_description">"Sesi Azalt"</string>
-    <string name="exo_controls_volume_up_description">"Sesi Artır"</string>
     <string name="extra_small">"Ekstra Küçük"</string>
     <string name="go_to_settings">"Ayarlar"</string>
     <string name="handle_link">"Ulaşım Bağlantısı"</string>

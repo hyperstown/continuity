@@ -11,16 +11,4 @@ public class DeleteCommentDTO {
         this.deleted = deleted;
         this.auth = auth;
     }
-
-    public int getComment_id() {
-        return comment_id;
-    }
-
-    public boolean isDeleted() {
-        return deleted;
-    }
-
-    public String getAuth() {
-        return auth;
-    }
 }

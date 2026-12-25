@@ -4,7 +4,6 @@
     <color name="colorPrimaryDark">#121212</color>
     <color name="colorAccent">#FF1868</color>
     <color name="backgroundColor">#121212</color>
-    <color name="playButtonBackgroundColor">#FFFFFF</color>
     <color name="sheet_background">#242424</color>
     <color name="primaryTextColor">#FFFFFF</color>
     <bool name="is_day">false</bool>

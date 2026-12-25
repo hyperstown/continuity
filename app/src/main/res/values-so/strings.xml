@@ -8,12 +8,10 @@
     <string name="edit_comment_activity_label">Tifatir Faallada</string>
     <string name="view_message_activity_label">Fariimaha</string>
     <string name="settings_activity_label">Fadhiga</string>
-    <string name="create_multi_reddit_activity_label">Samee Reddit-badane</string>
     <string name="community_multiselection_activity_label">Dooro Qaybaha</string>
     <string name="custom_theme_listing_activity_label">Nashqado Gaar ah</string>
     <string name="customize_theme_activity_label">Nashqadee</string>
     <string name="customize_theme_activity_create_theme_label">Samee Nashqad</string>
-    <string name="edit_multi_reddit_activity_label">Tifatir Reddit-badane</string>
     <string name="send_private_message_activity_label">Dir farriin gaar ah</string>
     <string name="navigation_drawer_open">Fur khaanada dhexsocodka</string>
     <string name="navigation_drawer_close">Xidh khaanada dhexsocodka</string>

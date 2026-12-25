@@ -27,9 +27,6 @@
         <item name="android:windowBackground">@android:color/transparent</item>
     </style>
 
-    <style name="AppTheme.TranslucentStatusBar" parent="AppTheme">
-        <item name="android:windowTranslucentStatus">true</item>
-    </style>
 
     <style name="SheetTheme.Base" parent="Theme.Design.Light.BottomSheetDialog">
         <item name="android:windowIsFloating">false</item>
@@ -310,9 +307,6 @@
 
     <style name="FontFamily" />
 
-    <style name="FontFamily.Default">
-        <item name="font_family">@null</item>
-    </style>
 
     <style name="FontFamily.BalsamiqSans">
         <item name="font_family">@font/balsamiq_sans</item>
@@ -376,9 +370,6 @@
 
     <style name="TitleFontFamily" />
 
-    <style name="TitleFontFamily.Default">
-        <item name="title_font_family">@null</item>
-    </style>
 
     <style name="TitleFontFamily.BalsamiqSans">
         <item name="title_font_family">@font/balsamiq_sans</item>
@@ -442,9 +433,6 @@
 
     <style name="ContentFontFamily" />
 
-    <style name="ContentFontFamily.Default">
-        <item name="content_font_family">@null</item>
-    </style>
 
     <style name="ContentFontFamily.BalsamiqSans">
         <item name="content_font_family">@font/balsamiq_sans</item>
@@ -545,31 +533,10 @@
         <item name="switchStyle">@style/Widget.App.Switch.Dark</item>        
     </style>
 
-    <style name="ToroMediaButton">
-        <item name="android:background">@null</item>
-        <item name="android:layout_width">65dp</item>
-        <item name="android:layout_height">48dp</item>
-    </style>
 
-    <style name="ToroMediaButton.Play">
-        <item name="android:src">@drawable/exo_controls_play</item>
-        <item name="android:contentDescription">@string/exo_controls_play_description</item>
-    </style>
 
-    <style name="ToroMediaButton.Pause">
-        <item name="android:src">@drawable/exo_controls_pause</item>
-        <item name="android:contentDescription">@string/exo_controls_pause_description</item>
-    </style>
 
-    <style name="ToroMediaButton.VolumeUp">
-        <item name="android:src">@drawable/ic_volume_up_black_24dp</item>
-        <item name="android:contentDescription">@string/exo_controls_volume_up_description</item>
-    </style>
 
-    <style name="ToroMediaButton.VolumeOff">
-        <item name="android:src">@drawable/ic_volume_off_black_24dp</item>
-        <item name="android:contentDescription">@string/exo_controls_volume_off_description</item>
-    </style>
 
     <style name="AccountSettingsHeader">
         <item name="android:layout_width">match_parent</item>

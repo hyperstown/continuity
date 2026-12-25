@@ -7,8 +7,4 @@ public class AuthDTO {
     public AuthDTO(String auth) {
         this.auth = auth;
     }
-
-    public String getAuth() {
-        return auth;
-    }
 }
