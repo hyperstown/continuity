@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
@@ -38,6 +39,7 @@ import eu.toldi.infinityforlemmy.customviews.ChoiceAdapter
 import eu.toldi.infinityforlemmy.databinding.ActivityAccountSettingsBinding
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
+import eu.toldi.infinityforlemmy.utils.Utils
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import javax.inject.Named
@@ -119,8 +121,8 @@ class AccountSettingsActivity : BaseActivity() {
         binding.uploadedMedia.setOnClickListener { startActivity(Intent(this, UploadedMediaActivity::class.java)) }
 
         model.state.observe(this) { state -> render(state) }
-        model.avatar.observe(this) { url -> showImage(binding.avatar, url) }
-        model.banner.observe(this) { url -> showImage(binding.banner, url) }
+        model.avatar.observe(this) { url -> Utils.showIcon(binding.avatar, url) }
+        model.banner.observe(this) { url -> Glide.with(this).load(url?.ifEmpty { null }).into(binding.banner) }
         model.message.observe(this) { message ->
             if (message != null) {
                 Toast.makeText(this, LemmyFormModel.describe(this, message), Toast.LENGTH_LONG).show()
@@ -214,15 +216,6 @@ class AccountSettingsActivity : BaseActivity() {
     private fun changes(): Map<String, Any> {
         val saved = model.saved ?: return emptyMap()
         return draft(saved).changesFrom(saved)
-    }
-
-    private fun showImage(view: android.widget.ImageView, url: String?) {
-        if (url.isNullOrBlank()) {
-            Glide.with(this).clear(view)
-            view.setImageDrawable(null)
-        } else {
-            Glide.with(this).load(url).into(view)
-        }
     }
 
     private fun chooseImage(avatar: Boolean) {
@@ -467,6 +460,7 @@ class AccountSettingsActivity : BaseActivity() {
     override fun getCustomThemeWrapper() = colors
     override fun applyCustomTheme() {
         binding.root.setBackgroundColor(colors.backgroundColor)
+        binding.avatar.backgroundTintList = ColorStateList.valueOf(colors.backgroundColor)
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbar, null, binding.toolbar)
         val primary = colors.primaryTextColor
         val secondary = colors.secondaryTextColor
@@ -488,7 +482,7 @@ class AccountSettingsActivity : BaseActivity() {
         listOf<SwitchMaterial>(binding.botAccount, binding.showNsfw, binding.blurNsfw, binding.showBotAccounts,
             binding.showReadPosts, binding.showScores, binding.showAvatars, binding.emailNotifications)
             .forEach { it.setTextColor(primary) }
-        if (typeface != null) eu.toldi.infinityforlemmy.utils.Utils.setFontToAllTextViews(binding.root, typeface)
+        if (typeface != null) Utils.setFontToAllTextViews(binding.root, typeface)
     }
 }
 

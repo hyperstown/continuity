@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.activities
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
@@ -10,7 +11,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -112,8 +112,8 @@ class CommunityEditorActivity : BaseActivity() {
         binding.delete.setOnClickListener { delete() }
 
         model.state.observe(this) { render() }
-        model.icon.observe(this) { showImage(binding.icon, it) }
-        model.banner.observe(this) { showImage(binding.banner, it) }
+        model.icon.observe(this) { Utils.showIcon(binding.icon, it) }
+        model.banner.observe(this) { Glide.with(this).load(it?.ifEmpty { null }).into(binding.banner) }
         model.message.observe(this) { message ->
             if (message != null) {
                 Toast.makeText(this, LemmyFormModel.describe(this, message), Toast.LENGTH_LONG).show()
@@ -238,15 +238,6 @@ class CommunityEditorActivity : BaseActivity() {
             binding.title.error = getString(R.string.community_editor_title_required)
         } else {
             model.edit(changes)
-        }
-    }
-
-    private fun showImage(view: ImageView, url: String?) {
-        if (url.isNullOrBlank()) {
-            Glide.with(this).clear(view)
-            view.setImageDrawable(null)
-        } else {
-            Glide.with(this).load(url).into(view)
         }
     }
 
@@ -417,6 +408,7 @@ class CommunityEditorActivity : BaseActivity() {
     override fun getCustomThemeWrapper() = colors
     override fun applyCustomTheme() {
         binding.root.setBackgroundColor(colors.backgroundColor)
+        binding.icon.backgroundTintList = ColorStateList.valueOf(colors.backgroundColor)
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbar, null, binding.toolbar)
         val primary = colors.primaryTextColor
         val secondary = colors.secondaryTextColor
@@ -436,7 +428,8 @@ class CommunityEditorActivity : BaseActivity() {
 }
 
 class CommunityEditorModel : LemmyFormModel() {
-    val icon = MutableLiveData<String?>()
+    /** It begins with null and not empty, so that the form for a new community shows the default icon. */
+    val icon = MutableLiveData<String?>(null)
     val banner = MutableLiveData<String?>()
     val created = MutableLiveData<String?>()
     var saved: CommunityForm? = null

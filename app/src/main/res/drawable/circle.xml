@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The screens that use it give it its colour. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="oval"
-    android:tint="?attr/colorOnPrimary">
-    <size
-        android:width="24dp"
-        android:height="24dp" />
-    <solid android:color="#7F000000" />
+    android:shape="oval">
+    <solid android:color="@android:color/white" />
 </shape>

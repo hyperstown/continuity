@@ -4,6 +4,8 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.view.View
 import android.view.ViewGroup
 import android.widget.RelativeLayout
@@ -77,6 +79,7 @@ class NavigationDrawer(
     private var otherAccounts = emptyList<Account>()
     private var communities = emptyList<SubscribedSubredditData>()
     private val header = Header()
+    private val statusBarCover = StatusBarCover()
     private val sections = listOf(
         Section(0, null) { if (isChoosingAccount) listAccounts() else emptyList() },
         Section(R.string.label_account, SharedPreferencesUtils.COLLAPSE_ACCOUNT_SECTION) { unlessChoosing(::listPages) },
@@ -105,6 +108,7 @@ class NavigationDrawer(
         views.navigationView.setBackgroundColor(theme.backgroundColor)
         views.navDrawerRecyclerView.layoutManager = LinearLayoutManagerBugFixed(activity)
         views.navDrawerRecyclerView.adapter = ConcatAdapter(listOf(header) + sections.map { it.adapter })
+        views.navDrawerRecyclerView.addItemDecoration(statusBarCover)
     }
 
     fun open() = views.drawerLayout.open()
@@ -141,6 +145,7 @@ class NavigationDrawer(
     fun applyInsets(insets: Insets) {
         views.navigationView.setPadding(insets.left, 0, 0, 0)
         views.navDrawerRecyclerView.setPadding(0, 0, 0, insets.bottom)
+        statusBarCover.height = insets.top
     }
 
     private fun update() {
@@ -289,6 +294,19 @@ class NavigationDrawer(
             Glide.with(bannerImageView).load(account?.bannerImageUrl?.ifEmpty { null }).into(bannerImageView)
             arrowImageView.setImageResource(
                 if (isChoosingAccount) R.drawable.ic_baseline_arrow_drop_up_24dp else R.drawable.ic_baseline_arrow_drop_down_24dp)
+        }
+    }
+
+    /** Below the status bar, the colour of the header stays when it has scrolled away, so nothing runs under the clock. */
+    private inner class StatusBarCover : RecyclerView.ItemDecoration() {
+        var height = 0
+        private val paint = Paint().apply { color = theme.colorPrimary }
+
+        override fun onDrawOver(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+            val top = maxOf(0, parent.findViewHolderForAdapterPosition(0)?.itemView?.bottom ?: 0)
+            if (top < height) {
+                canvas.drawRect(0f, top.toFloat(), parent.width.toFloat(), height.toFloat(), paint)
+            }
         }
     }
 
