@@ -5,11 +5,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.SortType
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
+import eu.toldi.infinityforlemmy.customviews.ChoiceAdapter
 import eu.toldi.infinityforlemmy.databinding.ActivityCommunityBrowserBinding
 import eu.toldi.infinityforlemmy.fragments.SubredditListingFragment
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -43,9 +43,8 @@ class CommunityBrowserActivity : BaseActivity() {
 
         val isSignedIn = account.getString(SharedPreferencesUtils.ACCESS_TOKEN, null) != null
         val listings = resources.getStringArray(R.array.community_browser_listings).take(if (isSignedIn) 3 else 2)
-        binding.listing.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, listings)
-        binding.sort.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
-            resources.getStringArray(R.array.community_browser_sorts))
+        ChoiceAdapter.show(this, binding.listing, listings)
+        ChoiceAdapter.show(this, binding.sort, resources.getStringArray(R.array.community_browser_sorts).asList())
         val changed = object : AdapterView.OnItemSelectedListener {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) = showCommunities()

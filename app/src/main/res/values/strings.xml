@@ -1372,7 +1372,7 @@
     <string name="admin_ban_person">Ban from instance</string>
     <string name="admin_unban_person">Unban from instance</string>
     <string name="admin_unban_person_message">%1$s will be able to post and comment on this instance again.</string>
-    <string name="admin_ban_days">Days (leave empty for a permanent ban)</string>
+    <string name="admin_ban_days">Days (empty: permanent)</string>
     <string name="admin_ban_remove_content">Also remove their posts and comments</string>
     <string name="admin_appoint_admin">Appoint as administrator</string>
     <string name="admin_appoint_admin_message">%1$s will be able to administer this instance.</string>

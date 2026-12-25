@@ -18,7 +18,6 @@ import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.blocks.Block
 import eu.toldi.infinityforlemmy.blocks.BlockDialog
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.ReportDialog
 import eu.toldi.infinityforlemmy.dto.CommentVoteDTO
 import eu.toldi.infinityforlemmy.dto.DeleteCommentDTO
@@ -71,8 +70,6 @@ class CommentActions(private val activity: BaseActivity) {
     @Inject
     lateinit var database: RedditDataRoomDatabase
 
-    @Inject
-    lateinit var theme: CustomThemeWrapper
 
     /** The full name, null while signed out. */
     private val account: String?
@@ -177,7 +174,7 @@ class CommentActions(private val activity: BaseActivity) {
         if (accessToken == null) {
             askToSignIn()
         } else {
-            ReportDialog.show(activity, theme, R.string.report_comment) { reason ->
+            ReportDialog.show(activity, R.string.report_comment) { reason ->
                 getApi().commentReport(ReportCommentDTO(comment.id, reason, accessToken))
             }
         }

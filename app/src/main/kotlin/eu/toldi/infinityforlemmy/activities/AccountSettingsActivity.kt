@@ -12,7 +12,6 @@ import android.text.InputType
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -35,6 +34,7 @@ import eu.toldi.infinityforlemmy.account.LemmyLanguage
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.asynctasks.SwitchToAnonymousMode
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
+import eu.toldi.infinityforlemmy.customviews.ChoiceAdapter
 import eu.toldi.infinityforlemmy.databinding.ActivityAccountSettingsBinding
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -102,10 +102,8 @@ class AccountSettingsActivity : BaseActivity() {
         model = ViewModelProvider(this)[AccountSettingsModel::class.java]
         model.start(holder.forAccount(instance, token), token)
 
-        binding.sortType.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
-            resources.getStringArray(R.array.account_settings_sort_labels))
-        binding.listingType.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
-            resources.getStringArray(R.array.account_settings_listing_labels))
+        ChoiceAdapter.show(this, binding.sortType, resources.getStringArray(R.array.account_settings_sort_labels).asList())
+        ChoiceAdapter.show(this, binding.listingType, resources.getStringArray(R.array.account_settings_listing_labels).asList())
         binding.status.setOnClickListener { if (model.state.value == LemmyFormModel.State.ERROR) model.load() }
         binding.avatar.setOnClickListener { chooseImage(true) }
         binding.banner.setOnClickListener { chooseImage(false) }
@@ -279,8 +277,6 @@ class AccountSettingsActivity : BaseActivity() {
     private fun passwordField(hint: Int): EditText = EditText(this).apply {
         setHint(hint)
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-        setTextColor(colors.primaryTextColor)
-        setHintTextColor(colors.secondaryTextColor)
     }
 
     private fun form(vararg views: View): LinearLayout = LinearLayout(this).apply {
@@ -288,6 +284,7 @@ class AccountSettingsActivity : BaseActivity() {
         val padding = (20 * resources.displayMetrics.density).toInt()
         setPadding(padding, padding / 2, padding, 0)
         views.forEach(::addView)
+        applyFormTheme(this)
     }
 
     private fun changePassword() {
@@ -322,7 +319,6 @@ class AccountSettingsActivity : BaseActivity() {
             val link = TextView(this).apply {
                 text = getString(R.string.account_settings_2fa_secret, url)
                 setTextIsSelectable(true)
-                setTextColor(colors.primaryTextColor)
             }
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.account_settings_enable_2fa)
@@ -352,8 +348,6 @@ class AccountSettingsActivity : BaseActivity() {
         val code = EditText(this).apply {
             setHint(R.string.account_settings_2fa_code)
             inputType = InputType.TYPE_CLASS_NUMBER
-            setTextColor(colors.primaryTextColor)
-            setHintTextColor(colors.secondaryTextColor)
         }
         MaterialAlertDialogBuilder(this)
             .setTitle(title)
@@ -375,10 +369,7 @@ class AccountSettingsActivity : BaseActivity() {
 
     private fun deleteAccount() {
         val password = passwordField(R.string.account_settings_current_password)
-        val content = CheckBox(this).apply {
-            setText(R.string.account_settings_delete_content)
-            setTextColor(colors.primaryTextColor)
-        }
+        val content = CheckBox(this).apply { setText(R.string.account_settings_delete_content) }
         val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.account_settings_delete)
             .setMessage(getString(R.string.account_settings_delete_message,

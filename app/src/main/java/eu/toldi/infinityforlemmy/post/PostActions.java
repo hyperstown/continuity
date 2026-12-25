@@ -36,7 +36,6 @@ import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.blocks.BlockDialog;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.ShareLinkBottomSheetFragment;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.ReportDialog;
 import eu.toldi.infinityforlemmy.dto.DeletePostDTO;
 import eu.toldi.infinityforlemmy.dto.PostVoteDTO;
@@ -100,8 +99,6 @@ public final class PostActions {
     RedditDataRoomDatabase database;
     @Inject
     MarkPostAsRead markPostAsRead;
-    @Inject
-    CustomThemeWrapper theme;
 
     private final BaseActivity activity;
     private final Supplier<View> page;
@@ -304,7 +301,7 @@ public final class PostActions {
 
     public void report(Post post) {
         if (checkSignedIn()) {
-            ReportDialog.show(activity, theme, R.string.report_post,
+            ReportDialog.show(activity, R.string.report_post,
                     reason -> getApi().postReport(new ReportPostDTO(post.getId(), reason, accessToken)));
         }
     }

@@ -32,6 +32,7 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -535,6 +536,23 @@ public abstract class BaseActivity extends AppCompatActivity {
                     ((TextView) view).setTypeface(typeface);
                 }
             }
+        }
+    }
+
+    /** Gives the texts and the fields of a form, such as one in a dialog, the colors and the font of the app. */
+    public void applyFormTheme(@NonNull View form) {
+        if (form instanceof ViewGroup) {
+            ViewGroup parts = (ViewGroup) form;
+            for (int i = 0; i < parts.getChildCount(); i++) {
+                applyFormTheme(parts.getChildAt(i));
+            }
+        } else if (form instanceof TextView && (!(form instanceof Button) || form instanceof CompoundButton)) {
+            TextView text = (TextView) form;
+            Typeface current = text.getTypeface();
+            text.setTextColor(customThemeWrapper.getPrimaryTextColor());
+            text.setHintTextColor(customThemeWrapper.getSecondaryTextColor());
+            // Without a font of the app this is the usual one, too. Fields for passwords would have another.
+            text.setTypeface(typeface, current == null ? Typeface.NORMAL : current.getStyle());
         }
     }
 

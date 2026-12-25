@@ -12,7 +12,6 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.DialogReportBinding;
 import retrofit2.Call;
 
@@ -27,19 +26,15 @@ public final class ReportDialog {
     }
 
     /** For a report that goes to the moderators, as users expect. */
-    public static void show(BaseActivity activity, CustomThemeWrapper theme, int title, Report report) {
-        show(activity, theme, title, 0, report);
+    public static void show(BaseActivity activity, int title, Report report) {
+        show(activity, title, 0, report);
     }
 
     /** @param explanation says who will read the report, or 0 */
-    public static void show(BaseActivity activity, CustomThemeWrapper theme, int title, int explanation, Report report) {
+    public static void show(BaseActivity activity, int title, int explanation, Report report) {
         DialogReportBinding binding = DialogReportBinding.inflate(LayoutInflater.from(activity));
         EditText reasonEditText = binding.reasonEditText;
-        reasonEditText.setTextColor(theme.getPrimaryTextColor());
-        reasonEditText.setHintTextColor(theme.getSecondaryTextColor());
-        if (activity.typeface != null) {
-            reasonEditText.setTypeface(activity.typeface);
-        }
+        activity.applyFormTheme(binding.getRoot());
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity, R.style.MaterialAlertDialogTheme)
                 .setTitle(title)
                 .setView(binding.getRoot())

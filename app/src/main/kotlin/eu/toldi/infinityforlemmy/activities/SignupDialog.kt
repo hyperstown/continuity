@@ -2,6 +2,8 @@ package eu.toldi.infinityforlemmy.activities
 
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.InsetDrawable
 import android.media.MediaDataSource
 import android.media.MediaPlayer
 import android.net.Uri
@@ -19,6 +21,8 @@ import com.bumptech.glide.Glide
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.databinding.DialogSignupBinding
+import eu.toldi.infinityforlemmy.markdown.RowMarkdown
+import eu.toldi.infinityforlemmy.utils.Utils
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.json.JSONObject
 import retrofit2.Call
@@ -35,7 +39,10 @@ class SignupDialog : DialogFragment() {
         val fields = DialogSignupBinding.bind(view)
         val origin = requireArguments().getString("origin")!!
         val model = ViewModelProvider(this)[SignupModel::class.java]
-        val api = (requireActivity() as LoginActivity).registrationApi(origin)
+        val activity = requireActivity() as LoginActivity
+        val api = activity.registrationApi(origin)
+        val rules = RowMarkdown(activity, Glide.with(this), activity.customThemeWrapper.primaryTextColor, false)
+        applyTheme(activity, fields)
         fields.signupInstance.text = origin.toHttpUrl().host
         fields.signupWebsite.setOnClickListener {
             try {
@@ -48,7 +55,7 @@ class SignupDialog : DialogFragment() {
             isCancelable = screen != SignupModel.Screen.SUBMITTING
             val form = screen == SignupModel.Screen.FORM || screen == SignupModel.Screen.SUBMITTING
             val site = model.site
-            fields.signupRules.text = listOfNotNull(model.legal, model.question).joinToString("\n\n")
+            rules.show(fields.signupRules, listOfNotNull(model.legal, model.question).joinToString("\n\n"), false)
             fields.signupAnswer.visibility = if (model.requiresAnswer) View.VISIBLE else View.GONE
             fields.signupCaptcha.visibility = if (model.captcha != null) View.VISIBLE else View.GONE
             fields.signupImage.visibility = fields.signupCaptcha.visibility
@@ -123,6 +130,19 @@ class SignupDialog : DialogFragment() {
             }
         }
         if (model.screen.value == null) model.load(api)
+    }
+
+    /** The form looks like the other dialogs of the app. */
+    private fun applyTheme(activity: LoginActivity, fields: DialogSignupBinding) {
+        val theme = activity.customThemeWrapper
+        activity.applyFormTheme(fields.root)
+        activity.applyButtonTheme(fields.signupSubmit)
+        listOf(fields.signupAudio, fields.signupWebsite).forEach { it.setTextColor(theme.colorAccent) }
+        val card = GradientDrawable().apply {
+            setColor(theme.cardViewBackgroundColor)
+            cornerRadius = Utils.convertDpToPixel(28f, activity)
+        }
+        requireDialog().window!!.setBackgroundDrawable(InsetDrawable(card, Utils.convertDpToPixel(16f, activity).toInt()))
     }
 
     private fun playChallenge(wav: String, onError: () -> Unit) {

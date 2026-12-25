@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.moderation
 
-import android.widget.TextView
 import androidx.core.util.Consumer
 import androidx.core.view.isVisible
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -41,11 +40,7 @@ object DecisionDialog {
      */
     fun show(activity: BaseActivity, title: String, message: String, hasReason: Boolean, isBan: Boolean, onDecided: Consumer<Decision>) {
         val form = DialogDecisionBinding.inflate(activity.layoutInflater)
-        for (view in listOf<TextView>(form.reason, form.days, form.isWithContent)) {
-            view.setTextColor(activity.customThemeWrapper.primaryTextColor)
-            view.setHintTextColor(activity.customThemeWrapper.secondaryTextColor)
-            activity.typeface?.let(view::setTypeface)
-        }
+        activity.applyFormTheme(form.root)
         form.reason.isVisible = hasReason
         form.days.isVisible = isBan
         form.isWithContent.isVisible = isBan

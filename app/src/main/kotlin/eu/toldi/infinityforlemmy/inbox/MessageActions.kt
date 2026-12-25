@@ -89,7 +89,7 @@ class MessageActions(private val activity: BaseActivity) {
     /** Reports the message to the administrators of the instance. */
     fun report(message: PrivateMessage) {
         val token = accessToken ?: return
-        ReportDialog.show(activity, activity.customThemeWrapper, R.string.report_message, R.string.report_message_explanation) { reason ->
+        ReportDialog.show(activity, R.string.report_message, R.string.report_message_explanation) { reason ->
             api.privateMessageReport(PrivateMessageReportDTO(message.id, token, reason))
         }
     }

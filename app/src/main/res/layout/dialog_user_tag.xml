@@ -6,7 +6,7 @@
         android:layout_height="wrap_content" android:hint="@string/user_tag" android:inputType="text"
         android:maxLength="64" android:maxLines="1" />
     <Spinner android:id="@+id/user_tag_color" android:layout_width="match_parent"
-        android:layout_height="48dp" android:entries="@array/user_tag_color_names" />
+        android:layout_height="48dp" />
     <TextView android:id="@+id/user_tag_votes" android:layout_width="match_parent"
         android:layout_height="wrap_content" android:visibility="gone" />
 </LinearLayout>

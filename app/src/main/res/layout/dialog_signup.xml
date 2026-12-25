@@ -6,7 +6,7 @@
         <TextView android:id="@+id/signup_instance" android:textStyle="bold"
             android:layout_width="match_parent" android:layout_height="wrap_content" />
         <TextView android:id="@+id/signup_rules" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:textIsSelectable="true" />
+            android:layout_height="wrap_content" />
         <EditText android:id="@+id/signup_username" android:hint="@string/user_username"
             android:inputType="textNoSuggestions" android:layout_width="match_parent" android:layout_height="wrap_content" />
         <EditText android:id="@+id/signup_email" android:hint="@string/registration_email"
@@ -20,7 +20,7 @@
         <ImageView android:id="@+id/signup_image" android:layout_width="match_parent"
             android:layout_height="88dp" android:contentDescription="@string/registration_challenge_image" />
         <Button android:id="@+id/signup_audio" android:text="@string/registration_play_audio"
-            style="?android:attr/borderlessButtonStyle" android:visibility="gone"
+            style="@style/Widget.Material3.Button.TextButton" android:visibility="gone"
             android:layout_width="wrap_content" android:layout_height="wrap_content" />
         <EditText android:id="@+id/signup_captcha" android:hint="@string/registration_challenge"
             android:inputType="textVisiblePassword" android:layout_width="match_parent" android:layout_height="wrap_content" />
@@ -29,6 +29,6 @@
         <Button android:id="@+id/signup_submit" android:text="@string/register_on_instance"
             android:layout_width="match_parent" android:layout_height="wrap_content" />
         <Button android:id="@+id/signup_website" android:text="@string/registration_on_website"
-            style="?android:attr/borderlessButtonStyle" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" />
     </LinearLayout>
 </ScrollView>

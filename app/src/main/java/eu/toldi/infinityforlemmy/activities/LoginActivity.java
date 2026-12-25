@@ -33,12 +33,12 @@ import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.account.AccountSettingsAPI;
 import eu.toldi.infinityforlemmy.account.AccountSync;
-import eu.toldi.infinityforlemmy.adapters.CustomArrayAdapter;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LemmyVerseAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customviews.ChoiceAdapter;
 import eu.toldi.infinityforlemmy.databinding.ActivityLoginBinding;
 import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
@@ -168,8 +168,7 @@ public class LoginActivity extends BaseActivity {
     private void showInstances(List<String> more) {
         java.util.LinkedHashSet<String> names = new java.util.LinkedHashSet<>(java.util.Arrays.asList(POPULAR_INSTANCES));
         names.addAll(more);
-        binding.instanceUrlInput.setAdapter(new CustomArrayAdapter(this, android.R.layout.simple_dropdown_item_1line,
-                new ArrayList<>(names), mCustomThemeWrapper));
+        ChoiceAdapter.show(this, binding.instanceUrlInput, new ArrayList<>(names));
     }
 
     private void showInstanceListIfEmpty() {
@@ -332,6 +331,7 @@ public class LoginActivity extends BaseActivity {
         int padding = (int) (20 * getResources().getDisplayMetrics().density);
         frame.setPadding(padding, padding / 2, padding, 0);
         frame.addView(email);
+        applyFormTheme(frame);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(verification ? R.string.login_resend_verification : R.string.login_forgot_password)
                 .setMessage(getString(R.string.login_email_prompt, instance))

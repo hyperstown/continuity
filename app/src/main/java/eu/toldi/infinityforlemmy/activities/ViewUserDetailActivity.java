@@ -25,6 +25,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.text.DateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 
@@ -34,6 +35,7 @@ import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CopyTextBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.ModeratedCommunitiesBottomSheetFragment;
+import eu.toldi.infinityforlemmy.customviews.ChoiceAdapter;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewUserDetailBinding;
 import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
@@ -265,6 +267,8 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         EditText text = form.findViewById(R.id.user_tag_text);
         text.setText(UserTags.label(this, owner, fullName));
         Spinner palette = form.findViewById(R.id.user_tag_color);
+        ChoiceAdapter.show(this, palette, Arrays.asList(getResources().getStringArray(R.array.user_tag_color_names)));
+        applyFormTheme(form);
         int[] colors = getResources().getIntArray(R.array.user_tag_colors);
         int current = UserTags.color(this, owner, fullName);
         for (int i = 0; i < colors.length; i++) {

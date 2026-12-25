@@ -319,8 +319,6 @@ class CommunityEditorActivity : BaseActivity() {
     private fun field(hint: Int): EditText = EditText(this).apply {
         setHint(hint)
         isSingleLine = true
-        setTextColor(colors.primaryTextColor)
-        setHintTextColor(colors.secondaryTextColor)
     }
 
     private fun form(vararg views: View): LinearLayout = LinearLayout(this).apply {
@@ -328,6 +326,7 @@ class CommunityEditorActivity : BaseActivity() {
         val padding = (20 * resources.displayMetrics.density).toInt()
         setPadding(padding, padding / 2, padding, 0)
         views.forEach(::addView)
+        applyFormTheme(this)
     }
 
     private fun addModerator() {
