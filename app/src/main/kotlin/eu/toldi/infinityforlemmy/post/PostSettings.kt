@@ -36,6 +36,8 @@ data class PostSettings(
     val maxResolution: Int,
     val compactDividers: Boolean,
     val compactThumbnailOnTheLeft: Boolean,
+    /** In dp, or 0 for none. */
+    val compactThumbnailSize: Int,
     val compactButtonsHidden: Boolean,
     val compactLongPressHidesButtons: Boolean,
     val galleryClickOpensMedia: Boolean,
@@ -122,6 +124,8 @@ data class PostSettings(
                 maxResolution = settings.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, null)?.toIntOrNull() ?: 5_000_000,
                 compactDividers = settings.getBoolean(SharedPreferencesUtils.SHOW_DIVIDER_IN_COMPACT_LAYOUT, true),
                 compactThumbnailOnTheLeft = settings.getBoolean(SharedPreferencesUtils.SHOW_THUMBNAIL_ON_THE_LEFT_IN_COMPACT_LAYOUT, false),
+                compactThumbnailSize = settings.getString(SharedPreferencesUtils.COMPACT_THUMBNAIL_SIZE,
+                    SharedPreferencesUtils.COMPACT_THUMBNAIL_SIZE_DEFAULT_VALUE)!!.toInt(),
                 compactButtonsHidden = settings.getBoolean(SharedPreferencesUtils.POST_COMPACT_LAYOUT_TOOLBAR_HIDDEN_BY_DEFAULT, false),
                 compactLongPressHidesButtons = settings.getBoolean(SharedPreferencesUtils.LONG_PRESS_TO_HIDE_TOOLBAR_IN_COMPACT_LAYOUT, false),
                 galleryClickOpensMedia = settings.getBoolean(SharedPreferencesUtils.CLICK_TO_SHOW_MEDIA_IN_GALLERY_LAYOUT, false),

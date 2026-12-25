@@ -431,6 +431,16 @@ public class FeedLoaderTest {
     }
 
     @Test
+    public void anEmptyFeedTellsWhetherTheAccountFollowsAnything() throws Exception {
+        FeedLoader loader = loader(PostFeed.home(PostFeed.SUBSCRIBED), SortType.Type.NEW, options -> options.followsNothing = true);
+        assertTrue(readAll(loader).isEmpty());
+        assertTrue(loader.isWithoutCommunities());
+        loader = loader(PostFeed.home(PostFeed.SUBSCRIBED));
+        assertTrue(readAll(loader).isEmpty());
+        assertFalse(loader.isWithoutCommunities());
+    }
+
+    @Test
     public void aPostThatCannotBeReadDoesNotHideTheOthers() throws Exception {
         instance.add(1, "tea", 1, 1).remove("creator");
         instance.add(2, "tea", 2, 1);

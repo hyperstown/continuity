@@ -60,6 +60,8 @@ public final class FeedLoader {
         Set<String> markedCommunities = Collections.emptySet();
         /** The full names of communities whose posts to leave out. */
         Set<String> unwantedCommunities = Collections.emptySet();
+        /** Whether this is the feed of the communities that the account follows, and it follows none as far as the app knows. */
+        boolean followsNothing;
         /** Whether to hand out only the first of several posts with the same link. It then knows about the others. */
         boolean mergeCrossposts;
         Set<String> hiddenPosts = Collections.emptySet();
@@ -214,6 +216,7 @@ public final class FeedLoader {
         List<Listing> found = new ArrayList<>();
         if (read.communities == null) {
             found.add(new Listing(feed.kind == PostFeed.Kind.COMMUNITY ? feed.name : null));
+            withoutCommunities = read.followsNothing;
         } else {
             for (String community : read.communities) {
                 found.add(new Listing(community));

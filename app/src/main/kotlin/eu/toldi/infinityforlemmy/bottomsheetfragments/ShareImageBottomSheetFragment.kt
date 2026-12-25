@@ -113,7 +113,8 @@ class ShareImageBottomSheetFragment : OptionsBottomSheetFragment() {
             val host = screen as CommentMenuBottomSheetFragment.Host
             thread = generateSequence(host.findComment(id)) { it.parentId?.let(host::findComment) }.toList().asReversed()
             comments = CommentRows(activity, glide, host.commentActions, CommentRows.Place.DISCUSSION,
-                CommentSettings.read(activity, settings, currentAccount).copy(buttonsHidden = true), mutableSetOf(), Still)
+                CommentSettings.read(activity, settings, currentAccount).copy(buttonsHidden = true, repeatsLinks = false), mutableSetOf(),
+                Still)
         }
         return super.onCreateView(inflater, container, savedInstanceState)
     }

@@ -51,6 +51,10 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
             it.setBackgroundColor(look.divider)
             it.visibility = if (!isCompact || settings.compactDividers) View.VISIBLE else View.GONE
         }
+        if (isCompact) {
+            mediaFrame.layoutParams.width = rows.thumbnailSize
+            mediaFrame.layoutParams.height = rows.thumbnailSize
+        }
         if (isCompact && settings.compactThumbnailOnTheLeft) {
             val columns: LinearLayout = view.findViewById(R.id.post_columns)
             columns.removeView(mediaFrame)

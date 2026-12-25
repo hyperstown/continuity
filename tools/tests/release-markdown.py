@@ -114,10 +114,6 @@ class MarkdownHandler(Handler):
         return super().do_GET()
 
 
-def density(phone):
-    return int(re.findall(r"(\d+)", phone.adb("shell", "wm", "density"))[-1]) / 160
-
-
 def texts(phone):
     return [node.get("text", "") for node in phone.nodes()]
 
@@ -158,7 +154,7 @@ def tap_title(phone, title, hidden, padding=0):
     require(node is not None, f"No text starts with {title!r}: {[t for t in texts(phone) if t]}")
     left, top, right, bottom = map(int, re.findall(r"\d+", node.get("bounds")))
     shown = hidden in "\n".join(texts(phone))
-    scale = density(phone)
+    scale = phone.density()
     for offset in (round((padding + dp) * scale) for dp in (4, 10, 16, 22, 28, 34)):
         if top + offset >= bottom:
             break
@@ -318,7 +314,7 @@ def tap_drawn_table_link(phone, text):
     """Opens the link in the last row of a table at the end of a text, and tells where it is. The rows are drawn by the
     text, not views of their own, so this taps upwards from the end of the right column until the link opens its community."""
     left, top, right, bottom = bounds(find_text(phone, text))
-    step = max(4, int(8 * density(phone)))
+    step = max(4, int(8 * phone.density()))
     for y in range(bottom - step, top, -step):
         phone.adb("shell", "input", "tap", str(left + (right - left) * 3 // 4), str(y))
         try:
@@ -397,7 +393,7 @@ def check_notes(phone):
     # The first mention is about ten letters from the start of the first line.
     left, top, _, _ = bounds(text)
     for way in range(50, 150, 5):
-        phone.adb("shell", "input", "tap", str(left + round(way * density(phone))), str(top + round(12 * density(phone))))
+        phone.adb("shell", "input", "tap", str(left + round(way * phone.density())), str(top + round(12 * phone.density())))
         time.sleep(0.5)
         found = " ".join(texts(phone))
         if "Almost five thousand years" in found and "Tea is old" not in found:

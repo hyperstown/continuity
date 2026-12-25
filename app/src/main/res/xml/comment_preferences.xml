@@ -16,6 +16,12 @@
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
+        app:key="repeat_comment_links"
+        app:summary="@string/settings_repeat_comment_links_summary"
+        app:title="@string/settings_repeat_comment_links" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="false"
         app:key="show_top_level_comments_first"
         app:title="@string/settings_show_top_level_comments_first_title" />
 

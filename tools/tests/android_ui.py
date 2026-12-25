@@ -338,6 +338,10 @@ class Emulator:
         left, top, right, bottom = bounds(node)
         self.adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
+    def density(self):
+        """How many pixels a dp has."""
+        return int(re.findall(r"\d+", self.adb("shell", "wm", "density"))[-1]) / 160
+
     def swipe(self, start, end, millis=400):
         """Swipes between two points, given in parts of the screen's width and height as it is turned now."""
         width, height = map(int, re.search(r"\bcur=(\d+)x(\d+)", self.adb("shell", "dumpsys", "window", "displays")).groups())

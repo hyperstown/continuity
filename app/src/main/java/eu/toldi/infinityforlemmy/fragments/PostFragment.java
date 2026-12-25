@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.fragments;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Rect;
 import android.os.Bundle;
@@ -44,6 +45,7 @@ import eu.toldi.infinityforlemmy.SortType;
 import eu.toldi.infinityforlemmy.SortTypeSelectionCallback;
 import eu.toldi.infinityforlemmy.account.AccountSync;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
+import eu.toldi.infinityforlemmy.activities.CommunityBrowserActivity;
 import eu.toldi.infinityforlemmy.activities.FeedActivity;
 import eu.toldi.infinityforlemmy.activities.FilteredPostsActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
@@ -157,6 +159,8 @@ public class PostFragment extends Fragment
     @Nullable
     private CombinedLoadStates loadStates;
     private boolean goToTopWhenLoaded;
+    /** Whether the user went to find communities to follow, so that there may be posts when they come back. */
+    private boolean looksForCommunities;
     /** Where to scroll as soon as there are posts, because the list itself only finds its place with the same columns. */
     private int positionToRestore = RecyclerView.NO_POSITION;
 
@@ -303,6 +307,10 @@ public class PostFragment extends Fragment
         super.onResume();
         rows.onResume();
         lazyMode.resume();
+        if (looksForCommunities) {
+            looksForCommunities = false;
+            refresh();
+        }
     }
 
     @Override
@@ -419,7 +427,10 @@ public class PostFragment extends Fragment
         } else if (refresh instanceof LoadState.NotLoading) {
             if (isEmpty && states.getAppend().getEndOfPaginationReached()) {
                 stopLazyMode();
-                showInfo(getEmptyText(), null);
+                showInfo(getEmptyText(), isWithoutCommunities() && feed.kind == PostFeed.Kind.HOME ? view -> {
+                    looksForCommunities = true;
+                    startActivity(new Intent(activity, CommunityBrowserActivity.class));
+                } : null);
             } else {
                 hideInfo();
             }
@@ -435,8 +446,12 @@ public class PostFragment extends Fragment
         }
     }
 
+    private boolean isWithoutCommunities() {
+        return model.getLoader() != null && model.getLoader().isWithoutCommunities();
+    }
+
     private String getEmptyText() {
-        if (model.getLoader() != null && model.getLoader().isWithoutCommunities()) {
+        if (isWithoutCommunities()) {
             return getString(feed.kind == PostFeed.Kind.GROUP ? R.string.anonymous_multireddit_no_community : R.string.no_followed_communities);
         }
         boolean isNsfwCommunity = activity instanceof FeedActivity && ((FeedActivity) activity).isNsfwCommunity();

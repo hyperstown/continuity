@@ -92,6 +92,9 @@ class PostRows(
             else -> pixels(400)
         }
 
+    /** The width and height of the picture next to a title, in pixels. */
+    internal val thumbnailSize get() = pixels(settings.compactThumbnailSize)
+
     internal fun blurs(post: Post) = post.isNSFW && settings.blurNsfw
             && !(settings.showNsfwInNsfwCommunities && post.isCommunityNsfw && place != Place.FEED)
 
@@ -123,7 +126,7 @@ class PostRows(
 
     private fun getMedia(post: Post, layout: Int) = when {
         // All of these rows are the same, so that they can take each other's place.
-        layout == LAYOUT_COMPACT -> Media.PICTURE
+        layout == LAYOUT_COMPACT -> if (settings.compactThumbnailSize > 0) Media.PICTURE else Media.NONE
         post.postType == Post.TEXT_TYPE -> Media.NONE
         // This layout has titles only for those that are nothing without it.
         layout == LAYOUT_GALLERY && getPicture(post, false) == null -> Media.NONE

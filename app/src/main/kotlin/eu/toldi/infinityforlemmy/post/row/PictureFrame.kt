@@ -31,7 +31,7 @@ internal class PictureFrame(private val rows: PostRows, private val frame: ViewG
         WHOLE,
         /** The same, but never higher than the window, or cut to the height that the user wants all pictures to have. */
         IN_LIST,
-        /** A small square, whose size the layout sets. */
+        /** A small square. */
         THUMBNAIL,
         /** The whole picture in the space that the layout gives it. */
         PAGE,
@@ -45,7 +45,7 @@ internal class PictureFrame(private val rows: PostRows, private val frame: ViewG
     // There is no room for a text next to the title.
     private val error: TextView? = frame.findViewById(R.id.post_picture_error)
 
-    private val width = if (format == Format.THUMBNAIL) rows.pixels(72) else rows.width
+    private val width = if (format == Format.THUMBNAIL) rows.thumbnailSize else rows.width
     /** What to cut the picture to, or null to show it whole. */
     private val height = when (format) {
         Format.THUMBNAIL -> width

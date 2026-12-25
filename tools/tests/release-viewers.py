@@ -409,7 +409,9 @@ def check_text(phone, fixture):
 
     # The text draws its tables itself.
     open_post(phone, 62, "A table")
-    left, top, right, bottom = bounds(phone.element("comment_text"))
+    text = phone.element("comment_text")
+    assert text.get("content-desc") == "Animal Place\nA dog Here", f"A screen reader says {text.get('content-desc')!r}"
+    left, top, right, bottom = bounds(text)
     place = str(left + (right - left) // 4), str(bottom - 40)
     phone.adb("shell", "input", "swipe", *place, *place, "900")
     phone.element(f"{fixture.origin}/pictrs/image/200x101.png")
@@ -432,7 +434,7 @@ def check_sizes(phone, fixture):
         while abs((found := height(text)) - wanted) > 3:
             assert time.monotonic() < deadline, f"{text!r} is {found} pixels high, not {wanted}"
             time.sleep(0.5)
-    unit = int(re.findall(r"\d+", phone.adb("shell", "wm", "density"))[-1]) / 160
+    unit = phone.density()
     screen = bounds(phone.nodes()[0])[3]
     open_post(phone, 60, "Small ones")
     phone.element("Two dots")

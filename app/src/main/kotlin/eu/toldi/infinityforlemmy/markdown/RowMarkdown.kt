@@ -24,7 +24,10 @@ class RowMarkdown @JvmOverloads constructor(
     limitsPictures: Boolean = true,
     @ColorInt linkColor: Int = activity.customThemeWrapper.linkColor,
 ) {
-    private class Shown(val markdown: String, val isNsfw: Boolean)
+    /** @param text belongs to the view until the user opens a spoiler, which gives it another one */
+    private class Shown(val markdown: String, var isNsfw: Boolean, text: CharSequence) {
+        val links by lazy { TextLink.find(text as Spanned) }
+    }
 
     private val look = object : MarkdownRenderer.Look(activity, color, linkColor) {
         override fun isNsfw(view: View) = (view.tag as? Shown)?.isNsfw == true
@@ -39,14 +42,20 @@ class RowMarkdown @JvmOverloads constructor(
 
     /** @param isNsfw whether the pictures in the text may be, too */
     fun show(view: TextView, markdown: String, isNsfw: Boolean) {
-        // Setting it again would undo what the user has opened or selected.
-        if ((view.tag as? Shown)?.markdown != markdown) {
-            markwon.setMarkdown(view, markdown)
-            // Tables are drawn, so a screen reader does not find them in the text itself.
-            view.contentDescription = if (hasTables(view.text)) LemmyMarkdown.toPreviewText(markdown) else null
+        val shown = view.tag as? Shown
+        if (shown?.markdown == markdown) {
+            // Setting it again would undo what the user has opened or selected.
+            shown.isNsfw = isNsfw
+            return
         }
-        view.tag = Shown(markdown, isNsfw)
+        markwon.setMarkdown(view, markdown)
+        // Tables are drawn, so a screen reader does not find them in the text itself.
+        view.contentDescription = if (hasTables(view.text)) LemmyMarkdown.toPreviewText(markdown) else null
+        view.tag = Shown(markdown, isNsfw, view.text)
     }
+
+    /** The links in what [show] has shown in the view, except for those in spoilers. */
+    fun getLinks(view: TextView): List<TextLink> = (view.tag as Shown).links
 
     private fun hasTables(text: CharSequence) =
         (text as? Spanned)?.getSpans(0, text.length, TableRowSpan::class.java).orEmpty().isNotEmpty()

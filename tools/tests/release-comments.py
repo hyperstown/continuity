@@ -9,7 +9,7 @@ from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture,
 from forum_fixture import ForumFixture, now, picture_size
 
 GUEST_PORT = 19130
-TALK, LOCKED, LONG, ELSEWHERE = 40, 41, 42, 43
+TALK, LOCKED, LONG, ELSEWHERE, LINKS = 40, 41, 42, 43, 44
 
 
 def add_discussions(fixture):
@@ -385,6 +385,33 @@ def check_signs(phone, fixture):
     print("Names have a sign for new accounts and for their day.", flush=True)
 
 
+def check_links(phone, fixture):
+    """The links of a comment are once more below it, if the user wants that, but not those that a spoiler hides."""
+    def labels():
+        return [node.get("text") for node in phone.nodes() if node.get("resource-id", "").endswith("/comment_link_label")]
+
+    fixture.posts.append(fixture.post(LINKS, "Full of links", fixture.fan, 2))
+    fixture.discuss(LINKS, ("501", "See [the page](https://www.example.org/page), !linux@other.test and https://www.example.org/page or\n"
+                            "www.example.org/more\n\n::: spoiler A secret\n[Hidden](https://www.example.org/secret)\n:::", fixture.fan),
+                    ("502", "No link", fixture.fan))
+    open_talk(phone, post=LINKS, wanted="No link")
+    assert not labels(), f"The links are repeated without being asked for: {labels()}"
+    with phone.preferences(repeat_comment_links=True):
+        open_talk(phone, post=LINKS, wanted="No link")
+        assert labels() == ["the page", "!linux@other.test", "www.example.org/more"], f"The links below the comment are {labels()}"
+        found = phone.texts()
+        assert "www.example.org/page" in found and f"{fixture.host}/c/linux@other.test" in found, f"Their addresses are missing: {found}"
+        press_long(phone, "the page")
+        phone.await_text("Copy Link")
+        phone.element("https://www.example.org/page")
+        go_back(phone)
+        phone.await_text("Copy Link", gone=True)
+        phone.element("!linux@other.test", tap=True)
+        phone.await_activity("ViewSubredditDetailActivity")
+        phone.await_text("Linux lovers")
+    print("The links of a comment can be repeated below it.", flush=True)
+
+
 def check_lists(phone, fixture):
     fixture.comment_votes = {(1, 305): -1}
     with phone.preferences(enable_swipe_action=True):
@@ -456,7 +483,7 @@ def main():
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
             run_steps(args, (phone, fixture), check_threads, check_folding, check_search, check_sorting, check_single_thread, check_replies,
-                      check_locked, check_failures, check_long_discussion, check_swipes, check_signs, check_lists, check_picture,
+                      check_locked, check_failures, check_long_discussion, check_swipes, check_signs, check_links, check_lists, check_picture,
                       check_signed_out)
 
 

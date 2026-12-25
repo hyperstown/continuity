@@ -16,6 +16,8 @@ data class CommentSettings(
     val elapsedTime: Boolean,
     val timeFormat: String,
     val picturesAsLinks: Boolean,
+    /** Whether the links of a comment are once more below it. */
+    val repeatsLinks: Boolean,
     val hideVotes: Boolean,
     val absoluteVotes: Boolean,
     val hideDownvotes: Boolean,
@@ -52,6 +54,7 @@ data class CommentSettings(
                 timeFormat = settings.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE)!!,
                 picturesAsLinks = SharedPreferencesUtils.showsPicturesAsLinks(context, settings)
                         || settings.getBoolean(SharedPreferencesUtils.COMMENT_IMAGES_AS_LINKS, false),
+                repeatsLinks = settings.getBoolean(SharedPreferencesUtils.REPEAT_COMMENT_LINKS, false),
                 hideVotes = settings.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_VOTES_IN_COMMENTS, false),
                 absoluteVotes = settings.getBoolean(SharedPreferencesUtils.SHOW_ABSOLUTE_NUMBER_OF_VOTES, true),
                 hideDownvotes = hideDownvotes,

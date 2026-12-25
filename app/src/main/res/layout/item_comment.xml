@@ -130,6 +130,15 @@
             tools:text="What somebody has to say about it" />
 
         <LinearLayout
+            android:id="@+id/comment_links"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <LinearLayout
             android:id="@+id/comment_buttons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

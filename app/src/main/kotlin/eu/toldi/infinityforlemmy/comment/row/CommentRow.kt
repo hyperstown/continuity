@@ -40,6 +40,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
     private val isInDiscussion = rows.place == CommentRows.Place.DISCUSSION
     private val theme = activity.customThemeWrapper
     private val votes = VoteButtons(views.commentUpvote, views.commentScore, views.commentDownvote, views.commentDownvotes, rows.votes, ::vote)
+    private val links = if (settings.repeatsLinks) CommentLinks(rows, views.commentLinks) else null
 
     init {
         rows.applyLook(views.commentReason, theme.secondaryTextColor)
@@ -143,6 +144,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
         // Links still work, but a tap next to them belongs to the whole row.
         views.commentText.isClickable = false
         views.commentText.isLongClickable = false
+        links?.show(rows.markdown.getLinks(views.commentText), views.commentText)
 
         votes.bind(comment.vote, comment.upvotes, comment.downvotes)
         val isDeep = line.depth >= settings.fewerButtonsFrom

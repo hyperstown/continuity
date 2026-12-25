@@ -107,6 +107,21 @@
         <item>10</item>
     </string-array>
 
+    <string-array name="settings_compact_thumbnail_size">
+        <item>@string/hidden</item>
+        <item>@string/small</item>
+        <item>@string/normal</item>
+        <item>@string/large</item>
+    </string-array>
+
+    <!-- In dp. -->
+    <string-array name="settings_compact_thumbnail_size_values">
+        <item>0</item>
+        <item>48</item>
+        <item>72</item>
+        <item>104</item>
+    </string-array>
+
     <string-array name="settings_font_size">
         <item>@string/extra_small</item>
         <item>@string/small</item>

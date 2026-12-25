@@ -74,6 +74,7 @@ public final class FeedLoaders {
         options.leaveOutRead = feed.leavesOutReadPosts(history, account == null ? "" : account);
         options.onlyInTitles = settings.getBoolean(SharedPreferencesUtils.SEARCH_ONLY_IN_TITLES, false);
         String owner = account == null ? SIGNED_OUT : account;
+        options.followsNothing = feed.isHome(PostFeed.SUBSCRIBED) && findSubscribed(owner).isEmpty();
         if ((feed.isHome(PostFeed.LOCAL) || feed.isHome(PostFeed.ALL)) && settings.getBoolean(SharedPreferencesUtils.LEAVE_OUT_SUBSCRIBED, false)) {
             options.unwantedCommunities = new HashSet<>(findSubscribed(owner));
         } else if (!feed.isHome(PostFeed.SUBSCRIBED) && settings.getBoolean(SharedPreferencesUtils.MARK_FOLLOWED_COMMUNITIES, false)) {

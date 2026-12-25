@@ -322,6 +322,7 @@
     <string name="settings_default_post_layout">Default Post Layout</string>
     <string name="settings_default_link_post_layout">Default Link Post Layout</string>
     <string name="settings_show_divider_in_compact_layout">Show Divider</string>
+    <string name="settings_compact_thumbnail_size">Thumbnail Size</string>
     <string name="settings_show_thumbnail_on_the_left_in_compact_layout">Show Thumbnail on the Left</string>
     <string name="settings_number_of_columns_in_post_feed_title">The Number of Columns in Post Feed</string>
     <string name="settings_number_of_columns_in_post_feed_portrait_title">Portrait</string>
@@ -980,7 +981,7 @@
     <string name="filter_max_comments">Most comments</string>
     <string name="filter_number_invalid">This is not a number that can be used.</string>
     <string name="load_posts_after_filtered">Look further</string>
-    <string name="no_followed_communities">You do not follow any communities yet. Follow some to see their posts here.</string>
+    <string name="no_followed_communities">You do not follow any communities yet. Tap to find some whose posts you want to see here.</string>
     <string name="nsfw_community_hidden">This community is NSFW. Allow NSFW content in the settings to see its posts.</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="post_locked">Locked</string>
@@ -1417,6 +1418,8 @@
     <string name="content_description_previous_result">Go to previous result</string>
     <string name="settings_comment_images_as_links">Show images in comments as links</string>
     <string name="settings_comment_images_as_links_summary">Images load only when you tap them</string>
+    <string name="settings_repeat_comment_links">Repeat links below comments</string>
+    <string name="settings_repeat_comment_links_summary">Up to four for each comment, large enough to tap them easily</string>
     <string name="show_parent_comments">Show parent comments</string>
     <string name="view_all_comments_short">View all comments</string>
     <string name="login_title">Sign in with your Lemmy account</string>

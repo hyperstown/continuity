@@ -276,10 +276,20 @@ def check_no_subscriptions(phone, fixture):
         phone.await_text("Tea in the garden")
         fixture.await_request("The local posts", "post/list", type_="Local")
         open_tab(phone, "Subscribed")
-        phone.await_text("You do not follow any communities yet")
+        phone.element("You do not follow any communities yet. Tap to find some whose posts you want to see here.", tap=True)
+        phone.await_activity("CommunityBrowserActivity")
+        phone.await_text("linux@other.test")
+        phone.tap_beside("linux@other.test", "subscribe_image_view_item_subreddit_listing")
+        fixture.await_request("Following", "community/follow", community_id=3, follow=True)
+        phone.await_description("linux@other.test", "subscribe_image_view_item_subreddit_listing", "Unsubscribe")
+        fixture.asked.clear()
+        phone.adb("shell", "input", "keyevent", "4")
+        fixture.await_request("The followed posts", "post/list", type_="Subscribed")
+        phone.await_text("You do not follow any communities yet", gone=True)
+        phone.await_text("Linux lovers@other.test")
     finally:
         fixture.followed[1] = followed
-    print("Without subscriptions, the app starts with the local posts.", flush=True)
+    print("Without subscriptions, the app starts with the local posts and helps to find communities.", flush=True)
 
 
 def check_signed_out(phone, fixture):

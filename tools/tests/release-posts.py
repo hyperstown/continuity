@@ -116,6 +116,13 @@ def check_layouts(phone, fixture):
         assert thumbnails and all(abs(shape(node) - 1) < 0.05 for node in thumbnails), f"The small pictures are not square: {len(thumbnails)}"
         phone.bring_up("My cat")
         print(f"compact: {bounds(node)[3] - bounds(node)[1]} pixels for a title, {len(thumbnails)} small pictures", flush=True)
+    for size in (0, 48, 104):
+        with phone.preferences(default_post_layout=COMPACT, compact_thumbnail_size=str(size)):
+            open_home(phone)
+            phone.bring_up("A wide picture")
+            boxes = [bounds(node) for node in phone.nodes() if node.get("resource-id", "").endswith("/post_media")]
+            assert {right - left for left, _, right, _ in boxes} == ({int(size * phone.density())} if size else set()), \
+                f"The small pictures should have {size} dp: {boxes}"
 
     with phone.preferences(default_post_layout=GALLERY):
         open_home(phone)
