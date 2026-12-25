@@ -21,6 +21,7 @@ import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.Account
 import eu.toldi.infinityforlemmy.account.LemmyLanguage
+import eu.toldi.infinityforlemmy.bottomsheetfragments.CrosspostsBottomSheetFragment
 import eu.toldi.infinityforlemmy.composer.ComposerModel
 import eu.toldi.infinityforlemmy.composer.Drafts
 import eu.toldi.infinityforlemmy.composer.PostComposerModel
@@ -122,6 +123,7 @@ class ComposePostActivity : ComposerActivity() {
         fields.removeLink.setOnClickListener { fields.link.text = null }
         fields.attach.setOnClickListener { chooseFile(ComposerModel.Purpose.LINK) }
         fields.suggestTitle.setOnClickListener { read().address?.let(model::suggestTitle) }
+        fields.crossposts.setOnClickListener { CrosspostsBottomSheetFragment.show(this, model.crossposts.value.orEmpty()) }
         fields.addThumbnail.setOnClickListener {
             fields.thumbnail.isVisible = true
             write(fields.thumbnail)
@@ -130,6 +132,10 @@ class ComposePostActivity : ComposerActivity() {
         model.community.observe(this) { showCommunity() }
         model.communityFailure.observe(this) { showCommunity() }
         model.languages.observe(this) { showLanguage() }
+        model.crossposts.observe(this) {
+            fields.crossposts.isVisible = it.isNotEmpty()
+            fields.crossposts.text = resources.getQuantityString(R.plurals.post_link_known, it.size, it.size)
+        }
         model.isLookingForTitle.observe(this) { fields.suggestTitle.isEnabled = !it }
         model.suggestedTitle.observe(this) { title ->
             if (title != null) {
@@ -261,6 +267,9 @@ class ComposePostActivity : ComposerActivity() {
         fields.removeLink.isVisible = fields.link.length() > 0
         fields.attach.isVisible = fields.link.length() == 0
         fields.linkActions.isVisible = isPage
+        if (form.isNew) {
+            model.findCrossposts(address)
+        }
         fields.thumbnail.isVisible = isPage && fields.thumbnail.length() > 0
         val isPicture = kind == MediaKind.IMAGE || kind == MediaKind.GIF
         fields.altText.isVisible = address.isNotEmpty() && (isPicture || fields.altText.length() > 0)
@@ -315,7 +324,7 @@ class ComposePostActivity : ComposerActivity() {
         for (divider in listOf(fields.titleDivider, fields.linkDivider, fields.textDivider)) {
             divider.dividerColor = theme.dividerColor
         }
-        for (button in listOf(fields.rules, fields.suggestTitle, fields.addThumbnail)) {
+        for (button in listOf(fields.rules, fields.suggestTitle, fields.addThumbnail, fields.crossposts)) {
             button.setTextColor(theme.colorAccent)
             typeface?.let(button::setTypeface)
         }

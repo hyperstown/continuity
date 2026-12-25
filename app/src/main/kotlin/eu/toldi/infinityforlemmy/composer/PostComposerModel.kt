@@ -1,12 +1,15 @@
 package eu.toldi.infinityforlemmy.composer
 
 import android.app.Application
+import android.os.Handler
+import android.os.Looper
 import androidx.lifecycle.MutableLiveData
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.LemmyAccountSettings
 import eu.toldi.infinityforlemmy.account.LemmyLanguage
 import eu.toldi.infinityforlemmy.apis.ApiCall
 import eu.toldi.infinityforlemmy.apis.LoadFailure
+import eu.toldi.infinityforlemmy.post.Crosspost
 import eu.toldi.infinityforlemmy.post.ParsePost
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.PostActions
@@ -33,6 +36,11 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
     /** The title of the linked page, until the screen has taken it. */
     val suggestedTitle = MutableLiveData<String?>()
     val isLookingForTitle = MutableLiveData(false)
+
+    /** The posts that have the link already. */
+    val crossposts = MutableLiveData<List<Crosspost>>(emptyList())
+    private var link = ""
+    private val handler = Handler(Looper.getMainLooper())
 
     /** The post as the instance has it, once it was sent. */
     var sent: Post? = null
@@ -133,6 +141,45 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
         })
     }
 
+    /** Has to be called with every change of the link. Looks for it once the author has stopped typing. */
+    fun findCrossposts(address: String) {
+        if (address == link) {
+            return
+        }
+        link = address
+        crossposts.value = emptyList()
+        handler.removeCallbacksAndMessages(null)
+        if (address.isNotEmpty()) {
+            handler.postDelayed({ search(address) }, PAUSE)
+        }
+    }
+
+    private fun search(address: String) {
+        val account = author.value
+        // The posts of another instance would not open: they have other numbers there.
+        if (account == null || account.instance_url.trimEnd('/') != clients.baseURL) {
+            return
+        }
+        val query = mapOf<String, Any>("q" to address, "type_" to "Url", "listing_type" to "All", "sort" to "New", "limit" to 10,
+            "auth" to account.accessToken)
+        ApiCall.start(api()!!.search(query), { Crosspost.readAll(JSONObject(it).getJSONArray("posts")) },
+            object : ApiCall.Listener<List<Crosspost>> {
+                override fun onSuccess(result: List<Crosspost>) {
+                    if (address == link) {
+                        crossposts.value = result
+                    }
+                }
+
+                // It is only a hint.
+                override fun onFailure(failure: LoadFailure) = Unit
+            })
+    }
+
+    override fun onCleared() {
+        super.onCleared()
+        handler.removeCallbacksAndMessages(null)
+    }
+
     /** @param draft the key of the draft that is not needed any more once the post is there, or null without one */
     fun send(form: PostForm, draft: String?) {
         val account = author.value ?: return
@@ -161,5 +208,7 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
 
     private companion object {
         const val MANY = 100
+        /** How long the author does not type before the app looks for the link, in milliseconds. */
+        const val PAUSE = 500L
     }
 }

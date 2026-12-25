@@ -56,6 +56,10 @@
     <string name="action_report">Report</string>
     <string name="action_crosspost">Crosspost</string>
     <string name="crossposted_to">Cross-posted to</string>
+    <plurals name="post_link_known">
+        <item quantity="one">%1$d post has this link already</item>
+        <item quantity="other">%1$d posts have this link already</item>
+    </plurals>
     <string name="crossposted_from">Cross-posted from</string>
     <plurals name="n_crossposts">
         <item quantity="one">%1$d crosspost</item>
