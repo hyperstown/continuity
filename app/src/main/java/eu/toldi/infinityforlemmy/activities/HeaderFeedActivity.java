@@ -76,12 +76,16 @@ abstract class HeaderFeedActivity extends FeedActivity {
         tabs.setBackgroundColor(background);
     }
 
+    @NonNull
     @Override
-    protected void applyInsets(@NonNull Insets insets) {
-        super.applyInsets(insets);
-        topInset = insets.top;
+    protected Insets applyInsets(@NonNull Insets insets) {
+        Insets free = super.applyInsets(insets);
+        topInset = free.top;
         int padding = (int) Utils.convertDpToPixel(16, this);
-        header.setPadding(padding + insets.left, header.getPaddingTop(), padding + insets.right, header.getPaddingBottom());
+        header.setPadding(padding + free.left, header.getPaddingTop(), padding + free.right, header.getPaddingBottom());
+        // It stays in the middle above the name, and the picture behind it as wide as the screen.
+        findViewById(R.id.icon_gif_image_view).setTranslationX((free.left - free.right) / 2f);
+        return free;
     }
 
     @Override

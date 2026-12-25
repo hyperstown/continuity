@@ -1,32 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What feed_pages is on wide screens: the buttons are beside the pages. -->
+<!-- What feed_pages is on wide screens: the buttons are beside everything else. Below the toolbar there would not be enough
+     space for all of them on a phone that lies on its side. FeedNavigation keeps the other views clear of them. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- To align baselines, the pages would first be measured without a limit, which makes all of them at once. -->
-    <LinearLayout
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/page_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:baselineAligned="false"
-        android:orientation="horizontal"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-        <com.google.android.material.navigationrail.NavigationRailView
-            android:id="@+id/navigation_rail"
-            android:layout_width="80dp"
-            android:layout_height="match_parent"
-            app:headerLayout="@layout/floating_action_button"
-            app:itemActiveIndicatorStyle="@style/App.Custom.Indicator"
-            app:labelVisibilityMode="unlabeled"
-            app:menu="@menu/navigation_rail_menu" />
-
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/page_container"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1" />
-
-    </LinearLayout>
+    <!-- The elevation keeps it above the bar with the toolbar, and below messages that come up from the bottom. -->
+    <com.google.android.material.navigationrail.NavigationRailView
+        android:id="@+id/navigation_rail"
+        android:layout_width="@dimen/navigation_rail_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="left"
+        android:outlineProvider="none"
+        app:elevation="4dp"
+        app:headerLayout="@layout/floating_action_button"
+        app:itemActiveIndicatorStyle="@style/App.Custom.Indicator"
+        app:itemPaddingTop="0dp"
+        app:labelVisibilityMode="unlabeled"
+        app:menu="@menu/navigation_rail_menu"
+        tools:ignore="RtlHardcoded" />
 
     <!-- Used when there is no rail. -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton

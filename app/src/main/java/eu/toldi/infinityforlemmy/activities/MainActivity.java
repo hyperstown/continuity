@@ -231,10 +231,11 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
         return true;
     }
 
+    @NonNull
     @Override
-    protected void applyInsets(@NonNull Insets insets) {
-        super.applyInsets(insets);
+    protected Insets applyInsets(@NonNull Insets insets) {
         drawer.applyInsets(insets);
+        return super.applyInsets(insets);
     }
 
     @Override

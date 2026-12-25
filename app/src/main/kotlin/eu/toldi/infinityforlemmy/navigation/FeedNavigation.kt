@@ -10,6 +10,8 @@ import android.widget.LinearLayout
 import androidx.appcompat.widget.TooltipCompat
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.graphics.Insets
+import androidx.core.view.children
+import androidx.core.view.isVisible
 import com.google.android.material.badge.BadgeDrawable
 import com.google.android.material.badge.BadgeUtils
 import com.google.android.material.bottomappbar.BottomAppBar
@@ -24,6 +26,7 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.FeedActionsBottomSheetFrag
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
+import kotlin.math.min
 
 /**
  * The buttons of a screen with posts: the bar at the bottom, which is a rail beside the posts on wide screens, and the
@@ -69,7 +72,24 @@ class FeedNavigation(
                 gravity = Gravity.END or Gravity.BOTTOM
             }
         }
+        rail?.run {
+            val usualHeight = itemMinimumHeight
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> fitButtons(this, usualHeight) }
+        }
         applyTheme()
+    }
+
+    /**
+     * Lets the buttons of the rail share the height that is free. The rail does that itself, but forgets some of the space around
+     * the round button and the system's bar below.
+     */
+    private fun fitButtons(rail: NavigationRailView, usualHeight: Int) {
+        val above = if (button.isVisible) button.top + button.bottom else 0
+        val free = (rail.height - rail.paddingBottom - above) / rail.menu.children.count { it.isVisible }.coerceAtLeast(1)
+        val height = min(free, usualHeight)
+        if (height > 0 && height != rail.itemMinimumHeight) {
+            rail.post { rail.itemMinimumHeight = height }
+        }
     }
 
     private fun applyTheme() {
@@ -209,12 +229,18 @@ class FeedNavigation(
         }
     }
 
-    /** Keeps the buttons and [content], the view with the posts, clear of the system's bars and the cutout. */
-    fun applyInsets(insets: Insets, content: View) {
+    /**
+     * Keeps the buttons and [content], the view with the posts, clear of the system's bars and the cutout.
+     *
+     * @return what the other views have to leave free: a rail besides those
+     */
+    fun applyInsets(insets: Insets, content: View): Insets {
+        var free = insets
         if (rail != null) {
             rail.fitsSystemWindows = false
             rail.setPadding(0, 0, 0, insets.bottom)
-            BaseActivity.setMargins(rail, insets.left, IGNORE_MARGIN, IGNORE_MARGIN, IGNORE_MARGIN)
+            BaseActivity.setMargins(rail, insets.left, insets.top, IGNORE_MARGIN, IGNORE_MARGIN)
+            free = Insets.of(insets.left + rail.layoutParams.width, insets.top, insets.right, insets.bottom)
         } else if (bar != null) {
             BaseActivity.setMargins(button, IGNORE_MARGIN, IGNORE_MARGIN, IGNORE_MARGIN, insets.bottom)
             bar.findViewById<View>(R.id.linear_layout_bottom_app_bar).run {
@@ -224,7 +250,8 @@ class FeedNavigation(
             val margin = Utils.convertDpToPixel(16f, activity).toInt()
             BaseActivity.setMargins(button, IGNORE_MARGIN, IGNORE_MARGIN, margin + insets.right, margin + insets.bottom)
         }
-        content.setPadding(if (rail == null) insets.left else 0, 0, insets.right, 0)
+        content.setPadding(free.left, 0, free.right, 0)
+        return free
     }
 
     private companion object {

@@ -162,8 +162,10 @@
         <item name="colorPrimary">@color/primaryTextColor</item>
     </style>
 
+    <!-- Without labels it is as high as wide, and the buttons of the rail cannot be lower. -->
     <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">#00000000</item>
+        <item name="android:width">48dp</item>
     </style>
     
     <style name="FontStyle" />

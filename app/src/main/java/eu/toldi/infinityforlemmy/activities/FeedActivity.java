@@ -150,11 +150,17 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
                 Utils.setTitleWithCustomFontToTab(typeface, tab, getString(titles[position]))).attach();
     }
 
-    /** Keeps the views clear of the system's bars and the cutout. */
-    protected void applyInsets(@NonNull Insets insets) {
-        navigation.applyInsets(insets, pages);
-        setMargins(toolbar, insets.left, insets.top, insets.right, IGNORE_MARGIN);
-        tabs.setPadding(insets.left, 0, insets.right, 0);
+    /**
+     * Keeps the views clear of the system's bars and the cutout.
+     *
+     * @return what everything beside the navigation rail has to leave free
+     */
+    @NonNull
+    protected Insets applyInsets(@NonNull Insets insets) {
+        Insets free = navigation.applyInsets(insets, pages);
+        setMargins(toolbar, free.left, free.top, free.right, IGNORE_MARGIN);
+        tabs.setPadding(free.left, 0, free.right, 0);
+        return free;
     }
 
     @Override
