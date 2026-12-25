@@ -197,7 +197,7 @@ class NavigationDrawer(
         if (accountName == null) {
             entry(R.string.anonymous_account_instance, R.drawable.ic_account_circle_24dp, listener::changeInstance)
         } else {
-            entry(R.string.blocks, R.drawable.ic_outline_lock_24dp) { start(BlockedThingListingActivity::class.java) }
+            entry(R.string.blocks, R.drawable.ic_block_24dp) { start(BlockedThingListingActivity::class.java) }
         }
     )
 

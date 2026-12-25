@@ -537,6 +537,16 @@
         <item name="switchStyle">@style/Widget.App.Switch.Dark</item>        
     </style>
 
+    <!-- They share the width. Without tabMaxWidth, those that are wider than Material's limit would shrink to their text. -->
+    <style name="Tabs" parent="Widget.Material3.TabLayout">
+        <item name="tabGravity">fill</item>
+        <item name="tabIndicatorHeight">3dp</item>
+        <item name="tabMaxWidth">0dp</item>
+        <item name="tabMode">fixed</item>
+        <item name="tabRippleColor">?attr/colorControlHighlight</item>
+        <item name="tabUnboundedRipple">false</item>
+    </style>
+
     <style name="AccountSettingsHeader">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
