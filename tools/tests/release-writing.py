@@ -295,6 +295,8 @@ def check_language(phone, fixture):
     write(phone, "text", "Ein Gedanke")
     with phone.landscape():
         phone.element("action_send")
+    phone.element("Deutsch")
+    assert "Français" not in phone.texts(), "A language is offered that the instance does not allow"
     phone.menu("Language: Deutsch")
     phone.element("Cancel", tap=True)
     fixture.asked.clear()

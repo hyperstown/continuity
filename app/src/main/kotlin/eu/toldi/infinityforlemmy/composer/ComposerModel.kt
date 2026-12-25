@@ -71,6 +71,10 @@ open class ComposerModel(application: Application) : AndroidViewModel(applicatio
     /** The languages of the author's instance, or none while they are not known; those that the author reads come first. */
     val languages = MutableLiveData<List<LemmyLanguage>>(emptyList())
 
+    /** The numbers of those that this instance allows. */
+    var allowedLanguages = emptyList<Int>()
+        private set
+
     /** Whether the user waits for them. */
     var isLanguageWanted = false
     private var languagesOf: String? = null
@@ -184,11 +188,13 @@ open class ComposerModel(application: Application) : AndroidViewModel(applicatio
             val own = site.optJSONObject("my_user")?.optJSONArray("discussion_languages") ?: JSONArray()
             // An account that never chose any reads all of them.
             val chosen = (0 until own.length()).map(own::getInt).takeIf { it.size < MANY }.orEmpty()
-            LemmyAccountSettings.languages(site).sortedByDescending { it.id in chosen }
-        }, object : ApiCall.Listener<List<LemmyLanguage>> {
-            override fun onSuccess(result: List<LemmyLanguage>) {
+            LemmyAccountSettings.languages(site).sortedByDescending { it.id in chosen } to
+                LemmyAccountSettings.allowedLanguages(site).map(LemmyLanguage::id)
+        }, object : ApiCall.Listener<Pair<List<LemmyLanguage>, List<Int>>> {
+            override fun onSuccess(result: Pair<List<LemmyLanguage>, List<Int>>) {
                 if (languagesOf == name) {
-                    languages.value = result
+                    allowedLanguages = result.second
+                    languages.value = result.first
                 }
             }
 

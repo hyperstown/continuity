@@ -100,7 +100,8 @@ class ForumFixture(InboxFixture):
         self.refused = {}                              # the changes that fail, such as "post/like", and Lemmy's name for the reason
         self.asked = []
         self.notices = []                              # the replies and mentions in the inboxes, see notify
-        self.languages = {3: [0, 37]}                  # the languages of the communities that do not allow all of them
+        self.site_languages = [0, 32, 37]              # the languages that the instance allows
+        self.languages = {3: [0, 37]}                  # the languages of the communities that do not allow all of these
         self.pages = {"https://www.example.org/page": "An example page"}  # the titles of pages that this instance can read
         self.files = {}                                # what was uploaded: the name with its type, its bytes and the account
         self.longest_side = 8000                       # of a picture that can be uploaded
@@ -301,6 +302,7 @@ class ForumHandler(Handler):
         time.sleep(fx.site_seconds)
         site = {"version": "0.19.21", "admins": [fx.person_view(fx.second)],
                 "all_languages": [{"id": ident, "code": code, "name": name} for ident, (code, name) in LANGUAGES.items()],
+                "discussion_languages": fx.site_languages,
                 "site_view": {"site": {"id": 1, "name": "Forum fixture", "sidebar": "About this instance"},
                               "local_site": {"enable_nsfw": True, "enable_downvotes": True, "community_creation_admin_only": False},
                               "counts": {"users": 4, "posts": 2, "comments": 60, "communities": 4, "users_active_month": 2}}}

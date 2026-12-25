@@ -256,8 +256,11 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
     /** The language of what is changed here, or null for something new. */
     private val presentLanguage get() = intent.getIntExtra(EXTRA_LANGUAGE, NO_LANGUAGE).takeIf { it != NO_LANGUAGE }
 
+    /** The numbers of those that can be chosen. */
+    protected open val allowedLanguages get() = model.allowedLanguages
+
     /** Those that can be chosen, as far as they are known. */
-    protected open fun getLanguages(): List<LemmyLanguage> = model.languages.value.orEmpty()
+    protected fun getLanguages(): List<LemmyLanguage> = model.languages.value.orEmpty().filter { it.id in allowedLanguages }
 
     /** What the language is called that this will have, or null while only the instance could tell. */
     protected fun getLanguageName(): String? {

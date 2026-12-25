@@ -159,6 +159,13 @@ data class LemmyAccountSettings(
                 .map { LemmyLanguage(it.getInt("id"), it.optString("code"), it.optString("name")) }
         }
 
+        /** The languages that the instance allows in its communities. */
+        @JvmStatic
+        fun allowedLanguages(site: JSONObject): List<LemmyLanguage> {
+            val allowed = site.optJSONArray("discussion_languages").ints()
+            return languages(site).filter { allowed.isEmpty() || it.id in allowed }
+        }
+
         private fun JSONArray?.ints(): List<Int> =
             if (this == null) emptyList() else (0 until length()).map { getInt(it) }
     }

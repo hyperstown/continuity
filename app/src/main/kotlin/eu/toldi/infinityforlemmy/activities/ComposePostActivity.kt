@@ -18,7 +18,6 @@ import com.bumptech.glide.Glide
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.Account
-import eu.toldi.infinityforlemmy.account.LemmyLanguage
 import eu.toldi.infinityforlemmy.bottomsheetfragments.CrosspostsBottomSheetFragment
 import eu.toldi.infinityforlemmy.composer.ComposerModel
 import eu.toldi.infinityforlemmy.composer.Drafts
@@ -30,13 +29,13 @@ import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher
 import eu.toldi.infinityforlemmy.subreddit.SubredditData
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData
-import eu.toldi.infinityforlemmy.utils.MagnetLink
 import eu.toldi.infinityforlemmy.utils.LemmyImage
+import eu.toldi.infinityforlemmy.utils.MagnetLink
 import eu.toldi.infinityforlemmy.utils.MediaKind
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
-import org.json.JSONObject
 import javax.inject.Inject
+import org.json.JSONObject
 
 /** Writes a new post, or changes one. */
 class ComposePostActivity : ComposerActivity() {
@@ -201,11 +200,8 @@ class ComposePostActivity : ComposerActivity() {
             showLanguage()
         }
 
-    /** Those that the community allows. */
-    override fun getLanguages(): List<LemmyLanguage> {
-        val allowed = model.community.value?.languages.orEmpty()
-        return super.getLanguages().filter { allowed.isEmpty() || it.id in allowed }
-    }
+    /** Lemmy only looks at what the community allows. Most of them allow everything that their instance does. */
+    override val allowedLanguages get() = model.community.value?.languages.orEmpty().ifEmpty { super.allowedLanguages }
 
     private fun showLanguage() {
         val languages = getLanguages()

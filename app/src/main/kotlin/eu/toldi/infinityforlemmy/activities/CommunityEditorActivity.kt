@@ -476,7 +476,7 @@ class CommunityEditorModel : LemmyFormModel() {
         state.value = State.LOADING
         api.site().enqueue(callback({ state.value = State.ERROR }) { body ->
             val site = JSONObject(body)
-            languages = LemmyAccountSettings.languages(site)
+            languages = LemmyAccountSettings.allowedLanguages(site)
             val user = site.optJSONObject("my_user")?.getJSONObject("local_user_view")
             me = user?.getJSONObject("person")?.getInt("id") ?: 0
             admin = user?.getJSONObject("local_user")?.optBoolean("admin") == true ||

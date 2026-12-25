@@ -5,6 +5,7 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel;
@@ -42,6 +43,15 @@ public class LemmyAccountSettingsTest {
         assertEquals(Arrays.asList(0, 37), settings.getDiscussionLanguages());
         assertTrue(settings.getTotpEnabled());
         assertEquals(3, LemmyAccountSettings.languages(new JSONObject(SITE)).size());
+    }
+
+    @Test
+    public void knowsWhichLanguagesTheInstanceAllows() throws Exception {
+        JSONObject site = new JSONObject(SITE);
+        assertEquals(3, LemmyAccountSettings.allowedLanguages(site).size());
+        site.put("discussion_languages", new JSONArray(Arrays.asList(40, 0)));
+        assertEquals(Arrays.asList(new LemmyLanguage(0, "und", "Undetermined"), new LemmyLanguage(40, "fi", "Suomi")),
+                LemmyAccountSettings.allowedLanguages(site));
     }
 
     @Test
