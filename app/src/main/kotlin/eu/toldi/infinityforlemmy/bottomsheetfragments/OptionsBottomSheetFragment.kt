@@ -34,6 +34,9 @@ abstract class OptionsBottomSheetFragment : LandscapeExpandedRoundedBottomSheetD
         addOptions()
     }
 
+    /** Adds something that is not an option. */
+    protected fun addView(view: View) = list.addView(view)
+
     /** Adds a line that says what the options below it are about. */
     protected fun addHeading(text: String) {
         val row = addRow(text)

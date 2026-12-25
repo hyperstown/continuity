@@ -82,6 +82,9 @@ class CommentMenuBottomSheetFragment : OptionsBottomSheetFragment() {
             }
         }
         addOption(R.drawable.ic_share_24dp, R.string.share) { actions.share(comment) }
+        discussion?.post?.value?.let { post ->
+            addOption(R.drawable.ic_image_24dp, R.string.share_as_image) { ShareImageBottomSheetFragment.show(requireParentFragment(), post, comment) }
+        }
         addOption(R.drawable.ic_link, R.string.copy_link) { actions.copyLink(comment) }
         if (comment.text.isNotEmpty()) {
             addOption(R.drawable.ic_copy_24dp, R.string.copy_text) { actions.copyText(comment) }

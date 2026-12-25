@@ -566,6 +566,12 @@
     <string name="share_gif_link">Share Gif Link</string>
     <string name="share_video_link">Share Video Link</string>
     <string name="share_link">Share Link</string>
+    <string name="share_as_image">Share as Image</string>
+    <string name="share_image_contents">In the image</string>
+    <string name="share_image_text">Text of the post</string>
+    <string name="share_image_names">Usernames</string>
+    <string name="share_image_more">One more comment above</string>
+    <string name="share_image_less">One comment less above</string>
     <string name="share_picture">Share Picture</string>
     <string name="copy_picture">Copy Picture</string>
     <string name="mute">Mute</string>

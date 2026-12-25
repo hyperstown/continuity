@@ -145,7 +145,8 @@ public final class Utils {
 
     /** Shows the round icon of a community or a person, or the default icon if there is none. */
     public static void showIcon(ImageView view, @Nullable String url) {
-        RequestOptions round = RequestOptions.circleCropTransform();
+        // What only the graphics card has in its memory cannot be drawn into a picture to share.
+        RequestOptions round = RequestOptions.circleCropTransform().disallowHardwareConfig();
         RequestBuilder<Drawable> defaultIcon = Glide.with(view).load(R.drawable.subreddit_default_icon).apply(round);
         if (url == null || url.isEmpty()) {
             defaultIcon.into(view);

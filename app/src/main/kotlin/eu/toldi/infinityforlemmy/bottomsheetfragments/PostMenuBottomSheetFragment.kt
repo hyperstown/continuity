@@ -47,6 +47,7 @@ class PostMenuBottomSheetFragment : OptionsBottomSheetFragment() {
                 if (post.isSaved) R.string.action_unsave_post else R.string.action_save_post) { actions.setSaved(post, !post.isSaved) }
         }
         addOption(R.drawable.ic_share_24dp, R.string.action_share) { actions.share(post) }
+        addOption(R.drawable.ic_image_24dp, R.string.share_as_image) { ShareImageBottomSheetFragment.show(requireParentFragment(), post) }
         addOption(R.drawable.ic_hide_read_posts_24dp, if (post.isHidden) R.string.action_unhide_post else R.string.action_hide_post) {
             actions.setHidden(post, !post.isHidden)
         }

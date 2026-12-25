@@ -39,7 +39,18 @@ class PictureActions(private val activity: BaseActivity) {
         (activity.application as Infinity).appComponent.inject(this)
     }
 
-    fun share(media: Media) = copyFile(media) { address, type ->
+    fun share(media: Media) = copyFile(media, ::send)
+
+    /** @param name of the file, without its ending */
+    fun share(picture: Bitmap, name: String) = executor.execute {
+        writeFile("$name.png", "image/png", ::send) { file ->
+            if (!file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }) {
+                throw IOException()
+            }
+        }
+    }
+
+    private fun send(address: Uri, type: String) {
         val intent = Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, address)
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         // This lets the list of apps show the picture.
@@ -85,19 +96,28 @@ class PictureActions(private val activity: BaseActivity) {
             val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeFile(file.path, options)
             val name = DownloadFileName.resolve(media.fileName, "image/jpeg", options.outMimeType)
-            val copy = SharedFiles.create(activity, name.name)
-            val hasWorked = try {
-                file.copyTo(copy, overwrite = true)
-                true
-            } catch (e: IOException) {
-                false
-            }
-            activity.runOnUiThread {
-                if (!hasWorked) {
-                    say(R.string.cannot_save_image)
-                } else if (!activity.isDestroyed) {
-                    use(SharedFiles.addressOf(activity, copy), name.mimeType)
-                }
+            writeFile(name.name, name.mimeType, use) { file.copyTo(it, overwrite = true) }
+        }
+    }
+
+    /**
+     * Has to be called in the background.
+     *
+     * @param use gets the address of the file and its type
+     */
+    private fun writeFile(name: String, type: String, use: (Uri, String) -> Unit, write: (File) -> Unit) {
+        val file = SharedFiles.create(activity, name)
+        val hasWorked = try {
+            write(file)
+            true
+        } catch (e: IOException) {
+            false
+        }
+        activity.runOnUiThread {
+            if (!hasWorked) {
+                say(R.string.cannot_save_image)
+            } else if (!activity.isDestroyed) {
+                use(SharedFiles.addressOf(activity, file), type)
             }
         }
     }
