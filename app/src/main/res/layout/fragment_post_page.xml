@@ -19,7 +19,7 @@
             android:orientation="horizontal">
 
             <!-- Below the last row, there is room for the button that leads to the next comment. -->
-            <eu.toldi.infinityforlemmy.customviews.CustomToroContainer
+            <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/post_list"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"

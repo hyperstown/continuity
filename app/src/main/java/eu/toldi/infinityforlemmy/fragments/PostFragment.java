@@ -53,7 +53,6 @@ import eu.toldi.infinityforlemmy.bottomsheetfragments.PostLayoutBottomSheetFragm
 import eu.toldi.infinityforlemmy.bottomsheetfragments.PostMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.SortTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.customviews.CustomToroContainer;
 import eu.toldi.infinityforlemmy.customviews.LazyMode;
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed;
 import eu.toldi.infinityforlemmy.customviews.SwipeActions;
@@ -67,6 +66,7 @@ import eu.toldi.infinityforlemmy.events.PostChangedEvent;
 import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
 import eu.toldi.infinityforlemmy.navigation.NavigationSettings;
 import eu.toldi.infinityforlemmy.media.MediaLookup;
+import eu.toldi.infinityforlemmy.media.VideoPlayers;
 import eu.toldi.infinityforlemmy.post.FeedLoaders;
 import eu.toldi.infinityforlemmy.post.FilteredOut;
 import eu.toldi.infinityforlemmy.post.Post;
@@ -74,14 +74,12 @@ import eu.toldi.infinityforlemmy.post.PostActions;
 import eu.toldi.infinityforlemmy.post.PostFeed;
 import eu.toldi.infinityforlemmy.post.PostSettings;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
+import eu.toldi.infinityforlemmy.post.row.Autoplay;
 import eu.toldi.infinityforlemmy.post.row.PostListAdapter;
 import eu.toldi.infinityforlemmy.post.row.PostRow;
 import eu.toldi.infinityforlemmy.post.row.PostRows;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
-import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo;
-import eu.toldi.infinityforlemmy.videoautoplay.media.VolumeInfo;
 import kotlin.Unit;
 
 /** The posts of a feed. */
@@ -123,7 +121,7 @@ public class PostFragment extends Fragment
     @Inject
     CustomThemeWrapper theme;
     @Inject
-    ExoCreator exoCreator;
+    VideoPlayers players;
 
     private BaseActivity activity;
     @Nullable
@@ -139,7 +137,7 @@ public class PostFragment extends Fragment
     // There as long as there is a view.
     @Nullable
     private FragmentPostBinding binding;
-    private CustomToroContainer list;
+    private RecyclerView list;
     private PostRows rows;
     private PostListAdapter adapter;
     /** The posts and the row below them that shows whether more are loading. */
@@ -210,7 +208,7 @@ public class PostFragment extends Fragment
         }
 
         listSettings = readListSettings();
-        rows = new PostRows(activity, Glide.with(this), actions, exoCreator, videos,
+        rows = new PostRows(activity, Glide.with(this), actions, new Autoplay(list, getViewLifecycleOwner(), players), videos,
                 feed.kind == PostFeed.Kind.COMMUNITY ? PostRows.Place.COMMUNITY : PostRows.Place.FEED,
                 !(activity instanceof FilteredPostsActivity), listSettings, new RowListener());
         adapter = new PostListAdapter(rows);
@@ -234,10 +232,6 @@ public class PostFragment extends Fragment
             positionToRestore = savedInstanceState.getInt(POSITION_STATE, RecyclerView.NO_POSITION);
         }
         list.setAdapter(listAdapter);
-        list.setCacheManager(adapter);
-        list.setPlayerInitializer(order ->
-                new PlaybackInfo(PlaybackInfo.INDEX_UNSET, PlaybackInfo.TIME_UNSET, new VolumeInfo(true, 0f)));
-        list.addOnWindowFocusChangedListener(rows::setCanPlayVideos);
         swipeActions = new SwipeActions(list, settings, theme, true, new SwipeActions.Target() {
             @Override
             public boolean canSwipe(RecyclerView.ViewHolder holder) {
@@ -309,7 +303,6 @@ public class PostFragment extends Fragment
     public void onResume() {
         super.onResume();
         rows.onResume();
-        list.onWindowVisibilityChanged(View.VISIBLE);
         lazyMode.resume();
     }
 
@@ -317,7 +310,6 @@ public class PostFragment extends Fragment
     public void onPause() {
         super.onPause();
         lazyMode.pause();
-        list.onWindowVisibilityChanged(View.GONE);
     }
 
     @Override

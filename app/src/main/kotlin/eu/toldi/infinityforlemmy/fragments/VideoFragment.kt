@@ -78,6 +78,14 @@ class VideoFragment : MediaPageFragment() {
         startOrStop()
     }
 
+    override fun onPause() {
+        super.onPause()
+        if (requireActivity().isFinishing) {
+            // The list below plays it as soon as it is in front, which is before this screen stops.
+            video.stop()
+        }
+    }
+
     override fun onStop() {
         super.onStop()
         isStarted = false

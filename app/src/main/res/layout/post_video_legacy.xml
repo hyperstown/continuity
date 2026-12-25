@@ -17,11 +17,25 @@
             app:controller_layout_id="@layout/exo_autoplay_playback_control_view_legacy"
             app:show_timeout="1500" />
 
+        <!-- The background covers what the player showed before. -->
         <ImageView
             android:id="@+id/post_video_thumbnail"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="@string/video" />
+            android:background="#000000"
+            android:contentDescription="@string/video"
+            android:scaleType="fitCenter" />
+
+        <!-- Only there while the player's controls, which have one, too, are not. -->
+        <ImageView
+            android:id="@+id/post_video_sound"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="8dp"
+            android:background="@drawable/exo_player_control_button_circular_background"
+            android:padding="8dp"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/post_video_failure"

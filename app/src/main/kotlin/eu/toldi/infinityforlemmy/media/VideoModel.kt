@@ -7,15 +7,10 @@ import androidx.core.os.bundleOf
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
-import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.ExoPlayer
-import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.PlaybackException
 import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.Tracks
-import com.google.android.exoplayer2.audio.AudioAttributes
-import com.google.android.exoplayer2.source.ProgressiveMediaSource
-import com.google.android.exoplayer2.upstream.DataSource
 import com.google.android.exoplayer2.video.VideoSize
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -30,7 +25,6 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
         const val SPEED = "speed"
         const val IS_MUTED = "is_muted"
         const val IS_PAUSED = "is_paused"
-        val MOVIE: AudioAttributes = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build()
     }
 
     @Inject
@@ -38,10 +32,9 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
     lateinit var settings: SharedPreferences
 
     @Inject
-    @field:Named("video")
-    lateinit var source: DataSource.Factory
+    lateinit var players: VideoPlayers
 
-    val player: ExoPlayer = ExoPlayer.Builder(application).setHandleAudioBecomingNoisy(true).build()
+    val player: ExoPlayer
     /** The width divided by the height, as soon as that is known. */
     val shape = MutableLiveData<Float>()
     val isPlaying = MutableLiveData(false)
@@ -64,9 +57,9 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
 
     init {
         (application as Infinity).appComponent.inject(this)
+        player = players.create()
         player.addListener(this)
         player.playWhenReady = place?.getBoolean(IS_PAUSED) != true
-        player.repeatMode = if (settings.getBoolean(SharedPreferencesUtils.LOOP_VIDEO, true)) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
         speed = place?.getInt(SPEED) ?: settings.getString(SharedPreferencesUtils.DEFAULT_PLAYBACK_SPEED, "100")!!.toInt()
         state.setSavedStateProvider(PLACE) {
             bundleOf(POSITION to player.currentPosition, SPEED to speed, IS_MUTED to !wantsSound, IS_PAUSED to !player.playWhenReady)
@@ -89,9 +82,9 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
             val isMuted = place?.getBoolean(IS_MUTED) ?: (settings.getBoolean(SharedPreferencesUtils.MUTE_VIDEO, false)
                     || isNsfw && settings.getBoolean(SharedPreferencesUtils.MUTE_NSFW_VIDEO, false))
             wantsSound = !isMuted
-            player.volume = if (isMuted) 0f else 1f
+            players.setMuted(player, isMuted)
         }
-        player.setMediaSource(ProgressiveMediaSource.Factory(source).createMediaSource(MediaItem.fromUri(address)), start)
+        players.open(player, address, start)
         if (hasFailed.value == true) {
             start()
         }
@@ -107,7 +100,13 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
     }
 
     /** Also gives back what the device needs to play a video, of which it has not much. */
-    fun stop() = player.stop()
+    fun stop() {
+        if (player.playbackState != Player.STATE_IDLE) {
+            // If the post is in a list, it goes on from here.
+            address?.let { VideoMemory.places.put(it, if (player.playbackState == Player.STATE_ENDED) 0 else player.currentPosition) }
+            player.stop()
+        }
+    }
 
     fun toggleSound() {
         wantsSound = !wantsSound
@@ -115,11 +114,8 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
     }
 
     private fun updateSound() {
-        val hasSound = player.currentTracks.containsType(C.TRACK_TYPE_AUDIO)
+        val hasSound = players.setMuted(player, !wantsSound)
         isMuted.value = if (hasSound) !wantsSound else null
-        player.volume = if (wantsSound) 1f else 0f
-        // Music of other apps goes on as long as nothing can be heard here.
-        player.setAudioAttributes(MOVIE, hasSound && wantsSound)
     }
 
     override fun onTracksChanged(tracks: Tracks) {

@@ -964,8 +964,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="denied_notification_permission">L’autorisation de notification n’a pas été accordée</string>
     <string name="handle_link">Gestion du lien</string>
     <string name="invalid_link">Lien non valide</string>
-    <string name="error_unsupported_video">Le média comprend des pistes vidéo, mais aucune n’est lisible par cet appareil</string>
-    <string name="error_unsupported_audio">Le média comprend des pistes audio, mais aucune n’est lisible par cet appareil</string>
     <string name="exo_controls_volume_up_description">Volume +</string>
     <string name="exo_controls_volume_off_description">Volume −</string>
     <string name="invalid_regex">Motif d’expression rationnelle non valide</string>

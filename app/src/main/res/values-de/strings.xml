@@ -892,7 +892,6 @@
     <string name="block_user">Nutzer blockieren</string>
     <string name="extra_small">Extra klein</string>
     <string name="invalid_link">Ungültiger Link</string>
-    <string name="error_unsupported_video">Media enthält Videospuren, aber keine davon sind mit diesem Gerät abspielbar</string>
     <string name="exo_controls_volume_up_description">Lauter</string>
     <string name="exo_controls_volume_off_description">Lautlos</string>
     <string name="url_cannot_be_null_or_empty">Die URL darf nicht leer oder ungültig sein</string>
@@ -932,7 +931,6 @@
     <string name="block_user_success">Blockiert</string>
     <string name="block_user_failed">Nutzer konnte nicht blockiert werden</string>
     <string name="edited_time">Bearbeitet am %s</string>
-    <string name="error_unsupported_audio">Media enthält Audiospuren, aber keine davon sind mit diesem Gerät abspielbar</string>
     <string name="settings_comment_divider_type">Kommentartrennungstyp</string>
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="theme_name_carbonfox">Carbonfox</string>

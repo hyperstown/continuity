@@ -928,5 +928,4 @@
     <string name="post_filter_usage_embedded_multireddit_all">Todas as Multicomunidades</string>
     <string name="comment_filter_name_hint">Nome do Filtro de Comentário</string>
     <string name="comment_filter_requires_a_name">Qual o nome deste filtro de comentários?</string>
-    <string name="error_unsupported_audio">Mídia possui trilhas de áudio, mas nenhuma é tocável neste dispositivo</string>
 </resources>

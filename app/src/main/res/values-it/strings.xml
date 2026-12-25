@@ -859,8 +859,6 @@
     <string name="block_user_failed">"Blocco utente fallito"</string>
     <string name="denied_notification_permission">"Autorizzazione all'invio di notifiche non concessa"</string>
     <string name="edited_time">"Modificato il %s"</string>
-    <string name="error_unsupported_audio">"Il file multimediale include tracce audio, ma nessuna è riproducibile da questo dispositivo"</string>
-    <string name="error_unsupported_video">"Il file multimediale include tracce video, ma nessuna è riproducibile da questo dispositivo"</string>
     <string name="exo_controls_volume_off_description">"Volume disattivato"</string>
     <string name="exo_controls_volume_up_description">"Aumenta volume"</string>
     <string name="extra_small">"Molto piccolo"</string>

@@ -20,15 +20,14 @@ import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.PostSettings
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.TimeWriter
-import eu.toldi.infinityforlemmy.utils.Utils
-import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator
 
 /** Makes the rows for posts and has what they share. */
 class PostRows(
     internal val activity: BaseActivity,
     internal val glide: RequestManager,
     internal val actions: PostActions,
-    internal val exoCreator: ExoCreator,
+    /** Null if videos do not play here. */
+    private val autoplay: Autoplay?,
     internal val videos: MediaLookup,
     internal val place: Place,
     /** Whether a tap on a label asks for only such posts. */
@@ -67,9 +66,6 @@ class PostRows(
             field = value
             downsampling = FitWithin(value.maxResolution)
         }
-
-    /** Whether videos may play now. */
-    var canPlayVideos = true
 
     internal val look = PostLook(activity)
     internal val galleryPages = RecyclerView.RecycledViewPool()
@@ -134,7 +130,7 @@ class PostRows(
         // The text shows it.
         layout == LAYOUT_SCREEN && post.isMediaInText -> Media.NONE
         post.postType == Post.GALLERY_TYPE && !hidesPreview(post) -> Media.GALLERY
-        post.postType == Post.VIDEO_TYPE && layout != LAYOUT_GALLERY && plays(post) -> Media.VIDEO
+        post.postType == Post.VIDEO_TYPE && layout != LAYOUT_GALLERY && autoplay != null && plays(post) -> Media.VIDEO
         else -> Media.PICTURE
     }
 
@@ -179,7 +175,7 @@ class PostRows(
             }
             Media.VIDEO -> {
                 inflater.inflate(if (settings.legacyVideoControls) R.layout.post_video_legacy else R.layout.post_video, frame)
-                PostVideoRow(this, view, layout, PostVideo(this, frame))
+                PostVideoRow(this, view, layout, PostVideo(this, autoplay!!, frame))
             }
         }
     }

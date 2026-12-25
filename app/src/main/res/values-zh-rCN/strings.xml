@@ -928,8 +928,6 @@
     <string name="no_more_posts">没有更多帖子了</string>
     <string name="not_a_valid_number">不是有效数字</string>
     <string name="handle_link">处理链接</string>
-    <string name="error_unsupported_video">媒体包含视频轨道，但该设备无法播放任何视频轨道</string>
-    <string name="error_unsupported_audio">媒体包含音轨，但该设备无法播放任何音轨</string>
     <string name="settings_hide_user_instance">隐藏用户实例</string>
     <string name="admins">管理员</string>
     <string name="moderators">版主</string>

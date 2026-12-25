@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check videos that play in the feed and on a post's page: their box has the shape of the video, a tap opens the video in full screen and
-plays it there, and a video with sound has a sound button. A video that cannot be loaded says so and can be tried again. If the user has set
-up a proxy, no video is loaded past it. Uses sample videos from the Android emulator package."""
+plays it there, and back in the feed it goes on from where it was. Only one video plays at a time. A video with sound has a sound button, and
+only one that can be heard interrupts other apps. A video that cannot be loaded says so and can be tried again. If the user has set up a
+proxy, no video is loaded past it. Uses sample videos from the Android emulator package."""
 
 import os
 import re
@@ -152,10 +153,98 @@ def check_layouts(phone, fixture, screen):
             box = find(phone, "post_video_frame", accept=lambda view: check_box(phone, view, name, screen))
             print(f"{layout}: the {name} video's box is {box.width}x{box.height}", flush=True)
             if name == "square":
-                find(phone, "corner_mute_button_autoplay_video", timeout=5)
+                find(phone, "post_video_sound", timeout=5)
                 print(f"{layout}: a video with sound has a sound button", flush=True)
         open_full_screen(phone)
         print(f"{layout}: a tap plays the video in full screen, {pause_full_screen(phone)}", flush=True)
+
+
+def await_video(fixture, name, timeout):
+    """Waits until a video is asked for, which is when it starts for the first time. Returns how many seconds that took."""
+    start = time.monotonic()
+    while not any(path.startswith(f"/media/{name}.mp4") for path in fixture.asked):
+        if time.monotonic() > start + timeout:
+            raise AssertionError(f"The {name} video does not play, only {fixture.asked}")
+        time.sleep(0.2)
+    return time.monotonic() - start
+
+
+def check_turns(phone, fixture, screen):
+    """One after the other: the first that can be seen well enough, the next one after its end, and another one after scrolling."""
+    width = int(re.findall(r"(\d+)x\d+", phone.adb("shell", "wm", "size"))[-1])
+    height = width * 5 // 2
+    # Not videos that the app has kept, so that each is asked for as soon as it plays.
+    fixture.mark = f"?{time.time()}"
+    try:
+        # High enough for two of them.
+        phone.adb("shell", "wm", "size", f"{width}x{height}")
+        fixture.asked.clear()
+        show_feed(phone, fixture, "landscape", default_post_layout=LAYOUTS["card"], loop_video=False)
+        await_video(fixture, "landscape", timeout=20)
+        seconds = await_video(fixture, "square", timeout=25)
+        if seconds < 5:
+            raise AssertionError(f"The second video starts after {seconds:.1f} seconds, while the first one still plays")
+        print(f"The second video starts after the first one, {seconds:.1f} seconds later", flush=True)
+        for _ in range(5):
+            phone.adb("shell", "input", "swipe", *map(str, (width // 2, height * 3 // 4, width // 2, height // 4, 400)))
+            time.sleep(1)
+            if any(path.startswith("/media/portrait.mp4") for path in fixture.asked):
+                break
+        await_video(fixture, "portrait", timeout=5)
+        print("Another one plays after scrolling", flush=True)
+    finally:
+        phone.adb("shell", "wm", "size", "reset")
+        phone.set_preferences(loop_video=True)
+
+
+def is_heard(phone):
+    """Whether the app has asked other apps to be quiet."""
+    dump = phone.adb("shell", "dumpsys", "audio")
+    stack = dump[dump.index("Audio Focus stack entries"):]
+    return phone.app in stack[:stack.index("\n\n")]
+
+
+def check_sound(phone, fixture, screen):
+    show_feed(phone, fixture, "square", default_post_layout=LAYOUTS["card"], mute_autoplaying_videos=True)
+    button = find(phone, "post_video_sound")
+    if is_heard(phone):
+        raise AssertionError("A muted video interrupts other apps")
+    tap(phone, button)
+    deadline = time.monotonic() + 5
+    while not is_heard(phone):
+        if time.monotonic() > deadline:
+            raise AssertionError("A video with sound does not interrupt other apps")
+        time.sleep(0.2)
+    print("Only a video that can be heard interrupts other apps", flush=True)
+
+
+def pause_at_once(phone):
+    """Pauses the video in full screen, whose controls are there at first. Returns how many seconds of it have been played."""
+    tap(phone, find(phone, "exo_pause"))
+    find(phone, "exo_play", timeout=5)
+    minutes, seconds = phone.element("exo_position").get("text").split(":")
+    return int(minutes) * 60 + int(seconds)
+
+
+def check_place(phone, fixture, screen):
+    """The video goes on from the same place in full screen, and back in the feed as well."""
+    show_feed(phone, fixture, "landscape", default_post_layout=LAYOUTS["card"])
+    find(phone, "post_video_frame", accept=lambda view: check_box(phone, view, "landscape", screen))
+    time.sleep(5)
+    open_full_screen(phone)
+    before = pause_at_once(phone)
+    if before < 3:
+        raise AssertionError(f"After about 5 seconds in the feed, the video starts at {before} seconds in full screen")
+    bar = find(phone, "exo_progress")
+    phone.adb("shell", "input", "tap", str(bar.bounds[0] + bar.width // 10), str(bar.center[1]))
+    time.sleep(1)
+    phone.adb("shell", "input", "keyevent", "BACK")
+    phone.await_activity("MainActivity")
+    open_full_screen(phone)
+    after = pause_at_once(phone)
+    if after >= before:
+        raise AssertionError(f"The feed goes on from its own place: {before} seconds, then {after}")
+    print(f"The video goes on from {before} seconds in full screen and after moving it to the start from {after} seconds", flush=True)
 
 
 def open_post(phone, ident):
@@ -219,7 +308,7 @@ def main():
             fixture.mark, fixture.asked = "", []
             phone.sign_in("tester", fixture.origin)
             phone.set_preferences(video_autoplay="2", mute_autoplaying_videos=True)
-            run_steps(args, (phone, fixture, screen), check_layouts, check_post, check_failure, check_proxy)
+            run_steps(args, (phone, fixture, screen), check_layouts, check_turns, check_sound, check_place, check_post, check_failure, check_proxy)
 
 
 if __name__ == "__main__":

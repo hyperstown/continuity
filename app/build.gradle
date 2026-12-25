@@ -167,10 +167,7 @@ dependencies {
 /** ExoPlayer **/
     def exoplayerVersion = "2.18.2"
     implementation "com.google.android.exoplayer:exoplayer-core:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-dash:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-hls:$exoplayerVersion"
     implementation "com.google.android.exoplayer:exoplayer-ui:$exoplayerVersion"
-    implementation "com.google.android.exoplayer:exoplayer-smoothstreaming:$exoplayerVersion"
     // Lets videos follow the proxy setting
     implementation "com.google.android.exoplayer:extension-okhttp:$exoplayerVersion"
 

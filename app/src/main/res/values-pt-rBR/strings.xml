@@ -893,8 +893,6 @@
     <string name="invalid_username_or_password">Nome de usuário ou senha inválidos</string>
     <string name="settings_backup_settings_summary">A senha do arquivo de backup é “123321”.</string>
     <string name="settings_comment_divider_type">Tipo de divisor de comentários</string>
-    <string name="error_unsupported_video">A mídia inclui faixas de vídeo, mas nenhuma pode ser reproduzida neste dispositivo</string>
-    <string name="error_unsupported_audio">A mídia inclui faixas de áudio, mas nenhuma pode ser reproduzida neste dispositivo</string>
     <string name="password_cannot_be_empty">O campo de senha não pode ficar vazio.</string>
     <string name="username_cannot_be_empty">O campo nome de usuário não pode ficar vazio.</string>
     <string name="settings_show_display_name_instead_of_user_name">Mostrar nomes de usuários e comunidades</string>

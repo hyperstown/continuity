@@ -5,10 +5,9 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import eu.toldi.infinityforlemmy.post.Post
-import eu.toldi.infinityforlemmy.videoautoplay.CacheManager
 
-/** The posts of a list. The list remembers how far their videos played, too. */
-class PostListAdapter(private val rows: PostRows) : PagingDataAdapter<Post, PostRow>(COMPARISON), CacheManager {
+/** The posts of a list. */
+class PostListAdapter(private val rows: PostRows) : PagingDataAdapter<Post, PostRow>(COMPARISON) {
     private var list: RecyclerView? = null
 
     override fun getItemViewType(position: Int) = rows.getType(peek(position))
@@ -53,12 +52,6 @@ class PostListAdapter(private val rows: PostRows) : PagingDataAdapter<Post, Post
             notifyItemChanged(position, PostRow.CHANGE)
         }
     }
-
-    // For the videos
-
-    override fun getKeyForOrder(order: Int): Any? = if (order in 0 until itemCount) peek(order)?.id else null
-
-    override fun getOrderForKey(key: Any): Int? = (key as? Int)?.let(::find)?.takeIf { it != RecyclerView.NO_POSITION }
 
     private companion object {
         val COMPARISON = object : DiffUtil.ItemCallback<Post>() {

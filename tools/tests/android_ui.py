@@ -468,8 +468,8 @@ class Emulator:
         self.await_activity("LoginActivity", active=False)
 
     def set_preferences(self, file=None, **values):
-        """Writes switches (bool) and choices (str) into the app's default preferences or those with the given name, or
-        removes them (None). This stops the app."""
+        """Writes switches (bool), numbers (int) and choices (str) into the app's default preferences or those with the given
+        name, or removes them (None). This stops the app."""
         self.adb("shell", "am", "force-stop", self.app)
         folder = f"/data/data/{self.app}/shared_prefs"
         path = f"{folder}/{file or self.app + '_preferences'}.xml"
@@ -483,10 +483,11 @@ class Emulator:
             # Never replace preferences that could not be read: that would also drop the instance and the settings.
             raise AssertionError(f"Could not read {path}: {text[:200]!r}")
         for key, value in values.items():
-            text = re.sub(rf'\s*<(boolean|string) name="{key}"(?: value="\w+" />|>[^<]*</string>)', "", text)
+            text = re.sub(rf'\s*<(boolean|int|string) name="{key}"(?: value="\w+" />|>[^<]*</string>)', "", text)
             if value is None:
                 continue
-            entry = (f'<boolean name="{key}" value="{str(value).lower()}" />' if isinstance(value, bool)
+            kind = "boolean" if isinstance(value, bool) else "int"
+            entry = (f'<{kind} name="{key}" value="{str(value).lower()}" />' if isinstance(value, int)
                      else f'<string name="{key}">{value}</string>')
             text = text.replace("</map>", f"    {entry}\n</map>")
         with tempfile.NamedTemporaryFile("w") as changed:

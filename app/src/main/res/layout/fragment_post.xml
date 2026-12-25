@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <eu.toldi.infinityforlemmy.customviews.CustomToroContainer
+        <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recycler_view_post_fragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent"

@@ -3,6 +3,5 @@
     <item name="slidable_panel" type="id" />
     <item name="slidable_content" type="id" />
     <item type="id" name="block_conversation_peer" />
-    <item name="corner_mute_button_autoplay_video" type="id" />
     <item name="image_load_error" type="id" />
 </resources>

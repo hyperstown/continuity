@@ -49,19 +49,17 @@ import eu.toldi.infinityforlemmy.events.BlockChangedEvent
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent
 import eu.toldi.infinityforlemmy.filter.PostFilter
 import eu.toldi.infinityforlemmy.media.MediaLookup
+import eu.toldi.infinityforlemmy.media.VideoPlayers
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.PostFeed
 import eu.toldi.infinityforlemmy.post.PostPageModel
 import eu.toldi.infinityforlemmy.post.PostSettings
+import eu.toldi.infinityforlemmy.post.row.Autoplay
 import eu.toldi.infinityforlemmy.post.row.PostRows
 import eu.toldi.infinityforlemmy.post.row.PostScreenAdapter
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
-import eu.toldi.infinityforlemmy.videoautoplay.CacheManager
-import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator
-import eu.toldi.infinityforlemmy.videoautoplay.media.PlaybackInfo
-import eu.toldi.infinityforlemmy.videoautoplay.media.VolumeInfo
 import javax.inject.Inject
 import javax.inject.Named
 import org.greenrobot.eventbus.EventBus
@@ -100,7 +98,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     lateinit var currentAccount: SharedPreferences
 
     @Inject
-    lateinit var exoCreator: ExoCreator
+    lateinit var players: VideoPlayers
 
     @Inject
     lateinit var videos: MediaLookup
@@ -119,6 +117,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     private lateinit var layout: LinearLayoutManager
     private var isSideBySide = false
     private lateinit var swipeActions: SwipeActions
+    private lateinit var autoplay: Autoplay
 
     /** What the lists show. Null until the post is there. */
     private var content: Content? = null
@@ -127,7 +126,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     private var isGoingToThread = false
 
     private inner class Content(post: Post) {
-        val posts = PostRows(screen, Glide.with(this@PostPageFragment), postActions, exoCreator, videos, PostRows.Place.SCREEN, true,
+        val posts = PostRows(screen, Glide.with(this@PostPageFragment), postActions, autoplay, videos, PostRows.Place.SCREEN, true,
             readPostSettings(), PostListener())
         val comments = CommentRows(screen, Glide.with(this@PostPageFragment), commentActions, CommentRows.Place.DISCUSSION,
             readCommentSettings(), model.switched, CommentListener())
@@ -163,9 +162,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
 
         views.refresh.setOnRefreshListener(model::refresh)
         views.failure.setOnClickListener { model.refresh() }
-        views.postList.setCacheManager(CacheManager.DEFAULT)
-        views.postList.setPlayerInitializer { PlaybackInfo(PlaybackInfo.INDEX_UNSET, PlaybackInfo.TIME_UNSET, VolumeInfo(true, 0f)) }
-        views.postList.addOnWindowFocusChangedListener { hasFocus -> content?.posts?.canPlayVideos = hasFocus }
+        autoplay = Autoplay(views.postList, viewLifecycleOwner, players)
         swipeActions = SwipeActions(list, settings, screen.customThemeWrapper, false, object : SwipeActions.Target {
             override fun canSwipe(holder: RecyclerView.ViewHolder) = holder is CommentRow
 
@@ -214,19 +211,12 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     override fun onResume() {
         super.onResume()
         content?.posts?.onResume()
-        views.postList.onWindowVisibilityChanged(View.VISIBLE)
         model.recordVisit(postActions)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        views.postList.onWindowVisibilityChanged(View.GONE)
     }
 
     override fun onDestroyView() {
         model.place = getPlace()
         EventBus.getDefault().unregister(this)
-        views.postList.addOnWindowFocusChangedListener(null)
         warning?.dismiss()
         warning = null
         super.onDestroyView()

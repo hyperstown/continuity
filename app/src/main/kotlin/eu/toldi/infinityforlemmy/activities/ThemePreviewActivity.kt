@@ -38,7 +38,6 @@ import eu.toldi.infinityforlemmy.post.row.PostRow
 import eu.toldi.infinityforlemmy.post.row.PostRows
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
-import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -48,7 +47,6 @@ class ThemePreviewActivity : BaseActivity() {
     @Inject @field:Named("current_account") lateinit var currentAccount: SharedPreferences
     @Inject @field:Named("nsfw_and_spoiler") lateinit var nsfwSettings: SharedPreferences
     @Inject @field:Named("post_history") lateinit var history: SharedPreferences
-    @Inject lateinit var exoCreator: ExoCreator
     @Inject lateinit var videos: MediaLookup
 
     private lateinit var binding: ActivityThemePreviewBinding
@@ -108,10 +106,10 @@ class ThemePreviewActivity : BaseActivity() {
 
     private fun createPosts(samples: ThemeSamples): RecyclerView.Adapter<*> {
         val postSettings = PostSettings.forViewer(this, account, settings, nsfwSettings, history, currentAccount)
-            .copy(linkLayout = -1, columns = 1, hideText = false, hideType = false, hideRatio = false, autoplay = false)
+            .copy(linkLayout = -1, columns = 1, hideText = false, hideType = false, hideRatio = false)
         val layouts = listOf(SharedPreferencesUtils.POST_LAYOUT_CARD, SharedPreferencesUtils.POST_LAYOUT_CARD_3)
         return ConcatAdapter(listOf(Header()) + layouts.map { layout ->
-            Posts(PostRows(this, Glide.with(this), PostActions(this) { binding.root }, exoCreator, videos, PostRows.Place.COMMUNITY,
+            Posts(PostRows(this, Glide.with(this), PostActions(this) { binding.root }, null, videos, PostRows.Place.COMMUNITY,
                 false, postSettings.copy(layout = layout), Nobody), samples.posts)
         })
     }

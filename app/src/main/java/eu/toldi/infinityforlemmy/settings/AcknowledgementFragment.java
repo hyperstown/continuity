@@ -110,9 +110,6 @@ public class AcknowledgementFragment extends Fragment {
         acknowledgements.add(new Acknowledgement("Lottie",
                 "Shows animations that were made with Adobe After Effects",
                 Uri.parse("https://github.com/airbnb/lottie-android")));
-        acknowledgements.add(new Acknowledgement("Toro",
-                "Plays the videos in a list while it is scrolled",
-                Uri.parse("https://github.com/eneim/toro")));
         acknowledgements.add(new Acknowledgement("Zip4j",
                 "A Java library for zip files, also for encrypted ones",
                 Uri.parse("https://github.com/srikanth-lingala/zip4j")));

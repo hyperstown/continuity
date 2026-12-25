@@ -802,8 +802,6 @@
     <string name="extra_small">"Πολύ Μικρό"</string>
     <string name="handle_link">Χειρισμός Συνδέσμου</string>
     <string name="invalid_link">"Μη έγκυρος σύνδεσμος"</string>
-    <string name="error_unsupported_video">Τα πολυμέσα περιλαμβάνουν κομμάτια βίντεο, αλλά κανένα δεν είναι δυνατό να αναπαραχθεί σ\'αυτή τη συσκευή</string>
-    <string name="error_unsupported_audio">Τα πολυμέσα περιλαμβάνουν κομμάτια ήχου, αλλά κανένα δεν είναι δυνατό να αναπαραχθεί σ\'αυτή τη συσκευή</string>
     <string name="exo_controls_volume_up_description">"Αύξηση Έντασης"</string>
     <string name="exo_controls_volume_off_description">"Χωρίς Ένταση"</string>
     <string name="action_block_user">"Αποκλεισμός Χρήστη"</string>

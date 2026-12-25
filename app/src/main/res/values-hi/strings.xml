@@ -683,8 +683,6 @@ Behavior -->
     <string name="app_lock_timeout_6_hours">6 घंटे</string>
     <string name="app_lock_timeout_12_hours">12 घंटे</string>
     <string name="app_lock_timeout_24_hours">24 घंटे</string>
-    <string name="error_unsupported_video">मीडिया में वीडियो ट्रैक शामिल हैं, लेकिन कोई भी इस डिवाइस द्वारा चलाने योग्य नहीं है</string>
-    <string name="error_unsupported_audio">मीडिया में ऑडियो ट्रैक शामिल हैं, लेकिन कोई भी इस डिवाइस द्वारा चलाने योग्य नहीं है</string>
     <string name="apply_to">"लागू करें"</string>
     <string name="duplicate_post_filter_dialog_title">"'%1$s' पहले से ही है"</string>
     <string name="exclude_users_hint">"उपयोगकर्ताओं को शामिल न करें (e.g. Hostilenemy,random)"</string>

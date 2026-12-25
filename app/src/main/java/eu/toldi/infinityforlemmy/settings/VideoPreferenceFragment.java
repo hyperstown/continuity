@@ -7,8 +7,8 @@ import androidx.preference.SeekBarPreference;
 
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
+import eu.toldi.infinityforlemmy.media.VideoMemory;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
-import eu.toldi.infinityforlemmy.videoautoplay.VideoMuteState;
 
 public class VideoPreferenceFragment extends CustomFontPreferenceFragmentCompat {
 
@@ -18,7 +18,7 @@ public class VideoPreferenceFragment extends CustomFontPreferenceFragmentCompat 
 
         findPreference(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED).setOnPreferenceChangeListener((preference, remember) -> {
             if (!(Boolean) remember) {
-                VideoMuteState.clear();
+                VideoMemory.setMuted(null);
             }
             return true;
         });

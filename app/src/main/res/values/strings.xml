@@ -960,8 +960,6 @@
     <string name="not_a_valid_number">Not a valid number</string>
     <string name="handle_link">Handle Link</string>
     <string name="invalid_link">Invalid link</string>
-    <string name="error_unsupported_video">Media includes video tracks, but none are playable by this device</string>
-    <string name="error_unsupported_audio">Media includes audio tracks, but none are playable by this device</string>
     <string name="exo_controls_volume_up_description">Volume Up</string>
     <string name="exo_controls_volume_off_description">Volume Off</string>
     <string name="invalid_regex">Invalid regex pattern</string>

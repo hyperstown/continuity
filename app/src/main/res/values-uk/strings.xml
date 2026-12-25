@@ -845,7 +845,6 @@
     <string name="password_cannot_be_empty">Пароль не може бути порожнім.</string>
     <string name="settings_comment_divider_type">Роздільник коментарів</string>
     <string name="url_cannot_be_null_or_empty">URL не може бути порожнім</string>
-    <string name="error_unsupported_video">Медіа містить відеодоріжку, проте її неможливо відтворити на цьому пристрої</string>
     <string name="unblock_community">Розблокувати спільноту</string>
     <string name="block_community_failed">Не вдалося заблокувати спільноту</string>
     <string name="block_community_success">Спільноту заблоковано!</string>
@@ -868,7 +867,6 @@
     <string name="block_user_failed">Не вдалося заблокувати користувача</string>
     <string name="edited_time">Змінено о %s</string>
     <string name="extra_small">Дуже малий</string>
-    <string name="error_unsupported_audio">Медіа містить звукову доріжку, проте її неможливо відтворити на цьому пристрої</string>
     <string name="invalid_link">Неправильне посилання</string>
     <string name="i_understand">Зрозуміло</string>
     <string name="user_password">Пароль</string>
