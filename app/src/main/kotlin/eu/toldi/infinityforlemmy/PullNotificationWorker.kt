@@ -16,11 +16,11 @@ import eu.toldi.infinityforlemmy.inbox.InboxItem
 import eu.toldi.infinityforlemmy.inbox.InboxKind
 import eu.toldi.infinityforlemmy.inbox.InboxNotifications
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import org.json.JSONException
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Named
+import org.json.JSONException
 
 /** Looks for new replies, mentions and private messages of all accounts, and tells the user about them. */
 class PullNotificationWorker(context: Context, parameters: WorkerParameters) : Worker(context, parameters) {

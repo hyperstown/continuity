@@ -38,13 +38,13 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityAccountSettingsBinding
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
+import java.util.concurrent.Executor
+import javax.inject.Inject
+import javax.inject.Named
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
 import retrofit2.Retrofit
-import java.util.concurrent.Executor
-import javax.inject.Inject
-import javax.inject.Named
 
 /** Edits the signed-in user's Lemmy profile and account settings on their own instance. */
 class AccountSettingsActivity : BaseActivity() {

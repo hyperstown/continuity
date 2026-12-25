@@ -453,20 +453,12 @@
     <string name="theme_item_post_type_background_color_detail">適用先: 投稿種類の背景(画像、テキスト、動画、GIF、リンク)</string>
     <string name="theme_item_post_type_text_color">投稿種類 テキスト</string>
     <string name="theme_item_post_type_text_color_detail">適用先: 投稿種類のテキスト(画像、テキスト、動画、GIF、リンク)</string>
-    <string name="theme_item_spoiler_background_color">ネタバレ 背景</string>
-    <string name="theme_item_spoiler_background_color_detail">適用先: ネタバレ フレアーの背景</string>
-    <string name="theme_item_spoiler_text_color">ネタバレ テキスト</string>
-    <string name="theme_item_spoiler_text_color_detail">適用先: ネタバレ フレアーのテキスト</string>
     <string name="theme_item_nsfw_background_color">NSFW 背景</string>
     <string name="theme_item_nsfw_background_color_detail">適用先: NSFWフレアーの背景</string>
     <string name="theme_item_nsfw_text_color">NSFW テキスト</string>
     <string name="theme_item_nsfw_text_color_detail">適用先: NSFWフレアーのテキスト</string>
-    <string name="theme_item_archived_tint">アーカイブ アイコン</string>
-    <string name="theme_item_archived_tint_detail">適用先: アーカイブのアイコン</string>
     <string name="theme_item_locked_icon_tint">ロック アイコン</string>
     <string name="theme_item_locked_icon_tint_detail">適用先: ロックのアイコン</string>
-    <string name="theme_item_crosspost_icon_tint">クロスポスト アイコン</string>
-    <string name="theme_item_crosspost_icon_tint_detail">適用先: クロスポストのアイコン</string>
     <!-- Fuzzy -->
     <string name="theme_item_stickied_post_icon_tint">ピン留めされた投稿 アイコン</string>
     <string name="theme_item_stickied_post_icon_tint_detail">適用先: ピン留めされた投稿のアイコン</string>
@@ -510,10 +502,8 @@
     <string name="theme_item_light_nav_bar">ナビゲーションバーのアイコンを暗い色で表示</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">没入型インターフェイスのツールバーが折りたたまれた際、ステータスバーのアイコン色を変更</string>
     <string name="theme_item_available_on_android_8">Android 8.0以上で有効です</string>
-    <string name="theme_item_available_on_android_6">Android 6.0以上で有効です</string>
     <string name="predefined_themes">初期設定テーマ</string>
     <string name="user_themes">カスタムテーマ</string>
-    <string name="no_theme_name">テーマの名前が必要です</string>
     <string name="theme_name_hint">テーマ名</string>
     <string name="theme_name_indigo">藍色</string>
     <string name="theme_name_indigo_dark">藍色 ダーク</string>
@@ -539,9 +529,6 @@
     <string name="delete_theme_dialog_message">「%1$s」を削除してよろしいですか？</string>
     <string name="share_theme">テーマを共有</string>
     <string name="change_theme_name">名前を変更</string>
-    <string name="theme_copied">コピーしました。貼り付けて共有することができます。</string>
-    <string name="copy_theme_faied">テーマの情報をコピーできませんでした</string>
-    <string name="cannot_find_theme">テーマが見つかりません</string>
     <!-- Fuzzy -->
     <string name="import_theme">テーマをインポート</string>
     <string name="no_data_in_clipboard">クリップボードにテーマの情報がありません</string>
@@ -550,12 +537,8 @@
     <string name="parse_theme_failed">テーマの情報を解析できませんでした</string>
     <!-- Fuzzy -->
     <string name="duplicate_theme_name_dialog_title">同じテーマが登録済みです</string>
-    <string name="duplicate_theme_name_dialog_message">「%1$s」と名付けられているテーマが既に存在します。インポートするテーマの名前を変更しますか？</string>
-    <string name="rename">名前を変更</string>
     <string name="override">上書き</string>
-    <string name="color_picker">色を選択してください</string>
     <!-- Fuzzy -->
-    <string name="invalid_color">無効な色コードです</string>
     <!-- Fuzzy -->
     <string name="delete_all_communities_success">全てのSubreddit情報を削除しました</string>
     <!-- Fuzzy -->
@@ -573,8 +556,6 @@
     <string name="secondary_text_preview">セカンダリーテキスト</string>
     <string name="post_title_preview">これが投稿タイトルです</string>
     <string name="post_content_preview">重力ネタには飽き飽きしているかもしれませんが、毎回このオチになってしまうんです。</string>
-    <string name="post_type_preview">投稿</string>
-    <string name="comment_content_preview">オチがないのがオチなんですね。</string>
     <string name="edit_multi_reddit">カスタムフィードを編集</string>
     <string name="delete_multi_reddit">カスタムフィードを削除</string>
     <string name="report_successful">通報しました</string>

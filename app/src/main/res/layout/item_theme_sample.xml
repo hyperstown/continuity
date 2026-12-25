@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What stands above a community's posts, and the buttons of the app -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/primary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/font_family"
+        android:text="@string/primary_text_preview"
+        android:textSize="?attr/font_18" />
+
+    <TextView
+        android:id="@+id/secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/font_family"
+        android:text="@string/secondary_text_preview"
+        android:textSize="?attr/font_default" />
+
+    <com.nex3z.flowlayout.FlowLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:flChildSpacing="16dp"
+        app:flRowVerticalGravity="center">
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/subscribe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/subscribe"
+            app:chipStrokeColor="@android:color/transparent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/unsubscribe"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/unsubscribe"
+            app:chipStrokeColor="@android:color/transparent" />
+
+        <Button
+            android:id="@+id/button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="?attr/font_family"
+            android:text="@string/ok"
+            android:textSize="?attr/font_default" />
+
+    </com.nex3z.flowlayout.FlowLayout>
+
+</LinearLayout>

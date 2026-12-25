@@ -14,6 +14,7 @@ import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvicto
 import com.google.android.exoplayer2.upstream.cache.SimpleCache;
 
 import java.io.File;
+import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -23,9 +24,12 @@ import javax.inject.Singleton;
 import dagger.Binds;
 import dagger.Module;
 import dagger.Provides;
+import eu.toldi.infinityforlemmy.customtheme.ChosenTheme;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
+import eu.toldi.infinityforlemmy.customtheme.MaterialYou;
+import eu.toldi.infinityforlemmy.customtheme.PredefinedThemes;
+import eu.toldi.infinityforlemmy.customtheme.Themes;
 import eu.toldi.infinityforlemmy.customviews.LoopAvailableExoCreator;
-import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.videoautoplay.Config;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
@@ -52,25 +56,12 @@ abstract class AppModule {
         return PreferenceManager.getDefaultSharedPreferences(application);
     }
 
+    /** The colours of the themes in use, see {@link Themes}. */
     @Provides
-    @Named("light_theme")
+    @Named("themes")
     @Singleton
-    static SharedPreferences provideLightThemeSharedPreferences(Application application) {
-        return application.getSharedPreferences(CustomThemeSharedPreferencesUtils.LIGHT_THEME_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
-    @Named("dark_theme")
-    @Singleton
-    static SharedPreferences provideDarkThemeSharedPreferences(Application application) {
-        return application.getSharedPreferences(CustomThemeSharedPreferencesUtils.DARK_THEME_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
-    }
-
-    @Provides
-    @Named("amoled_theme")
-    @Singleton
-    static SharedPreferences provideAmoledThemeSharedPreferences(Application application) {
-        return application.getSharedPreferences(CustomThemeSharedPreferencesUtils.AMOLED_THEME_SHARED_PREFERENCES_FILE, Context.MODE_PRIVATE);
+    static List<SharedPreferences> provideThemeSettings(Application application) {
+        return Themes.openSettings(application);
     }
 
     @Provides
@@ -143,10 +134,28 @@ abstract class AppModule {
 
     @Provides
     @Singleton
-    static CustomThemeWrapper provideCustomThemeWrapper(@Named("light_theme") SharedPreferences lightThemeSharedPreferences,
-                                                 @Named("dark_theme") SharedPreferences darkThemeSharedPreferences,
-                                                 @Named("amoled_theme") SharedPreferences amoledThemeSharedPreferences) {
-        return new CustomThemeWrapper(lightThemeSharedPreferences, darkThemeSharedPreferences, amoledThemeSharedPreferences);
+    static PredefinedThemes providePredefinedThemes(Application application) {
+        return new PredefinedThemes(application);
+    }
+
+    @Provides
+    @Singleton
+    static CustomThemeWrapper provideCustomThemeWrapper(@Named("themes") List<SharedPreferences> settings, PredefinedThemes predefined) {
+        return new ChosenTheme(settings, predefined);
+    }
+
+    @Provides
+    @Singleton
+    static Themes provideThemes(RedditDataRoomDatabase database, @Named("themes") List<SharedPreferences> settings,
+                                PredefinedThemes predefined, Executor executor) {
+        return new Themes(database, settings, predefined, executor);
+    }
+
+    @Provides
+    @Singleton
+    static MaterialYou provideMaterialYou(Application application, @Named("default") SharedPreferences settings,
+                                          @Named("internal") SharedPreferences internalSettings, Themes themes) {
+        return new MaterialYou(application, settings, internalSettings, themes);
     }
 
     @Provides

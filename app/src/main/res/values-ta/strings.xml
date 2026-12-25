@@ -347,9 +347,7 @@
     <string name="theme_item_post_type_background_color">"இடுகை வகை பின்புல நிறம்"</string>
     <string name="theme_item_post_type_text_color">"இடுகை வகை உரை நிறம்"</string>
     <string name="theme_item_nsfw_background_color">"NSFW பின்புல நிறம்"</string>
-    <string name="theme_item_archived_tint">"காப்பகமானவை படவுரு நிறம்"</string>
     <string name="theme_item_locked_icon_tint">"பூட்டப்பட்டது படவுரு நிறம்"</string>
-    <string name="theme_item_crosspost_icon_tint">"குறுக்கிடுகை படவுரு நிறம்"</string>
     <string name="theme_item_username_color">"பயனர்பெயர் நிறம்"</string>
     <string name="theme_item_divider_color">"வகுப்பான் நிறம்"</string>
     <string name="theme_item_vote_and_reply_unavailable_button_color">"வாக்கு மற்றும் பதிலளி கிடைக்கவில்லை பொத்தான் நிறம்"</string>
@@ -361,9 +359,7 @@
     <string name="theme_item_nav_bar_color">"வழிசெலுத்தல் அலமாரி நிறம்"</string>
     <string name="theme_item_light_nav_bar">"இருண்ட வழிசெழுத்தல் பட்டை படவுரு நிறம்"</string>
     <string name="theme_item_available_on_android_8">"ஆண்டிராய்டு 8.0 அல்லது மேற்பட்டவைக்கு மட்டுங்கிடைக்கும்."</string>
-    <string name="theme_item_available_on_android_6">"ஆண்டிராய்டு 6.0 அல்லது மேற்பட்டவைக்கு மட்டுங்கிடைக்கும்."</string>
     <string name="user_themes">"உமது தோற்றங்கள்"</string>
-    <string name="no_theme_name">"இத்தோற்றத்தின் பெயரென்ன?"</string>
     <string name="theme_name_hint">"தோற்றம் பெயர்"</string>
     <string name="theme_name_white">"வெள்ளை"</string>
     <string name="theme_name_white_dark">"இருண்ட வெள்ளை"</string>
@@ -379,14 +375,10 @@
     <string name="delete_theme_dialog_message">"%1$s-ஐ அழிப்பதிலுறுதியா?"</string>
     <string name="share_theme">"தோற்றத்தைப் பகிர்"</string>
     <string name="change_theme_name">"பெயரை மாற்று"</string>
-    <string name="cannot_find_theme">"இத்தோற்றத்தைக் கண்டறிய முடியவில்லை"</string>
     <string name="import_theme">"தோற்றத்தை ஏற்றுமதிசெய்"</string>
     <string name="no_data_in_clipboard">"நகலகத்தில் தரவைக்கண்டறிய முடியவில்லை"</string>
     <string name="import_theme_success">"தோற்றம் ஏற்றுமதி வெற்றி"</string>
     <string name="duplicate_theme_name_dialog_title">"தோற்றநகல் கண்டறியப்பட்டது"</string>
-    <string name="rename">"மறுபெயரிடு"</string>
-    <string name="color_picker">"நிறத்தெரிவி"</string>
-    <string name="invalid_color">"செல்லாத நிறம்"</string>
     <string name="delete_all_users_success">"அனைத்து பயனர்களை அழித்தல் வெற்றி"</string>
     <string name="delete_all_sort_types_success">"அனைத்து வரிசை வகைகளை அழித்தல் வெற்றி"</string>
     <string name="delete_all_post_layouts_success">"அனைத்து இடுகை தளவமைப்புகளை அழித்தல் வெற்றி"</string>
@@ -394,7 +386,6 @@
     <string name="reset_all_settings_success">"அனைத்து அமைவுகளை அகரமாக்கல் வெற்றி"</string>
     <string name="primary_text_preview">"முதன்மை உரை"</string>
     <string name="post_title_preview">"இது ஓர் இடுகை"</string>
-    <string name="post_type_preview">"இடுகை"</string>
     <string name="edit_multi_reddit">"பல்ரெட்டிட்டைத் திருத்து"</string>
     <string name="delete_multi_reddit">"பல்ரெட்டிட்டை அழி"</string>
 

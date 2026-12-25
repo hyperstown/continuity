@@ -24,14 +24,14 @@ import eu.toldi.infinityforlemmy.media.Media
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.MediaKind
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import okhttp3.HttpUrl
-import okhttp3.HttpUrl.Companion.toHttpUrl
-import org.json.JSONObject
-import retrofit2.Retrofit
 import java.text.DateFormat
 import java.util.Date
 import javax.inject.Inject
 import javax.inject.Named
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import org.json.JSONObject
+import retrofit2.Retrofit
 
 /** Shows the images the signed-in user uploaded to their instance and deletes them. Needs Lemmy 0.19.4. */
 class UploadedMediaActivity : BaseActivity() {

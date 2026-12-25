@@ -24,6 +24,7 @@ class RowMarkdown(
     glide: RequestManager,
     @ColorInt private val color: Int,
     showsPicturesAsLinks: Boolean,
+    @ColorInt private val linkColor: Int = activity.customThemeWrapper.linkColor,
 ) {
     private class Shown(val markdown: String, val isNsfw: Boolean)
 
@@ -49,7 +50,7 @@ class RowMarkdown(
         }
 
         override fun configureTheme(builder: MarkwonTheme.Builder) {
-            builder.linkColor(activity.customThemeWrapper.linkColor)
+            builder.linkColor(linkColor)
         }
 
         override fun configureConfiguration(builder: MarkwonConfiguration.Builder) {

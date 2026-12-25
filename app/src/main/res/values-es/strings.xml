@@ -439,20 +439,12 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="theme_item_post_type_background_color_detail">Aplicado a: Fondo de tipo de publicación (IMAGEN, TEXTO, VÍDEO, GIF, ENLACE)</string>
     <string name="theme_item_post_type_text_color">Color de texto de tipo de publicación</string>
     <string name="theme_item_post_type_text_color_detail">Aplicado a: Texto de tipo de publicación (IMAGEN, TEXTO, VÍDEO, GIF, ENLACE)</string>
-    <string name="theme_item_spoiler_background_color">Color de fondo de spoiler</string>
-    <string name="theme_item_spoiler_background_color_detail">Aplicado a: Fondo de la etiqueta de spoiler</string>
-    <string name="theme_item_spoiler_text_color">Color del texto de spoiler</string>
-    <string name="theme_item_spoiler_text_color_detail">Aplicado a: Texto en la etiqueta de spoiler</string>
     <string name="theme_item_nsfw_background_color">Color del fondo de NSFW</string>
     <string name="theme_item_nsfw_background_color_detail">Aplicado a: Fondo de la etiqueta NSFW</string>
     <string name="theme_item_nsfw_text_color">Color del texto de NSFW</string>
     <string name="theme_item_nsfw_text_color_detail">Aplicado a: Texto en la etiqueta de NSFW</string>
-    <string name="theme_item_archived_tint">Color del ícono de archivado</string>
-    <string name="theme_item_archived_tint_detail">Aplicado a: Ícono de archivado</string>
     <string name="theme_item_locked_icon_tint">Color del ícono de bloqueado</string>
     <string name="theme_item_locked_icon_tint_detail">Aplicado a: Ícono de bloqueado</string>
-    <string name="theme_item_crosspost_icon_tint">Color del ícono de crosspost</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Aplicado a: Ícono de crosspost</string>
     <string name="theme_item_stickied_post_icon_tint">Color del ícono de publicación fijada</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Aplicado a: Ícono de publicación fijada</string>
     <string name="theme_item_subscribed_color">Suscrito</string>
@@ -495,10 +487,8 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="theme_item_light_nav_bar">Color del ícono de la barra de navegación oscura</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Cambiar el color del ícono de la barra de estado después de que la barra superior se contraiga en la interfaz inmersiva</string>
     <string name="theme_item_available_on_android_8">Solo para Android 8.0 o superior.</string>
-    <string name="theme_item_available_on_android_6">Solo para Android 6.0 o superior.</string>
     <string name="predefined_themes">Temas predefinidos</string>
     <string name="user_themes">Tus temas</string>
-    <string name="no_theme_name">¿Cuál es el nombre de este tema\?</string>
     <string name="theme_name_hint">Nombre del tema</string>
     <string name="theme_name_indigo">Índigo</string>
     <string name="theme_name_indigo_dark">Índigo Oscuro</string>
@@ -524,20 +514,13 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="delete_theme_dialog_message">¿Seguro que quieres borrar %1$s\?</string>
     <string name="share_theme">Compartir tema</string>
     <string name="change_theme_name">Renombrar</string>
-    <string name="theme_copied">¡Copiado! Pégalo y compártelo con otras personas.</string>
-    <string name="copy_theme_faied">No fue posible copiar la configuración del tema</string>
-    <string name="cannot_find_theme">No se ha encontrado el tema</string>
     <string name="import_theme">Importar tema</string>
     <string name="no_data_in_clipboard">No fue posible encontrar datos en el portapapeles</string>
     <!-- Fuzzy -->
     <string name="import_theme_success">Importado</string>
     <string name="parse_theme_failed">Falló el proceso de análisis del tema</string>
     <string name="duplicate_theme_name_dialog_title">Tema duplicado</string>
-    <string name="duplicate_theme_name_dialog_message">Un tema en la base de datos también se llama %1$s. ¿Quieres cambiar el nombre del tema importado\?</string>
-    <string name="rename">Renombrar</string>
     <string name="override">Sobrescribir</string>
-    <string name="color_picker">Selector de color</string>
-    <string name="invalid_color">Color invalido</string>
     <!-- Fuzzy -->
     <string name="delete_all_communities_success">Se han eliminado todos los subreddits</string>
     <!-- Fuzzy -->
@@ -553,9 +536,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="secondary_text_preview">Texto secundario</string>
     <string name="post_title_preview">Esto es un post</string>
     <string name="post_content_preview">Esta broma de la gravedad se está haciendo vieja, pero siempre caigo con ella.</string>
-    <string name="post_type_preview">PUBLICACIÓN</string>
-    <string name="comment_content_preview">Le compré a mi novia una tarjeta de \"Mejora pronto cariño\".
-\nNo está enferma ni nada, pero definitivamente podría mejorar.</string>
     <string name="edit_multi_reddit">Editar multireddit</string>
     <string name="delete_multi_reddit">Borrar multireddit</string>
     <string name="report_successful">Reportado</string>

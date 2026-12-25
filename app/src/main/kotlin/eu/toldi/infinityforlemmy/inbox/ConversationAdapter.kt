@@ -21,7 +21,7 @@ import eu.toldi.infinityforlemmy.utils.TimeWriter
 /** The messages of a conversation, from the bottom to the top. */
 class ConversationAdapter(
     private val activity: BaseActivity,
-    glide: RequestManager,
+    private val glide: RequestManager,
     val settings: CommentSettings,
     /** The full name of the user's account. */
     private val account: String?,
@@ -36,8 +36,8 @@ class ConversationAdapter(
     }
 
     private val theme = activity.customThemeWrapper
-    private val sent = RowMarkdown(activity, glide, theme.sentMessageTextColor, settings.picturesAsLinks)
-    private val received = RowMarkdown(activity, glide, theme.receivedMessageTextColor, settings.picturesAsLinks)
+    private val sent = markdown(theme.sentMessageTextColor)
+    private val received = markdown(theme.receivedMessageTextColor)
     private val times = TimeWriter(activity, settings.elapsedTime, settings.timeFormat)
     private var list: RecyclerView? = null
 
@@ -45,6 +45,9 @@ class ConversationAdapter(
         // A list that has nothing to show yet would forget where the user was.
         stateRestorationPolicy = StateRestorationPolicy.PREVENT
     }
+
+    /** Links are only underlined, because their own colour could hardly be read on that of a message. */
+    private fun markdown(color: Int) = RowMarkdown(activity, glide, color, settings.picturesAsLinks, color)
 
     override fun onCurrentListChanged(previousList: List<Line>, currentList: List<Line>) {
         if (currentList.any { it is Line.Message }) {

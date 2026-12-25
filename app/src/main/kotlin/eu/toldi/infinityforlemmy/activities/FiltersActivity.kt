@@ -20,10 +20,10 @@ import eu.toldi.infinityforlemmy.filter.Filter
 import eu.toldi.infinityforlemmy.filter.FilterPlace
 import eu.toldi.infinityforlemmy.filter.PostFilter
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import org.greenrobot.eventbus.EventBus
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import javax.inject.Named
+import org.greenrobot.eventbus.EventBus
 
 /** The user's filters for posts, or those for comments. */
 class FiltersActivity : BaseActivity() {

@@ -36,10 +36,10 @@ import eu.toldi.infinityforlemmy.inbox.MessageActions
 import eu.toldi.infinityforlemmy.inbox.PrivateMessage
 import eu.toldi.infinityforlemmy.user.BasicUserInfo
 import eu.toldi.infinityforlemmy.utils.Repeat
-import org.greenrobot.eventbus.EventBus
-import org.greenrobot.eventbus.Subscribe
 import javax.inject.Inject
 import javax.inject.Named
+import org.greenrobot.eventbus.EventBus
+import org.greenrobot.eventbus.Subscribe
 
 /** The private messages between the current account and one person. */
 class ConversationActivity : BaseActivity(), ConversationAdapter.Listener, MessageMenuBottomSheetFragment.Host {

@@ -60,7 +60,7 @@ internal fun PreferenceScreen.addInfo(@StringRes text: Int) {
     })
 }
 
-/** Adds a heading for the lines that follow. They must not be put into it, as only the lines of the screen get the theme. */
+/** Adds a heading for the lines that follow. */
 internal fun PreferenceScreen.addHeading(@StringRes title: Int): Preference {
     val heading = CustomFontPreferenceCategory(context)
     heading.setTitle(title)

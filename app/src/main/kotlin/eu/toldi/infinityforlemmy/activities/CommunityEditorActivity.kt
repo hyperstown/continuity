@@ -35,11 +35,11 @@ import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
-import org.json.JSONObject
-import retrofit2.Retrofit
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import javax.inject.Named
+import org.json.JSONObject
+import retrofit2.Retrofit
 
 /** Creates a community, or lets its moderators edit it and manage the moderator team. */
 class CommunityEditorActivity : BaseActivity() {

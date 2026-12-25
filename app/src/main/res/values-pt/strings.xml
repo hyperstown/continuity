@@ -416,20 +416,12 @@
     <string name="theme_item_post_type_background_color_detail">Aplicado a: Cor de fundo do tipo de publicação (IMAGEM, TEXTO, VIDEO, GIF, LIGAÇÃO)</string>
     <string name="theme_item_post_type_text_color">Cor do Texto do Tipo de Publicação</string>
     <string name="theme_item_post_type_text_color_detail">Aplicado a: Cor do texto do tipo de publicação (IMAGEM, TEXTO, VIDEO, GIF, LIGAÇÃO)</string>
-    <string name="theme_item_spoiler_background_color">Cor de Fundo Spoiler</string>
-    <string name="theme_item_spoiler_background_color_detail">Aplicado a: Fundo da etiqueta spoiler</string>
-    <string name="theme_item_spoiler_text_color">Cor do Texto Spoiler</string>
-    <string name="theme_item_spoiler_text_color_detail">Aplicado a: Cor do texto na etiqueta spoiler</string>
     <string name="theme_item_nsfw_background_color">Cor de Fundo de 18+</string>
     <string name="theme_item_nsfw_background_color_detail">Aplicado a: Cor de fundo da etiqueta 18+</string>
     <string name="theme_item_nsfw_text_color">Cor do Texto 18+</string>
     <string name="theme_item_nsfw_text_color_detail">Aplicado a: Cor do texto da etiqueta 18+</string>
-    <string name="theme_item_archived_tint">Cor do Ícone de Arquivo</string>
-    <string name="theme_item_archived_tint_detail">Aplicado a: Ícone de Arquivo</string>
     <string name="theme_item_locked_icon_tint">Cor do Ícone de Bloqueio</string>
     <string name="theme_item_locked_icon_tint_detail">Aplicado a: Ícone de Bloqueio</string>
-    <string name="theme_item_crosspost_icon_tint">Cor do Ícone de Republicação</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Aplicado a: Ícone de republicação</string>
     <string name="theme_item_stickied_post_icon_tint">Cor do Ícone de Publicação Afixada</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Aplicado a: Ícone de Publicação Afixada</string>
     <string name="theme_item_subscribed_color">Membro</string>
@@ -472,10 +464,8 @@
     <string name="theme_item_light_nav_bar">Cor do Ícone da Barra de Navegação Escura</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Alterar a Cor do Ícone da Barra de Estado após colapso da Barra de Ferramentas na Interface Imersiva</string>
     <string name="theme_item_available_on_android_8">Disponível apenas para Android 8.0 ou posterior.</string>
-    <string name="theme_item_available_on_android_6">Disponível apenas para Android 6.0 ou posterior.</string>
     <string name="predefined_themes">Temas Pré-definidos</string>
     <string name="user_themes">Os Seus Temas</string>
-    <string name="no_theme_name">Qual é o nome deste tema\?</string>
     <string name="theme_name_hint">Nome do Tema</string>
     <string name="theme_name_indigo">Indigo</string>
     <string name="theme_name_indigo_dark">Indigo Escuro</string>
@@ -501,19 +491,12 @@
     <string name="delete_theme_dialog_message">Tem a certeza que deseja eliminar %1$s\?</string>
     <string name="share_theme">Partilhar Tema</string>
     <string name="change_theme_name">Alterar Nome</string>
-    <string name="theme_copied">Copiado! Cole e partilhe-o com outras pessoas.</string>
-    <string name="copy_theme_faied">Não foi possível copiar as configurações do tema</string>
-    <string name="cannot_find_theme">Tema não encontrado</string>
     <string name="import_theme">Importar Tema</string>
     <string name="no_data_in_clipboard">Não foram encontrados dados na área de transferência</string>
     <string name="import_theme_success">Tema importado com sucesso</string>
     <string name="parse_theme_failed">Análise ao Tema Falhou</string>
     <string name="duplicate_theme_name_dialog_title">Encontrado Tema Duplicado</string>
-    <string name="duplicate_theme_name_dialog_message">Já existe um tema na base de dados com o nome %1$s. Deseja alterar o nome do tema importado\?</string>
-    <string name="rename">Renomear</string>
     <string name="override">Substituir</string>
-    <string name="color_picker">Seletor de Cores</string>
-    <string name="invalid_color">Cor Inválida</string>
     <!-- Fuzzy -->
     <string name="delete_all_communities_success">Todas as comunidades foram eliminados com sucesso</string>
     <string name="delete_all_users_success">Todos os utilizadores eliminados com sucesso</string>
@@ -525,9 +508,6 @@
     <string name="secondary_text_preview">Texto Secundário</string>
     <string name="post_title_preview">Isto é uma publicação</string>
     <string name="post_content_preview">Esta piada da Lei da Gravida é velha, mas apanha-me sempre.</string>
-    <string name="post_type_preview">PUBLICAÇÃO</string>
-    <string name="comment_content_preview">Arranjei um cartão a desejar as \"Melhoras\" à minha namorada.
-\nEla não está doente nem nada, mas certamente poderá melhorar.</string>
     <string name="edit_multi_reddit">Editar Multi-comunidade</string>
     <string name="delete_multi_reddit">Eliminar Multi-comunidade</string>
     <string name="report_successful">Denunciado</string>

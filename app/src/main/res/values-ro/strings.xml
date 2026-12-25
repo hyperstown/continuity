@@ -441,20 +441,12 @@
     <string name="theme_item_post_type_background_color_detail">Aplicat pe: Fundalul tipului de postare (IMAGINE, TEXT, VIDEO, GIF, LINK)</string>
     <string name="theme_item_post_type_text_color">Culoarea Textului Tipului de Postare</string>
     <string name="theme_item_post_type_text_color_detail">Aplicat pe: Culoarea textului tipului de postare (IMAGE, TEXT, VIDEO, GIF, LINK)</string>
-    <string name="theme_item_spoiler_background_color">Culoarea de Fundal Spoiler</string>
-    <string name="theme_item_spoiler_background_color_detail">Aplicat pe: Fundalul marcajului spoiler</string>
-    <string name="theme_item_spoiler_text_color">Culoarea Textului Spoiler</string>
-    <string name="theme_item_spoiler_text_color_detail">Aplicat pe: Culoarea textului marcat spoiler</string>
     <string name="theme_item_nsfw_background_color">Culoarea de Fundal NSFW</string>
     <string name="theme_item_nsfw_background_color_detail">Aplicat pe: Fundalul marcajului NSFW</string>
     <string name="theme_item_nsfw_text_color">Culoarea Textului NSFW</string>
     <string name="theme_item_nsfw_text_color_detail">Aplicat pe: Culoarea textului marcat NSFW</string>
-    <string name="theme_item_archived_tint">Culoarea Pictogramei de Arhivare</string>
-    <string name="theme_item_archived_tint_detail">Aplicat pe: Pictograma arhivat</string>
     <string name="theme_item_locked_icon_tint">Culoarea Pictogramei Închis</string>
     <string name="theme_item_locked_icon_tint_detail">Aplicat pe: Pictograma închis</string>
-    <string name="theme_item_crosspost_icon_tint">Culoarea Pictogramei Crosspost</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Aplicat pe: Pictograma Crosspost</string>
     <string name="theme_item_stickied_post_icon_tint">Culoarea Pictogramei Pioneză</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Aplicat pe: Pictograma pioneză</string>
     <string name="theme_item_subscribed_color">Abonat</string>
@@ -497,10 +489,8 @@
     <string name="theme_item_light_nav_bar">Culoarea Pictogramei Întunecate a Barei de Navigare</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Schimbă Culoarea Pictogramei Barei de Stare după ce Bara de Instrumente s-a Restrâns în Interfața Imersivă</string>
     <string name="theme_item_available_on_android_8">Disponibil numai pentru Android 8.0 sau mai recent.</string>
-    <string name="theme_item_available_on_android_6">Disponibil numai pentru Android 8.0 sau mai recent.</string>
     <string name="predefined_themes">Teme Predefinite</string>
     <string name="user_themes">Temele Tale</string>
-    <string name="no_theme_name">Care este numele acestei teme\?</string>
     <string name="theme_name_hint">Numele Temei</string>
     <string name="theme_name_indigo">Indigo</string>
     <string name="theme_name_indigo_dark">Indigo Întunecat</string>
@@ -527,19 +517,12 @@
     <string name="delete_theme_dialog_message">Ești sigur(ă) că dorești să ștergi %1$s\?</string>
     <string name="share_theme">Distribuie Tema</string>
     <string name="change_theme_name">Schimbă Numele</string>
-    <string name="theme_copied">Copiat! Lipește și distribui-o altor persoane.</string>
-    <string name="copy_theme_faied">Nu se poate copia configurația temei</string>
-    <string name="cannot_find_theme">Nu se poate găsi această temă</string>
     <string name="import_theme">Importează Tema</string>
     <string name="no_data_in_clipboard">Nu s-a găsit date în clipboard</string>
     <string name="import_theme_success">Temă importată cu succes</string>
     <string name="parse_theme_failed">Afișarea Temei a Eșuat</string>
     <string name="duplicate_theme_name_dialog_title">Există o Temă Duplicată</string>
-    <string name="duplicate_theme_name_dialog_message">O temă din baza de date tot se numește %1$s. Dorești să schimbi numele temei importate\?</string>
-    <string name="rename">Redenumește</string>
     <string name="override">Înlocuiește</string>
-    <string name="color_picker">Alegător de Culori</string>
-    <string name="invalid_color">Culoare Invalidă</string>
     <string name="delete_all_communities_success">Toate subreddit-urile au fost șterse cu succes</string>
     <string name="delete_all_users_success">Toți utilizatorii au fost șterși cu succes</string>
     <string name="delete_all_sort_types_success">Toate tipurile de sortare au fost șterse cu succes</string>
@@ -550,9 +533,6 @@
     <string name="secondary_text_preview">Text Secundar</string>
     <string name="post_title_preview">Aceasta este o postare</string>
     <string name="post_content_preview">Această glumă despre gravitație puțin a învechit, dar mereu mă face să pic de râs.</string>
-    <string name="post_type_preview">POSTARE</string>
-    <string name="comment_content_preview">I-am dat prietenii mele o felicitare în care am scris “Fă-te bine”.
-\nNu e bolnavă sau ceva de genul, dar cu siguranță ar putea să se facă bine.</string>
     <string name="edit_multi_reddit">Editează Multireddit</string>
     <string name="delete_multi_reddit">Șterge Multireddit</string>
     <!-- Fuzzy -->

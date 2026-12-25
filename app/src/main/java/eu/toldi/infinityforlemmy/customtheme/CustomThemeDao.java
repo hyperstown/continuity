@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.customtheme;
 
+import androidx.annotation.Nullable;
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Insert;
@@ -11,25 +12,13 @@ import java.util.List;
 @Dao
 public interface CustomThemeDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insert(CustomTheme customTheme);
+    void insert(CustomTheme theme);
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    void insertAll(List<CustomTheme> customThemes);
-
-    @Query("SELECT * FROM custom_themes")
+    @Query("SELECT * FROM custom_themes ORDER BY name COLLATE NOCASE")
     LiveData<List<CustomTheme>> getAllCustomThemes();
 
     @Query("SELECT * FROM custom_themes")
     List<CustomTheme> getAllCustomThemesList();
-
-    @Query("SELECT * FROM custom_themes WHERE is_light_theme = 1 LIMIT 1")
-    CustomTheme getLightCustomTheme();
-
-    @Query("SELECT * FROM custom_themes WHERE is_dark_theme = 1 LIMIT 1")
-    CustomTheme getDarkCustomTheme();
-
-    @Query("SELECT * FROM custom_themes WHERE is_amoled_theme = 1 LIMIT 1")
-    CustomTheme getAmoledCustomTheme();
 
     @Query("SELECT * FROM custom_themes WHERE is_light_theme = 1 LIMIT 1")
     LiveData<CustomTheme> getLightCustomThemeLiveData();
@@ -40,8 +29,20 @@ public interface CustomThemeDao {
     @Query("SELECT * FROM custom_themes WHERE is_amoled_theme = 1 LIMIT 1")
     LiveData<CustomTheme> getAmoledCustomThemeLiveData();
 
+    @Nullable
     @Query("SELECT * FROM custom_themes WHERE name = :name COLLATE NOCASE LIMIT 1")
     CustomTheme getCustomTheme(String name);
+
+    /** @param type one of those of {@link CustomThemeWrapper} */
+    default void stopUsing(int type) {
+        if (type == CustomThemeWrapper.DARK) {
+            unsetDarkTheme();
+        } else if (type == CustomThemeWrapper.AMOLED) {
+            unsetAmoledTheme();
+        } else {
+            unsetLightTheme();
+        }
+    }
 
     @Query("UPDATE custom_themes SET is_light_theme = 0 WHERE is_light_theme = 1")
     void unsetLightTheme();
@@ -55,9 +56,6 @@ public interface CustomThemeDao {
     @Query("DELETE FROM custom_themes WHERE name = :name")
     void deleteCustomTheme(String name);
 
-    @Query("UPDATE custom_themes SET name = :newName WHERE name = :oldName")
-    void updateName(String oldName, String newName);
-
     @Query("DELETE FROM custom_themes")
-    void deleteAllCustomThemes();
+    void deleteAll();
 }

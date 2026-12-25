@@ -29,7 +29,6 @@ import eu.toldi.infinityforlemmy.databinding.ActivityMainBinding
 import eu.toldi.infinityforlemmy.databinding.ItemDrawerHeaderBinding
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData
-import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.DeviceLock
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -215,9 +214,9 @@ class NavigationDrawer(
     private fun useDarkTheme(isDark: Boolean) {
         settings.edit().putString(SharedPreferencesUtils.THEME_KEY, if (isDark) "1" else "0").apply()
         theme.setThemeType(when {
-            !isDark -> CustomThemeSharedPreferencesUtils.LIGHT
-            settings.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false) -> CustomThemeSharedPreferencesUtils.AMOLED
-            else -> CustomThemeSharedPreferencesUtils.DARK
+            !isDark -> CustomThemeWrapper.LIGHT
+            settings.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false) -> CustomThemeWrapper.AMOLED
+            else -> CustomThemeWrapper.DARK
         })
         AppCompatDelegate.setDefaultNightMode(if (isDark) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO)
     }

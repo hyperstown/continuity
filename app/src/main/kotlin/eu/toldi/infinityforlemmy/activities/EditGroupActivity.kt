@@ -24,10 +24,10 @@ import eu.toldi.infinityforlemmy.groups.CommunityGroup
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import org.json.JSONObject
 import java.util.concurrent.Executor
 import javax.inject.Inject
 import javax.inject.Named
+import org.json.JSONObject
 
 /** Makes a group of communities, or changes one. */
 class EditGroupActivity : BaseActivity() {

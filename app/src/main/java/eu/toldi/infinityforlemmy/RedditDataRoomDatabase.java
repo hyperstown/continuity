@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy;
 import android.content.Context;
 import android.database.Cursor;
 import android.graphics.Color;
+import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 import androidx.room.Database;
@@ -30,6 +31,9 @@ import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditDao;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.user.UserDao;
 import eu.toldi.infinityforlemmy.user.UserData;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 @Database(entities = {Account.class, SubredditData.class, SubscribedSubredditData.class, UserData.class,
         CommunityGroup.class, CustomTheme.class, RecentSearchQuery.class,
@@ -464,6 +468,7 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
             database.execSQL("DROP TABLE anonymous_multireddit_subreddits");
             database.execSQL("DROP TABLE multi_reddits");
             moveFilters(database);
+            moveThemes(database);
         }
 
         private void moveBlocks(SupportSQLiteDatabase database, String table, String kind, String name, String fullName, String icon) {
@@ -505,6 +510,29 @@ public abstract class RedditDataRoomDatabase extends RoomDatabase {
             for (String table : new String[]{"post_filter_usage", "post_filter", "comment_filter_usage", "comment_filter"}) {
                 database.execSQL("DROP TABLE " + table);
             }
+        }
+
+        /** Leaves out the colours of things that Lemmy does not have, and adds the one that administrators had in every theme. */
+        private void moveThemes(SupportSQLiteDatabase database) {
+            List<String> unused = Arrays.asList("spoiler_background_color", "spoiler_text_color", "flair_background_color",
+                    "flair_text_color", "awards_background_color", "awards_text_color", "archived_tint", "crosspost_icon_tint",
+                    "author_flair_text_color", "awarded_comment_background_color");
+            List<String> kept = new ArrayList<>();
+            try (Cursor columns = database.query("PRAGMA table_info(custom_themes)")) {
+                while (columns.moveToNext()) {
+                    String column = columns.getString(columns.getColumnIndexOrThrow("name"));
+                    if (!column.equals("name") && !unused.contains(column)) {
+                        kept.add(column);
+                    }
+                }
+            }
+            database.execSQL("CREATE TABLE new_themes (name TEXT NOT NULL, " + TextUtils.join(" INTEGER NOT NULL, ", kept)
+                    + " INTEGER NOT NULL, admin INTEGER NOT NULL, PRIMARY KEY(name))");
+            // It was a darker one on light backgrounds.
+            database.execSQL("INSERT INTO new_themes SELECT name, " + TextUtils.join(", ", kept) + ", CASE WHEN "
+                    + "((background_color >> 8) & 255) > 127 THEN " + 0xFFA5222F + " ELSE " + 0xFFC94F6D + " END FROM custom_themes");
+            database.execSQL("DROP TABLE custom_themes");
+            database.execSQL("ALTER TABLE new_themes RENAME TO custom_themes");
         }
     };
 }

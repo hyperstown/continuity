@@ -442,20 +442,12 @@
     <string name="theme_item_post_type_background_color_detail">Angewandt auf: Hintergrund der Beitragsart (BILD, TEXT, VIDEO, GIF, LINK)</string>
     <string name="theme_item_post_type_text_color">Textfarbe für Beitragsart</string>
     <string name="theme_item_post_type_text_color_detail">Angewandt auf: Textfarbe der Beitragsart (BILD, TEXT, VIDEO, GIF, LINK)</string>
-    <string name="theme_item_spoiler_background_color">Hintergrundfarbe für Spoiler</string>
-    <string name="theme_item_spoiler_background_color_detail">Angewandt auf: Hintergrund der Spoiler-Markierung</string>
-    <string name="theme_item_spoiler_text_color">Textfarbe für Spoiler</string>
-    <string name="theme_item_spoiler_text_color_detail">Angewandt auf: Textfarbe in der Spoiler-Markierung</string>
     <string name="theme_item_nsfw_background_color">Hintergrundfarbe für NSFW</string>
     <string name="theme_item_nsfw_background_color_detail">Angewandt auf: Hintergrund der NSFW-Markierung</string>
     <string name="theme_item_nsfw_text_color">Textfarbe für NSFW</string>
     <string name="theme_item_nsfw_text_color_detail">Angewandt auf: Textfarbe der NSFW-Markierung</string>
-    <string name="theme_item_archived_tint">Farbe für Archiv-Symbol</string>
-    <string name="theme_item_archived_tint_detail">Angewandt auf: Archiv-Symbol</string>
     <string name="theme_item_locked_icon_tint">Farbe für Gesperrt-Symbol</string>
     <string name="theme_item_locked_icon_tint_detail">Angewandt auf: Gesperrt-Symbol</string>
-    <string name="theme_item_crosspost_icon_tint">Farbe für Crosspost-Symbol</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Angewandt auf: Crosspost-Symbol</string>
     <string name="theme_item_stickied_post_icon_tint">Farbe für Angepinnt-Symbol</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Angewandt auf: Angepinnt-Symbol</string>
     <string name="theme_item_subscribed_color">Abonniert</string>
@@ -500,10 +492,8 @@
     <string name="theme_item_light_nav_bar">Farbe für dunke Navigationsleisten-Symbole</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Statusleisten-Symbol ändern, nachdem die Werkzeugleiste in der immersiven Oberfläche eingeklappt wurde</string>
     <string name="theme_item_available_on_android_8">Nur für Android 8.0 und drüber verfügbar.</string>
-    <string name="theme_item_available_on_android_6">Nur für Android 6.0 oder drüber verfügbar.</string>
     <string name="predefined_themes">Prädefinierte Themen</string>
     <string name="user_themes">Deine Themen</string>
-    <string name="no_theme_name">Wie ist der Name für dieses Thema\?</string>
     <string name="theme_name_hint">Thema-Name</string>
     <string name="theme_name_indigo">Indigo</string>
     <string name="theme_name_indigo_dark">Indigo Dunkel</string>
@@ -529,20 +519,13 @@
     <string name="delete_theme_dialog_message">Bist du sicher, dass du %1$s löschen willst\?</string>
     <string name="share_theme">Thema teilen</string>
     <string name="change_theme_name">Name ändern</string>
-    <string name="theme_copied">Kopiert! Füge es ein und teile es mit anderen Leuten.</string>
-    <string name="copy_theme_faied">Kann Thema-Konfiguration nicht kopieren</string>
-    <string name="cannot_find_theme">Kann dieses Thema nicht finden</string>
     <string name="import_theme">Thema importieren</string>
     <string name="no_data_in_clipboard">Kann Daten in der Zwischenablage nicht finden</string>
     <!-- Fuzzy -->
     <string name="import_theme_success">Thema erfolgreich importiert</string>
     <string name="parse_theme_failed">Konnte Thema nicht einlesen</string>
     <string name="duplicate_theme_name_dialog_title">Doppeltes Thema gefunden</string>
-    <string name="duplicate_theme_name_dialog_message">Es gibt bereits ein Thema mit dem Namen %1$s in der Datenbank. Möchtest du den Namen des importierten Themas ändern\?</string>
-    <string name="rename">Umbenennen</string>
     <string name="override">Überschreiben</string>
-    <string name="color_picker">Farbauswahl</string>
-    <string name="invalid_color">Ungültige Farbe</string>
     <!-- Fuzzy -->
     <string name="delete_all_communities_success">Alle Subreddits erfolgreich gelöscht</string>
     <!-- Fuzzy -->
@@ -560,9 +543,6 @@
     <string name="secondary_text_preview">Sekundärer Text</string>
     <string name="post_title_preview">Dies ist ein Beitrag</string>
     <string name="post_content_preview">Der Schwerkraft-Witz wird schon langsam alt, aber ich falle jedes Mal auf ihn rein.</string>
-    <string name="post_type_preview">BEITRAG</string>
-    <string name="comment_content_preview">Ich habe für meine Freundin eine “Gute Besserung“-Karte besorgt.
-\nSie ist nicht krank oder so, aber sie könnte sich definitiv bessern.</string>
     <string name="edit_multi_reddit">Multicommunity bearbeiten</string>
     <string name="delete_multi_reddit">Multicommunity löschen</string>
     <string name="report_successful">Gemeldet</string>

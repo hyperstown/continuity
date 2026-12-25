@@ -38,6 +38,7 @@ import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.account.Account;
 import eu.toldi.infinityforlemmy.composer.Drafts;
 import eu.toldi.infinityforlemmy.customtheme.CustomTheme;
+import eu.toldi.infinityforlemmy.customtheme.Themes;
 import eu.toldi.infinityforlemmy.filter.CommentFilter;
 import eu.toldi.infinityforlemmy.filter.Filter;
 import eu.toldi.infinityforlemmy.filter.FilterBackup;
@@ -45,7 +46,6 @@ import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.groups.CommunityGroup;
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData;
 import eu.toldi.infinityforlemmy.user.UserTags;
-import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 
 /**
@@ -75,11 +75,14 @@ public final class SettingsBackup {
 
     private final Context context;
     private final RedditDataRoomDatabase database;
-    private final Gson gson = new Gson();
+    private final Themes themes;
+    private final Gson gson;
 
-    public SettingsBackup(Context context, RedditDataRoomDatabase database) {
+    public SettingsBackup(Context context, RedditDataRoomDatabase database, Themes themes) {
         this.context = context.getApplicationContext();
         this.database = database;
+        this.themes = themes;
+        gson = themes.getJson().getGson();
     }
 
     /** The settings in a backup by the names of their files. */
@@ -87,9 +90,6 @@ public final class SettingsBackup {
         Map<String, SharedPreferences> settings = new LinkedHashMap<>();
         settings.put(SharedPreferencesUtils.DEFAULT_PREFERENCES_FILE, PreferenceManager.getDefaultSharedPreferences(context));
         for (String name : new String[]{
-                CustomThemeSharedPreferencesUtils.LIGHT_THEME_SHARED_PREFERENCES_FILE,
-                CustomThemeSharedPreferencesUtils.DARK_THEME_SHARED_PREFERENCES_FILE,
-                CustomThemeSharedPreferencesUtils.AMOLED_THEME_SHARED_PREFERENCES_FILE,
                 SharedPreferencesUtils.SORT_TYPE_SHARED_PREFERENCES_FILE,
                 SharedPreferencesUtils.POST_LAYOUT_SHARED_PREFERENCES_FILE,
                 SharedPreferencesUtils.MAIN_PAGE_TABS_SHARED_PREFERENCES_FILE,
@@ -207,7 +207,7 @@ public final class SettingsBackup {
         }
         restored &= restore(tables, SUBSCRIPTIONS, SubscribedSubredditData[].class, database.subscribedSubredditDao()::insertAll);
         restored &= restoreGroups(new File(tables, GROUPS)) && restoreGroups(new File(tables, OLD_GROUPS));
-        restored &= restore(tables, THEMES, CustomTheme[].class, database.customThemeDao()::insertAll);
+        restored &= restore(tables, THEMES, CustomTheme[].class, themes::restore);
         restored &= restoreFilters(tables, POST_FILTERS, OLD_POST_FILTER_PLACES, PostFilter.class, database.filterDao()::savePostFilters);
         restored &= restoreFilters(tables, COMMENT_FILTERS, OLD_COMMENT_FILTER_PLACES, CommentFilter.class, database.filterDao()::saveCommentFilters);
         return restored;

@@ -12,9 +12,6 @@ import eu.toldi.infinityforlemmy.account.AccountGate;
 import eu.toldi.infinityforlemmy.activities.AccountListActivity;
 import eu.toldi.infinityforlemmy.activities.BlockedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.EditGroupActivity;
-import eu.toldi.infinityforlemmy.activities.CustomThemeListingActivity;
-import eu.toldi.infinityforlemmy.activities.CustomThemePreviewActivity;
-import eu.toldi.infinityforlemmy.activities.CustomizeThemeActivity;
 import eu.toldi.infinityforlemmy.activities.AccountSettingsActivity;
 import eu.toldi.infinityforlemmy.activities.CommunityBrowserActivity;
 import eu.toldi.infinityforlemmy.activities.CommunityEditorActivity;
@@ -39,6 +36,7 @@ import eu.toldi.infinityforlemmy.activities.ComposeMessageActivity;
 import eu.toldi.infinityforlemmy.activities.ComposePostActivity;
 import eu.toldi.infinityforlemmy.activities.ConversationActivity;
 import eu.toldi.infinityforlemmy.activities.EditFilterActivity;
+import eu.toldi.infinityforlemmy.activities.EditThemeActivity;
 import eu.toldi.infinityforlemmy.activities.SubredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.SuicidePreventionActivity;
@@ -46,6 +44,8 @@ import eu.toldi.infinityforlemmy.activities.GroupActivity;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
 import eu.toldi.infinityforlemmy.activities.MarkdownActivity;
 import eu.toldi.infinityforlemmy.activities.MediaActivity;
+import eu.toldi.infinityforlemmy.activities.ThemePreviewActivity;
+import eu.toldi.infinityforlemmy.activities.ThemesActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
@@ -153,15 +153,15 @@ public interface AppComponent {
 
     void inject(ThemePreferenceFragment themePreferenceFragment);
 
-    void inject(CustomizeThemeActivity customizeThemeActivity);
+    void inject(EditThemeActivity editThemeActivity);
 
-    void inject(CustomThemeListingActivity customThemeListingActivity);
+    void inject(ThemesActivity themesActivity);
 
     void inject(SidebarFragment sidebarFragment);
 
     void inject(AdvancedPreferenceFragment advancedPreferenceFragment);
 
-    void inject(CustomThemePreviewActivity customThemePreviewActivity);
+    void inject(ThemePreviewActivity themePreviewActivity);
 
     void inject(CommunityPickerFragment communityPickerFragment);
 
@@ -230,8 +230,6 @@ public interface AppComponent {
 
     void inject(CommentPreferenceFragment commentPreferenceFragment);
     void inject(AccountChooserBottomSheetFragment accountChooserBottomSheetFragment);
-
-    void inject(MaterialYouWorker materialYouWorker);
 
     void inject(BlockedThingListingActivity blockedThingListingActivity);
 

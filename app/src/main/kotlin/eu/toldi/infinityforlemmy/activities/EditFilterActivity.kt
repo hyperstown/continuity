@@ -30,13 +30,13 @@ import eu.toldi.infinityforlemmy.filter.FilterPlace
 import eu.toldi.infinityforlemmy.filter.PostFilter
 import eu.toldi.infinityforlemmy.utils.FilterList
 import eu.toldi.infinityforlemmy.utils.Utils
-import org.greenrobot.eventbus.EventBus
 import java.util.concurrent.Executor
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
 import javax.inject.Inject
 import javax.inject.Named
 import kotlin.reflect.KMutableProperty0
+import org.greenrobot.eventbus.EventBus
 
 /** Makes a filter for posts or comments, or changes one. */
 class EditFilterActivity : BaseActivity() {

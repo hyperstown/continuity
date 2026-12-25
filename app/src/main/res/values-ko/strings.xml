@@ -348,8 +348,6 @@
     <string name="theme_item_background_color">"배경 색상"</string>
     <string name="theme_item_background_color_detail">"적용 대상: 모든 페이지의 배경과 네비게이션 드로어"</string>
     <string name="theme_item_card_view_background_color">"카드 뷰 배경 색상"</string>
-    <string name="theme_item_spoiler_background_color">"스포일러 배경 색상"</string>
-    <string name="theme_item_spoiler_text_color">"스포일러 글씨 색상"</string>
     <string name="theme_item_subscribed_color">"구독됨"</string>
     <string name="theme_item_subscribed_color_detail">"적용 대상: 구독 해제 버튼"</string>
     <string name="theme_item_unsubscribed_color">"구독 해제됨"</string>

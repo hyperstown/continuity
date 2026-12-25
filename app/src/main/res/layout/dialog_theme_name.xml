@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/theme_name"
+    style="@style/FilterField"
+    app:boxStrokeColor="?attr/primaryTextColor"
+    app:hintTextColor="?attr/primaryTextColor">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="?attr/font_family"
+        android:hint="@string/theme_name_hint"
+        android:imeOptions="actionDone"
+        android:inputType="textCapWords"
+        android:textColor="?attr/primaryTextColor"
+        android:textSize="?attr/font_default" />
+
+</com.google.android.material.textfield.TextInputLayout>

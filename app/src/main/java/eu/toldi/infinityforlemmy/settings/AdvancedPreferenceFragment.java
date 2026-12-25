@@ -28,6 +28,7 @@ import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.backup.SettingsBackup;
+import eu.toldi.infinityforlemmy.customtheme.Themes;
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat;
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -47,14 +48,7 @@ public class AdvancedPreferenceFragment extends CustomFontPreferenceFragmentComp
     @Named("post_layout")
     SharedPreferences layouts;
     @Inject
-    @Named("light_theme")
-    SharedPreferences lightTheme;
-    @Inject
-    @Named("dark_theme")
-    SharedPreferences darkTheme;
-    @Inject
-    @Named("amoled_theme")
-    SharedPreferences amoledTheme;
+    Themes themes;
     @Inject
     @Named("main_activity_tabs")
     SharedPreferences tabs;
@@ -104,10 +98,7 @@ public class AdvancedPreferenceFragment extends CustomFontPreferenceFragmentComp
                 () -> clear(sortTypes));
         confirm(SharedPreferencesUtils.DELETE_ALL_POST_LAYOUT_DATA_IN_DATABASE, R.string.delete_all_post_layouts_success, true,
                 () -> clear(layouts));
-        confirm(SharedPreferencesUtils.DELETE_ALL_THEMES_IN_DATABASE, R.string.delete_all_themes_success, true, () -> {
-            database.customThemeDao().deleteAllCustomThemes();
-            clear(lightTheme, darkTheme, amoledTheme);
-        });
+        confirm(SharedPreferencesUtils.DELETE_ALL_THEMES_IN_DATABASE, R.string.delete_all_themes_success, true, themes::deleteAll);
         confirm(SharedPreferencesUtils.RESET_ALL_SETTINGS, R.string.reset_all_settings_success, true, () -> {
             boolean disableNsfwForever = settings.getBoolean(SharedPreferencesUtils.DISABLE_NSFW_FOREVER, false);
             clear(settings, tabs, nsfwSettings, bottomBar, navigationDrawer, history, postDetails);
@@ -161,7 +152,7 @@ public class AdvancedPreferenceFragment extends CustomFontPreferenceFragmentComp
         Context context = activity.getApplicationContext();
         executor.execute(() -> {
             try {
-                new SettingsBackup(context, database).save(folder);
+                new SettingsBackup(context, database, themes).save(folder);
                 show(context, R.string.backup_settings_success);
             } catch (IOException e) {
                 e.printStackTrace();
@@ -174,7 +165,7 @@ public class AdvancedPreferenceFragment extends CustomFontPreferenceFragmentComp
         Context context = activity.getApplicationContext();
         executor.execute(() -> {
             try {
-                show(context, new SettingsBackup(context, database).restore(file) ? R.string.restore_settings_success
+                show(context, new SettingsBackup(context, database, themes).restore(file) ? R.string.restore_settings_success
                         : R.string.restore_settings_partially_failed);
             } catch (IOException e) {
                 e.printStackTrace();

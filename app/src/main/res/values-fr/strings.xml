@@ -465,21 +465,13 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="theme_item_post_type_background_color_detail">Appliqué à : Arrière-plan du type de post (IMAGE, TEXTE, VIDÉO, GIF, LIEN)</string>
     <string name="theme_item_post_type_text_color">Couleur du texte du type de post</string>
     <string name="theme_item_post_type_text_color_detail">Appliqué à : Couleur du texte du type de post (IMAGE, TEXTE, VIDÉO, GIF, LIEN)</string>
-    <string name="theme_item_spoiler_background_color">Couleur de fond des \"spoilers\"</string>
-    <string name="theme_item_spoiler_background_color_detail">Appliqué à : couleur de fond de l\'étiquette spoiler</string>
-    <string name="theme_item_spoiler_text_color">Couleur du texte spoiler</string>
-    <string name="theme_item_spoiler_text_color_detail">Appliqué à : couleur du texte dans l\'étiquette spoiler</string>
     <string name="theme_item_nsfw_background_color">Couleur du fond NSFW</string>
     <string name="theme_item_nsfw_background_color_detail">Appliqué à : fond de l\'étiquette NSFW</string>
     <string name="theme_item_nsfw_text_color">Couleur du texte NSFW</string>
     <string name="theme_item_nsfw_text_color_detail">Appliqué à : Couleur du texte de l\'étiquette NSFW</string>
     <!-- I don't think we need to translate "flair" and "tag"? -->
-    <string name="theme_item_archived_tint">Couleur de l\'icône archivé</string>
-    <string name="theme_item_archived_tint_detail">Appliqué à : icône archivé</string>
     <string name="theme_item_locked_icon_tint">Couleur d\'icône bloqué</string>
     <string name="theme_item_locked_icon_tint_detail">Appliqué à : icône bloqué</string>
-    <string name="theme_item_crosspost_icon_tint">Couleur de l\'icône de crosspostage</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Appliqué à : Icône de crosspostage</string>
     <string name="theme_item_stickied_post_icon_tint">Couleur de l\'icône de post épinglée</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Appliqué à : Icône de post épinglée</string>
     <string name="theme_item_subscribed_color">Abonné</string>
@@ -523,10 +515,8 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="theme_item_light_nav_bar">Couleur de l\'icône de la barre de navigation sombre</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Modifier la couleur de l\'icône de la barre d\'état après la réduction de la barre d\'outils dans l\'interface immersive</string>
     <string name="theme_item_available_on_android_8">Seulement disponible pour Android 8.0 ou ultérieur.</string>
-    <string name="theme_item_available_on_android_6">Seulement disponible pour Android 6.0 ou ultérieur.</string>
     <string name="predefined_themes">Thèmes prédéfinis</string>
     <string name="user_themes">Vos thèmes</string>
-    <string name="no_theme_name">Quel est le nom de ce thème \?</string>
     <string name="theme_name_hint">Nom du thème</string>
     <string name="theme_name_indigo">Indigo</string>
     <string name="theme_name_indigo_dark">Indigo sombre</string>
@@ -552,20 +542,13 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="delete_theme_dialog_message">Êtes-vous sûr de vouloir supprimer %1$s \?</string>
     <string name="share_theme">Partager le thème</string>
     <string name="change_theme_name">Changer le nom du thème</string>
-    <string name="theme_copied">Copié ! Collez et partagez-le à d’autres personnes.</string>
-    <string name="copy_theme_faied">Impossible de copier la configuration du thème</string>
-    <string name="cannot_find_theme">Impossible de trouver ce thème</string>
     <string name="import_theme">Importer un thème</string>
     <string name="no_data_in_clipboard">Il n\'y a pas de données dans le presse-papiers</string>
     <!-- Fuzzy -->
     <string name="import_theme_success">Réussite de l\'import du thème</string>
     <string name="parse_theme_failed">Erreur de syntaxe du thème</string>
     <string name="duplicate_theme_name_dialog_title">Thème dupliqué trouvé</string>
-    <string name="duplicate_theme_name_dialog_message">Un thème dans la base de données est également appelé %1$s. Voulez-vous changer le nom du thème importé \?</string>
-    <string name="rename">Renommer</string>
     <string name="override">Remplacer</string>
-    <string name="color_picker">Sélecteur de couleurs</string>
-    <string name="invalid_color">Couleur invalide</string>
     <string name="delete_all_communities_success">Suppression de tous les communautés réussie</string>
     <string name="delete_all_users_success">Suppression de tous les comptes réussie</string>
     <!-- Fuzzy -->
@@ -582,10 +565,7 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="post_title_preview">C\'est une publication</string>
     <string name="post_content_preview">Alors c\'est un mec qui rentre dans un café, et plouf.</string>
     <!-- "Publication" is probably the most accurate translation but it seems it's too long... -->
-    <string name="post_type_preview">POST</string>
     <!-- A completely different joke -->
-    <string name="comment_content_preview">C’est l’histoire de deux pommes de terre.
-\nUne d’elles se fait écraser et l’autre s’écrie « Oh purée ! »</string>
     <string name="edit_multi_reddit">Éditer la multi-communauté</string>
     <string name="delete_multi_reddit">Supprimer la multi-communauté</string>
     <!-- Not sure about the tense.. -->

@@ -74,7 +74,6 @@ import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.FontStyle;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontStyle;
-import eu.toldi.infinityforlemmy.utils.CustomThemeSharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
@@ -139,16 +138,16 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
             case 0:
                 AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_NO);
                 getTheme().applyStyle(R.style.Theme_Normal, true);
-                customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                customThemeWrapper.setThemeType(CustomThemeWrapper.LIGHT);
                 break;
             case 1:
                 AppCompatDelegate.setDefaultNightMode(MODE_NIGHT_YES);
                 if(mSharedPreferences.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false)) {
                     getTheme().applyStyle(R.style.Theme_Normal_AmoledDark, true);
-                    customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
+                    customThemeWrapper.setThemeType(CustomThemeWrapper.AMOLED);
                 } else {
                     getTheme().applyStyle(R.style.Theme_Normal_NormalDark, true);
-                    customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
+                    customThemeWrapper.setThemeType(CustomThemeWrapper.DARK);
                 }
                 break;
             case 2:
@@ -159,14 +158,14 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 }
                 if((getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_NO) {
                     getTheme().applyStyle(R.style.Theme_Normal, true);
-                    customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.LIGHT);
+                    customThemeWrapper.setThemeType(CustomThemeWrapper.LIGHT);
                 } else {
                     if(mSharedPreferences.getBoolean(SharedPreferencesUtils.AMOLED_DARK_KEY, false)) {
                         getTheme().applyStyle(R.style.Theme_Normal_AmoledDark, true);
-                        customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.AMOLED);
+                        customThemeWrapper.setThemeType(CustomThemeWrapper.AMOLED);
                     } else {
                         getTheme().applyStyle(R.style.Theme_Normal_NormalDark, true);
-                        customThemeWrapper.setThemeType(CustomThemeSharedPreferencesUtils.DARK);
+                        customThemeWrapper.setThemeType(CustomThemeWrapper.DARK);
                     }
                 }
         }
@@ -533,12 +532,12 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
 
     protected void applyButtonTheme(Button button){
         button.setBackgroundTintList(ColorStateList.valueOf(customThemeWrapper.getColorAccent()));
-        button.setTextColor(customThemeWrapper.getFABIconColor());
+        button.setTextColor(customThemeWrapper.getFabIconColor());
     }
 
     protected void applyFABTheme(FloatingActionButton fab, boolean isCircular) {
         fab.setBackgroundTintList(ColorStateList.valueOf(customThemeWrapper.getColorAccent()));
-        fab.setImageTintList(ColorStateList.valueOf(customThemeWrapper.getFABIconColor()));
+        fab.setImageTintList(ColorStateList.valueOf(customThemeWrapper.getFabIconColor()));
         if (isCircular) {
             fab.setShapeAppearanceModel(fab.getShapeAppearanceModel().withCornerSize(new RelativeCornerSize(0.5f)));
         }

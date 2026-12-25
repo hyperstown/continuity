@@ -7,9 +7,9 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.EditText
 import android.widget.TextView
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -26,22 +26,22 @@ import eu.toldi.infinityforlemmy.moderation.AdminForms
 import eu.toldi.infinityforlemmy.moderation.ContentAction
 import eu.toldi.infinityforlemmy.moderation.ContentRef
 import eu.toldi.infinityforlemmy.moderation.ModeratedContent
-import eu.toldi.infinityforlemmy.moderation.ModeratorRoles
 import eu.toldi.infinityforlemmy.moderation.ModerationAPI
 import eu.toldi.infinityforlemmy.moderation.ModerationEntry
 import eu.toldi.infinityforlemmy.moderation.ModerationPage
+import eu.toldi.infinityforlemmy.moderation.ModeratorRoles
 import eu.toldi.infinityforlemmy.moderation.Vote
 import eu.toldi.infinityforlemmy.moderation.Votes
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
+import java.text.DateFormat
+import java.util.Date
+import javax.inject.Inject
+import javax.inject.Named
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import retrofit2.Retrofit
-import java.text.DateFormat
-import java.util.Date
-import javax.inject.Inject
-import javax.inject.Named
 
 class ModerationActivity : BaseActivity() {
     @Inject @field:Named("no_oauth") lateinit var holder: RetrofitHolder

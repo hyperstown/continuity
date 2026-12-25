@@ -437,20 +437,12 @@
     <string name="theme_item_post_type_background_color_detail">Primijenjeno na: Pozadinu tipa objave (SLIKA, TEKST, VIDEOZAPIS, GIF, POVEZNICA)</string>
     <string name="theme_item_post_type_text_color">Boja teksta tipa objave</string>
     <string name="theme_item_post_type_text_color_detail">Primijenjeno na: Boju teksta tipa objave (SLIKA, TEKST, VIDEOZAPIS, GIF, POVEZNICA)</string>
-    <string name="theme_item_spoiler_background_color">Boja pozadine znaka Spojlera</string>
-    <string name="theme_item_spoiler_background_color_detail">Primijenjeno na: Pozadinu znaka Spojlera</string>
-    <string name="theme_item_spoiler_text_color">Boja teksta znaka Spojlera</string>
-    <string name="theme_item_spoiler_text_color_detail">Primijenjeno na: Boju teksta u znaku Spojlera</string>
     <string name="theme_item_nsfw_background_color">Boja pozadine NSFW znaka</string>
     <string name="theme_item_nsfw_background_color_detail">Primijenjeno na: Pozadinu NSFW znaka</string>
     <string name="theme_item_nsfw_text_color">Boja teksta NSFW znaka</string>
     <string name="theme_item_nsfw_text_color_detail">Primijenjeno na: Boju teksta NSFW znaka</string>
-    <string name="theme_item_archived_tint">Boja ikone arhiviranog</string>
-    <string name="theme_item_archived_tint_detail">Primijenjeno na: Ikonu arhiviranog</string>
     <string name="theme_item_locked_icon_tint">Boja ikone za zaključano</string>
     <string name="theme_item_locked_icon_tint_detail">Primijenjeno na: Ikonu za zaključano</string>
-    <string name="theme_item_crosspost_icon_tint">Boja ikone Crossposta</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Primijenjeno na: Ikonu Crossposta</string>
     <string name="theme_item_stickied_post_icon_tint">Boja ikone zalijepljene objave</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Primijenjeno na: Ikonu zalijepljne objave</string>
     <string name="theme_item_subscribed_color">Pretplačen/a</string>
@@ -493,10 +485,8 @@
     <string name="theme_item_light_nav_bar">Boja ikone tamne navigacijske trake</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Promijeni boju ikone statusne trake nakon smanjenja alatne trake u imerzivnom sučelju</string>
     <string name="theme_item_available_on_android_8">Dostupno samo za Android 8.0 i iznad.</string>
-    <string name="theme_item_available_on_android_6">Dostupno samo za Android 6.0 i iznad.</string>
     <string name="predefined_themes">Predefinirane teme</string>
     <string name="user_themes">Vaše teme</string>
-    <string name="no_theme_name">Kako se ova tema zove\?</string>
     <string name="theme_name_hint">Ime teme</string>
     <string name="theme_name_indigo">Indigo</string>
     <string name="theme_name_indigo_dark">Indigo Tamno</string>
@@ -522,20 +512,13 @@
     <string name="delete_theme_dialog_message">Jeste li sigurni da želite obrisati %1$s\?</string>
     <string name="share_theme">Podijeli temu</string>
     <string name="change_theme_name">Promijeni ime</string>
-    <string name="theme_copied">Kopirano! Zalijepite i podijelite s drugima.</string>
-    <string name="copy_theme_faied">Nije moguće kopirati konfiguraciju teme</string>
-    <string name="cannot_find_theme">Nije moguće pronaći tu temu</string>
     <string name="import_theme">Uvezi temu</string>
     <string name="no_data_in_clipboard">Nije moguće pronaći podatke u međuspremniku</string>
     <!-- Fuzzy -->
     <string name="import_theme_success">Uvoz teme uspješan</string>
     <string name="parse_theme_failed">Rasčlana teme nije uspjela</string>
     <string name="duplicate_theme_name_dialog_title">Pronađen je duplikat teme</string>
-    <string name="duplicate_theme_name_dialog_message">U bazi podataka već postoji tema pod imenom %1$s. Želite li promijeniti ime uvezene teme\?</string>
-    <string name="rename">Preimenuj</string>
     <string name="override">Nadglasati</string>
-    <string name="color_picker">Birać boja</string>
-    <string name="invalid_color">Neispravna boja</string>
     <!-- Fuzzy -->
     <string name="delete_all_communities_success">Brisanje svih podreddita uspješno</string>
     <!-- Fuzzy -->
@@ -553,9 +536,6 @@
     <string name="secondary_text_preview">Sekundarni tekst</string>
     <string name="post_title_preview">Ovo je objava</string>
     <string name="post_content_preview">Ova fora s gravitacijom je prastara, ali svaki but padnem na nju.</string>
-    <string name="post_type_preview">OBJAVA</string>
-    <string name="comment_content_preview">Djevojka mi je rekla da ju uopće ne razumijem.
-\nNije mi jasno kako to misli.</string>
     <string name="edit_multi_reddit">Uredi Multireddit</string>
     <string name="delete_multi_reddit">Obriši Multireddit</string>
     <string name="report_successful">Prijavljeno</string>

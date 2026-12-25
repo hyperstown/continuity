@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
-import androidx.preference.PreferenceScreen;
+import androidx.preference.PreferenceGroup;
 
 import eu.toldi.infinityforlemmy.CustomFontReceiver;
 import eu.toldi.infinityforlemmy.CustomThemeWrapperReceiver;
@@ -43,14 +43,22 @@ public abstract class CustomFontPreferenceFragmentCompat extends PreferenceFragm
 
     /** Gives the preferences the colors and the font of the user. To be called again if some are added later. */
     protected void themePreferences() {
-        PreferenceScreen screen = getPreferenceScreen();
-        for (int i = 0; screen != null && i < screen.getPreferenceCount(); i++) {
-            Preference preference = screen.getPreference(i);
+        if (getPreferenceScreen() != null) {
+            themePreferences(getPreferenceScreen());
+        }
+    }
+
+    private void themePreferences(PreferenceGroup group) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            Preference preference = group.getPreference(i);
             if (preference instanceof CustomThemeWrapperReceiver) {
                 ((CustomThemeWrapperReceiver) preference).setCustomThemeWrapper(activity.customThemeWrapper);
             }
             if (preference instanceof CustomFontReceiver) {
                 ((CustomFontReceiver) preference).setCustomFont(activity.typeface, null, null);
+            }
+            if (preference instanceof PreferenceGroup) {
+                themePreferences((PreferenceGroup) preference);
             }
         }
     }

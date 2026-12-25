@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="16dp">
+
+        <View
+            android:id="@+id/color_sample"
+            android:layout_width="match_parent"
+            android:layout_height="96dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/color_code"
+            style="@style/FilterField"
+            app:boxStrokeColor="?attr/primaryTextColor"
+            app:prefixText="#">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/color_code"
+                android:digits="0123456789abcdefABCDEF"
+                android:fontFamily="?attr/font_family"
+                android:imeOptions="actionDone"
+                android:inputType="textCapCharacters|textNoSuggestions"
+                android:maxLength="8"
+                android:textColor="?attr/primaryTextColor"
+                android:textSize="?attr/font_default" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout style="@style/ColorBar">
+
+            <TextView
+                style="@style/ColorBarLabel"
+                android:text="A" />
+
+            <SeekBar
+                android:id="@+id/color_alpha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/color_opacity"
+                android:max="255" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/ColorBar">
+
+            <TextView
+                style="@style/ColorBarLabel"
+                android:text="R" />
+
+            <SeekBar
+                android:id="@+id/color_red"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/color_red"
+                android:max="255" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/ColorBar">
+
+            <TextView
+                style="@style/ColorBarLabel"
+                android:text="G" />
+
+            <SeekBar
+                android:id="@+id/color_green"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/color_green"
+                android:max="255" />
+
+        </LinearLayout>
+
+        <LinearLayout style="@style/ColorBar">
+
+            <TextView
+                style="@style/ColorBarLabel"
+                android:text="B" />
+
+            <SeekBar
+                android:id="@+id/color_blue"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/color_blue"
+                android:max="255" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -17,9 +17,6 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.utils.DownloadFileName
 import eu.toldi.infinityforlemmy.utils.MediaKind
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import okhttp3.Call
-import okhttp3.OkHttpClient
-import okhttp3.Request
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
@@ -27,6 +24,9 @@ import java.io.OutputStream
 import java.util.concurrent.ExecutionException
 import javax.inject.Inject
 import javax.inject.Named
+import okhttp3.Call
+import okhttp3.OkHttpClient
+import okhttp3.Request
 
 /** Saves one file. See [Downloads]. */
 class DownloadWorker(context: Context, parameters: WorkerParameters) : Worker(context, parameters) {

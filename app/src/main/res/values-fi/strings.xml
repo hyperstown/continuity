@@ -121,7 +121,6 @@
     <string name="post_filter_preference_activity_label">Viestin suodatus</string>
     <string name="post_title_preview">Tämä on viesti</string>
     <string name="settings_mute_video_title">Mykistä videot</string>
-    <string name="rename">Nimeä uudelleen</string>
     <string name="block_community">Estä yhteisö
 \n</string>
     <string name="action_more_options">Lisää valintoja</string>
@@ -155,7 +154,6 @@
     <string name="label_account">Tili</string>
     <string name="sort_time_12hours">12 tuntia</string>
     <string name="theme_preview_activity_label">Teeman esikatselu</string>
-    <string name="no_theme_name">Mikä on tämän teeman nimi\?</string>
     <string name="copy_all_raw_text">Kopioi kaikki raakatekstinä</string>
     <string name="invalid_response">Virheellinen vastaus palvelimelta</string>
     <string name="action_share_link">Jaa linkki</string>
@@ -255,7 +253,6 @@
     <string name="bottom_sheet_post_text">Teksti</string>
     <string name="only_nsfw">Vain NSFW</string>
     <string name="settings_link_handler_value_external_browser">Ulkoinen sovellus</string>
-    <string name="theme_item_spoiler_text_color">Paljastustekstin väri</string>
     <string name="always_on">Aina päällä</string>
     <string name="delete_post_success">Poisto onnistui</string>
     <string name="settings_gestures_and_buttons_title">Eleet ja painikkeet</string>
@@ -388,12 +385,10 @@
     <string name="share_theme">Jaa teema</string>
     <string name="comment_continue_thread">Jatka ketjua</string>
     <string name="no_communities">Yhteisöjä ei löytynyt</string>
-    <string name="color_picker">Värivalitsin</string>
     <string name="no_multi_reddits">Moniyhteisöjä ei löytynyt</string>
     <string name="sort_time_year">Vuosi</string>
     <string name="app_lock_timeout_10_mins">10 minuuttia</string>
     <string name="edit_theme_name">Muokkaa teeman nimeä</string>
-    <string name="theme_item_spoiler_background_color">Paljastuksen taustaväri</string>
     <string name="never">Ei koskaan</string>
     <string name="refresh_post_failed">Viestin päivittäminen epäonnistui</string>
     <string name="settings_nsfw_and_spoiler_dangerous_group_title">Vaaralliset</string>
@@ -429,7 +424,6 @@
     <string name="subscribe_failed">Tilaus epäonnistui</string>
     <string name="app_lock_timeout_6_hours">6 tuntia</string>
     <string name="no_camera_available">Kamerasovellusta ei ole käytettävissä</string>
-    <string name="invalid_color">Virheellinen väri</string>
     <string name="share">Jaa</string>
     <string name="all_communities">Kaikki yhteisöt</string>
     <string name="label_reddit">Lemmy</string>

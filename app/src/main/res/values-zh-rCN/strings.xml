@@ -445,20 +445,12 @@
     <string name="theme_item_post_type_background_color_detail">应用于：帖子类型的背景（图像、文本、视频、动图、链接）</string>
     <string name="theme_item_post_type_text_color">帖子类型文字颜色</string>
     <string name="theme_item_post_type_text_color_detail">应用于：帖子类型的文字颜色（图像、文本、视频、动图、链接）</string>
-    <string name="theme_item_spoiler_background_color">剧透背景色</string>
-    <string name="theme_item_spoiler_background_color_detail">适用于：剧透标签的背景</string>
-    <string name="theme_item_spoiler_text_color">剧透文字颜色</string>
-    <string name="theme_item_spoiler_text_color_detail">应用于：剧透标签的文字颜色</string>
     <string name="theme_item_nsfw_background_color">NSFW 背景色</string>
     <string name="theme_item_nsfw_background_color_detail">应用于：NSFW 标签的背景</string>
     <string name="theme_item_nsfw_text_color">NSFW 文字颜色</string>
     <string name="theme_item_nsfw_text_color_detail">应用于：NSFW 标签的文字颜色</string>
-    <string name="theme_item_archived_tint">已存档图标的颜色</string>
-    <string name="theme_item_archived_tint_detail">应用于：已存档图标</string>
     <string name="theme_item_locked_icon_tint">已锁定图标的颜色</string>
     <string name="theme_item_locked_icon_tint_detail">应用于：已锁定图标</string>
-    <string name="theme_item_crosspost_icon_tint">转发图标的颜色</string>
-    <string name="theme_item_crosspost_icon_tint_detail">应用于：转发图标</string>
     <string name="theme_item_stickied_post_icon_tint">置顶帖图标的颜色</string>
     <string name="theme_item_stickied_post_icon_tint_detail">适用于：置顶帖图标</string>
     <string name="theme_item_subscribed_color">已订阅</string>
@@ -504,10 +496,8 @@
     <string name="theme_item_light_nav_bar">深色导航栏图标颜色</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">在沉浸式界面中折叠工具栏后，更改状态栏图标的颜色</string>
     <string name="theme_item_available_on_android_8">仅在 Android 8.0 或以上版本中可用。</string>
-    <string name="theme_item_available_on_android_6">仅在 Android 6.0 或以上版本中可用。</string>
     <string name="predefined_themes">预设主题</string>
     <string name="user_themes">您的主题</string>
-    <string name="no_theme_name">这个主题叫什么名字？</string>
     <string name="theme_name_hint">主题名</string>
     <string name="theme_name_indigo">深蓝</string>
     <string name="theme_name_indigo_dark">深蓝暗黑</string>
@@ -530,20 +520,13 @@
     <string name="delete_theme_dialog_message">您确定要删除“%1$s”主题吗？</string>
     <string name="share_theme">分享主题</string>
     <string name="change_theme_name">修改名称</string>
-    <string name="theme_copied">复制成功！ 您现可以粘贴并将主题分享给他人。</string>
-    <string name="copy_theme_faied">无法复制主题配置</string>
-    <string name="cannot_find_theme">无法找到这个主题</string>
     <string name="import_theme">导入主题</string>
     <string name="no_data_in_clipboard">无法在剪贴板中找到数据</string>
     <string name="import_theme_success">导入主题成功</string>
     <string name="parse_theme_failed">解析主题失败</string>
     <string name="duplicate_theme_name_dialog_title">发现重复的主题</string>
-    <string name="duplicate_theme_name_dialog_message">数据库中有一个主题也叫做“%1$s”。是否更改当前被导入主题的名称？</string>
-    <string name="rename">重命名</string>
     <!-- Fuzzy -->
     <string name="override">覆盖</string>
-    <string name="color_picker">颜色选择器</string>
-    <string name="invalid_color">无效颜色</string>
     <string name="delete_all_communities_success">成功删除所有版块</string>
     <string name="delete_all_users_success">成功删除所有用户</string>
     <string name="delete_all_sort_types_success">成功删除所有排序类型</string>
@@ -555,9 +538,6 @@
     <string name="secondary_text_preview">次要文字</string>
     <string name="post_title_preview">这是一个帖子</string>
     <string name="post_content_preview">这个引人入胜的笑话有点老了，但我每次都为之倾倒。</string>
-    <string name="post_type_preview">帖子</string>
-    <string name="comment_content_preview">我送给我的女朋友一张“早日康复”的贺卡。
-\n她没有生病或遇到任何问题，但是她肯定会好起来的。</string>
     <string name="edit_multi_reddit">编辑聚合版块</string>
     <string name="delete_multi_reddit">删除聚合版块</string>
     <string name="report_successful">已举报</string>
@@ -994,14 +974,11 @@
     <string name="original_app">原版 Reddit 应用</string>
     <string name="all_recent_searches_deleted">所有近期搜索记录已删除</string>
     <string name="apply_to">"应用于"</string>
-    <string name="content_description_bottom_navigation_bar_button">底部导航栏按钮</string>
     <string name="content_description_close_search_panel">关闭搜索面板</string>
     <string name="content_description_compose_message">撰写消息</string>
     <string name="content_description_create_comment_filter">创建评论过滤器</string>
-    <string name="content_description_create_custom_theme">创建自定义主题</string>
     <string name="content_description_create_post_filter">创建帖子过滤器</string>
     <string name="content_description_delete_texts">删除文本</string>
-    <string name="content_description_fab">悬浮操作按钮</string>
     <string name="content_description_handle_link">管理链接</string>
     <string name="content_description_next_result">跳转至下一个结果</string>
     <string name="content_description_post_filter_add_user">向帖子过滤器添加用户</string>

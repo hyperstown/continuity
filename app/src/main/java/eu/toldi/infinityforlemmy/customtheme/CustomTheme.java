@@ -1,29 +1,15 @@
 package eu.toldi.infinityforlemmy.customtheme;
 
-import android.graphics.Color;
-
 import androidx.annotation.NonNull;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
-import com.google.gson.JsonDeserializationContext;
-import com.google.gson.JsonDeserializer;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParseException;
-import com.google.gson.JsonSerializationContext;
-import com.google.gson.JsonSerializer;
+import java.io.Serializable;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Type;
-import java.util.ArrayList;
-import java.util.Map;
-
+/** What a theme looks like, and when the app uses it. {@link ThemeItem} lists everything that it decides. */
 @Entity(tableName = "custom_themes")
-public class CustomTheme {
+public class CustomTheme implements Serializable {
     @PrimaryKey
     @NonNull
     @ColumnInfo(name = "name")
@@ -112,28 +98,12 @@ public class CustomTheme {
     public int postTypeBackgroundColor;
     @ColumnInfo(name = "post_type_text_color")
     public int postTypeTextColor;
-    @ColumnInfo(name = "spoiler_background_color")
-    public int spoilerBackgroundColor;
-    @ColumnInfo(name = "spoiler_text_color")
-    public int spoilerTextColor;
     @ColumnInfo(name = "nsfw_background_color")
     public int nsfwBackgroundColor;
     @ColumnInfo(name = "nsfw_text_color")
     public int nsfwTextColor;
-    @ColumnInfo(name = "flair_background_color")
-    public int flairBackgroundColor;
-    @ColumnInfo(name = "flair_text_color")
-    public int flairTextColor;
-    @ColumnInfo(name = "awards_background_color")
-    public int awardsBackgroundColor;
-    @ColumnInfo(name = "awards_text_color")
-    public int awardsTextColor;
-    @ColumnInfo(name = "archived_tint")
-    public int archivedTint;
     @ColumnInfo(name = "locked_icon_tint")
     public int lockedIconTint;
-    @ColumnInfo(name = "crosspost_icon_tint")
-    public int crosspostIconTint;
     @ColumnInfo(name = "upvote_ratio_icon_tint")
     public int upvoteRatioIconTint;
     @ColumnInfo(name = "stickied_post_icon_tint")
@@ -148,12 +118,12 @@ public class CustomTheme {
     public int username;
     @ColumnInfo(name = "subreddit")
     public int subreddit;
-    @ColumnInfo(name = "author_flair_text_color")
-    public int authorFlairTextColor;
     @ColumnInfo(name = "submitter")
     public int submitter;
     @ColumnInfo(name = "moderator")
     public int moderator;
+    @ColumnInfo(name = "admin")
+    public int admin;
     @ColumnInfo(name = "current_user")
     public int currentUser;
     @ColumnInfo(name = "single_comment_thread_background_color")
@@ -198,8 +168,6 @@ public class CustomTheme {
     public int sendMessageIconColor;
     @ColumnInfo(name = "fully_collapsed_comment_background_color")
     public int fullyCollapsedCommentBackgroundColor;
-    @ColumnInfo(name = "awarded_comment_background_color")
-    public int awardedCommentBackgroundColor;
     @ColumnInfo(name = "is_light_status_bar")
     public boolean isLightStatusBar;
     @ColumnInfo(name = "is_light_nav_bar")
@@ -207,186 +175,7 @@ public class CustomTheme {
     @ColumnInfo(name = "is_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface")
     public boolean isChangeStatusBarIconColorAfterToolbarCollapsedInImmersiveInterface;
 
-    public CustomTheme() {}
-
     public CustomTheme(@NonNull String name) {
         this.name = name;
-    }
-
-    public String getJSONModel() {
-        Gson gson = getGsonBuilder().create();
-        return gson.toJson(this);
-    }
-
-    private static GsonBuilder getGsonBuilder() {
-        GsonBuilder builder = new GsonBuilder();
-        builder.registerTypeAdapter(CustomTheme.class, new CustomThemeSerializer());
-        builder.registerTypeAdapter(CustomTheme.class, new CustomThemeDeserializer());
-        return builder;
-    }
-
-    public static CustomTheme fromJson(String json) throws JsonParseException {
-        Gson gson = getGsonBuilder().create();
-        return gson.fromJson(json, CustomTheme.class);
-    }
-
-    public static CustomTheme convertSettingsItemsToCustomTheme(ArrayList<CustomThemeSettingsItem> customThemeSettingsItems, String themeName) {
-        CustomTheme customTheme = new CustomTheme(themeName);
-
-        if (customThemeSettingsItems.isEmpty()) {
-            return customTheme;
-        }
-
-        customTheme.isLightTheme = customThemeSettingsItems.get(0).isEnabled;
-        customTheme.isDarkTheme = customThemeSettingsItems.get(1).isEnabled;
-        customTheme.isAmoledTheme = customThemeSettingsItems.get(2).isEnabled;
-        customTheme.colorPrimary = customThemeSettingsItems.get(3).colorValue;
-        customTheme.colorPrimaryDark = customThemeSettingsItems.get(4).colorValue;
-        customTheme.colorAccent = customThemeSettingsItems.get(5).colorValue;
-        customTheme.colorPrimaryLightTheme = customThemeSettingsItems.get(6).colorValue;
-        customTheme.primaryTextColor = customThemeSettingsItems.get(7).colorValue;
-        customTheme.secondaryTextColor = customThemeSettingsItems.get(8).colorValue;
-        customTheme.postTitleColor = customThemeSettingsItems.get(9).colorValue;
-        customTheme.postContentColor = customThemeSettingsItems.get(10).colorValue;
-        customTheme.readPostTitleColor = customThemeSettingsItems.get(11).colorValue;
-        customTheme.readPostContentColor = customThemeSettingsItems.get(12).colorValue;
-        customTheme.commentColor = customThemeSettingsItems.get(13).colorValue;
-        customTheme.buttonTextColor = customThemeSettingsItems.get(14).colorValue;
-        customTheme.chipTextColor = customThemeSettingsItems.get(15).colorValue;
-        customTheme.linkColor = customThemeSettingsItems.get(16).colorValue;
-        customTheme.receivedMessageTextColor = customThemeSettingsItems.get(17).colorValue;
-        customTheme.sentMessageTextColor = customThemeSettingsItems.get(18).colorValue;
-        customTheme.backgroundColor = customThemeSettingsItems.get(19).colorValue;
-        customTheme.cardViewBackgroundColor = customThemeSettingsItems.get(20).colorValue;
-        customTheme.readPostCardViewBackgroundColor = customThemeSettingsItems.get(21).colorValue;
-        customTheme.filledCardViewBackgroundColor = customThemeSettingsItems.get(22).colorValue;
-        customTheme.readPostFilledCardViewBackgroundColor = customThemeSettingsItems.get(23).colorValue;
-        customTheme.commentBackgroundColor = customThemeSettingsItems.get(24).colorValue;
-        customTheme.fullyCollapsedCommentBackgroundColor = customThemeSettingsItems.get(25).colorValue;
-        customTheme.receivedMessageBackgroundColor = customThemeSettingsItems.get(26).colorValue;
-        customTheme.sentMessageBackgroundColor = customThemeSettingsItems.get(27).colorValue;
-        customTheme.bottomAppBarBackgroundColor = customThemeSettingsItems.get(28).colorValue;
-        customTheme.primaryIconColor = customThemeSettingsItems.get(29).colorValue;
-        customTheme.bottomAppBarIconColor = customThemeSettingsItems.get(30).colorValue;
-        customTheme.postIconAndInfoColor = customThemeSettingsItems.get(31).colorValue;
-        customTheme.commentIconAndInfoColor = customThemeSettingsItems.get(32).colorValue;
-        customTheme.fabIconColor = customThemeSettingsItems.get(33).colorValue;
-        customTheme.sendMessageIconColor = customThemeSettingsItems.get(34).colorValue;
-        customTheme.toolbarPrimaryTextAndIconColor = customThemeSettingsItems.get(35).colorValue;
-        customTheme.toolbarSecondaryTextColor = customThemeSettingsItems.get(36).colorValue;
-        customTheme.circularProgressBarBackground = customThemeSettingsItems.get(37).colorValue;
-        customTheme.mediaIndicatorIconColor = customThemeSettingsItems.get(38).colorValue;
-        customTheme.mediaIndicatorBackgroundColor = customThemeSettingsItems.get(39).colorValue;
-        customTheme.tabLayoutWithExpandedCollapsingToolbarTabBackground = customThemeSettingsItems.get(40).colorValue;
-        customTheme.tabLayoutWithExpandedCollapsingToolbarTextColor = customThemeSettingsItems.get(41).colorValue;
-        customTheme.tabLayoutWithExpandedCollapsingToolbarTabIndicator = customThemeSettingsItems.get(42).colorValue;
-        customTheme.tabLayoutWithCollapsedCollapsingToolbarTabBackground = customThemeSettingsItems.get(43).colorValue;
-        customTheme.tabLayoutWithCollapsedCollapsingToolbarTextColor = customThemeSettingsItems.get(44).colorValue;
-        customTheme.tabLayoutWithCollapsedCollapsingToolbarTabIndicator = customThemeSettingsItems.get(45).colorValue;
-        customTheme.upvoted = customThemeSettingsItems.get(46).colorValue;
-        customTheme.downvoted = customThemeSettingsItems.get(47).colorValue;
-        customTheme.postTypeBackgroundColor = customThemeSettingsItems.get(48).colorValue;
-        customTheme.postTypeTextColor = customThemeSettingsItems.get(49).colorValue;
-        customTheme.spoilerBackgroundColor = customThemeSettingsItems.get(50).colorValue;
-        customTheme.spoilerTextColor = customThemeSettingsItems.get(51).colorValue;
-        customTheme.nsfwBackgroundColor = customThemeSettingsItems.get(52).colorValue;
-        customTheme.nsfwTextColor = customThemeSettingsItems.get(53).colorValue;
-        customTheme.archivedTint = customThemeSettingsItems.get(54).colorValue;
-        customTheme.lockedIconTint = customThemeSettingsItems.get(55).colorValue;
-        customTheme.crosspostIconTint = customThemeSettingsItems.get(56).colorValue;
-        customTheme.upvoteRatioIconTint = customThemeSettingsItems.get(57).colorValue;
-        customTheme.stickiedPostIconTint = customThemeSettingsItems.get(58).colorValue;
-        customTheme.noPreviewPostTypeIconTint = customThemeSettingsItems.get(59).colorValue;
-        customTheme.subscribed = customThemeSettingsItems.get(60).colorValue;
-        customTheme.unsubscribed = customThemeSettingsItems.get(61).colorValue;
-        customTheme.username = customThemeSettingsItems.get(62).colorValue;
-        customTheme.subreddit = customThemeSettingsItems.get(63).colorValue;
-        customTheme.submitter = customThemeSettingsItems.get(64).colorValue;
-        customTheme.moderator = customThemeSettingsItems.get(65).colorValue;
-        customTheme.currentUser = customThemeSettingsItems.get(66).colorValue;
-        customTheme.singleCommentThreadBackgroundColor = customThemeSettingsItems.get(67).colorValue;
-        customTheme.unreadMessageBackgroundColor = customThemeSettingsItems.get(68).colorValue;
-        customTheme.dividerColor = customThemeSettingsItems.get(69).colorValue;
-        customTheme.noPreviewPostTypeBackgroundColor = customThemeSettingsItems.get(70).colorValue;
-        customTheme.voteAndReplyUnavailableButtonColor = customThemeSettingsItems.get(71).colorValue;
-        customTheme.commentVerticalBarColor1 = customThemeSettingsItems.get(72).colorValue;
-        customTheme.commentVerticalBarColor2 = customThemeSettingsItems.get(73).colorValue;
-        customTheme.commentVerticalBarColor3 = customThemeSettingsItems.get(74).colorValue;
-        customTheme.commentVerticalBarColor4 = customThemeSettingsItems.get(75).colorValue;
-        customTheme.commentVerticalBarColor5 = customThemeSettingsItems.get(76).colorValue;
-        customTheme.commentVerticalBarColor6 = customThemeSettingsItems.get(77).colorValue;
-        customTheme.commentVerticalBarColor7 = customThemeSettingsItems.get(78).colorValue;
-        customTheme.navBarColor = customThemeSettingsItems.get(79).colorValue;
-        customTheme.isLightStatusBar = customThemeSettingsItems.get(80).isEnabled;
-        customTheme.isLightNavBar = customThemeSettingsItems.get(81).isEnabled;
-        customTheme.isChangeStatusBarIconColorAfterToolbarCollapsedInImmersiveInterface = customThemeSettingsItems.get(82).isEnabled;
-
-
-        return customTheme;
-    }
-
-    private static class CustomThemeSerializer implements JsonSerializer<CustomTheme> {
-        @Override
-        public JsonElement serialize(CustomTheme src, Type typeofSrc, JsonSerializationContext context) {
-            JsonObject obj = new JsonObject();
-
-            for (Field field : src.getClass().getDeclaredFields()) {
-                try {
-                    if (field.getType() == int.class) {
-                        obj.addProperty(field.getName(), String.format("#%08X", field.getInt(src)));
-                    } else {
-                        obj.add(field.getName(), context.serialize(field.get(src)));
-                    }
-                } catch (IllegalAccessException ignored) {
-                }
-            }
-            return obj;
-        }
-    }
-
-    private static class CustomThemeDeserializer implements JsonDeserializer<CustomTheme> {
-        @Override
-        public CustomTheme deserialize(JsonElement json, Type typeOfT, JsonDeserializationContext context) throws JsonParseException {
-            CustomTheme customTheme = new CustomTheme();
-
-            JsonObject obj = json.getAsJsonObject();
-
-            for (Map.Entry<String, JsonElement> entry : obj.entrySet()) {
-
-                Field field;
-                try {
-                    field = customTheme.getClass().getDeclaredField(entry.getKey());
-                } catch (NoSuchFieldException e) {
-                    // Field not found, skip
-                    continue;
-                }
-
-                JsonElement value = entry.getValue();
-
-                try {
-                    Class<?> type = field.getType();
-                    if (int.class.equals(type)) {
-                        if (value.getAsJsonPrimitive().isString()) {
-                            // Hex or text color string
-                            field.set(customTheme, Color.parseColor(value.getAsString()));
-                        } else {
-                            // Int color
-                            field.set(customTheme, value.getAsInt());
-                        }
-                    } else if (String.class.equals(type)) {
-                        field.set(customTheme, value.getAsString());
-                    } else if (boolean.class.equals(type)) {
-                        field.set(customTheme, value.getAsBoolean());
-                    }
-
-                } catch (IllegalAccessException e) {
-                    throw new JsonParseException("Failed to access theme field.");
-                } catch (IllegalArgumentException e) {
-                    throw new JsonParseException("Invalid color string.");
-                }
-
-            }
-            return customTheme;
-        }
     }
 }

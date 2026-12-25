@@ -427,20 +427,12 @@
     <string name="theme_item_post_type_background_color_detail">Zastosowano dla: Tło dla rodzajów postów (OBRAZ, TEKST, WIDEO, GIF, LINK)</string>
     <string name="theme_item_post_type_text_color">Kolor tekstu od typu posta</string>
     <string name="theme_item_post_type_text_color_detail">Zastosowano dla: Kolor tekstu dla rodzajów postów (OBRAZ, TEKST, WIDEO, GIF, LINK)</string>
-    <string name="theme_item_spoiler_background_color">Kolor tła spojlerów</string>
-    <string name="theme_item_spoiler_background_color_detail">Zastosowano dla: Tło spojlerów</string>
-    <string name="theme_item_spoiler_text_color">Kolor tekstu spojlerów</string>
-    <string name="theme_item_spoiler_text_color_detail">Zastosowano dla: Kolor tekstu spojlerów</string>
     <string name="theme_item_nsfw_background_color">Kolor tła NSFW</string>
     <string name="theme_item_nsfw_background_color_detail">Zastosowano dla: Tło postu NSFW</string>
     <string name="theme_item_nsfw_text_color">Kolor tekstu NSFW</string>
     <string name="theme_item_nsfw_text_color_detail">Zastosowano dla: Kolor tekstu postów NSFW</string>
-    <string name="theme_item_archived_tint">Kolor ikony zarchiwizowania</string>
-    <string name="theme_item_archived_tint_detail">Zastosowano dla: Ikona zarchiwizowania</string>
     <string name="theme_item_locked_icon_tint">Kolor ikony zablokowania</string>
     <string name="theme_item_locked_icon_tint_detail">Zastosowano dla: Ikona zablokowania</string>
-    <string name="theme_item_crosspost_icon_tint">Kolor ikony crosspostu</string>
-    <string name="theme_item_crosspost_icon_tint_detail">Zastosowano dla: Kolor ikony crosspostu</string>
     <string name="theme_item_stickied_post_icon_tint">Kolor ikony przypiętego posta</string>
     <string name="theme_item_stickied_post_icon_tint_detail">Zastosowano dla: Ikona przypiętego posta</string>
     <string name="theme_item_subscribed_color">Zasubskrybowano</string>
@@ -483,10 +475,8 @@
     <string name="theme_item_light_nav_bar">Kolor ikon ciemnego paska nawigacji</string>
     <string name="theme_item_change_status_bar_icon_color_after_toolbar_collapsed_in_immersive_interface">Zmień kolor ikony paska stanu po zwinięciu paska narzędzi w interfejsie immersyjnym</string>
     <string name="theme_item_available_on_android_8">Dostępne tylko dla Androida 8.0 lub nowszego.</string>
-    <string name="theme_item_available_on_android_6">Dostępne tylko dla Androida 6.0 lub nowszego.</string>
     <string name="predefined_themes">Predefiniowane motywy</string>
     <string name="user_themes">Twoje motywy</string>
-    <string name="no_theme_name">Jaka jest nazwa tego motywu\?</string>
     <string name="theme_name_hint">Nazwa motywu</string>
     <string name="theme_name_indigo">Indigo</string>
     <string name="theme_name_indigo_dark">Indigo Dark</string>
@@ -512,19 +502,12 @@
     <string name="delete_theme_dialog_message">Jesteś pewny aby usunąć %1$s\?</string>
     <string name="share_theme">Udostępnij motyw</string>
     <string name="change_theme_name">Zmień nazwę</string>
-    <string name="theme_copied">Skopiowano! Wklej i udostępniaj innym osobą.</string>
-    <string name="copy_theme_faied">Nie można skopiować konfiguracji motywu</string>
-    <string name="cannot_find_theme">Nie można znaleźć tego motywu</string>
     <string name="import_theme">Importuj motyw</string>
     <string name="no_data_in_clipboard">Nie można znaleźć danych w schowku</string>
     <string name="import_theme_success">Pomyślnie zaimportowano motyw</string>
     <string name="parse_theme_failed">Analiza motywu nie powiodła się</string>
     <string name="duplicate_theme_name_dialog_title">Znaleziono zduplikowany motyw</string>
-    <string name="duplicate_theme_name_dialog_message">Motyw w bazie danych też jest nazwany %1$s. Czy chcesz zmienić nazwę zaimportowanego motywu\?</string>
-    <string name="rename">Zmień nazwę</string>
     <string name="override">Nadpisz</string>
-    <string name="color_picker">Narzędzie do wybierania kolorów</string>
-    <string name="invalid_color">Niepoprawny kolor</string>
     <string name="delete_all_communities_success">Pomyślnie usunięto wszystkie subreddity</string>
     <string name="delete_all_users_success">Pomyślnie usunięto wszystkich użytkowników</string>
     <string name="delete_all_sort_types_success">Pomyślnie usunięto wszystkie typy sortowania</string>
@@ -535,10 +518,7 @@
     <string name="secondary_text_preview">Tekst dodatkowy</string>
     <string name="post_title_preview">To jest post</string>
     <string name="post_content_preview">Ten żart o grawitacji trochę się starzeje, ale za każdym razem daję się nabrać.</string>
-    <string name="post_type_preview">POST</string>
     <!-- Fuzzy -->
-    <string name="comment_content_preview">Mam dla mojej dziewczyny kartę \"Wkrótce będzie lepiej\".
-\nNie jest chora ani nic, ale na pewno może stać się lepsza.</string>
     <string name="edit_multi_reddit">Edytuj multireddit</string>
     <string name="delete_multi_reddit">Usuń Multireddit</string>
     <string name="report_successful">Zgłoszono</string>

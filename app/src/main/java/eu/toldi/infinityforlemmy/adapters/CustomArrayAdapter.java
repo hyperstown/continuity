@@ -7,10 +7,9 @@ import android.widget.ArrayAdapter;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 
 import java.util.List;
-
-import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 
 public class CustomArrayAdapter extends ArrayAdapter<String> {
 
