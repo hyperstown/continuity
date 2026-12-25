@@ -27,7 +27,7 @@ internal object MarkdownRenderer {
     /** The colors and the font of a text, and what its links open. */
     open class Look(
         val activity: BaseActivity,
-        @ColorInt private val color: Int,
+        @ColorInt val color: Int,
         @ColorInt private val linkColor: Int = activity.customThemeWrapper.linkColor,
     ) : AbstractMarkwonPlugin() {
         /** Whether what the links in the view lead to may be NSFW. */
@@ -64,6 +64,7 @@ internal object MarkdownRenderer {
         // Lemmy shows HTML as it was typed, so there is no plugin for that.
         val builder = Markwon.builder(activity)
             .usePlugin(look)
+            .usePlugin(CodeColors(look.color))
             .usePlugin(StrikethroughPlugin.create())
             .usePlugin(tables)
             .usePlugin(MovementMethodPlugin.create(touch))
