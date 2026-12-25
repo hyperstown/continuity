@@ -22,6 +22,7 @@ import com.livefront.bridge.Bridge;
 import org.greenrobot.eventbus.EventBus;
 import org.greenrobot.eventbus.Subscribe;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -31,6 +32,7 @@ import javax.inject.Named;
 
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
 import eu.toldi.infinityforlemmy.Infinity;
+import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.SortType;
@@ -310,11 +312,13 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         }
     }
 
-    /** The title says how the comments in front are sorted. */
+    /** The title says how many comments are in front, and how they are sorted. */
     @Override
     public void displaySortType() {
         PostPageFragment page = getPage();
-        setTitle(page == null || page.getSortType() == null ? "" : page.getSortType().describe(this));
+        Integer count = page == null ? null : page.getCommentCount();
+        setTitle(count == null ? "" : getResources().getQuantityString(R.plurals.n_comments, count, NumberFormat.getInstance().format(count)));
+        getSupportActionBar().setSubtitle(count == null || page.getSortType() == null ? null : page.getSortType().describe(this));
     }
 
     @Override

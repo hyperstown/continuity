@@ -8,6 +8,12 @@
         app:summary="@string/settings_separate_post_and_comments_summary" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="true"
+        app:key="show_original_post"
+        app:title="@string/settings_show_original_post"
+        app:summary="@string/settings_show_original_post_summary" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="hide_post_type"
         app:title="@string/settings_hide_post_type" />

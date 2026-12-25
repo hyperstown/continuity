@@ -45,6 +45,7 @@ import javax.inject.Inject
 import javax.inject.Named
 import org.greenrobot.eventbus.EventBus
 import org.greenrobot.eventbus.Subscribe
+import org.json.JSONObject
 import retrofit2.Call
 
 /**
@@ -93,6 +94,14 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
     lateinit var sorts: SharedPreferences
 
     @Inject
+    @field:Named("post_details")
+    lateinit var screenSettings: SharedPreferences
+
+    @Inject
+    @field:Named("nsfw_and_spoiler")
+    lateinit var nsfwSettings: SharedPreferences
+
+    @Inject
     @field:Named("current_account")
     lateinit var currentAccount: SharedPreferences
 
@@ -108,6 +117,12 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
     /** Null until it is there. The object stays the same when the post changes. */
     val post: LiveData<Post?> get() = shownPost
     private val shownPost = MutableLiveData<Post?>()
+
+    /** The post that this one was made from, if its text says so and the instance knows it. */
+    val original: LiveData<Post?> get() = shownOriginal
+    private val shownOriginal = MutableLiveData<Post?>()
+    /** What was asked for. */
+    private var originalAddress: String? = null
 
     /** Why there is no post. */
     val postFailure: LiveData<LoadFailure?> get() = shownPostFailure
@@ -257,6 +272,33 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
     private fun takePost(post: Post) {
         shownPost.value = post
         readFilters(post.subredditNamePrefixed)
+        findOriginal(post)
+    }
+
+    private fun findOriginal(post: Post) {
+        val address = CrosspostText.findOriginal(post.selfText)
+        if (address == originalAddress || !screenSettings.getBoolean(SharedPreferencesUtils.SHOW_ORIGINAL_POST, true)) {
+            return
+        }
+        originalAddress = address
+        shownOriginal.value = null
+        if (address == null) {
+            return
+        }
+        ApiCall.start(api.resolveObject(address, token), { body ->
+            ParsePost.parseBasicData(JSONObject(body).getJSONObject("post")).also { enricher.enrich(listOf(it)) }
+        }, object : ApiCall.Listener<Post> {
+            override fun onSuccess(result: Post) {
+                val isShown = !result.isDeleted && !result.isRemoved
+                        && (!result.isNSFW || SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account))
+                if (address == originalAddress && result.id != postId && isShown) {
+                    shownOriginal.value = result
+                }
+            }
+
+            // The text still has the link.
+            override fun onFailure(failure: LoadFailure) = Unit
+        })
     }
 
     private fun readFilters(community: String) = executor.execute {
@@ -567,14 +609,15 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
         }
         if (!isVisitCounted) {
             isVisitCounted = true
-            // With the token, the instance counts the post as read.
-            val isKnownReader = token != null && actions.remembersReadPosts()
-            FetchPost.fetchPost(retrofit.retrofit, postId, if (isKnownReader) token else null, enricher, object : ApiCall.Listener<Post> {
+            // The instance counts the post as read if it knows who asks.
+            val isKnown = actions.remembersReadPosts()
+            val client = if (isKnown) retrofit.retrofit else retrofit.forAccount(retrofit.baseURL, null)
+            FetchPost.fetchPost(client, postId, token.takeIf { isKnown }, enricher, object : ApiCall.Listener<Post> {
                 override fun onSuccess(result: Post) {
-                    if (isKnownReader || token == null) {
+                    if (isKnown || token == null) {
                         renew(result)
                     } else {
-                        // Without it, the answer does not know about the user's votes and so on.
+                        // The answer does not know about the user's votes and so on.
                         post.crossposts = result.crossposts
                         shownPost.value = post
                     }
@@ -600,6 +643,10 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
 
     @Subscribe
     fun onPostChanged(event: PostChangedEvent) {
+        original.value?.takeIf { it.id == event.post.id }?.let {
+            it.update(event.post)
+            shownOriginal.value = it
+        }
         val post = post.value
         if (post == null || post.id != event.post.id) {
             return
@@ -609,6 +656,7 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
         post.update(event.post)
         post.newComments = newComments
         shownPost.value = post
+        findOriginal(post)
     }
 
     @Subscribe

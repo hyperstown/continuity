@@ -56,6 +56,7 @@ import eu.toldi.infinityforlemmy.post.PostFeed
 import eu.toldi.infinityforlemmy.post.PostPageModel
 import eu.toldi.infinityforlemmy.post.PostSettings
 import eu.toldi.infinityforlemmy.post.row.Autoplay
+import eu.toldi.infinityforlemmy.post.row.OriginalPostAdapter
 import eu.toldi.infinityforlemmy.post.row.PostRows
 import eu.toldi.infinityforlemmy.post.row.PostScreenAdapter
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -131,9 +132,11 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
         val comments = CommentRows(screen, Glide.with(this@PostPageFragment), commentActions, CommentRows.Place.DISCUSSION,
             readCommentSettings(), model.switched, CommentListener())
         val post = PostScreenAdapter(posts, post)
+        val original = OriginalPostAdapter(PostRows(screen, Glide.with(this@PostPageFragment), postActions, null, videos, PostRows.Place.FEED, false,
+            readOriginalSettings(), OriginalListener()))
         val discussion = DiscussionAdapter(comments, NoticeListener())
         /** How many rows are above the comments in their list. */
-        val rowsBefore = if (isSideBySide) 0 else this.post.itemCount
+        val rowsBefore get() = if (isSideBySide) 0 else post.itemCount + original.itemCount
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -196,6 +199,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         model.post.observe(viewLifecycleOwner) { it?.let(::showPost) }
+        model.original.observe(viewLifecycleOwner) { content?.original?.post = it }
         model.lines.observe(viewLifecycleOwner) { showLines() }
         model.postFailure.observe(viewLifecycleOwner, ::showFailure)
         model.isRefreshing.observe(viewLifecycleOwner) { views.refresh.isRefreshing = it }
@@ -239,6 +243,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
             }
         }
         updateMenu()
+        screen.displaySortType()
     }
 
     /**
@@ -259,9 +264,12 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     private fun showContent(post: Post) {
         val content = Content(post)
         this.content = content
-        views.postList.adapter = if (isSideBySide) content.post else ConcatAdapter(content.post, content.discussion)
+        content.original.post = model.original.value
         if (isSideBySide) {
+            views.postList.adapter = ConcatAdapter(content.post, content.original)
             views.commentList.adapter = content.discussion
+        } else {
+            views.postList.adapter = ConcatAdapter(content.post, content.original, content.discussion)
         }
         showLines()
     }
@@ -276,6 +284,10 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
         // Next to its comments, the post is always on the screen, so a video would never stop.
         return if (isSideBySide) read.withoutAutoplay() else read
     }
+
+    /** A row as small as possible: most of what is in there is also in the post. */
+    private fun readOriginalSettings() = PostSettings.forViewer(screen, getAccount(), settings, nsfwSettings, history, currentAccount)
+        .copy(layout = SharedPreferencesUtils.POST_LAYOUT_COMPACT, linkLayout = -1, columns = 1, compactButtonsHidden = false)
 
     private fun readCommentSettings() = CommentSettings.read(screen, settings, currentAccount)
 
@@ -462,6 +474,9 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     /** How the comments are sorted, or null until that is known. */
     fun getSortType(): SortType.Type? = if (view == null) null else model.sort.value
 
+    /** Null until the post is there. */
+    fun getCommentCount(): Int? = if (view == null) null else model.post.value?.nComments
+
     override fun sortTypeSelected(sortType: SortType) = model.sortBy(sortType.type)
 
     private fun writeComment() {
@@ -491,6 +506,19 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
             val community = model.post.value!!.subredditNamePrefixed
             startActivity(FilteredPostsActivity.intent(screen, PostFeed.community(community), filter))
         }
+    }
+
+    private inner class OriginalListener : PostRows.Listener {
+        override fun openPost(post: Post) = startActivity(ViewPostDetailActivity.intent(screen, post))
+
+        override fun openComments(post: Post) = openPost(post)
+
+        override fun openMenu(post: Post) = PostMenuBottomSheetFragment.show(this@PostPageFragment, post)
+
+        // Its labels do not lead anywhere.
+        override fun showOnly(type: Int) = Unit
+
+        override fun showOnlyNsfw() = Unit
     }
 
     private inner class CommentListener : CommentRows.Listener {
