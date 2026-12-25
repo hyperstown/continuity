@@ -8,6 +8,7 @@ import androidx.annotation.ColorInt
 import com.bumptech.glide.RequestManager
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import io.noties.markwon.ext.tables.TablePlugin
+import io.noties.markwon.ext.tables.TableRowSpan
 
 /**
  * Shows Markdown texts in single views, such as the rows of a list.
@@ -41,7 +42,12 @@ class RowMarkdown @JvmOverloads constructor(
         // Setting it again would undo what the user has opened or selected.
         if ((view.tag as? Shown)?.markdown != markdown) {
             markwon.setMarkdown(view, markdown)
+            // Tables are drawn, so a screen reader does not find them in the text itself.
+            view.contentDescription = if (hasTables(view.text)) LemmyMarkdown.toPreviewText(markdown) else null
         }
         view.tag = Shown(markdown, isNsfw)
     }
+
+    private fun hasTables(text: CharSequence) =
+        (text as? Spanned)?.getSpans(0, text.length, TableRowSpan::class.java).orEmpty().isNotEmpty()
 }
