@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check Retrofit's reflected return types in the actual Android release artifact."""
+"""Check that the finished APK still has the return types of the API's functions, which Retrofit reads at run time."""
 import argparse
 import os
 from pathlib import Path
@@ -23,30 +23,26 @@ def find_dexdump():
 
 
 def verify(apk):
-    expected = {
-        "userUnreadCount": "Lretrofit2/Call<Leu/toldi/infinityforlemmy/message/MessageCount;>;",
-        "privateMessageList": "Lretrofit2/Call<Ljava/lang/String;>;",
-        "getUserPostsListenableFuture":
-            "Lcom/google/common/util/concurrent/ListenableFuture<Lretrofit2/Response<Ljava/lang/String;>;>;",
-    }
-    matched = set()
+    """R8 can remove what a function returns. Retrofit reads it when the app runs, so the request would fail only then."""
+    request = re.compile(r"Lretrofit2/http/(GET|POST|PUT|PATCH|DELETE|HEAD|HTTP);")
+    functions = []
     method = None
     with subprocess.Popen([find_dexdump(), "-a", "-n", apk], stdout=subprocess.PIPE,
                           text=True, errors="replace") as process:
         for line in process.stdout:
-            if line.startswith("Annotations on method #"):
-                method = line.rstrip().split("'")[-2]
-            elif method in expected and "Ldalvik/annotation/Signature;" in line:
-                signature = "".join(re.findall(r'"([^"]*)"', line))
-                if signature.endswith(")" + expected[method]):
-                    matched.add(method)
-                method = None
+            if line.startswith("Annotations on"):
+                method = {"name": line.split("'")[1]} if line.startswith("Annotations on method #") else None
+            elif method and request.search(line):
+                functions.append(method)
+            elif method and "Ldalvik/annotation/Signature;" in line:
+                method["signature"] = "".join(re.findall(r'"([^"]*)"', line))
         if process.wait():
             raise SystemExit("dexdump could not read the APK.")
-    missing = expected.keys() - matched
-    if missing:
-        sys.exit("Missing release API signatures for " + ", ".join(sorted(missing)))
-    print("Release APK retains Retrofit call, message DTO and paged response signatures.")
+    broken = [method["name"] for method in functions
+              if not re.search(r"\)L.+<.+>;$", method.get("signature", ""))]
+    if broken or not functions:
+        sys.exit("Missing return types of API functions: " + (", ".join(sorted(broken)) or "there are no functions at all"))
+    print(f"All {len(functions)} API functions in the release say what they return.")
 
 
 if __name__ == "__main__":
