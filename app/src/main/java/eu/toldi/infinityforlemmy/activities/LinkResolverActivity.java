@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ResolveInfo;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -291,18 +292,38 @@ public class LinkResolverActivity extends BaseActivity {
     private void openPage() {
         Uri page = Uri.parse(url.toString());
         String choice = mSharedPreferences.getString(SharedPreferencesUtils.LINK_HANDLER, "0");
+        // If the user wants a browser, Android itself looks for the website's own app first.
         boolean isOpen = choice.equals("0") ? openInBrowser(this, page) || openInCustomTab(page)
-                : choice.equals("1") && (openInCustomTab(page) || openInBrowser(this, page));
+                : openInOwnApp(page) || choice.equals("1") && (openInCustomTab(page) || openInBrowser(this, page));
         if (!isOpen) {
             startActivity(new Intent(this, WebViewActivity.class).setData(page));
         }
         finish();
     }
 
+    private static boolean isForThisApp(Activity activity, Intent intent) {
+        return new Intent(intent).setPackage(activity.getPackageName()).resolveActivity(activity.getPackageManager()) != null;
+    }
+
+    /** @return whether the website has an app of its own here, which the user lets open its links */
+    private boolean openInOwnApp(Uri page) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || isForThisApp(this, intent)
+                || !mSharedPreferences.getBoolean(SharedPreferencesUtils.PREFER_NATIVE_APPS, true)) {
+            return false;
+        }
+        try {
+            startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_REQUIRE_NON_BROWSER));
+            return true;
+        } catch (ActivityNotFoundException | SecurityException e) {
+            return false;
+        }
+    }
+
     /** @return whether there is an app for the page */
     static boolean openInBrowser(Activity activity, Uri page) {
         Intent intent = new Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE);
-        if (new Intent(intent).setPackage(activity.getPackageName()).resolveActivity(activity.getPackageManager()) != null) {
+        if (isForThisApp(activity, intent)) {
             // This app opens the links of this website, so only a browser may be asked: anything else ends up here again.
             intent.setSelector(new Intent(Intent.ACTION_VIEW, Uri.fromParts("http", "", null))
                     .addCategory(Intent.CATEGORY_BROWSABLE));

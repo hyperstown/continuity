@@ -36,6 +36,12 @@
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
+        app:key="leave_out_subscribed"
+        app:title="@string/settings_leave_out_subscribed"
+        app:summary="@string/settings_leave_out_subscribed_summary" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="false"
         app:key="hide_post_type"
         app:title="@string/settings_hide_post_type" />
 

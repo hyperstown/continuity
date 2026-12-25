@@ -7,6 +7,13 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/action_only_in_titles_post_fragment"
+        android:checkable="true"
+        android:orderInCategory="101"
+        android:title="@string/action_only_in_titles"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_filter_posts_post_fragment"
         android:orderInCategory="101"
         android:title="@string/filter_posts"

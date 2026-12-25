@@ -10,6 +10,17 @@
         app:title="@string/settings_link_handler_title"
         app:useSimpleSummaryProvider="true" />
 
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="true"
+        app:key="prefer_native_apps"
+        app:title="@string/settings_prefer_apps"
+        app:summary="@string/settings_prefer_apps_summary" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
+        app:key="open_by_default"
+        app:title="@string/settings_open_by_default"
+        app:summary="@string/settings_open_by_default_summary" />
+
     <eu.toldi.infinityforlemmy.customviews.CustomFontListPreference
         app:defaultValue="0"
         app:entries="@array/main_page_back_button_action"

@@ -1,12 +1,18 @@
 package eu.toldi.infinityforlemmy.settings;
 
+import android.content.ActivityNotFoundException;
 import android.content.ComponentName;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.widget.Toast;
 
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
+import androidx.preference.Preference;
 
 import org.greenrobot.eventbus.EventBus;
 
@@ -32,6 +38,21 @@ public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmen
         ListPreference imageProxyFallback = findPreference(SharedPreferencesUtils.IMAGE_PROXY_FALLBACK);
         EditTextPreference postFeedMaxResolution = findPreference(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION);
         ListPreference iconPreference = findPreference(SharedPreferencesUtils.ICON_PREFERENCE);
+
+        // Older versions of Android ask the user themselves which app opens a link.
+        findPreference(SharedPreferencesUtils.PREFER_NATIVE_APPS).setVisible(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R);
+        Preference openByDefault = findPreference(SharedPreferencesUtils.OPEN_BY_DEFAULT);
+        openByDefault.setVisible(Build.VERSION.SDK_INT >= Build.VERSION_CODES.S);
+        openByDefault.setOnPreferenceClickListener(preference -> {
+            Uri app = Uri.fromParts("package", activity.getPackageName(), null);
+            try {
+                startActivity(new Intent("android.settings.APP_OPEN_BY_DEFAULT_SETTINGS", app));
+            } catch (ActivityNotFoundException | SecurityException e) {
+                // Some makers have moved that screen. The page about the app leads there, too.
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, app));
+            }
+            return true;
+        });
 
         if (languageListPreference != null) {
             languageListPreference.setOnPreferenceChangeListener((preference, newValue) -> {

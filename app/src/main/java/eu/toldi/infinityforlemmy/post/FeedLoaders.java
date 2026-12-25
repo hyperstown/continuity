@@ -8,6 +8,7 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 
 import javax.inject.Inject;
@@ -71,6 +72,10 @@ public final class FeedLoaders {
         options.communities = findCommunities(feed, account == null ? SIGNED_OUT : account, options.accessToken != null);
         options.nsfw = SharedPreferencesUtils.isNsfwAllowed(settings, nsfwSettings, account);
         options.leaveOutRead = feed.leavesOutReadPosts(history, account == null ? "" : account);
+        options.onlyInTitles = settings.getBoolean(SharedPreferencesUtils.SEARCH_ONLY_IN_TITLES, false);
+        if ((feed.isHome(PostFeed.LOCAL) || feed.isHome(PostFeed.ALL)) && settings.getBoolean(SharedPreferencesUtils.LEAVE_OUT_SUBSCRIBED, false)) {
+            options.unwantedCommunities = new HashSet<>(findSubscribed(account == null ? SIGNED_OUT : account));
+        }
         options.mergeCrossposts = feed.canMergeCrossposts() && settings.getBoolean(SharedPreferencesUtils.MERGE_CROSSPOSTS, true);
         options.hiddenPosts = HidePost.getHiddenIds(settings, account, instance);
         List<PostFilter> filters = new ArrayList<>();
@@ -92,12 +97,16 @@ public final class FeedLoaders {
             CommunityGroup group = database.communityGroupDao().find(owner, feed.name);
             return group == null ? Collections.emptyList() : group.listCommunities();
         } else if (feed.isHome(PostFeed.SUBSCRIBED) && !signedIn) {
-            List<String> names = new ArrayList<>();
-            for (SubscribedSubredditData community : database.subscribedSubredditDao().getAllSubscribedSubredditsList(SIGNED_OUT)) {
-                names.add(community.getQualified_name());
-            }
-            return names;
+            return findSubscribed(SIGNED_OUT);
         }
         return null;
+    }
+
+    private List<String> findSubscribed(@NonNull String owner) {
+        List<String> names = new ArrayList<>();
+        for (SubscribedSubredditData community : database.subscribedSubredditDao().getAllSubscribedSubredditsList(owner)) {
+            names.add(community.getQualified_name());
+        }
+        return names;
     }
 }

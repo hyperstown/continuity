@@ -33,6 +33,10 @@ public class SharedPreferencesUtils {
     public static final String DISABLE_IMMERSIVE_INTERFACE_IN_LANDSCAPE_MODE = "disable_immersive_interface_in_landscape_mode";
     public static final String BOTTOM_APP_BAR_KEY = "bottom_app_bar";
     public static final String SHOW_ORIGINAL_POST = "show_original_post";
+    public static final String PREFER_NATIVE_APPS = "prefer_native_apps";
+    public static final String OPEN_BY_DEFAULT = "open_by_default";
+    public static final String SEARCH_ONLY_IN_TITLES = "search_only_in_titles";
+    public static final String LEAVE_OUT_SUBSCRIBED = "leave_out_subscribed";
     public static final String MERGE_CROSSPOSTS = "merge_crossposts";
     public static final String UPVOTE_ON_SAVE = "upvote_on_save";
     public static final String HIGHLIGHT_NEW_COMMENTS = "highlight_new_comments";

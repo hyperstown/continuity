@@ -660,6 +660,8 @@ public class PostFragment extends Fragment
         }
         lazyModeItem = menu.findItem(R.id.action_lazy_mode_post_fragment);
         showLazyModeItem();
+        menu.findItem(R.id.action_only_in_titles_post_fragment).setVisible(feed.kind == PostFeed.Kind.SEARCH)
+                .setChecked(settings.getBoolean(SharedPreferencesUtils.SEARCH_ONLY_IN_TITLES, false));
         boolean isFiltered = activity instanceof FilteredPostsActivity;
         menu.findItem(R.id.action_filter_posts_post_fragment).setVisible(!isFiltered);
         menu.findItem(R.id.action_more_options_post_fragment).setVisible(!isFiltered);
@@ -674,6 +676,11 @@ public class PostFragment extends Fragment
             } else {
                 startLazyMode();
             }
+            return true;
+        } else if (itemId == R.id.action_only_in_titles_post_fragment) {
+            item.setChecked(!item.isChecked());
+            settings.edit().putBoolean(SharedPreferencesUtils.SEARCH_ONLY_IN_TITLES, item.isChecked()).apply();
+            changePostFilter(model.getFilter());
             return true;
         } else if (itemId == R.id.action_filter_posts_post_fragment) {
             filterPosts();

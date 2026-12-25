@@ -54,6 +54,10 @@ public final class FeedLoader {
         String accessToken;
         boolean nsfw;
         boolean leaveOutRead;
+        /** Whether a search does not look into the texts of the posts. */
+        boolean onlyInTitles;
+        /** The full names of communities whose posts to leave out. */
+        Set<String> unwantedCommunities = Collections.emptySet();
         /** Whether to hand out only the first of several posts with the same link. It then knows about the others. */
         boolean mergeCrossposts;
         Set<String> hiddenPosts = Collections.emptySet();
@@ -368,6 +372,9 @@ public final class FeedLoader {
             if (feed.creatorId != 0) {
                 query.put("creator_id", feed.creatorId);
             }
+            if (options.onlyInTitles) {
+                query.put("post_title_only", true);
+            }
             return api.search(query);
         }
         if (feed.isList(PostFeed.SUBMITTED)) {
@@ -446,7 +453,8 @@ public final class FeedLoader {
     }
 
     private boolean isShown(Post post) {
-        if (post.isNSFW() && !options.nsfw || post.isRead() && options.leaveOutRead || !stillShows(post)) {
+        if (post.isNSFW() && !options.nsfw || post.isRead() && options.leaveOutRead || !stillShows(post)
+                || options.unwantedCommunities.contains(post.getSubredditNamePrefixed())) {
             return false;
         }
         for (PostFilter filter : options.filters) {
