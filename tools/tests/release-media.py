@@ -141,7 +141,7 @@ def pick_file(phone, name, kind):
     try:
         phone.element("List view", tap=True, timeout=6)
     except AssertionError:
-        phone.element("Grid view")
+        # It is a list already, or the switch is not in this menu.
         phone.adb("shell", "input", "keyevent", "4")
     phone.element(name, tap=True)
 
@@ -162,14 +162,20 @@ def check_fonts(phone, folder):
             time.sleep(0.5)
 
     def choose_family(name):
-        phone.element("Font Family", tap=True)
+        phone.element("Font Family", tap=True, resource_id="android:id/title")
         phone.element("Cancel")
-        phone.scroll_to(name)
-        phone.element(name, tap=True)
+        # The list opens at the present choice. "Default" is its first entry and the own font its last one.
+        start, end = (0.35, 0.65) if name == "Default" else (0.65, 0.35)
+        for _ in range(8):
+            if name in phone.texts():
+                break
+            phone.swipe((0.5, start), (0.5, end), 300)
+        phone.element(name, tap=True, resource_id="android:id/text1")
 
     def choose_file(name):
         add_file(phone, folder / name, name)
-        phone.element("Custom Font Family", tap=True)
+        # The row above has the same words as its value.
+        phone.element("Custom Font Family", tap=True, resource_id="android:id/title")
         pick_file(phone, name, "File")
 
     phone.open_setting("Interface", "Font")
