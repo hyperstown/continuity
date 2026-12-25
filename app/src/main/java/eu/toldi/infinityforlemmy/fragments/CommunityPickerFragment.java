@@ -7,6 +7,7 @@ import androidx.lifecycle.MediatorLiveData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 import eu.toldi.infinityforlemmy.AppComponent;
@@ -65,7 +66,7 @@ public class CommunityPickerFragment extends ThingListFragment<CommunityPickerFr
     private static List<Option> list(List<SubscribedSubredditData> followed, Set<String> picked, String query) {
         List<Option> options = new ArrayList<>();
         for (String name : picked) {
-            if (name.toLowerCase().contains(query.toLowerCase()) && !isIn(followed, name)) {
+            if (name.toLowerCase(Locale.ROOT).contains(query.toLowerCase(Locale.ROOT)) && !isIn(followed, name)) {
                 options.add(new Option(name, LemmyUtils.splitFullName(name)[0], null, true));
             }
         }
@@ -95,7 +96,7 @@ public class CommunityPickerFragment extends ThingListFragment<CommunityPickerFr
         return new ThingListAdapter<>(activity, theme, theme.getPrimaryTextColor(), null, new ThingListAdapter.Content<>() {
             @Override
             public Object getId(Option community) {
-                return community.fullName.toLowerCase();
+                return community.fullName.toLowerCase(Locale.ROOT);
             }
 
             @Override

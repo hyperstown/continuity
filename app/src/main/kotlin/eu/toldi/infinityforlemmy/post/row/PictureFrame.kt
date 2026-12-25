@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.annotation.StringRes
 import com.bumptech.glide.RequestBuilder
 import com.bumptech.glide.load.DataSource
 import com.bumptech.glide.load.Transformation
@@ -89,23 +90,25 @@ internal class PictureFrame(private val rows: PostRows, private val frame: ViewG
     }
 
     /**
+     * @param name what a screen reader calls it if its author has not described it
      * @param signIcon tells what kind of media it stands for, 0 for none
      * @param placeholderIcon takes its place if there is nothing to load
      */
-    fun show(picture: Picture?, signIcon: Int, placeholderIcon: Int) {
+    fun show(picture: Picture?, @StringRes name: Int, signIcon: Int, placeholderIcon: Int) {
         this.placeholderIcon = placeholderIcon
         if (picture != null && picture == shown) {
             return
         }
         recycle()
         shown = picture
+        placeholder.contentDescription = rows.activity.getString(name)
         if (picture == null) {
             showPlaceholder()
             return
         }
         placeholder.visibility = View.GONE
         view.visibility = View.VISIBLE
-        view.contentDescription = picture.description
+        view.contentDescription = picture.description.orEmpty().ifEmpty { placeholder.contentDescription }
         sign.visibility = if (signIcon == 0) View.GONE else View.VISIBLE
         sign.setImageResource(signIcon)
         setShape(when {

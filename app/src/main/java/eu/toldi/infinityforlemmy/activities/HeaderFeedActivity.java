@@ -113,11 +113,12 @@ abstract class HeaderFeedActivity extends FeedActivity {
     }
 
     /** Opens the whole image when the view is tapped. */
-    void openWhenTapped(View view, String url, String fileNameEnd) {
+    void openWhenTapped(View view, String url, String fileNameEnd, @StringRes int description) {
         String name = LemmyUtils.splitFullName(fullName)[0];
         Media media = new Media(url, MediaKind.IMAGE, name + fileNameEnd, "");
         view.setOnClickListener(url.isEmpty() ? null : tapped -> startActivity(MediaActivity.intent(this, media, fullName)));
         view.setClickable(!url.isEmpty());
+        view.setContentDescription(url.isEmpty() ? null : getString(description));
     }
 
     /** @param path to this community or person on the instance, such as /c/android@lemmy.world */

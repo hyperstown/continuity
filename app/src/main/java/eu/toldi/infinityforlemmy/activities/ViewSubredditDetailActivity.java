@@ -133,11 +133,11 @@ public class ViewSubredditDetailActivity extends HeaderFeedActivity {
         showNames(data.getTitle(), fullName);
         showWhetherNsfw(data.isNSFW());
 
-        openWhenTapped(binding.bannerImageView, data.getBannerUrl(), "-banner.jpg");
+        openWhenTapped(binding.bannerImageView, data.getBannerUrl(), "-banner.jpg", R.string.account_settings_banner);
         if (!data.getBannerUrl().isEmpty()) {
             Glide.with(this).load(data.getBannerUrl()).into(binding.bannerImageView);
         }
-        openWhenTapped(binding.iconGifImageView, data.getIconUrl(), "-icon.jpg");
+        openWhenTapped(binding.iconGifImageView, data.getIconUrl(), "-icon.jpg", R.string.community_editor_icon);
         RequestOptions round = RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0));
         RequestBuilder<Bitmap> defaultIcon = Glide.with(this).asBitmap().load(R.drawable.subreddit_default_icon).apply(round);
         (data.getIconUrl().isEmpty() ? defaultIcon

@@ -102,8 +102,8 @@ internal class PostGallery(private val rows: PostRows, frame: ViewGroup) : PostM
                 }
             } else null
             val isVideo = post?.gallery?.getOrNull(position)?.kind == MediaKind.VIDEO
-            page.frame.show(pictures[position], if (isVideo) R.drawable.ic_play_circle_36dp else 0,
-                if (isVideo) R.drawable.ic_outline_video_24dp else R.drawable.ic_image_24dp)
+            page.frame.show(pictures[position], if (isVideo) R.string.post_type_video else R.string.post_type_image,
+                if (isVideo) R.drawable.ic_play_circle_36dp else 0, if (isVideo) R.drawable.ic_outline_video_24dp else R.drawable.ic_image_24dp)
         }
 
         override fun onViewRecycled(page: Page) = page.frame.recycle()

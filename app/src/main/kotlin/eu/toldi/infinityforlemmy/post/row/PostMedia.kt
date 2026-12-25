@@ -38,7 +38,13 @@ internal class PostPicture(private val rows: PostRows, private val view: ViewGro
             isLink && rows.isGalleryLayout -> R.drawable.ic_link_post_type_indicator
             else -> 0
         }
-        frame.show(rows.getPicture(post, isSmall), sign, when {
+        val name = when (post.postType) {
+            Post.VIDEO_TYPE -> R.string.post_type_video
+            Post.GIF_TYPE -> R.string.post_type_gif
+            Post.GALLERY_TYPE -> R.string.post_type_gallery
+            else -> if (isLink) R.string.bottom_sheet_post_link else R.string.post_type_image
+        }
+        frame.show(rows.getPicture(post, isSmall), name, sign, when {
             post.postType == Post.VIDEO_TYPE -> R.drawable.ic_outline_video_24dp
             post.postType == Post.GALLERY_TYPE -> R.drawable.ic_gallery_24dp
             isLink -> R.drawable.ic_link

@@ -132,11 +132,11 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         binding.progressBar.setVisibility(View.GONE);
         fullName = data.getFullName();
         showName(data.getShownName());
-        openWhenTapped(binding.bannerImageView, data.getBanner(), "-banner.jpg");
+        openWhenTapped(binding.bannerImageView, data.getBanner(), "-banner.jpg", R.string.account_settings_banner);
         if (!data.getBanner().isEmpty()) {
             Glide.with(this).load(data.getBanner()).into(binding.bannerImageView);
         }
-        openWhenTapped(binding.iconGifImageView, data.getIconUrl(), "-icon.jpg");
+        openWhenTapped(binding.iconGifImageView, data.getIconUrl(), "-icon.jpg", R.string.account_settings_avatar);
         RequestOptions round = RequestOptions.bitmapTransform(new RoundedCornersTransformation(216, 0));
         RequestBuilder<Drawable> defaultIcon = Glide.with(this).load(R.drawable.subreddit_default_icon).apply(round);
         (data.getIconUrl().isEmpty() ? defaultIcon : Glide.with(this).load(data.getIconUrl()).apply(round).error(defaultIcon))

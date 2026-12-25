@@ -670,7 +670,7 @@
     <string name="device_default">Eszköz alapértelmezett</string>
     <string name="theme_item_current_user_color">Jelenlegi felhasználó</string>
     <string name="backup_settings_success">Sikeresen exportálás a célmappába. A generált zip fájl jelszava 123321. Kérlek ne módosítsd a fájlt.</string>
-    <string name="create_zip_in_destination_directory_failed">Nem lehet lehet létrehozni visszaállítási zip fájlt a célmappában.</string>
+    <string name="create_zip_in_destination_directory_failed">Nem lehet létrehozni a visszaállítási zip fájlt a célmappában.</string>
     <string name="do_not_show_this_again">Ne mutassa újra</string>
     <string name="continue_suicide_prevention_activity">Folytatás</string>
     <string name="always_on">Mindig be</string>
