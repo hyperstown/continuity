@@ -41,6 +41,7 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.SwipeAwayFrame
 import eu.toldi.infinityforlemmy.databinding.ActivityMediaBinding
 import eu.toldi.infinityforlemmy.fragments.MediaPageFragment
+import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
 import eu.toldi.infinityforlemmy.media.Downloads
 import eu.toldi.infinityforlemmy.media.Media
 import eu.toldi.infinityforlemmy.media.MediaLink
@@ -156,7 +157,7 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
         model.media.observe(this) { showPages(it?.size ?: 0) }
         model.failure.observe(this) { showState() }
         model.page.observe(this) { showPageDetails() }
-        model.title.observe(this) { title = it.orEmpty() }
+        model.title.observe(this) { title = TitleMarkdown.read(it.orEmpty(), this) }
         model.areBarsShown.observe(this, ::showBars)
         showVideoControls()
     }

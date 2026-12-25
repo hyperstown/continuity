@@ -20,6 +20,7 @@ import eu.toldi.infinityforlemmy.comment.DiscussionLine.Fold
 import eu.toldi.infinityforlemmy.comment.DiscussionLine.Mark
 import eu.toldi.infinityforlemmy.customviews.VoteButtons
 import eu.toldi.infinityforlemmy.databinding.ItemCommentBinding
+import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
 
@@ -133,7 +134,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
             }
         } else {
             rows.names.writeCommunity(views.commentCommunity, comment.community.substringBefore('@'), comment.community)
-            views.commentPost.text = comment.postTitle
+            views.commentPost.text = TitleMarkdown.read(comment.postTitle, itemView.context)
         }
         rows.writeAuthor(views.commentAuthor, comment)
         views.commentPin.isVisible = comment.isDistinguished

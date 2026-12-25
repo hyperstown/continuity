@@ -10,6 +10,7 @@ import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
 import com.google.android.material.card.MaterialCardView
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
 import eu.toldi.infinityforlemmy.post.Post
 
 /** A post in a list or on its own screen. The layouts share their parts, but not every layout has all of them. */
@@ -82,7 +83,7 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
         val isOther = this.post?.id != post.id
         this.post = post
         val isRead = post.isRead && !isScreen
-        title.text = post.title
+        title.text = TitleMarkdown.read(post.title, rows.activity)
         title.setTextColor(if (isRead) look.readTitle else look.title)
         setBackground(isRead)
         header?.bind(post)
@@ -116,7 +117,7 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
         media?.bind(post)
         if (isGallery) {
             title.visibility = if (media == null) View.VISIBLE else View.GONE
-            itemView.contentDescription = if (media == null) null else post.title
+            itemView.contentDescription = if (media == null) null else title.text
         }
     }
 

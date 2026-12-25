@@ -14,6 +14,7 @@ import eu.toldi.infinityforlemmy.composer.CommentComposerModel
 import eu.toldi.infinityforlemmy.composer.Drafts
 import eu.toldi.infinityforlemmy.databinding.ComposerParentBinding
 import eu.toldi.infinityforlemmy.markdown.MarkdownBlocks
+import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 
@@ -76,7 +77,8 @@ class ComposeCommentActivity : ComposerActivity() {
     }
 
     private fun showParent(parent: ComposerParentBinding, text: String) {
-        parent.heading.text = intent.getStringExtra(EXTRA_HEADING)
+        val heading = intent.getStringExtra(EXTRA_HEADING).orEmpty()
+        parent.heading.text = if (comment == 0) TitleMarkdown.read(heading, this) else heading
         parent.heading.setTextColor(if (comment == 0) theme.postTitleColor else theme.username)
         (if (comment == 0) titleTypeface else typeface)?.let(parent.heading::setTypeface)
         parent.blocks.isVisible = text.isNotBlank()
