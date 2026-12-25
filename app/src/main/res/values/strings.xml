@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="application_name" translatable="false">Continuity</string>
+    <!-- By this name of the Material library, every layout sets the behavior of what is below its toolbar. -->
+    <string name="appbar_scrolling_view_behavior" translatable="false">eu.toldi.infinityforlemmy.customviews.BelowToolbarBehavior</string>
     <string name="notification_account_removed">This notification’s account is no longer signed in.</string>
     <string name="login_activity_label">Login</string>
     <string name="search_activity_label" translatable="false"> </string>
