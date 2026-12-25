@@ -2,7 +2,9 @@
 comments that somebody has voted on. forum_fixture.py extends it to a whole one."""
 
 import json
+import re
 import struct
+import time
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
@@ -79,12 +81,26 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
     def send_png(self, width=64, height=64):
-        data = png_image(width, height)
-        self.send_response(200)
-        self.send_header("Content-Type", "image/png")
-        self.send_header("Content-Length", str(len(data)))
+        self.send_file("image/png", png_image(width, height))
+
+    def send_file(self, kind, data, seconds=0):
+        """Sends the file, or the rest of it if the app asks for that, and takes these seconds for it."""
+        first = re.match(r"bytes=(\d+)-", self.headers.get("Range", ""))
+        start = int(first[1]) if first else 0
+        self.send_response(206 if first else 200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data) - start))
+        if first:
+            self.send_header("Content-Range", f"bytes {start}-{len(data) - 1}/{len(data)}")
         self.end_headers()
-        self.wfile.write(data)
+        parts = 50 if seconds else 1
+        size = (len(data) - start) // parts + 1
+        try:
+            for place in range(start, len(data), size):
+                self.wfile.write(data[place:place + size])
+                time.sleep(seconds / parts)
+        except ConnectionError:
+            pass  # The app closes a connection that it no longer needs.
 
     def account(self):
         return self.server.accounts.get(self.headers.get("Authorization", "").removeprefix("Bearer "))

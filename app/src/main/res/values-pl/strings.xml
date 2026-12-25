@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Utwórz motyw</string>
     <string name="theme_preview_activity_label">Podgląd motywu</string>
     <string name="edit_multi_reddit_activity_label">Edytuj multireddit</string>
-    <string name="view_imgur_media_activity_image_label">Obraz %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Film %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Wyślij wiadomość prywatną</string>
-    <string name="view_reddit_gallery_activity_image_label">Obraz %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Film %1$d/%2$d</string>
     <string name="navigation_drawer_open">Otwórz szufladę nawigacji</string>
     <string name="navigation_drawer_close">Zamknij szufladę nawigacji</string>
     <string name="action_download">Pobierz</string>
@@ -350,10 +345,6 @@
     <string name="enable_nsfw">Włącz NSFW</string>
     <string name="disable_nsfw">Wyłącz NSFW</string>
     <string name="cannot_save_image">Nie można zapisać obrazu</string>
-    <string name="cannot_save_gif">Nie można zapisać gif\'a</string>
-    <string name="cannot_get_storage">Nie można uzyskać dostępu do pamięci aplikacji</string>
-    <string name="save_image_first">Zapisywanie obrazu. Proszę czekać.</string>
-    <string name="save_gif_first">Zapisywanie gif\'a. Proszę czekać.</string>
     <string name="theme_name_description">Dotknij, aby zmienić nazwę tego motywu.</string>
     <string name="theme_item_is_light_theme">Ustaw jako jasny motyw</string>
     <string name="theme_item_is_dark_theme">Ustaw jako ciemny motyw</string>
@@ -558,8 +549,6 @@
     <string name="local">Popularne</string>
     <string name="messages">Wiadomości</string>
     <string name="message">Wiadomość</string>
-    <string name="fetching_video_info_please_wait">Pobieranie informacji o filmie. Proszę czekać.</string>
-    <string name="error_fetching_imgur_media">Nie można załadować obrazów</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">Tapeta ustawiona</string>
     <string name="error_set_wallpaper">Nie można ustawić tapety</string>
@@ -788,7 +777,6 @@
     <string name="settings_default_playback_speed_title">Domyślna prędkość odtwarzania</string>
     <string name="settings_link_handler_value_external_browser">Zewnętrzna przeglądarka</string>
     <string name="settings_link_handler_value_internal_browser">Wewnętrzna przeglądarka</string>
-    <string name="settings_experimental_feature">Funkcja eksperymentalna</string>
     <string name="go_to_top">Przejdź do góry</string>
     <string name="contain_domains_hint">Własne domeny</string>
     <string name="app_lock_timeout_immediately">Natychmiast</string>

@@ -18,12 +18,7 @@
     <string name="customize_theme_activity_create_theme_label">Créer un thème</string>
     <string name="theme_preview_activity_label">Prévisualiser le thème</string>
     <string name="edit_multi_reddit_activity_label">Modifier la multi-communauté</string>
-    <string name="view_imgur_media_activity_image_label">Image %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Vidéo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Envoyer un MP</string>
-    <string name="view_reddit_gallery_activity_image_label">Image %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">GIF %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Vidéo %1$d/%2$d</string>
     <string name="navigation_drawer_open">Ouvrir le menu de navigation</string>
     <string name="navigation_drawer_close">Fermer le menu de navigation</string>
     <string name="action_download">Télécharger</string>
@@ -386,10 +381,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="enable_nsfw">Activer NSFW</string>
     <string name="disable_nsfw">Désactiver le NSFW</string>
     <string name="cannot_save_image">L\'image ne peut pas être enregistrée</string>
-    <string name="cannot_save_gif">Le GIF ne peut pas être enregistré</string>
-    <string name="cannot_get_storage">Ne peut pas accéder au stockage</string>
-    <string name="save_image_first">Enregistrement de l’image. Veuillez patienter.</string>
-    <string name="save_gif_first">Enregistrement du GIF. Patientez.</string>
     <string name="theme_name_description">Appuyer pour changer le nom de ce thème.</string>
     <string name="theme_item_is_light_theme">Défini en thème clair</string>
     <string name="theme_item_is_dark_theme">Défini en thème sombre</string>
@@ -606,8 +597,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="local">Local</string>
     <string name="messages">Messages</string>
     <string name="message">Message</string>
-    <string name="fetching_video_info_please_wait">Récupération des informations vidéo. Veuillez patienter.</string>
-    <string name="error_fetching_imgur_media">Impossible de charger les images</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">Fond d\'écran défini</string>
     <string name="error_set_wallpaper">Impossible de définir le fond d\'écran</string>
@@ -856,7 +845,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="app_lock_timeout_15_mins">15 minutes</string>
     <string name="settings_comment_divider_type">Type de division des commentaires</string>
     <string name="app_lock_timeout_2_hours">2 heures</string>
-    <string name="settings_pinch_to_zoom_video_title">Pincer pour zoomer</string>
     <string name="settings_collapse_favorite_communities_section_title">Réduire la section Communautés préférées</string>
     <string name="settings_show_author_avatar_title">Montrer l\'avatar de l\'auteur·ice</string>
     <string name="settings_link_handler_value_external_browser">Application externe</string>
@@ -895,7 +883,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_enable_fold_support_title">Permettre l\'utilisation sur téléphone pliable</string>
     <string name="settings_default_playback_speed_title">Vitesse de lecture par défaut</string>
     <string name="settings_link_handler_value_custom_tab">Onglet personnalisé</string>
-    <string name="settings_experimental_feature">Fonctionnalité expérimentale</string>
     <string name="settings_custom_content_font_family_title">Famille de police personnalisée pour le contenu</string>
     <string name="settings_hide_text_post_content">Cacher le contenu des posts texte</string>
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Niveau %1$d</string>

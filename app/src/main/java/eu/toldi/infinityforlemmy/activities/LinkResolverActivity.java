@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.activities;
 
 import android.content.ActivityNotFoundException;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ResolveInfo;
@@ -45,11 +46,9 @@ import eu.toldi.infinityforlemmy.apis.LemmyAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.comment.Comment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
-import eu.toldi.infinityforlemmy.post.ParsePost;
-import eu.toldi.infinityforlemmy.utils.DownloadFileName;
+import eu.toldi.infinityforlemmy.media.MediaLink;
 import eu.toldi.infinityforlemmy.utils.LemmyLink;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
-import eu.toldi.infinityforlemmy.utils.MediaKind;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.HttpUrl;
 import retrofit2.Call;
@@ -61,6 +60,8 @@ import retrofit2.Call;
 public class LinkResolverActivity extends BaseActivity {
 
     public static final String EXTRA_IS_NSFW = "EIN";
+    /** Whether the page is wanted, even if the app could show what is on it. */
+    private static final String EXTRA_IS_FOR_BROWSER = "EIFB";
 
     private static final Pattern ADDRESS_IN_TEXT = Pattern.compile("(?:https?|vger)://\\S+");
     /** Links to things on this device. A text from the internet has no business with them. */
@@ -93,6 +94,11 @@ public class LinkResolverActivity extends BaseActivity {
     @Nullable
     private AlertDialog dialog;
 
+    /** Opens the page the way the user chose for pages in the settings, whatever it shows. */
+    public static Intent browserIntent(Context context, String link) {
+        return new Intent(context, LinkResolverActivity.class).setData(Uri.parse(link)).putExtra(EXTRA_IS_FOR_BROWSER, true);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ((Infinity) getApplication()).getAppComponent().inject(this);
@@ -107,6 +113,8 @@ public class LinkResolverActivity extends BaseActivity {
         url = LemmyLink.readAddress(link, mRetrofit.getBaseURL());
         if (url == null) {
             openInOtherApp(link);
+        } else if (getIntent().getBooleanExtra(EXTRA_IS_FOR_BROWSER, false)) {
+            openPage();
         } else {
             open();
         }
@@ -265,54 +273,9 @@ public class LinkResolverActivity extends BaseActivity {
     /** The app's own viewer for a picture, a video or a page that shows one, or null for all other pages. */
     @Nullable
     private Intent getViewer() {
-        boolean isNsfw = getIntent().getBooleanExtra(EXTRA_IS_NSFW, false);
-        MediaKind kind = MediaKind.of(null, url.toString());
-        if (kind == MediaKind.VIDEO) {
-            boolean isImgur = isOn("imgur.com");
-            return new Intent(this, ViewVideoActivity.class)
-                    .setData(Uri.parse(isImgur ? ParsePost.imgurVideo(url).toString() : url.toString()))
-                    .putExtra(ViewVideoActivity.EXTRA_VIDEO_TYPE,
-                            isImgur ? ViewVideoActivity.VIDEO_TYPE_IMGUR : ViewVideoActivity.VIDEO_TYPE_DIRECT)
-                    .putExtra(ViewVideoActivity.EXTRA_IS_NSFW, isNsfw);
-        } else if (kind != MediaKind.NONE) {
-            String fileName = DownloadFileName.fromUrl(url.toString(), "image");
-            return new Intent(this, ViewImageOrGifActivity.class)
-                    .putExtra(kind == MediaKind.GIF ? ViewImageOrGifActivity.EXTRA_GIF_URL_KEY
-                            : ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, url.toString())
-                    .putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, fileName)
-                    .putExtra(ViewImageOrGifActivity.EXTRA_POST_TITLE_KEY, fileName)
-                    .putExtra(ViewImageOrGifActivity.EXTRA_IS_NSFW, isNsfw);
-        }
-
-        List<String> path = new ArrayList<>(url.pathSegments());
-        path.remove("");
-        String streamable = ParsePost.streamableCode(url);
-        if (streamable != null) {
-            return new Intent(this, ViewVideoActivity.class)
-                    .putExtra(ViewVideoActivity.EXTRA_VIDEO_TYPE, ViewVideoActivity.VIDEO_TYPE_STREAMABLE)
-                    .putExtra(ViewVideoActivity.EXTRA_STREAMABLE_SHORT_CODE, streamable)
-                    .putExtra(ViewVideoActivity.EXTRA_IS_NSFW, isNsfw);
-        } else if (isOn("redgifs.com") && path.size() == 2 && path.get(0).equals("watch")) {
-            return new Intent(this, ViewVideoActivity.class)
-                    .putExtra(ViewVideoActivity.EXTRA_VIDEO_TYPE, ViewVideoActivity.VIDEO_TYPE_REDGIFS)
-                    .putExtra(ViewVideoActivity.EXTRA_REDGIFS_ID, path.get(1))
-                    .putExtra(ViewVideoActivity.EXTRA_IS_NSFW, true);
-        } else if (isOn("imgur.com") && (path.size() == 1 || path.size() == 2)) {
-            String album = path.size() == 1 ? "" : path.get(0).toLowerCase(Locale.ROOT);
-            int type = album.isEmpty() ? ViewImgurMediaActivity.IMGUR_TYPE_IMAGE
-                    : album.equals("gallery") ? ViewImgurMediaActivity.IMGUR_TYPE_GALLERY
-                    : album.equals("a") || album.equals("album") ? ViewImgurMediaActivity.IMGUR_TYPE_ALBUM : -1;
-            return type < 0 ? null : new Intent(this, ViewImgurMediaActivity.class)
-                    .putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_TYPE, type)
-                    .putExtra(ViewImgurMediaActivity.EXTRA_IMGUR_ID, imgurId(path.get(path.size() - 1)));
-        }
-        return null;
-    }
-
-    /** The Imgur ID in a path segment, which may start with a title slug: funny-cat-AbC123 is AbC123. */
-    static String imgurId(String pathSegment) {
-        int dash = pathSegment.lastIndexOf('-');
-        return dash < 0 || dash == pathSegment.length() - 1 ? pathSegment : pathSegment.substring(dash + 1);
+        MediaLink link = MediaLink.read(url, null);
+        return link == null ? null
+                : MediaActivity.intent(this, link, url.toString(), getIntent().getBooleanExtra(EXTRA_IS_NSFW, false));
     }
 
     private boolean isOn(String website) {

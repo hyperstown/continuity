@@ -96,7 +96,7 @@ def check_theme(phone):
 
     start = selection()
     # Android has a dark theme of its own since version 10.
-    has_dark_theme = int(phone.adb("shell", "getprop", "ro.build.version.sdk")) >= 29
+    has_dark_theme = phone.api_level >= 29
     labels = {"0": "Light Theme", "1": "Dark Theme", "2": "Device Default" if has_dark_theme else "Set by Battery Saver"}
     for mode in ("1", "0", start):
         phone.element("Theme", tap=True, resource_id="android:id/title")

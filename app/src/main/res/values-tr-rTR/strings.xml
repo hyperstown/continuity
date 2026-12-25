@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Tema Oluştur</string>
     <string name="theme_preview_activity_label">Tema Önizlemesi</string>
     <string name="edit_multi_reddit_activity_label">Multireddit\'i Düzenle</string>
-    <string name="view_imgur_media_activity_image_label">Resim %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Özel Mesaj Gönder</string>
-    <string name="view_reddit_gallery_activity_image_label">Resim %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Video %1$d/%2$d</string>
     <string name="navigation_drawer_open">Gezinme çekmecesini aç</string>
     <string name="navigation_drawer_close">Gezinme çekmecesini kapat</string>
     <string name="action_download">İndir</string>
@@ -357,10 +352,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="enable_nsfw">NSFW\'yi Etkinleştir</string>
     <string name="disable_nsfw">NSFW\'yi Etkinleştir</string>
     <string name="cannot_save_image">Görüntü kaydedilemiyor</string>
-    <string name="cannot_save_gif">Gif kaydedilemiyor</string>
-    <string name="cannot_get_storage">Uygulama depolamasına erişilemiyor</string>
-    <string name="save_image_first">Görüntü kaydediliyor. Lütfen bekleyin.</string>
-    <string name="save_gif_first">Gif kaydediliyor. Lütfen bekleyin.</string>
     <string name="theme_name_description">Bu temanın adını değiştirmek için dokunun.</string>
     <string name="theme_item_is_light_theme">Açık Tema Olarak Ayarla</string>
     <string name="theme_item_is_dark_theme">Koyu Tema Olarak Ayarla</string>
@@ -564,8 +555,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="local">Popüler</string>
     <string name="messages">Mesajlar</string>
     <string name="message">Mesaj</string>
-    <string name="fetching_video_info_please_wait">Video bilgisi alınıyor. Lütfen bekleyin.</string>
-    <string name="error_fetching_imgur_media">Görüntüler yüklenemedi</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">Duvarkağıdı ayarlandı</string>
     <string name="error_set_wallpaper">Duvarkağıdı ayarlanamadı</string>
@@ -841,8 +830,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_link_handler_value_custom_tab">Özel Sekme</string>
     <string name="settings_link_handler_value_internal_browser">Dahili Tarayıcı</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Eski Video Denetleyicisi Kullanıcı Arayüzü</string>
-    <string name="settings_pinch_to_zoom_video_title">Videoyu Yakınlaştırmak için Kıstır</string>
-    <string name="settings_experimental_feature">Deneysel özellik</string>
     <string name="theme_item_media_indicator_icon_color">Medya Gösterge Simgesi Rengi</string>
     <string name="theme_item_media_indicator_icon_color_detail">Uygulandığı yer: Yayın önizlemesindeki video veya galeri simgesi</string>
     <string name="theme_item_media_indicator_background_color">Medya Göstergesi Arka Plan Rengi</string>

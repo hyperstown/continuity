@@ -44,6 +44,17 @@
         app:key="use_bottom_toolbar_in_media_viewer"
         app:title="@string/settings_use_bottom_toolbar_in_media_viewer_title" />
 
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="true"
+        app:key="show_media_bars_at_first"
+        app:title="@string/settings_show_media_bars_at_first_title"
+        app:summary="@string/settings_show_media_bars_at_first_summary" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="false"
+        app:key="hide_media_captions"
+        app:title="@string/settings_hide_media_captions_title" />
+
     <eu.toldi.infinityforlemmy.customviews.CustomFontListPreference
         app:defaultValue="0"
         app:entries="@array/settings_default_search_result_tab"

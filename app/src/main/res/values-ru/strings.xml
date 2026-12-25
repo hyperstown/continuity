@@ -18,13 +18,8 @@
     <string name="edit_multi_reddit_activity_label">Изменить мультисообщество</string>
     <!-- This is a duplicate, and I forgot to add another "д" -->
     <!-- Idk what this is supposed to be in english -->
-    <string name="view_imgur_media_activity_image_label">Изображение %1$d/%2$d</string>
     <!-- Idk what this is supposed to mean. -->
-    <string name="view_imgur_media_activity_video_label">Видео %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Отправить личное сообщение</string>
-    <string name="view_reddit_gallery_activity_image_label">Изображение %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">GIF %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Видео %1$d/%2$d</string>
     <string name="navigation_drawer_open">Открыть панель навигации</string>
     <string name="navigation_drawer_close">Закрыть панель навигации</string>
     <string name="action_download">Скачать</string>
@@ -354,10 +349,6 @@
     <string name="enable_nsfw">Включить NSFW</string>
     <string name="disable_nsfw">Отключить NSFW</string>
     <string name="cannot_save_image">Невозможно сохранить изображение</string>
-    <string name="cannot_save_gif">Невозможно сохранить GIF</string>
-    <string name="cannot_get_storage">Нет доступа к хранилищу</string>
-    <string name="save_image_first">Изображение сохраняется. Пожалуйста, подождите.</string>
-    <string name="save_gif_first">GIF сохраняется. Пожалуйста, подождите.</string>
     <string name="theme_name_description">Нажмите, чтобы изменить название темы.</string>
     <string name="theme_item_is_light_theme">Установить как светлую тему</string>
     <string name="theme_item_is_dark_theme">Установить как тёмную тему</string>
@@ -561,8 +552,6 @@
     <string name="local">Локальное</string>
     <string name="messages">Сообщения</string>
     <string name="message">Сообщение</string>
-    <string name="fetching_video_info_please_wait">Получение информации о видео. Пожалуйста, подождите.</string>
-    <string name="error_fetching_imgur_media">Невозможно загрузить изображения</string>
     <string name="wallpaper_set">Установить обои</string>
     <string name="error_set_wallpaper">Невозможно установить обои</string>
     <string name="set_to_home_screen">Закрепить на домашнем экране</string>
@@ -826,8 +815,6 @@
     <string name="settings_link_handler_value_custom_tab">Пользовательская вкладка</string>
     <string name="settings_link_handler_value_internal_browser">Встроенный браузер</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Устаревший пользовательский интерфейс видеоконтроллера</string>
-    <string name="settings_pinch_to_zoom_video_title">Масштабирование видео щипком</string>
-    <string name="settings_experimental_feature">Экспериментальная особенность</string>
     <string name="theme_item_media_indicator_icon_color">Цвет значка индикатора мультимедиа</string>
     <string name="theme_item_media_indicator_icon_color_detail">Применяется к значкам видео или галереи при предпросмотре публикаций</string>
     <string name="theme_item_media_indicator_background_color">Цвет фона индикатора мультимедиа</string>

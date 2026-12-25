@@ -1,8 +1,10 @@
 package eu.toldi.infinityforlemmy.post.row
 
+import eu.toldi.infinityforlemmy.media.Media
 import eu.toldi.infinityforlemmy.network.VideoFrame
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.utils.LemmyImage
+import eu.toldi.infinityforlemmy.utils.MediaKind
 
 /** A picture, and what is known about it before it is loaded. */
 internal data class Picture(
@@ -33,18 +35,14 @@ internal data class Picture(
             val whole = when (post.postType) {
                 Post.IMAGE_TYPE -> post.url
                 Post.GIF_TYPE -> post.videoUrl
-                Post.GALLERY_TYPE -> post.gallery.firstOrNull()?.url
+                Post.GALLERY_TYPE -> post.gallery.firstOrNull()?.address
                 else -> null
             }.orEmpty()
             val isGif = post.postType == Post.GIF_TYPE
             val sources: List<Any> = when {
                 small.isEmpty() && whole.isEmpty() ->
                     // Its file may still have to be looked up, and a small part of it has to be loaded.
-                    if (post.postType == Post.VIDEO_TYPE && !savesData && !(post.isRedgifs || post.isStreamable)) {
-                        listOf(VideoFrame(post.videoUrl))
-                    } else {
-                        emptyList()
-                    }
+                    listOfNotNull(post.videoUrl?.takeIf { post.postType == Post.VIDEO_TYPE && !savesData }?.let(::VideoFrame))
                 isSmall -> listOf(LemmyImage.thumbnail(small.ifEmpty { whole }, LemmyImage.PREVIEW), small, whole)
                 isGif && plays -> listOf(whole, small)
                 isGif -> listOf(small, whole)
@@ -61,14 +59,15 @@ internal data class Picture(
         }
 
         /** A page of a gallery. */
-        fun of(page: Post.Gallery, savesData: Boolean, isBlurred: Boolean, plays: Boolean): Picture {
-            val address = page.url
+        fun of(page: Media, savesData: Boolean, isBlurred: Boolean, plays: Boolean): Picture {
+            val address = page.address
+            val isGif = page.kind == MediaKind.GIF
             val sources = when {
-                page.mediaType == Post.Gallery.TYPE_GIF -> listOf(address)
+                isGif -> listOf(address)
                 savesData || isBlurred -> listOf(LemmyImage.thumbnail(address, LARGE_PREVIEW), address)
                 else -> listOf(LemmyImage.compressed(address), address)
             }
-            return Picture(sources.distinct(), address, 0f, page.mediaType == Post.Gallery.TYPE_GIF && plays, isBlurred, page.caption)
+            return Picture(sources.distinct(), address, 0f, isGif && plays, isBlurred, page.caption)
         }
     }
 }

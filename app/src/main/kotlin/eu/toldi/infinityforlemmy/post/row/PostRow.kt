@@ -33,7 +33,8 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
     private val mediaCard: View? = view.findViewById(R.id.post_media_card)
     private val header = if (isGallery) null else PostHeader(this, view.findViewById(R.id.post_header), isCompact)
     private val labels = if (isGallery) null else PostLabels(this, view, isCompact)
-    private val buttons = if (isGallery) null else PostButtons(this, view.findViewById(R.id.post_buttons))
+    private val buttons = if (isGallery) null else
+        PostButtons(view.findViewById(R.id.post_buttons), look, look.button, settings, rows.actions, rows.listener::openComments)
     private val body = if (isScreen) PostBody(this, view.findViewById(R.id.post_body)) else null
 
     init {

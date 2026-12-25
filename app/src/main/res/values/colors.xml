@@ -3,7 +3,8 @@
     <color name="colorPrimary">#0336FF</color>
     <color name="colorPrimaryDark">#002BF0</color>
     <color name="colorAccent">#FF1868</color>
-    <color name="transparentActionBarAndExoPlayerControllerColor">#00000000</color>
+    <!-- What the buttons of the viewer are on -->
+    <color name="media_bar">#99000000</color>
     <color name="backgroundColor">#FFFFFF</color>
     <color name="playButtonBackgroundColor">#000000</color>
     <color name="sheet_background">#FFFFFF</color>

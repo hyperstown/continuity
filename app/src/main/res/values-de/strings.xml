@@ -17,12 +17,7 @@
     <string name="customize_theme_activity_create_theme_label">Thema erstellen</string>
     <string name="theme_preview_activity_label">Thema-Vorschau</string>
     <string name="edit_multi_reddit_activity_label">Multicommunity bearbeiten</string>
-    <string name="view_imgur_media_activity_image_label">Bild %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">PN senden</string>
-    <string name="view_reddit_gallery_activity_image_label">Bild %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">GIF %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Video %1$d/%2$d</string>
     <string name="navigation_drawer_open">Navigationsleiste öffnen</string>
     <string name="navigation_drawer_close">Navigationsleiste schließen</string>
     <string name="action_download">Herunterladen</string>
@@ -363,10 +358,6 @@
     <string name="enable_nsfw">NSFW aktivieren</string>
     <string name="disable_nsfw">NSFW deaktivieren</string>
     <string name="cannot_save_image">Kann das Bild nicht speichern</string>
-    <string name="cannot_save_gif">Kann das GIF nicht speichern</string>
-    <string name="cannot_get_storage">Kann nicht auf den App-Speicher zugreifen</string>
-    <string name="save_image_first">Das Bild wird gespeichert. Bitte warten.</string>
-    <string name="save_gif_first">Das GIF wird gespeichert. Bitte warten.</string>
     <string name="theme_name_description">Berühren, um den Namen dieses Themas zu ändern.</string>
     <string name="theme_item_is_light_theme">Als helles Thema setzen</string>
     <string name="theme_item_is_dark_theme">Als dunkles Thema setzen</string>
@@ -582,8 +573,6 @@
     <string name="local">Lokal</string>
     <string name="messages">Nachrichten</string>
     <string name="message">Nachricht</string>
-    <string name="fetching_video_info_please_wait">Lade Video-Info. Bitte warten.</string>
-    <string name="error_fetching_imgur_media">Kann Bilder nicht laden</string>
     <!-- Error in english label: Unnecessary space at the end -->
     <!-- Fuzzy -->
     <!-- Inconsistency in english label: Should be audio and video, not video and audio (because you had it the other way around before) -->
@@ -863,8 +852,6 @@
     <string name="settings_link_handler_value_custom_tab">Benutzerdefinierter Tab</string>
     <string name="settings_link_handler_value_internal_browser">Interner Browser</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Altes Video-Steuerungs UI</string>
-    <string name="settings_pinch_to_zoom_video_title">Pinch-To-Zoom Video</string>
-    <string name="settings_experimental_feature">Experimentelles Feature</string>
     <string name="theme_item_media_indicator_icon_color">Medien-Indikator Symbolfarbe</string>
     <string name="theme_item_media_indicator_icon_color_detail">Angewendet auf: Video- oder Galleriesymbol in Beitrag-Vorschau</string>
     <string name="theme_item_media_indicator_background_color">Medien-Indikator Hintergrundfarbe</string>

@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">创建主题</string>
     <string name="theme_preview_activity_label">主题预览</string>
     <string name="edit_multi_reddit_activity_label">编辑聚合版块</string>
-    <string name="view_imgur_media_activity_image_label">图像 %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">视频 %1$d/%2$d</string>
     <string name="send_private_message_activity_label">私信</string>
-    <string name="view_reddit_gallery_activity_image_label">图片 %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">动图 %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">视频 %1$d/%2$d</string>
     <string name="navigation_drawer_open">打开导航栏</string>
     <string name="navigation_drawer_close">关闭导航栏</string>
     <string name="action_download">下载</string>
@@ -352,10 +347,6 @@
     <string name="enable_nsfw">允许 NSFW</string>
     <string name="disable_nsfw">禁止 NSFW</string>
     <string name="cannot_save_image">无法保存图像</string>
-    <string name="cannot_save_gif">无法保存动图</string>
-    <string name="cannot_get_storage">无法访问应用存储</string>
-    <string name="save_image_first">正在保存图像。请稍等。</string>
-    <string name="save_gif_first">正在保存动图。请稍等。</string>
     <string name="theme_name_description">点击修改改该主题的名称</string>
     <string name="theme_item_is_light_theme">设置为明亮主题</string>
     <string name="theme_item_is_dark_theme">设置为黑暗主题</string>
@@ -577,8 +568,6 @@
     <string name="local">热门</string>
     <string name="messages">消息</string>
     <string name="message">消息</string>
-    <string name="fetching_video_info_please_wait">正在获取视频信息，请稍候。</string>
-    <string name="error_fetching_imgur_media">无法加载图像</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">壁纸集</string>
     <string name="error_set_wallpaper">无法设置壁纸</string>
@@ -859,8 +848,6 @@
     <string name="settings_link_handler_value_custom_tab">Custom Tab</string>
     <string name="settings_link_handler_value_internal_browser">内部浏览器</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">旧版视频控制栏界面</string>
-    <string name="settings_pinch_to_zoom_video_title">双指缩放视频</string>
-    <string name="settings_experimental_feature">实验性功能</string>
     <string name="theme_item_media_indicator_icon_color">媒体指示器图标颜色</string>
     <string name="theme_item_media_indicator_icon_color_detail">应用于：帖子预览上的视频或相册图标</string>
     <string name="theme_item_media_indicator_background_color">媒体指示器背景颜色</string>
@@ -1016,14 +1003,11 @@
     <string name="content_description_create_custom_theme">创建自定义主题</string>
     <string name="content_description_create_post_filter">创建帖子过滤器</string>
     <string name="content_description_delete_texts">删除文本</string>
-    <string name="content_description_download">下载</string>
     <string name="content_description_fab">悬浮操作按钮</string>
     <string name="content_description_handle_link">管理链接</string>
     <string name="content_description_next_result">跳转至下一个结果</string>
     <string name="content_description_post_filter_add_user">向帖子过滤器添加用户</string>
     <string name="content_description_previous_result">跳转至上一个结果</string>
-    <string name="content_description_set_as_wallpaper">设置为壁纸</string>
-    <string name="content_description_share">分享</string>
     <string name="i_understand">我已了解</string>
     <string name="moderation">管理</string>
     <string name="settings_proxy_port">端口</string>

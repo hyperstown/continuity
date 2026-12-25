@@ -13,12 +13,7 @@
     <string name="customize_theme_activity_create_theme_label">Δημιουργία Θέματος</string>
     <string name="theme_preview_activity_label">Προεπισκόπηση Θέματος</string>
     <string name="edit_multi_reddit_activity_label">Επεξεργασία Πολυκοινότητας</string>
-    <string name="view_imgur_media_activity_image_label">"Εικόνα %1$d/%2$d"</string>
-    <string name="view_imgur_media_activity_video_label">"Βίντεο %1$d/%2$d"</string>
     <string name="send_private_message_activity_label">Αποστολή ΠΜ</string>
-    <string name="view_reddit_gallery_activity_image_label">"Εικόνα %1$d/%2$d"</string>
-    <string name="view_reddit_gallery_activity_gif_label">"Gif %1$d/%2$d"</string>
-    <string name="view_reddit_gallery_activity_video_label">"Βίντεο %1$d/%2$d"</string>
     <string name="navigation_drawer_open">"Άνοιγμα συρταριού πλοήγησης"</string>
     <string name="navigation_drawer_close">"Κλείσιμο συρταριού πλοήγησης"</string>
     <string name="action_download">"Λήψη"</string>
@@ -332,10 +327,6 @@
     <string name="enable_nsfw">"Ενεργοποίηση NSFW"</string>
     <string name="disable_nsfw">"Απενεργοποίηση NSFW"</string>
     <string name="cannot_save_image">"Αδυναμία αποθήκευσης της εικόνας"</string>
-    <string name="cannot_save_gif">"Αδυναμία αποθήκευσης gif"</string>
-    <string name="cannot_get_storage">"Αδυναμία πρόσβασης αποθηκευτικού χώρου εφαρμογής"</string>
-    <string name="save_image_first">Η εικόνα αποθηκεύεται. Παρακαλώ περίμενε.</string>
-    <string name="save_gif_first">Το gif αποθηκεύεται. Παρακαλώ περίμενε.</string>
     <string name="theme_name_description">"Άγγιξε για αλλαγή ονόματος αυτού του θέματος."</string>
     <string name="theme_item_is_light_theme">"Ορισμός ως Φωτεινό Θέμα"</string>
     <string name="theme_item_is_dark_theme">"Ορισμός ως Σκοτεινό Θέμα"</string>
@@ -534,8 +525,6 @@
     <string name="report_failed">"Η αναφορά απέτυχε"</string>
     <string name="messages">"Μηνύματα"</string>
     <string name="message">"Μήνυμα"</string>
-    <string name="fetching_video_info_please_wait">Ανάκτηση πληροφοριών βίντεο. Παρακαλώ περίμενε.</string>
-    <string name="error_fetching_imgur_media">"Αδυναμία φόρτωσης εικόνων"</string>
     <string name="wallpaper_set">"Η Ταπετσαρία ορίστηκε"</string>
     <string name="error_set_wallpaper">"Αδυναμία ρύθμισης ταπετσαρίας"</string>
     <string name="set_to_home_screen">"Ρύθμιση στην Αρχική Οθόνη"</string>
@@ -780,8 +769,6 @@
     <string name="settings_link_handler_value_custom_tab">"Προσαρμοσμένη Καρτέλα"</string>
     <string name="settings_link_handler_value_internal_browser">"Εσωτερικός Περιηγητής"</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">"Απαρχαιωμένο UI χειριστηρίου Βίντεο"</string>
-    <string name="settings_pinch_to_zoom_video_title">Τσίμπησε για Ζουμ στο Βίντεο</string>
-    <string name="settings_experimental_feature">"Πειραματική λειτουργία"</string>
     <string name="theme_item_media_indicator_icon_color">"Χρώμα Εικονιδίου Ένδειξης Πολυμέσων"</string>
     <string name="theme_item_media_indicator_icon_color_detail">"Εφαρμόστηκε σε: Εικονίδιο Βίντεο ή εικόνας στην προεπισκόπηση ανάρτησης"</string>
     <string name="theme_item_media_indicator_background_color">"Χρώμα Παρασκηνίου Ένδειξης Πολυμέσων"</string>

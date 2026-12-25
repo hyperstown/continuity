@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.bottomsheetfragments;
 
-
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -13,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
@@ -23,7 +21,6 @@ import butterknife.BindView;
 import butterknife.ButterKnife;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
-import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
@@ -44,7 +41,6 @@ public class CopyTextBottomSheetFragment extends LandscapeExpandedRoundedBottomS
     TextView copyAllMarkdownTextView;
 
     private BaseActivity baseActivity;
-    private ViewRedditGalleryActivity viewRedditGalleryActivity;
     private String markdownText;
 
     public CopyTextBottomSheetFragment() {
@@ -107,20 +103,17 @@ public class CopyTextBottomSheetFragment extends LandscapeExpandedRoundedBottomS
 
         if (baseActivity != null && baseActivity.typeface != null) {
             Utils.setFontToAllTextViews(rootView, baseActivity.typeface);
-        } else if (viewRedditGalleryActivity != null && viewRedditGalleryActivity.typeface != null) {
-            Utils.setFontToAllTextViews(rootView, viewRedditGalleryActivity.typeface);
         }
 
         return rootView;
     }
 
     private void showCopyDialog(String text) {
-        AppCompatActivity activity = baseActivity == null ? viewRedditGalleryActivity : baseActivity;
-        LayoutInflater inflater = activity.getLayoutInflater();
+        LayoutInflater inflater = baseActivity.getLayoutInflater();
         View layout = inflater.inflate(R.layout.copy_text_material_dialog, null);
         TextView textView = layout.findViewById(R.id.text_view_copy_text_material_dialog);
         textView.setText(text);
-        new MaterialAlertDialogBuilder(activity, R.style.CopyTextMaterialAlertDialogTheme)
+        new MaterialAlertDialogBuilder(baseActivity, R.style.CopyTextMaterialAlertDialogTheme)
                 .setTitle(R.string.copy_text)
                 .setView(layout)
                 .setPositiveButton(R.string.copy_all, (dialogInterface, i) -> copyText(text))
@@ -129,26 +122,21 @@ public class CopyTextBottomSheetFragment extends LandscapeExpandedRoundedBottomS
     }
 
     private void copyText(String text) {
-        AppCompatActivity activity = baseActivity == null ? viewRedditGalleryActivity : baseActivity;
-        ClipboardManager clipboard = (ClipboardManager) activity.getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipboardManager clipboard = (ClipboardManager) baseActivity.getSystemService(Context.CLIPBOARD_SERVICE);
         if (clipboard != null) {
             ClipData clip = ClipData.newPlainText("simple text", text);
             clipboard.setPrimaryClip(clip);
             if (android.os.Build.VERSION.SDK_INT < 33) {
-                Toast.makeText(activity, R.string.copy_success, Toast.LENGTH_SHORT).show();
+                Toast.makeText(baseActivity, R.string.copy_success, Toast.LENGTH_SHORT).show();
             }
         } else {
-            Toast.makeText(activity, R.string.copy_link_failed, Toast.LENGTH_SHORT).show();
+            Toast.makeText(baseActivity, R.string.copy_link_failed, Toast.LENGTH_SHORT).show();
         }
     }
 
     @Override
     public void onAttach(@NonNull Context context) {
         super.onAttach(context);
-        if (context instanceof BaseActivity) {
-            baseActivity = (BaseActivity) context;
-        } else {
-            viewRedditGalleryActivity = (ViewRedditGalleryActivity) context;
-        }
+        baseActivity = (BaseActivity) context;
     }
 }

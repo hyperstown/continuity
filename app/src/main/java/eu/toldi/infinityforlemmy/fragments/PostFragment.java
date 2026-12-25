@@ -66,6 +66,7 @@ import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.events.PostChangedEvent;
 import eu.toldi.infinityforlemmy.events.PostListRequestEvent;
 import eu.toldi.infinityforlemmy.navigation.NavigationSettings;
+import eu.toldi.infinityforlemmy.media.MediaLookup;
 import eu.toldi.infinityforlemmy.post.FeedLoaders;
 import eu.toldi.infinityforlemmy.post.FilteredOut;
 import eu.toldi.infinityforlemmy.post.Post;
@@ -73,7 +74,6 @@ import eu.toldi.infinityforlemmy.post.PostActions;
 import eu.toldi.infinityforlemmy.post.PostFeed;
 import eu.toldi.infinityforlemmy.post.PostSettings;
 import eu.toldi.infinityforlemmy.post.PostViewModel;
-import eu.toldi.infinityforlemmy.post.VideoLookup;
 import eu.toldi.infinityforlemmy.post.row.PostListAdapter;
 import eu.toldi.infinityforlemmy.post.row.PostRow;
 import eu.toldi.infinityforlemmy.post.row.PostRows;
@@ -119,7 +119,7 @@ public class PostFragment extends Fragment
     @Inject
     FeedLoaders loaders;
     @Inject
-    VideoLookup videos;
+    MediaLookup videos;
     @Inject
     CustomThemeWrapper theme;
     @Inject

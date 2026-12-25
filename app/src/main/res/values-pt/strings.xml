@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Criar Tema</string>
     <string name="theme_preview_activity_label">Pré-visualizar Tema</string>
     <string name="edit_multi_reddit_activity_label">Editar Multi-comunidade</string>
-    <string name="view_imgur_media_activity_image_label">Imagem %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Enviar MP</string>
-    <string name="view_reddit_gallery_activity_image_label">Imagem %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="navigation_drawer_open">Abrir gaveta de navegação</string>
     <string name="navigation_drawer_close">Fechar gaveta de navegação</string>
     <string name="action_download">Transferir</string>
@@ -351,10 +346,6 @@
     <string name="enable_nsfw">Ativar 18+</string>
     <string name="disable_nsfw">Desativar 18+</string>
     <string name="cannot_save_image">Não é possível guardar a imagem</string>
-    <string name="cannot_save_gif">Não é possível guardar o gif</string>
-    <string name="cannot_get_storage">Não é possível aceder ao armazenamento da aplicação</string>
-    <string name="save_image_first">A guardar imagem. Aguarde.</string>
-    <string name="save_gif_first">A guardar GIF. Aguarde.</string>
     <string name="theme_name_description">Toque para alterar o nome deste tema.</string>
     <string name="theme_item_is_light_theme">Definir como Tema Claro</string>
     <string name="theme_item_is_dark_theme">Definir como Tema Escuro</string>
@@ -547,8 +538,6 @@
     <string name="local">Local</string>
     <string name="messages">Mensagens</string>
     <string name="message">Mensagem</string>
-    <string name="fetching_video_info_please_wait">A obter informações do vídeo. Aguarde.</string>
-    <string name="error_fetching_imgur_media">Impossível carregar imagens</string>
     <string name="wallpaper_set">Definir como imagem de fundo</string>
     <string name="error_set_wallpaper">Não foi possível definir a imagem de fundo</string>
     <string name="set_to_home_screen">Ecrã Principal</string>
@@ -789,7 +778,6 @@
     <string name="about">Sobre</string>
     <string name="settings_link_handler_value_external_browser">Browser Externo</string>
     <string name="settings_link_handler_value_internal_browser">Browser interno</string>
-    <string name="settings_experimental_feature">Funcionalidade Experimental</string>
     <string name="go_to_top">Ir para Cima</string>
     <string name="title_contains_regex_hint">Título: contém regex</string>
     <string name="contain_domains_hint">Contém domínios</string>
@@ -841,7 +829,6 @@
     <string name="settings_enable_fold_support_title">Ativar o suporte do telemóvel dobrável</string>
     <string name="settings_default_playback_speed_title">Velocidade de reprodução predefinida</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Interface do controlador de vídeo antigo</string>
-    <string name="settings_pinch_to_zoom_video_title">Pinçar para Ampliar Vídeo</string>
     <string name="settings_hide_text_post_content">Ocultar texto do conteúdo da publicação</string>
     <string name="settings_show_fewer_toolbar_options_threshold_title">Mostrar menos opções da barra de ferramentas a partir de</string>
     <string name="settings_show_fewer_toolbar_options_threshold_summary">Nivel %1$d</string>

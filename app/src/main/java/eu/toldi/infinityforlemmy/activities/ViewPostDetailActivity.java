@@ -17,8 +17,6 @@ import androidx.fragment.app.Fragment;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.evernote.android.state.State;
-import com.github.piasy.biv.BigImageViewer;
-import com.github.piasy.biv.loader.glide.GlideImageLoader;
 import com.livefront.bridge.Bridge;
 
 import org.greenrobot.eventbus.EventBus;
@@ -52,7 +50,6 @@ import eu.toldi.infinityforlemmy.post.PostFeed;
 import eu.toldi.infinityforlemmy.post.PostPagerViewModel;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
-import okhttp3.OkHttpClient;
 
 /** A post with its comments. If the user wants it, a swipe leads to the next post of the list that it was opened from. */
 public class ViewPostDetailActivity extends BaseActivity implements ActivityToolbarInterface {
@@ -100,9 +97,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     @Inject
     CustomThemeWrapper mCustomThemeWrapper;
     @Inject
-    @Named("glide")
-    OkHttpClient okHttpClient;
-    @Inject
     FeedLoaders feedLoaders;
 
     // The list that the post was opened from. This is only needed if Android ends the app in the background.
@@ -125,7 +119,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         ((Infinity) getApplication()).getAppComponent().inject(this);
         super.onCreate(savedInstanceState);
-        BigImageViewer.initialize(GlideImageLoader.with(getApplicationContext(), okHttpClient));
         Bridge.restoreInstanceState(this, savedInstanceState);
         EventBus.getDefault().register(this);
 
@@ -225,7 +218,6 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         EventBus.getDefault().unregister(this);
         super.onDestroy();
         Bridge.clear(this);
-        BigImageViewer.imageLoader().cancelAll();
     }
 
     // Pages

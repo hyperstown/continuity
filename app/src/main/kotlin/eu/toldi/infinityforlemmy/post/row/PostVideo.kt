@@ -13,8 +13,8 @@ import com.google.android.exoplayer2.video.VideoSize
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.apis.ApiCall
 import eu.toldi.infinityforlemmy.apis.LoadFailure
+import eu.toldi.infinityforlemmy.media.MediaLookup
 import eu.toldi.infinityforlemmy.post.Post
-import eu.toldi.infinityforlemmy.post.VideoLookup
 import eu.toldi.infinityforlemmy.videoautoplay.AutoplayVideoFrame
 import eu.toldi.infinityforlemmy.videoautoplay.ExoPlayerViewHelper
 import eu.toldi.infinityforlemmy.videoautoplay.Playable
@@ -95,17 +95,16 @@ internal class PostVideo(private val rows: PostRows, frame: ViewGroup) : PostMed
                 ?: (settings.muteAutoplay || post.isNSFW && settings.muteNsfw)
             video.bind(post, post.previews.firstOrNull(), rows.fixedHeight != null, rows.glide, rows.downsampling)
         }
-        if (!VideoLookup.isNeededFor(post)) {
-            address = Uri.parse(post.videoUrl)
-        } else if (lookup == null && failure.visibility != View.VISIBLE) {
+        address = post.videoUrl?.let(Uri::parse)
+        if (address == null && lookup == null && failure.visibility != View.VISIBLE) {
             lookUp(post)
         }
     }
 
     private fun lookUp(post: Post) {
         failure.visibility = View.GONE
-        lookup = rows.videos.start(post, object : ApiCall.Listener<VideoLookup.Video> {
-            override fun onSuccess(result: VideoLookup.Video) {
+        lookup = rows.videos.start(post, object : ApiCall.Listener<MediaLookup.Found> {
+            override fun onSuccess(result: MediaLookup.Found) {
                 if (this@PostVideo.post?.id == post.id) {
                     lookup = null
                     // Also makes the list start it.

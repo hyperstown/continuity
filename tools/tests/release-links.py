@@ -78,9 +78,11 @@ def check_dialog(phone, fixture):
 
 def check_viewers(phone, fixture):
     follow(phone, f"{fixture.origin}/clip.webm?download=1")
-    phone.await_activity("ViewVideoActivity")
+    phone.await_activity("MediaActivity")
+    # Neither file is there, but the text tells what the app has taken it for.
+    phone.element("video_failure")
     follow(phone, f"{fixture.origin}/api/v3/image_proxy?url=https%3A%2F%2Fother.test%2Fpicture.avif")
-    phone.await_activity("ViewImageOrGifActivity")
+    phone.element("picture_failure")
 
 
 def check_other_pages(phone, fixture):

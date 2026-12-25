@@ -2,6 +2,7 @@ package eu.toldi.infinityforlemmy.post.enrich
 
 import android.util.Log
 import eu.toldi.infinityforlemmy.apis.RedgifsAPI
+import eu.toldi.infinityforlemmy.media.MediaLink
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.Post.Preview
 import eu.toldi.infinityforlemmy.utils.JSONUtils
@@ -11,8 +12,8 @@ import java.io.IOException
 
 class RedGifsPostEnricher(private val redgifsAPI: RedgifsAPI) : PostEnricher {
     override fun enrich(posts: Collection<Post>) {
-        val redGifsPosts = posts.filter { it.isRedgifs && it.previews.isEmpty() }
-            .groupBy { it.redgifsId }
+        val redGifsPosts = posts.filter { it.videoPage?.website == MediaLink.Website.REDGIFS && it.previews.isEmpty() }
+            .groupBy { it.videoPage!!.id }
 
         if (redGifsPosts.isEmpty()) {
             return
@@ -32,7 +33,7 @@ class RedGifsPostEnricher(private val redgifsAPI: RedgifsAPI) : PostEnricher {
                         val thumbnail = gifJson.getJSONObject(JSONUtils.URLS_KEY)
                             .getString(JSONUtils.THUMBNAIL_KEY)
 
-                        val previews = ArrayList(listOf(Preview(thumbnail, width, height, null, null)))
+                        val previews = ArrayList(listOf(Preview(thumbnail, width, height)))
 
                         redGifsPosts[id]?.forEach {
                             it.previews = previews

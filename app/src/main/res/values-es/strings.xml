@@ -17,12 +17,7 @@
     <string name="customize_theme_activity_create_theme_label">Crear tema</string>
     <string name="theme_preview_activity_label">Previsualizar tema</string>
     <string name="edit_multi_reddit_activity_label">Editar multireddit</string>
-    <string name="view_imgur_media_activity_image_label">Imagen %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Enviar MP</string>
-    <string name="view_reddit_gallery_activity_image_label">Imagen %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="navigation_drawer_open">Abrir cajón lateral</string>
     <string name="navigation_drawer_close">Cerrar cajón lateral</string>
     <string name="action_download">Descargar</string>
@@ -361,10 +356,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="enable_nsfw">Activar NSFW</string>
     <string name="disable_nsfw">Desactivar NSFW</string>
     <string name="cannot_save_image">No fue posible guardar la imagen</string>
-    <string name="cannot_save_gif">No fue posible guardar el GIF</string>
-    <string name="cannot_get_storage">No fue posible acceder al almacenamiento de la app</string>
-    <string name="save_image_first">Guardando. Por favor espera.</string>
-    <string name="save_gif_first">Guardando. Por favor espera.</string>
     <string name="theme_name_description">Toca para cambiar el nombre del tema.</string>
     <string name="theme_item_is_light_theme">Establecer como tema claro</string>
     <string name="theme_item_is_dark_theme">Establecer como tema oscuro</string>
@@ -575,8 +566,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="local">Popular</string>
     <string name="messages">Mensajes</string>
     <string name="message">Mensaje</string>
-    <string name="fetching_video_info_please_wait">Obteniendo información del vídeo. Por favor espera.</string>
-    <string name="error_fetching_imgur_media">No fue posible cargar las imágenes</string>
     <string name="wallpaper_set">Fondo de pantalla establecido</string>
     <string name="error_set_wallpaper">No fue posible establecer el fondo de pantalla</string>
     <string name="set_to_home_screen">Establecer como pantalla principal</string>
@@ -847,8 +836,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_link_handler_value_custom_tab">Pestaña personalizada</string>
     <string name="settings_link_handler_value_internal_browser">Navegador interno</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Interfaz del controlador de vídeo heredado</string>
-    <string name="settings_pinch_to_zoom_video_title">Pellizcar para ampliar el vídeo</string>
-    <string name="settings_experimental_feature">Característica experimental</string>
     <string name="theme_item_media_indicator_icon_color">Color del icono del indicador de medios</string>
     <string name="theme_item_media_indicator_icon_color_detail">Aplicado a: Icono de vídeo o galería en la vista previa de la publicación</string>
     <string name="theme_item_media_indicator_background_color">Color de fondo del indicador de medios</string>

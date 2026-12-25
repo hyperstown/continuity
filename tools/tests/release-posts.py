@@ -36,7 +36,14 @@ def back(phone):
 
 
 def refresh(phone):
-    phone.swipe((0.5, 0.4), (0.5, 0.55), 600)
+    for attempt in range(4):
+        # The toolbar comes back when the list moves down. The first swipe can still belong to a screen that is closing.
+        phone.swipe((0.5, 0.4), (0.5, 0.55), 600)
+        try:
+            phone.element("More options", timeout=3)
+            break
+        except AssertionError:
+            assert attempt < 3, "The toolbar does not come back"
     phone.menu("Refresh")
 
 
@@ -120,7 +127,7 @@ def check_layouts(phone, fixture):
     with phone.preferences(default_post_layout=GALLERY, click_to_show_media_in_gallery_layout=True):
         open_home(phone)
         phone.element("A passing train", tap=True)
-        phone.await_activity("ViewImageOrGifActivity")
+        phone.await_activity("MediaActivity")
     print("gallery: shows the pictures themselves, and a tap opens what the setting says", flush=True)
 
 

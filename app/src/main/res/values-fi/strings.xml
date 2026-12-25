@@ -6,7 +6,6 @@
     <string name="username_cannot_be_empty">Käyttäjätunnus-kenttää ei voi jättää tyhjäksi.</string>
     <string name="community_selection_activity_label">Valitse yhteisö</string>
     <string name="settings_translation_title">Käännös</string>
-    <string name="view_reddit_gallery_activity_video_label">Video %1$d/%2$d</string>
     <string name="app_lock_timeout_2_hours">2 tuntia</string>
     <string name="dismiss">Hylkää</string>
     <string name="no_system_webview_error">Virhe avatessa järjestelmän WebView\'tä</string>
@@ -17,7 +16,6 @@
     <string name="app_lock_timeout_20_mins">20 minuuttia</string>
     <string name="settings_nsfw_download_location_title">NSFW-latausten sijainti</string>
     <string name="random_post">Satunnainen viesti</string>
-    <string name="view_reddit_gallery_activity_image_label">Kuva %1$d/%2$d</string>
     <string name="app_lock_timeout_1_min">1 minuutti</string>
     <string name="action_delete_post">Poista viesti</string>
     <string name="delete_theme_dialog_message">Haluatko varmasti poistaa teeman %1$s\?</string>
@@ -63,7 +61,6 @@
     <string name="settings_category_comment_title">Kommentti</string>
     <string name="settings_app_lock_timeout_title">Sovelluslukituksen aikakatkaisu</string>
     <string name="import_theme">Tuo teema</string>
-    <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="settings_share_summary">Jaa tämä sovellus muille, jos pidät sen käyttämisestä</string>
     <string name="search_only_communities_hint">Etsi yhteisöjä</string>
     <string name="action_edit_multi_reddit">Muokkaa moniyhteisöä</string>
@@ -113,7 +110,6 @@
     <string name="settings_language_title">Kieli</string>
     <string name="fetch_random_thing_failed">Yritä myöhemmin uudelleen</string>
     <string name="block_user_failed">Käyttäjän estäminen epäonnistui</string>
-    <string name="settings_experimental_feature">Kokeellinen ominaisuus</string>
     <string name="action_stop_lazy_mode">Pysäytä laiskuustila</string>
     <string name="settings_customize_amoled_theme_title">Amoled-teema</string>
     <string name="set_to_lock_screen">Aseta lukitusnäytölle</string>
@@ -133,7 +129,6 @@
     <string name="unblock_community_failed">Yhteisön estämisen lopettaminen epäonnistui</string>
     <string name="action_sort">Lajittele</string>
     <string name="subscribers_number_detail">%1$,d tilaajaa</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
     <string name="predefined_themes">Esivalitut teemat</string>
     <string name="edit">Muokkaa</string>
     <string name="sort_time_day">Päivä</string>
@@ -166,7 +161,6 @@
     <string name="action_share_link">Jaa linkki</string>
     <string name="yes">Kyllä</string>
     <string name="post_hide_success">Viesti piilotettu</string>
-    <string name="cannot_save_gif">Gif-kuvaa ei voi tallentaa</string>
     <string name="settings_open_source_summary">Lisää tähti GitHubissa jos tykkäät tästä sovelluksesta</string>
     <string name="app_lock_timeout_5_hours">5 tuntia</string>
     <string name="community_multiselection_activity_label">Valitse yhteisöt</string>
@@ -436,7 +430,6 @@
     <string name="subscribe_failed">Tilaus epäonnistui</string>
     <string name="app_lock_timeout_6_hours">6 tuntia</string>
     <string name="no_camera_available">Kamerasovellusta ei ole käytettävissä</string>
-    <string name="view_imgur_media_activity_image_label">Kuva %1$d/%2$d</string>
     <string name="invalid_color">Virheellinen väri</string>
     <string name="share">Jaa</string>
     <string name="all_communities">Kaikki yhteisöt</string>
@@ -566,9 +559,7 @@
     <string name="share_gif_link">Jaa gifin linkki</string>
     <string name="share_image_link">Jaa kuvan linkki</string>
     <string name="share_post_link">Jaa viestin linkki</string>
-    <string name="save_image_first">Tallennetaan kuva, odota hetki.</string>
     <string name="delete_multi_reddit_success">Poistaminen onnistui</string>
-    <string name="save_gif_first">Tallennetaan gif, odota hetki.</string>
     <string name="theme_name_description">Napauta muuttaaksesi tämän teeman nimen.</string>
     <string name="downloading_media_finished">Ladattu</string>
     <string name="comment_filter_requires_a_name">Mikä on tämän kommenttisuodattimen nimi?</string>

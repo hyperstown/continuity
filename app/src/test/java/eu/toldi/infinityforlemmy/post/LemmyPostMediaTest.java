@@ -3,6 +3,12 @@ package eu.toldi.infinityforlemmy.post;
 import org.json.JSONObject;
 import org.junit.Test;
 
+import java.util.Arrays;
+
+import eu.toldi.infinityforlemmy.media.Media;
+import eu.toldi.infinityforlemmy.media.MediaLink;
+import eu.toldi.infinityforlemmy.utils.MediaKind;
+
 import static org.junit.Assert.*;
 
 public class LemmyPostMediaTest {
@@ -31,7 +37,6 @@ public class LemmyPostMediaTest {
                 .put("alt_text", "A passing train");
         Post post = ParsePost.parseBasicData(view);
         assertEquals(Post.VIDEO_TYPE, post.getPostType());
-        assertEquals(url, post.getVideoDownloadUrl());
         assertEquals(url, post.getVideoUrl());
         assertEquals("https://a.test/thumb", post.getPreviews().get(0).getPreviewUrl());
         assertEquals("A passing train", post.getAltText());
@@ -53,7 +58,10 @@ public class LemmyPostMediaTest {
         JSONObject view = view();
         for (String path : new String[]{"/ab12?src=share", "/s/ab12/?src=share#t=1"}) {
             view.getJSONObject("post").put("url", "https://streamable.com" + path);
-            assertEquals("ab12", ParsePost.parseBasicData(view).getStreamableShortCode());
+            Post post = ParsePost.parseBasicData(view);
+            assertEquals(Post.VIDEO_TYPE, post.getPostType());
+            assertEquals(new MediaLink.Page(MediaLink.Website.STREAMABLE, "ab12"), post.getVideoPage());
+            assertNull(post.getVideoUrl());
         }
         view.getJSONObject("post").put("url", "https://streamable.com/");
         assertEquals(Post.NO_PREVIEW_LINK_TYPE, ParsePost.parseBasicData(view).getPostType());
@@ -65,7 +73,8 @@ public class LemmyPostMediaTest {
         view.getJSONObject("post").put("url", JSONObject.NULL).put("body", markdown);
         Post post = ParsePost.parseBasicData(view);
         assertEquals(Post.GALLERY_TYPE, post.getPostType());
-        assertEquals(2, post.getGallery().size());
+        assertEquals(Arrays.asList(new Media("https://a.test/a.jpg", MediaKind.IMAGE, "a.jpg", "A"),
+                new Media("https://a.test/b.jpg", MediaKind.IMAGE, "b.jpg", "B")), post.getGallery());
         assertEquals(markdown, post.getSelfText());
     }
 
@@ -87,6 +96,19 @@ public class LemmyPostMediaTest {
         Post post = ParsePost.parseBasicData(view);
         assertEquals(Post.GIF_TYPE, post.getPostType());
         assertEquals("https://a.test/a.gif", post.getVideoUrl());
+    }
+
+    @Test public void imgursVideosAreLinkedByTheirPages() throws Exception {
+        JSONObject view = view();
+        view.getJSONObject("post").put("url", "https://i.imgur.com/AbC123.gifv");
+        Post post = ParsePost.parseBasicData(view);
+        assertEquals(Post.VIDEO_TYPE, post.getPostType());
+        assertEquals("https://i.imgur.com/AbC123.mp4", post.getVideoUrl());
+        assertEquals("https://i.imgur.com/AbC123.gifv", post.getUrl());
+        assertNull(post.getVideoPage());
+        // An album is for its own screen.
+        view.getJSONObject("post").put("url", "https://imgur.com/a/AbC123");
+        assertEquals(Post.NO_PREVIEW_LINK_TYPE, ParsePost.parseBasicData(view).getPostType());
     }
 
     @Test public void aVideoWithoutThumbnailHasNoPreview() throws Exception {

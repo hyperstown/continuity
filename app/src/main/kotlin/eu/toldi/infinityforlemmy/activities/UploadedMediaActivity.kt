@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.activities
 
-import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import android.view.MenuItem
@@ -21,7 +20,9 @@ import eu.toldi.infinityforlemmy.account.UploadedImage
 import eu.toldi.infinityforlemmy.account.UploadedMediaAPI
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityUploadedMediaBinding
+import eu.toldi.infinityforlemmy.media.Media
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
+import eu.toldi.infinityforlemmy.utils.MediaKind
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -98,9 +99,10 @@ class UploadedMediaActivity : BaseActivity() {
             .setItems(arrayOf(getString(R.string.uploaded_media_view), getString(R.string.copy_link),
                 getString(R.string.delete))) { _, which ->
                 when (which) {
-                    0 -> startActivity(Intent(this, ViewImageOrGifActivity::class.java)
-                        .putExtra(ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, url)
-                        .putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, image.alias))
+                    0 -> {
+                        val kind = MediaKind.of(null, url).takeIf { it != MediaKind.NONE } ?: MediaKind.IMAGE
+                        startActivity(MediaActivity.intent(this, Media(url, kind, image.alias, ""), published))
+                    }
                     1 -> {
                         val clipboard = getSystemService(android.content.ClipboardManager::class.java)
                         clipboard?.setPrimaryClip(android.content.ClipData.newPlainText(image.alias, url))

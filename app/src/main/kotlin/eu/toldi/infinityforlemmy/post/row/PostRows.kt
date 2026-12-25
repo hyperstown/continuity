@@ -10,16 +10,14 @@ import com.bumptech.glide.RequestManager
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity
-import eu.toldi.infinityforlemmy.activities.ViewImageOrGifActivity
-import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity
+import eu.toldi.infinityforlemmy.activities.MediaActivity
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity
-import eu.toldi.infinityforlemmy.activities.ViewVideoActivity
+import eu.toldi.infinityforlemmy.media.MediaLookup
 import eu.toldi.infinityforlemmy.network.FitWithin
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.PostSettings
-import eu.toldi.infinityforlemmy.post.VideoLookup
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.TimeWriter
 import eu.toldi.infinityforlemmy.utils.Utils
@@ -31,7 +29,7 @@ class PostRows(
     internal val glide: RequestManager,
     internal val actions: PostActions,
     internal val exoCreator: ExoCreator,
-    internal val videos: VideoLookup,
+    internal val videos: MediaLookup,
     internal val place: Place,
     /** Whether a tap on a label asks for only such posts. */
     internal val isFilteredByLabels: Boolean,
@@ -210,38 +208,24 @@ class PostRows(
 
     internal fun openAuthor(post: Post) = open(ViewUserDetailActivity.intent(activity, post.authorNamePrefixed))
 
-    internal fun openVideo(post: Post, position: Long) {
-        actions.markAsRead(post)
-        open(ViewVideoActivity.createIntent(activity, post).putExtra(ViewVideoActivity.EXTRA_PROGRESS_SECONDS, position))
-    }
+    internal fun openVideo(post: Post, position: Long) = openViewer(post, 0, position)
 
     internal fun openMedia(post: Post) = openMedia(post, 0)
 
     /** @param page which picture of a gallery to start with */
-    internal fun openMedia(post: Post, page: Int) {
-        val intent = when (post.postType) {
-            Post.TEXT_TYPE -> return openPost(post)
-            Post.VIDEO_TYPE -> return openVideo(post, 0)
-            Post.IMAGE_TYPE, Post.GIF_TYPE -> {
-                val isGif = post.postType == Post.GIF_TYPE
-                Intent(activity, ViewImageOrGifActivity::class.java)
-                    .putExtra(if (isGif) ViewImageOrGifActivity.EXTRA_GIF_URL_KEY else ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY,
-                        if (isGif) post.videoUrl else post.url)
-                    .putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, "${post.subredditName}-${post.id}.${if (isGif) "gif" else "jpg"}")
-                    .putExtra(ViewImageOrGifActivity.EXTRA_POST_TITLE_KEY, post.title)
-                    .putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, post.subredditName)
-                    .putExtra(ViewImageOrGifActivity.EXTRA_IS_NSFW, post.isNSFW)
-            }
-            Post.GALLERY_TYPE -> Intent(activity, ViewRedditGalleryActivity::class.java)
-                .putParcelableArrayListExtra(ViewRedditGalleryActivity.EXTRA_REDDIT_GALLERY, post.gallery)
-                .putExtra(ViewRedditGalleryActivity.EXTRA_SUBREDDIT_NAME, post.subredditName)
-                .putExtra(ViewRedditGalleryActivity.EXTRA_IS_NSFW, post.isNSFW)
-                .putExtra(ViewRedditGalleryActivity.EXTRA_GALLERY_ITEM_INDEX, page)
-            else -> Intent(activity, LinkResolverActivity::class.java).setData(Uri.parse(post.url))
-                .putExtra(LinkResolverActivity.EXTRA_IS_NSFW, post.isNSFW)
+    internal fun openMedia(post: Post, page: Int) = when (post.postType) {
+        Post.TEXT_TYPE -> openPost(post)
+        Post.LINK_TYPE, Post.NO_PREVIEW_LINK_TYPE -> {
+            actions.markAsRead(post)
+            open(Intent(activity, LinkResolverActivity::class.java).setData(Uri.parse(post.url))
+                .putExtra(LinkResolverActivity.EXTRA_IS_NSFW, post.isNSFW))
         }
+        else -> openViewer(post, page, 0)
+    }
+
+    private fun openViewer(post: Post, page: Int, position: Long) {
         actions.markAsRead(post)
-        open(intent)
+        open(MediaActivity.intent(activity, post, page, position, isAbovePost = place == Place.SCREEN))
     }
 
     internal companion object {

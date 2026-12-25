@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Thema maken</string>
     <string name="theme_preview_activity_label">Thema voorvertonen</string>
     <string name="edit_multi_reddit_activity_label">Multireddit aanpassen</string>
-    <string name="view_imgur_media_activity_image_label">Afbeelding %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Privébericht versturen</string>
-    <string name="view_reddit_gallery_activity_image_label">Afbeelding %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Video %1$d/%2$d</string>
     <string name="navigation_drawer_open">Navigatiemenu openen</string>
     <string name="navigation_drawer_close">Navigatiemenu sluiten</string>
     <string name="action_download">Downloaden</string>
@@ -351,10 +346,6 @@ not: "5 uren" -->
     <string name="enable_nsfw">NSFW inschakelen</string>
     <string name="disable_nsfw">NSFW uitschakelen</string>
     <string name="cannot_save_image">De afbeelding kan niet worden opgeslagen</string>
-    <string name="cannot_save_gif">De GIF kan niet worden opgeslagen</string>
-    <string name="cannot_get_storage">Geen toegang tot de app-opslagruimte</string>
-    <string name="save_image_first">Bezig met opslaan…</string>
-    <string name="save_gif_first">Bezig met opslaan…</string>
     <string name="theme_name_description">Druk om de themanaam te wijzigen.</string>
     <string name="theme_item_is_light_theme">Instellen als licht thema</string>
     <string name="theme_item_is_dark_theme">Instellen als donker thema</string>
@@ -558,8 +549,6 @@ not: "5 uren" -->
     <string name="local">Populair</string>
     <string name="messages">Berichten</string>
     <string name="message">Bericht</string>
-    <string name="fetching_video_info_please_wait">Ophalen van videoinfo. Even geduld aub.</string>
-    <string name="error_fetching_imgur_media">Kan afbeeldingen niet laden</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">Achtergrond set</string>
     <string name="error_set_wallpaper">Kan geen achtergrond instellen</string>

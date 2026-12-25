@@ -15,20 +15,15 @@
     <string name="edit_multi_reddit_activity_label">"멀티레딧 편집"</string>
 
     <!-- Fuzzy -->
-    <string name="view_imgur_media_activity_image_label">"사진 %1$d/%2$d"</string>
 
     <!-- Fuzzy -->
-    <string name="view_imgur_media_activity_video_label">"둥영상 %1$d/%2$d"</string>
     <string name="send_private_message_activity_label">"개인 메시지 보내기"</string>
 
     <!-- Fuzzy -->
-    <string name="view_reddit_gallery_activity_image_label">"사진 %1$d/%2$d"</string>
 
     <!-- Fuzzy -->
-    <string name="view_reddit_gallery_activity_gif_label">"Gif %1$d/%2$d"</string>
 
     <!-- Fuzzy -->
-    <string name="view_reddit_gallery_activity_video_label">"둥영상 %1$d/%2$d"</string>
     <string name="navigation_drawer_open">"네비게이션 드로어 열기"</string>
     <string name="navigation_drawer_close">"네비게이션 드로어 닫기"</string>
     <string name="action_download">"다운로드"</string>
@@ -320,10 +315,6 @@
     <string name="enable_nsfw">"NSFW 활성화"</string>
     <string name="disable_nsfw">"NSFW 비활성화"</string>
     <string name="cannot_save_image">"이 사진을 저장할 수 없습니다"</string>
-    <string name="cannot_save_gif">"이 gif를 저장할 수 없습니다"</string>
-    <string name="cannot_get_storage">"어플 저장소에 접근할 수 없습니다"</string>
-    <string name="save_image_first">"사진을 저장 중입니다. 잠시만 기다려주세요."</string>
-    <string name="save_gif_first">"Gif를 저장 중입니다. 잠시만 기다려주세요."</string>
     <string name="theme_name_description">"이 테마의 이름을 바꾸려면 탭하세요."</string>
     <string name="theme_item_is_light_theme">"라이트 테마로 설정"</string>
     <string name="theme_item_is_dark_theme">"다크 테마로 설정"</string>

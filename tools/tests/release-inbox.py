@@ -342,7 +342,7 @@ def check_shade(phone, fixture):
         assert time.monotonic() < deadline, f"There is no notification for {account}: {notifications(phone)}"
         time.sleep(1)
     phone.adb("shell", "input", "keyevent", "3")
-    phone.swipe((0.5, 0.0), (0.5, 0.8), 480)
+    phone.show_notifications()
     fixture.site_seconds = 3
     fixture.asked.clear()
     phone.element(account, tap=True)

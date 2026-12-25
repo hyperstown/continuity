@@ -9,6 +9,8 @@ import java.util.ArrayList;
 import java.util.Objects;
 
 import eu.toldi.infinityforlemmy.community.BasicCommunityInfo;
+import eu.toldi.infinityforlemmy.media.Media;
+import eu.toldi.infinityforlemmy.media.MediaLink;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 
 public class Post implements Parcelable, Cloneable {
@@ -39,14 +41,12 @@ public class Post implements Parcelable, Cloneable {
     private String selfTextPlain;
     private String selfTextPlainTrimmed;
     String url;
+    /** The file of the video or GIF. For a video on a page, it is null until somebody has looked it up. */
+    @Nullable
     private String videoUrl;
-    private String videoDownloadUrl;
-    private String redgifsId;
-    private String streamableShortCode;
-    private boolean isImgur;
-    private boolean isRedgifs;
-    private boolean isStreamable;
-    private boolean loadVideoSuccess;
+    /** The page that the video is on, or null if the post links to the video itself. */
+    @Nullable
+    private MediaLink.Page videoPage;
     String permalink;
     long postTimeMillis;
     /** When the author last changed the post, 0 if never. */
@@ -85,7 +85,7 @@ public class Post implements Parcelable, Cloneable {
     /** The instance's number for the language of the post, 0 if nobody said which it is. */
     int languageId;
     private ArrayList<Preview> previews = new ArrayList<>();
-    private ArrayList<Gallery> gallery = new ArrayList<>();
+    private ArrayList<Media> gallery = new ArrayList<>();
 
     Post(int id, BasicCommunityInfo communityInfo, BasicUserInfo author) {
         this.id = id;
@@ -106,13 +106,7 @@ public class Post implements Parcelable, Cloneable {
         selfTextPlainTrimmed = in.readString();
         url = in.readString();
         videoUrl = in.readString();
-        videoDownloadUrl = in.readString();
-        redgifsId = in.readString();
-        streamableShortCode = in.readString();
-        isImgur = in.readByte() != 0;
-        isRedgifs = in.readByte() != 0;
-        isStreamable = in.readByte() != 0;
-        loadVideoSuccess = in.readByte() != 0;
+        videoPage = in.readParcelable(MediaLink.Page.class.getClassLoader());
         permalink = in.readString();
         downvotes = in.readInt();
         upvotes = in.readInt();
@@ -139,7 +133,7 @@ public class Post implements Parcelable, Cloneable {
         thumbnailUrl = in.readString();
         languageId = in.readInt();
         in.readTypedList(previews, Preview.CREATOR);
-        in.readTypedList(gallery, Gallery.CREATOR);
+        in.readTypedList(gallery, Media.CREATOR);
     }
 
     public int getId() {
@@ -243,68 +237,22 @@ public class Post implements Parcelable, Cloneable {
         return mediaInText ? "" : url;
     }
 
+    @Nullable
     public String getVideoUrl() {
         return videoUrl;
     }
 
-    public void setVideoUrl(String videoUrl) {
+    public void setVideoUrl(@Nullable String videoUrl) {
         this.videoUrl = videoUrl;
     }
 
-    public String getVideoDownloadUrl() {
-        return videoDownloadUrl;
+    @Nullable
+    public MediaLink.Page getVideoPage() {
+        return videoPage;
     }
 
-    public void setVideoDownloadUrl(String videoDownloadUrl) {
-        this.videoDownloadUrl = videoDownloadUrl;
-    }
-
-    public String getRedgifsId() {
-        return redgifsId;
-    }
-
-    public void setRedgifsId(String redgifsId) {
-        this.redgifsId = redgifsId;
-    }
-
-    public String getStreamableShortCode() {
-        return streamableShortCode;
-    }
-
-    public void setStreamableShortCode(String shortCode) {
-        this.streamableShortCode = shortCode;
-    }
-
-    public void setIsImgur(boolean isImgur) {
-        this.isImgur = isImgur;
-    }
-
-    public boolean isImgur() {
-        return isImgur;
-    }
-
-    public boolean isRedgifs() {
-        return isRedgifs;
-    }
-
-    public void setIsRedgifs(boolean isRedgifs) {
-        this.isRedgifs = isRedgifs;
-    }
-
-    public boolean isStreamable() {
-        return isStreamable;
-    }
-
-    public void setIsStreamable(boolean isStreamable) {
-        this.isStreamable = isStreamable;
-    }
-
-    public boolean isLoadVideoSuccess() {
-        return loadVideoSuccess;
-    }
-
-    public void setLoadVideoSuccess(boolean loadVideoSuccess) {
-        this.loadVideoSuccess = loadVideoSuccess;
+    public void setVideoPage(@Nullable MediaLink.Page videoPage) {
+        this.videoPage = videoPage;
     }
 
     public String getPermalink() {
@@ -467,10 +415,8 @@ public class Post implements Parcelable, Cloneable {
         selfTextPlainTrimmed = newer.selfTextPlainTrimmed;
         url = newer.url;
         // Only this device looks for the files of some videos and the sizes of their pictures.
-        if (!isSameLink || !loadVideoSuccess) {
+        if (!isSameLink || newer.videoUrl != null) {
             videoUrl = newer.videoUrl;
-            videoDownloadUrl = newer.videoDownloadUrl;
-            loadVideoSuccess = newer.loadVideoSuccess;
         }
         if (!isSameLink || !newer.previews.isEmpty()) {
             previews = newer.previews;
@@ -480,11 +426,7 @@ public class Post implements Parcelable, Cloneable {
         thumbnailUrl = newer.thumbnailUrl;
         languageId = newer.languageId;
         postType = newer.postType;
-        redgifsId = newer.redgifsId;
-        streamableShortCode = newer.streamableShortCode;
-        isImgur = newer.isImgur;
-        isRedgifs = newer.isRedgifs;
-        isStreamable = newer.isStreamable;
+        videoPage = newer.videoPage;
         editedTimeMillis = newer.editedTimeMillis;
         downvotes = newer.downvotes;
         upvotes = newer.upvotes;
@@ -525,11 +467,11 @@ public class Post implements Parcelable, Cloneable {
         this.previews = previews;
     }
 
-    public ArrayList<Gallery> getGallery() {
+    public ArrayList<Media> getGallery() {
         return gallery;
     }
 
-    public void setGallery(ArrayList<Gallery> gallery) {
+    public void setGallery(ArrayList<Media> gallery) {
         this.gallery = gallery;
     }
 
@@ -563,13 +505,7 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeString(selfTextPlainTrimmed);
         parcel.writeString(url);
         parcel.writeString(videoUrl);
-        parcel.writeString(videoDownloadUrl);
-        parcel.writeString(redgifsId);
-        parcel.writeString(streamableShortCode);
-        parcel.writeByte((byte) (isImgur ? 1 : 0));
-        parcel.writeByte((byte) (isRedgifs ? 1 : 0));
-        parcel.writeByte((byte) (isStreamable ? 1 : 0));
-        parcel.writeByte((byte) (loadVideoSuccess ? 1 : 0));
+        parcel.writeParcelable(videoPage, i);
         parcel.writeString(permalink);
         parcel.writeInt(downvotes);
         parcel.writeInt(upvotes);
@@ -612,104 +548,20 @@ public class Post implements Parcelable, Cloneable {
         return Integer.valueOf(id).hashCode();
     }
 
-    public static class Gallery implements Parcelable {
-        public static final int TYPE_IMAGE = 0;
-        public static final int TYPE_GIF = 1;
-        public static final int TYPE_VIDEO = 2;
-
-        public String mimeType;
-        public String url;
-        public String fallbackUrl;
-        private boolean hasFallback;
-        public String fileName;
-        public int mediaType;
-        public String caption;
-        public String captionUrl;
-
-        public Gallery(String mimeType, String url, String fallbackUrl, String fileName, String caption, String captionUrl) {
-            this.mimeType = mimeType;
-            this.url = url;
-            this.fallbackUrl = fallbackUrl;
-            this.fileName = fileName;
-            if (mimeType.equals("image/gif")) {
-                mediaType = TYPE_GIF;
-            } else if (mimeType.startsWith("image/")) {
-                mediaType = TYPE_IMAGE;
-            } else {
-                mediaType = TYPE_VIDEO;
-            }
-            this.caption = caption;
-            this.captionUrl = captionUrl;
-        }
-
-        protected Gallery(Parcel in) {
-            mimeType = in.readString();
-            url = in.readString();
-            fallbackUrl = in.readString();
-            hasFallback = in.readByte() != 0;
-            fileName = in.readString();
-            mediaType = in.readInt();
-            caption = in.readString();
-            captionUrl = in.readString();
-        }
-
-        public static final Creator<Gallery> CREATOR = new Creator<Gallery>() {
-            @Override
-            public Gallery createFromParcel(Parcel in) {
-                return new Gallery(in);
-            }
-
-            @Override
-            public Gallery[] newArray(int size) {
-                return new Gallery[size];
-            }
-        };
-
-        @Override
-        public int describeContents() {
-            return 0;
-        }
-
-        @Override
-        public void writeToParcel(Parcel parcel, int i) {
-            parcel.writeString(mimeType);
-            parcel.writeString(url);
-            parcel.writeString(fallbackUrl);
-            parcel.writeByte((byte) (hasFallback ? 1 : 0));
-            parcel.writeString(fileName);
-            parcel.writeInt(mediaType);
-            parcel.writeString(caption);
-            parcel.writeString(captionUrl);
-        }
-
-        public void setFallbackUrl(String fallbackUrl) { this.fallbackUrl = fallbackUrl; }
-
-        public void setHasFallback(boolean hasFallback) { this.hasFallback = hasFallback; }
-
-        public boolean hasFallback() { return this.hasFallback; }
-    }
-
     public static class Preview implements Parcelable {
-        private String previewUrl;
-        private int previewWidth;
-        private int previewHeight;
-        private String previewCaption;
-        private String previewCaptionUrl;
+        private final String previewUrl;
+        /** In pixels, 0 if the size is unknown. */
+        private final int previewWidth;
+        private final int previewHeight;
 
-        public Preview(String previewUrl, int previewWidth, int previewHeight, String previewCaption, String previewCaptionUrl) {
+        public Preview(String previewUrl, int previewWidth, int previewHeight) {
             this.previewUrl = previewUrl;
             this.previewWidth = previewWidth;
             this.previewHeight = previewHeight;
-            this.previewCaption = previewCaption;
-            this.previewCaptionUrl = previewCaptionUrl;
         }
 
         protected Preview(Parcel in) {
-            previewUrl = in.readString();
-            previewWidth = in.readInt();
-            previewHeight = in.readInt();
-            previewCaption = in.readString();
-            previewCaptionUrl = in.readString();
+            this(in.readString(), in.readInt(), in.readInt());
         }
 
         public static final Creator<Preview> CREATOR = new Creator<Preview>() {
@@ -728,38 +580,12 @@ public class Post implements Parcelable, Cloneable {
             return previewUrl;
         }
 
-        public void setPreviewUrl(String previewUrl) {
-            this.previewUrl = previewUrl;
-        }
-
         public int getPreviewWidth() {
             return previewWidth;
         }
 
-        public void setPreviewWidth(int previewWidth) {
-            this.previewWidth = previewWidth;
-        }
-
         public int getPreviewHeight() {
             return previewHeight;
-        }
-
-        public void setPreviewHeight(int previewHeight) {
-            this.previewHeight = previewHeight;
-        }
-
-        public String getPreviewCaption() {
-            return previewCaption;
-        }
-
-        public void setPreviewCaption(String previewCaption) { this.previewCaption = previewCaption; }
-
-        public String getPreviewCaptionUrl() {
-            return previewCaptionUrl;
-        }
-
-        public void setPreviewCaptionUrl(String previewCaptionUrl) {
-            this.previewCaptionUrl = previewCaptionUrl;
         }
 
         @Override
@@ -772,8 +598,6 @@ public class Post implements Parcelable, Cloneable {
             parcel.writeString(previewUrl);
             parcel.writeInt(previewWidth);
             parcel.writeInt(previewHeight);
-            parcel.writeString(previewCaption);
-            parcel.writeString(previewCaptionUrl);
         }
     }
 }

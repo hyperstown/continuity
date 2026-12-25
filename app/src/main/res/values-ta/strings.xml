@@ -15,17 +15,13 @@
     <string name="edit_multi_reddit_activity_label">"பல்ரெட்டிட்டைத் திருத்து"</string>
 
     <!-- Fuzzy -->
-    <string name="view_imgur_media_activity_image_label">"படம் %1$d/%2$d"</string>
 
     <!-- Fuzzy -->
-    <string name="view_imgur_media_activity_video_label">"காணொளி %1$d/%2$d"</string>
     <string name="send_private_message_activity_label">"PM அனுப்பு"</string>
 
     <!-- Fuzzy -->
-    <string name="view_reddit_gallery_activity_image_label">"படம் %1$d/%2$d"</string>
 
     <!-- Fuzzy -->
-    <string name="view_reddit_gallery_activity_video_label">"காணொளி %1$d/%2$d"</string>
     <string name="navigation_drawer_open">"வழிசெலுத்தல் அலமாரியைத் திற"</string>
     <string name="navigation_drawer_close">"வழிசெலுத்தல் அலமாரியை மூடு"</string>
     <string name="action_download">"பதிவிறக்கு"</string>
@@ -326,7 +322,6 @@
     <string name="enable_nsfw">"NSFWஐ இயக்கு"</string>
     <string name="disable_nsfw">"NSFWஐ முடக்கு"</string>
     <string name="cannot_save_image">"படத்தைச் சேமிக்கவியலா"</string>
-    <string name="save_image_first">"படத்தைச் சேமிக்கிறது. காத்திருக்கவும்."</string>
     <string name="theme_name_description">"இத்தோற்றத்தின் பெயரை மாற்ற தட்டு."</string>
     <string name="theme_item_is_light_theme">"ஒளிர்ந்த தோற்றமாக அமை"</string>
     <string name="theme_item_is_dark_theme">"இருண்ட தோற்றமாக அமை"</string>
@@ -410,7 +405,6 @@
     <string name="report_failed">"புகார் தோல்வி"</string>
     <string name="messages">"தகவல்கள்"</string>
     <string name="message">"தகவல்"</string>
-    <string name="error_fetching_imgur_media">"படங்களை ஏற்ற முடியவில்லை"</string>
     <string name="wallpaper_set">"சுவரொட்டி அமைக்கப்பட்டது"</string>
     <string name="error_set_wallpaper">"சுவரொட்டியை அமைக்க முடியவில்லை"</string>
     <string name="set_to_home_screen">"முகப்புத்திரைக்கு அமை"</string>
@@ -549,8 +543,6 @@
     <!-- Fuzzy -->
     <string name="settings_link_handler_value_external_browser">"வெளிப்புற உலாவி"</string>
     <string name="settings_link_handler_value_custom_tab">"தனிப்பயன் கீற்று"</string>
-    <string name="settings_pinch_to_zoom_video_title">"காணொளியைப் பெரிதாக்க கிள்ளு"</string>
-    <string name="settings_experimental_feature">"பரீட்சார்ந்த அம்சம்"</string>
     <string name="go_to_top">"மேலே செல்"</string>
     <string name="app_lock_timeout_immediately">"உடனடியாக"</string>
     <string name="app_lock_timeout_1_min">"1 நிமிடம்"</string>

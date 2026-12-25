@@ -156,13 +156,17 @@ public final class AutoplayVideoFrame {
         hasSound = muted != null;
         muteButton.setVisibility(hasSound ? View.VISIBLE : View.GONE);
         if (hasSound) {
-            int icon = muted ? R.drawable.ic_mute_24dp : R.drawable.ic_unmute_24dp;
-            muteButton.setImageResource(icon);
+            showSound(muteButton, muted);
             if (cornerMuteButton != null) {
-                cornerMuteButton.setImageResource(icon);
+                showSound(cornerMuteButton, muted);
             }
         }
         updateCornerMuteButton();
+    }
+
+    private static void showSound(ImageView button, boolean muted) {
+        button.setImageResource(muted ? R.drawable.ic_mute_24dp : R.drawable.ic_unmute_24dp);
+        button.setContentDescription(button.getContext().getString(muted ? R.string.unmute : R.string.mute));
     }
 
     public void recycle(@NonNull RequestManager glide) {

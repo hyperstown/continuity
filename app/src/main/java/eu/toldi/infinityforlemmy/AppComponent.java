@@ -42,16 +42,13 @@ import eu.toldi.infinityforlemmy.activities.EditFilterActivity;
 import eu.toldi.infinityforlemmy.activities.SubredditSelectionActivity;
 import eu.toldi.infinityforlemmy.activities.SubscribedThingListingActivity;
 import eu.toldi.infinityforlemmy.activities.SuicidePreventionActivity;
-import eu.toldi.infinityforlemmy.activities.ViewImageOrGifActivity;
-import eu.toldi.infinityforlemmy.activities.ViewImgurMediaActivity;
 import eu.toldi.infinityforlemmy.activities.GroupActivity;
 import eu.toldi.infinityforlemmy.activities.InboxActivity;
 import eu.toldi.infinityforlemmy.activities.MarkdownActivity;
+import eu.toldi.infinityforlemmy.activities.MediaActivity;
 import eu.toldi.infinityforlemmy.activities.ViewPostDetailActivity;
-import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
-import eu.toldi.infinityforlemmy.activities.ViewVideoActivity;
 import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
@@ -62,22 +59,22 @@ import eu.toldi.infinityforlemmy.fragments.GroupListingFragment;
 import eu.toldi.infinityforlemmy.fragments.CommunityPickerFragment;
 import eu.toldi.infinityforlemmy.fragments.ConversationsFragment;
 import eu.toldi.infinityforlemmy.fragments.InboxFragment;
+import eu.toldi.infinityforlemmy.fragments.PictureFragment;
 import eu.toldi.infinityforlemmy.fragments.PostFragment;
 import eu.toldi.infinityforlemmy.fragments.PostPageFragment;
 import eu.toldi.infinityforlemmy.fragments.SidebarFragment;
 import eu.toldi.infinityforlemmy.fragments.SubredditListingFragment;
 import eu.toldi.infinityforlemmy.fragments.SubscribedSubredditsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.UserListingFragment;
-import eu.toldi.infinityforlemmy.fragments.ViewImgurImageFragment;
-import eu.toldi.infinityforlemmy.fragments.ViewImgurVideoFragment;
-import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryImageOrGifFragment;
-import eu.toldi.infinityforlemmy.fragments.ViewRedditGalleryVideoFragment;
 import eu.toldi.infinityforlemmy.inbox.ConversationModel;
 import eu.toldi.infinityforlemmy.inbox.MessageActions;
 import eu.toldi.infinityforlemmy.inbox.ReadMarker;
+import eu.toldi.infinityforlemmy.media.DownloadWorker;
+import eu.toldi.infinityforlemmy.media.MediaModel;
+import eu.toldi.infinityforlemmy.media.PictureActions;
+import eu.toldi.infinityforlemmy.media.VideoModel;
 import eu.toldi.infinityforlemmy.post.PostActions;
 import eu.toldi.infinityforlemmy.post.PostPageModel;
-import eu.toldi.infinityforlemmy.services.DownloadMediaService;
 import eu.toldi.infinityforlemmy.settings.AdvancedPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.CommentPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.CrashReportsFragment;
@@ -146,11 +143,7 @@ public interface AppComponent {
 
     void inject(AccountListActivity accountListActivity);
 
-    void inject(ViewImageOrGifActivity viewGIFActivity);
-
     void inject(GroupActivity groupActivity);
-
-    void inject(ViewVideoActivity viewVideoActivity);
 
     void inject(GesturesAndButtonsPreferenceFragment gesturesAndButtonsPreferenceFragment);
 
@@ -172,23 +165,13 @@ public interface AppComponent {
 
     void inject(CommunityPickerFragment communityPickerFragment);
 
-    void inject(ViewImgurMediaActivity viewImgurMediaActivity);
-
-    void inject(ViewImgurVideoFragment viewImgurVideoFragment);
-
     void inject(GroupListingFragment groupListingFragment);
 
     void inject(InboxFragment inboxFragment);
 
     void inject(ConversationActivity conversationActivity);
 
-    void inject(ViewRedditGalleryActivity viewRedditGalleryActivity);
-
-    void inject(ViewRedditGalleryVideoFragment viewRedditGalleryVideoFragment);
-
     void inject(CustomizeMainPageTabsFragment customizeMainPageTabsFragment);
-
-    void inject(DownloadMediaService downloadMediaService);
 
     void inject(DownloadLocationPreferenceFragment downloadLocationPreferenceFragment);
 
@@ -218,10 +201,6 @@ public interface AppComponent {
     void inject(SearchUsersResultActivity searchUsersResultActivity);
 
     void inject(GroupSelectionActivity groupSelectionActivity);
-
-    void inject(ViewImgurImageFragment viewImgurImageFragment);
-
-    void inject(ViewRedditGalleryImageOrGifFragment viewRedditGalleryImageOrGifFragment);
 
     void inject(PostPageFragment postPageFragment);
 
@@ -271,6 +250,18 @@ public interface AppComponent {
     void inject(@NotNull InstanceInfoActivity instanceInfoActivity);
 
     void inject(PostActions postActions);
+
+    void inject(MediaActivity mediaActivity);
+
+    void inject(MediaModel mediaModel);
+
+    void inject(VideoModel videoModel);
+
+    void inject(PictureFragment pictureFragment);
+
+    void inject(PictureActions pictureActions);
+
+    void inject(DownloadWorker downloadWorker);
 
     @Component.Factory
     interface Factory {

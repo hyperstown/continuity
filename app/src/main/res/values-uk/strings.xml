@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Створити тему</string>
     <string name="theme_preview_activity_label">Перегляд теми</string>
     <string name="edit_multi_reddit_activity_label">Змінити мультиспільноту</string>
-    <string name="view_imgur_media_activity_image_label">Зображення %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Відеозапис %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Надіслати ПП</string>
-    <string name="view_reddit_gallery_activity_image_label">Зображення %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">GIF %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Відеозапис %1$d/%2$d</string>
     <string name="navigation_drawer_open">Відкрити шторку переходів</string>
     <string name="navigation_drawer_close">Закрити шторку переходів</string>
     <string name="action_download">Завантажити</string>
@@ -345,10 +340,6 @@
     <string name="enable_nsfw">Дозволити НБДР</string>
     <string name="disable_nsfw">Заборонити НБДР</string>
     <string name="cannot_save_image">Неможливо зберегти зображення</string>
-    <string name="cannot_save_gif">Неможливо зберегти GIF</string>
-    <string name="cannot_get_storage">Нема доступу до сховища програми</string>
-    <string name="save_image_first">Зберігання зображення. Будь ласка, зачекайте.</string>
-    <string name="save_gif_first">Збереження GIF. Будь ласка, зачекайте.</string>
     <string name="theme_name_description">Натисніть, щоб змінити назву цієї теми.</string>
     <string name="theme_item_is_light_theme">Зробити світлою темою</string>
     <string name="theme_item_is_dark_theme">Зробити темною темою</string>
@@ -552,8 +543,6 @@
     <string name="local">Локальне</string>
     <string name="messages">Повідомлення</string>
     <string name="message">Повідомлення</string>
-    <string name="fetching_video_info_please_wait">Отримання відомостей про відео. Зачекайте.</string>
-    <string name="error_fetching_imgur_media">Неможливо завантажити зображення</string>
     <string name="wallpaper_set">Шпалери встановлено</string>
     <string name="error_set_wallpaper">Не вдалося встановити шпалери</string>
     <string name="set_to_home_screen">Установити на домашній екран</string>
@@ -815,8 +804,6 @@
     <string name="settings_link_handler_value_custom_tab">Власна вкладка</string>
     <string name="settings_link_handler_value_internal_browser">Внутрішній оглядач</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Успадкований КІ керування відеозаписами</string>
-    <string name="settings_pinch_to_zoom_video_title">Щипком збільшувати відео</string>
-    <string name="settings_experimental_feature">Експериментальна функція</string>
     <string name="theme_item_media_indicator_icon_color">Колір значка індикатора медіа</string>
     <string name="theme_item_media_indicator_icon_color_detail">Задіяно до: Значки відеозаписів або галереї на передперегляді допису</string>
     <string name="theme_item_media_indicator_background_color">Колір тла індикатора медіа</string>

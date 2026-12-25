@@ -54,12 +54,6 @@
         app:key="swipe_between_posts"
         app:title="@string/settings_swipe_between_posts_title" />
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="false"
-        app:key="pinch_to_zoom_video"
-        app:title="@string/settings_pinch_to_zoom_video_title"
-        app:summary="@string/settings_experimental_feature" />
-
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:title="@string/settings_swipe_action_title"
         app:fragment="eu.toldi.infinityforlemmy.settings.SwipeActionPreferenceFragment" />

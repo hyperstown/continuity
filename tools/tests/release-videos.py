@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check videos that play in the feed and on a post's page: their box has the shape of the video, a tap opens the video in full screen and
-plays it there, and a video with sound has a sound button. A video that cannot be loaded says so and can be tried again. Uses sample videos
-from the Android emulator package."""
+plays it there, and a video with sound has a sound button. A video that cannot be loaded says so and can be tried again. If the user has set
+up a proxy, no video is loaded past it. Uses sample videos from the Android emulator package."""
 
 import os
 import re
@@ -22,6 +22,7 @@ LATE = "late"  # A video that is missing at first.
 LAYOUTS = {"card": "0", "card 2": "3", "card 3": "4"}
 MAX_SHARE_OF_WINDOW_HEIGHT = 0.8
 FIRST_POST = 40  # The videos' posts are numbered from here, in the order of the feed.
+PROXY = "eu.toldi.infinityforlemmy.proxy"  # The file with the settings for it
 
 
 def turned(video):
@@ -39,11 +40,12 @@ class VideoHandler(Handler):
     def video(self, ident):
         name = self.server.order[ident - FIRST_POST]
         view = self.server.vote_view("post", "Upvoted")
-        view["post"].update(id=ident, name=f"A {name} video", url=f"{self.server.origin}/media/{name}.mp4",
+        view["post"].update(id=ident, name=f"A {name} video", url=f"{self.server.origin}/media/{name}.mp4{self.server.mark}",
                             url_content_type="video/mp4", ap_id=f"{self.server.origin}/post/{ident}")
         return view
 
     def do_GET(self):
+        self.server.asked.append(self.path)
         uri = urlsplit(self.path)
         query = parse_qs(uri.query)
         name = uri.path.removeprefix("/media/").removesuffix(".mp4")
@@ -53,19 +55,7 @@ class VideoHandler(Handler):
             data = (SAMPLES / VIDEOS["landscape" if name == LATE else name][0]).read_bytes()
             if name == "portrait":
                 data = turned(data)
-            first = re.match(r"bytes=(\d+)-", self.headers.get("Range", ""))
-            start = int(first[1]) if first else 0
-            self.send_response(206 if first else 200)
-            self.send_header("Content-Type", "video/mp4")
-            self.send_header("Content-Length", str(len(data) - start))
-            if first:
-                self.send_header("Content-Range", f"bytes {start}-{len(data) - 1}/{len(data)}")
-            self.end_headers()
-            try:
-                self.wfile.write(data[start:])
-            except ConnectionError:
-                pass  # The player closes a stream it no longer needs.
-            return
+            return self.send_file("video/mp4", data)
         if uri.path == "/api/v3/post/list":
             rows = [self.video(FIRST_POST + place) for place in range(len(self.server.order))]
             return self.send_json(200, {"posts": rows if query.get("page", ["1"]) == ["1"] and "page_cursor" not in query else []})
@@ -133,18 +123,19 @@ def check_box(phone, box, name, screen):
 
 def open_full_screen(phone):
     tap(phone, find(phone, "post_video_player"))
-    phone.await_activity("ViewVideoActivity", timeout=10)
+    phone.await_activity("MediaActivity", timeout=10)
 
 
 def pause_full_screen(phone):
-    """Pauses the full-screen player after a while. Returns how far it got."""
-    time.sleep(4)
-    pause = [v for v in views(phone) if v.id == "exo_pause" and v.visible]
-    if not pause:
-        width, height = map(int, re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1])
-        phone.adb("shell", "input", "tap", str(width // 2), str(height // 3))
-        pause = [find(phone, "exo_pause", timeout=5)]
-    tap(phone, pause[0])
+    """Waits until the bars leave the video alone, which they do a while after it has started, and pauses it. Returns how far it got."""
+    deadline = time.monotonic() + 30
+    while any(view.id == "media_bars" and view.visible for view in views(phone)):
+        if time.monotonic() > deadline:
+            raise AssertionError("The bars still cover the video")
+        time.sleep(0.5)
+    width, height = map(int, re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1])
+    phone.adb("shell", "input", "tap", str(width // 2), str(height // 3))
+    tap(phone, find(phone, "exo_pause", timeout=5))
     time.sleep(1)
     texts = {node.get("resource-id", "").split("/")[-1]: node.get("text") for node in phone.nodes()}
     position, duration = texts.get("exo_position"), texts.get("exo_duration")
@@ -189,8 +180,33 @@ def check_failure(phone, fixture, screen):
     open_full_screen(phone)
     phone.await_text("The video could not be loaded")
     fixture.is_late = False
-    phone.element("Retry", tap=True)
-    print(f"A video that could not be loaded plays after \"Retry\", {pause_full_screen(phone)}", flush=True)
+    phone.element("video_failure", tap=True)
+    print(f"A video that could not be loaded plays after a tap, {pause_full_screen(phone)}", flush=True)
+
+
+def check_proxy(phone, fixture, screen):
+    """The proxy is the test server itself. Who asks a proxy names the whole address, not only the path."""
+    # Not one of the videos that the app has kept.
+    fixture.mark = f"?{time.time()}"
+    phone.set_preferences(PROXY, proxy_enabled=True, proxy_type="HTTP", proxy_hostname="127.0.0.1", proxy_port=str(GUEST_PORT))
+    try:
+        fixture.asked.clear()
+        show_feed(phone, fixture, "landscape")
+        open_full_screen(phone)
+        print(f"With a proxy: {pause_full_screen(phone)}", flush=True)
+        before = len(fixture.asked)
+        tap(phone, find(phone, "action_download"))
+        deadline = time.monotonic() + 30
+        while not any(fixture.mark in path for path in fixture.asked[before:]):
+            if time.monotonic() > deadline:
+                raise AssertionError(f"The video is not downloaded: {fixture.asked[before:]}")
+            time.sleep(0.5)
+    finally:
+        phone.set_preferences(PROXY, proxy_enabled=False)
+    direct = [path for path in fixture.asked if not path.startswith("http://")]
+    if direct:
+        raise AssertionError(f"These were loaded past the proxy: {direct}")
+    print(f"All of {len(fixture.asked)} requests went to the proxy.", flush=True)
 
 
 def main():
@@ -200,9 +216,10 @@ def main():
         phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
         screen = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][1])
         with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
+            fixture.mark, fixture.asked = "", []
             phone.sign_in("tester", fixture.origin)
             phone.set_preferences(video_autoplay="2", mute_autoplaying_videos=True)
-            run_steps(args, (phone, fixture, screen), check_layouts, check_post, check_failure)
+            run_steps(args, (phone, fixture, screen), check_layouts, check_post, check_failure, check_proxy)
 
 
 if __name__ == "__main__":

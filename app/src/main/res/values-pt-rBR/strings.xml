@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Criar tema</string>
     <string name="theme_preview_activity_label">Pré-visualizar tema</string>
     <string name="edit_multi_reddit_activity_label">Editar multicomunidade</string>
-    <string name="view_imgur_media_activity_image_label">Imagem %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Vídeo %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Enviar mensagem privada</string>
-    <string name="view_reddit_gallery_activity_image_label">Imagem %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">GIF %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Vídeo %1$d/%2$d</string>
     <!-- What's the context of this? I can't find it in-App -->
     <string name="navigation_drawer_open">Abrir menu de navegação</string>
     <string name="navigation_drawer_close">Fechar menu de navegação</string>
@@ -348,10 +343,6 @@
     <string name="enable_nsfw">Ativar NSFW</string>
     <string name="disable_nsfw">Desativar NSFW</string>
     <string name="cannot_save_image">Não foi possível salvar a imagem</string>
-    <string name="cannot_save_gif">Não foi possível salvar o gif</string>
-    <string name="cannot_get_storage">Não foi possível acessar os dados de armazenamento do App</string>
-    <string name="save_image_first">Salvando a imagem. Por favor aguarde.</string>
-    <string name="save_gif_first">Salvando o gif. Por favor aguarde.</string>
     <string name="theme_name_description">Toque para alterar o nome deste tema.</string>
     <string name="theme_item_is_light_theme">Definido como Tema Claro</string>
     <string name="theme_item_is_dark_theme">Definido como Tema Escuro</string>
@@ -555,8 +546,6 @@
     <string name="local">Popular</string>
     <string name="messages">Mensagens</string>
     <string name="message">Mensagem</string>
-    <string name="fetching_video_info_please_wait">Obtendo informações do vídeo. Por favor aguarde.</string>
-    <string name="error_fetching_imgur_media">Não foi possível carregar as imagens</string>
     <string name="wallpaper_set">Papel de parede aplicado</string>
     <string name="error_set_wallpaper">Não foi possível aplicar o papel de parede</string>
     <string name="set_to_home_screen">Aplicar na tela inicial</string>
@@ -819,8 +808,6 @@
     <string name="settings_link_handler_value_custom_tab">Aba customizada</string>
     <string name="settings_link_handler_value_internal_browser">Navegador interno</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">UI do controlador de vídeo antigo</string>
-    <string name="settings_pinch_to_zoom_video_title">Pinça para dar zoom no vídeo</string>
-    <string name="settings_experimental_feature">Função experimental</string>
     <string name="theme_item_media_indicator_icon_color">Cor do Ícone de Indicador de Mídia</string>
     <string name="theme_item_media_indicator_icon_color_detail">Aplicado a: Ícone de galeria ou vídeo no preview do post</string>
     <string name="theme_item_media_indicator_background_color">Cor de Fundo do Indicador de Mídia</string>

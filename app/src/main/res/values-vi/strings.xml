@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Tạo chủ đề</string>
     <string name="theme_preview_activity_label">Xem trước chủ đề</string>
     <string name="edit_multi_reddit_activity_label">Sửa Multireddit</string>
-    <string name="view_imgur_media_activity_image_label">Hình ảnh %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Video %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Gửi tin nhắn riêng tư</string>
-    <string name="view_reddit_gallery_activity_image_label">Hình ảnh %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Video %1$d/%2$d</string>
     <string name="navigation_drawer_open">Mở thanh điều hướng</string>
     <string name="navigation_drawer_close">Đóng thanh điều hướng</string>
     <string name="action_download">Tải xuống</string>
@@ -348,10 +343,6 @@
     <string name="enable_nsfw">Bật NSFW</string>
     <string name="disable_nsfw">Tắt NSFW</string>
     <string name="cannot_save_image">Không thể lưu hình ảnh</string>
-    <string name="cannot_save_gif">Không thể lưu gif</string>
-    <string name="cannot_get_storage">Không thể truy cập bộ nhớ ứng dụng</string>
-    <string name="save_image_first">Đang lưu hình ảnh. Vui lòng đợi.</string>
-    <string name="save_gif_first">Đang lưu gif. Vui lòng đợi.</string>
     <string name="theme_name_description">Nhấn để đổi tên chủ đề này.</string>
     <string name="theme_item_is_light_theme">Đặt làm chủ đề sáng</string>
     <string name="theme_item_is_dark_theme">Đặt làm chủ đề tối</string>
@@ -555,8 +546,6 @@
     <string name="local">Phổ biến</string>
     <string name="messages">Tin nhắn</string>
     <string name="message">Tin nhắn</string>
-    <string name="fetching_video_info_please_wait">Đang lấy thông tin video. Vui lòng đợi.</string>
-    <string name="error_fetching_imgur_media">Không thể tải hình ảnh</string>
     <string name="wallpaper_set">Hình nền đã được đặt</string>
     <string name="error_set_wallpaper">Không thể đặt hình nền</string>
     <string name="set_to_home_screen">Đặt làm màn hình chính</string>
@@ -825,8 +814,6 @@
     <string name="settings_link_handler_value_custom_tab">Thẻ tùy chọn</string>
     <string name="settings_link_handler_value_internal_browser">Trình duyệt nội bộ</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Giao diện Trình điều khiển Video cũ</string>
-    <string name="settings_pinch_to_zoom_video_title">Chạm để thu phóng Video</string>
-    <string name="settings_experimental_feature">Tính năng thử nghiệm</string>
     <string name="theme_item_media_indicator_icon_color">Màu biểu tượng chỉ phương tiện</string>
     <string name="theme_item_media_indicator_icon_color_detail">Đã áp dụng cho: xem trước bài đăng cho Video hoặc Thư viện</string>
     <string name="theme_item_media_indicator_background_color">Màu nền chỉ phương tiện</string>

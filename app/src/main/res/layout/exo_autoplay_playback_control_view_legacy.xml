@@ -55,6 +55,7 @@
             android:layout_height="wrap_content"
             android:padding="8dp"
             android:layout_centerInParent="true"
+            android:contentDescription="@string/exo_controls_play_description"
             android:src="@drawable/ic_play_arrow_24dp" />
 
         <ImageView
@@ -63,6 +64,7 @@
             android:layout_height="wrap_content"
             android:padding="8dp"
             android:layout_centerInParent="true"
+            android:contentDescription="@string/exo_controls_pause_description"
             android:src="@drawable/ic_pause_24dp" />
 
         <ImageView
@@ -80,6 +82,7 @@
             android:layout_height="wrap_content"
             android:padding="8dp"
             android:layout_alignParentEnd="true"
+            android:contentDescription="@string/exo_controls_fullscreen_enter_description"
             android:src="@drawable/ic_fullscreen_white_rounded_24dp" />
 
     </RelativeLayout>

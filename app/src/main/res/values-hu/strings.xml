@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Téma létrehozása</string>
     <string name="theme_preview_activity_label">Téma előnézet</string>
     <string name="edit_multi_reddit_activity_label">Multireddit szerkesztése</string>
-    <string name="view_imgur_media_activity_image_label">Kép %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Videó %1$d/%2$d</string>
     <string name="send_private_message_activity_label">PM küldése</string>
-    <string name="view_reddit_gallery_activity_image_label">Kép %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Videó %1$d/%2$d</string>
     <string name="navigation_drawer_open">Navigációs fiók megnyitása</string>
     <string name="navigation_drawer_close">Navigációs fiók bezárása</string>
     <string name="action_download">Letöltés</string>
@@ -349,10 +344,6 @@
     <string name="enable_nsfw">NSFW engedélyezése</string>
     <string name="disable_nsfw">NSFW tiltása</string>
     <string name="cannot_save_image">Nem lehet menteni a képet</string>
-    <string name="cannot_save_gif">Nem lehet menteni a gifet</string>
-    <string name="cannot_get_storage">Nem lehet hozzáférni az app tárhelyéhez</string>
-    <string name="save_image_first">Kép mentése. Kérlek várj.</string>
-    <string name="save_gif_first">Gif mentése. Kérlek várj.</string>
     <string name="theme_name_description">Koppoints a téma nevének megváltoztatásához.</string>
     <string name="theme_item_is_light_theme">Beállítás világos témaként</string>
     <string name="theme_item_is_dark_theme">Beállítás sötét témaként</string>
@@ -557,8 +548,6 @@
     <string name="local">Helyi</string>
     <string name="messages">Üzenetek</string>
     <string name="message">Üzenet</string>
-    <string name="fetching_video_info_please_wait">Videó infó megszerzése. Kérlek várj.</string>
-    <string name="error_fetching_imgur_media">Nem lehet betölteni a képeket</string>
     <string name="wallpaper_set">Háttérkép beállítva</string>
     <string name="error_set_wallpaper">Nem lehet háttérképet beállítani</string>
     <string name="set_to_home_screen">Beállítva kezdőképernyőre</string>
@@ -854,7 +843,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Veszélyes</string>
     <string name="action_add_to_home_screen">Hozzáadás a kezdőképernyőhöz</string>
     <string name="confirm_delete_all_recent_searches">Biztos, hogy törölni szeretné a keresési előzményeit?</string>
-    <string name="settings_experimental_feature">Kísérleti funkció</string>
     <string name="settings_custom_title_font_family_title">Egyedi cím betűtípus</string>
     <string name="settings_hide_text_post_content">Szöveges posztok tartalmának elrejtése</string>
     <string name="settings_custom_content_font_family_title">Egyedi tartalom betűtípus</string>

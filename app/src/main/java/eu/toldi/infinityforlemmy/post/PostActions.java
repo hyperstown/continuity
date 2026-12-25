@@ -315,7 +315,7 @@ public final class PostActions {
             arguments.putInt(ShareLinkBottomSheetFragment.EXTRA_MEDIA_TYPE, type);
             if (type != Post.GALLERY_TYPE) {
                 arguments.putString(ShareLinkBottomSheetFragment.EXTRA_MEDIA_LINK,
-                        type == Post.VIDEO_TYPE ? post.getVideoDownloadUrl() : post.getUrl());
+                        type == Post.VIDEO_TYPE && post.getVideoPage() == null ? post.getVideoUrl() : post.getUrl());
             }
         }
         ShareLinkBottomSheetFragment sheet = new ShareLinkBottomSheetFragment();

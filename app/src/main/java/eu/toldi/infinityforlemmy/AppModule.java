@@ -7,6 +7,9 @@ import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.exoplayer2.database.StandaloneDatabaseProvider;
+import com.google.android.exoplayer2.ext.okhttp.OkHttpDataSource;
+import com.google.android.exoplayer2.upstream.DataSource;
+import com.google.android.exoplayer2.upstream.cache.CacheDataSource;
 import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvictor;
 import com.google.android.exoplayer2.upstream.cache.SimpleCache;
 
@@ -28,6 +31,7 @@ import eu.toldi.infinityforlemmy.videoautoplay.Config;
 import eu.toldi.infinityforlemmy.videoautoplay.ExoCreator;
 import eu.toldi.infinityforlemmy.videoautoplay.MediaSourceBuilder;
 import eu.toldi.infinityforlemmy.videoautoplay.ToroExo;
+import okhttp3.OkHttpClient;
 
 @Module
 abstract class AppModule {
@@ -170,10 +174,21 @@ abstract class AppModule {
                 standaloneDatabaseProvider);
     }
 
+    /** What was played once comes from the device, and the rest through the client that follows the proxy setting. */
     @Provides
-    static Config providesMediaConfig(Application application, SimpleCache simpleCache) {
+    @Named("video")
+    static DataSource.Factory provideVideoSource(@Named("glide") OkHttpClient client, SimpleCache simpleCache) {
+        return new CacheDataSource.Factory()
+                .setCache(simpleCache)
+                .setUpstreamDataSourceFactory(new OkHttpDataSource.Factory(client))
+                .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR);
+    }
+
+    @Provides
+    static Config providesMediaConfig(Application application, SimpleCache simpleCache, @Named("glide") OkHttpClient client) {
         return new Config.Builder(application)
                 .setMediaSourceBuilder(MediaSourceBuilder.DEFAULT)
+                .setDataSourceFactory(new OkHttpDataSource.Factory(client))
                 .setCache(simpleCache)
                 .build();
     }

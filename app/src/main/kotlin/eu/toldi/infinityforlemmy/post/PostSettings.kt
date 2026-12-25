@@ -84,6 +84,12 @@ data class PostSettings(
             )
         }
 
+        /** For the viewer of pictures and videos, which has a post's buttons. */
+        fun forViewer(
+            context: Context, account: String?, settings: SharedPreferences, nsfwSettings: SharedPreferences,
+            history: SharedPreferences, currentAccount: SharedPreferences,
+        ) = read(context, SharedPreferencesUtils.POST_LAYOUT_CARD, account, settings, nsfwSettings, history, currentAccount)
+
         private fun read(
             context: Context, layout: Int, account: String?, settings: SharedPreferences, nsfwSettings: SharedPreferences,
             history: SharedPreferences, currentAccount: SharedPreferences,

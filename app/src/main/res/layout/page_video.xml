@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <eu.toldi.infinityforlemmy.customviews.ZoomFrame
+        android:id="@+id/video_zoom"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.google.android.exoplayer2.ui.AspectRatioFrameLayout
+            android:id="@+id/video_frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center">
+
+            <TextureView
+                android:id="@+id/video_picture"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+        </com.google.android.exoplayer2.ui.AspectRatioFrameLayout>
+
+    </eu.toldi.infinityforlemmy.customviews.ZoomFrame>
+
+    <ProgressBar
+        android:id="@+id/video_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@android:color/white" />
+
+    <TextView
+        android:id="@+id/video_failure"
+        style="@style/MediaFailure"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:text="@string/error_loading_video_tap_to_retry" />
+
+</FrameLayout>

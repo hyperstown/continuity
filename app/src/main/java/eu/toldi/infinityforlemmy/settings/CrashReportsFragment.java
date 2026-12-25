@@ -24,7 +24,6 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.view.menu.MenuItemImpl;
-import androidx.core.content.FileProvider;
 import androidx.core.graphics.Insets;
 import androidx.core.view.MenuItemCompat;
 import androidx.core.view.OnApplyWindowInsetsListener;
@@ -55,6 +54,7 @@ import eu.toldi.infinityforlemmy.activities.SettingsActivity;
 import eu.toldi.infinityforlemmy.adapters.CrashReportsRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.CrashReport;
+import eu.toldi.infinityforlemmy.utils.SharedFiles;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 public class CrashReportsFragment extends Fragment {
@@ -215,7 +215,7 @@ public class CrashReportsFragment extends Fragment {
     }
 
     private void shareReports() {
-        File file = new File(activity.getCacheDir(), REPORTS_FILE_NAME);
+        File file = SharedFiles.create(activity, REPORTS_FILE_NAME);
         try {
             FileUtils.writeStringToFile(file, reportsAsText(), StandardCharsets.UTF_8);
         } catch (IOException e) {
@@ -225,7 +225,7 @@ public class CrashReportsFragment extends Fragment {
         Intent intent = new Intent(Intent.ACTION_SEND);
         intent.setType("text/plain");
         intent.putExtra(Intent.EXTRA_SUBJECT, REPORTS_FILE_NAME);
-        intent.putExtra(Intent.EXTRA_STREAM, FileProvider.getUriForFile(activity, activity.getPackageName() + ".provider", file));
+        intent.putExtra(Intent.EXTRA_STREAM, SharedFiles.addressOf(activity, file));
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(intent, getString(R.string.share)));
     }

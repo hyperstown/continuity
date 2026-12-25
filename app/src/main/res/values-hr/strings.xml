@@ -16,12 +16,7 @@
     <string name="customize_theme_activity_create_theme_label">Stvori temu</string>
     <string name="theme_preview_activity_label">Pregled teme</string>
     <string name="edit_multi_reddit_activity_label">Uredi multireddit</string>
-    <string name="view_imgur_media_activity_image_label">Slika %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">Videozapis %1$d/%2$d</string>
     <string name="send_private_message_activity_label">Pošalji poruku</string>
-    <string name="view_reddit_gallery_activity_image_label">Slika %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">Gif %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">Videozapis %1$d/%2$d</string>
     <string name="navigation_drawer_open">Otvor navigacijsku ladicu</string>
     <string name="navigation_drawer_close">Zatvori navigacijsku ladicu</string>
     <string name="action_download">Preuzmi</string>
@@ -360,10 +355,6 @@
     <string name="enable_nsfw">Omogući NSFW</string>
     <string name="disable_nsfw">Onemogući NSFW</string>
     <string name="cannot_save_image">Nije moguće spremiti sliku</string>
-    <string name="cannot_save_gif">Nije moguće spremiti gif</string>
-    <string name="cannot_get_storage">Nije moguće pristupiti spremniku aplikacije</string>
-    <string name="save_image_first">Spremanje slike. Molim pričekajte.</string>
-    <string name="save_gif_first">Spremanje gif-a. Molim pričekajte.</string>
     <string name="theme_name_description">Dodirnite za promjenu imena teme.</string>
     <string name="theme_item_is_light_theme">Postavi kao Svijetlu temu</string>
     <string name="theme_item_is_dark_theme">Postavi kao Tamnu temu</string>
@@ -575,8 +566,6 @@
     <string name="local">Popularno</string>
     <string name="messages">Poruke</string>
     <string name="message">Poruka</string>
-    <string name="fetching_video_info_please_wait">Dohvaćanje informacija o videozapisu. Molim pričekajte.</string>
-    <string name="error_fetching_imgur_media">Nije moguće učitati slike</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">Pozadina zaslona postavljena</string>
     <string name="error_set_wallpaper">Nije moguće postaviti pozadinu zaslona</string>

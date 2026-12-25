@@ -36,7 +36,7 @@ def crash(phone):
     time.sleep(3)
     phone.adb("shell", "am", "crash", phone.app)
     deadline = time.monotonic() + 30
-    while phone.adb("shell", f"pidof {phone.app} || true").strip():
+    while phone.is_running():
         assert time.monotonic() < deadline, "The app did not crash"
         time.sleep(0.5)
 

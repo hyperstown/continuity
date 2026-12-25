@@ -34,7 +34,6 @@ import com.bumptech.glide.request.RequestOptions;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputLayout;
 
-import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Locale;
@@ -273,16 +272,6 @@ public final class Utils {
             drawable.setTint(color);
         }
         return drawable;
-    }
-
-    /** The external cache directory, or internal storage when external storage is unavailable. */
-    @Nullable
-    public static File getCacheDir(Context context) {
-        File cacheDir = context.getExternalCacheDir();
-        if (cacheDir != null) return cacheDir;
-        cacheDir = context.getCacheDir();
-        if (cacheDir != null) return cacheDir;
-        return context.getExternalFilesDir(null);
     }
 
     public static void setTitleWithCustomFontToMenuItem(Typeface typeface, MenuItem item, String desiredTitle) {

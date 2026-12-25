@@ -48,12 +48,12 @@ import eu.toldi.infinityforlemmy.databinding.FragmentPostPageBinding
 import eu.toldi.infinityforlemmy.events.BlockChangedEvent
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent
 import eu.toldi.infinityforlemmy.filter.PostFilter
+import eu.toldi.infinityforlemmy.media.MediaLookup
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.PostFeed
 import eu.toldi.infinityforlemmy.post.PostPageModel
 import eu.toldi.infinityforlemmy.post.PostSettings
-import eu.toldi.infinityforlemmy.post.VideoLookup
 import eu.toldi.infinityforlemmy.post.row.PostRows
 import eu.toldi.infinityforlemmy.post.row.PostScreenAdapter
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -103,7 +103,7 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
     lateinit var exoCreator: ExoCreator
 
     @Inject
-    lateinit var videos: VideoLookup
+    lateinit var videos: MediaLookup
 
     override lateinit var postActions: PostActions
         private set

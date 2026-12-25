@@ -26,7 +26,6 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
 import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.activities.LinkResolverActivity;
-import eu.toldi.infinityforlemmy.activities.ViewRedditGalleryActivity;
 import eu.toldi.infinityforlemmy.customviews.LandscapeExpandedRoundedBottomSheetDialogFragment;
 import eu.toldi.infinityforlemmy.utils.LemmyLink;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -114,10 +113,6 @@ public class UrlMenuBottomSheetFragment extends LandscapeExpandedRoundedBottomSh
         if (activity instanceof BaseActivity) {
             if (((BaseActivity) activity).typeface != null) {
                 Utils.setFontToAllTextViews(rootView, ((BaseActivity) activity).typeface);
-            }
-        } else if (activity instanceof ViewRedditGalleryActivity) {
-            if (((ViewRedditGalleryActivity) activity).typeface != null) {
-                Utils.setFontToAllTextViews(rootView, ((ViewRedditGalleryActivity) activity).typeface);
             }
         }
 

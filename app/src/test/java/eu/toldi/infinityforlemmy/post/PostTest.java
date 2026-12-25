@@ -2,11 +2,14 @@ package eu.toldi.infinityforlemmy.post;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Test;
+
+import eu.toldi.infinityforlemmy.media.MediaLink;
 
 public class PostTest {
     private static JSONObject view() throws JSONException {
@@ -53,21 +56,19 @@ public class PostTest {
     @Test
     public void whatThisDeviceFoundOutStaysUntilTheLinkChanges() throws JSONException {
         Post post = ParsePost.parseBasicData(view());
-        assertTrue(VideoLookup.isNeededFor(post));
+        assertNull(post.getVideoUrl());
         post.setVideoUrl("https://media.test/abc.mp4");
-        post.setLoadVideoSuccess(true);
-        post.getPreviews().add(new Post.Preview("https://media.test/abc.jpg", 0, 0, "", ""));
+        post.getPreviews().add(new Post.Preview("https://media.test/abc.jpg", 0, 0));
 
         post.update(ParsePost.parseBasicData(view()));
-        assertFalse(VideoLookup.isNeededFor(post));
         assertEquals("https://media.test/abc.mp4", post.getVideoUrl());
         assertEquals(1, post.getPreviews().size());
 
         JSONObject changed = view();
         changed.getJSONObject("post").put("url", "https://www.redgifs.com/watch/other");
         post.update(ParsePost.parseBasicData(changed));
-        assertTrue(VideoLookup.isNeededFor(post));
-        assertEquals("other", post.getRedgifsId());
+        assertNull(post.getVideoUrl());
+        assertEquals(new MediaLink.Page(MediaLink.Website.REDGIFS, "other"), post.getVideoPage());
         assertTrue(post.getPreviews().isEmpty());
     }
 }

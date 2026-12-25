@@ -24,7 +24,9 @@ import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.blocks.Block;
 import eu.toldi.infinityforlemmy.blocks.Blocks;
+import eu.toldi.infinityforlemmy.media.Media;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
+import eu.toldi.infinityforlemmy.utils.MediaKind;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
 /** A screen about a community or a person, with their pictures, names and numbers above the pages. */
@@ -110,10 +112,8 @@ abstract class HeaderFeedActivity extends FeedActivity {
     /** Opens the whole image when the view is tapped. */
     void openWhenTapped(View view, String url, String fileNameEnd) {
         String name = LemmyUtils.splitFullName(fullName)[0];
-        view.setOnClickListener(url.isEmpty() ? null : tapped -> startActivity(new Intent(this, ViewImageOrGifActivity.class)
-                .putExtra(ViewImageOrGifActivity.EXTRA_IMAGE_URL_KEY, url)
-                .putExtra(ViewImageOrGifActivity.EXTRA_FILE_NAME_KEY, name + fileNameEnd)
-                .putExtra(ViewImageOrGifActivity.EXTRA_SUBREDDIT_OR_USERNAME_KEY, name)));
+        Media media = new Media(url, MediaKind.IMAGE, name + fileNameEnd, "");
+        view.setOnClickListener(url.isEmpty() ? null : tapped -> startActivity(MediaActivity.intent(this, media, fullName)));
         view.setClickable(!url.isEmpty());
     }
 

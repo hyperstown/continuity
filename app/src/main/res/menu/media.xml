@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_download"
+        android:icon="@drawable/ic_file_download_toolbar_white_24dp"
+        android:title="@string/action_download"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_share_media"
+        android:icon="@drawable/ic_share_toolbar_white_24dp"
+        android:title="@string/share_picture"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/action_playback_speed"
+        android:title="@string/action_playback_speed"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_copy_picture"
+        android:title="@string/copy_picture"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_copy_link"
+        android:title="@string/copy_link"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_open_in_browser"
+        android:title="@string/open_in_browser"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_set_wallpaper"
+        android:title="@string/action_set_wallpaper"
+        app:showAsAction="never" />
+</menu>

@@ -16,13 +16,8 @@
     <string name="customize_theme_activity_create_theme_label">थीम बनाएँ</string>
     <string name="theme_preview_activity_label">थीम पूर्वदर्शन करें</string>
     <string name="edit_multi_reddit_activity_label">मल्टीरैडिट सम्पादित करें</string>
-    <string name="view_imgur_media_activity_image_label">चित्र %1$d/%2$d</string>
-    <string name="view_imgur_media_activity_video_label">वीडियो %1$d/%2$d</string>
     <!-- Or one can use as is form in Devnagari script ' पी एम भेजें' -->
     <string name="send_private_message_activity_label">व्यक्तिगत संदेश भेजें</string>
-    <string name="view_reddit_gallery_activity_image_label">चित्र %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_gif_label">गिफ %1$d/%2$d</string>
-    <string name="view_reddit_gallery_activity_video_label">वीडियो %1$d/%2$d</string>
     <string name="navigation_drawer_open">नेवीगेशन दराज खोलें</string>
     <string name="navigation_drawer_close">नेवीगेशन दराज बंद करें</string>
     <string name="action_download">डाउनलोड</string>
@@ -369,10 +364,6 @@ Behavior -->
     <string name="enable_nsfw">NSFW शुरू करें</string>
     <string name="disable_nsfw">NSFW बंद करें</string>
     <string name="cannot_save_image">चित्र सुरक्षित करने में असफल</string>
-    <string name="cannot_save_gif">जिफ सुरक्षित करने में असफल</string>
-    <string name="cannot_get_storage">एप्प स्टोरेज तक अभिगम असफल</string>
-    <string name="save_image_first">चित्र सहेजा जा रहा है। कृपया प्रतीक्षा करें।</string>
-    <string name="save_gif_first">जिफ सहेजा जा रहा है। कृपया प्रतीक्षा करें।</string>
     <string name="theme_name_description">इस थीम का नाम बदलने के लिए यहां दबाएं।</string>
     <string name="theme_item_is_light_theme">हल्की थीम के रूप में लगाएं</string>
     <string name="theme_item_is_dark_theme">गहरी थीम के रूप में लगाएं</string>
@@ -584,8 +575,6 @@ Behavior -->
     <string name="local">लोकप्रिय</string>
     <string name="messages">संदेश</string>
     <string name="message">संदेश</string>
-    <string name="fetching_video_info_please_wait">वीडियो इनफो प्राप्त हो रहा है। कृपया प्रतीक्षा करें।</string>
-    <string name="error_fetching_imgur_media">चित्र लोड नहीं हो सका</string>
     <!-- Fuzzy -->
     <string name="wallpaper_set">अलपेपर सेट</string>
     <string name="error_set_wallpaper">वॉलपेपर नहि लगा सकते</string>

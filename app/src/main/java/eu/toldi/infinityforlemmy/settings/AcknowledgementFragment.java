@@ -1,6 +1,5 @@
 package eu.toldi.infinityforlemmy.settings;
 
-
 import android.content.Context;
 import android.net.Uri;
 import android.os.Bundle;
@@ -61,9 +60,6 @@ public class AcknowledgementFragment extends Fragment {
         acknowledgements.add(new Acknowledgement("ExoPlayer",
                 "An application level media player for Android",
                 Uri.parse("https://github.com/google/ExoPlayer")));
-        acknowledgements.add(new Acknowledgement("GestureViews",
-                "ImageView and FrameLayout with gestures control and position animation",
-                Uri.parse("https://github.com/alexvasilkov/GestureViews")));
         acknowledgements.add(new Acknowledgement("Glide",
                 "A fast and efficient open source media management and image loading framework for Android",
                 Uri.parse("https://github.com/bumptech/glide")));
@@ -103,9 +99,6 @@ public class AcknowledgementFragment extends Fragment {
         acknowledgements.add(new Acknowledgement("Gson",
                 "Gson is a Java library that can be used to convert Java Objects into their JSON representation.",
                 Uri.parse("https://github.com/google/gson")));
-        acknowledgements.add(new Acknowledgement("Hauler",
-                "Hauler is an Android library containing custom layout which enables to easily create swipe to dismiss Activity.",
-                Uri.parse("https://github.com/futuredapp/hauler")));
         acknowledgements.add(new Acknowledgement("Slidr",
                 "Easily add slide to dismiss functionality to an Activity",
                 Uri.parse("https://github.com/r0adkll/Slidr")));
@@ -119,17 +112,9 @@ public class AcknowledgementFragment extends Fragment {
                 "A custom image view for Android, designed for photo galleries and displaying " +
                         "huge images (e.g. maps and building plans) without OutOfMemoryErrors.",
                 Uri.parse("https://github.com/davemorrissey/subsampling-scale-image-view")));
-        acknowledgements.add(new Acknowledgement("BigImageViewer",
-                "Big image viewer supporting pan and zoom, with very little memory " +
-                        "usage and full featured image loading choices. Powered by Subsampling Scale " +
-                        "Image View, Fresco, Glide, and Picasso. Even with gif and webp support!",
-                Uri.parse("https://github.com/Piasy/BigImageViewer")));
         acknowledgements.add(new Acknowledgement("BetterLinkMovementMethod",
                 "Attempts to improve how clickable links are detected, highlighted and handled in TextView.",
                 Uri.parse("https://github.com/saket/Better-Link-Movement-Method")));
-        acknowledgements.add(new Acknowledgement("ZoomLayout",
-                "2D zoom and pan behavior for View hierarchies, images, video streams, and much more, written in Kotlin for Android.",
-                Uri.parse("https://github.com/natario1/ZoomLayout")));
 
         AcknowledgementRecyclerViewAdapter adapter = new AcknowledgementRecyclerViewAdapter(activity, acknowledgements);
         recyclerView.setLayoutManager(new LinearLayoutManagerBugFixed(activity));

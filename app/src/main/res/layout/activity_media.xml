@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/media_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <eu.toldi.infinityforlemmy.customviews.SwipeAwayFrame
+        android:id="@+id/media_swipe"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/media_pages"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </eu.toldi.infinityforlemmy.customviews.SwipeAwayFrame>
+
+    <ProgressBar
+        android:id="@+id/media_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminateTint="@android:color/white"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/media_failure"
+        style="@style/MediaFailure"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center" />
+
+    <FrameLayout
+        android:id="@+id/media_bars"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:id="@+id/media_top"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:background="@color/media_bar"
+            android:clickable="true"
+            android:focusable="false"
+            android:orientation="vertical">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/media_toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+                app:popupTheme="@style/AppTheme.PopupOverlay"
+                app:subtitleTextColor="@android:color/white"
+                app:titleTextColor="@android:color/white" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/media_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@color/media_bar"
+            android:clickable="true"
+            android:focusable="false"
+            android:orientation="vertical">
+
+            <com.google.android.exoplayer2.ui.PlayerControlView
+                android:id="@+id/media_controls"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:controller_layout_id="@layout/media_controls"
+                app:show_timeout="0" />
+
+            <!-- A tap shows all of it. -->
+            <TextView
+                android:id="@+id/media_caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:fontFamily="?attr/content_font_family"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="12dp"
+                android:textColor="@android:color/white"
+                android:textSize="?attr/content_font_default"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/media_post"
+                layout="@layout/post_buttons" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</FrameLayout>
