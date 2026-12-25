@@ -181,6 +181,25 @@ def check_link(phone, fixture):
 def check_pictures(phone, fixture):
     picture = add_picture(phone, 1600, 900)
     fixture.upload_seconds = 20
+def check_magnet_link(phone, fixture):
+    """A link of BitTorrent names no website, but what it downloads."""
+    link = "magnet:?xt=urn:btih:c9e15763f722f23e98a29decdfae341b98d53056&dn=Tea+film.mp4"
+    share(phone, "text/plain", "TEXT", link)
+    phone.element(link, resource_id=f"{phone.app}:id/link")
+    assert "Own Thumbnail" not in phone.texts(), "A picture is offered for a link without a page"
+    phone.element("Suggest Title", tap=True)
+    phone.element("Tea film.mp4", resource_id=f"{phone.app}:id/title")
+    leave(phone, "Discard")
+    fixture.posts.insert(0, fixture.post(99, "Watch this", fixture.fan, 2, url=link))
+    phone.restart("ViewPostDetailActivity", "--ei", "EPI", "99")
+    phone.await_text("Watch this")
+    phone.element("Tea film.mp4", tap=True)
+    # No app here can open it, so the post stays.
+    phone.await_activity("ViewPostDetailActivity")
+    phone.await_text("Watch this")
+    print("A magnet link names its download.", flush=True)
+
+
     share(phone, "image/png", "STREAM", picture)
     phone.await_text("Waiting for the instance")
     send(phone)
@@ -366,7 +385,7 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_new_post, check_link, check_pictures, check_comments, check_language, check_text,
+            run_steps(args, (phone, fixture), check_new_post, check_link, check_magnet_link, check_pictures, check_comments, check_language, check_text,
                       check_message, check_other_account)
 
 

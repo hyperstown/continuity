@@ -14,6 +14,7 @@ import eu.toldi.infinityforlemmy.post.PostActions
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher
 import eu.toldi.infinityforlemmy.subreddit.ParseSubredditData
 import eu.toldi.infinityforlemmy.subreddit.SubredditData
+import eu.toldi.infinityforlemmy.utils.MagnetLink
 import org.json.JSONObject
 import retrofit2.Call
 
@@ -85,8 +86,12 @@ class PostComposerModel(application: Application) : ComposerModel(application) {
         })
     }
 
-    /** Asks the instance for the title of a page. */
+    /** Asks the instance for the title of a page. A magnet link has it in itself. */
     fun suggestTitle(address: String) {
+        MagnetLink.nameOf(address)?.let {
+            suggestedTitle.value = it.take(PostForm.MAX_TITLE)
+            return
+        }
         val api = api() ?: return
         if (isLookingForTitle.value == true) {
             return

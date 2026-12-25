@@ -30,6 +30,7 @@ import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.enrich.PostEnricher
 import eu.toldi.infinityforlemmy.subreddit.SubredditData
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData
+import eu.toldi.infinityforlemmy.utils.MagnetLink
 import eu.toldi.infinityforlemmy.utils.LemmyImage
 import eu.toldi.infinityforlemmy.utils.MediaKind
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -247,10 +248,11 @@ class ComposePostActivity : ComposerActivity() {
     private fun showLink() {
         val address = read().address.orEmpty()
         val kind = MediaKind.of(null, address)
-        val isPage = address.isNotEmpty() && kind == MediaKind.NONE && !address.startsWith("magnet:")
+        val isPage = address.isNotEmpty() && kind == MediaKind.NONE && !MagnetLink.isOne(address)
         fields.removeLink.isVisible = fields.link.length() > 0
         fields.attach.isVisible = fields.link.length() == 0
-        fields.linkActions.isVisible = isPage
+        fields.linkActions.isVisible = isPage || MagnetLink.nameOf(address) != null
+        fields.addThumbnail.isVisible = isPage
         if (form.isNew) {
             model.findCrossposts(address)
         }

@@ -13,6 +13,7 @@ import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.customviews.SwipeAction
 import eu.toldi.infinityforlemmy.markdown.TitleMarkdown
 import eu.toldi.infinityforlemmy.post.Post
+import eu.toldi.infinityforlemmy.utils.MagnetLink
 
 /** A post in a list or on its own screen. The layouts share their parts, but not every layout has all of them. */
 open class PostRow internal constructor(internal val rows: PostRows, view: ViewGroup, private val layout: Int, private val media: PostMedia?) :
@@ -103,7 +104,8 @@ open class PostRow internal constructor(internal val rows: PostRows, view: ViewG
         link?.let {
             it.text = when {
                 isGallery && media != null -> null
-                post.postType == Post.LINK_TYPE || post.postType == Post.NO_PREVIEW_LINK_TYPE -> Uri.parse(post.url).host?.removePrefix("www.")
+                post.postType == Post.LINK_TYPE || post.postType == Post.NO_PREVIEW_LINK_TYPE ->
+                    MagnetLink.nameOf(post.url) ?: Uri.parse(post.url).host?.removePrefix("www.")
                 // Nothing else tells that there is more than a text.
                 isGallery && post.postType != Post.TEXT_TYPE -> rows.activity.getString(PostLabels.nameOf(post.postType))
                 else -> null

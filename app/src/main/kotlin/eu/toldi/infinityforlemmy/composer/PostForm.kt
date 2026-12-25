@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.composer
 import androidx.annotation.StringRes
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.post.Post
+import eu.toldi.infinityforlemmy.utils.MagnetLink
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONObject
 
@@ -34,7 +35,7 @@ data class PostForm(
             val typed = link.trim()
             return when {
                 typed.isEmpty() -> ""
-                typed.startsWith("magnet:?") -> typed
+                MagnetLink.isOne(typed) -> typed
                 typed.any(Char::isWhitespace) -> null
                 "://" in typed -> typed.takeIf { it.toHttpUrlOrNull() != null }
                 // Without a scheme, only something like "example.org/page" can be meant as an address.
@@ -94,7 +95,7 @@ data class PostForm(
 
         /** The beginning of a post that repeats another one: the address of that and what it said. All clients write it like this. */
         private val CROSSPOST = Regex("\\Across-posted from: \\S+\\s*(?:>.*\\n?)*")
-        private val ADDRESS = Regex("https?://\\S+")
+        private val ADDRESS = Regex("(?:https?://|magnet:\\?)\\S+")
 
         /** A title as the instance takes it: without line breaks, which can only have been pasted. */
         private fun oneLine(title: String) = title.trim().replace(Regex("\\s*\\n\\s*"), " ")

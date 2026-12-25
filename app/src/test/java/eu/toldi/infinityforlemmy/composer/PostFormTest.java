@@ -124,6 +124,8 @@ public class PostFormTest {
 
     @Test
     public void sharedTextsFindTheirPlace() {
+        String magnet = "magnet:?xt=urn:btih:5&dn=Tea&tr=https://example.org/announce";
+        assertEquals(magnet, PostForm.share(magnet, null).getLink());
         PostForm form = PostForm.share("https://example.org/page", "A page");
         assertEquals("https://example.org/page", form.getLink());
         assertEquals("A page", form.getTitle());
