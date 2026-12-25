@@ -24,9 +24,14 @@ import eu.toldi.infinityforlemmy.moderation.Vote
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.TimeWriter
 
-/** The rows of the lists for moderators. */
+/**
+ * The rows of the lists for moderators.
+ *
+ * @param isShortened whether to leave the end of a long text to the screen that a tap opens
+ */
 class ModerationAdapter(
-    activity: BaseActivity, theme: CustomThemeWrapper, settings: SharedPreferences, private val listener: Listener, retryLoadingMore: Runnable,
+    activity: BaseActivity, theme: CustomThemeWrapper, settings: SharedPreferences, private val isShortened: Boolean,
+    private val listener: Listener, retryLoadingMore: Runnable,
 ) : ListingAdapter<ModerationEntry, ModerationAdapter.Row>(Differences, activity, theme, R.string.moderation_retry, retryLoadingMore) {
     interface Listener {
         fun open(entry: ModerationEntry)
@@ -87,7 +92,7 @@ class ModerationAdapter(
         views.icon.setImageResource(icon)
         showButton(views, entry)
         val canBeOpened = canBeOpened(entry)
-        views.title.maxLines = if (canBeOpened) MAX_LINES else Int.MAX_VALUE
+        views.title.maxLines = if (isShortened && canBeOpened) MAX_LINES else Int.MAX_VALUE
         views.root.setOnClickListener { listener.open(entry) }
         views.root.isClickable = canBeOpened
     }

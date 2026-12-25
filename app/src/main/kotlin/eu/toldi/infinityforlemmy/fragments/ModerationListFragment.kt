@@ -60,8 +60,11 @@ class ModerationListFragment : ListingFragment<ModerationEntry>(), ModerationAda
 
     override fun hasLines() = true
 
-    override fun createAdapter(retryLoadingMore: Runnable) =
-        ModerationAdapter(activity, theme, settings, this, retryLoadingMore).also { rows = it }
+    override fun createAdapter(retryLoadingMore: Runnable): ModerationAdapter {
+        // Moderators can read a removed comment only in the log about it: Lemmy sends its text to nobody but administrators.
+        val isShortened = !requireArguments().containsKey(ModerationActivity.EXTRA_KIND)
+        return ModerationAdapter(activity, theme, settings, isShortened, this, retryLoadingMore).also { rows = it }
+    }
 
     // The model stays when the screen turns, so it only gets what does as well.
     override fun createModel(sortType: SortType): ListingViewModel<ModerationEntry> {
