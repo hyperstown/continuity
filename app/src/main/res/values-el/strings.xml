@@ -236,12 +236,6 @@
     <string name="settings_credits_icon_foreground_summary">Διάνυσμα τεχνολογίας δημιουργήθηκε από freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">"Παρασκήνιο Εικονιδίου"</string>
     <string name="settings_credits_icon_background_summary">Διάνυσμα παρασκηνίου δημιουργήθηκε από freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">"Σφάλμα Εικόνας"</string>
-    <string name="settings_credits_error_image_summary">Διάνυσμα τεχνολογίας δημιουργήθηκε από freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">"Εικονίδιο Επιχρυσωμένο"</string>
-    <string name="settings_credits_gilded_icon_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
-    <string name="settings_credits_crosspost_icon_title">"Εικονίδιο Αναδημοσίευσης"</string>
-    <string name="settings_credits_crosspost_icon_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
     <string name="settings_credits_thumbtack_icon_title">"Εικονίδιο Thumbtack"</string>
     <string name="settings_credits_thumbtack_icon_summary">"Εικονίδιο έγινε από τον Freepik από www.flaticon.com"</string>
     <string name="settings_credits_best_rocket_icon_title">"Εικονίδιο Ρουκέτας"</string>
@@ -508,7 +502,6 @@
     <string name="set_to_home_screen">"Ρύθμιση στην Αρχική Οθόνη"</string>
     <string name="set_to_lock_screen">"Ρύθμιση στην Οθόνη Κλειδώματος"</string>
     <string name="set_to_both">"Ρύθμιση και στα δύο"</string>
-    <string name="default_font_font_preview">"Προεπιλογή"</string>
     <string name="top_score">"%1$s βθμ"</string>
     <string name="login_activity_2fa_prompt">Αν έχεις ενεργή την ταυτοποίηση 2 παραγόντων, παρακαλώ πληκτρολόγησε τον κωδικό στο αντίστοιχο πεδίο. Αλλιώς, άσε κενό</string>
     <string name="submit_crosspost_activity_label">"Αναδημοσίευση"</string>

@@ -1,11 +1,9 @@
 package eu.toldi.infinityforlemmy.settings;
 
-import android.annotation.SuppressLint;
 import android.content.ActivityNotFoundException;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -23,12 +21,6 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.view.menu.MenuItemImpl;
-import androidx.core.graphics.Insets;
-import androidx.core.view.MenuItemCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -55,7 +47,6 @@ import eu.toldi.infinityforlemmy.adapters.CrashReportsRecyclerViewAdapter;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.utils.CrashReport;
 import eu.toldi.infinityforlemmy.utils.SharedFiles;
-import eu.toldi.infinityforlemmy.utils.Utils;
 
 public class CrashReportsFragment extends Fragment {
     private static final String REPORTS_FILE_NAME = "continuity-crash-reports.txt";
@@ -81,17 +72,7 @@ public class CrashReportsFragment extends Fragment {
         // Inflate the layout for this fragment
         recyclerView = (RecyclerView) inflater.inflate(R.layout.fragment_crash_reports, container, false);
 
-        if (activity.isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-            ViewCompat.setOnApplyWindowInsetsListener(recyclerView, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, activity.isForcedImmersiveInterface());
-                    recyclerView.setPadding(allInsets.left, 0, allInsets.right, allInsets.bottom);
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
+        activity.keepClearOfBars(recyclerView);
 
         ((Infinity) activity.getApplication()).getAppComponent().inject(this);
 
@@ -138,7 +119,7 @@ public class CrashReportsFragment extends Fragment {
     @Override
     public void onCreateOptionsMenu(@NonNull Menu menu, @NonNull MenuInflater inflater) {
         inflater.inflate(R.menu.crash_reports_fragment, menu);
-        applyMenuItemTheme(menu);
+        activity.applyMenuItemTheme(menu);
     }
 
     @Override
@@ -228,22 +209,6 @@ public class CrashReportsFragment extends Fragment {
         intent.putExtra(Intent.EXTRA_STREAM, SharedFiles.addressOf(activity, file));
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         startActivity(Intent.createChooser(intent, getString(R.string.share)));
-    }
-
-    @SuppressLint("RestrictedApi")
-    protected boolean applyMenuItemTheme(Menu menu) {
-        if (mCustomThemeWrapper != null) {
-            int size = Math.min(menu.size(), 2);
-            for (int i = 0; i < size; i++) {
-                MenuItem item = menu.getItem(i);
-                if (((MenuItemImpl) item).requestsActionButton()) {
-                    MenuItemCompat.setIconTintList(item, ColorStateList
-                            .valueOf(mCustomThemeWrapper.getToolbarPrimaryTextAndIconColor()));
-                }
-                Utils.setTitleWithCustomFontToMenuItem(activity.typeface, item, null);
-            }
-        }
-        return true;
     }
 
     @Override

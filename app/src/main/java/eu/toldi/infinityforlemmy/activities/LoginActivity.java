@@ -16,6 +16,7 @@ import androidx.annotation.NonNull;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -35,13 +36,11 @@ import eu.toldi.infinityforlemmy.account.AccountSync;
 import eu.toldi.infinityforlemmy.adapters.CustomArrayAdapter;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LemmyAPI;
+import eu.toldi.infinityforlemmy.apis.LemmyVerseAPI;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.databinding.ActivityLoginBinding;
 import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
-import eu.toldi.infinityforlemmy.lemmyverse.FetchInstancesListener;
-import eu.toldi.infinityforlemmy.lemmyverse.LemmyInstance;
-import eu.toldi.infinityforlemmy.lemmyverse.LemmyVerseFetchInstances;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
 import eu.toldi.infinityforlemmy.user.MyUserInfo;
@@ -53,10 +52,6 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 import retrofit2.Retrofit;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
-import androidx.core.graphics.Insets;
 import android.view.View;
 
 public class LoginActivity extends BaseActivity {
@@ -104,31 +99,7 @@ public class LoginActivity extends BaseActivity {
         setContentView(binding.getRoot());
         applyCustomTheme();
 
-        if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-            ViewCompat.setOnApplyWindowInsetsListener(binding.coordinatorLayoutLoginActivity, new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, true, isForcedImmersiveInterface());
-
-                    setMargins(binding.toolbarLoginActivity,
-                            allInsets.left,
-                            allInsets.top,
-                            allInsets.right,
-                            BaseActivity.IGNORE_MARGIN);
-
-                    binding.nestedScrollViewLoginActivity.setPadding(
-                            allInsets.left,
-                            0,
-                            allInsets.right,
-                            allInsets.bottom
-                    );
-
-                    return WindowInsetsCompat.CONSUMED;
-                }
-            });
-        }
-
+        applyEdgeToEdgeInsets(binding.coordinatorLayoutLoginActivity, binding.toolbarLoginActivity, true);
         enableSwipeRightToGoBack();
 
         setSupportActionBar(binding.toolbarLoginActivity);
@@ -151,18 +122,17 @@ public class LoginActivity extends BaseActivity {
         binding.instanceUrlInput.setOnFocusChangeListener((view, hasFocus) -> {
             if (hasFocus) showInstanceListIfEmpty();
         });
-        LemmyVerseFetchInstances.INSTANCE.fetchInstances(mLemmyVerseRetrofit, new FetchInstancesListener() {
+        ApiCall.start(mLemmyVerseRetrofit.create(LemmyVerseAPI.class).getInstances(), LoginActivity::readInstances, new ApiCall.Listener<>() {
+            @Override
+            public void onSuccess(List<String> instances) {
+                showInstances(instances);
+            }
 
             @Override
-            public void onFetchInstancesSuccess(@NonNull List<LemmyInstance> instances) {
-                ArrayList<String> instanceNames = new ArrayList<>();
-                for (LemmyInstance instance : instances) {
-                    instanceNames.add(instance.getFqdn());
-                }
-                showInstances(instanceNames);
+            public void onFailure(LoadFailure failure) {
+                // Then there are the popular ones, and any other can be typed.
             }
         });
-
 
         binding.userLoginButton.setOnClickListener(view -> login());
         binding.registerOnInstance.setOnClickListener(v -> {
@@ -183,6 +153,15 @@ public class LoginActivity extends BaseActivity {
                         .setMessage(result.getString("message")).setPositiveButton(android.R.string.ok, null).show();
             }
         });
+    }
+
+    private static List<String> readInstances(String body) throws JSONException {
+        JSONArray instances = new JSONArray(body);
+        List<String> names = new ArrayList<>();
+        for (int i = 0; i < instances.length(); i++) {
+            names.add(instances.getJSONObject(i).getString("base"));
+        }
+        return names;
     }
 
     /** Offers the popular instances first, then every other known instance. */

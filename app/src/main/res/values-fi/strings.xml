@@ -438,7 +438,6 @@
     <string name="vote_failed">Äänestys epäonnistui</string>
     <string name="spoiler">Paljastus</string>
     <string name="settings_link_handler_title">Linkkikäsittelijä</string>
-    <string name="default_font_font_preview">Oletus</string>
     <string name="settings_category_community_and_user_pages_title">Yhteisö- ja käyttäjäsivut</string>
     <string name="settings_video_download_location_title">Videolatausten sijainti</string>
     <string name="inbox_with_count">Saapuneet (%1$,d)</string>

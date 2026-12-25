@@ -10,9 +10,9 @@ import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat
 import eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import org.greenrobot.eventbus.EventBus
 import javax.inject.Inject
 import javax.inject.Named
+import org.greenrobot.eventbus.EventBus
 
 /** Whether to show what is not safe for work, and how. Every account has settings of its own, and so has the app without one. */
 class NsfwPreferenceFragment : CustomFontPreferenceFragmentCompat() {

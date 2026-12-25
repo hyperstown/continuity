@@ -62,7 +62,6 @@ public class SecurityPreferenceFragment extends CustomFontPreferenceFragmentComp
                 return true;
             });
         }
-        themePreferences();
     }
 
     @Override

@@ -250,12 +250,6 @@
     <string name="settings_credits_icon_foreground_summary">Véc tơ công nghệ được tạo bởi freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Nền của biểu tượng</string>
     <string name="settings_credits_icon_background_summary">Véc tơ nền được tạo bởi freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Hình ảnh lỗi</string>
-    <string name="settings_credits_error_image_summary">Véc tơ công nghệ được tạo bởi freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Biểu tượng mạ vàng</string>
-    <string name="settings_credits_gilded_icon_summary">Biểu tượng được tạo bởi Freepik từ www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Biểu tượng bài đăng chéo</string>
-    <string name="settings_credits_crosspost_icon_summary">Biểu tượng được tạo bởi Freepik từ www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Biểu tượng đinh ghim</string>
     <string name="settings_credits_thumbtack_icon_summary">Biểu tượng được làm bởi Freepik từ www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Biểu tượng Rocket</string>
@@ -528,7 +522,6 @@
     <string name="set_to_home_screen">Đặt làm màn hình chính</string>
     <string name="set_to_lock_screen">Đặt làm màn hình khoá</string>
     <string name="set_to_both">Đặt làm cả hai</string>
-    <string name="default_font_font_preview">Mặc định</string>
     <string name="top_score">%1$s điểm</string>
     <string name="login_activity_2fa_prompt">Nếu bạn đã bật xác thực 2 yếu tố, hãy vui lòng nhập mật khẩu như sau: &lt;mật khẩu&gt;:&lt;mã 2FA&gt;.
 \nVí dụ: yourpass:123456</string>

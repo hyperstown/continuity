@@ -259,12 +259,6 @@
     <string name="settings_credits_icon_foreground_summary">Vector tehnic creat de freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Pictograma de Fundal</string>
     <string name="settings_credits_icon_background_summary">Vector de fundal creat de freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Imagine de Eroare</string>
-    <string name="settings_credits_error_image_summary">Vector tehnic creat de freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Pictograma Premiului</string>
-    <string name="settings_credits_gilded_icon_summary">Pictogramă creată de Freepik - www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Pictogramă Crosspost</string>
-    <string name="settings_credits_crosspost_icon_summary">Pictogramă creată de Freepik - www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Pictogramă Pioneză</string>
     <string name="settings_credits_thumbtack_icon_summary">Pictogramă creată de Freepik - www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Pictograma Rachetă</string>
@@ -546,7 +540,6 @@
     <string name="set_to_home_screen">Setează pe Ecranul Principal</string>
     <string name="set_to_lock_screen">Setează pe Ecranul de Blocare</string>
     <string name="set_to_both">Setează pe Ambele</string>
-    <string name="default_font_font_preview">Implicit</string>
     <string name="top_score">%1$s pct</string>
     <string name="login_activity_2fa_prompt">Dacă aveți autentificarea cu doi pași activată, va trebui să umpleți câmpul jetonului 2FA. Lăsați-l gol altfel</string>
     <string name="submit_crosspost_activity_label">Crosspost</string>

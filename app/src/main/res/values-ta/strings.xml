@@ -237,7 +237,6 @@
     <string name="settings_acknowledgement_master_title">"ஒப்புகை"</string>
     <string name="settings_credits_icon_foreground_title">"உருவடி முன்புலம்"</string>
     <string name="settings_credits_icon_background_summary">"உருவடி பின்புலம்"</string>
-    <string name="settings_credits_crosspost_icon_title">"குறுக்கிடுகை படவுரு"</string>
     <string name="settings_credits_best_rocket_icon_title">"ஏவூர்தி படவுரு"</string>
     <string name="settings_credits_material_icons_title">"மெட்டீரியல் படவுருக்கள்"</string>
     <string name="settings_open_source_title">"திறந்த மூலம்"</string>
@@ -399,7 +398,6 @@
     <string name="set_to_home_screen">"முகப்புத்திரைக்கு அமை"</string>
     <string name="set_to_lock_screen">"பூட்டுத்திரைக்கு அமை"</string>
     <string name="set_to_both">"இரண்டிர்க்கும் அமை"</string>
-    <string name="default_font_font_preview">"இயல்புநிலை"</string>
     <string name="submit_crosspost_activity_label">"குறுக்கிடுகை"</string>
     <string name="action_crosspost">"குறுக்கிடுகையிடு"</string>
     <string name="posts">"இடுகைகள்"</string>

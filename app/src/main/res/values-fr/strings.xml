@@ -281,12 +281,6 @@
     <string name="settings_credits_icon_foreground_summary">Vecteur technologique créé par freepik — www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Arrière plan de l\'Icône</string>
     <string name="settings_credits_icon_background_summary">Vecteur d\'arrière plan créé par freepik — www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Image d\'erreur</string>
-    <string name="settings_credits_error_image_summary">Vecteur technologique créé par freepik — www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Icône dorée</string>
-    <string name="settings_credits_gilded_icon_summary">Icône créée par freepik depuis www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Icône de post multiple</string>
-    <string name="settings_credits_crosspost_icon_summary">Icône créée par freepik depuis www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Icône Épingle</string>
     <string name="settings_credits_thumbtack_icon_summary">Icône créée par freepik depuis www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Icône Fusée</string>
@@ -580,7 +574,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="set_to_home_screen">Ajouter à l\'écran d\'accueil</string>
     <string name="set_to_lock_screen">Ajouter à l\'écran de verrouillage</string>
     <string name="set_to_both">Définir pour les deux</string>
-    <string name="default_font_font_preview">Par défaut</string>
     <string name="top_score">%1$s points</string>
     <string name="login_activity_2fa_prompt">Si l’authentification à 2 facteurs est activée, vous devez remplir le champ du jeton 2FA. Sinon, laissez le vide.</string>
     <string name="submit_crosspost_activity_label">Republier</string>

@@ -258,12 +258,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="settings_credits_icon_foreground_summary">Vector de tecnología creado por Freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Ícono de Fondo</string>
     <string name="settings_credits_icon_background_summary">Vector de fondo creado por Freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Imagen de Error</string>
-    <string name="settings_credits_error_image_summary">Vector de tecnología creado por Freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Ícono de Gold</string>
-    <string name="settings_credits_gilded_icon_summary">Ícono hecho por Freepik desde www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Ícono de crosspost</string>
-    <string name="settings_credits_crosspost_icon_summary">Ícono hecho por Freepik desde www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Ícono de tachuela</string>
     <string name="settings_credits_thumbtack_icon_summary">Ícono hecho por Freepik desde www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Ícono de cohete</string>
@@ -548,7 +542,6 @@ Premio means prize, so it's better suited the first word instead of the second o
     <string name="set_to_home_screen">Establecer como pantalla principal</string>
     <string name="set_to_lock_screen">Establecer como pantalla de bloqueo</string>
     <string name="set_to_both">Establecer ambos</string>
-    <string name="default_font_font_preview">Por defecto</string>
     <string name="top_score">%1$s puntos</string>
     <string name="login_activity_2fa_prompt">Si tiene habilitada la autenticación de 2 factores, por favor escriba su contraseña como la siguiente: &lt;contraseña&gt;:&lt;código 2FA&gt;</string>
     <string name="submit_crosspost_activity_label">Crosspost</string>

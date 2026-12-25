@@ -244,12 +244,6 @@
     <string name="settings_credits_icon_foreground_summary">Technology vector creato da freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Sfondo dell\'Icona</string>
     <string name="settings_credits_icon_background_summary">Sfondo vettoriale creato da freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Immagine di Errore</string>
-    <string name="settings_credits_error_image_summary">Technology vector creato da freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Icona \"Premiato\"</string>
-    <string name="settings_credits_gilded_icon_summary">Icona creata da Freepik su www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Icona \"Cross Post\"</string>
-    <string name="settings_credits_crosspost_icon_summary">Icona creata da Freepik su www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Icona \"Puntina da disegno\"</string>
     <string name="settings_credits_thumbtack_icon_summary">Icona creata da Freepik su www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Icona \"Razzo\"</string>
@@ -519,7 +513,6 @@
     <string name="set_to_home_screen">Imposta sulla schermata principale</string>
     <string name="set_to_lock_screen">Imposta sulla schermata di blocco</string>
     <string name="set_to_both">Imposta su Entrambi</string>
-    <string name="default_font_font_preview">Predefinito</string>
     <string name="top_score">%1$s pts</string>
     <string name="login_activity_2fa_prompt">Se hai attivato l\'autenticazione a due fattori, per favore inserisci la password come segue: &lt;password&gt;:&lt;codice per l\'autenticazione a due fattori&gt;.
 \nEsempio: latuapassword:123456</string>

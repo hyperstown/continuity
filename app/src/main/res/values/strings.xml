@@ -281,6 +281,7 @@
     <string name="settings_amoled_dark_title">Amoled Dark</string>
     <string name="settings_interface_title">Interface</string>
     <string name="settings_gestures_and_buttons_title">Gestures &amp; Buttons</string>
+    <string name="settings_app_icon_title">App Icon</string>
     <string name="settings_link_handler_title">Link Handler</string>
     <string name="settigns_video_title">Video</string>
     <string name="settings_video_autoplay_title">Video Autoplay</string>
@@ -355,12 +356,6 @@
     <string name="settings_credits_icon_foreground_summary">Technology vector created by freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Icon Background</string>
     <string name="settings_credits_icon_background_summary">Background vector created by freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Error Image</string>
-    <string name="settings_credits_error_image_summary">Technology vector created by freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Gilded Icon</string>
-    <string name="settings_credits_gilded_icon_summary">Icon made by Freepik from www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Crosspost Icon</string>
-    <string name="settings_credits_crosspost_icon_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Thumbtack Icon</string>
     <string name="settings_credits_thumbtack_icon_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Rocket Icon</string>
@@ -831,7 +826,6 @@
     <string name="set_to_home_screen">Set to Home Screen</string>
     <string name="set_to_lock_screen">Set to Lock Screen</string>
     <string name="set_to_both">Set to Both</string>
-    <string name="default_font_font_preview">Default</string>
     <string name="top_score">%1$s pts</string>
     <string name="login_activity_2fa_prompt">Enter the code from your authenticator app only if two-factor authentication is on for this account.</string>
     <string name="block_user">Block User</string>

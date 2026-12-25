@@ -276,12 +276,6 @@
     <string name="settings_credits_icon_foreground_summary">freepikにより作成されたTechnology vectorを使用しています - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">アイコンの背景</string>
     <string name="settings_credits_icon_background_summary">freepikにより作成されたBackground vectorを使用しています - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">エラー時の画像</string>
-    <string name="settings_credits_error_image_summary">freepikにより作成されたTechnology vectorを使用しています - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">アワードアイコン</string>
-    <string name="settings_credits_gilded_icon_summary">Freepikにより作成されたアイコンを使用しています - www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">クロスポストアイコン</string>
-    <string name="settings_credits_crosspost_icon_summary">Freepikにより作成されたアイコンを使用しています - www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">画鋲アイコン</string>
     <string name="settings_credits_thumbtack_icon_summary">Freepikにより作成されたアイコンを使用しています - www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">ロケットアイコン</string>
@@ -571,7 +565,6 @@
     <string name="set_to_home_screen">ホーム画面に設定</string>
     <string name="set_to_lock_screen">ロック画面に設定</string>
     <string name="set_to_both">両方に設定</string>
-    <string name="default_font_font_preview">Default</string>
     <string name="top_score">%1$s点</string>
     <string name="login_activity_2fa_prompt">2段階認証を有効にしている場合、パスワードは次のように入力してください 「&lt;パスワード&gt;:&lt;2段階認証コード&gt;」</string>
     <string name="submit_crosspost_activity_label">クロスポスト</string>

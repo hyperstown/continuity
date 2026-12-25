@@ -14,7 +14,7 @@
     <font
         app:fontStyle="italic"
         app:fontWeight="400"
-        app:font="@font/atkinson_hyperlegible_bold" />
+        app:font="@font/atkinson_hyperlegible_italic" />
 
     <font
         app:fontStyle="italic"

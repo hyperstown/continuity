@@ -251,12 +251,6 @@
     <string name="settings_credits_icon_foreground_summary">Technology vector created by freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Tło ikony</string>
     <string name="settings_credits_icon_background_summary">Background vector created by freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Zdjęcie błędu</string>
-    <string name="settings_credits_error_image_summary">Technology vector created by freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Pozłacana ikona</string>
-    <string name="settings_credits_gilded_icon_summary">Icon made by Freepik from www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Ikona crosspostu</string>
-    <string name="settings_credits_crosspost_icon_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Ikona pinezki</string>
     <string name="settings_credits_thumbtack_icon_summary">Icon made by Freepik from www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Ikona rakiety</string>
@@ -532,7 +526,6 @@
     <string name="set_to_home_screen">Ustaw na ekranie głównym</string>
     <string name="set_to_lock_screen">Ustaw na ekranie blokady</string>
     <string name="set_to_both">Ustaw na obu</string>
-    <string name="default_font_font_preview">Domyślnie</string>
     <string name="top_score">%1$s punktów</string>
     <string name="login_activity_2fa_prompt">Jeśli masz włączone uwierzytelnianie dwuskładnikowe, wpisz swoje hasło w następujący sposób: &lt;hasło&gt;:&lt;kod 2FA&gt;</string>
     <string name="submit_crosspost_activity_label">Crosspost</string>

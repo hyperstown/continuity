@@ -263,12 +263,6 @@
     <string name="settings_credits_icon_foreground_summary">Technologie Vektor von feeepik erstellt - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Symbol Hintergrund</string>
     <string name="settings_credits_icon_background_summary">Hintergrund Vektor von freepik erstellt - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Fehlerbild</string>
-    <string name="settings_credits_error_image_summary">Technologie Vektor von freepik erstellt - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Vergoldetes Symbol</string>
-    <string name="settings_credits_gilded_icon_summary">Symbol von Freepik von www.flaticon.com erstellt</string>
-    <string name="settings_credits_crosspost_icon_title">Crosspost-Symbol</string>
-    <string name="settings_credits_crosspost_icon_summary">Symbol von Freepik von www.flaticon.com erstellt</string>
     <string name="settings_credits_thumbtack_icon_title">Reißzwecken-Symbol</string>
     <string name="settings_credits_thumbtack_icon_summary">Symbol von Freepik von www.flaticon.com erstellt</string>
     <string name="settings_credits_best_rocket_icon_title">Raketen-Symbol</string>
@@ -558,7 +552,6 @@
     <string name="set_to_home_screen">Auf dem Launcher setzen</string>
     <string name="set_to_lock_screen">Auf dem Sperrbildschirm setzen</string>
     <string name="set_to_both">Auf beiden setzen</string>
-    <string name="default_font_font_preview">Standard</string>
     <string name="top_score">%1$s Punkte</string>
     <string name="login_activity_2fa_prompt">Sofern du Zwei-Faktor-Authentifizierung aktiviert hast, trage den Code im 2FA-Feld ein. Ansonsten leer lassen</string>
     <string name="submit_crosspost_activity_label">Crossposten</string>

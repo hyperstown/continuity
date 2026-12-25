@@ -251,12 +251,6 @@
     <string name="settings_credits_icon_foreground_summary">Vetor tecnológico criado por freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Fundo do Ícone</string>
     <string name="settings_credits_icon_background_summary">Vetor tecnológico criado por freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Imagem de Erro</string>
-    <string name="settings_credits_error_image_summary">Vetor tecnológico criado por freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Ícone Dourado</string>
-    <string name="settings_credits_gilded_icon_summary">Ícone criado por Freepik da www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Ícone de Republicação</string>
-    <string name="settings_credits_crosspost_icon_summary">Ícone criado por Freepik da www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Ícone Thumbtack</string>
     <string name="settings_credits_thumbtack_icon_summary">Ícone criado por Freepik da www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Ícone Rocket</string>
@@ -520,7 +514,6 @@
     <string name="set_to_home_screen">Ecrã Principal</string>
     <string name="set_to_lock_screen">Ecrã de Bloqueio</string>
     <string name="set_to_both">Ambos</string>
-    <string name="default_font_font_preview">Padrão</string>
     <string name="top_score">%1$s pontos</string>
     <string name="login_activity_2fa_prompt">Caso tenha autenticação de dois fatores (2FA) ativada, tem de preencher o campo do token 2FA. Caso contrário, deixe-o vazio</string>
     <string name="submit_crosspost_activity_label">Republicar</string>

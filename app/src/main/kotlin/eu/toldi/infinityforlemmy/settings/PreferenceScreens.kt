@@ -1,5 +1,7 @@
 package eu.toldi.infinityforlemmy.settings
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.StringRes
@@ -8,6 +10,7 @@ import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreference
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.activities.LinkResolverActivity
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreference
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceCategory
 import eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
@@ -56,8 +59,19 @@ internal fun PreferenceScreen.addInfo(@StringRes text: Int) {
     addPreference(CustomFontPreference(context).apply {
         setIcon(R.drawable.ic_info_preference_24dp)
         setSummary(text)
-        isEnabled = false
+        isSelectable = false
     })
+}
+
+/** Adds a line that opens the link, if there is one. */
+internal fun PreferenceScreen.addLink(title: String, summary: String?, link: String?): CustomFontPreference {
+    val preference = CustomFontPreference(context)
+    preference.title = title
+    preference.summary = summary
+    preference.isSelectable = link != null
+    preference.intent = link?.let { Intent(context, LinkResolverActivity::class.java).setData(Uri.parse(it)) }
+    addPreference(preference)
+    return preference
 }
 
 /** Adds a heading for the lines that follow. */

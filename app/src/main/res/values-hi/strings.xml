@@ -270,12 +270,6 @@ Behavior -->
     <string name="settings_credits_icon_foreground_summary">प्रौद्योगिकी आईकोनस के निर्माता है फ्रीपिक - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">पृष्टभूमि आइकॉन</string>
     <string name="settings_credits_icon_background_summary">ब्याकग्राउंड डिज़ाइन बनाया हे फ्रीपिक - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">चित्र में दिक्कत</string>
-    <string name="settings_credits_error_image_summary">प्रौद्योगिकी डिज़ाइन बनाया हे फ्रीपिक - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">पदक आइकॉन</string>
-    <string name="settings_credits_gilded_icon_summary">फ्रीपिक द्वारा आइकॉन डिजाइन www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">क्रॉसपोस्ट आइकॉन</string>
-    <string name="settings_credits_crosspost_icon_summary">आइकन बनाया है फ्रीपिक ने - www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">थम्बटेक आइकॉन</string>
     <string name="settings_credits_thumbtack_icon_summary">आइकन बनाया हे फ्रीपिक ने - www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">रॉकेट आइकॉन</string>
@@ -558,7 +552,6 @@ Behavior -->
     <string name="set_to_home_screen">होम स्क्रीन पे सेट करे</string>
     <string name="set_to_lock_screen">लक स्क्रीन पे सेट करे</string>
     <string name="set_to_both">दोनो पे ही सेट करे</string>
-    <string name="default_font_font_preview">पूर्वनिर्धारित</string>
     <string name="top_score">%1$s अंक</string>
     <string name="login_activity_2fa_prompt">अगार आपका 2-कदाम प्रमाणीकरण चालू है, तो कृपिया आपना पासबर्ड(चाबी) निम्ना लिखित तरीके से दिजीये: &lt;पासबर्ड&gt;:&lt;2FA code&gt;</string>
     <string name="submit_crosspost_activity_label">क्रॉसपोस्ट</string>

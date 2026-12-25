@@ -248,12 +248,6 @@
     <string name="settings_credits_icon_foreground_summary">Vektor technologie vytvořil Freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Ikona pozadí</string>
     <string name="settings_credits_icon_background_summary">Vektor pozadí vytvořil Freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Obrázek chyby</string>
-    <string name="settings_credits_error_image_summary">Vektor technologie vytvořil Freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Ikona pozlacených</string>
-    <string name="settings_credits_gilded_icon_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Ikona crosspostu</string>
-    <string name="settings_credits_crosspost_icon_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Ikona palce</string>
     <string name="settings_credits_thumbtack_icon_summary">Ikonu vytvořil Freepik z www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Ikona rakety</string>
@@ -528,7 +522,6 @@
     <string name="set_to_home_screen">Nastavit na plochu</string>
     <string name="set_to_lock_screen">Nastavit na zamykací obrazovku</string>
     <string name="set_to_both">Nastavit na oboje</string>
-    <string name="default_font_font_preview">Výchozí</string>
     <string name="top_score">%1$s bodů</string>
     <string name="login_activity_2fa_prompt">Pokud máte zapnuté dvoufaktorové ověřování, vyplňte pole tokenu 2FA. V opačném případě jej ponechte prázdné</string>
     <string name="submit_crosspost_activity_label">Crosspost</string>

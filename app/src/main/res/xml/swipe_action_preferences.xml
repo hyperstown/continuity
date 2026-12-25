@@ -4,7 +4,7 @@
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:icon="@drawable/ic_info_preference_24dp"
         app:summary="@string/settings_swipe_action_info_summary"
-        app:enabled="false" />
+        app:selectable="false" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"

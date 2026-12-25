@@ -54,25 +54,25 @@
         app:title="@string/share_links_on_your_local_instance"
         app:summary="@string/share_links_on_your_local_instance_rather_than_the_original_creation_instance" />
 
-    <ListPreference
-        app:key="icon_preference"
-        app:title="Change App Icon"
+    <eu.toldi.infinityforlemmy.customviews.CustomFontListPreference
+        app:defaultValue="default_icon"
         app:entries="@array/icon_labels"
         app:entryValues="@array/icon_values"
-        app:defaultValue="default_icon" />
+        app:key="icon_preference"
+        app:title="@string/settings_app_icon_title"
+        app:useSimpleSummaryProvider="true" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceCategory app:title="@string/settings_miscellaneous_dangerous_group_title" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:icon="@drawable/ic_info_preference_24dp"
         app:summary="@string/settings_post_feed_max_resolution_warning_title"
-        app:enabled="false" />
+        app:selectable="false" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontEditTextPreference
         app:defaultValue="5000000"
         app:key="post_feed_max_resolution"
         app:title="@string/settings_post_feed_max_resolution_title"
         app:useSimpleSummaryProvider="true" />
-
 
 </PreferenceScreen>

@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.activities;
 
 import android.content.SharedPreferences;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.View;
@@ -37,7 +36,6 @@ import eu.toldi.infinityforlemmy.settings.PostPreferenceFragment;
 import eu.toldi.infinityforlemmy.utils.Utils;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.graphics.Insets;
 
 public class SettingsActivity extends BaseActivity implements
@@ -68,25 +66,15 @@ public class SettingsActivity extends BaseActivity implements
 
         applyCustomTheme();
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && isChangeStatusBarIconColor()) {
+        if (isChangeStatusBarIconColor()) {
             addOnOffsetChangedListener(binding.appbarLayoutSettingsActivity);
         }
 
         if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
-            ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), new OnApplyWindowInsetsListener() {
-                @NonNull
-                @Override
-                public WindowInsetsCompat onApplyWindowInsets(@NonNull View v, @NonNull WindowInsetsCompat insets) {
-                    Insets allInsets = Utils.getInsets(insets, false, isForcedImmersiveInterface());
-
-                    setMargins(binding.toolbarSettingsActivity,
-                            allInsets.left,
-                            allInsets.top,
-                            allInsets.right,
-                            BaseActivity.IGNORE_MARGIN);
-
-                    return insets;
-                }
+            ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
+                Insets bars = Utils.getInsets(insets, false, isForcedImmersiveInterface());
+                setMargins(binding.toolbarSettingsActivity, bars.left, bars.top, bars.right, IGNORE_MARGIN);
+                return insets;
             });
         }
 
@@ -121,6 +109,17 @@ public class SettingsActivity extends BaseActivity implements
                 setTitle(R.string.settings_activity_label);
             }
         });
+    }
+
+    /** Lets a page of the settings end above the system's bars, but still show what it scrolls behind them. */
+    public void keepClearOfBars(View page) {
+        if (isImmersiveInterfaceRespectForcedEdgeToEdge()) {
+            ViewCompat.setOnApplyWindowInsetsListener(page, (view, insets) -> {
+                Insets bars = Utils.getInsets(insets, false, isForcedImmersiveInterface());
+                view.setPadding(bars.left, 0, bars.right, bars.bottom);
+                return WindowInsetsCompat.CONSUMED;
+            });
+        }
     }
 
     @Override
@@ -188,7 +187,8 @@ public class SettingsActivity extends BaseActivity implements
     }
 
     public void showSnackbar(int stringId, int actionStringId, View.OnClickListener onClickListener) {
-        Snackbar.make(binding.getRoot(), stringId, BaseTransientBottomBar.LENGTH_SHORT).setAction(actionStringId, onClickListener).show();
+        applySnackBarTheme(Snackbar.make(binding.getRoot(), stringId, BaseTransientBottomBar.LENGTH_SHORT)
+                .setAction(actionStringId, onClickListener)).show();
     }
 
     @Subscribe(threadMode = ThreadMode.MAIN)

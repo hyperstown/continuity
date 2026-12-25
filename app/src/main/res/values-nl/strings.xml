@@ -248,12 +248,6 @@
     <string name="settings_credits_icon_foreground_summary">De technologievector is gemaakt door freepik - www.freepik.com</string>
     <string name="settings_credits_icon_background_title">Pictogramachtergrond</string>
     <string name="settings_credits_icon_background_summary">De achtergrondvector is gemaakt door freepik - www.freepik.com</string>
-    <string name="settings_credits_error_image_title">Foutmeldingsafbeelding</string>
-    <string name="settings_credits_error_image_summary">De technologievector is gemaakt door freepik - www.freepik.com</string>
-    <string name="settings_credits_gilded_icon_title">Verguld pictogram</string>
-    <string name="settings_credits_gilded_icon_summary">Dit pictogram is gemaakt door Freepik - www.flaticon.com</string>
-    <string name="settings_credits_crosspost_icon_title">Crosspost-pictogram</string>
-    <string name="settings_credits_crosspost_icon_summary">Dit pictogram is gemaakt door Freepik - www.flaticon.com</string>
     <string name="settings_credits_thumbtack_icon_title">Miniatuurpictogram</string>
     <string name="settings_credits_thumbtack_icon_summary">Dit pictogram is gemaakt door Freepik - www.flaticon.com</string>
     <string name="settings_credits_best_rocket_icon_title">Raketpicotgram</string>
@@ -532,7 +526,6 @@ not: "5 uren" -->
     <string name="set_to_home_screen">Als startscherm instellen</string>
     <string name="set_to_lock_screen">Als vergrendeldscherm instellen</string>
     <string name="set_to_both">Als beiden instellen</string>
-    <string name="default_font_font_preview">Standaard</string>
     <string name="top_score">%1$s pnt</string>
     <string name="login_activity_2fa_prompt">Als je 2-factor authenticatie hebt ingeschakeld, typ dan je wachtwoord als volgt in: &lt;wachtwoord&gt;: &lt;2FA code&gt;.
 \nVoorbeeld: yourpass:123456</string>

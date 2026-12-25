@@ -252,12 +252,6 @@
     <string name="settings_credits_icon_foreground_summary">来自 freepik - www.freepik.com 的科技矢量图</string>
     <string name="settings_credits_icon_background_title">图标背景</string>
     <string name="settings_credits_icon_background_summary">来自 freepik - www.freepik.com 的背景矢量图</string>
-    <string name="settings_credits_error_image_title">错误图片</string>
-    <string name="settings_credits_error_image_summary">来自 freepik - www.freepik.com 的科技矢量图</string>
-    <string name="settings_credits_gilded_icon_title">镀金图标</string>
-    <string name="settings_credits_gilded_icon_summary">图标由来自 www.flaticon.com 的 Freepik 制作</string>
-    <string name="settings_credits_crosspost_icon_title">转发图标</string>
-    <string name="settings_credits_crosspost_icon_summary">图标由来自 www.flaticon.com 的 Freepik 制作</string>
     <string name="settings_credits_thumbtack_icon_title">图钉图标</string>
     <string name="settings_credits_thumbtack_icon_summary">图标由来自 www.flaticon.com 的 Freepik 制作</string>
     <string name="settings_credits_best_rocket_icon_title">火箭图标</string>
@@ -551,7 +545,6 @@
     <string name="set_to_home_screen">设置到主屏幕</string>
     <string name="set_to_lock_screen">设置到锁定屏幕</string>
     <string name="set_to_both">设置到主屏幕和锁定屏幕</string>
-    <string name="default_font_font_preview">默认字体</string>
     <!-- Don't know how to translate it, never seen this before. -->
     <string name="top_score">%1$s 分</string>
     <string name="login_activity_2fa_prompt">如果启用了两步验证，请输入两步验证令牌，否则留空</string>
