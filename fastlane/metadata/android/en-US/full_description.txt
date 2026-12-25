@@ -4,40 +4,33 @@
     <a href="https://github.com/hyperstown/continuity/issues">github.com/hyperstown/continuity</a>.</p>
 
 <h2>Features</h2>
-<h3>Browsing Lemmy</h3>
+<h3>Reading</h3>
 <ul>
-    <li>Explore various feeds (Subscribed/Local/All) and communities</li>
-    <li>Subscribe or unsubscribe from specific communities, with the option
-        to block</li>
-    <li>Discover communities federated with the current instance</li>
-    <li>Favorite a community for quick access</li>
-    <li>Manage your subscriptions and blocked communities</li>
+    <li>Subscribed, Local and All, communities and profiles, in all of Lemmy's
+        orders, with an account or without one</li>
+    <li>Cards, compact lists or a gallery, with videos that play in the list</li>
+    <li>Groups of communities, and filters for posts and comments</li>
+    <li>Comments as a tree that you can fold, search and jump through</li>
+    <li>Everything that Lemmy's Markdown can do: spoilers, tables, footnotes
+        and colored code</li>
 </ul>
-<h3>Content Engagement</h3>
+<h3>Taking part</h3>
 <ul>
-    <li>Engage with content by voting, saving, sharing, and creating posts
-        or comments</li>
-    <li>Enjoy endless scrolling through feeds and posts</li>
-    <li>Tailor the view settings for posts (card,compact, gallery)</li>
-    <li>Set default preferences for post and comment sorting</li>
-    <li>Stay updated with notifications for replies</li>
+    <li>Write posts, comments and messages with pictures and videos, and keep
+        drafts</li>
+    <li>Use several accounts, also on different instances, and choose one for
+        each reply</li>
+    <li>Get notifications for every account, and answer in conversations</li>
+    <li>Make communities and moderate them: reports, removals, bans and the
+        moderation log</li>
+    <li>Change all of your account's settings, and export or import them</li>
 </ul>
-<h3>Account Management</h3>
+<h3>Making it yours</h3>
 <ul>
-    <li>Sign in to multiple accounts or instances, and effortlessly switch
-        between them</li>
-    <li>Use the inbox features to view replies, mentions, and private
-        messages</li>
-    <li>Access your profile to view your posts, comments, and saved
-        content</li>
-</ul>
-<h3>Customization</h3>
-<ul>
-    <li>Choose between various theme options including Light, Dark,
-        OLED</li>
-    <li>Support Material You theming</li>
-    <li>Explore user-created themes</li>
-    <li>Customize font settings</li>
-    <li>Optional bottom navigation bar</li>
-    <li>Discover a plethora of other customization features</li>
+    <li>Light, dark and AMOLED themes, the colors of your wallpaper, or a theme
+        of your own</li>
+    <li>The size of texts, and your own fonts</li>
+    <li>Actions for short and long swipes</li>
+    <li>Your own choice of tabs, and an optional bottom navigation bar</li>
+    <li>App lock, backups of the settings, and a proxy for all traffic</li>
 </ul>

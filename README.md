@@ -1,21 +1,32 @@
 # Continuity
 
 Continuity is a native Android client for Lemmy, based on Eternity. It keeps
-Eternity’s card and compact layouts and brings the client up to date with the
-features people use on current Lemmy instances.
+Eternity's card and compact layouts and brings the app up to date with what
+people use on current Lemmy instances.
 
 ## Features
 
-- Browse, post, and reply across Lemmy communities with multiple accounts.
-- Attach images to comments and upload videos on instances that accept them.
-- Browse upvoted and downvoted posts and comments from the account drawer or a navigation-bar shortcut.
-- Hide a post, undo the change, or find it later in Hidden posts.
-- Read and reply to private conversations. Open inbox notifications with the account that received them.
-- Switch between light, dark, and AMOLED themes.
-- Edit your Lemmy profile and account settings, including the password, two-factor authentication, discussion languages, and settings export and import.
-- Explore, create, and edit communities, and manage their moderators.
-- Moderate with instance pins, distinguished comments, site bans, purges, vote lists, and registration applications.
-- Save drafts of replies and edits, and use an optional proxy for all traffic.
+- Read with several accounts, or without one, in cards, compact lists or a
+  gallery. Choose your own tabs, make groups of communities, and filter what you
+  do not want to see.
+- Write posts, comments and messages with formatting, pictures and videos, with
+  any of your accounts. Drafts are kept.
+- See everything that Lemmy's Markdown can do: spoilers, tables, footnotes,
+  colored code, and links that open in the app.
+- Watch videos and look at galleries in the feed or in full screen. If the image
+  proxy of your instance fails, the app can ask the server that has the
+  picture, after you agreed.
+- Get notifications for every account, and answer in conversations.
+- Moderate communities and instances: reports, removals, bans, registration
+  applications, votes and the moderation log.
+- Edit your profile and all of your account's settings, and export or import
+  them.
+- Put actions on short and long swipes, choose or make themes, use your own
+  fonts, lock the app, back up its settings, and send all traffic through a
+  proxy.
+
+The [client review](docs/lemmy-client-review.md) compares this with Lemmy's
+website and Voyager. The [roadmap](docs/roadmap.md) lists what is still open.
 
 ## Build
 
@@ -27,8 +38,7 @@ export ANDROID_HOME="$HOME/Android/Sdk"
 ```
 
 The debug APK is written to `app/build/outputs/apk/debug/` and can be installed
-alongside Eternity. The app uses the Lemmy 0.19 API. See the [upstream and API
-review](docs/lemmy-client-review.md) for the initial port and remaining gaps.
+alongside the release and Eternity. The app uses the API of Lemmy 0.19.
 
 On Linux with a systemd user session, use `./tools/vm-job.sh ./gradlew
 :app:assembleDebug` to build in a memory-limited service. Builds get a 3 GiB
