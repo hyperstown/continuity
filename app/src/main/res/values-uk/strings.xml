@@ -828,8 +828,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Небезпечно</string>
     <string name="settings_post_feed_max_resolution_warning_title">Збільшити роздільність попереднього перегляду дописів, але програма може неочікувано дати збій.</string>
     <string name="settings_post_feed_max_resolution_title">Найбільша роздільність попереднього перегляду дописів (ширина × висота)</string>
-    <string name="select_a_ttf_font">Виберіть файл шрифту ttf</string>
-    <string name="unable_to_get_font_file">Не вдалося отримати Ваш шрифт</string>
     <string name="unable_to_load_font">Не вдалося завантажити власний шрифт</string>
     <string name="unable_to_copy_font_file">Не вдалося скопіювати власний шрифт</string>
     <string name="not_a_valid_number">Неправильне число</string>

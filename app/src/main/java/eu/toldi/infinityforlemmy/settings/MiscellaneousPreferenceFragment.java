@@ -86,32 +86,16 @@ public class MiscellaneousPreferenceFragment extends CustomFontPreferenceFragmen
         }
     }
 
-    private void updateIcon(String iconValue) {
-        PackageManager pm = getActivity().getPackageManager();
+    private void updateIcon(String choice) {
+        boolean isOriginal = "original_icon".equals(choice);
+        // There always has to be one, or launchers can remove the app from the home screen.
+        switchIcon(isOriginal ? "OriginalIcon" : "DefaultIcon", PackageManager.COMPONENT_ENABLED_STATE_ENABLED);
+        switchIcon(isOriginal ? "DefaultIcon" : "OriginalIcon", PackageManager.COMPONENT_ENABLED_STATE_DISABLED);
+    }
 
-        // Disable all the alternative icons
-        pm.setComponentEnabledSetting(
-                new ComponentName(getActivity(), "eu.toldi.infinityforlemmy.OriginalIcon"),
-                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                PackageManager.DONT_KILL_APP);
-
-        pm.setComponentEnabledSetting(
-                new ComponentName(getActivity(), "eu.toldi.infinityforlemmy.DefaultIcon"),
-                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                PackageManager.DONT_KILL_APP);
-
-        // Enable the chosen icon
-        if ("original_icon".equals(iconValue)) {
-            pm.setComponentEnabledSetting(
-                    new ComponentName(getActivity(), "eu.toldi.infinityforlemmy.OriginalIcon"),
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                    PackageManager.DONT_KILL_APP);
-        } else {
-            pm.setComponentEnabledSetting(
-                    new ComponentName(getActivity(), "eu.toldi.infinityforlemmy.DefaultIcon"),
-                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                    PackageManager.DONT_KILL_APP);
-        }
+    private void switchIcon(String name, int state) {
+        activity.getPackageManager().setComponentEnabledSetting(new ComponentName(activity, "eu.toldi.infinityforlemmy." + name),
+                state, PackageManager.DONT_KILL_APP);
     }
 
 }

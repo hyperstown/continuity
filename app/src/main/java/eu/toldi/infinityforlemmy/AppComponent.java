@@ -52,6 +52,7 @@ import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.CommentActions;
+import eu.toldi.infinityforlemmy.font.OwnFonts;
 import eu.toldi.infinityforlemmy.fragments.BlockListFragment;
 import eu.toldi.infinityforlemmy.fragments.CommentsListingFragment;
 import eu.toldi.infinityforlemmy.fragments.GroupListingFragment;
@@ -93,6 +94,9 @@ import eu.toldi.infinityforlemmy.settings.TranslationFragment;
 @Singleton
 @Component(modules = {AppModule.class, NetworkModule.class, PostEnricherModule.class})
 public interface AppComponent {
+    /** For what all screens have in common, which nobody injects anything into. */
+    OwnFonts fonts();
+
     void inject(MainActivity mainActivity);
 
     void inject(LoginActivity loginActivity);

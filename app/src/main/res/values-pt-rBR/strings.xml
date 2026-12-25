@@ -833,8 +833,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Perigoso</string>
     <string name="settings_post_feed_max_resolution_warning_title">Aumente o valor para mostrar pré-visualizações em alta resolução, mas o app pode travar inesperadamente</string>
     <string name="settings_post_feed_max_resolution_title">Resolução máx. da prévia do fluxo da postagem (largura × altura)</string>
-    <string name="select_a_ttf_font">Escolha um aarquivo de fonte ttf</string>
-    <string name="unable_to_get_font_file">Incapaz de conseguir sua fonte</string>
     <string name="unable_to_load_font">Incapaz de carregar fonte customizada</string>
     <string name="unable_to_copy_font_file">Incapaz de copiar sua fonte</string>
     <string name="not_a_valid_number">N. inválido</string>

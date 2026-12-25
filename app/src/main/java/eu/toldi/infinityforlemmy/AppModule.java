@@ -28,6 +28,7 @@ import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customtheme.MaterialYou;
 import eu.toldi.infinityforlemmy.customtheme.PredefinedThemes;
 import eu.toldi.infinityforlemmy.customtheme.Themes;
+import eu.toldi.infinityforlemmy.font.OwnFonts;
 import eu.toldi.infinityforlemmy.media.VideoPlayers;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import okhttp3.OkHttpClient;
@@ -42,6 +43,12 @@ abstract class AppModule {
     @Singleton
     static RedditDataRoomDatabase provideRedditDataRoomDatabase(Application application) {
         return RedditDataRoomDatabase.create(application);
+    }
+
+    @Provides
+    @Singleton
+    static OwnFonts provideOwnFonts(Application application, @Named("default") SharedPreferences settings) {
+        return new OwnFonts(application, settings);
     }
 
     @Provides

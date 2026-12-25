@@ -783,8 +783,6 @@
     <string name="settings_custom_content_font_family_title">Własna czcionka zawartości</string>
     <string name="settings_show_author_avatar_title">Pokaż awatar autora</string>
     <string name="settings_miscellaneous_dangerous_group_title">Niebezpieczne</string>
-    <string name="select_a_ttf_font">Wybierz plik czcionki ttf</string>
-    <string name="unable_to_get_font_file">Nie udało się zdobyć Twojej czcionki</string>
     <string name="unable_to_load_font">Nie udało się załadować własnej czcionki</string>
     <string name="unable_to_copy_font_file">Nie udało się skopiować Twojej czcionki</string>
     <string name="not_a_valid_number">Nieprawidłowa liczba</string>

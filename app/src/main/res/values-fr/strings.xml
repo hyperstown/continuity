@@ -902,10 +902,8 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_save_nsfw_media_in_different_folder_title">Sauvegarder les médias NSFW à un autre endroit</string>
     <string name="settings_app_lock_timeout_title">Expiration du verrouillage de l\'application</string>
     <string name="active_users_number_detail">%1$,d utilisateurs actifs</string>
-    <string name="unable_to_get_font_file">Impossible d’obtenir votre police</string>
     <string name="post_count_detail">%1$,d publications</string>
     <string name="comment_count_detail">%1$,d commentaires</string>
-    <string name="select_a_ttf_font">Sélectionnez un fichier de police TTF</string>
     <string name="unable_to_load_font">Impossible de charger votre police personnalisée</string>
     <string name="unable_to_copy_font_file">Impossible de copier votre police</string>
     <string name="not_a_valid_number">Nombre non valide</string>

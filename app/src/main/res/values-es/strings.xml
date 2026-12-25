@@ -887,8 +887,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="invalid_link">"Vinculo invalido"</string>
     <string name="no_more_posts">"No hay más publicaciones "</string>
     <string name="not_a_valid_number">"No es un número válido"</string>
-    <string name="select_a_ttf_font">"Selecciona un archivo de fuentes ttf"</string>
     <string name="unable_to_copy_font_file">"No se pudo copiar tu fuente"</string>
-    <string name="unable_to_get_font_file">"No se puede obtener tu fuente"</string>
     <string name="unable_to_load_font">"No se pudo cargar la fuente personalizada"</string>
 </resources>

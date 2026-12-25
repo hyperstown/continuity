@@ -829,7 +829,6 @@
     <string name="block_user_success">Zablokován</string>
     <string name="block_user_failed">Nepodařilo se zablokovat uživatele</string>
     <string name="extra_small">Extra malé</string>
-    <string name="select_a_ttf_font">Vyberte soubor s písmem ttf</string>
     <string name="unable_to_load_font">Nepodařilo se načíst vlastní písmo</string>
     <string name="denied_notification_permission">Oprávnění k oznámením nebylo uděleno</string>
     <string name="block_community_success">Komunita zablokována!</string>
@@ -864,7 +863,6 @@
     <string name="settings_post_feed_max_resolution_title">Maximální rozlišení náhledu příspěvků v kanálu (šířka * výška)</string>
     <string name="settings_comment_divider_type">Typ oddělovače komentářů</string>
     <string name="edited_time">Upraveno %s</string>
-    <string name="unable_to_get_font_file">Nepodařilo se načíst vaše písmo</string>
     <string name="unable_to_copy_font_file">Nepodařilo se zkopírovat vaše písmo</string>
     <string name="not_a_valid_number">Není platné číslo</string>
     <string name="handle_link">Zpracovat odkaz</string>

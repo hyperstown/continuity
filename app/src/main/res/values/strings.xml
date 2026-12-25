@@ -953,9 +953,8 @@
     <!--EditProfileService Notification-->
     <!--EditProfileActivity-->
     <string name="display_name_text">Display Name</string>
-    <string name="select_a_ttf_font">Select a ttf font file</string>
-    <string name="unable_to_get_font_file">Unable to get your font</string>
     <string name="unable_to_load_font">Unable to load custom font</string>
+    <string name="not_a_font">This file does not contain a font</string>
     <string name="unable_to_copy_font_file">Unable to copy your font</string>
     <string name="not_a_valid_number">Not a valid number</string>
     <string name="handle_link">Handle Link</string>

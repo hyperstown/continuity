@@ -168,7 +168,6 @@
     <string name="error_set_wallpaper">Taustakuvaa ei voitu asettaa</string>
     <string name="device_default">Laitteen oletus</string>
     <string name="multi_reddits">Moniyhteisö</string>
-    <string name="select_a_ttf_font">Valitse ttf-fonttitiedosto</string>
     <string name="action_copy_link">Kopioi linkki</string>
     <string name="settings_pull_to_refresh_title">Vedä päivittääksesi</string>
     <string name="post_type_gif">Gif</string>

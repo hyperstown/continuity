@@ -876,8 +876,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Gefährlich</string>
     <string name="settings_post_feed_max_resolution_warning_title">Wert erhöhen um Vorschau in höherer Qualität zu zeigen, aber die App kann unerwartet abstürzen.</string>
     <string name="settings_post_feed_max_resolution_title">Beitragsvorschau maximale Auflösung (Höhe * Breite)</string>
-    <string name="select_a_ttf_font">ttf Schriftart Datei auswählen</string>
-    <string name="unable_to_get_font_file">Schriftart konnte nicht geladen werden</string>
     <string name="unable_to_load_font">Benutzerdefinierte Schriftart konnte nicht geladen werden</string>
     <string name="unable_to_copy_font_file">Schriftart konnte nicht kopiert werden</string>
     <string name="not_a_valid_number">Keine valide Nummer</string>

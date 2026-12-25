@@ -858,8 +858,6 @@
     <string name="block_user_failed">Falha ao bloquear o utilizador</string>
     <string name="title_contains_strings_hint">Título: contém palavras-chave (key1,key2)</string>
     <string name="extra_small">Extra Pequeno</string>
-    <string name="select_a_ttf_font">Selecionar ficheiro ttf</string>
-    <string name="unable_to_get_font_file">Não é possível obter o seu tipo de letra</string>
     <string name="unable_to_load_font">Não é possível carregar o tipo de letra personalizado</string>
     <string name="unable_to_copy_font_file">Não é possível copiar o seu tipo de letra</string>
     <string name="lock_screen_text">Calma ai!!!</string>

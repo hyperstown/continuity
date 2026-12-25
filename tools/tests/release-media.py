@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that videos and pictures can be chosen with the device's own file picker, and the theme settings."""
+"""Check that videos, pictures and fonts can be chosen with the device's own file picker, and the theme settings."""
 
 from email.parser import BytesParser
 from email.policy import default
@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 import zlib
 
-from android_ui import check_parser, serve_fixture, tested_app
+from android_ui import bounds, check_parser, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
 
 GUEST_PORT = 19128
@@ -146,6 +146,56 @@ def pick_file(phone, name, kind):
     phone.element(name, tap=True)
 
 
+def check_fonts(phone, folder):
+    """A font from a file, whose letters are wider than those of the app's, and a file that has none."""
+    phone.adb("pull", "/system/fonts/DroidSansMono.ttf", str(folder / "Own-font.ttf"))
+    (folder / "No-font.txt").write_text("Words")
+
+    def width():
+        left, _, right, _ = bounds(phone.element("Title Font Family"))
+        return right - left
+
+    def await_width(is_right, what):
+        deadline = time.monotonic() + 15
+        while not is_right(found := width()):
+            assert time.monotonic() < deadline, f"{what}: the label is {found} pixels wide, and was {usual} at first"
+            time.sleep(0.5)
+
+    def choose_family(name):
+        phone.element("Font Family", tap=True)
+        phone.element("Cancel")
+        phone.scroll_to(name)
+        phone.element(name, tap=True)
+
+    def choose_file(name):
+        add_file(phone, folder / name, name)
+        phone.element("Custom Font Family", tap=True)
+        pick_file(phone, name, "File")
+
+    phone.open_setting("Interface", "Font")
+    usual = width()
+    choose_family("Custom Font Family")
+    phone.element("Font Size")
+    await_width(lambda found: found == usual, "Without a file")
+    choose_file("Own-font.ttf")
+    await_width(lambda found: found > usual, "With an own font")
+    phone.element("Own-font.ttf")
+    choose_file("No-font.txt")
+    phone.element("Title Font Family")
+    time.sleep(3)
+    assert width() > usual, "A file without a font has taken the place of the one with a font"
+    phone.element("Own-font.ttf")
+    choose_family("Default")
+    await_width(lambda found: found == usual, "Back to the app's font")
+    choose_family("Custom Font Family")
+    await_width(lambda found: found > usual, "Back to the own font")
+    phone.open_setting("Interface", "Font")
+    assert width() > usual, "The own font is gone after a new start"
+    choose_family("Default")
+    await_width(lambda found: found == usual, "At the end")
+    print("An own font shows at once, and a file without a font does no harm.", flush=True)
+
+
 def check_composers(phone, fixture, video, image):
     add_file(phone, video, "Continuity-clip.webm")
     form = json.dumps({"community": f"sample@127.0.0.1:{GUEST_PORT}"})
@@ -195,6 +245,7 @@ def main():
                 phone.clear_data()
                 phone.sign_in("tester", fixture.origin)
                 check_theme(phone)
+                check_fonts(phone, Path(temp_dir))
                 check_composers(phone, fixture, args.video, image)
 
 

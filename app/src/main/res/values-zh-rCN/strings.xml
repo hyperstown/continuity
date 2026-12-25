@@ -878,7 +878,6 @@
     <string name="community_number_detail">%1$,d 个板块</string>
     <string name="confirm">确认</string>
     <string name="invalid_link">无效链接</string>
-    <string name="select_a_ttf_font">选择 ttf 字体文件</string>
     <string name="settings_show_statistics">显示统计信息</string>
     <string name="settings_backup_settings_summary">备份文件密码为 \"123321\"。</string>
     <string name="action_create_github_issue">新建 GitHub Issue</string>
@@ -918,7 +917,6 @@
     <string name="post_filter_usage_embedded_user_all">所有用户</string>
     <string name="comment_filter_name_hint">评论过滤器名称</string>
     <string name="post_filter_usage_embedded_multireddit_all">所有聚合板块</string>
-    <string name="unable_to_get_font_file">无法获取字体</string>
     <string name="unable_to_load_font">无法加载自定义字体</string>
     <string name="unable_to_copy_font_file">无法复制字体</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>

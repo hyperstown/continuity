@@ -7,7 +7,6 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
-import android.graphics.Typeface;
 import android.net.ConnectivityManager;
 import android.os.Bundle;
 import android.view.WindowManager;
@@ -41,9 +40,7 @@ import eu.toldi.infinityforlemmy.customtheme.MaterialYou;
 import eu.toldi.infinityforlemmy.events.ChangeAppLockEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
 import eu.toldi.infinityforlemmy.events.ToggleSecureModeEvent;
-import eu.toldi.infinityforlemmy.font.ContentFontFamily;
-import eu.toldi.infinityforlemmy.font.FontFamily;
-import eu.toldi.infinityforlemmy.font.TitleFontFamily;
+import eu.toldi.infinityforlemmy.font.OwnFonts;
 import eu.toldi.infinityforlemmy.inbox.InboxCount;
 import eu.toldi.infinityforlemmy.network.ImageProxyFallback;
 import eu.toldi.infinityforlemmy.network.VideoFrame;
@@ -57,9 +54,6 @@ import okhttp3.OkHttpClient;
 public class Infinity extends Application implements LifecycleObserver {
     /** How often to ask for the number of unread things while the user has the app open. */
     private static final long INBOX_PERIOD_MILLIS = 60_000;
-    public Typeface typeface;
-    public Typeface titleTypeface;
-    public Typeface contentTypeface;
     private AppComponent mAppComponent;
     private NetworkWifiStatusReceiver mNetworkWifiStatusReceiver;
     private boolean appLock;
@@ -79,6 +73,8 @@ public class Infinity extends Application implements LifecycleObserver {
     MaterialYou materialYou;
     @Inject
     InboxCount inboxCount;
+    @Inject
+    OwnFonts fonts;
 
     @Override
     public void onCreate() {
@@ -99,29 +95,11 @@ public class Infinity extends Application implements LifecycleObserver {
         appLockTimeout = Long.parseLong(mSecuritySharedPreferences.getString(SharedPreferencesUtils.APP_LOCK_TIMEOUT, "600000"));
         isSecureMode = mSecuritySharedPreferences.getBoolean(SharedPreferencesUtils.SECURE_MODE, false);
 
-        try {
-            if (mSharedPreferences.getString(SharedPreferencesUtils.FONT_FAMILY_KEY, FontFamily.Default.name()).equals(FontFamily.Custom.name())) {
-                typeface = Typeface.createFromFile(getExternalFilesDir("fonts") + "/font_family.ttf");
-            }
-            if (mSharedPreferences.getString(SharedPreferencesUtils.TITLE_FONT_FAMILY_KEY, TitleFontFamily.Default.name()).equals(TitleFontFamily.Custom.name())) {
-                titleTypeface = Typeface.createFromFile(getExternalFilesDir("fonts") + "/title_font_family.ttf");
-            }
-            if (mSharedPreferences.getString(SharedPreferencesUtils.CONTENT_FONT_FAMILY_KEY, ContentFontFamily.Default.name()).equals(ContentFontFamily.Custom.name())) {
-                contentTypeface = Typeface.createFromFile(getExternalFilesDir("fonts") + "/content_font_family.ttf");
-            }
-        } catch (RuntimeException e) {
-            e.printStackTrace();
+        if (fonts.areMissing()) {
             Toast.makeText(this, R.string.unable_to_load_font, Toast.LENGTH_SHORT).show();
         }
 
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
-            @Override
-            public void onActivityPreCreated(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
-                if (activity instanceof CustomFontReceiver) {
-                    ((CustomFontReceiver) activity).setCustomFont(typeface, titleTypeface, contentTypeface);
-                }
-            }
-
             @Override
             public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle bundle) {
                 if (isSecureMode) {

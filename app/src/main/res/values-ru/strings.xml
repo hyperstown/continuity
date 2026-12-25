@@ -839,8 +839,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">Опасно</string>
     <string name="settings_post_feed_max_resolution_warning_title">Чтобы показывать предпросмотр в более высоком разрешении, это значение можно увеличить, но приложение может неожиданно вылетать.</string>
     <string name="settings_post_feed_max_resolution_title">Максимальное разрешение предросмотра постов (ширина × высота)</string>
-    <string name="select_a_ttf_font">Выберите TTF-файл шрифта</string>
-    <string name="unable_to_get_font_file">Невозможно получить ваш шрифт</string>
     <string name="unable_to_load_font">Невозможно загрузить ваш шрифт</string>
     <string name="unable_to_copy_font_file">Невозможно скопировать ваш шрифт</string>
     <string name="not_a_valid_number">Неправильное число</string>

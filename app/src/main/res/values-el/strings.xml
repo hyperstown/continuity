@@ -793,8 +793,6 @@
     <string name="settings_miscellaneous_dangerous_group_title">"Επικίνδυνο"</string>
     <string name="settings_post_feed_max_resolution_warning_title">"Αυξήστε την τιμή για εμφάνιση προεπισκοπήσεων σε μεγαλύτερη ανάλυση αλλά, η εφαρμογή μπορεί να τερματιστεί απροσδόκητα."</string>
     <string name="settings_post_feed_max_resolution_title">"Μέγιστη Ανάλυση Προεπισκόπησης Ροής Αναρτήσεων (Πλάτος*Ύψος)"</string>
-    <string name="select_a_ttf_font">Επιλέξτε αρχείο γραμματοσειράς ttf</string>
-    <string name="unable_to_get_font_file">Αδυναμία απόκτησης της γραμματοσειράς σου</string>
     <string name="unable_to_load_font">"Αδυναμία φόρτωσης προσαρμοσμένης γραμματοσειράς"</string>
     <string name="unable_to_copy_font_file">Αδυναμία αντιγραφής της γραμματοσειράς σου</string>
     <string name="not_a_valid_number">"Μη έγκυρος αριθμός"</string>

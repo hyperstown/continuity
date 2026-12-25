@@ -65,7 +65,7 @@ import java.util.Locale;
 
 import eu.toldi.infinityforlemmy.ActivityToolbarInterface;
 import eu.toldi.infinityforlemmy.AppBarStateChangeListener;
-import eu.toldi.infinityforlemmy.CustomFontReceiver;
+import eu.toldi.infinityforlemmy.Infinity;
 import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.slidr.Slidr;
@@ -74,12 +74,13 @@ import eu.toldi.infinityforlemmy.font.ContentFontFamily;
 import eu.toldi.infinityforlemmy.font.ContentFontStyle;
 import eu.toldi.infinityforlemmy.font.FontFamily;
 import eu.toldi.infinityforlemmy.font.FontStyle;
+import eu.toldi.infinityforlemmy.font.OwnFonts;
 import eu.toldi.infinityforlemmy.font.TitleFontFamily;
 import eu.toldi.infinityforlemmy.font.TitleFontStyle;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
 
-public abstract class BaseActivity extends AppCompatActivity implements CustomFontReceiver {
+public abstract class BaseActivity extends AppCompatActivity {
     public static final int IGNORE_MARGIN = -1;
 
     private boolean immersiveInterface;
@@ -107,6 +108,10 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         customThemeWrapper = getCustomThemeWrapper();
+        OwnFonts fonts = ((Infinity) getApplication()).getAppComponent().fonts();
+        typeface = fonts.get(OwnFonts.Use.APP);
+        titleTypeface = fonts.get(OwnFonts.Use.TITLES);
+        contentTypeface = fonts.get(OwnFonts.Use.CONTENT);
 
         SharedPreferences mSharedPreferences = getDefaultSharedPreferences();
 
@@ -566,13 +571,6 @@ public abstract class BaseActivity extends AppCompatActivity implements CustomFo
                 touchSlopField.set(recyclerView, touchSlop * 4);
             }
         } catch (NoSuchFieldException | IllegalAccessException ignore) {}
-    }
-
-    @Override
-    public void setCustomFont(Typeface typeface, Typeface titleTypeface, Typeface contentTypeface) {
-        this.typeface = typeface;
-        this.titleTypeface = titleTypeface;
-        this.contentTypeface = contentTypeface;
     }
 
     /** Lets the user close this screen with a swipe to the right, unless they turned that off. */
