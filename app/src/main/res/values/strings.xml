@@ -72,6 +72,7 @@
     <string name="action_more_options">More Options</string>
     <string name="action_add_to_home_screen">Add to Home screen</string>
     <string name="parse_user_info_error">Error occurred when parsing the user info</string>
+    <string name="web_view_without_proxy">The page was not opened: this device cannot send web pages in the app through your proxy.</string>
     <string name="no_system_webview_error">Error opening System\'s WebView</string>
     <string name="error_loading_image_tap_to_retry">Error loading the image. Tap to retry.</string>
     <string name="instance_could_not_load_image">%1$s could not load this image. Tap to load it from %2$s, which then sees your IP address.</string>
@@ -220,7 +221,6 @@
     <string name="sort_time_month">Month</string>
     <string name="sort_time_year">Year</string>
     <string name="sort_time_all_time">All Time</string>
-    <string name="no_activity_found_for_external_browser">There is no app that can handle the open in external app action</string>
     <string name="locked_post_comment_unavailable">Locked post. Comment unavailable.</string>
     <string name="locked_post_reply_unavailable">Locked post. Reply unavailable.</string>
     <string name="text">TEXT</string>

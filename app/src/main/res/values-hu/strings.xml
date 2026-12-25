@@ -734,7 +734,6 @@
     <string name="settings_save_nsfw_media_in_different_folder_title">NSFW média mentése más helyre</string>
     <string name="settings_nsfw_download_location_title">NSFW Letültési hely</string>
     <string name="comment_continue_thread">Száll folytatása</string>
-    <string name="no_activity_found_for_external_browser">Nincs olyan alkalmazás, amely képes kezelni a külső alkalmazásban történő megnyitás műveletét</string>
     <string name="settings_main_page_back_button_action">Főoldali vissza gomb művelet</string>
     <string name="settings_enable_material_you_warning_summary">Győződjön meg róla, hogy nincs olyan témája, amelynek neve
 \n\"Material You\",

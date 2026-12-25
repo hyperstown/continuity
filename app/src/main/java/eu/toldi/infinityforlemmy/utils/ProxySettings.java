@@ -52,6 +52,14 @@ public final class ProxySettings {
         return new Proxy(type, InetSocketAddress.createUnresolved(host.trim(), port));
     }
 
+    /** The address of a proxy as {@link androidx.webkit.ProxyConfig} wants to have it. */
+    public static String address(Proxy proxy) {
+        InetSocketAddress address = (InetSocketAddress) proxy.address();
+        String host = address.getHostString();
+        return (proxy.type() == Proxy.Type.SOCKS ? "socks" : "http") + "://"
+                + (host.contains(":") && !host.startsWith("[") ? "[" + host + "]" : host) + ":" + address.getPort();
+    }
+
     /** The port number, or -1 when the text is not a port between 0 and 65535. */
     public static int parsePort(@Nullable String text) {
         try {

@@ -827,7 +827,6 @@
     <string name="settings_custom_content_font_family_title">Famiglia di caratteri del contenuto personalizzata</string>
     <string name="settings_fixed_height_preview_in_card_title">Altezza della card fissa</string>
     <string name="settings_hide_text_post_content">Nascondi contenuto dei post di testo</string>
-    <string name="no_activity_found_for_external_browser">Non ci sono app che possono gestire l\'azione di apertura in app esterna</string>
     <string name="settings_backup_settings_summary">La password del file di backup è \"123321\".</string>
     <string name="user_number_detail">Utenti: %1$,d</string>
     <string name="community_number_detail">Community: %1$,d</string>

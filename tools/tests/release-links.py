@@ -1,13 +1,27 @@
 #!/usr/bin/env python3
 """Check where links lead: to posts, comments, communities and people of the own and of other instances, to the viewers for
-pictures and videos, and to a web page for everything else."""
+pictures and videos, and to a web page for everything else. Also check the browser in the app."""
 
 import time
 
 from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
-from forum_fixture import ForumFixture
+from forum_fixture import ForumFixture, ForumHandler
 
 GUEST_PORT = 19153
+WEBSITE = "http://page.test"
+PAGES = {
+    "/first": "<title>A test page</title><h1>Some words</h1><p><a href='mailto:tea@page.test'>Write to us</a><p><a href='/next'>Go on</a>",
+    "/next": "<title>The next page</title><h1>Other words</h1>",
+}
+
+
+class PageHandler(ForumHandler):
+    """Also has a website that is nowhere else, for those who use this server as a proxy: they ask for whole addresses."""
+    def do_GET(self):
+        page = PAGES.get(self.path.removeprefix(WEBSITE)) if self.path.startswith(WEBSITE) else None
+        if page is None:
+            return super().do_GET()
+        self.send_file("text/html", f"<!DOCTYPE html><meta name=viewport content='width=device-width'>{page}".encode())
 
 
 def follow(phone, link):
@@ -99,6 +113,30 @@ def check_other_pages(phone, fixture):
     phone.await_activity("LinkResolverActivity", active=False)
 
 
+def check_browser(phone, fixture):
+    """The proxy is the test server itself."""
+    proxy = "eu.toldi.infinityforlemmy.proxy"
+    phone.set_preferences(proxy, proxy_enabled=True, proxy_type="HTTP", proxy_hostname="127.0.0.1", proxy_port=str(GUEST_PORT))
+    try:
+        follow(phone, WEBSITE + "/first")
+        phone.await_text("A test page")
+        phone.await_text("page.test")
+        # There is no app for mail on this device. The page has to stay.
+        phone.element("Write to us", tap=True)
+        time.sleep(2)
+        phone.await_activity("WebViewActivity")
+        phone.await_text("Some words")
+        phone.element("Go on", tap=True)
+        phone.await_text("The next page")
+        phone.await_text("Other words")
+        phone.adb("shell", "input", "keyevent", "4")
+        phone.await_text("A test page")
+        phone.adb("shell", "input", "keyevent", "4")
+        phone.await_activity("WebViewActivity", active=False)
+    finally:
+        phone.set_preferences(proxy, proxy_enabled=False)
+
+
 def check_shared_text(phone, fixture):
     phone.start("LinkResolverActivity", "-a", "android.intent.action.SEND", "-t", "text/plain", "--es", "android.intent.extra.TEXT",
                 f"'Look at this: {fixture.origin}/post/21'")
@@ -122,12 +160,12 @@ def check_signed_out(phone, fixture):
 def main():
     args = add_only(check_parser(__doc__)).parse_args()
     with tested_app(args) as phone:
-        with serve_fixture(phone, ForumFixture(GUEST_PORT), GUEST_PORT) as fixture:
+        with serve_fixture(phone, ForumFixture(GUEST_PORT, PageHandler), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
             phone.set_preferences(link_handler="2")
             run_steps(args, (phone, fixture), check_own_instance, check_other_instances, check_names, check_copy, check_dialog,
-                      check_viewers, check_shared_text, check_other_pages, check_signed_out)
+                      check_viewers, check_shared_text, check_browser, check_other_pages, check_signed_out)
 
 
 if __name__ == "__main__":

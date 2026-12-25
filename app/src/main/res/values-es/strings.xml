@@ -855,7 +855,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="action_create_github_issue">Abrir conflicto en GitHub</string>
     <string name="invalid_response">Respuesta invalida del servidor</string>
     <string name="invalid_username_or_password">Usuario o Contraseña invalido</string>
-    <string name="no_activity_found_for_external_browser">No hay aplicación que pueda ejecutar la acción \"abrir en aplicación externa\"</string>
     <string name="settings_require_authentication_to_show_accounts">Requiere Autenticación para Mostrar Cuentas</string>
     <string name="settings_backup_settings_summary">El archivo de respaldo de la contraseña es \"123321\".</string>
     <string name="settings_custom_font_family_title">Fuentes Personalizadas</string>

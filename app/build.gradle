@@ -159,6 +159,8 @@ dependencies {
     implementation "androidx.room:room-runtime:$roomVersion"
     annotationProcessor "androidx.room:room-compiler:$roomVersion"
     implementation 'androidx.viewpager2:viewpager2:1.1.0-beta01'
+    // Lets the in-app browser follow the proxy setting
+    implementation 'androidx.webkit:webkit:1.14.0'
     implementation 'androidx.work:work-runtime:2.9.0'
     implementation 'com.google.android.material:material:1.8.0'
 

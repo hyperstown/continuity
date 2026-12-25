@@ -510,7 +510,6 @@
     <string name="no_storage_permission">Ei oikeutta tallenustilaan tiedoston tallentamista varten</string>
     <string name="confirm_delete_all_recent_searches">Oletko varma, että haluat poistaa kaikki viimeaikaiset haut?</string>
     <string name="action_add_to_home_screen">Lisää kotinäyttöön</string>
-    <string name="no_activity_found_for_external_browser">Ei ole olemassa sovellusta, joka pystyisi käsittelemään tämän avaustoiminnon</string>
     <string name="post_hide_failed">Ei pysty piilottamaan viestiä</string>
     <string name="account_switched">Tili vaihdettu, joten kaikki muut sivut ovat kadonneet.</string>
     <string name="downloading">Ladataan</string>

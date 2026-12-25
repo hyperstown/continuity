@@ -864,7 +864,6 @@
     <!-- EditProfileActivity -->
     <string name="display_name_text">Anzeige-Name</string>
     <string name="action_open_external_browser">Im Browser öffnen</string>
-    <string name="no_activity_found_for_external_browser">Keinen externen Browser gefunden</string>
     <string name="settings_require_authentication_to_show_accounts">Authentifizierung benötigt um Profile anzuzeigen</string>
     <string name="settings_custom_font_family_title">Benutzerdefinierte Schriftart-familie</string>
     <string name="settings_custom_title_font_family_title">Benutzerdefinierte Titelschriftart-familie</string>

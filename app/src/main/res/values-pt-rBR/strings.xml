@@ -821,7 +821,6 @@
     <!-- EditProfileActivity -->
     <string name="display_name_text">Nome de Exibição</string>
     <string name="action_open_external_browser">Abrir no navegador</string>
-    <string name="no_activity_found_for_external_browser">Não há aplicativos aptos a lidar com a ação de abrir em navegador externo</string>
     <string name="settings_require_authentication_to_show_accounts">Exigir autenticação para exibir contas</string>
     <string name="settings_custom_font_family_title">Família da fonte customizada</string>
     <string name="settings_custom_title_font_family_title">Família da fonte de título customizada</string>

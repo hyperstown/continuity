@@ -817,7 +817,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_link_handler_title">Gestionnaire de liens</string>
     <string name="settings_loop_video_summary">Redémarrez l\'application pour appliquer ce réglage aux vidéos en lecture automatique</string>
     <string name="app_lock_timeout_1_hour">1 heure</string>
-    <string name="no_activity_found_for_external_browser">Aucune application externe ne peut ouvrir ce lien</string>
     <string name="extra_small">Tout petit</string>
     <string name="settings_loop_video_title">Jouer en boucle</string>
     <string name="app_lock_timeout_15_mins">15 minutes</string>

@@ -773,7 +773,6 @@ not: "5 uren" -->
     <string name="invalid_username_or_password">Ongeldige gebruikersnaam of wachtwoord</string>
     <string name="select_a_ttf_font">Selecteer een ttf lettertype bestand</string>
     <string name="title_contains_regex_hint">Titel: bevat regex</string>
-    <string name="no_activity_found_for_external_browser">Er is geen applicatie beschikbaar om deze actie in uit te voeren</string>
     <string name="settings_save_nsfw_media_in_different_folder_title">Sla NSFW media op in een andere locatie</string>
     <string name="settings_backup_settings_summary">Het wachtwoord voor het backup-bestand is \"123321\".</string>
     <string name="apply_to">"Toepassen op"</string>

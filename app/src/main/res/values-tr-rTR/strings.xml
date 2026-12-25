@@ -871,7 +871,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="image_index_in_gallery">"%1$d/%2$d"</string>
     <string name="invalid_link">"Geçersiz Bağlantı"</string>
     <string name="invalid_regex">"Geçersiz regex modeli"</string>
-    <string name="no_activity_found_for_external_browser">"Harici tarayıcıda açma işlemini gerçekleştirebilecek bir uygulama yok"</string>
     <string name="no_more_posts">"Başka gönderi yok"</string>
     <string name="not_a_valid_number">"Bu geçerli bir sayı değil"</string>
     <string name="select_a_ttf_font">"Bir ttf yazı tipi dosyası seçin"</string>

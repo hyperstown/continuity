@@ -797,7 +797,6 @@
     <string name="settings_swap_tap_and_long_title">Trocar o toque e a pressão longa nos comentários</string>
     <string name="settings_separate_post_and_comments_in_portrait_mode_title">Separar publicação e comentários no modo de retrato</string>
     <string name="settings_separate_post_and_comments_summary">A reprodução automática de vídeo será desativada nos detalhes da publicação</string>
-    <string name="no_activity_found_for_external_browser">Não existe nenhuma aplicação que possa tratar a ação de abrir numa aplicação externa</string>
     <string name="settings_loop_video_summary">Reinicie a aplicação para aplicar esta definição para reproduzir vídeos automaticamente</string>
     <string name="settings_separate_post_and_comments_in_landscape_mode_title">Separar publicação e comentários no modo paisagem</string>
     <string name="settings_credits_lock_screen_animation_title">Animação do ecrã de bloqueio</string>

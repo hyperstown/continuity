@@ -1,5 +1,6 @@
 package eu.toldi.infinityforlemmy.activities;
 
+import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -290,23 +291,24 @@ public class LinkResolverActivity extends BaseActivity {
     private void openPage() {
         Uri page = Uri.parse(url.toString());
         String choice = mSharedPreferences.getString(SharedPreferencesUtils.LINK_HANDLER, "0");
-        boolean isOpen = choice.equals("0") ? openInBrowser(page) || openInCustomTab(page)
-                : choice.equals("1") && (openInCustomTab(page) || openInBrowser(page));
+        boolean isOpen = choice.equals("0") ? openInBrowser(this, page) || openInCustomTab(page)
+                : choice.equals("1") && (openInCustomTab(page) || openInBrowser(this, page));
         if (!isOpen) {
             startActivity(new Intent(this, WebViewActivity.class).setData(page));
         }
         finish();
     }
 
-    private boolean openInBrowser(Uri page) {
+    /** @return whether there is an app for the page */
+    static boolean openInBrowser(Activity activity, Uri page) {
         Intent intent = new Intent(Intent.ACTION_VIEW, page).addCategory(Intent.CATEGORY_BROWSABLE);
-        if (new Intent(intent).setPackage(getPackageName()).resolveActivity(getPackageManager()) != null) {
+        if (new Intent(intent).setPackage(activity.getPackageName()).resolveActivity(activity.getPackageManager()) != null) {
             // This app opens the links of this website, so only a browser may be asked: anything else ends up here again.
             intent.setSelector(new Intent(Intent.ACTION_VIEW, Uri.fromParts("http", "", null))
                     .addCategory(Intent.CATEGORY_BROWSABLE));
         }
         try {
-            startActivity(intent);
+            activity.startActivity(intent);
             return true;
         } catch (ActivityNotFoundException | SecurityException e) {
             return false;

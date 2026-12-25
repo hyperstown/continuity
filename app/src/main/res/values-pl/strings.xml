@@ -776,7 +776,6 @@
     <string name="action_contact_mods">Kontakt z modami</string>
     <!-- EditProfileActivity -->
     <string name="action_open_external_browser">Otwórz w przeglądarce</string>
-    <string name="no_activity_found_for_external_browser">Nie masz aplikacji, która obsłuży akcję uruchomienia w zewnętrznej przeglądarce</string>
     <!-- Fuzzy -->
     <string name="settings_require_authentication_to_show_accounts">Wymagaj autoryzacji, aby pokazać konta</string>
     <string name="settings_custom_font_family_title">Własna czcionka</string>

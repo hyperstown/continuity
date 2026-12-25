@@ -827,7 +827,6 @@
     <!-- EditProfileActivity -->
     <string name="display_name_text">Отображаемое имя</string>
     <string name="action_open_external_browser">Открыть в браузере</string>
-    <string name="no_activity_found_for_external_browser">Нет приложения, способного обработать \"Открыть в внешнем приложении\"</string>
     <string name="settings_require_authentication_to_show_accounts">Для отображения аккаунтов необходима аутентификация</string>
     <string name="settings_custom_font_family_title">Пользовательское семейство шрифтов</string>
     <string name="settings_custom_title_font_family_title">Пользовательское семейство шрифтов заголовка</string>

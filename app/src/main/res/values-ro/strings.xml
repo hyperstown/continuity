@@ -845,7 +845,6 @@
     <string name="action_open_external_browser">Deschide în browser</string>
     <!-- Fuzzy -->
     <!-- Fuzzy -->
-    <string name="no_activity_found_for_external_browser">Nu există browser extern pentru această acțiune</string>
     <string name="settings_require_authentication_to_show_accounts">Necesită Autentificare pentru a Afișa Conturile</string>
     <string name="settings_custom_font_family_title">Familie de Fonturi Personalizată</string>
     <string name="settings_custom_title_font_family_title">Familia de Fonturi Personalizată pentru Titlu</string>

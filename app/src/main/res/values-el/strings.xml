@@ -780,7 +780,6 @@
     <!-- EditProfileActivity -->
     <string name="display_name_text">"Όνομα Εμφάνισης"</string>
     <string name="action_open_external_browser">"Άνοιγμα σε περιηγητή"</string>
-    <string name="no_activity_found_for_external_browser">"Δεν υπάρχει εφαρμογή που μπορεί να χειριστεί την ενέργεια άνοιγμα σε εξωτερική εφαρμογή"</string>
     <string name="settings_require_authentication_to_show_accounts">Απαίτηση Ταυτοποίησης για Εμφάνιση Λογαριασμών</string>
     <string name="settings_custom_font_family_title">"Προσαρμοσμένη Γραμματοσειρά"</string>
     <string name="settings_custom_title_font_family_title">"Προσαρμοσμένη Γραμματοσειρά Τίτλων"</string>

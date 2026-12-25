@@ -816,7 +816,6 @@
     <!-- EditProfileActivity -->
     <string name="display_name_text">Відображуване ім\'я</string>
     <string name="action_open_external_browser">Відкрити в оглядачі</string>
-    <string name="no_activity_found_for_external_browser">Нема програми, яка може обробити дію відкривання в зовнішньому оглядачі</string>
     <string name="settings_require_authentication_to_show_accounts">Вимагати автентифікацію, щоб показати облікові записи</string>
     <string name="settings_custom_font_family_title">Власне сімейство шрифтів</string>
     <string name="settings_custom_title_font_family_title">Власне сімейство шрифтів для заголовку</string>

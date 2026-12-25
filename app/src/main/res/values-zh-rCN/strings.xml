@@ -961,7 +961,6 @@
     <string name="user_username">用户名或电子邮箱</string>
     <string name="theme_item_filled_card_view_background_color">填充卡片视图背景色</string>
     <string name="block_user_success">已屏蔽</string>
-    <string name="no_activity_found_for_external_browser">没有应用能处理在外部应用打开中的操作</string>
     <string name="unblock_user_success">已取消屏蔽</string>
     <string name="theme_item_read_post_filled_card_view_background_color_detail">应用于：填充卡片视图中已读帖子的背景</string>
     <string name="settings_credits_new_icon_summary">由 David Gerla 创作</string>

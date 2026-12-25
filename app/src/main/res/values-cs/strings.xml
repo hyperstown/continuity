@@ -824,7 +824,6 @@
     <string name="settings_backup_settings_summary">Heslo k souboru se zálohami je „123321“.</string>
     <string name="comment_count_detail">%1$,d komentářů</string>
     <string name="settings_custom_content_font_family_title">Vlastní rodina písem obsahu</string>
-    <string name="no_activity_found_for_external_browser">Nenašli jsme aplikaci, která by dokázala otevřít daný odkaz</string>
     <string name="settings_require_authentication_to_show_accounts">Vyžadovat ověření pro zobrazení účtů</string>
     <string name="settings_post_feed_max_resolution_warning_title">Pro zobrazení náhledů ve vyšším rozlišení zvyšte hodnotu. Aplikace se ale může neočekávaně ukončit.</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Jednodušší ke sledování na celé obrazovce</string>

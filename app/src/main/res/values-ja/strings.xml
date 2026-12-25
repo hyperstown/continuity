@@ -809,7 +809,6 @@
     <string name="do_not_show_this_again">"再度表示しない"</string>
     <string name="go_to_settings">"設定"</string>
     <string name="go_to_top">"トップへ"</string>
-    <string name="no_activity_found_for_external_browser">"開くための外部アプリがありません"</string>
     <string name="no_more_posts">"投稿はこれ以上ありません"</string>
     <string name="post_filter_usage_search">"検索"</string>
     <string name="post_layout_gallery">"ギャラリーレイアウト"</string>
