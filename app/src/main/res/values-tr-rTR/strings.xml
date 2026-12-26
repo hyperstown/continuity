@@ -852,8 +852,6 @@ This translation does it work well in this kinda format. People use "since" in s
     <string name="settings_post_feed_max_resolution_warning_title">"Önizlemeleri daha yüksek çözünürlükte göstermek için değeri artırın, ancak uygulama beklenmedik bir şekilde çökebilir."</string>
     <string name="settings_require_authentication_to_show_accounts">"Hesapları Göstermek için Kimlik Doğrulaması Gerektir"</string>
     <string name="settings_show_author_avatar_title">"Yazar Avatarını Göster"</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">"Seviye %1$d"</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">"Daha Az Araç Çubuğu Seçeneği Göster"</string>
     <string name="unable_to_copy_font_file">"Yazı tipiniz kopyalanamadı"</string>
     <string name="unable_to_load_font">"Özel yazı tipi yüklenemiyor"</string>
 </resources>

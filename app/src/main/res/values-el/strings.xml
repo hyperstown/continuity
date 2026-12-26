@@ -760,8 +760,6 @@
     <string name="settings_custom_content_font_family_title">"Προσαρμοσμένη Γραμματοσειρά Περιεχομένου"</string>
     <string name="settings_fixed_height_preview_in_card_title">"Σταθερό Ύψος στην Κάρτα"</string>
     <string name="settings_hide_text_post_content">"Απόκρυψη Περιεχομένου Κειμένου Ανάρτησης"</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">"Εμφάνιση Λιγότερων Επιλογών Γραμμής Εργαλείων Ξεκινώντας από"</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Επίπεδο %1$d</string>
     <string name="settings_show_author_avatar_title">"Εμφάνιση Άβαταρ Συντάκτη"</string>
     <string name="settings_always_show_child_comment_count_title">"Εμφάνιση Αριθμού Θυγατρικών Σχολίων Πάντα"</string>
     <string name="settings_hide_upvote_ratio_title">"Απόκρυψη Αναλογίας Ψήφων"</string>
@@ -901,9 +899,9 @@
     <string name="token_expired">Ληγμένο Διακριτικό</string>
     <string name="token_expired_message">"Το διακριτικό σου έληξε. Εφόσον το Continuity δεν διατηρεί τον κωδικό πρόσβασης σου, πρέπει να ξανασυνδεθείς! "</string>
     <string name="settings_hide_community_and_user_instance">Απόκρυψη κοινότητας και οντότητας χρήστη</string>
-    <string name="registration_username">Όνομα χρήστη</string>
     <string name="settings_category_community_and_user_pages_title">Σελίδες Κοινοτήτων και Χρηστών</string>
     <string name="user_username">Όνομα χρήστη ή email</string>
+    <string name="registration_username">Όνομα χρήστη</string>
     <string name="view_instance">Προβολή Οντότητας</string>
     <string name="action_block_instance">Αποκλεισμός Οντότητας</string>
     <string name="action_unblock_instance">Άρση αποκλεισμού Οντότητας</string>

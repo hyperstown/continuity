@@ -117,7 +117,7 @@ class ThemePreviewActivity : BaseActivity() {
     private fun createComments(samples: ThemeSamples): RecyclerView.Adapter<*> {
         // These have the most colours.
         val commentSettings = CommentSettings.read(this, settings, currentAccount)
-            .copy(buttonsHidden = false, foldCompletely = true, oneLine = false, dividers = true, gaps = false, fewerButtonsFrom = Int.MAX_VALUE)
+            .copy(buttonsHidden = false, foldCompletely = true, oneLine = false, dividers = true, gaps = false)
         val rows = CommentRows(this, Glide.with(this), CommentActions(this), CommentRows.Place.DISCUSSION, commentSettings, mutableSetOf(), Nobody)
         return DiscussionAdapter(rows, Nobody).apply { submitList(samples.comments) }
     }

@@ -831,7 +831,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_custom_font_family_title">Fuentes Personalizadas</string>
     <string name="active_users_number_detail">%1$,d Usuarios activos</string>
     <string name="settings_miscellaneous_dangerous_group_title">Peligroso</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Nivel %1$d</string>
     <string name="action_add_to_home_screen">Añadir a la página de inicio</string>
     <string name="community_number_detail">%1$,d comunidades</string>
     <string name="settings_hide_upvote_ratio_title">Ocultar proporción de votos positivos</string>
@@ -848,7 +847,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/hJAe7sMhrfJzqjhp9VkDQOVC.PNG -->
     <string name="settings_post_feed_max_resolution_title">Resolución máxima de la vista previa de las publicaciones del feed (Anchura * Altura)</string>
     <string name="settings_always_show_child_comment_count_title">Mostrar siempre el número de comentarios «hijo»</string>
     <string name="post_count_detail">%1$,d publicaciones</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Mostrar menos opciones de la barra de herramientas a partir de</string>
     <string name="comment_count_detail">%1$,d comentarios</string>
     <string name="settings_comment_divider_type">Tipo de divisor de comentarios</string>
     <string name="settings_comment_filter_title">Filtro de comentarios</string>

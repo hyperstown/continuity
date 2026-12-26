@@ -803,7 +803,6 @@
     <string name="settings_easier_to_watch_in_full_screen_title">Più facile da vedere a Schermo Intero</string>
     <string name="settings_hide_fab_in_post_feed">Nascondi il FAB (Pulsante Galleggiante) nei Feed dei Post</string>
     <string name="settings_comment_divider_type">Tipologia di Divisore dei Commenti</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Livello %1$d</string>
     <string name="settings_show_author_avatar_title">Mostra avatar dell\'autore</string>
     <string name="settings_hide_upvote_ratio_title">Nascondi la percentuale di voti positivi</string>
     <string name="settings_require_authentication_to_show_accounts">È necessario autenticarsi per mostrare gli account</string>
@@ -835,5 +834,4 @@
     <string name="image_index_in_gallery">"%1$d/%2$d"</string>
     <string name="invalid_regex">"Schema regex non valido"</string>
     <string name="no_more_posts">"Non ci sono altri post"</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">"Mostra meno opzioni della barra degli strumenti a partire da"</string>
 </resources>

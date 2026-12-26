@@ -805,8 +805,6 @@
     <string name="settings_custom_content_font_family_title">Пользовательское семейство шрифтов содержимого</string>
     <string name="settings_fixed_height_preview_in_card_title">Фиксированная высота карточки</string>
     <string name="settings_hide_text_post_content">Скрыть содержимое текстового поста</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Показывать меньше параметров панели инструментов, начиная с</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Уровень %1$d</string>
     <string name="settings_show_author_avatar_title">Показывать аватар автора</string>
     <string name="settings_always_show_child_comment_count_title">Всегда показывать количество дочерних комментариев</string>
     <string name="settings_hide_upvote_ratio_title">Скрыть соотношение голосов</string>
@@ -831,9 +829,9 @@
     <string name="invalid_regex">Неверное регулярное выражение</string>
     <string name="no_more_posts">Больше постов нет</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
-    <string name="registration_username">Имя пользователя</string>
     <string name="go_to_settings">Настройки</string>
     <string name="user_username">Имя пользователя или почта</string>
+    <string name="registration_username">Имя пользователя</string>
     <string name="user_password">Пароль</string>
     <string name="user_2fa_token">2FA токен (если есть)</string>
     <string name="user_login">Войти</string>

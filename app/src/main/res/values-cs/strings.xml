@@ -827,8 +827,6 @@
     <string name="settings_custom_title_font_family_title">Vlastní rodina písem nadpisů</string>
     <string name="settings_fixed_height_preview_in_card_title">Pevná výška v kartě</string>
     <string name="settings_hide_text_post_content">Skrýt obsah textových příspěvků</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Zobrazit méně možností nástrojové lišty počínaje</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Úroveň %1$d</string>
     <string name="settings_show_author_avatar_title">Zobrazit avatar autora</string>
     <string name="settings_always_show_child_comment_count_title">Vždy zobrazit počet podřazených komentářů</string>
     <string name="settings_hide_upvote_ratio_title">Skrýt poměr hlasů</string>
@@ -843,9 +841,9 @@
     <string name="invalid_regex">Neplatný vzor regex</string>
     <string name="no_more_posts">Žádné další příspěvky</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
-    <string name="registration_username">Uživatelské jméno</string>
     <string name="go_to_settings">Nastavení</string>
     <string name="user_username">Uživatelské jméno nebo e-mail</string>
+    <string name="registration_username">Uživatelské jméno</string>
     <string name="user_password">Heslo</string>
     <string name="user_2fa_token">Token 2FA (pokud je potřeba)</string>
     <string name="user_login">Přihlásit se</string>

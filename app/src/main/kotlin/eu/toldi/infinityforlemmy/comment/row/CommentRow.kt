@@ -147,18 +147,20 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
         links?.show(rows.markdown.getLinks(views.commentText), views.commentText)
 
         votes.bind(comment.vote, comment.upvotes, comment.downvotes)
-        val isDeep = line.depth >= settings.fewerButtonsFrom
-        views.commentSave.isVisible = !isDeep
         views.commentSave.show(if (comment.isSaved) R.drawable.ic_bookmark_grey_24dp else R.drawable.ic_bookmark_border_grey_24dp,
             if (comment.isSaved) R.string.unsave_comment else R.string.save_comment)
-        views.commentReply.isVisible = !isDeep && !comment.isGone
+        views.commentReply.isVisible = !comment.isGone
         views.commentReply.iconTint = ColorStateList.valueOf(
             if (rows.actions.canReply(comment)) theme.commentIconAndInfoColor else theme.voteAndReplyUnavailableButtonColor)
         val isOpen = line.fold == Fold.OPEN
         views.commentFold.isVisible = isInDiscussion && comment.replies > 0
         views.commentFold.show(if (isOpen) R.drawable.ic_expand_less_grey_24dp else R.drawable.ic_expand_more_grey_24dp,
             if (isOpen) R.string.fold_replies else R.string.unfold_replies)
-        views.commentFold.text = if (!isOpen || settings.alwaysCountReplies) "+${comment.replies}" else null
+        val hasNumber = !isOpen || settings.alwaysCountReplies
+        views.commentFold.text = if (hasNumber) "+${comment.replies}" else null
+        // The menu has the first and the last of them, and the replies can be folded with a long tap, too.
+        views.commentButtons.optional =
+            if (hasNumber) listOf(views.commentSave, views.commentReply) else listOf(views.commentSave, views.commentFold, views.commentReply)
         showButtons(comment)
     }
 

@@ -1,11 +1,11 @@
 package eu.toldi.infinityforlemmy.post.row
 
 import android.view.View
-import android.view.ViewGroup
 import android.widget.TextView
 import androidx.core.view.isVisible
 import com.google.android.material.button.MaterialButton
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.customviews.ButtonRow
 import eu.toldi.infinityforlemmy.customviews.VoteButtons
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.post.PostActions
@@ -18,7 +18,7 @@ import eu.toldi.infinityforlemmy.post.PostSettings
  * @param openComments what the button with their number does
  */
 internal class PostButtons(
-    private val bar: ViewGroup,
+    private val bar: ButtonRow,
     look: PostLook,
     private val color: Int,
     settings: PostSettings,
@@ -44,6 +44,7 @@ internal class PostButtons(
     )) { vote -> post?.let { actions.vote(it, vote) } }
 
     init {
+        bar.optional = listOf(share, save)
         if (settings.voteButtonsOnTheRight) {
             val space = bar.findViewById<View>(R.id.post_buttons_space)
             bar.removeAllViews()

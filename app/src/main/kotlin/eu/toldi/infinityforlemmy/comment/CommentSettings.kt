@@ -28,8 +28,6 @@ data class CommentSettings(
     val tapHidesButtons: Boolean,
     /** Whether a tap folds and a long press hides the buttons, instead of the other way round. */
     val swapTaps: Boolean,
-    /** Comments that are at least so deep have fewer buttons. */
-    val fewerButtonsFrom: Int,
     /** Whether only one line is left of a comment that the user folds. */
     val foldCompletely: Boolean,
     val alwaysCountReplies: Boolean,
@@ -63,7 +61,6 @@ data class CommentSettings(
                 buttonsHidden = settings.getBoolean(SharedPreferencesUtils.COMMENT_TOOLBAR_HIDDEN, false),
                 tapHidesButtons = settings.getBoolean(SharedPreferencesUtils.COMMENT_TOOLBAR_HIDE_ON_CLICK, true),
                 swapTaps = settings.getBoolean(SharedPreferencesUtils.SWAP_TAP_AND_LONG_COMMENTS, false),
-                fewerButtonsFrom = settings.getInt(SharedPreferencesUtils.SHOW_FEWER_TOOLBAR_OPTIONS_THRESHOLD, 5),
                 foldCompletely = settings.getBoolean(SharedPreferencesUtils.FULLY_COLLAPSE_COMMENT, false),
                 alwaysCountReplies = settings.getBoolean(SharedPreferencesUtils.ALWAYS_SHOW_CHILD_COMMENT_COUNT, false),
                 oneLine = settings.getBoolean(SharedPreferencesUtils.SHOW_ONLY_ONE_COMMENT_LEVEL_INDICATOR, false),

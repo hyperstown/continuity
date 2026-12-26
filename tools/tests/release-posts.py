@@ -143,6 +143,31 @@ def check_layouts(phone, fixture):
     print("gallery: shows the pictures themselves, and a tap opens what the setting says", flush=True)
 
 
+def check_buttons(phone, fixture):
+    """On a phone of the usual width, the buttons below a post are whole, also between large numbers. The cards of the third layout
+    are narrower, so the button that shares the post is only in the menu there."""
+    fixture.large = {"upvotes": 12345, "downvotes": 5, "score": 12340, "comments": 1234}
+    fixture.seen[1, 33] = 1174
+    buttons = ["post_upvote", "post_score", "post_downvote", "post_comments", "post_save", "post_share"]
+    with phone.width(360) as screen:
+        for name, value in {**CARDS, "compact": COMPACT}.items():
+            with phone.preferences(default_post_layout=value):
+                open_home(phone)
+                phone.bring_up("A page")
+                assert phone.below("A page", "post_comments").get("text") == "1234 (+60)", f"{name}: the comments are not counted: {phone.texts()}"
+                left, top, right, bottom = bounds(phone.below("A page", "post_buttons"))
+                found = {node.get("resource-id").removeprefix(f"{phone.app}:id/"): bounds(node) for node in phone.nodes()
+                         if node.get("clickable") == "true" and top <= bounds(node)[1] < bounds(node)[3] <= bottom}
+            assert [button for button in buttons if button in found] == (buttons[:-1] if name == "card 3" else buttons), f"{name}: there are {found}"
+            boxes = [found[button] for button in buttons if button in found]
+            assert 0 <= left <= boxes[0][0] and boxes[-1][2] <= right <= screen and all(a[2] <= b[0] for a, b in zip(boxes, boxes[1:])), \
+                f"{name}: a button is cut off or covers another: {found}"
+            assert min(box[2] - box[0] for button, box in found.items() if button != "post_score") >= 40 * screen / 360 - 1, f"{name}: a button is too narrow: {found}"
+    fixture.large = {}
+    del fixture.seen[1, 33]
+    print("The buttons below a post are whole.", flush=True)
+
+
 def check_own_post(phone, fixture):
     """The menu of a post by the user themselves, and that the list shows each change."""
     open_home(phone)
@@ -375,7 +400,7 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_layouts, check_own_post, check_other_posts, check_swipes, check_sharing,
+            run_steps(args, (phone, fixture), check_layouts, check_buttons, check_own_post, check_other_posts, check_swipes, check_sharing,
                       check_picture, check_screen, check_new_comments, check_labels, check_signed_out)
 
 

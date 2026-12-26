@@ -842,8 +842,6 @@
     <string name="settings_custom_content_font_family_title">Benutzerdefinierte Inhaltschriftart-familie</string>
     <string name="settings_fixed_height_preview_in_card_title">Festgestellte Höhe in Kartenansicht</string>
     <string name="settings_hide_text_post_content">Text-Post Inhalt verstecken</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Weniger Werkzeugleistenoptionen anzeigen</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Wert %1$d</string>
     <string name="settings_show_author_avatar_title">Autoravatar zeigen</string>
     <string name="settings_always_show_child_comment_count_title">Immer die Anzahl von untergeordneten Kommentaren anzeigen</string>
     <string name="settings_hide_upvote_ratio_title">Upvoteverhaltnis verstecken</string>
@@ -893,9 +891,9 @@
     <string name="separate_down_and_up_votes">Trenne Up- und Downvotes</string>
     <string name="unblock_community_success">Community entsperrt!</string>
     <string name="denied_notification_permission">Berechtigung für Benachrichtigungen wurde nicht erteilt</string>
-    <string name="registration_username">Benutzername</string>
     <string name="go_to_settings">Einstellungen</string>
     <string name="user_username">Benutzername oder E-Mail</string>
+    <string name="registration_username">Benutzername</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Leichtere Wiedergabe im Vollbildmodus</string>
     <string name="block_user_success">Blockiert</string>
     <string name="block_user_failed">Nutzer konnte nicht blockiert werden</string>

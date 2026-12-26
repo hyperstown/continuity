@@ -834,7 +834,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="settings_link_handler_value_custom_tab">Onglet personnalisé</string>
     <string name="settings_custom_content_font_family_title">Famille de police personnalisée pour le contenu</string>
     <string name="settings_hide_text_post_content">Cacher le contenu des posts texte</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Niveau %1$d</string>
     <string name="settings_hide_upvote_ratio_title">Cacher le ratio des votes</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Plus facile à regarder en plein écran</string>
     <string name="theme_item_read_post_card_view_background_color">Couleur de fond des cartes des posts vus</string>
@@ -859,7 +858,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="theme_item_media_indicator_background_color_detail">S\'applique à : fond de l\'icône vidéo ou galerie dans l\'aperçu des posts</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Ancienne interface du lecteur vidéo</string>
     <string name="settings_custom_font_family_title">Famille de police personnalisée</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Montrer moins d\'options dans la barre d\'outils à partir de</string>
     <string name="settings_post_feed_max_resolution_warning_title">Augmenter la valeur pour voir les aperçus en plus haute résolution. L\'application pourrait planter.</string>
     <string name="contain_domains_hint">Inclure les instances</string>
     <string name="theme_item_media_indicator_background_color">Couleur de fond de l\'indicateur de médias</string>
@@ -917,9 +915,9 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="user_number_detail">%1$,d utilisateurs</string>
     <string name="go_to_settings">Paramètres</string>
     <string name="instance_info">Information sur l’instance</string>
-    <string name="registration_username">Nom d’utilisateur</string>
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="user_username">Nom d’utilisateur</string>
+    <string name="registration_username">Nom d’utilisateur</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Partager les liens sur votre instance locale plutôt que sur l’instance de création originelle.</string>
     <string name="sort_time_3months">3 mois</string>
     <string name="username_cannot_be_empty">Le champ nom d’utilisateur ne peut être vide.</string>

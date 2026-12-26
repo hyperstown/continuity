@@ -794,8 +794,6 @@
     <string name="settings_custom_content_font_family_title">Власне сімейство шрифтів для вмісту</string>
     <string name="settings_fixed_height_preview_in_card_title">Фіксована висота карток</string>
     <string name="settings_hide_text_post_content">Ховати текст вмісту дописів</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Показувати менше параметрів панелі засобів, починаючи з</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Рівень %1$d</string>
     <string name="settings_show_author_avatar_title">Показувати аватарку автора</string>
     <string name="settings_always_show_child_comment_count_title">Завжди показувати кількість дочірніх коментарів</string>
     <string name="settings_hide_upvote_ratio_title">Ховати голоси вгору</string>
@@ -824,9 +822,9 @@
     <string name="unblock_user_success">Розблоковано</string>
     <string name="action_unblock_user">Розблокувати користувача</string>
     <string name="action_create_github_issue">Створити задачу на GitHub</string>
-    <string name="registration_username">Ім\'я користувача</string>
     <string name="action_more_options">Більше налаштувань</string>
     <string name="user_username">Ім\'я користувача або email</string>
+    <string name="registration_username">Ім\'я користувача</string>
     <string name="settings_hide_community_and_user_instance">Ховати спільноту і сервер користувача</string>
     <string name="settings_show_display_name_instead_of_user_name">Показувати спільноту і відображувані імена користувачів</string>
     <string name="active_users_number_detail">%1$,d активних користувачів</string>

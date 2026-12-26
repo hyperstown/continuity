@@ -120,6 +120,44 @@ def check_threads(phone, fixture):
     print("Threads go on beyond the answers of the instance, and on a screen of their own.", flush=True)
 
 
+def buttons_of(phone, text):
+    """The places of the buttons of a comment."""
+    scroll_to(phone, text)
+    found = [(node.get("resource-id", "").removeprefix(f"{phone.app}:id/"), node) for node in phone.nodes()]
+    end = next(bounds(node)[3] for _, node in found if node.get("text") == text)
+    _, top, _, bottom = min((bounds(node) for name, node in found if name == "comment_buttons" and bounds(node)[1] >= end), key=lambda box: box[1])
+    return {name: bounds(node) for name, node in found
+            if name.startswith("comment_") and node.get("clickable") == "true" and top <= bounds(node)[1] < bounds(node)[3] <= bottom}
+
+
+def check_buttons(phone, fixture):
+    """On a phone of the usual width, the buttons on ten levels are whole. If they have no room, the menu has what is missing. "Reply"
+    is the last one that is left out."""
+    levels = [f"Step {n}" for n in range(1, 11)]
+    with phone.width(360) as screen:
+        smallest = 40 * phone.density() - 1
+        for large in ({}, {"upvotes": 123456, "downvotes": 1234, "score": 122222}):
+            fixture.large = large
+            with phone.preferences(comment_separate_down_and_up_votes=bool(large) or None):
+                open_talk(phone)
+                missing = {}
+                for text in levels:
+                    if text == "Step 8":
+                        scroll_to(phone, "6 more replies")
+                        phone.element("6 more replies", tap=True)
+                    found = buttons_of(phone, text)
+                    cut = {name: box for name, box in found.items() if name not in ("comment_score", "comment_downvotes")
+                           and box[2] - box[0] < smallest or box[2] > screen or box[0] < 0}
+                    assert not cut, f"{text}: these buttons are cut off: {cut}"
+                    missing[text] = {"comment_upvote", "comment_downvote", "comment_more", "comment_save", "comment_reply"} - set(found)
+                assert large or not any("comment_reply" in names for names in missing.values()), f"Without large numbers, these are missing: {missing}"
+                open_menu(phone, "Step 10")
+                phone.element("Reply", tap=True)
+                phone.await_activity("ComposeCommentActivity")
+        fixture.large = {}
+    print("The buttons of a comment are whole on every level.", flush=True)
+
+
 def check_folding(phone, fixture):
     open_talk(phone)
     tap_button(phone, "First thought", "comment_fold")
@@ -144,6 +182,13 @@ def check_folding(phone, fixture):
         phone.await_text("First thought", gone=True)
         phone.element("+3", tap=True)
         phone.await_text("First thought")
+        # At the end of the screen, too, what is left of a comment is where it was.
+        scroll_to(phone, "Second thought", by=0.08)
+        before = next(bounds(node)[1] for node in phone.nodes() if node.get("text") == "Second thought")
+        tap_button(phone, "Second thought", "comment_fold")
+        phone.await_text("Second thought", gone=True)
+        after = next(bounds(node)[1] for node in phone.nodes() if re.fullmatch(r"\+\d+", node.get("text", "")))
+        assert abs(after - before) < 60, f"Folding a comment moves it from {before} to {after}"
     with phone.preferences(show_top_level_comments_first=True):
         open_talk(phone)
         assert "An answer" not in phone.texts() and "+3" in phone.texts(), f"At first, the replies are there: {phone.texts()}"
@@ -161,10 +206,22 @@ def check_folding(phone, fixture):
     print("Comments fold with a tap, a long press and the menu, and the settings change how.", flush=True)
 
 
+def look_for(phone, words, wanted):
+    """Types into the search of a discussion. What it finds is not behind it."""
+    phone.element("search_text")
+    phone.adb("shell", "input", "text", words.replace(" ", "%s"))
+    phone.adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+    phone.await_text(wanted)
+    time.sleep(1)
+    found, search = (bounds(phone.element(name)) for name in (wanted, "search_text"))
+    assert 0 < found[3] <= search[1], f"{wanted!r} is at {found}, and the search at {search}"
+
+
 def check_search(phone, fixture):
     open_talk(phone)
     tap_button(phone, "First thought", "comment_fold")
     phone.await_text("An answer", gone=True)
+    # The field is ready for the words at once, and the key that ends a line looks for them.
     phone.element("action_search_view_post_detail_fragment", tap=True)
     look_for(phone, "hidden", "Hidden word")
     phone.element("search_text", tap=True)
@@ -176,20 +233,20 @@ def check_search(phone, fixture):
     if "mInputShown=true" in phone.adb("shell", "dumpsys", "input_method"):
         go_back(phone)
     phone.element("next_result", tap=True)
+    phone.await_text("First thought")
+    phone.element("next_result", tap=True)
     phone.await_text("Second thought")
     phone.element("previous_result", tap=True)
     phone.await_text("First thought")
+    go_back(phone)
+    await_gone(phone, "search_text")
+    phone.await_activity("ViewPostDetailActivity")
+    phone.swipe((0.5, 0.4), (0.5, 0.55), 600)  # brings the toolbar back
+    phone.element("action_search_view_post_detail_fragment", tap=True)
     phone.element("close_search_panel", tap=True)
     await_gone(phone, "search_text")
     print("The search opens the thread that has the words.", flush=True)
 
-        # At the end of the screen, too, what is left of a comment is where it was.
-        scroll_to(phone, "Second thought", by=0.08)
-        before = next(bounds(node)[1] for node in phone.nodes() if node.get("text") == "Second thought")
-        tap_button(phone, "Second thought", "comment_fold")
-        phone.await_text("Second thought", gone=True)
-        after = next(bounds(node)[1] for node in phone.nodes() if re.fullmatch(r"\+\d+", node.get("text", "")))
-        assert abs(after - before) < 60, f"Folding a comment moves it from {before} to {after}"
 
 def check_sorting(phone, fixture):
     open_talk(phone)
@@ -207,17 +264,6 @@ def check_sorting(phone, fixture):
     phone.await_text("First thought")
     print("Comments are sorted by the instance, and the app remembers how.", flush=True)
 
-def look_for(phone, words, wanted):
-    """Types into the search of a discussion. What it finds is not behind it."""
-    phone.element("search_text")
-    phone.adb("shell", "input", "text", words.replace(" ", "%s"))
-    phone.adb("shell", "input", "keyevent", "KEYCODE_ENTER")
-    phone.await_text(wanted)
-    time.sleep(1)
-    found, search = (bounds(phone.element(name)) for name in (wanted, "search_text"))
-    assert 0 < found[3] <= search[1], f"{wanted!r} is at {found}, and the search at {search}"
-
-
 
 def check_single_thread(phone, fixture):
     fixture.asked.clear()
@@ -233,16 +279,9 @@ def check_single_thread(phone, fixture):
     fixture.asked.clear()
     for _ in range(6):
         if "View all comments" in phone.texts():
-    phone.await_text("First thought")
-    phone.element("next_result", tap=True)
             break
         phone.swipe((0.5, 0.4), (0.5, 0.8), 300)
     phone.element("View all comments", tap=True)
-    go_back(phone)
-    await_gone(phone, "search_text")
-    phone.await_activity("ViewPostDetailActivity")
-    phone.swipe((0.5, 0.4), (0.5, 0.55), 600)  # brings the toolbar back
-    phone.element("action_search_view_post_detail_fragment", tap=True)
     phone.await_text("First thought")
     assert "Show parent comments" not in phone.texts(), "The whole discussion still says that it is a thread"
     print("A thread grows upwards and leads to the whole discussion.", flush=True)
@@ -516,7 +555,7 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_threads, check_folding, check_search, check_sorting, check_single_thread, check_replies,
+            run_steps(args, (phone, fixture), check_threads, check_buttons, check_folding, check_search, check_sorting, check_single_thread, check_replies,
                       check_locked, check_failures, check_long_discussion, check_swipes, check_signs, check_links, check_lists, check_picture,
                       check_signed_out)
 

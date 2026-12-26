@@ -822,9 +822,7 @@
     <string name="settings_custom_content_font_family_title">Familia de Fonturi Personalizată pentru Conținut</string>
     <string name="settings_fixed_height_preview_in_card_title">Înălțime Fixată în Aspect Card</string>
     <string name="settings_hide_text_post_content">Ascunde Conținutul Postărilor Text</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Arată mai Puține Opțiuni din Bara de Instrumente Începând cu</string>
     <!-- Fuzzy -->
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Nivel %1$d</string>
     <string name="settings_show_author_avatar_title">Arată Avatarul Autorului</string>
     <string name="settings_always_show_child_comment_count_title">Mereu Arată Numărul de Comentarii Răspuns</string>
     <string name="settings_hide_upvote_ratio_title">Ascunde Rația de Susvot</string>
@@ -841,9 +839,9 @@
     <string name="invalid_username_or_password">Nume de utilizator sau parolă incorectă</string>
     <string name="block_user_success">Blocat</string>
     <string name="moderators">Moderatori</string>
-    <string name="registration_username">Nume de utilizator</string>
     <string name="anonymous_account_instance">Instanță Cont Anonim</string>
     <string name="user_username">Nume de utilizator</string>
+    <string name="registration_username">Nume de utilizator</string>
     <string name="settings_comment_divider_type">Tip Divizor Comentarii</string>
     <string name="denied_notification_permission">Permisiunea pentru notificări nu este acordată</string>
     <string name="community_number_detail">%1$,d Comunități</string>

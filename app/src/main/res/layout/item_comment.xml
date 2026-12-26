@@ -138,7 +138,7 @@
             android:orientation="vertical"
             android:visibility="gone" />
 
-        <LinearLayout
+        <eu.toldi.infinityforlemmy.customviews.ButtonRow
             android:id="@+id/comment_buttons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -257,7 +257,7 @@
                 app:iconSize="24dp"
                 app:strokeWidth="0dp" />
 
-        </LinearLayout>
+        </eu.toldi.infinityforlemmy.customviews.ButtonRow>
 
         <View
             android:id="@+id/comment_divider"

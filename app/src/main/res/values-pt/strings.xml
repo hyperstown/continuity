@@ -779,8 +779,6 @@
     <string name="settings_default_playback_speed_title">Velocidade de reprodução predefinida</string>
     <string name="settings_legacy_autoplay_video_controller_ui_title">Interface do controlador de vídeo antigo</string>
     <string name="settings_hide_text_post_content">Ocultar texto do conteúdo da publicação</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">Mostrar menos opções da barra de ferramentas a partir de</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Nível %1$d</string>
     <string name="settings_show_author_avatar_title">Mostrar o avatar do autor</string>
     <string name="settings_hide_upvote_ratio_title">Esconder Rácio de Votos</string>
     <string name="settings_miscellaneous_dangerous_group_title">Perigoso</string>
@@ -840,9 +838,9 @@
     <string name="invalid_link">Link invalido</string>
     <string name="invalid_regex">Padrão de regex inválido</string>
     <string name="no_more_posts">Sem mais publicações</string>
-    <string name="registration_username">Nome de utilizador</string>
     <string name="denied_notification_permission">A autorização de notificação não foi concedida</string>
     <string name="user_username">Nome de utilizador</string>
+    <string name="registration_username">Nome de utilizador</string>
     <string name="user_password">Palavra-passe</string>
     <string name="user_2fa_token">Token 2FA (se necessário)</string>
     <string name="user_login">Iniciar sessão</string>

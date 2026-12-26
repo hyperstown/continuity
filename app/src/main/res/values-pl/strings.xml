@@ -768,7 +768,6 @@
     <string name="settings_link_handler_value_custom_tab">Niestandardowa zakładka</string>
     <string name="action_more_options">Więcej opcji</string>
     <string name="settings_nsfw_download_location_title">Lokalizacja pobierania NSFW</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">Poziom %1$d</string>
     <string name="block_user">Zablokuj użytkownika</string>
     <string name="block_user_success">Zablokowane</string>
     <string name="post_filter_usage_community">Społeczność: %1$s</string>
@@ -777,8 +776,8 @@
     <string name="invalid_link">Nieprawidłowy link</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="go_to_settings">Ustawienia</string>
-    <string name="registration_username">Nazwa użytkownika</string>
     <string name="user_username">Nazwa użytkownika</string>
+    <string name="registration_username">Nazwa użytkownika</string>
     <string name="user_password">Hasło</string>
     <string name="user_login">Login</string>
     <string name="sort_time_6hours">6 godzin</string>

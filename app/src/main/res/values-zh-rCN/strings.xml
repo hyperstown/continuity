@@ -832,7 +832,6 @@
     <string name="settings_custom_font_family_title">自定义字体</string>
     <string name="settings_custom_title_font_family_title">自定义标题字体</string>
     <string name="settings_custom_content_font_family_title">自定义正文字体</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_summary">等级 %1$d</string>
     <string name="settings_show_author_avatar_title">显示作者头像</string>
     <string name="settings_miscellaneous_dangerous_group_title">危险</string>
     <string name="theme_name_dayfox">Dayfox</string>
@@ -920,8 +919,8 @@
     <string name="token_expired_message">"令牌已过期。由于 Continuity 不存储密码，您需要手动重新登录！ "</string>
     <string name="sort_new_comments">新评论</string>
     <string name="sort_most_comments">最多评论</string>
-    <string name="registration_username">用户名</string>
     <string name="user_username">用户名或电子邮箱</string>
+    <string name="registration_username">用户名</string>
     <string name="theme_item_filled_card_view_background_color">填充卡片视图背景色</string>
     <string name="block_user_success">已屏蔽</string>
     <string name="unblock_user_success">已取消屏蔽</string>
@@ -946,7 +945,6 @@
     <string name="moderation">管理</string>
     <string name="settings_proxy_port">端口</string>
     <string name="settings_proxy_title">代理</string>
-    <string name="settings_show_fewer_toolbar_options_threshold_title">"自何处开始显示更少的工具栏选项"</string>
     <string name="this_post_contains_sensitive_content">这个帖子包含敏感信息。</string>
     <string name="undo">取消</string>
 </resources>
