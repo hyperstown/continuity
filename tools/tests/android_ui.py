@@ -379,6 +379,8 @@ class Emulator:
         try:
             yield
         finally:
+            # Android 17 takes a turn while a page is closing as part of closing it, and can then lose all windows.
+            time.sleep(2)
             self.adb("shell", "settings", "put", "system", "user_rotation", "0")
             time.sleep(3)
 
