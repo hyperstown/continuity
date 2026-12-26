@@ -223,8 +223,15 @@ def check_sound(phone, fixture, screen):
 
 def pause_at_once(phone):
     """Pauses the video in full screen, whose controls are there at first. Returns how many seconds of it have been played."""
-    tap(phone, find(phone, "exo_pause"))
-    find(phone, "exo_play", timeout=5)
+    for is_last in False, True:
+        tap(phone, find(phone, "exo_pause"))
+        try:
+            find(phone, "exo_play", timeout=2)
+            break
+        except AssertionError:
+            # The controls can go away just before the tap, which only brings them back then.
+            if is_last:
+                raise
     minutes, seconds = phone.element("exo_position").get("text").split(":")
     return int(minutes) * 60 + int(seconds)
 
