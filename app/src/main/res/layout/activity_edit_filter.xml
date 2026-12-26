@@ -119,7 +119,8 @@
                     style="@style/FilterField"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:hint="@string/filter_min_score">
+                    android:hint="@string/filter_min_score"
+                    android:paddingEnd="8dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"
@@ -134,7 +135,8 @@
                     style="@style/FilterField"
                     android:layout_width="0dp"
                     android:layout_weight="1"
-                    android:hint="@string/filter_max_score">
+                    android:hint="@string/filter_max_score"
+                    android:paddingStart="8dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:layout_width="match_parent"

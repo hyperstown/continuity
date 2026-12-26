@@ -51,6 +51,7 @@
 
     </LinearLayout>
 
+    <!-- A date needs two lines here, which are as high as the two names, and leave them more room. -->
     <TextView
         android:id="@+id/post_time_in_header"
         android:layout_width="wrap_content"
@@ -58,7 +59,7 @@
         android:layout_marginEnd="8dp"
         android:fontFamily="?attr/font_family"
         android:gravity="end"
-        android:maxWidth="160dp"
+        android:maxWidth="96sp"
         android:textSize="?attr/font_default"
         android:visibility="gone" />
 

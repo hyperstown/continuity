@@ -8,12 +8,13 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.view.View
 import android.view.ViewGroup
-import android.widget.RelativeLayout
 import androidx.annotation.StringRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.Toolbar
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.graphics.Insets
+import androidx.core.view.updateLayoutParams
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -276,12 +277,8 @@ class NavigationDrawer(
         }
 
         override fun onBindViewHolder(holder: DrawerHolder<ItemDrawerHeaderBinding>, position: Int) = holder.views.run {
-            avatarImageView.layoutParams = (avatarImageView.layoutParams as RelativeLayout.LayoutParams).apply {
-                if (drawerSettings.getBoolean(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT, false)) {
-                    addRule(RelativeLayout.ALIGN_PARENT_END)
-                } else {
-                    removeRule(RelativeLayout.ALIGN_PARENT_END)
-                }
+            avatarImageView.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                horizontalBias = if (drawerSettings.getBoolean(SharedPreferencesUtils.SHOW_AVATAR_ON_THE_RIGHT, false)) 1f else 0f
             }
             if (accountName == null) {
                 nameTextView.setText(R.string.anonymous_account)
