@@ -129,7 +129,8 @@ def check_picking(phone, fixture):
 
 
 def check_browser(phone, fixture):
-    phone.start("CommunityBrowserActivity")
+    # The one in which a community was picked may still be closing.
+    phone.restart("CommunityBrowserActivity")
     phone.await_text("teagarden@other.test")
     phone.tap_beside("teagarden@other.test", "subscribe_image_view_item_subreddit_listing")
     fixture.await_request("Subscribing", "community/follow", community_id=4, follow=True)

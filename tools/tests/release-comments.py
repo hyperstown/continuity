@@ -34,7 +34,7 @@ def open_talk(phone, *extras, post=TALK, wanted="First thought"):
 
 def indent(phone, text):
     """How far a comment is moved in, in pixels."""
-    return next(bounds(node)[0] for node in phone.nodes() if node.get("text") == text)
+    return bounds(phone.element(text))[0]
 
 
 def find(phone, name):

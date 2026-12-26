@@ -511,7 +511,9 @@ class Emulator:
             self.adb("push", changed.name, path)
         owner = self.adb("shell", "stat", "-c", "%u:%g", f"/data/data/{self.app}").strip()
         self.adb("shell", "chown", "-R", owner, folder)
-        self.adb("shell", "restorecon", "-R", folder)
+        # After the app was removed and installed again, the pushed file has the label of the app before. This one may not read
+        # it then, and starts with its defaults. restorecon does not correct that. Android 6 does not tell the label.
+        self.adb("shell", f"L=$(stat -c %C /data/data/{self.app}); case $L in u:*) chcon -R $L {folder};; *) restorecon -R {folder};; esac")
 
     @contextmanager
     def preferences(self, **values):
