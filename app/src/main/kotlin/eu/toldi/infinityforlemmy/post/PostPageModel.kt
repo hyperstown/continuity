@@ -167,7 +167,8 @@ class PostPageModel(application: Application, private val state: SavedStateHandl
     /** The people whom the user has blocked since the comments were loaded. */
     private val blocked = HashSet<Int>()
     /** The comment that has the words that the user is looking for. */
-    private var found: Int? = null
+    var found: Int? = null
+        private set
 
     private var isLoadingPost = false
     private var isLoadingComments = false

@@ -3,6 +3,7 @@ package eu.toldi.infinityforlemmy.fragments
 import android.app.Dialog
 import android.content.SharedPreferences
 import android.content.res.Configuration
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.Menu
@@ -338,10 +339,18 @@ class PostPageFragment : Fragment(), SortTypeSelectionCallback, PostMenuBottomSh
                 val holder = list.getChildViewHolder(it)
                 holder.bindingAdapter === discussion && holder.bindingAdapterPosition == position
             }
-            // Nothing moves if the user can see where it starts.
-            val height = if (list.height > 0) list.height else resources.displayMetrics.heightPixels
-            if (row == null || row.top !in 0 until height * 3 / 4) {
-                goTo(position, height / 4)
+            val visible = Rect()
+            val height = if (list.getLocalVisibleRect(visible)) visible.height() else resources.displayMetrics.heightPixels
+            // Nothing moves if the user can see it.
+            val isInSight = when {
+                row == null || row.top < 0 -> false
+                // The search covers a part of the lower half.
+                target == model.found -> row.top < height / 2
+                else -> row.top < height * 3 / 4 || row.bottom <= height
+            }
+            if (!isInSight) {
+                // Above it there is room for what it answers.
+                goTo(position, height / 3)
             }
         } else if (DiscussionLine.Wait !in discussion.currentList) {
             model.target = null

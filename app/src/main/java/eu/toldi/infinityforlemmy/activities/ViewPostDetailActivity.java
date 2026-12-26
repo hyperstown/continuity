@@ -5,11 +5,14 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ImageView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.view.inputmethod.EditorInfoCompat;
@@ -113,6 +116,12 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
 
     private ActivityViewPostDetailBinding binding;
     private PostPagerViewModel pager;
+    private final OnBackPressedCallback closeSearchOnBack = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            closeSearchPanel();
+        }
+    };
     /** The post that the user opened; null if it has to be loaded first. */
     @Nullable
     private Post post;
@@ -169,6 +178,14 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         binding.previousResult.setOnClickListener(view -> searchComment(false));
         binding.nextResult.setOnClickListener(view -> searchComment(true));
         binding.closeSearchPanel.setOnClickListener(view -> closeSearchPanel());
+        binding.searchText.setOnEditorActionListener((view, action, event) -> {
+            // A real key calls this when it goes down, and again when it goes up.
+            if (event == null || event.getAction() == KeyEvent.ACTION_DOWN) {
+                searchComment(true);
+            }
+            return true;
+        });
+        getOnBackPressedDispatcher().addCallback(this, closeSearchOnBack);
         if (mCurrentAccountSharedPreferences.getString(SharedPreferencesUtils.ACCESS_TOKEN, null) == null) {
             binding.searchText.setImeOptions(binding.searchText.getImeOptions() | EditorInfoCompat.IME_FLAG_NO_PERSONALIZED_LEARNING);
         }
@@ -363,10 +380,15 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
             closeSearchPanel();
         } else {
             binding.searchPanel.setVisibility(View.VISIBLE);
+            closeSearchOnBack.setEnabled(true);
+            binding.searchText.requestFocus();
+            Utils.showKeyboard(this, new Handler(Looper.getMainLooper()), binding.searchText);
         }
     }
 
     private void closeSearchPanel() {
+        Utils.hideKeyboard(this);
+        closeSearchOnBack.setEnabled(false);
         binding.searchPanel.setVisibility(View.GONE);
         binding.searchText.setText("");
         PostPageFragment page = getPage();
@@ -379,6 +401,9 @@ public class ViewPostDetailActivity extends BaseActivity implements ActivityTool
         PostPageFragment page = getPage();
         String query = binding.searchText.getText().toString();
         if (page != null && !query.isEmpty()) {
+            // The keyboard would cover a part of the comments, and the toolbar moves the end of the list behind the search.
+            Utils.hideKeyboard(this);
+            binding.appbarLayout.setExpanded(false);
             page.search(query, next);
         }
     }

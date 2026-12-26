@@ -42,13 +42,21 @@ def find(phone, name):
     return next((node for node in phone.nodes() if node.get("resource-id") == f"{phone.app}:id/{name}"), None)
 
 
-def scroll_to(phone, text):
-    """Scrolls down in small steps until the whole text is there, with the buttons below it."""
+def await_gone(phone, name):
+    """Waits until no view has this id."""
+    deadline = time.monotonic() + 10
+    while find(phone, name) is not None:
+        assert time.monotonic() < deadline, f"{name} is still there: {phone.texts()}"
+        time.sleep(0.3)
+
+
+def scroll_to(phone, text, by=0.25):
+    """Scrolls down by such a part of the screen until the whole text is there, with the buttons below it."""
     for _ in range(25):
         found = phone.nodes()
         if any(node.get("text") == text and bounds(node)[3] < bounds(found[0])[3] * 0.85 for node in found):
             return
-        phone.swipe((0.5, 0.7), (0.5, 0.45), 500)
+        phone.swipe((0.5, 0.7), (0.5, 0.7 - by), 500)
     raise AssertionError(f"{text!r} is not in the discussion: {phone.texts()}")
 
 
@@ -158,9 +166,10 @@ def check_search(phone, fixture):
     tap_button(phone, "First thought", "comment_fold")
     phone.await_text("An answer", gone=True)
     phone.element("action_search_view_post_detail_fragment", tap=True)
-    phone.enter("search_text", "hidden")
-    phone.element("next_result", tap=True)
-    phone.await_text("Hidden word")
+    look_for(phone, "hidden", "Hidden word")
+    phone.element("search_text", tap=True)
+    phone.adb("shell", "input", "keyevent", *(["KEYCODE_DEL"] * 6))
+    look_for(phone, "step 7", "Step 7")  # Close to the end of the list, which cannot be scrolled further.
     phone.element("search_text", tap=True)
     phone.adb("shell", "input", "keyevent", *(["KEYCODE_DEL"] * 6))
     phone.adb("shell", "input", "text", "thought")
@@ -171,9 +180,16 @@ def check_search(phone, fixture):
     phone.element("previous_result", tap=True)
     phone.await_text("First thought")
     phone.element("close_search_panel", tap=True)
-    phone.await_text("thought")
+    await_gone(phone, "search_text")
     print("The search opens the thread that has the words.", flush=True)
 
+        # At the end of the screen, too, what is left of a comment is where it was.
+        scroll_to(phone, "Second thought", by=0.08)
+        before = next(bounds(node)[1] for node in phone.nodes() if node.get("text") == "Second thought")
+        tap_button(phone, "Second thought", "comment_fold")
+        phone.await_text("Second thought", gone=True)
+        after = next(bounds(node)[1] for node in phone.nodes() if re.fullmatch(r"\+\d+", node.get("text", "")))
+        assert abs(after - before) < 60, f"Folding a comment moves it from {before} to {after}"
 
 def check_sorting(phone, fixture):
     open_talk(phone)
@@ -191,6 +207,17 @@ def check_sorting(phone, fixture):
     phone.await_text("First thought")
     print("Comments are sorted by the instance, and the app remembers how.", flush=True)
 
+def look_for(phone, words, wanted):
+    """Types into the search of a discussion. What it finds is not behind it."""
+    phone.element("search_text")
+    phone.adb("shell", "input", "text", words.replace(" ", "%s"))
+    phone.adb("shell", "input", "keyevent", "KEYCODE_ENTER")
+    phone.await_text(wanted)
+    time.sleep(1)
+    found, search = (bounds(phone.element(name)) for name in (wanted, "search_text"))
+    assert 0 < found[3] <= search[1], f"{wanted!r} is at {found}, and the search at {search}"
+
+
 
 def check_single_thread(phone, fixture):
     fixture.asked.clear()
@@ -206,9 +233,16 @@ def check_single_thread(phone, fixture):
     fixture.asked.clear()
     for _ in range(6):
         if "View all comments" in phone.texts():
+    phone.await_text("First thought")
+    phone.element("next_result", tap=True)
             break
         phone.swipe((0.5, 0.4), (0.5, 0.8), 300)
     phone.element("View all comments", tap=True)
+    go_back(phone)
+    await_gone(phone, "search_text")
+    phone.await_activity("ViewPostDetailActivity")
+    phone.swipe((0.5, 0.4), (0.5, 0.55), 600)  # brings the toolbar back
+    phone.element("action_search_view_post_detail_fragment", tap=True)
     phone.await_text("First thought")
     assert "Show parent comments" not in phone.texts(), "The whole discussion still says that it is a thread"
     print("A thread grows upwards and leads to the whole discussion.", flush=True)

@@ -81,7 +81,8 @@
                     android:fontFamily="?attr/font_family"
                     android:textSize="?attr/font_default"
                     android:hint="@string/search_comments"
-                    android:maxLines="1" />
+                    android:imeOptions="actionSearch"
+                    android:inputType="text" />
 
             </com.google.android.material.textfield.TextInputLayout>
 
