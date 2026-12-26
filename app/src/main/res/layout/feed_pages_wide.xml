@@ -11,14 +11,15 @@
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <!-- The elevation keeps it above the bar with the toolbar, and below messages that come up from the bottom. -->
+    <!-- The elevation keeps it above the bar with the toolbar (4 dp), and below messages that come up from the bottom (6 dp).
+         With the same as the bar, it would be behind it on some screens, because only one of the two is rounded to pixels. -->
     <com.google.android.material.navigationrail.NavigationRailView
         android:id="@+id/navigation_rail"
         android:layout_width="@dimen/navigation_rail_width"
         android:layout_height="match_parent"
         android:layout_gravity="left"
         android:outlineProvider="none"
-        app:elevation="4dp"
+        app:elevation="5dp"
         app:headerLayout="@layout/floating_action_button"
         app:itemActiveIndicatorStyle="@style/App.Custom.Indicator"
         app:itemPaddingTop="0dp"

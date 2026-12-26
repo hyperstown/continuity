@@ -185,23 +185,25 @@ def check_bar(phone, fixture):
 
 
 def check_small_rail(phone, names):
-    """A small phone on its side shows all buttons as well: 320 dp without the system's bars, which this image does not have."""
-    phone.adb("shell", "wm", "density", "280")
-    try:
+    """A small phone on its side shows all buttons as well: 274 dp, which is what a phone of 320 dp has without the system's bars.
+    With 213 instead, a height of 4 dp is not a whole number of pixels, so of two such views one can be above the other."""
+    for density in ("280", "213"):
+        phone.adb("shell", "wm", "density", density)
+        try:
+            phone.await_text("Post 1")
+            found = phone.nodes()
+            right = bounds(next(node for node in found if node.get("resource-id", "").endswith("/navigation_rail")))[2]
+            heights = {node.get("content-desc"): bounds(node)[3] - bounds(node)[1] for node in found
+                       if node.get("content-desc") in names and bounds(node)[2] <= right}
+            assert sorted(heights) == sorted(names) and max(heights.values()) - min(heights.values()) < 3, f"The rail shows {heights}"
+            # The toolbar would get this tap if it covered the rail.
+            phone.element("Submit Post", tap=True)
+            phone.await_activity("ComposePostActivity")
+            phone.element("Navigate up", tap=True)
+            phone.await_activity("MainActivity")
+        finally:
+            phone.adb("shell", "wm", "density", "reset")
         phone.await_text("Post 1")
-        found = phone.nodes()
-        right = bounds(next(node for node in found if node.get("resource-id", "").endswith("/navigation_rail")))[2]
-        heights = {node.get("content-desc"): bounds(node)[3] - bounds(node)[1] for node in found
-                   if node.get("content-desc") in names and bounds(node)[2] <= right}
-        assert sorted(heights) == sorted(names) and max(heights.values()) - min(heights.values()) < 3, f"The rail shows {heights}"
-        # The toolbar would get this tap if it covered the rail.
-        phone.element("Submit Post", tap=True)
-        phone.await_activity("ComposePostActivity")
-        phone.element("Navigate up", tap=True)
-        phone.await_activity("MainActivity")
-    finally:
-        phone.adb("shell", "wm", "density", "reset")
-    phone.await_text("Post 1")
 
 
 def check_about_page(phone, fixture):
