@@ -128,6 +128,7 @@ which takes a JDK and the build tools of the Android SDK.
 | `release-links.py` | Where links lead, and the browser in the app |
 | `release-moderation.py` | Everything for moderators and administrators, and the log |
 | `release-navigation.py` | Drawer, tabs, round button, bottom bar and the rail on wide screens |
+| `release-sign-up.py` | Signing in and signing up: what the forms say about their fields, and the rules of an instance |
 | `release-account-settings.py` | Accounts whose shown name differs from their name, and how many requests a start takes |
 | `release-themes.py` | Choosing, making, sharing and deleting themes |
 | `release-media.py` | Files chosen with the device's own picker; needs a full system image and `--video FILE` |

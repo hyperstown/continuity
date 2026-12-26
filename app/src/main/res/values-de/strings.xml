@@ -893,6 +893,7 @@
     <string name="separate_down_and_up_votes">Trenne Up- und Downvotes</string>
     <string name="unblock_community_success">Community entsperrt!</string>
     <string name="denied_notification_permission">Berechtigung für Benachrichtigungen wurde nicht erteilt</string>
+    <string name="registration_username">Benutzername</string>
     <string name="go_to_settings">Einstellungen</string>
     <string name="user_username">Benutzername oder E-Mail</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Leichtere Wiedergabe im Vollbildmodus</string>

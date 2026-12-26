@@ -840,6 +840,7 @@
     <string name="invalid_link">Link invalido</string>
     <string name="invalid_regex">Padrão de regex inválido</string>
     <string name="no_more_posts">Sem mais publicações</string>
+    <string name="registration_username">Nome de utilizador</string>
     <string name="denied_notification_permission">A autorização de notificação não foi concedida</string>
     <string name="user_username">Nome de utilizador</string>
     <string name="user_password">Palavra-passe</string>

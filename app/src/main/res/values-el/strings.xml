@@ -901,6 +901,7 @@
     <string name="token_expired">Ληγμένο Διακριτικό</string>
     <string name="token_expired_message">"Το διακριτικό σου έληξε. Εφόσον το Continuity δεν διατηρεί τον κωδικό πρόσβασης σου, πρέπει να ξανασυνδεθείς! "</string>
     <string name="settings_hide_community_and_user_instance">Απόκρυψη κοινότητας και οντότητας χρήστη</string>
+    <string name="registration_username">Όνομα χρήστη</string>
     <string name="settings_category_community_and_user_pages_title">Σελίδες Κοινοτήτων και Χρηστών</string>
     <string name="user_username">Όνομα χρήστη ή email</string>
     <string name="view_instance">Προβολή Οντότητας</string>

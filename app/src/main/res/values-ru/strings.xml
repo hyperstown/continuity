@@ -831,6 +831,7 @@
     <string name="invalid_regex">Неверное регулярное выражение</string>
     <string name="no_more_posts">Больше постов нет</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
+    <string name="registration_username">Имя пользователя</string>
     <string name="go_to_settings">Настройки</string>
     <string name="user_username">Имя пользователя или почта</string>
     <string name="user_password">Пароль</string>

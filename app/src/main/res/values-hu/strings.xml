@@ -734,6 +734,7 @@
     <string name="user_login">Bejelentkezés</string>
     <string name="user_password">Jelszó</string>
     <string name="user_username">Felhasználónév vagy email cím</string>
+    <string name="registration_username">Felhasználónév</string>
     <string name="go_to_settings">Beállítások</string>
     <string name="denied_notification_permission">Az értesítési engedélyt nem lett megadva</string>
     <string name="block_community_failed">A közösség tiltása sikertelen</string>

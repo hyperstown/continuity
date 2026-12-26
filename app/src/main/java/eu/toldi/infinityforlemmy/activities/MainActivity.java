@@ -61,6 +61,7 @@ import eu.toldi.infinityforlemmy.navigation.HomeTabSettings;
 import eu.toldi.infinityforlemmy.navigation.HomeViewModel;
 import eu.toldi.infinityforlemmy.navigation.NavigationDrawer;
 import eu.toldi.infinityforlemmy.post.PostFeed;
+import eu.toldi.infinityforlemmy.utils.FieldErrors;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -351,6 +352,7 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     @Override
     public void changeInstance() {
         DialogGoToThingEditTextBinding dialogBinding = DialogGoToThingEditTextBinding.inflate(getLayoutInflater());
+        FieldErrors.hideOnChange(dialogBinding.textInputLayoutGoToThingEditText);
         TextInputEditText address = dialogBinding.textInputEditTextGoToThingEditText;
         address.setText(mRetrofit.getBaseURL());
         AlertDialog dialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
@@ -363,7 +365,7 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
         Runnable confirm = () -> {
             String instance = LemmyUtils.instanceUrl(address.getText().toString());
             if (instance == null) {
-                address.setError(getString(R.string.invalid_instance_address));
+                FieldErrors.show(dialogBinding.textInputLayoutGoToThingEditText, R.string.invalid_instance_address);
                 return;
             }
             dialog.dismiss();

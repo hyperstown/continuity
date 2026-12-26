@@ -31,6 +31,7 @@ import eu.toldi.infinityforlemmy.community.CommunityManagementAPI
 import eu.toldi.infinityforlemmy.community.CommunityModerator
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityCommunityEditorBinding
+import eu.toldi.infinityforlemmy.utils.FieldErrors
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -225,8 +226,8 @@ class CommunityEditorActivity : BaseActivity() {
         if (saved == null) {
             val form = draft(CommunityForm())
             when {
-                !CommunityForm.validName(form.name) -> binding.name.error = getString(R.string.community_editor_name_hint)
-                form.title.isBlank() -> binding.title.error = getString(R.string.community_editor_title_required)
+                !CommunityForm.validName(form.name) -> FieldErrors.show(binding.name, R.string.community_editor_name_hint)
+                form.title.isBlank() -> FieldErrors.show(binding.title, R.string.community_editor_title_required)
                 else -> model.create(form)
             }
             return
@@ -235,7 +236,7 @@ class CommunityEditorActivity : BaseActivity() {
         if (changes.isEmpty()) {
             Toast.makeText(this, R.string.account_settings_no_changes, Toast.LENGTH_SHORT).show()
         } else if (binding.title.text.isBlank()) {
-            binding.title.error = getString(R.string.community_editor_title_required)
+            FieldErrors.show(binding.title, R.string.community_editor_title_required)
         } else {
             model.edit(changes)
         }

@@ -242,6 +242,8 @@ class ForumHandler(Handler):
         fx, uri = self.server, urlsplit(self.path)
         query, account = dict(parse_qsl(uri.query)), self.account()
         if picture := re.fullmatch(r"/pictrs/image/(\d+)x(\d+).*", uri.path):
+    for_guests = ()                                    # the changes that need no account, such as "user/register"
+
             return self.send_png(int(picture[1]), int(picture[2]))
         if uri.path.startswith("/pictrs/image/delete/"):
             token, name = uri.path.split("/")[-2:]
@@ -270,7 +272,8 @@ class ForumHandler(Handler):
         if answer is None:
             self.rfile = io.BytesIO(body)
             return super().do_POST()
-        status, body = answer(data, account) if account else (401, {"error": "not_logged_in"})
+        may_change = account or path.removeprefix("/api/v3/") in self.for_guests
+        status, body = answer(data, account) if may_change else (401, {"error": "not_logged_in"})
         self.send_json(status, body)
 
     do_PUT = do_POST

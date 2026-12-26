@@ -28,6 +28,16 @@ public class LemmyAccountSettingsTest {
             + "\"default_listing_type\":\"Subscribed\",\"totp_2fa_enabled\":true,\"email_verified\":true}}}}";
 
     @Test
+    public void countsTheSignsOfAPassword() {
+        String nine = "123456789";
+        assertFalse(LemmyAccountSettingsKt.isPasswordLengthAllowed(nine));
+        assertTrue(LemmyAccountSettingsKt.isPasswordLengthAllowed(nine + "0"));
+        assertTrue(LemmyAccountSettingsKt.isPasswordLengthAllowed(nine + "\uD83C\uDF75"));
+        assertTrue(LemmyAccountSettingsKt.isPasswordLengthAllowed((nine + "0").repeat(6)));
+        assertFalse(LemmyAccountSettingsKt.isPasswordLengthAllowed((nine + "0").repeat(6) + "1"));
+    }
+
+    @Test
     public void parsesTheSignedInUsersSettings() throws Exception {
         LemmyAccountSettings settings = LemmyAccountSettings.parse(new JSONObject(SITE));
         assertEquals("alice", settings.getName());

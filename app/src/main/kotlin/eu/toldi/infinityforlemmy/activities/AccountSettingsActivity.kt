@@ -32,11 +32,13 @@ import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.account.AccountSettingsAPI
 import eu.toldi.infinityforlemmy.account.LemmyAccountSettings
 import eu.toldi.infinityforlemmy.account.LemmyLanguage
+import eu.toldi.infinityforlemmy.account.isPasswordLengthAllowed
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.asynctasks.SwitchToAnonymousMode
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.ChoiceAdapter
 import eu.toldi.infinityforlemmy.databinding.ActivityAccountSettingsBinding
+import eu.toldi.infinityforlemmy.utils.FieldErrors
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
@@ -292,8 +294,8 @@ class AccountSettingsActivity : BaseActivity() {
             .show()
         dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             when {
-                new.text.length < 10 -> new.error = getString(R.string.account_settings_password_length)
-                new.text.toString() != verify.text.toString() -> verify.error = getString(R.string.account_settings_password_mismatch)
+                !isPasswordLengthAllowed(new.text) -> FieldErrors.show(new, R.string.account_settings_password_length)
+                new.text.toString() != verify.text.toString() -> FieldErrors.show(verify, R.string.account_settings_password_mismatch)
                 else -> {
                     model.changePassword(old.text.toString(), new.text.toString())
                     dialog.dismiss()
@@ -373,7 +375,7 @@ class AccountSettingsActivity : BaseActivity() {
             .show()
         dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             if (password.text.isEmpty()) {
-                password.error = getString(R.string.account_settings_password_required)
+                FieldErrors.show(password, R.string.account_settings_password_required)
             } else {
                 model.deleteAccount(password.text.toString(), content.isChecked)
                 dialog.dismiss()

@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
-import android.text.Editable;
 import android.view.MenuItem;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -44,9 +43,11 @@ import eu.toldi.infinityforlemmy.dto.AccountLoginDTO;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
 import eu.toldi.infinityforlemmy.user.MyUserInfo;
+import eu.toldi.infinityforlemmy.utils.FieldErrors;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
+import okhttp3.HttpUrl;
 import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -117,6 +118,7 @@ public class LoginActivity extends BaseActivity {
             binding.instanceUrlInput.setText(instance_intent);
         }
 
+        FieldErrors.hideOnChange(binding.instanceLayout, binding.usernameLayout, binding.passwordLayout, binding.tokenLayout);
         showInstances(java.util.Collections.emptyList());
         binding.instanceUrlInput.setOnClickListener(view -> showInstanceListIfEmpty());
         binding.instanceUrlInput.setOnFocusChangeListener((view, hasFocus) -> {
@@ -181,7 +183,6 @@ public class LoginActivity extends BaseActivity {
         if (!checkFields()) return;
 
         String instance = instanceOrigin();
-        if (instance == null) return;
         String username = binding.usernameInput.getText().toString().trim();
         String twoFactorCode = binding.user2faTokenInput.getText().toString().trim();
         AccountLoginDTO credentials = new AccountLoginDTO(username, binding.userPasswordInput.getText().toString(),
@@ -222,9 +223,8 @@ public class LoginActivity extends BaseActivity {
         String text = binding.instanceUrlInput.getText().toString();
         String instance = LemmyUtils.instanceUrl(text);
         if (instance == null) {
-            binding.instanceUrlInput.setError(getString(text.trim().isEmpty()
-                    ? R.string.instance_cannot_be_empty : R.string.invalid_instance_address));
-            binding.instanceUrlInput.requestFocus();
+            FieldErrors.show(binding.instanceLayout, text.trim().isEmpty()
+                    ? R.string.instance_cannot_be_empty : R.string.invalid_instance_address);
         }
         return instance;
     }
@@ -307,8 +307,7 @@ public class LoginActivity extends BaseActivity {
                 } else if ("rate_limit_error".equals(error)) {
                     message = getString(R.string.account_settings_rate_limited);
                 } else if ("missing_totp_token".equals(error) || "incorrect_totp_token".equals(error)) {
-                    binding.user2faTokenInput.setError(getString(R.string.login_activity_2fa_prompt));
-                    binding.user2faTokenInput.requestFocus();
+                    FieldErrors.show(binding.tokenLayout, "missing_totp_token".equals(error) ? R.string.login_code_missing : R.string.login_code_wrong);
                     return;
                 }
             } catch (JSONException | IOException ignored) {
@@ -334,7 +333,7 @@ public class LoginActivity extends BaseActivity {
         applyFormTheme(frame);
         new MaterialAlertDialogBuilder(this)
                 .setTitle(verification ? R.string.login_resend_verification : R.string.login_forgot_password)
-                .setMessage(getString(R.string.login_email_prompt, instance))
+                .setMessage(getString(R.string.login_email_prompt, HttpUrl.get(instance).host()))
                 .setView(frame)
                 .setPositiveButton(R.string.action_send, (d, w) -> {
                     String address = email.getText().toString().trim();
@@ -366,24 +365,18 @@ public class LoginActivity extends BaseActivity {
         binding.loginProgress.setVisibility(inProgress ? View.VISIBLE : View.GONE);
     }
 
+    /** Goes from the last field to the first, which then has the focus. */
     private boolean checkFields() {
-        boolean result = true;
-        Editable username = binding.usernameInput.getText();
-        Editable password = binding.userPasswordInput.getText();
-        Editable instance = binding.instanceUrlInput.getText();
-        if(instance == null || instance.toString().trim().isEmpty()) {
-            binding.instanceUrlInput.setError(getString(R.string.instance_cannot_be_empty));
-            result = false;
+        boolean isComplete = true;
+        if (binding.userPasswordInput.getText().length() == 0) {
+            FieldErrors.show(binding.passwordLayout, R.string.password_cannot_be_empty);
+            isComplete = false;
         }
-        if(username == null || username.toString().trim().isEmpty()) {
-            binding.usernameInput.setError(getString(R.string.username_cannot_be_empty));
-            result = false;
+        if (binding.usernameInput.getText().toString().trim().isEmpty()) {
+            FieldErrors.show(binding.usernameLayout, R.string.username_cannot_be_empty);
+            isComplete = false;
         }
-        if(password == null || password.toString().isEmpty()) {
-            binding.userPasswordInput.setError(getString(R.string.password_cannot_be_empty));
-            result = false;
-        }
-        return result;
+        return instanceOrigin() != null && isComplete;
     }
 
     @Override

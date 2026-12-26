@@ -19,9 +19,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.account.isPasswordLengthAllowed
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.databinding.DialogSignupBinding
 import eu.toldi.infinityforlemmy.markdown.RowMarkdown
+import eu.toldi.infinityforlemmy.utils.FieldErrors
 import eu.toldi.infinityforlemmy.utils.Utils
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.json.JSONObject
@@ -54,8 +56,8 @@ class SignupDialog : DialogFragment() {
         model.screen.observe(viewLifecycleOwner) { screen ->
             isCancelable = screen != SignupModel.Screen.SUBMITTING
             val form = screen == SignupModel.Screen.FORM || screen == SignupModel.Screen.SUBMITTING
-            val site = model.site
             rules.show(fields.signupRules, listOfNotNull(model.legal, model.question).joinToString("\n\n"), false)
+            fields.signupEmail.setHint(if (model.requiresEmail) R.string.registration_email else R.string.registration_email_optional)
             fields.signupAnswer.visibility = if (model.requiresAnswer) View.VISIBLE else View.GONE
             fields.signupCaptcha.visibility = if (model.captcha != null) View.VISIBLE else View.GONE
             fields.signupImage.visibility = fields.signupCaptcha.visibility
@@ -90,18 +92,21 @@ class SignupDialog : DialogFragment() {
                     val raw = input.text.toString()
                     val value = if (trim) raw.trim() else raw
                     if (value.isEmpty() && required) {
-                        input.error = getString(R.string.registration_required)
-                        input.requestFocus()
+                        FieldErrors.show(input, R.string.registration_required)
                         return false
                     }
                     if (value.isNotEmpty()) formData[key] = value
                     return true
                 }
                 if (!field(fields.signupUsername, "username", true) ||
-                    !field(fields.signupEmail, "email", site?.optBoolean("require_email_verification") == true) ||
+                    !field(fields.signupEmail, "email", model.requiresEmail) ||
                     !field(fields.signupPassword, "password", true, false)) return@setOnClickListener
+                if (!isPasswordLengthAllowed(fields.signupPassword.text)) {
+                    FieldErrors.show(fields.signupPassword, R.string.account_settings_password_length)
+                    return@setOnClickListener
+                }
                 if (fields.signupConfirm.text.toString() != formData["password"]) {
-                    fields.signupConfirm.error = getString(R.string.registration_mismatch)
+                    FieldErrors.show(fields.signupConfirm, R.string.registration_mismatch)
                     return@setOnClickListener
                 }
                 formData["password_verify"] = fields.signupConfirm.text.toString()
@@ -206,8 +211,7 @@ class SignupDialog : DialogFragment() {
 class SignupModel : ViewModel() {
     enum class Screen { LOADING, FORM, CLOSED, SUBMITTING, ERROR, DONE }
     val screen = MutableLiveData<Screen>()
-    var site: JSONObject? = null
-        private set
+    private var site: JSONObject? = null
     var captcha: JSONObject? = null
         private set
     var username: String? = null
@@ -216,6 +220,7 @@ class SignupModel : ViewModel() {
         private set
     var formError: String? = null
         private set
+    val requiresEmail get() = site?.optBoolean("require_email_verification") != false
     val requiresAnswer get() = site?.optString("registration_mode").equals("RequireApplication", true)
     val question get() = site?.takeUnless { it.isNull("application_question") }?.getString("application_question")
     val legal get() = site?.takeUnless { it.isNull("legal_information") }?.getString("legal_information")

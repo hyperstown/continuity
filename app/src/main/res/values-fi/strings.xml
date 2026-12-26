@@ -39,6 +39,7 @@
     <string name="warning">Varoitus</string>
     <string name="settings_autoplay_nsfw_videos_title">Toista NSFW-videot automaattisesti</string>
     <string name="user_username">Käyttäjätunnus tai sähköposti</string>
+    <string name="registration_username">Käyttäjätunnus</string>
     <string name="user">Käyttäjä</string>
     <string name="settings_tab_3_summary">Välilehti 3</string>
     <string name="login_first">Kirjaudu ensin</string>

@@ -52,6 +52,9 @@ interface AccountSettingsAPI {
     fun resendVerificationEmail(@Body form: Map<String, String>): Call<String>
 }
 
+/** Whether Lemmy takes a new password of this length. */
+fun isPasswordLengthAllowed(password: CharSequence) = Character.codePointCount(password, 0, password.length) in 10..60
+
 data class LemmyLanguage(val id: Int, val code: String, val name: String)
 
 /**

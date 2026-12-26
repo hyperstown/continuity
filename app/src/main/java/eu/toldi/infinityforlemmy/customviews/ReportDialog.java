@@ -13,6 +13,7 @@ import eu.toldi.infinityforlemmy.activities.BaseActivity;
 import eu.toldi.infinityforlemmy.apis.ApiCall;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.databinding.DialogReportBinding;
+import eu.toldi.infinityforlemmy.utils.FieldErrors;
 import retrofit2.Call;
 
 /** Asks why something should be reported and sends the report. */
@@ -48,7 +49,7 @@ public final class ReportDialog {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> {
             String reason = reasonEditText.getText().toString().trim();
             if (reason.isEmpty()) {
-                reasonEditText.setError(activity.getString(R.string.report_reason_missing));
+                FieldErrors.show(reasonEditText, R.string.report_reason_missing);
                 return;
             }
             dialog.dismiss();

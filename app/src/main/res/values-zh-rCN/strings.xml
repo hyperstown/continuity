@@ -920,6 +920,7 @@
     <string name="token_expired_message">"令牌已过期。由于 Continuity 不存储密码，您需要手动重新登录！ "</string>
     <string name="sort_new_comments">新评论</string>
     <string name="sort_most_comments">最多评论</string>
+    <string name="registration_username">用户名</string>
     <string name="user_username">用户名或电子邮箱</string>
     <string name="theme_item_filled_card_view_background_color">填充卡片视图背景色</string>
     <string name="block_user_success">已屏蔽</string>
