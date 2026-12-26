@@ -96,6 +96,7 @@ class ForumFixture(InboxFixture):
         self.read, self.saved, self.hidden, self.votes = {}, {}, {}, {}
         self.saved_comments, self.comment_votes = {}, {}
         self.seen = {}                                 # how many comments a post had when the account last opened it
+        self.large = {}                                # numbers as on a large instance, such as "subscribers", for everything that has them
         self.failures = 0                              # how many of the next requests for lists of posts fail
         self.refused = {}                              # the changes that fail, such as "post/like", and Lemmy's name for the reason
         self.asked = []
@@ -169,26 +170,29 @@ class ForumFixture(InboxFixture):
             time.sleep(0.3)
         return found
 
+    def counts(self, **usual):
+        return {name: self.large.get(name, value) for name, value in usual.items()}
+
     def community_view(self, ident, account):
         return {"community": self.communities[ident], "blocked": ident in self.blocked["community"],
-                "counts": {"subscribers": 1200 + ident, "users_active_month": 12, "posts": 3, "comments": 4},
+                "counts": self.counts(subscribers=1200 + ident, users_active_month=12, posts=3, comments=4),
                 "subscribed": "Subscribed" if account and ident in self.followed[account["id"]] else "NotSubscribed"}
 
     def person_view(self, who):
         return {"person": {"banned": False, "published": PUBLISHED, "local": who["actor_id"].startswith(self.origin), "deleted": False,
                            "bot_account": False, "instance_id": 1, **who},
-                "is_admin": False, "counts": {"person_id": who["id"], "post_count": 2, "comment_count": 61}}
+                "is_admin": False, "counts": self.counts(person_id=who["id"], post_count=2, comment_count=61)}
 
     def post_view(self, post, account=None):
         key = (account and account["id"], post["id"])
         vote = self.votes.get(key, 0)
-        ups, downs, comments = 3 + (vote > 0), 1 + (vote < 0), len(self.comments_on(post["id"]))
+        ups, downs, comments = 3 + (vote > 0), 1 + (vote < 0), self.large.get("comments", len(self.comments_on(post["id"])))
         view = {"post": {name: value for name, value in post.items() if name != "creator"}, "creator": post["creator"],
                 "community": self.communities[post["community_id"]], "creator_is_moderator": False, "creator_is_admin": False,
                 "saved": key in self.saved, "read": key in self.read, "hidden": key in self.hidden, "subscribed": "Subscribed",
                 "creator_blocked": False, "unread_comments": comments - self.seen.get(key, 0),
-                "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs, "comments": comments, "child_count": 0,
-                           "published": post["published"], "newest_comment_time": post["published"]}}
+                "counts": self.counts(upvotes=ups, downvotes=downs, score=ups - downs, comments=comments, child_count=0,
+                                      published=post["published"], newest_comment_time=post["published"])}
         if vote:
             view["my_vote"] = vote
         return view
@@ -227,8 +231,8 @@ class ForumFixture(InboxFixture):
                 "creator_is_admin": comment["creator"] is self.second,
                 "creator_is_moderator": community in self.moderated.get(comment["creator_id"], []),
                 # The replies on all levels, also those that the account does not get to see
-                "counts": {"upvotes": ups, "downvotes": downs, "score": ups - downs,
-                           "child_count": sum(ident in row["path"].split(".")[:-1] for row in self.comments)}}
+                "counts": self.counts(upvotes=ups, downvotes=downs, score=ups - downs,
+                                      child_count=sum(ident in row["path"].split(".")[:-1] for row in self.comments))}
         if comment["deleted"] or comment["removed"]:
             view["comment"]["content"] = ""
         view.pop("my_vote", None)
@@ -238,12 +242,12 @@ class ForumFixture(InboxFixture):
 
 
 class ForumHandler(Handler):
+    for_guests = ()                                    # the changes that need no account, such as "user/register"
+
     def do_GET(self):
         fx, uri = self.server, urlsplit(self.path)
         query, account = dict(parse_qsl(uri.query)), self.account()
         if picture := re.fullmatch(r"/pictrs/image/(\d+)x(\d+).*", uri.path):
-    for_guests = ()                                    # the changes that need no account, such as "user/register"
-
             return self.send_png(int(picture[1]), int(picture[2]))
         if uri.path.startswith("/pictrs/image/delete/"):
             token, name = uri.path.split("/")[-2:]
@@ -308,7 +312,7 @@ class ForumHandler(Handler):
                 "discussion_languages": fx.site_languages,
                 "site_view": {"site": {"id": 1, "name": "Forum fixture", "sidebar": "About this instance"},
                               "local_site": {"enable_nsfw": True, "enable_downvotes": True, "community_creation_admin_only": False},
-                              "counts": {"users": 4, "posts": 2, "comments": 60, "communities": 4, "users_active_month": 2}}}
+                              "counts": fx.counts(users=4, posts=2, comments=60, communities=4, users_active_month=2)}}
         if account:
             instances = [{"instance": {"id": ident, "domain": fx.instances[ident]}} for ident in fx.blocked["instance"]]
             site["my_user"] = {

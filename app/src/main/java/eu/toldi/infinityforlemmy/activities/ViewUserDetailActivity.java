@@ -149,11 +149,8 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         invalidateOptionsMenu();
         showBadges(data);
         if (mSharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_STATISTICS, true)) {
-            binding.statistics.setVisibility(View.VISIBLE);
-            binding.postCountTextView.setText(getString(R.string.post_count_detail, data.getStats().getPostCount()));
-            binding.commentCountTextView.setText(getString(R.string.comment_count_detail, data.getStats().getCommentCount()));
-            binding.cakeDayTextView.setText(getString(R.string.profile_joined, DateFormat.getDateInstance(DateFormat.LONG)
-                    .format(new Date(LemmyUtils.dateStringToMills(data.getPublished())))));
+            String day = DateFormat.getDateInstance(DateFormat.LONG).format(new Date(LemmyUtils.dateStringToMills(data.getPublished())));
+            binding.statistics.show(data.getStats(), getString(R.string.profile_joined, day), mCustomThemeWrapper, typeface);
         }
         binding.descriptionTextView.setVisibility(data.getBio().isEmpty() ? View.GONE : View.VISIBLE);
         bio.show(binding.descriptionTextView, data.getBio(), false);

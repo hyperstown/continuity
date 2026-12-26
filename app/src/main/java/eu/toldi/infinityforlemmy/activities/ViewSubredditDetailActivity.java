@@ -28,7 +28,6 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.apis.LoadFailure;
 import eu.toldi.infinityforlemmy.apis.LoadingViewModel;
 import eu.toldi.infinityforlemmy.blocks.Block;
-import eu.toldi.infinityforlemmy.community.CommunityStatistics;
 import eu.toldi.infinityforlemmy.databinding.ActivityViewSubredditDetailBinding;
 import eu.toldi.infinityforlemmy.filter.PostFilter;
 import eu.toldi.infinityforlemmy.fragments.ListPage;
@@ -151,8 +150,7 @@ public class ViewSubredditDetailActivity extends HeaderFeedActivity {
                 });
 
         if (data.getCommunityStats() != null && mSharedPreferences.getBoolean(SharedPreferencesUtils.SHOW_STATISTICS, true)) {
-            CommunityStatistics.show(data.getCommunityStats(), binding.statistics);
-            binding.statistics.getRoot().setVisibility(View.VISIBLE);
+            binding.statistics.show(data.getCommunityStats(), mCustomThemeWrapper, typeface);
         }
     }
 

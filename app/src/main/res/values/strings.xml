@@ -1351,7 +1351,7 @@
     <string name="community_browser">Explore communities</string>
     <string name="community_browser_listing">Which communities to show</string>
     <string name="community_browser_sort">Sort order</string>
-    <string name="community_browser_counts">%1$d subscribers · %2$d active this month</string>
+    <string name="community_browser_counts">%1$,d subscribers · %2$,d active this month</string>
     <string name="load_communities_failed">Could not load communities.\nTap to retry.</string>
     <string name="settings_proxy_title">Proxy</string>
     <string name="settings_proxy_enabled">Use a proxy</string>

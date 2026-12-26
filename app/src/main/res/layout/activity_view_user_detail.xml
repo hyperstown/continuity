@@ -81,75 +81,11 @@
                         android:textSize="?attr/font_12"
                         android:visibility="gone" />
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
+                    <eu.toldi.infinityforlemmy.customviews.StatisticsView
                         android:id="@+id/statistics"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:visibility="gone">
-
-                        <ImageView
-                            android:id="@+id/post_count_image_view"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginTop="8dp"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:srcCompat="@drawable/ic_post_add_24" />
-
-                        <TextView
-                            android:id="@+id/post_count_text_view"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginTop="10dp"
-                            app:layout_constraintStart_toEndOf="@+id/post_count_image_view"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <androidx.constraintlayout.widget.Guideline
-                            android:id="@+id/guideline"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            app:layout_constraintGuide_percent="0.5" />
-
-                        <ImageView
-                            android:id="@+id/comment_count_image_view"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            app:layout_constraintStart_toStartOf="@+id/guideline"
-                            app:layout_constraintTop_toTopOf="parent"
-                            app:srcCompat="@drawable/ic_comment_black_24" />
-
-                        <TextView
-                            android:id="@+id/comment_count_text_view"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginTop="10dp"
-                            app:layout_constraintStart_toEndOf="@+id/comment_count_image_view"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <ImageView
-                            android:id="@+id/cake_day_image_view"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginTop="24dp"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/post_count_image_view"
-                            app:srcCompat="@drawable/ic_cake_24" />
-
-                        <TextView
-                            android:id="@+id/cake_day_text_view"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:layout_marginTop="30dp"
-                            app:layout_constraintStart_toEndOf="@+id/cake_day_image_view"
-                            app:layout_constraintTop_toBottomOf="@+id/post_count_text_view" />
-                    </androidx.constraintlayout.widget.ConstraintLayout>
+                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/description_text_view"

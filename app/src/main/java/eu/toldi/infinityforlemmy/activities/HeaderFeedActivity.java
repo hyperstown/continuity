@@ -1,7 +1,6 @@
 package eu.toldi.infinityforlemmy.activities;
 
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -98,7 +97,6 @@ abstract class HeaderFeedActivity extends FeedActivity {
             header.<TextView>findViewById(R.id.title_text_view).setTypeface(typeface);
             fullNameView.setTypeface(typeface);
         }
-        applyStatisticsTheme((ViewGroup) header.findViewById(R.id.statistics));
     }
 
     /** @param name of a community or person; without a host it is one of the current instance */

@@ -12,7 +12,6 @@ import androidx.fragment.app.Fragment
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity
 import eu.toldi.infinityforlemmy.adapters.ThingListAdapter
-import eu.toldi.infinityforlemmy.community.CommunityStatistics
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed
 import eu.toldi.infinityforlemmy.databinding.FragmentSidebarBinding
@@ -42,7 +41,6 @@ class SidebarFragment : Fragment(), ListPage {
         }
         views.moderatorsTitle.setTextColor(theme.primaryTextColor)
         views.moderatorsTitle.typeface = activity.contentTypeface
-        activity.applyStatisticsTheme(views.statistics.root)
 
         views.scrollView.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, y, _, oldY ->
             if (y > oldY) activity.contentScrollDown() else activity.contentScrollUp()
@@ -68,7 +66,7 @@ class SidebarFragment : Fragment(), ListPage {
             description.show(shown.sidebarDescription.orEmpty())
             views.descriptionCard.visibility = if (shown.sidebarDescription.isNullOrEmpty()) View.GONE else View.VISIBLE
             shown.communityStats?.let { statistics ->
-                CommunityStatistics.show(statistics, views.statistics)
+                views.statistics.show(statistics, theme, activity.typeface)
                 val isInHeader = settings.getBoolean(SharedPreferencesUtils.SHOW_STATISTICS, true)
                 views.statisticsCard.visibility = if (isInHeader) View.GONE else View.VISIBLE
             }

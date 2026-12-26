@@ -3,12 +3,10 @@ package eu.toldi.infinityforlemmy.activities;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -39,7 +37,6 @@ import eu.toldi.infinityforlemmy.markdown.MarkdownBlocks;
 import eu.toldi.infinityforlemmy.moderation.ModerationList;
 import eu.toldi.infinityforlemmy.site.FetchSiteInfo;
 import eu.toldi.infinityforlemmy.site.SiteInfo;
-import eu.toldi.infinityforlemmy.site.SiteStatistics;
 import eu.toldi.infinityforlemmy.user.BasicUserInfo;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
@@ -124,12 +121,7 @@ public class InstanceInfoActivity extends BaseActivity {
             adminAdapter.show(site.getAdmins());
             binding.moderatorsCardInstanceInfoActivity.setVisibility(View.VISIBLE);
         }
-        SiteStatistics statistics = site.getSiteStatistics();
-        binding.registeredUserCountTextViewInstanceInfoActivity.setText(getString(R.string.user_number_detail, statistics.getUsers()));
-        binding.communityCountInstanceInfoActivity.setText(getString(R.string.community_number_detail, statistics.getCommunities()));
-        binding.postCountTextViewInstanceInfoActivity.setText(getString(R.string.post_count_detail, statistics.getPosts()));
-        binding.commentCountTextViewInstanceInfoActivity.setText(getString(R.string.comment_count_detail, statistics.getComments()));
-        binding.activeUserCountTextViewInstanceInfoActivity.setText(getString(R.string.active_users_number_detail, statistics.getUsers_active()));
+        binding.statistics.show(site.getSiteStatistics(), mCustomThemeWrapper, typeface);
         binding.statisticsCardInstanceInfoActivity.setVisibility(View.VISIBLE);
     }
 
@@ -231,17 +223,8 @@ public class InstanceInfoActivity extends BaseActivity {
                 binding.descriptionCardInstanceInfoActivity, binding.moderatorsCardInstanceInfoActivity}) {
             card.setCardBackgroundColor(mCustomThemeWrapper.getCardViewBackgroundColor());
         }
-        int textColor = mCustomThemeWrapper.getPrimaryTextColor();
-        for (ImageView icon : new ImageView[]{binding.registeredUserCountImageViewInstanceInfoActivity,
-                binding.communitiesIconImageViewInstanceInfoActivity, binding.postCountImageViewInstanceInfoActivity,
-                binding.commentCountImageViewInstanceInfoActivity, binding.activeUserCountImageViewInstanceInfoActivity}) {
-            icon.setColorFilter(textColor, PorterDuff.Mode.SRC_IN);
-        }
-        for (TextView text : new TextView[]{binding.registeredUserCountTextViewInstanceInfoActivity,
-                binding.communityCountInstanceInfoActivity, binding.postCountTextViewInstanceInfoActivity,
-                binding.commentCountTextViewInstanceInfoActivity, binding.activeUserCountTextViewInstanceInfoActivity,
-                binding.moderatorsTextViewInstanceInfoActivity, binding.errorTextViewInstanceInfoActivity}) {
-            text.setTextColor(textColor);
+        for (TextView text : new TextView[]{binding.moderatorsTextViewInstanceInfoActivity, binding.errorTextViewInstanceInfoActivity}) {
+            text.setTextColor(mCustomThemeWrapper.getPrimaryTextColor());
             if (typeface != null) {
                 text.setTypeface(typeface);
             }

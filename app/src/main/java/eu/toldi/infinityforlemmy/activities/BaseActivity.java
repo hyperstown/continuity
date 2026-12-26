@@ -33,7 +33,6 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.CompoundButton;
-import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -522,21 +521,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         tabLayout.setSelectedTabIndicatorColor(customThemeWrapper.getTabLayoutWithCollapsedCollapsingToolbarTabIndicator());
         tabLayout.setTabTextColors(customThemeWrapper.getTabLayoutWithCollapsedCollapsingToolbarTextColor(),
                 customThemeWrapper.getTabLayoutWithCollapsedCollapsingToolbarTextColor());
-    }
-
-    /** @param statistics a block with an icon and a text for each of the numbers */
-    public void applyStatisticsTheme(ViewGroup statistics) {
-        for (int i = 0; i < statistics.getChildCount(); i++) {
-            View view = statistics.getChildAt(i);
-            if (view instanceof ImageView) {
-                ((ImageView) view).setColorFilter(customThemeWrapper.getPrimaryTextColor());
-            } else if (view instanceof TextView) {
-                ((TextView) view).setTextColor(customThemeWrapper.getPrimaryTextColor());
-                if (typeface != null) {
-                    ((TextView) view).setTypeface(typeface);
-                }
-            }
-        }
     }
 
     /** Gives the texts and the fields of a form, such as one in a dialog, the colors and the font of the app. */

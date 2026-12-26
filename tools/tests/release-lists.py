@@ -2,9 +2,10 @@
 """Check the screens around the feed: blocks, their undo and blocking by name, an instance's details and those that it knows, a
 profile, picking a community for a post, the community browser, and the own comments in a list."""
 
+import re
 import time
 
-from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
+from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
 from forum_fixture import ForumFixture
 
 GUEST_PORT = 19152
@@ -33,6 +34,25 @@ def check_instance(phone, fixture):
     phone.start("InstanceInfoActivity", "--es", "instance_info_domain", "nowhere.invalid", "--ei", "instance_info_id", "9")
     phone.await_text("The instance could not be reached")
     print("An instance shows its details, or why it cannot.", flush=True)
+
+
+def check_numbers(phone, fixture):
+    """On a phone of the usual width, the numbers of a large community and a large instance are whole, and beside each other."""
+    fixture.large = {"subscribers": 1234567, "users_active_month": 23456, "posts": 345678, "comments": 10123456, "users": 189012, "communities": 12345}
+    numbers = ["23,456 Active Users", "345,678 Posts", "10,123,456 Comments"]
+    with phone.width(360) as screen:
+        for wanted, *page in (["1,234,567 Subscribers"] + numbers, "ViewSubredditDetailActivity", "--es", "ECFNK", "linux@other.test"), \
+                (["189,012 Users", "12,345 Communities"] + numbers, "InstanceInfoActivity"):
+            phone.restart(*page)
+            phone.await_text(wanted[-1])
+            boxes = [bounds(phone.element(text)) for text in wanted]
+            assert all(0 < left < right <= screen for left, _, right, _ in boxes), f"{page[0]}: a number is cut off: {boxes}"
+            assert not any(a is not b and a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3] for a in boxes for b in boxes), \
+                f"{page[0]}: a number covers another: {boxes}"
+        phone.restart("CommunityBrowserActivity")
+        phone.await_text("1,234,567 subscribers · 23,456 active this month")
+    fixture.large = {}
+    print("The numbers of communities and instances are whole.", flush=True)
 
 
 def pick(phone, words, name):
@@ -161,7 +181,7 @@ def main():
         with serve_fixture(phone, ForumFixture(GUEST_PORT), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_blocks, check_instance, check_other_instances, check_profile, check_picking,
+            run_steps(args, (phone, fixture), check_blocks, check_instance, check_numbers, check_other_instances, check_profile, check_picking,
                       check_browser, check_own_comment, check_blocking_by_name)
 
 

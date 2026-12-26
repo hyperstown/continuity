@@ -72,13 +72,12 @@
                         android:layout_gravity="center_horizontal"
                         app:chipStrokeColor="#00000000"  />
 
-                    <include
+                    <eu.toldi.infinityforlemmy.customviews.StatisticsView
                         android:id="@+id/statistics"
-                        layout="@layout/community_statistics"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:layout_marginBottom="16dp"
+                        android:layout_marginBottom="8dp"
                         android:visibility="gone" />
 
                 </LinearLayout>
