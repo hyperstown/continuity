@@ -31,12 +31,11 @@
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
-        <com.google.android.material.tabs.TabLayout
+        <eu.toldi.infinityforlemmy.customviews.TabRow
             android:id="@+id/tabs"
             style="@style/Tabs"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:tabMode="auto" />
+            android:layout_height="wrap_content" />
 
     </com.google.android.material.appbar.AppBarLayout>
 

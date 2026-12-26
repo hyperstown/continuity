@@ -524,6 +524,16 @@ class Emulator:
         finally:
             self.set_preferences(**dict.fromkeys(values))
 
+    @contextmanager
+    def width(self, dp):
+        """The screen is so many dp wide for a part of a check, which gets its width in pixels. That does not change."""
+        pixels = int(re.findall(r"(\d+)x\d+", self.adb("shell", "wm", "size"))[-1])
+        self.adb("shell", "wm", "density", str(pixels * 160 // dp))
+        try:
+            yield pixels
+        finally:
+            self.adb("shell", "wm", "density", "reset")
+
     def await_activity(self, name, active=True, timeout=30):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:

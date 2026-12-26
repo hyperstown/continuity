@@ -3,9 +3,10 @@
 searches that stay inside a community or a profile, and the latest searches. The names of the results lead to other instances,
 so they have to stay complete."""
 
+import re
 import time
 
-from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
+from android_ui import add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
 from forum_fixture import ForumFixture
 
 GUEST_PORT = 19151
@@ -83,6 +84,26 @@ def check_titles(phone, fixture):
     phone.menu("Search Only in Titles")
     phone.await_text("Cups")
     print("A search can leave out the texts of posts.", flush=True)
+
+
+def check_names_of_tabs(phone, fixture):
+    """On a phone of the usual width, a quarter of it is not enough for the longest of the four names. It still has one line."""
+    names = ("Posts", "Communities", "Users", "Comments")
+    for width in (360, 412, 800):
+        with phone.width(width) as screen:
+            phone.start("SearchActivity", "--activity-clear-top")
+            search(phone, "tea")
+            phone.await_text("Communities")
+            found = {node.get("text"): bounds(node) for node in phone.nodes() if node.get("text") in names}
+        assert sorted(found) == sorted(names), f"With {width} dp, only {sorted(found)} are there"
+        heights = {name: bottom - top for name, (_, top, _, bottom) in found.items()}
+        assert len(set(heights.values())) == 1, f"With {width} dp, the names are not all in one line: {heights}"
+        assert all(0 <= left < right <= screen for left, _, right, _ in found.values()), f"With {width} dp, a name is cut off: {found}"
+        if width == 800:
+            middles = [(found[name][0] + found[name][2]) / 2 for name in names]
+            steps = [after - before for before, after in zip(middles, middles[1:])]
+            assert max(steps) - min(steps) <= 3 and abs(sum(steps) - screen * 3 / 4) <= 3, f"The tabs do not share the width: {middles}"
+    print("The names of the tabs are whole, and they share the width where they can.", flush=True)
 
 
 def check_long_list(phone, fixture):
@@ -200,8 +221,8 @@ def main():
         with serve_fixture(phone, ForumFixture(GUEST_PORT), GUEST_PORT) as fixture:
             phone.sign_in("tester", fixture.origin)
             time.sleep(3)
-            run_steps(args, (phone, fixture), check_suggestions, check_names, check_titles, check_long_list, check_communities,
-                      check_people, check_inside_community, check_inside_profile, check_recent, check_signed_out)
+            run_steps(args, (phone, fixture), check_suggestions, check_names, check_titles, check_names_of_tabs, check_long_list,
+                      check_communities, check_people, check_inside_community, check_inside_profile, check_recent, check_signed_out)
 
 
 if __name__ == "__main__":

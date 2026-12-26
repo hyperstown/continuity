@@ -537,12 +537,12 @@
         <item name="switchStyle">@style/Widget.App.Switch.Dark</item>        
     </style>
 
-    <!-- They share the width. Without tabMaxWidth, those that are wider than Material's limit would shrink to their text. -->
+    <!-- For a TabRow, which gives them their widths. Without tabMaxWidth, those that are wider than Material's limit would shrink. -->
     <style name="Tabs" parent="Widget.Material3.TabLayout">
-        <item name="tabGravity">fill</item>
+        <item name="tabGravity">start</item>
         <item name="tabIndicatorHeight">3dp</item>
         <item name="tabMaxWidth">0dp</item>
-        <item name="tabMode">fixed</item>
+        <item name="tabMode">scrollable</item>
         <item name="tabRippleColor">?attr/colorControlHighlight</item>
         <item name="tabUnboundedRipple">false</item>
     </style>

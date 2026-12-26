@@ -21,7 +21,7 @@
             app:navigationIcon="?attr/homeAsUpIndicator"
             app:popupTheme="@style/AppTheme.PopupOverlay" />
 
-        <com.google.android.material.tabs.TabLayout
+        <eu.toldi.infinityforlemmy.customviews.TabRow
             android:id="@+id/tabs"
             style="@style/Tabs"
             android:layout_width="match_parent"

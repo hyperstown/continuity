@@ -176,7 +176,7 @@
 
         </com.google.android.material.appbar.CollapsingToolbarLayout>
 
-        <com.google.android.material.tabs.TabLayout
+        <eu.toldi.infinityforlemmy.customviews.TabRow
             android:id="@+id/tab_layout"
             style="@style/Tabs"
             android:layout_width="match_parent"

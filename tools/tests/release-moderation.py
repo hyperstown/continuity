@@ -303,6 +303,18 @@ def check_drawer(phone, fixture):
     print("The drawer says how many reports are open.", flush=True)
 
 
+def check_open_tab(phone, fixture):
+    """The names do not all fit on a phone of the usual width. The open one is in sight, also when the others get their numbers."""
+    with phone.width(360) as screen:
+        phone.restart("ModerationActivity", "--es", "list", "LOG")
+        phone.await_text("Comment reports (2)")
+        time.sleep(1)
+        # The tab itself may reach the edge. Its name does so only if a part of it is out of sight.
+        left, _, right, _ = next(bounds(node) for node in phone.nodes() if node.get("text") == "Moderation log")
+    assert 0 < left < right < screen, f"The name of the open tab is from {left} to {right}, of {screen}"
+    print("The open tab is in sight.", flush=True)
+
+
 def check_reports(phone, fixture):
     phone.restart("ModerationActivity")
     phone.await_text("Spam in the title")
@@ -498,8 +510,8 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_drawer, check_reports, check_posts, check_refusal, check_comments, check_log,
-                      check_administration, check_signed_out)
+            run_steps(args, (phone, fixture), check_drawer, check_open_tab, check_reports, check_posts, check_refusal, check_comments,
+                      check_log, check_administration, check_signed_out)
 
 
 if __name__ == "__main__":

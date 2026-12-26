@@ -28,7 +28,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -61,8 +60,8 @@ import eu.toldi.infinityforlemmy.navigation.HomeTabSettings;
 import eu.toldi.infinityforlemmy.navigation.HomeViewModel;
 import eu.toldi.infinityforlemmy.navigation.NavigationDrawer;
 import eu.toldi.infinityforlemmy.post.PostFeed;
-import eu.toldi.infinityforlemmy.utils.FieldErrors;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
+import eu.toldi.infinityforlemmy.utils.FieldErrors;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
 import eu.toldi.infinityforlemmy.utils.Utils;
@@ -174,7 +173,6 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     private void showTabs() {
         List<HomeTab> newTabs = tabSettings.list(this, home.getGroups().getValue(), home.getCommunities().getValue());
         tabs.setVisibility(tabSettings.getShowNames() ? View.VISIBLE : View.GONE);
-        tabs.setTabMode(newTabs.size() > tabSettings.getChosen().size() ? TabLayout.MODE_SCROLLABLE : TabLayout.MODE_FIXED);
         tabsAdapter.show(newTabs);
     }
 
@@ -352,9 +350,9 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     @Override
     public void changeInstance() {
         DialogGoToThingEditTextBinding dialogBinding = DialogGoToThingEditTextBinding.inflate(getLayoutInflater());
-        FieldErrors.hideOnChange(dialogBinding.textInputLayoutGoToThingEditText);
         TextInputEditText address = dialogBinding.textInputEditTextGoToThingEditText;
         address.setText(mRetrofit.getBaseURL());
+        FieldErrors.hideOnChange(dialogBinding.textInputLayoutGoToThingEditText);
         AlertDialog dialog = new MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
                 .setTitle(R.string.anonymous_account_instance)
                 .setView(dialogBinding.getRoot())
