@@ -243,6 +243,9 @@ def main():
     with tested_app(args) as phone:
         # Close unfinished external pickers before a retry on the same disposable AVD.
         phone.adb("shell", "input", "keyevent", "3")
+        # The file picker begins in the folder where it was the last time.
+        for package in phone.adb("shell", "pm", "list", "packages", "documentsui").split():
+            phone.adb("shell", "pm", "clear", package.removeprefix("package:"))
         with tempfile.TemporaryDirectory() as temp_dir:
             image = Path(temp_dir) / IMAGE_NAME
             image.write_bytes(png_sample())
