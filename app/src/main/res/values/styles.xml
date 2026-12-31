@@ -211,6 +211,24 @@
         <item name="colorOnPrimary">@android:color/white</item>
     </style>
 
+    <!-- Fields with a frame. Material gives their text cursor the primary color, which can hardly be seen on a toolbar or in a dark theme. -->
+    <style name="Widget.App.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.TextField</item>
+    </style>
+
+    <style name="ThemeOverlay.App.TextField" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">
+        <item name="colorControlActivated">@color/colorAccent</item>
+    </style>
+
+    <!-- Fields that suggest what to enter -->
+    <style name="Widget.App.TextField.Suggestions" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.TextField.Suggestions</item>
+    </style>
+
+    <style name="ThemeOverlay.App.TextField.Suggestions" parent="ThemeOverlay.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="colorControlActivated">@color/colorAccent</item>
+    </style>
+
     <!-- Without labels it is as high as wide, and the buttons of the rail cannot be lower. -->
     <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">#00000000</item>
@@ -624,7 +642,7 @@
         <item name="android:textSize">?attr/font_16</item>
         <item name="android:fontFamily">?attr/font_family</item>
     </style>
-    <style name="FilterField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+    <style name="FilterField" parent="Widget.App.TextField">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingStart">16dp</item>

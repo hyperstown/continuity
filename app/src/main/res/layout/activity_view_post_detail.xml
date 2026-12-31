@@ -72,7 +72,7 @@
                 android:paddingBottom="8dp"
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
+                style="@style/Widget.App.TextField">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/search_text"
