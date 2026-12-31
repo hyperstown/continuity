@@ -443,8 +443,16 @@ def expect_above(phone, bar, text):
     deadline = time.monotonic() + 20
     while "mInputShown=true" not in phone.adb("shell", "dumpsys", "input_method"):
         assert time.monotonic() < deadline, "No keyboard opens"
-        time.sleep(0.5)
-    distance = (bounds(phone.element(bar))[1] - bounds(phone.element(text))[3]) / phone.density()
+        time.sleep(0.2)
+    while True:
+        # Both at once: before Android 10, a message cannot be made to stay.
+        found = phone.nodes()
+        edges = [bounds(node)[1] for node in found if node.get("resource-id") == f"{phone.app}:id/{bar}"]
+        ends = [bounds(node)[3] for node in found if node.get("text") == text]
+        if edges and ends:
+            break
+        assert time.monotonic() < deadline, f"{text!r} is not on the screen"
+    distance = (edges[0] - ends[0]) / phone.density()
     assert 0 <= distance < 24, f"{text!r} is {distance:.0f} dp above the bar, not right above it"
 
 
