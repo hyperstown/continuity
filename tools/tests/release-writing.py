@@ -63,7 +63,7 @@ def choose(phone, name):
 
 def share(phone, kind, extra, value):
     """Does what another app does to share something: it runs as another user, and lets this app read its file."""
-    phone.adb("shell", "am", "force-stop", phone.app)
+    phone.stop()
     # Android lets the other app read what the data names. A real app does not have to: Android moves its extra there.
     file = ["-d", value, "--grant-read-uri-permission", "--eu"] if extra == "STREAM" else ["--es"]
     phone.adb("shell", "su", "shell", "am", "start", "-a", "android.intent.action.SEND", "-t", kind,
@@ -154,6 +154,7 @@ def check_types(phone, fixture):
     phone.element("fab", tap=True)
     phone.element("Continue draft: A garden", tap=True)
     phone.await_activity("ComposePostActivity")
+    phone.hide_keyboard(2)
     phone.element("https://www.example.org/page", resource_id=f"{phone.app}:id/link")
     phone.menu("Change the type")
     phone.element("Text", tap=True)
@@ -181,6 +182,7 @@ def check_types(phone, fixture):
     phone.restart("MainActivity")
     phone.element("fab", tap=True)
     phone.await_activity("ComposePostActivity")
+    phone.hide_keyboard(2)
     for part in "title", "link", "attach", "text":
         phone.element(part)
     phone.set_preferences(choose_post_type=None)

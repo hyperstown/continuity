@@ -189,16 +189,19 @@ def check_sharing(phone):
     await_list(phone, ["Carbonfox", ""], ["White", "Dark Theme"], ["Indigo", "Light Theme"])
     await_stored(phone, "dark", "colorPrimary", RED)
 
-    choose(phone, "White", "Change Name")
-    phone.element("Edit Theme Name")
-    # Ctrl+A, Ctrl+C
-    phone.adb("shell", "input", "keycombination", "113", "29")
-    phone.adb("shell", "input", "keycombination", "113", "31")
-    phone.element("android:id/button2", tap=True)
-    with phone.patient_messages():
-        take_over(phone)
-        phone.await_text("Parse Theme Failed")
-    print("A theme can be copied and taken over from the clipboard, and other texts there do no harm.", flush=True)
+    print("A theme can be copied and taken over from the clipboard.", flush=True)
+
+    if phone.has_key_combinations:
+        choose(phone, "White", "Change Name")
+        phone.element("Edit Theme Name")
+        # Ctrl+A, Ctrl+C
+        phone.adb("shell", "input", "keycombination", "113", "29")
+        phone.adb("shell", "input", "keycombination", "113", "31")
+        phone.element("android:id/button2", tap=True)
+        with phone.patient_messages():
+            take_over(phone)
+            phone.await_text("Parse Theme Failed")
+        print("Other texts there do no harm.", flush=True)
 
 
 def take_over(phone):
@@ -247,14 +250,18 @@ def check_settings(phone):
     phone.await_text("Tap to change the name of this theme.")
     back(phone)
     phone.await_activity("SettingsActivity")
-    phone.scroll_to("Enable Material You")
-    phone.element("Enable Material You", tap=True)
-    # The themes in use come in above it.
-    phone.await_text("Material You Amoled")
-    phone.scroll_to("Apply Material You")
-    open_themes(phone)
-    await_list(phone, ["Carbonfox", ""], ["Material You", "Light Theme"], ["Material You Amoled", "Amoled Theme"],
-               ["Material You Dark", "Dark Theme"], ["White", ""])
+    if phone.api_level >= 31:
+        phone.scroll_to("Enable Material You")
+        phone.element("Enable Material You", tap=True)
+        # The themes in use come in above it.
+        phone.await_text("Material You Amoled")
+        phone.scroll_to("Apply Material You")
+        open_themes(phone)
+        await_list(phone, ["Carbonfox", ""], ["Material You", "Light Theme"], ["Material You Amoled", "Amoled Theme"],
+                   ["Material You Dark", "Dark Theme"], ["White", ""])
+    else:
+        found = phone.read_list(lambda text: True)
+        assert not [text for text in found if "Material You" in text], f"Colors of the wallpaper are offered, which only Android 12 has: {found}"
     phone.open_setting("Advanced", "Delete All Themes in Database")
     confirm(phone)
     phone.await_text("Are you sure?", gone=True)
@@ -262,7 +269,7 @@ def check_settings(phone):
     await_list(phone, *APP_THEMES)
     for look in ("light", "dark", "amoled"):
         assert not stored(phone, look), f"The {look} theme is still there"
-    print("The settings lead to the themes in use, make them from the wallpaper and delete them.", flush=True)
+    print("The settings lead to the themes in use, make them from the wallpaper if Android can, and delete them.", flush=True)
 
 
 def main():

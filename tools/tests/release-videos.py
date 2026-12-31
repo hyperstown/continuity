@@ -104,8 +104,16 @@ class View:
 
 def views(phone):
     """The top screen's views, from the activity manager: UI dumps wait for the screen to rest, which a video never does."""
-    dump = phone.adb("shell", "dumpsys", "activity", "top")
-    start = dump.rindex("View Hierarchy:")
+    deadline = time.monotonic() + 20
+    while True:
+        dump = phone.adb("shell", "dumpsys", "activity", "top")
+        # A screen that is just starting does not answer in time on slow devices.
+        start = dump.rfind("View Hierarchy:")
+        if start >= 0:
+            break
+        if time.monotonic() > deadline:
+            raise AssertionError(f"The screen does not tell what is on it: {dump[-500:]}")
+        time.sleep(0.5)
     found, parents = [], []
     for line in dump[start:].splitlines()[1:]:
         node = re.match(r"( +)([\w.$]+)\{\w+ (\S)\S* \S+ (-?\d+),(-?\d+)-(-?\d+),(-?\d+)(?: #\w+(?: \S*?id/(\w+))?)?", line)
@@ -139,6 +147,11 @@ def tap(phone, view):
     phone.adb("shell", "input", "tap", *map(str, view.center))
 
 
+def size(phone):
+    """The width and height of the screen in pixels."""
+    return tuple(map(int, re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1]))
+
+
 def show_feed(phone, fixture, first, **preferences):
     fixture.order = [first] + [name for name in VIDEOS if name != first]
     phone.set_preferences(**preferences)
@@ -153,7 +166,9 @@ def check_box(phone, box, name, screen):
 
 
 def open_full_screen(phone):
-    tap(phone, find(phone, "post_video_player"))
+    left, top, right, bottom = find(phone, "post_video_player").bounds
+    # Its middle may be above or below the screen.
+    phone.adb("shell", "input", "tap", str((left + right) // 2), str((max(top, 0) + min(bottom, size(phone)[1])) // 2))
     phone.await_activity("MediaActivity", timeout=10)
     # The bars are there from the start. Until then, the screen has not been drawn.
     find(phone, "media_bars")
@@ -166,7 +181,7 @@ def pause_full_screen(phone):
         if time.monotonic() > deadline:
             raise AssertionError("The bars still cover the video")
         time.sleep(0.5)
-    width, height = map(int, re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1])
+    width, height = size(phone)
     phone.adb("shell", "input", "tap", str(width // 2), str(height // 3))
     tap(phone, find(phone, "exo_pause", timeout=5))
     time.sleep(1)
@@ -208,7 +223,7 @@ def await_video(fixture, name, timeout):
 
 def check_turns(phone, fixture, screen):
     """One after the other: the first that can be seen well enough, the next one after its end, and another one after scrolling."""
-    width = int(re.findall(r"(\d+)x\d+", phone.adb("shell", "wm", "size"))[-1])
+    width = size(phone)[0]
     height = width * 5 // 2
     # Not videos that the app has kept, so that each is asked for as soon as it plays.
     fixture.mark = f"?{time.time()}"
@@ -438,9 +453,9 @@ def check_preloading(phone, fixture, screen):
             time.sleep(3)
             before = len(fixture.asked)
             find(phone, "post_video_frame", accept=lambda view: check_box(phone, view, "landscape", screen))
-            phone.adb("shell", "input", "swipe", *map(str, (100, screen * 3 // 4, 100, screen // 4, 400)))
-            time.sleep(1)
-            phone.adb("shell", "input", "swipe", *map(str, (100, screen * 3 // 4, 100, screen // 4, 400)))
+            # Slowly, so that the feed hardly glides on.
+            for _ in range(2):
+                phone.adb("shell", "input", "swipe", *map(str, (100, screen * 3 // 4, 100, screen // 4, 1500)))
             time.sleep(3)
             later = [path for path in fixture.asked[before:] if ".mp4" in path and "thumbnail=" not in path]
             if later:
@@ -457,7 +472,7 @@ def main():
     with tested_app(args) as phone:
         # The device is disposable: skip the system's one-time questions and notices, which cover the feed.
         phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
-        screen = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][1])
+        screen = size(phone)[1]
         with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
             # How much of the files that come as a whole is sent. The rest follows when this grows.
             fixture.share = 1

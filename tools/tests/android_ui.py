@@ -57,7 +57,7 @@ def tested_app(args, may_crash=False):
     phone = Emulator(args.serial, args.app)
     if phone.adb("shell", "getprop", "ro.kernel.qemu").strip() != "1" or phone.adb("shell", "id", "-u").strip() != "0":
         raise ValueError("Use a disposable emulator with adb root so internal activities can be opened.")
-    phone.adb("shell", "am", "force-stop", phone.app)
+    phone.stop()
     # A check that failed can leave them open.
     phone.show_notifications(False)
     phone.allow_notifications()
@@ -158,6 +158,11 @@ class Emulator:
     def api_level(self):
         return int(self.adb("shell", "getprop", "ro.build.version.sdk"))
 
+    @cached_property
+    def has_key_combinations(self):
+        """Whether Android can press two keys at the same time."""
+        return self.api_level >= 31
+
     def adb(self, *args):
         output = subprocess.check_output(self.command + list(args), timeout=40, text=True)
         if args[:2] in (("shell", "input"), ("shell", "am")):
@@ -170,9 +175,20 @@ class Emulator:
         if "Exception" in result or "Error:" in result:
             raise RuntimeError(result)
 
+    def stop(self):
+        """Ends the app. Android 6 starts it again at once if a page was below the one on the screen, so there it takes more."""
+        for _ in range(5):
+            self.adb("shell", "am", "force-stop", self.app)
+            if self.api_level >= 24:
+                return
+            time.sleep(0.5)
+            if not self.is_running():
+                return
+        raise AssertionError("The app does not end")
+
     def restart(self, activity, *extras):
         """Opens a screen in a new process. The same command alone would only bring a running app to the front."""
-        self.adb("shell", "am", "force-stop", self.app)
+        self.stop()
         # What the system has shown for the app, such as the choice of an app to share with, is still there.
         self.start(activity, "--activity-clear-task", *extras)
         self.await_activity(activity)
@@ -417,7 +433,7 @@ class Emulator:
 
     def open_setting(self, *path):
         """Restarts the app in its settings and follows the given entries."""
-        self.adb("shell", "am", "force-stop", self.app)
+        self.stop()
         self.start("SettingsActivity")
         # Looking for an entry only scrolls down, so the first look must not come before the list is there.
         self.await_text("Settings")
@@ -441,19 +457,37 @@ class Emulator:
     def enter(self, field, text):
         self.element(field, tap=True)
         self.adb("shell", "input", "text", text)
+        self.hide_keyboard()
+
+    def hide_keyboard(self, wait=0):
+        """A small screen has no room for all fields of a form beside the keyboard. It opens a moment after a form."""
+        time.sleep(wait)
         if "mInputShown=true" in self.adb("shell", "dumpsys", "input_method"):
             self.adb("shell", "input", "keyevent", "4")
 
     def copied(self):
         """The text that the app has copied. Only the app in front may read the clipboard, so this puts it into a text field."""
         def clear():
-            self.adb("shell", "input", "keycombination", "113", "29")  # Ctrl and A
-            self.adb("shell", "input", "keyevent", "67")
+            if self.has_key_combinations:
+                self.adb("shell", "input", "keycombination", "113", "29")  # Ctrl and A
+                self.adb("shell", "input", "keyevent", "67")
+            else:
+                self.adb("shell", "input", "keyevent", "123", *["67"] * 250)  # The cursor is in the last line.
         self.start("ComposePostActivity")
+        self.await_activity("ComposePostActivity")
+        self.hide_keyboard(2)
         self.element("text", tap=True)
         time.sleep(1)
         clear()
-        self.adb("shell", "input", "keyevent", "279")
+        if self.api_level >= 24:
+            self.adb("shell", "input", "keyevent", "279")
+        else:
+            # A long touch offers it above the line, in a window that no list of views has.
+            left, top = (part / self.density() for part in bounds(self.element("text"))[:2])
+            place = [str(int(part * self.density())) for part in (left + 60, top + 28, left + 60, top - 16)]
+            self.adb("shell", "input", "swipe", *place[:2], *place[:2], "900")
+            time.sleep(1)
+            self.adb("shell", "input", "tap", *place[2:])
         time.sleep(1)
         text = next(node.get("text", "") for node in self.nodes() if node.get("resource-id", "").endswith("/text"))
         clear()  # Nothing is left to keep as a draft.
@@ -489,7 +523,7 @@ class Emulator:
     def set_preferences(self, file=None, **values):
         """Writes switches (bool), numbers (int) and choices (str) into the app's default preferences or those with the given
         name, or removes them (None). This stops the app."""
-        self.adb("shell", "am", "force-stop", self.app)
+        self.stop()
         folder = f"/data/data/{self.app}/shared_prefs"
         path = f"{folder}/{file or self.app + '_preferences'}.xml"
         text = self.adb("shell", f"if [ -e {path} ]; then cat {path}; else echo missing; fi")
@@ -575,7 +609,7 @@ def remove_reverse(phone, guest):
     # The emulator is thrown away after the run, so a flaky adb daemon here must not fail it.
     try:
         # adb 37 aborts its server when the app connects to a forwarding that has just been removed.
-        phone.adb("shell", "am", "force-stop", phone.app)
+        phone.stop()
         phone.adb("reverse", "--remove", guest)
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
         print(f"Could not remove the {guest} reverse: {error}", flush=True)

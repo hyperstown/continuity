@@ -162,7 +162,7 @@ def main():
             # The suggestions open in a popup window that UI dumps do not include, so keep a screenshot.
             time.sleep(2)
             shot(phone, args.shots, "login-instances")
-            phone.adb("shell", "am", "force-stop", args.app)
+            phone.stop()
             time.sleep(1)
             phone.sign_in("tester", fixture.origin)
             phone.start("MainActivity")

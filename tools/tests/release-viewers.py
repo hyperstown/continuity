@@ -442,6 +442,8 @@ def check_sizes(phone, fixture):
     space = height("A dot") - 40 * unit
     assert 0 <= space < 20 * unit, f"'A dot' has {space} pixels around it"
     await_height("Two dots", space + 80 * unit)
+    # A small screen only has the top of it until then.
+    phone.swipe((0.5, 0.7), (0.5, 0.4))
     emoji = height("An emoji") - space
     assert 40 * unit < emoji < 80 * unit, f"The emoji is {emoji} pixels high"
     open_post(phone, 61, "A tower")

@@ -82,7 +82,7 @@ def main():
             # Stop the app, which leaves only the home screen behind the next two screens. Signing in saves the account in
             # the background, so let it finish first.
             time.sleep(5)
-            phone.adb("shell", "am", "force-stop", phone.app)
+            phone.stop()
             check_screen(phone, fixture, "A PeerTube channel", "/api/v3/community", CHANNEL_PICTURE,
                          ("A PeerTube channel", "news@tube.test"),
                          "ViewSubredditDetailActivity", "--es", "ECFNK", "news@tube.test")

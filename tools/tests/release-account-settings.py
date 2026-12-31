@@ -14,7 +14,7 @@ WARNING = "This post contains sensitive content."
 
 def check_start(phone, fixture):
     """One request brings the profile, the subscriptions and the blocks. The rest of a start is the feed and the inbox."""
-    phone.adb("shell", "am", "force-stop", phone.app)
+    phone.stop()
     fixture.asked.clear()
     phone.start("MainActivity")
     phone.await_text("Tea in the garden")
@@ -75,7 +75,7 @@ def check_subscriptions(phone, fixture):
 
 def check_home_tabs(phone, fixture):
     phone.open_setting("Interface", "Customize Tabs in Main Page", "Show Subscribed Communities")
-    phone.adb("shell", "am", "force-stop", phone.app)
+    phone.stop()
     phone.start("MainActivity")
     phone.await_text("Tea in the garden")
     for _ in range(5):

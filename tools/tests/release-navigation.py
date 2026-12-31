@@ -13,7 +13,7 @@ DRAWER = "Open navigation drawer"
 
 def open_home(phone, restart=False):
     if restart:
-        phone.adb("shell", "am", "force-stop", phone.app)
+        phone.stop()
     phone.start("MainActivity", "--activity-clear-top", "--activity-single-top")
     phone.await_activity("MainActivity")
 
@@ -30,15 +30,22 @@ def check_drawer(phone, fixture):
     phone.await_text("Post 1")
     phone.element(DRAWER, tap=True)
     phone.await_text("Shown Name")
+    names = ("tester@" + fixture.host, "Account", "Profile", "Subscriptions", "Inbox", "Multicommunities", "Saved", "Upvoted", "Downvoted", "Hidden", "Uploads")
     found = phone.texts()
-    for name in ("tester@" + fixture.host, "Account", "Profile", "Subscriptions", "Inbox", "Multicommunities", "Saved", "Upvoted", "Downvoted", "Hidden", "Uploads"):
+    if names[-1] not in found:
+        # A small screen
+        phone.swipe((0.3, 0.75), (0.3, 0.4))
+        found += phone.texts()
+        phone.swipe((0.3, 0.4), (0.3, 0.75))
+    for name in names:
         assert name in found, f"{name} is missing in the drawer: {found}"
     phone.element("Account", tap=True)
     phone.await_text("Profile", gone=True)
     # The rows below move up while the section folds.
-    for name in ("Lemmy", "Instance Info", "Blocks", "Preferences", "Dark Theme", "Enable NSFW", "Settings", "Linux lovers"):
+    for name in ("Lemmy", "Instance Info", "Blocks", "Preferences", "Dark Theme", "Enable NSFW", "Settings"):
         phone.element(name)
     phone.swipe((0.3, 0.75), (0.3, 0.4))
+    phone.element("Linux lovers")
     phone.element("Sample talk")
     phone.swipe((0.3, 0.4), (0.3, 0.75))
     phone.element("Account", tap=True)
@@ -51,6 +58,7 @@ def check_drawer(phone, fixture):
     phone.element(DRAWER, tap=True)
     phone.element("Account", tap=True)
     phone.await_text("Multicommunities", gone=True)
+    phone.scroll_to("Linux lovers")
     phone.element("Linux lovers", tap=True)
     phone.await_activity("ViewSubredditDetailActivity")
     phone.adb("shell", "input", "keyevent", "4")
@@ -191,9 +199,11 @@ def check_bar(phone, fixture):
 
 
 def check_small_rail(phone, names):
-    """A small phone on its side shows all buttons as well: 274 dp, which is what a phone of 320 dp has without the system's bars.
+    """A small phone on its side shows all buttons as well: 320 dp with the system's bars, or 274 dp without.
     With 213 instead, a height of 4 dp is not a whole number of pixels, so of two such views one can be above the other."""
-    for density in ("280", "213"):
+    # The light images have no bars.
+    has_bars = " StatusBar}" in phone.adb("shell", "dumpsys", "window", "windows")
+    for density in ("240" if has_bars else "280", "213"):
         phone.adb("shell", "wm", "density", density)
         try:
             phone.await_text("Post 1")
@@ -216,6 +226,9 @@ def check_about_page(phone, fixture):
         phone.element("post_title")
         phone.element("ABOUT" if "ABOUT" in phone.texts() else "About", tap=True)
         phone.await_text(languages)
+    if "About linux" not in phone.texts():
+        # A small screen
+        phone.swipe((0.5, 0.75), (0.5, 0.4))
     phone.await_text("About linux")
     fixture.asked.clear()
     phone.element("action_sort", tap=True)
