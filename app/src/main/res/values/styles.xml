@@ -98,6 +98,9 @@
         </item>
         <item name="buttonBarNegativeButtonStyle">@style/MaterialAlertDialogNegativeButtonStyle
         </item>
+        <!-- Otherwise it has the color of the toolbar, which is that of the dialog in dark themes. -->
+        <item name="buttonBarNeutralButtonStyle">@style/MaterialAlertDialogNegativeButtonStyle
+        </item>
     </style>
 
     <style name="CopyTextMaterialAlertDialogTheme">

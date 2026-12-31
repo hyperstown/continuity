@@ -505,7 +505,8 @@ public abstract class BaseActivity extends AppCompatActivity {
         if (customThemeWrapper != null) {
             for (int i = 0; i < menu.size(); i++) {
                 MenuItem item = menu.getItem(i);
-                if (((MenuItemImpl) item).requestsActionButton()) {
+                MenuItemImpl button = (MenuItemImpl) item;
+                if (button.requestsActionButton() || button.requiresActionButton()) {
                     MenuItemCompat.setIconTintList(item, ColorStateList
                             .valueOf(customThemeWrapper.getToolbarPrimaryTextAndIconColor()));
                 }
