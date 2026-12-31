@@ -85,8 +85,8 @@
                         android:id="@+id/moderators_text_view_instance_info_activity"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="12dp"
                         android:text="@string/admins"
                         android:textSize="16sp" />
 
@@ -115,8 +115,7 @@
                     android:id="@+id/statistics"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_margin="8dp" />
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView

@@ -32,7 +32,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="8dp">
+                    android:paddingStart="16dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
 
                     <TextView
                         android:id="@+id/languages_title"
@@ -74,8 +77,8 @@
                         android:id="@+id/moderators_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginTop="8dp"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginTop="12dp"
                         android:text="@string/moderators"
                         android:textSize="16sp" />
 
@@ -124,8 +127,7 @@
                     android:id="@+id/statistics"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_margin="8dp" />
 
             </com.google.android.material.card.MaterialCardView>
 
