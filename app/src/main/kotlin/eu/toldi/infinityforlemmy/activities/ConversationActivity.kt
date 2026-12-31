@@ -15,6 +15,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
+import com.google.android.material.snackbar.Snackbar
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.AccountGate
@@ -185,7 +186,7 @@ class ConversationActivity : BaseActivity(), ConversationAdapter.Listener, Messa
         }
     }
 
-    private fun say(text: String) = createMessageAbove(binding.composer, text).show()
+    private fun say(text: String) = applySnackBarTheme(Snackbar.make(binding.upper, text, Snackbar.LENGTH_LONG)).show()
 
     // What the rows and the menu ask for
 

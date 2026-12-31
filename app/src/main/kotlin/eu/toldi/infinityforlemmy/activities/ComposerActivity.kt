@@ -25,6 +25,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase
 import eu.toldi.infinityforlemmy.RetrofitHolder
@@ -196,7 +197,7 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
     }
 
     protected fun say(text: String, @StringRes action: Int = 0, onAction: () -> Unit = {}) {
-        val message = createMessageAbove(page.bars, text)
+        val message = applySnackBarTheme(Snackbar.make(page.upper, text, Snackbar.LENGTH_LONG))
         if (action != 0) {
             message.setAction(action) { onAction() }
         }
