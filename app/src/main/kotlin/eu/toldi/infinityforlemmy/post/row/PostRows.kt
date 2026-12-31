@@ -137,6 +137,9 @@ class PostRows(
         else -> Media.PICTURE
     }
 
+    /** Whether the post's row has a player. */
+    internal fun hasPlayer(post: Post) = getMedia(post, getLayout(post)) == Media.VIDEO
+
     /** Rows of the same type can show each other's posts. */
     internal fun getType(post: Post?): Int {
         val layout = post?.let(::getLayout) ?: settings.layout

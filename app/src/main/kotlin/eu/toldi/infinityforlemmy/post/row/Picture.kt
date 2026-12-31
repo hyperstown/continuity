@@ -43,9 +43,9 @@ internal data class Picture(
             val isGif = post.postType == Post.GIF_TYPE
             val sources: List<Any> = when {
                 small.isEmpty() && whole.isEmpty() ->
-                    // Its file may still have to be looked up, and a small part of it has to be loaded.
-                    listOfNotNull((if (isVideoFirst) first?.address else post.videoUrl?.takeIf { post.postType == Post.VIDEO_TYPE })
-                        ?.takeIf { !savesData }?.let(::VideoFrame))
+                    // Its file may still have to be looked up.
+                    (if (isVideoFirst) first?.address else post.videoUrl?.takeIf { post.postType == Post.VIDEO_TYPE })
+                        ?.let { ofVideo(it, if (isSmall) LemmyImage.PREVIEW else LemmyImage.STILL, savesData) }.orEmpty()
                 isSmall -> listOf(LemmyImage.thumbnail(small.ifEmpty { whole }, LemmyImage.PREVIEW), small, whole)
                 isGif && plays -> listOf(whole, small)
                 isGif -> listOf(small, whole)
@@ -61,21 +61,21 @@ internal data class Picture(
             return Picture(sources, whole.ifEmpty { small }, shape, isGif && plays && !isSmall, isBlurred, post.altText)
         }
 
+        /** What a video begins with. Without its server's help, a part of the video has to be loaded for that. */
+        private fun ofVideo(address: String, size: Int, savesData: Boolean): List<Any> =
+            listOfNotNull(LemmyImage.still(address, size), if (savesData) null else VideoFrame(address))
+
         /** A page of a gallery, or null for a video that would have to be loaded while the app saves data. */
         fun of(page: Media, savesData: Boolean, isBlurred: Boolean, plays: Boolean): Picture? {
             val address = page.address
             val isGif = page.kind == MediaKind.GIF
-            val isVideo = page.kind == MediaKind.VIDEO
-            if (isVideo && savesData) {
-                return null
-            }
             val sources = when {
-                isVideo -> listOf(VideoFrame(address))
+                page.kind == MediaKind.VIDEO -> ofVideo(address, LemmyImage.STILL, savesData)
                 isGif -> listOf(address)
                 savesData || isBlurred -> listOf(LemmyImage.thumbnail(address, LARGE_PREVIEW), address)
                 else -> listOf(LemmyImage.compressed(address), address)
             }
-            return Picture(sources.distinct(), address, 0f, isGif && plays, isBlurred, page.caption)
+            return if (sources.isEmpty()) null else Picture(sources.distinct(), address, 0f, isGif && plays, isBlurred, page.caption)
         }
     }
 }

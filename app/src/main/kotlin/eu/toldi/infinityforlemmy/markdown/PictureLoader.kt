@@ -14,6 +14,7 @@ import com.bumptech.glide.load.resource.bitmap.DownsampleStrategy
 import com.bumptech.glide.request.target.Target
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.network.VideoFrame
+import eu.toldi.infinityforlemmy.utils.LemmyImage
 import io.noties.markwon.image.AsyncDrawable
 import io.noties.markwon.image.glide.GlideImagesPlugin.GlideStore
 import java.security.MessageDigest
@@ -26,7 +27,11 @@ import java.security.MessageDigest
 internal class PictureLoader(private val context: Context, private val glide: RequestManager, private val maxHeight: Int) : GlideStore {
     override fun load(drawable: AsyncDrawable): RequestBuilder<Drawable> {
         val address = drawable.destination
-        val request = if (isVideo(address)) glide.load(VideoFrame(address)).transform(PlaySign(context)) else glide.load(address)
+        val request = if (isVideo(address)) {
+            glide.load(LemmyImage.still(address, LemmyImage.STILL) ?: VideoFrame(address)).transform(PlaySign(context))
+        } else {
+            glide.load(address)
+        }
         return request.override(context.resources.displayMetrics.widthPixels, if (maxHeight > 0) maxHeight else MAX_TEXTURE)
             .downsample(DownsampleStrategy.CENTER_INSIDE)
     }

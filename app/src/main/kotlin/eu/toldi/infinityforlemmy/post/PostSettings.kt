@@ -47,6 +47,8 @@ data class PostSettings(
     val autoplay: Boolean,
     val autoplayNsfw: Boolean,
     val autoplayVisibleArea: Double,
+    /** When to load the beginning of videos that come next. It has the same values as the setting for autoplay. */
+    val preloading: String,
     val muteAutoplay: Boolean,
     val muteNsfw: Boolean,
     val rememberMuting: Boolean,
@@ -140,6 +142,7 @@ data class PostSettings(
                 } else {
                     settings.getInt(SharedPreferencesUtils.START_AUTOPLAY_VISIBLE_AREA_OFFSET_LANDSCAPE, 50) / 100.0
                 },
+                preloading = settings.getString(SharedPreferencesUtils.PRELOAD_VIDEOS, SharedPreferencesUtils.VIDEO_AUTOPLAY_VALUE_ON_WIFI)!!,
                 muteAutoplay = settings.getBoolean(SharedPreferencesUtils.MUTE_AUTOPLAYING_VIDEOS, true),
                 muteNsfw = settings.getBoolean(SharedPreferencesUtils.MUTE_NSFW_VIDEO, false),
                 rememberMuting = settings.getBoolean(SharedPreferencesUtils.REMEMBER_MUTING_OPTION_IN_POST_FEED, false),

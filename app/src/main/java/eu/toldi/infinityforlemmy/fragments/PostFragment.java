@@ -216,10 +216,12 @@ public class PostFragment extends Fragment
         }
 
         listSettings = readListSettings();
-        rows = new PostRows(activity, Glide.with(this), actions, new Autoplay(list, getViewLifecycleOwner(), players), videos,
+        Autoplay autoplay = new Autoplay(list, getViewLifecycleOwner(), players);
+        rows = new PostRows(activity, Glide.with(this), actions, autoplay, videos,
                 feed.kind == PostFeed.Kind.COMMUNITY ? PostRows.Place.COMMUNITY : PostRows.Place.FEED,
                 !(activity instanceof FilteredPostsActivity), listSettings, new RowListener());
         adapter = new PostListAdapter(rows);
+        autoplay.setPosts(adapter);
         adapter.addLoadStateListener(states -> {
             showLoadStates(states);
             return Unit.INSTANCE;

@@ -12,6 +12,7 @@ import com.google.android.exoplayer2.ui.AspectRatioFrameLayout
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.media.VideoMemory
 import eu.toldi.infinityforlemmy.post.Post
+import eu.toldi.infinityforlemmy.utils.LemmyImage
 
 /**
  * The shape of a video in a list, and the picture that covers it until it plays.
@@ -38,11 +39,12 @@ internal class VideoFrame(private val rows: PostRows, view: ViewGroup) {
         fit(shape ?: DEFAULT_SHAPE)
 
         thumbnail.isVisible = true
-        if (preview == null) {
+        val picture = preview?.previewUrl ?: post.videoUrl?.let { LemmyImage.still(it, LemmyImage.STILL) }
+        if (picture == null) {
             rows.glide.clear(thumbnail)
             return
         }
-        rows.glide.load(preview.previewUrl).centerInside().downsample(rows.downsampling).addListener(object : RequestListener<Drawable> {
+        rows.glide.load(picture).centerInside().downsample(rows.downsampling).addListener(object : RequestListener<Drawable> {
             override fun onLoadFailed(e: GlideException?, model: Any?, target: Target<Drawable>?, isFirst: Boolean) = false
 
             override fun onResourceReady(picture: Drawable, model: Any?, target: Target<Drawable>?, source: DataSource?, isFirst: Boolean): Boolean {

@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import eu.toldi.infinityforlemmy.post.Post
 
 /** The posts of a list. */
-class PostListAdapter(private val rows: PostRows) : PagingDataAdapter<Post, PostRow>(COMPARISON) {
+class PostListAdapter(internal val rows: PostRows) : PagingDataAdapter<Post, PostRow>(COMPARISON) {
     private var list: RecyclerView? = null
 
     override fun getItemViewType(position: Int) = rows.getType(peek(position))
@@ -43,6 +43,10 @@ class PostListAdapter(private val rows: PostRows) : PagingDataAdapter<Post, Post
 
     /** Where the post is in the list, or [RecyclerView.NO_POSITION]. */
     fun find(postId: Int) = snapshot().indexOfFirst { it?.id == postId }
+
+    /** Those with a player between two positions, as far as the list has loaded them. */
+    internal fun findPlayers(first: Int, last: Int): List<Post> =
+        (maxOf(first, 0)..minOf(last, itemCount - 1)).mapNotNull(::peek).filter(rows::hasPlayer)
 
     /** Shows the new state of a post if the list has it. */
     fun show(post: Post) {

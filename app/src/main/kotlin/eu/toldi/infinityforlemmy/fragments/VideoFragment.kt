@@ -6,9 +6,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
+import com.bumptech.glide.Glide
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.databinding.PageVideoBinding
 import eu.toldi.infinityforlemmy.media.VideoModel
+import eu.toldi.infinityforlemmy.utils.LemmyImage
 
 /** A video in the viewer. Its controls are the viewer's. */
 class VideoFragment : MediaPageFragment() {
@@ -39,8 +41,13 @@ class VideoFragment : MediaPageFragment() {
         model.media.observe(viewLifecycleOwner) { list ->
             val media = list?.getOrNull(index) ?: return@observe
             view.contentDescription = media.caption.ifEmpty { null }
-            video.open(media.address, model.isNsfw, model.takePosition(index))
+            val position = model.takePosition(index)
+            video.open(media.address, model.isNsfw, position)
+            if (position == 0L && video.isShown.value != true) {
+                LemmyImage.still(media.address, LemmyImage.STILL)?.let { Glide.with(this).load(it).into(views.videoStill) }
+            }
         }
+        video.isShown.observe(viewLifecycleOwner) { views.videoStill.isVisible = !it }
         model.page.observe(viewLifecycleOwner) { startOrStop() }
         model.failure.observe(viewLifecycleOwner) { showState() }
         video.isLoading.observe(viewLifecycleOwner) { showState() }

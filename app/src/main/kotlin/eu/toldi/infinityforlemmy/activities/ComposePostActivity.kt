@@ -351,7 +351,8 @@ class ComposePostActivity : ComposerActivity() {
         if (fields.picture.isVisible && address != shownMedia) {
             shownMedia = address
             val size = (200 * resources.displayMetrics.density).toInt()
-            Glide.with(this).load(if (isPicture) LemmyImage.thumbnail(address, size) else VideoFrame(address))
+            val picture = if (isPicture) LemmyImage.thumbnail(address, size) else LemmyImage.still(address, size) ?: VideoFrame(address)
+            Glide.with(this).load(picture)
                 .fitCenter().override(resources.displayMetrics.widthPixels, size).into(fields.picture)
         }
     }

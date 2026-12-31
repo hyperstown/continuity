@@ -1,6 +1,7 @@
 package eu.toldi.infinityforlemmy.utils;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
@@ -18,6 +19,13 @@ public class LemmyImageTest {
         String proxied = "https://example.org/api/v3/image_proxy?url=https%3A%2F%2Fother.test%2Fa.png%3Fb%3D1%26c%3D2";
         assertEquals(proxied + "&format=webp", LemmyImage.compressed(proxied));
         assertEquals(proxied + "&format=webp&thumbnail=256", LemmyImage.thumbnail(proxied, LemmyImage.PREVIEW));
+    }
+
+    @Test
+    public void anInstanceHasPicturesOfItsVideos() {
+        assertEquals("https://example.org/pictrs/image/a.mp4?format=webp&thumbnail=640",
+                LemmyImage.still("https://example.org/pictrs/image/a.mp4", LemmyImage.STILL));
+        assertNull(LemmyImage.still("https://video.test/a.mp4", LemmyImage.STILL));
     }
 
     @Test

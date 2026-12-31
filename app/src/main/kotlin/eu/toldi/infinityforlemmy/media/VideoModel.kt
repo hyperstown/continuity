@@ -40,6 +40,8 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
     val isPlaying = MutableLiveData(false)
     val isLoading = MutableLiveData(true)
     val hasFailed = MutableLiveData(false)
+    /** Whether there has been a picture of it yet. */
+    val isShown = MutableLiveData(false)
     /** Null for a video without sound. */
     val isMuted = MutableLiveData<Boolean?>()
 
@@ -57,7 +59,7 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
 
     init {
         (application as Infinity).appComponent.inject(this)
-        player = players.create()
+        player = players.create(isInList = false)
         player.addListener(this)
         player.playWhenReady = place?.getBoolean(IS_PAUSED) != true
         speed = place?.getInt(SPEED) ?: settings.getString(SharedPreferencesUtils.DEFAULT_PLAYBACK_SPEED, "100")!!.toInt()
@@ -128,6 +130,10 @@ class VideoModel(application: Application, state: SavedStateHandle) : AndroidVie
         if (size.height > 0) {
             shape.value = size.width * size.pixelWidthHeightRatio / size.height
         }
+    }
+
+    override fun onRenderedFirstFrame() {
+        isShown.value = true
     }
 
     override fun onIsPlayingChanged(isPlaying: Boolean) {

@@ -7,8 +7,6 @@ import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
 
 import com.google.android.exoplayer2.database.StandaloneDatabaseProvider;
-import com.google.android.exoplayer2.ext.okhttp.OkHttpDataSource;
-import com.google.android.exoplayer2.upstream.cache.CacheDataSource;
 import com.google.android.exoplayer2.upstream.cache.LeastRecentlyUsedCacheEvictor;
 import com.google.android.exoplayer2.upstream.cache.SimpleCache;
 
@@ -31,6 +29,7 @@ import eu.toldi.infinityforlemmy.customtheme.Themes;
 import eu.toldi.infinityforlemmy.font.OwnFonts;
 import eu.toldi.infinityforlemmy.media.VideoPlayers;
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils;
+import okhttp3.Dispatcher;
 import okhttp3.OkHttpClient;
 
 @Module
@@ -185,14 +184,13 @@ abstract class AppModule {
                 standaloneDatabaseProvider);
     }
 
-    /** What was played once comes from the device, and the rest through the client that follows the proxy setting. */
     @Provides
+    @Singleton
     static VideoPlayers provideVideoPlayers(Application application, @Named("glide") OkHttpClient client, SimpleCache cache,
-                                            @Named("default") SharedPreferences settings) {
-        return new VideoPlayers(application, new CacheDataSource.Factory()
-                .setCache(cache)
-                .setUpstreamDataSourceFactory(new OkHttpDataSource.Factory(client))
-                .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR), settings);
+                                            @Named("app_cache_dir") File appCache, @Named("default") SharedPreferences settings) {
+        // The client follows the proxy setting. With a queue of their own, videos do not have to wait for the pictures from the same server.
+        return new VideoPlayers(application, client.newBuilder().dispatcher(new Dispatcher()).build(), cache,
+                new File(appCache, "videos"), settings);
     }
 
     @Provides
