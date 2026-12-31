@@ -127,17 +127,17 @@
                     android:inputType="textCapSentences|textMultiLine"
                     android:minLines="4" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/nsfw"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/community_editor_nsfw" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/restricted"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/community_editor_restricted" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/local_only"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/community_editor_local_only" />

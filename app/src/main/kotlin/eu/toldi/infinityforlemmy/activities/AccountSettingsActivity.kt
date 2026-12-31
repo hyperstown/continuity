@@ -24,7 +24,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.switchmaterial.SwitchMaterial
+import com.google.android.material.materialswitch.MaterialSwitch
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase
@@ -481,7 +481,7 @@ class AccountSettingsActivity : BaseActivity() {
         listOf(binding.languages, binding.changePassword, binding.twoFactor, binding.uploadedMedia, binding.exportSettings,
             binding.importSettings).forEach { it.setTextColor(primary) }
         binding.deleteAccount.setTextColor(colors.downvoted)
-        listOf<SwitchMaterial>(binding.botAccount, binding.showNsfw, binding.blurNsfw, binding.showBotAccounts,
+        listOf<MaterialSwitch>(binding.botAccount, binding.showNsfw, binding.blurNsfw, binding.showBotAccounts,
             binding.showReadPosts, binding.showScores, binding.showAvatars, binding.emailNotifications)
             .forEach { it.setTextColor(primary) }
         if (typeface != null) Utils.setFontToAllTextViews(binding.root, typeface)

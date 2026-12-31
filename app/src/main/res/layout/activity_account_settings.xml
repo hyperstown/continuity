@@ -138,7 +138,7 @@
                     android:id="@+id/email_status"
                     style="@style/AccountSettingsHint" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/bot_account"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_bot_account" />
@@ -153,32 +153,32 @@
                     style="@style/AccountSettingsHint"
                     android:text="@string/account_settings_content_hint" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/show_nsfw"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_show_nsfw" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/blur_nsfw"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_blur_nsfw" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/show_bot_accounts"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_show_bots" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/show_read_posts"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_show_read_posts" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/show_scores"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_show_scores" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/show_avatars"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_show_avatars" />
@@ -230,7 +230,7 @@
                     style="@style/AccountSettingsHeader"
                     android:text="@string/account_settings_notifications" />
 
-                <com.google.android.material.switchmaterial.SwitchMaterial
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/email_notifications"
                     style="@style/AccountSettingsSwitch"
                     android:text="@string/account_settings_email_notifications" />
