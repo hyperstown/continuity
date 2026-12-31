@@ -141,8 +141,9 @@ def pick_file(phone, name, kind):
     try:
         phone.element("List view", tap=True, timeout=6)
     except AssertionError:
-        # It is a list already, or the switch is not in this menu.
-        phone.adb("shell", "input", "keyevent", "4")
+        # It is a list already, or the switch is not in this menu. Without an open menu, the key would close the picker.
+        if not any(node.get("content-desc") == "More options" for node in phone.nodes()):
+            phone.adb("shell", "input", "keyevent", "4")
     phone.element(name, tap=True)
 
 

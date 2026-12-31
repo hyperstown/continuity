@@ -362,8 +362,11 @@ class Emulator:
 
     def swipe(self, start, end, millis=400):
         """Swipes between two points, given in parts of the screen's width and height as it is turned now."""
-        width, height = map(int, re.search(r"\bcur=(\d+)x(\d+)", self.adb("shell", "dumpsys", "window", "displays")).groups())
-        self.adb("shell", "input", "swipe", *(str(int(part * size)) for part, size in zip(start + end, (width, height) * 2)), str(millis))
+        self.adb("shell", "input", "swipe", *(str(int(part * size)) for part, size in zip(start + end, self.size() * 2)), str(millis))
+
+    def size(self):
+        """Width and height of the screen as it is turned now."""
+        return tuple(map(int, re.search(r"\bcur=(\d+)x(\d+)", self.adb("shell", "dumpsys", "window", "displays")).groups()))
 
     def read_list(self, is_wanted, screens=40):
         """Scrolls down a list to its end. Returns the texts that are wanted, each of them once, from top to bottom."""
@@ -392,15 +395,24 @@ class Emulator:
     def landscape(self):
         """Turns the screen for a while."""
         self.adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
-        self.adb("shell", "settings", "put", "system", "user_rotation", "1")
-        time.sleep(3)
+        self.turn("1")
         try:
             yield
         finally:
             # Android 17 takes a turn while a page is closing as part of closing it, and can then lose all windows.
             time.sleep(2)
-            self.adb("shell", "settings", "put", "system", "user_rotation", "0")
-            time.sleep(3)
+            self.turn("0")
+
+    def turn(self, rotation):
+        """Turns the screen. Pages are made anew when that happens, which can take a while on a busy device."""
+        if self.adb("shell", "settings", "get", "system", "user_rotation").strip() == rotation:
+            return  # A check that failed can have left it like this.
+        before, deadline = self.size(), time.monotonic() + 15
+        self.adb("shell", "settings", "put", "system", "user_rotation", rotation)
+        while self.size() == before:
+            assert time.monotonic() < deadline, "The screen does not turn"
+            time.sleep(0.3)
+        time.sleep(2)
 
     @contextmanager
     def patient_messages(self):
