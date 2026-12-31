@@ -119,13 +119,19 @@ def check_tabs(phone, fixture):
     print("The tabs of the main page can be chosen.", flush=True)
 
 
-def check_round_button(phone, fixture):
-    open_home(phone, restart=True)
-    phone.await_text("Post 1")
+def open_form(phone):
+    """The button for a new post asks for its type first."""
     phone.element("Submit Post", tap=True)
+    phone.element("Text", tap=True)
     phone.await_activity("ComposePostActivity")
     phone.element("Navigate up", tap=True)
     phone.await_activity("MainActivity")
+
+
+def check_round_button(phone, fixture):
+    open_home(phone, restart=True)
+    phone.await_text("Post 1")
+    open_form(phone)
     left, top, right, bottom = bounds(next(node for node in phone.nodes() if node.get("content-desc") == "Submit Post"))
     phone.adb("shell", "input", "swipe", *(str((left + right) // 2), str((top + bottom) // 2)) * 2, "900")
     phone.await_text("Go to User")
@@ -197,10 +203,7 @@ def check_small_rail(phone, names):
                        if node.get("content-desc") in names and bounds(node)[2] <= right}
             assert sorted(heights) == sorted(names) and max(heights.values()) - min(heights.values()) < 3, f"The rail shows {heights}"
             # The toolbar would get this tap if it covered the rail.
-            phone.element("Submit Post", tap=True)
-            phone.await_activity("ComposePostActivity")
-            phone.element("Navigate up", tap=True)
-            phone.await_activity("MainActivity")
+            open_form(phone)
         finally:
             phone.adb("shell", "wm", "density", "reset")
         phone.await_text("Post 1")

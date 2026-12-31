@@ -4,11 +4,12 @@ import androidx.annotation.StringRes
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.post.Post
 import eu.toldi.infinityforlemmy.utils.MagnetLink
+import eu.toldi.infinityforlemmy.utils.MediaKind
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.json.JSONObject
 
 /** A post as its author enters it, a new one or one to be changed. */
-data class PostForm(
+data class PostForm @JvmOverloads constructor(
     /** The post to change; 0 for a new one. */
     val postId: Int = 0,
     /** The full name of its community, or "" as long as none is chosen. */
@@ -23,6 +24,8 @@ data class PostForm(
     val isNsfw: Boolean = false,
     /** The instance's number for the language that the author chose. With null, the instance chooses for a new post, and a change keeps the language. */
     val languageId: Int? = null,
+    /** What its author said it is about. With null, they see all of the fields. */
+    val type: PostType? = null,
 ) {
     val isNew get() = postId == 0
 
@@ -43,16 +46,32 @@ data class PostForm(
             }
         }
 
+    /** What it is about if its author did not say so. */
+    fun guessType() = when {
+        link.isBlank() -> PostType.TEXT
+        isMedia(link) -> PostType.MEDIA
+        else -> PostType.LINK
+    }
+
+    /** A few words by which its author recognizes it. */
+    val summary: String
+        get() = listOf(title, text, link).map(String::trim).firstOrNull(String::isNotEmpty).orEmpty().lineSequence().first().let {
+            if (it.length > MAX_SUMMARY) it.take(MAX_SUMMARY).trimEnd() + "…" else it
+        }
+
     /** What the instance would not take, or null. */
     @StringRes
     fun findProblem(): Int? {
         val length = lengthOf(title)
+        val address = address
         return when {
             community.isEmpty() -> R.string.select_a_community
             length == 0 -> R.string.title_required
             length < MIN_TITLE -> R.string.post_title_too_short
             length > MAX_TITLE -> R.string.post_title_too_long
             address == null -> R.string.post_link_invalid
+            address.isEmpty() && type == PostType.LINK -> R.string.post_link_missing
+            address.isEmpty() && type == PostType.MEDIA -> R.string.post_media_missing
             altText.codePointCount(0, altText.length) > MAX_ALT_TEXT -> R.string.post_description_too_long
             text.codePointCount(0, text.length) > MAX_TEXT -> R.string.post_text_too_long
             else -> null
@@ -85,13 +104,14 @@ data class PostForm(
     fun toJson(): JSONObject = JSONObject()
         .put("post", postId).put("community", community).put("title", title).put("link", link)
         .put("alt_text", altText).put("thumbnail", thumbnail).put("text", text).put("nsfw", isNsfw)
-        .putOpt("language", languageId)
+        .putOpt("language", languageId).putOpt("type", type?.name)
 
     companion object {
         const val MIN_TITLE = 3
         const val MAX_TITLE = 200
         private const val MAX_ALT_TEXT = 1500
         private const val MAX_TEXT = 50_000
+        private const val MAX_SUMMARY = 60
 
         /** The beginning of a post that repeats another one: the address of that and what it said. All clients write it like this. */
         private val CROSSPOST = Regex("\\Across-posted from: \\S+\\s*(?:>.*\\n?)*")
@@ -103,11 +123,15 @@ data class PostForm(
         /** How many characters the instance will count in this title. */
         fun lengthOf(title: String) = oneLine(title).let { it.codePointCount(0, it.length) }
 
+        /** Whether it is a picture or a video. What instances keep for their users is, whatever it is called. */
+        @JvmStatic
+        fun isMedia(address: String) = MediaKind.of(null, address.trim()) != MediaKind.NONE || "/pictrs/image/" in address
+
         @JvmStatic
         fun fromJson(json: JSONObject) = PostForm(json.optInt("post"), json.optString("community"),
             json.optString("title"), json.optString("link"), json.optString("alt_text"),
             json.optString("thumbnail"), json.optString("text"), json.optBoolean("nsfw"),
-            if (json.has("language")) json.getInt("language") else null)
+            if (json.has("language")) json.getInt("language") else null, PostType.values().find { it.name == json.optString("type") })
 
         @JvmStatic
         fun edit(post: Post) = PostForm(postId = post.id, community = post.subredditNamePrefixed, title = post.title, link = post.link,

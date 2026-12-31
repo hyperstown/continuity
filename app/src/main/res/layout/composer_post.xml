@@ -125,6 +125,7 @@
         android:layout_height="wrap_content" />
 
     <LinearLayout
+        android:id="@+id/link_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -143,6 +144,16 @@
             android:inputType="textUri"
             android:padding="16dp"
             android:textSize="?attr/font_default" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/choose_media"
+            style="@style/Widget.Material3.Button.TextButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="@string/post_attach_media"
+            android:visibility="gone"
+            app:icon="@drawable/ic_outline_add_a_photo_24dp" />
 
         <ImageButton
             android:id="@+id/remove_link"

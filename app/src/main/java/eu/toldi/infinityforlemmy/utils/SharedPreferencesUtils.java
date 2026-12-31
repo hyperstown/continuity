@@ -37,6 +37,7 @@ public class SharedPreferencesUtils {
     public static final String OPEN_BY_DEFAULT = "open_by_default";
     public static final String SEARCH_ONLY_IN_TITLES = "search_only_in_titles";
     public static final String LEAVE_OUT_SUBSCRIBED = "leave_out_subscribed";
+    public static final String CHOOSE_POST_TYPE = "choose_post_type";
     public static final String MARK_NEW_ACCOUNTS = "mark_new_accounts";
     public static final String MARK_FOLLOWED_COMMUNITIES = "mark_followed_communities";
     public static final String DISPLAY_USER_TAGS = "display_user_tags";

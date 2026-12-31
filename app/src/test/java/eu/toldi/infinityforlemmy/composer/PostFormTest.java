@@ -161,4 +161,43 @@ public class PostFormTest {
         assertTrue(form(0, " ", "", "\n").isEmpty());
         assertFalse(form(0, "a", "", "").isEmpty());
     }
+
+    private static PostForm typed(PostType type, String link) {
+        return new PostForm(0, "tea@other.test", "A title", link, "", "", "", false, null, type);
+    }
+
+    @Test
+    public void whatThePostIsAboutHasToBeThere() {
+        assertNull(typed(PostType.TEXT, "").findProblem());
+        assertNull(typed(null, "").findProblem());
+        assertEquals(R.string.post_link_missing, (int) typed(PostType.LINK, " ").findProblem());
+        assertEquals(R.string.post_media_missing, (int) typed(PostType.MEDIA, "").findProblem());
+        assertNull(typed(PostType.LINK, "example.org/page").findProblem());
+        assertNull(typed(PostType.MEDIA, "https://home.test/pictrs/image/a.jpeg").findProblem());
+    }
+
+    @Test
+    public void draftsRememberTheirType() throws Exception {
+        for (PostType type : PostType.values()) {
+            assertEquals(type, PostForm.fromJson(typed(type, "").toJson()).getType());
+        }
+        assertNull(PostForm.fromJson(typed(null, "").toJson()).getType());
+        assertNull("From a version that did not have them", PostForm.fromJson(new JSONObject("{\"title\": \"A title\"}")).getType());
+    }
+
+    @Test
+    public void theTypeOfAnOlderDraftIsSeenFromItsLink() {
+        assertEquals(PostType.TEXT, typed(null, " ").guessType());
+        assertEquals(PostType.LINK, typed(null, "https://example.org/page").guessType());
+        assertEquals(PostType.MEDIA, typed(null, "https://example.org/cat.png").guessType());
+        assertEquals("Whatever instances call their files", PostType.MEDIA, typed(null, "https://home.test/pictrs/image/a.jxl").guessType());
+    }
+
+    @Test
+    public void aDraftIsKnownByItsFirstWords() {
+        assertEquals("A title", typed(null, "").getSummary());
+        assertEquals("https://example.org", new PostForm(0, "", " ", "https://example.org", "", "", "", false, null, null).getSummary());
+        PostForm wordy = new PostForm(0, "", "", "", "", "", "First line " + "x".repeat(100) + "\nSecond line", false, null, null);
+        assertEquals("First line " + "x".repeat(49) + "…", wordy.getSummary());
+    }
 }

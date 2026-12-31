@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check writing: posts with everything they can have, links and pictures that other apps share, uploads that are given up or
-too large, crossposts, changes, comments with drafts and quotes, mentions, messages, and writing with another account."""
+"""Check writing: posts with everything they can have, posts whose type is chosen first, links and pictures that other apps share, uploads
+that are given up or too large, crossposts, changes, comments with drafts and quotes, mentions, messages, and writing with another account."""
 
 from pathlib import Path
 import re
@@ -134,6 +134,57 @@ def check_new_post(phone, fixture):
     phone.element(f"tester@{fixture.host}")
     assert "My own words" not in phone.texts(), "A post that was sent is offered as a draft"
     print("A post keeps what was entered until the instance has it.", flush=True)
+
+
+def check_types(phone, fixture):
+    """Before a new post, the app asks what it is about. The form only has what belongs to that, and another type can still be chosen."""
+    phone.set_preferences(bottom_app_bar=False)
+    phone.restart("MainActivity")
+    phone.element("fab", tap=True)
+    phone.element("Link", tap=True)
+    phone.await_activity("ComposePostActivity")
+    pick(phone, "Linux lovers")
+    write(phone, "title", "A garden")
+    send(phone)
+    phone.await_text("Enter a link, or change the type of the post")
+    write(phone, "link", "https://www.example.org/page")
+    phone.element("Suggest Title")
+    leave(phone, "Save draft")
+    phone.await_activity("MainActivity")
+    phone.element("fab", tap=True)
+    phone.element("Continue draft: A garden", tap=True)
+    phone.await_activity("ComposePostActivity")
+    phone.element("https://www.example.org/page", resource_id=f"{phone.app}:id/link")
+    phone.menu("Change the type")
+    phone.element("Text", tap=True)
+    phone.await_text("https://www.example.org/page", gone=True)
+    fixture.asked.clear()
+    send(phone)
+    expect(fixture, "Posting a text instead of a link", "post", {"community_id": 3, "name": "A garden", "nsfw": False})
+    phone.await_activity("ViewPostDetailActivity")
+
+    phone.restart("MainActivity")
+    phone.element("fab", tap=True)
+    phone.element("Image or video")
+    assert not [text for text in phone.texts() if "draft" in text], "A post that was sent is offered as a draft"
+    phone.element("Image or video", tap=True)
+    # It asks for the file at once.
+    phone.element("Take a Picture")
+    phone.adb("shell", "input", "keyevent", "KEYCODE_BACK")
+    write(phone, "title", "A picture")
+    pick(phone, "Linux lovers")
+    send(phone)
+    phone.await_text("Add a picture or video, or change the type of the post")
+    leave(phone, "Discard")
+
+    phone.set_preferences(choose_post_type=False)
+    phone.restart("MainActivity")
+    phone.element("fab", tap=True)
+    phone.await_activity("ComposePostActivity")
+    for part in "title", "link", "attach", "text":
+        phone.element(part)
+    phone.set_preferences(choose_post_type=None)
+    print("The type of a post can be chosen first and changed later, or one form has everything.", flush=True)
 
 
 def check_link(phone, fixture):
@@ -391,8 +442,8 @@ def main():
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_new_post, check_link, check_magnet_link, check_pictures, check_comments, check_language, check_text,
-                      check_message, check_other_account)
+            run_steps(args, (phone, fixture), check_new_post, check_types, check_link, check_magnet_link, check_pictures, check_comments,
+                      check_language, check_text, check_message, check_other_account)
 
 
 if __name__ == "__main__":

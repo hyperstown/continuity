@@ -1486,6 +1486,15 @@
     <string name="composer_community">Community</string>
     <string name="post_text_optional_hint">Text (optional)</string>
     <string name="post_link_optional_hint">Link (optional)</string>
+    <string name="post_type_image_or_video">Image or video</string>
+    <string name="post_change_type">Change the type</string>
+    <string name="post_continue_draft">Continue draft: %1$s</string>
+    <string name="post_link_missing">Enter a link, or change the type of the post</string>
+    <string name="post_media_missing">Add a picture or video, or change the type of the post</string>
+    <string name="post_replace_media">Replace</string>
+    <string name="settings_choose_post_type">Choose the type of a new post first</string>
+    <string name="settings_choose_post_type_on">Text, link, or image or video, each with a form of its own</string>
+    <string name="settings_choose_post_type_off">One form has everything</string>
     <string name="post_picture_description_hint">Describe the picture for people who cannot see it (optional)</string>
     <string name="post_thumbnail_hint">Address of a picture to show with the link</string>
     <string name="post_own_thumbnail">Own Thumbnail</string>

@@ -23,6 +23,13 @@
         app:fragment="eu.toldi.infinityforlemmy.settings.NumberOfColumnsInPostFeedPreferenceFragment" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="true"
+        app:key="choose_post_type"
+        app:title="@string/settings_choose_post_type"
+        app:summaryOff="@string/settings_choose_post_type_off"
+        app:summaryOn="@string/settings_choose_post_type_on" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
         app:defaultValue="false"
         app:key="upvote_on_save"
         app:title="@string/settings_upvote_on_save"

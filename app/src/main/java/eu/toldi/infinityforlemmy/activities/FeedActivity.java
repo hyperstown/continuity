@@ -36,6 +36,7 @@ import eu.toldi.infinityforlemmy.R;
 import eu.toldi.infinityforlemmy.RecyclerViewContentScrollingInterface;
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase;
 import eu.toldi.infinityforlemmy.RetrofitHolder;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.PostTypeBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.RandomBottomSheetFragment;
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper;
 import eu.toldi.infinityforlemmy.customviews.GoToDialog;
@@ -196,6 +197,16 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
     @Nullable
     protected String getCommunityForNewPosts() {
         return null;
+    }
+
+    private void writePost() {
+        String community = getCommunityForNewPosts();
+        if (mSharedPreferences.getBoolean(SharedPreferencesUtils.CHOOSE_POST_TYPE, true)) {
+            PostTypeBottomSheetFragment.show(getSupportFragmentManager(), community,
+                    ComposePostActivity.findDraft(this, mAccountName, mRetrofit.getBaseURL(), community));
+        } else {
+            startActivity(ComposePostActivity.create(this, community));
+        }
     }
 
     @NonNull
@@ -385,7 +396,7 @@ public abstract class FeedActivity extends BaseActivity implements ActivityToolb
                 startActivity(AccountListActivity.intent(this, PostFeed.HIDDEN));
                 break;
             case SUBMIT:
-                startActivity(ComposePostActivity.create(this, getCommunityForNewPosts()));
+                writePost();
                 break;
             case SEARCH:
                 startActivity(getSearchIntent());

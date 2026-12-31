@@ -21,4 +21,11 @@
         android:title="@string/settings_language_title"
         android:visible="false"
         app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_type"
+        android:orderInCategory="4"
+        android:title="@string/post_change_type"
+        android:visible="false"
+        app:showAsAction="never" />
 </menu>
