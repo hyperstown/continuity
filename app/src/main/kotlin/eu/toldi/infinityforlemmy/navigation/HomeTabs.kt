@@ -8,6 +8,7 @@ import eu.toldi.infinityforlemmy.groups.CommunityGroup
 import eu.toldi.infinityforlemmy.navigation.HomeTabKind.*
 import eu.toldi.infinityforlemmy.post.PostFeed
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData
+import eu.toldi.infinityforlemmy.user.NameSettings
 import java.util.UUID
 
 /** What a tab of the main page can show. */
@@ -108,7 +109,7 @@ class HomeTabSettings(private val preferences: SharedPreferences, private val ac
     }
 
     /** All tabs of the page. Groups and communities are null while they are not known yet. */
-    fun list(context: Context, groups: List<CommunityGroup>?, communities: List<SubscribedSubredditData>?): List<HomeTab> {
+    fun list(context: Context, groups: List<CommunityGroup>?, communities: List<SubscribedSubredditData>?, names: NameSettings): List<HomeTab> {
         val tabs = mutableListOf<HomeTab>()
         chosen.take(count).forEachIndexed { position, tab ->
             tab.feed?.let { tabs += HomeTab(position.toString(), tab.getTitle(context, groups), it) }
@@ -120,7 +121,7 @@ class HomeTabSettings(private val preferences: SharedPreferences, private val ac
         }
         fun addCommunities(key: String, communities: List<SubscribedSubredditData>?) {
             if (preferences.getBoolean(key, false)) {
-                communities?.mapTo(tabs) { HomeTab(key, it.name ?: it.qualified_name, PostFeed.community(it.qualified_name)) }
+                communities?.let(names::list)?.mapTo(tabs) { (name, community) -> HomeTab(key, name, PostFeed.community(community.qualified_name)) }
             }
         }
         addGroups(showFavoriteGroupsKey, groups?.filter { it.isFavorite })

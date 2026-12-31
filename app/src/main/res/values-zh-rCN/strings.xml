@@ -855,7 +855,6 @@
     <string name="excludes_strings_hint">排除关键字（例如 关键字1,关键字2）</string>
     <string name="settings_require_authentication_to_show_accounts">需要身份验证才能显示账户</string>
     <string name="share_links_on_your_local_instance">在本地实例上分享链接</string>
-    <string name="settings_hide_community_and_user_instance">隐藏版块与用户实例</string>
     <string name="settings_post_feed_max_resolution_warning_title">增大该值可显示更高分辨率的预览，但应用程序可能会意外崩溃。</string>
     <string name="extra_small">超小</string>
     <string name="unblock_community">取消屏蔽版块</string>
@@ -895,7 +894,6 @@
     <string name="no_more_posts">没有更多帖子了</string>
     <string name="not_a_valid_number">不是有效数字</string>
     <string name="handle_link">处理链接</string>
-    <string name="settings_hide_user_instance">隐藏用户实例</string>
     <string name="admins">管理员</string>
     <string name="moderators">版主</string>
     <string name="action_unblock_user">取消屏蔽用户</string>
@@ -930,7 +928,6 @@
     <string name="theme_item_read_post_filled_card_view_background_color">已读帖子填充卡片视图背景色</string>
     <string name="theme_item_filled_card_view_background_color_detail">应用于：填充卡片视图中帖子的背景、某些可编辑的文本字段</string>
     <string name="user_2fa_token">两步验证令牌（如需要）</string>
-    <string name="settings_show_display_name_instead_of_user_name">展示版块和用户的显示名称</string>
     <string name="original_app">原版 Reddit 应用</string>
     <string name="all_recent_searches_deleted">所有近期搜索记录已删除</string>
     <string name="apply_to">"应用于"</string>

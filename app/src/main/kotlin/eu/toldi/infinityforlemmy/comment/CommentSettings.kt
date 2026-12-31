@@ -2,6 +2,8 @@ package eu.toldi.infinityforlemmy.comment
 
 import android.content.Context
 import android.content.SharedPreferences
+import eu.toldi.infinityforlemmy.user.NamePlace
+import eu.toldi.infinityforlemmy.user.NameSettings
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 
 /**
@@ -10,9 +12,7 @@ import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
  */
 data class CommentSettings(
     val hasAvatars: Boolean,
-    val displayNames: Boolean,
-    val marksNewAccounts: Boolean,
-    val hideInstances: Boolean,
+    val names: NameSettings,
     val elapsedTime: Boolean,
     val timeFormat: String,
     val picturesAsLinks: Boolean,
@@ -45,9 +45,7 @@ data class CommentSettings(
             val hasGaps = settings.getString(SharedPreferencesUtils.COMMENT_DIVIDER_TYPE, "0") == "1"
             return CommentSettings(
                 hasAvatars = settings.getBoolean(SharedPreferencesUtils.SHOW_AUTHOR_AVATAR, false),
-                displayNames = settings.getBoolean(SharedPreferencesUtils.COMMENT_DISPLAY_NAME_INSTEAD_OF_USERNAME, true),
-                marksNewAccounts = settings.getBoolean(SharedPreferencesUtils.MARK_NEW_ACCOUNTS, true),
-                hideInstances = settings.getBoolean(SharedPreferencesUtils.COMMENT_HIDE_USER_INSTANCE, false),
+                names = NameSettings.read(settings, currentAccount.getString(SharedPreferencesUtils.ACCOUNT_QUALIFIED_NAME, null), NamePlace.COMMENT),
                 elapsedTime = settings.getBoolean(SharedPreferencesUtils.SHOW_ELAPSED_TIME_KEY, false),
                 timeFormat = settings.getString(SharedPreferencesUtils.TIME_FORMAT_KEY, SharedPreferencesUtils.TIME_FORMAT_DEFAULT_VALUE)!!,
                 picturesAsLinks = SharedPreferencesUtils.showsPicturesAsLinks(context, settings)

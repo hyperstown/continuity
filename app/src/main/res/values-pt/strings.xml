@@ -868,8 +868,6 @@
     <string name="moderators">Moderadores</string>
     <string name="report_post">Denunciar publicação</string>
     <string name="separate_down_and_up_votes">Votos Positivos e Negativos separados</string>
-    <string name="settings_show_display_name_instead_of_user_name">Mostrar nomes de exibição da comunidade e do utilizador</string>
-    <string name="settings_hide_community_and_user_instance">Ocultar instância da comunidade e do utilizador</string>
     <string name="post_count_detail">%1$,d Publicações</string>
     <string name="send_report">Enviar Denuncia</string>
     <string name="user_number_detail">%1$,d Utilizadores</string>
@@ -878,7 +876,6 @@
     <string name="theme_name_dayfox">Dayfox</string>
     <string name="theme_name_carbonfox">Carbonfox</string>
     <string name="admins">Administradores</string>
-    <string name="settings_hide_user_instance">Ocultar instância do utilizador</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Partilhar ligações na sua instância local em vez de na instância de criação original.</string>
     <string name="share_links_on_your_local_instance">Partilhar ligações na sua instância local</string>
     <string name="post_layout_card_3">Layout de Card 3</string>

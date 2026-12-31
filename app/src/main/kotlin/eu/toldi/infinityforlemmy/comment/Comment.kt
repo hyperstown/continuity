@@ -12,6 +12,7 @@ import org.json.JSONObject
  *
  * @property path the ids of the comments that it is below, from the top, and its own
  * @property community the full name
+ * @property communityTitle the display name
  * @property edited when it was changed last, or 0
  * @property upvotes with the user's own
  * @property downvotes with the user's own
@@ -30,6 +31,7 @@ data class Comment(
     val isPostNsfw: Boolean,
     val communityId: Int,
     val community: String,
+    val communityTitle: String,
     val author: BasicUserInfo,
     val text: String,
     val published: Long,
@@ -45,7 +47,6 @@ data class Comment(
     val isByPostAuthor: Boolean,
     val isByModerator: Boolean,
     val isByAdmin: Boolean,
-    val isByBot: Boolean,
     val isAuthorBannedFromCommunity: Boolean,
     val isAuthorBannedFromInstance: Boolean,
     val language: Int,
@@ -113,6 +114,7 @@ data class Comment(
                 isPostNsfw = post.optBoolean("nsfw"),
                 communityId = community.getInt("id"),
                 community = LemmyUtils.fullName(community.getString("name"), community.getString("actor_id")),
+                communityTitle = JSONUtils.text(community, "title", community.getString("name")),
                 author = BasicUserInfo.read(creator),
                 text = comment.getString("content"),
                 published = LemmyUtils.dateStringToMills(comment.getString("published")),
@@ -128,7 +130,6 @@ data class Comment(
                 isByPostAuthor = creator.getInt("id") == post.getInt("creator_id"),
                 isByModerator = view.optBoolean("creator_is_moderator"),
                 isByAdmin = view.optBoolean("creator_is_admin"),
-                isByBot = creator.optBoolean("bot_account"),
                 isAuthorBannedFromCommunity = view.optBoolean("creator_banned_from_community"),
                 isAuthorBannedFromInstance = creator.optBoolean("banned"),
                 language = comment.optInt("language_id"),

@@ -817,8 +817,6 @@
     <string name="action_open_external_browser">Otevřít v prohlížeči</string>
     <string name="action_more_options">Další možnosti</string>
     <string name="block_user">Zablokovat uživatele</string>
-    <string name="settings_show_display_name_instead_of_user_name">Ukazovat zobrazovaná jména komunit a uživatelů</string>
-    <string name="settings_hide_community_and_user_instance">Skrýt instanci komunity a uživatelů</string>
     <string name="active_users_number_detail">%1$,d aktivních uživatelů</string>
     <string name="post_count_detail">%1$,d příspěvků</string>
     <string name="invalid_response">Neplatná odpověď ze serveru</string>
@@ -869,7 +867,6 @@
     <string name="theme_name_nightfox">Nightfox</string>
     <string name="theme_name_carbonfox">Carbonfox</string>
     <string name="admins">Správci</string>
-    <string name="settings_hide_user_instance">Skrýt uživatelskou instanci</string>
     <string name="share_links_on_your_local_instance">Sdílet odkazy na vaší lokální instanci</string>
     <string name="user_number_detail">%1$,d uživatelů</string>
     <string name="community_number_detail">%1$,d komunit</string>

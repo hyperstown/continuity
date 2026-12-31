@@ -17,7 +17,7 @@ internal class PostHeader(private val row: PostRow, view: View, isCompact: Boole
     private val community: TextView = view.findViewById(R.id.post_community)
     private val author: TextView = view.findViewById(R.id.post_author)
     private val pin: ImageView = view.findViewById(R.id.post_pin)
-    private val names = NameWriter(rows.activity, rows.settings.displayNames, rows.settings.hideInstances, rows.settings.marksNewAccounts)
+    private val names = NameWriter(rows.activity, rows.settings.names)
 
     /** Whether the icon is the author's. In a community, the community's own says nothing. */
     private val showsAuthor = rows.place == PostRows.Place.COMMUNITY
@@ -42,7 +42,7 @@ internal class PostHeader(private val row: PostRow, view: View, isCompact: Boole
         Utils.showIcon(icon, if (showsAuthor) post.authorIconUrl else post.subredditIconUrl)
         names.writeCommunity(community, post.subredditName, post.subredditNamePrefixed, post.isCommunityMarked)
         val roles = listOfNotNull(Role.ADMIN.takeIf { post.isAdmin }, Role.MODERATOR.takeIf { post.isModerator })
-        names.writeAuthor(author, post.authorInfo, roles, post.isAuthorBot, post.isAuthorBanned)
+        names.writeAuthor(author, post.authorInfo, roles, post.isAuthorBanned)
 
         val isPinnedHere = post.isFeaturedInCommunity && rows.place != PostRows.Place.FEED
         pin.visibility = if (post.isFeaturedOnInstance || isPinnedHere) View.VISIBLE else View.GONE

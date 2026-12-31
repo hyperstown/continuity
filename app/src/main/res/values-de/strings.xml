@@ -909,16 +909,13 @@
     <string name="theme_name_dayfox">Dayfox</string>
     <string name="handle_link">Link öffnen</string>
     <string name="report_post">Beitrag melden</string>
-    <string name="settings_hide_community_and_user_instance">Community- und Nutzerinstanz verbergen</string>
     <string name="unblock_user_failed">Aufheben des Blocks fehlgeschlagen</string>
     <string name="send_report">Bericht senden</string>
-    <string name="settings_show_display_name_instead_of_user_name">Community- und Nutzeranzeigenamen zeigen</string>
     <string name="settings_category_community_and_user_pages_title">Community- und Nutzerseiten</string>
     <string name="unblock_user_success">Block aufgehoben</string>
     <string name="settings_show_statistics">Statistiken einblenden</string>
     <string name="moderators">Moderatoren</string>
     <string name="admins">Administratoren</string>
-    <string name="settings_hide_user_instance">Benutzerinstanz verbergen</string>
     <string name="anonymous_account_instance">Instanz für anonyme Benutzung</string>
     <string name="blocks">Blöcke</string>
     <string name="settings_credits_new_icon">Neues App Symbol (Cosmic Lemmy)</string>

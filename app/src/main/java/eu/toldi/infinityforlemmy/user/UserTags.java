@@ -47,7 +47,7 @@ public final class UserTags {
     }
 
     public static CharSequence display(Context context, CharSequence name, String handle) {
-        if (handle == null || !PreferenceManager.getDefaultSharedPreferences(context).getBoolean("display_user_tags", true)) return name;
+        if (handle == null || !PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SharedPreferencesUtils.DISPLAY_USER_TAGS, true)) return name;
         String owner = owner(context);
         String label = label(context, owner, handle);
         if (label.isEmpty()) return name;

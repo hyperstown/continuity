@@ -845,7 +845,6 @@
     <string name="report_post">Denunciar publicação</string>
     <string name="send_report">Enviar denúncia</string>
     <string name="admins">Administradores</string>
-    <string name="settings_hide_user_instance">Ocultar instância do usuário</string>
     <string name="unblock_user_success">Desbloqueado</string>
     <string name="action_unblock_user">Desbloquear usuário</string>
     <string name="share_links_on_your_local_instance">Compartilhe links em sua instância local</string>
@@ -862,8 +861,6 @@
     <string name="settings_comment_divider_type">Tipo de divisor de comentários</string>
     <string name="password_cannot_be_empty">O campo de senha não pode ficar vazio.</string>
     <string name="username_cannot_be_empty">O campo nome de usuário não pode ficar vazio.</string>
-    <string name="settings_show_display_name_instead_of_user_name">Mostrar nomes de usuários e comunidades</string>
-    <string name="settings_hide_community_and_user_instance">Ocultar comunidade e instância de usuário</string>
     <string name="post_count_detail">%1$,d Publicações</string>
     <string name="comment_count_detail">%1$,d Comentários</string>
     <string name="active_users_number_detail">%1$,d Usuários ativos</string>

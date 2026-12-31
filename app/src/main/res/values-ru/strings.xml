@@ -872,13 +872,10 @@
     <string name="send_report">Отправить жалобу</string>
     <string name="settings_category_community_and_user_pages_title">Страницы пользователей и сообществ</string>
     <string name="settings_show_statistics">Показывать статистику</string>
-    <string name="settings_hide_user_instance">Скрыть сервер пользователя</string>
     <string name="share_links_on_your_local_instance_rather_than_the_original_creation_instance">Делиться ссылками на своём сервере вместо изначального.</string>
     <string name="share_links_on_your_local_instance">Делиться ссылками на своём сервере</string>
     <string name="settings_easier_to_watch_in_full_screen_title">Удобнее просматривать в полном экране</string>
     <string name="theme_name_carbonfox">Углеродный лис</string>
-    <string name="settings_hide_community_and_user_instance">Не показывать сообщество и сервер пользователя</string>
-    <string name="settings_show_display_name_instead_of_user_name">Показывать сообщество и отображать имена пользователей</string>
     <string name="active_users_number_detail">%1$,d активных пользователей</string>
     <string name="post_count_detail">%1$,d записей</string>
     <string name="comment_count_detail">%1$,d комментариев</string>

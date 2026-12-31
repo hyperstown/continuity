@@ -4,6 +4,8 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import eu.toldi.infinityforlemmy.R
+import eu.toldi.infinityforlemmy.user.NamePlace
+import eu.toldi.infinityforlemmy.user.NameSettings
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
 import eu.toldi.infinityforlemmy.utils.Utils
 
@@ -28,10 +30,8 @@ data class PostSettings(
     val hideType: Boolean,
     /** Whether to leave out how many of the votes are upvotes. */
     val hideRatio: Boolean,
-    val hideInstances: Boolean,
     val hideText: Boolean,
-    val displayNames: Boolean,
-    val marksNewAccounts: Boolean,
+    val names: NameSettings,
     val fixedHeight: Boolean,
     val maxResolution: Int,
     val compactDividers: Boolean,
@@ -81,8 +81,7 @@ data class PostSettings(
                 hideComments = screenSettings.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_COMMENTS, false),
                 hideType = screenSettings.getBoolean(SharedPreferencesUtils.HIDE_POST_TYPE, false),
                 hideRatio = screenSettings.getBoolean(SharedPreferencesUtils.HIDE_UPVOTE_RATIO, false),
-                hideInstances = screenSettings.getBoolean(SharedPreferencesUtils.HIDE_SUBREDDIT_AND_USER_PREFIX, false),
-                displayNames = screenSettings.getBoolean(SharedPreferencesUtils.POST_DETAIL_DISPLAY_NAME_INSTEAD_OF_USERNAME, true),
+                names = NameSettings.read(settings, account, NamePlace.POST, screenSettings),
                 fixedHeight = false,
             )
         }
@@ -116,10 +115,8 @@ data class PostSettings(
                 hideComments = settings.getBoolean(SharedPreferencesUtils.HIDE_THE_NUMBER_OF_COMMENTS, false),
                 hideType = settings.getBoolean(SharedPreferencesUtils.HIDE_POST_TYPE, false),
                 hideRatio = true,
-                hideInstances = settings.getBoolean(SharedPreferencesUtils.HIDE_SUBREDDIT_AND_USER_PREFIX, false),
                 hideText = settings.getBoolean(SharedPreferencesUtils.HIDE_TEXT_POST_CONTENT, false),
-                displayNames = settings.getBoolean(SharedPreferencesUtils.POST_DISPLAY_NAME_INSTEAD_OF_USERNAME, true),
-                marksNewAccounts = settings.getBoolean(SharedPreferencesUtils.MARK_NEW_ACCOUNTS, true),
+                names = NameSettings.read(settings, account, NamePlace.LIST),
                 fixedHeight = settings.getBoolean(SharedPreferencesUtils.FIXED_HEIGHT_PREVIEW_IN_CARD, false),
                 maxResolution = settings.getString(SharedPreferencesUtils.POST_FEED_MAX_RESOLUTION, null)?.toIntOrNull() ?: 5_000_000,
                 compactDividers = settings.getBoolean(SharedPreferencesUtils.SHOW_DIVIDER_IN_COMPACT_LAYOUT, true),

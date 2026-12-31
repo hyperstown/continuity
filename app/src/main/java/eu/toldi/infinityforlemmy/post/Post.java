@@ -77,7 +77,6 @@ public class Post implements Parcelable, Cloneable {
     boolean removed;
     boolean moderator;
     boolean admin;
-    boolean authorBot;
     boolean authorBannedFromCommunity;
     boolean authorBannedFromInstance;
     /** Whether to show that the user follows the community. */
@@ -135,7 +134,6 @@ public class Post implements Parcelable, Cloneable {
         isRead = in.readByte() != 0;
         moderator = in.readByte() != 0;
         admin = in.readByte() != 0;
-        authorBot = in.readByte() != 0;
         authorBannedFromCommunity = in.readByte() != 0;
         authorBannedFromInstance = in.readByte() != 0;
         communityMarked = in.readByte() != 0;
@@ -376,10 +374,6 @@ public class Post implements Parcelable, Cloneable {
         return editedTimeMillis;
     }
 
-    public boolean isAuthorBot() {
-        return authorBot;
-    }
-
     /** Whether the author is banned from the community or the whole instance. */
     public boolean isAuthorBanned() {
         return authorBannedFromCommunity || authorBannedFromInstance;
@@ -496,7 +490,6 @@ public class Post implements Parcelable, Cloneable {
         removed = newer.removed;
         moderator = newer.moderator;
         admin = newer.admin;
-        authorBot = newer.authorBot;
         authorBannedFromCommunity = newer.authorBannedFromCommunity;
         authorBannedFromInstance = newer.authorBannedFromInstance;
     }
@@ -615,7 +608,6 @@ public class Post implements Parcelable, Cloneable {
         parcel.writeByte((byte) (isRead ? 1 : 0));
         parcel.writeByte((byte) (moderator ? 1 : 0));
         parcel.writeByte((byte) (admin ? 1 : 0));
-        parcel.writeByte((byte) (authorBot ? 1 : 0));
         parcel.writeByte((byte) (authorBannedFromCommunity ? 1 : 0));
         parcel.writeByte((byte) (authorBannedFromInstance ? 1 : 0));
         parcel.writeByte((byte) (communityMarked ? 1 : 0));

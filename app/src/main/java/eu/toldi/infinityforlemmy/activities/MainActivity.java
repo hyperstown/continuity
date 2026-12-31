@@ -60,6 +60,8 @@ import eu.toldi.infinityforlemmy.navigation.HomeTabSettings;
 import eu.toldi.infinityforlemmy.navigation.HomeViewModel;
 import eu.toldi.infinityforlemmy.navigation.NavigationDrawer;
 import eu.toldi.infinityforlemmy.post.PostFeed;
+import eu.toldi.infinityforlemmy.user.NamePlace;
+import eu.toldi.infinityforlemmy.user.NameSettings;
 import eu.toldi.infinityforlemmy.utils.APIUtils;
 import eu.toldi.infinityforlemmy.utils.FieldErrors;
 import eu.toldi.infinityforlemmy.utils.LemmyUtils;
@@ -171,7 +173,8 @@ public class MainActivity extends FeedActivity implements NavigationDrawer.Liste
     }
 
     private void showTabs() {
-        List<HomeTab> newTabs = tabSettings.list(this, home.getGroups().getValue(), home.getCommunities().getValue());
+        List<HomeTab> newTabs = tabSettings.list(this, home.getGroups().getValue(), home.getCommunities().getValue(),
+                NameSettings.read(mSharedPreferences, mAccountName, NamePlace.LIST));
         tabs.setVisibility(tabSettings.getShowNames() ? View.VISIBLE : View.GONE);
         tabsAdapter.show(newTabs);
     }

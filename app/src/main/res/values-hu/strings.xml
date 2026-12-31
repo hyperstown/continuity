@@ -744,7 +744,6 @@
     <string name="settings_show_statistics">Statisztikák mutatása</string>
     <string name="moderators">Moderátorok</string>
     <string name="admins">Adminok</string>
-    <string name="settings_hide_user_instance">Felhasználó példányának elrejtése</string>
     <string name="report_post">Poszt jelentése</string>
     <string name="community_number_detail">%1$,d Közösség</string>
     <string name="settings_number_of_columns_in_post_feed_unfolded_landscape_title">Döntve (kihajtva)</string>

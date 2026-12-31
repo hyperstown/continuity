@@ -817,7 +817,6 @@
     <string name="instance_info">Πληροφορίες Οντότητας</string>
     <string name="blocks">Αποκλεισμοί</string>
     <string name="unblock_user_failed">Αποτυχία άρσης αποκλεισμού χρήστη</string>
-    <string name="settings_show_display_name_instead_of_user_name">Εμφάνιση ονόματος κοινότητας και χρηστών</string>
     <string name="instances">Οντότητες</string>
     <string name="no_blocked_instances">Χωρίς αποκλεισμένες οντότητες</string>
     <string name="moderators">Συντονιστές</string>
@@ -867,7 +866,6 @@
     <string name="send_report">Αποστολή Αναφοράς</string>
     <string name="settings_show_statistics">Εμφάνιση Στατιστικών</string>
     <string name="admins">Διαχειριστές</string>
-    <string name="settings_hide_user_instance">Απόκρυψη οντότητας χρήστη</string>
     <string name="share_links_on_your_local_instance">Κοινοποίησε συνδέσμους στη τοπική σου οντότητα</string>
     <string name="settings_credits_new_icon">Νέο εικονίδιο εφαρμογής (Κοσμικό Lemmy)</string>
     <string name="settings_credits_new_icon_summary">Από τον David Gerla</string>
@@ -898,7 +896,6 @@
     <string name="sort_scaled">Κλιμακωμένο</string>
     <string name="token_expired">Ληγμένο Διακριτικό</string>
     <string name="token_expired_message">"Το διακριτικό σου έληξε. Εφόσον το Continuity δεν διατηρεί τον κωδικό πρόσβασης σου, πρέπει να ξανασυνδεθείς! "</string>
-    <string name="settings_hide_community_and_user_instance">Απόκρυψη κοινότητας και οντότητας χρήστη</string>
     <string name="settings_category_community_and_user_pages_title">Σελίδες Κοινοτήτων και Χρηστών</string>
     <string name="user_username">Όνομα χρήστη ή email</string>
     <string name="registration_username">Όνομα χρήστη</string>

@@ -905,7 +905,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="unblock_community_success">Communauté débloquée !</string>
     <string name="unblock_community_failed">Échec du déblocage de la communauté</string>
     <string name="admins">Administrateurs</string>
-    <string name="settings_hide_user_instance">Masquer l’instance utilisateur</string>
     <string name="block_community_success">Communauté bloquée !</string>
     <string name="blocks">Blocages</string>
     <string name="unblock_user_success">Débloqué</string>
@@ -925,8 +924,6 @@ https://s3.eu-west-1.amazonaws.com/po-pub/i/dFZKKms9HbrDGOlcgW9QTcwF.jpg -->
     <string name="report_post">Signaler la publication</string>
     <string name="settings_hide_fab_in_post_feed">Masquer FAB dans le flux de publications</string>
     <string name="sort_time_6months">6 mois</string>
-    <string name="settings_hide_community_and_user_instance">Masquer la communauté et l’instance utilisateur</string>
-    <string name="settings_show_display_name_instead_of_user_name">Afficher la communauté et le nom d’affichage de l’utilisateur</string>
     <string name="no_more_posts">Aucun autre publication</string>
     <string name="image_index_in_gallery">%1$d/%2$d</string>
     <string name="denied_notification_permission">L’autorisation de notification n’a pas été accordée</string>

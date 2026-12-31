@@ -34,6 +34,8 @@ import eu.toldi.infinityforlemmy.databinding.ActivityMainBinding
 import eu.toldi.infinityforlemmy.databinding.ItemDrawerHeaderBinding
 import eu.toldi.infinityforlemmy.events.ChangeNSFWEvent
 import eu.toldi.infinityforlemmy.subscribedsubreddit.SubscribedSubredditData
+import eu.toldi.infinityforlemmy.user.NamePlace
+import eu.toldi.infinityforlemmy.user.NameSettings
 import eu.toldi.infinityforlemmy.utils.DeviceLock
 import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
@@ -231,10 +233,10 @@ class NavigationDrawer(
 
     private fun list(communities: List<SubscribedSubredditData>, hidingKey: String) =
         if (drawerSettings.getBoolean(hidingKey, false)) emptyList()
-        else communities.map {
+        else NameSettings.read(settings, accountName, NamePlace.LIST).list(communities).map { (name, community) ->
             // The drawer stays open, for someone who goes from one community to the next.
-            DrawerEntry(it.name ?: it.qualified_name, 0, it.iconUrl) {
-                activity.startActivity(ViewSubredditDetailActivity.intent(activity, it.qualified_name))
+            DrawerEntry(name, 0, community.iconUrl) {
+                activity.startActivity(ViewSubredditDetailActivity.intent(activity, community.qualified_name))
             }
         }
 

@@ -15,7 +15,6 @@ import androidx.annotation.StringRes
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.activities.BaseActivity
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
-import eu.toldi.infinityforlemmy.utils.LemmyUtils
 import eu.toldi.infinityforlemmy.utils.Utils
 import java.time.LocalDate
 
@@ -35,58 +34,55 @@ enum class Role(@DrawableRes val icon: Int, @StringRes val title: Int) {
 }
 
 /** Writes the names of people and communities into rows, the way the settings want them. */
-class NameWriter(
-    private val activity: BaseActivity,
-    private val showsDisplayNames: Boolean,
-    private val hidesInstances: Boolean,
-    private val marksNewAccounts: Boolean,
-) {
+class NameWriter(private val activity: BaseActivity, private val settings: NameSettings) {
     private val theme = activity.customThemeWrapper
     private val longest = 170 * activity.resources.displayMetrics.density
 
     /** @param isMarked whether to show that the user follows the community */
     fun writeCommunity(view: TextView, displayName: String, fullName: String, isMarked: Boolean = false) {
         view.setTextColor(theme.subreddit)
-        val name = describe(view, displayName, fullName)
+        val name = describe(view, NameKind.COMMUNITY, displayName, fullName)
         view.text = if (isMarked) TextUtils.concat(name, HEART) else name
         view.contentDescription = if (isMarked) TextUtils.concat(name, ", ", activity.getString(R.string.subscribed)) else null
     }
 
     /** Also writes what sets the person apart. */
-    fun writeAuthor(view: TextView, author: BasicUserInfo, roles: List<Role>, isBot: Boolean, isBanned: Boolean) {
-        val color = roles.firstOrNull()?.colorIn(theme) ?: theme.username
+    fun writeAuthor(view: TextView, author: BasicUserInfo, roles: List<Role>, isBanned: Boolean) {
         val fullName = author.qualifiedName
-        val text = SpannableStringBuilder(UserTags.display(activity, describe(view, author.displayName, fullName), fullName))
-        val age = AccountAge.describe(author.joined, marksNewAccounts, LocalDate.now())
+        val text = SpannableStringBuilder(
+            UserTags.display(activity, describe(view, NameKind.PERSON, author.displayName, fullName), fullName))
+        val age = AccountAge.describe(author.joined, settings.marksNewAccounts, LocalDate.now())
         if (age.isNotEmpty()) {
             text.append(' ').append(age)
-        }
-        if (isBot) {
-            text.append(" · ").append(activity.getString(R.string.badge_bot))
         }
         if (isBanned) {
             text.append(" · ").append(activity.getString(R.string.badge_banned))
         }
-        view.setTextColor(color)
+        view.setTextColor(roles.firstOrNull()?.colorIn(theme) ?: theme.username)
         view.text = text
-        val badges = roles.mapNotNull { Utils.getTintedDrawable(activity, it.icon, it.colorIn(theme)) }
-        view.setCompoundDrawablesRelativeWithIntrinsicBounds(if (badges.isEmpty()) null else Badges(badges), null, null, null)
+        val pictures = roles.mapNotNull { Utils.getTintedDrawable(activity, it.icon, it.colorIn(theme)) }.toMutableList()
+        val titles = roles.map { activity.getString(it.title) }.toMutableList()
+        if (author.isBot) {
+            Utils.getTintedDrawable(activity, R.drawable.ic_bot_14dp, theme.secondaryTextColor)?.let(pictures::add)
+            titles += activity.getString(R.string.badge_bot)
+        }
+        view.setCompoundDrawablesRelativeWithIntrinsicBounds(if (pictures.isEmpty()) null else Badges(pictures), null, null, null)
         // The badges say nothing to those who cannot see them.
-        view.contentDescription = if (roles.isEmpty()) null
-        else (listOf<CharSequence>(text) + roles.map { activity.getString(it.title) }).joinToString()
+        view.contentDescription = if (titles.isEmpty()) null else (listOf<CharSequence>(text) + titles).joinToString()
     }
 
     /** The name, shortened so that the instance stays readable, and the instance. */
-    private fun describe(view: TextView, displayName: String, fullName: String): CharSequence {
-        val (name, instance) = LemmyUtils.splitFullName(fullName)
-        val shown = if (showsDisplayNames) displayName else name
-        if (hidesInstances || instance.isEmpty()) {
-            return shown
+    private fun describe(view: TextView, kind: NameKind, displayName: String, fullName: String): CharSequence {
+        val (name, instance) = settings.write(kind, displayName, fullName)
+        if (instance == null) {
+            return name
         }
-        val text = SpannableStringBuilder(TextUtils.ellipsize(shown, view.paint, longest, TextUtils.TruncateAt.END))
+        val text = SpannableStringBuilder(TextUtils.ellipsize(name, view.paint, longest, TextUtils.TruncateAt.END))
         val start = text.length
         text.append("@").append(instance)
-        text.setSpan(ForegroundColorSpan(theme.secondaryTextColor), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        if (!settings.colorsInstances) {
+            text.setSpan(ForegroundColorSpan(theme.secondaryTextColor), start, text.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
         return text
     }
 

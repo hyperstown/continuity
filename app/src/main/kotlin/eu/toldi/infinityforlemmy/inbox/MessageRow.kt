@@ -39,7 +39,7 @@ class MessageRows(
         fun openMenu(message: PrivateMessage)
     }
 
-    internal val names = NameWriter(activity, settings.displayNames, settings.hideInstances, settings.marksNewAccounts)
+    internal val names = NameWriter(activity, settings.names)
     internal val markdown = RowMarkdown(activity, glide, activity.customThemeWrapper.commentColor, settings.picturesAsLinks)
     internal val times = TimeWriter(activity, settings.elapsedTime, settings.timeFormat)
 }
@@ -108,7 +108,7 @@ class MessageRow private constructor(private val rows: MessageRows, private val 
         val peer = message.peerOf(rows.account)
         itemView.setBackgroundColor(if (isUnread) theme.unreadMessageBackgroundColor else theme.commentBackgroundColor)
         Utils.showIcon(views.messageIcon, peer.avatar)
-        rows.names.writeAuthor(views.messagePerson, peer, emptyList(), isBot = false, isBanned = false)
+        rows.names.writeAuthor(views.messagePerson, peer, emptyList(), isBanned = false)
         views.messagePerson.setTypeface(activity.typeface, if (isUnread) Typeface.BOLD else Typeface.NORMAL)
         views.messageTime.text = rows.times.write(message.published)
     }

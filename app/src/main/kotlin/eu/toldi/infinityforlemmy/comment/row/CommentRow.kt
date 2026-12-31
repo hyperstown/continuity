@@ -134,7 +134,7 @@ class CommentRow private constructor(private val rows: CommentRows, private val 
                 Utils.showIcon(views.commentIcon, comment.author.avatar)
             }
         } else {
-            rows.names.writeCommunity(views.commentCommunity, comment.community.substringBefore('@'), comment.community)
+            rows.names.writeCommunity(views.commentCommunity, comment.communityTitle, comment.community)
             views.commentPost.text = TitleMarkdown.read(comment.postTitle, itemView.context)
         }
         rows.writeAuthor(views.commentAuthor, comment)

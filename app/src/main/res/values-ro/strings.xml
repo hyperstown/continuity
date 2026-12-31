@@ -853,7 +853,6 @@
     <string name="action_more_options">Mai multe opțiuni</string>
     <string name="unblock_community_failed">Eșec la deblocarea comunității</string>
     <string name="sort_time_12hours">12 Ore</string>
-    <string name="settings_hide_community_and_user_instance">Ascundeți comunitate și instanță utilizator</string>
     <string name="invalid_response">Răspuns invalid de la server</string>
     <string name="invalid_regex">Model regex invalid</string>
     <string name="theme_name_nightfox">Nightfox</string>
@@ -879,14 +878,12 @@
     <string name="block_community_success">Comunitate blocată!</string>
     <string name="separate_down_and_up_votes">Voturi separate pentru Jos și Sus</string>
     <string name="share_links_on_your_local_instance">Partajați link-uri pe instanța dvs. locală</string>
-    <string name="settings_show_display_name_instead_of_user_name">Afișați comunitate și numele afișat de utilizator</string>
     <string name="instance_cannot_be_empty">Câmpul instanței nu poate fi lăsat liber.</string>
     <string name="block_community_failed">Eșec la blocarea comunității</string>
     <string name="unblock_community">Deblocați Comunitate</string>
     <string name="action_unblock_user">Deblocați utilizator</string>
     <string name="replies">Răspunsuri</string>
     <string name="blocks">Blocuri</string>
-    <string name="settings_hide_user_instance">Ascundeți instanță utilizator</string>
     <string name="settings_backup_settings_summary">Parola de backup pentru fișier este \"123321\".</string>
     <string name="unblock_community_success">Comunitate deblocată!</string>
     <string name="go_to_settings">Setări</string>

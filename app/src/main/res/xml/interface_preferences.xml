@@ -68,6 +68,11 @@
         app:fragment="eu.toldi.infinityforlemmy.settings.TimeFormatPreferenceFragment" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
+        app:title="@string/names_title"
+        app:summary="@string/names_summary"
+        app:fragment="eu.toldi.infinityforlemmy.settings.NamePreferenceFragment" />
+
+    <eu.toldi.infinityforlemmy.customviews.CustomFontPreference
         app:title="@string/settings_category_post_title"
         app:fragment="eu.toldi.infinityforlemmy.settings.PostPreferenceFragment" />
 
@@ -92,18 +97,6 @@
         app:key="show_absolute_number_of_votes"
         app:title="@string/settings_show_absolute_number_of_votes_title" />
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="true"
-        app:key="mark_new_accounts"
-        app:title="@string/settings_mark_new_accounts"
-        app:summary="@string/settings_mark_new_accounts_summary" />
-
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:defaultValue="false"
-        app:key="mark_followed_communities"
-        app:title="@string/settings_mark_followed_communities"
-        app:summary="@string/settings_mark_followed_communities_summary" />
-
     <eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceCategory app:title="@string/settings_category_community_and_user_pages_title" />
 
     <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
@@ -111,9 +104,9 @@
         app:key="show_statistics"
         app:title="@string/settings_show_statistics" />
 
+    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
+        app:defaultValue="false"
+        app:key="track_person_votes"
+        app:title="@string/track_person_votes" />
 
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:key="display_user_tags" app:title="@string/show_user_tags" app:defaultValue="true" />
-    <eu.toldi.infinityforlemmy.customviews.CustomFontSwitchPreference
-        app:key="track_person_votes" app:title="@string/track_person_votes" app:defaultValue="false" />
 </PreferenceScreen>

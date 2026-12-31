@@ -88,6 +88,7 @@ import eu.toldi.infinityforlemmy.settings.DownloadLocationPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.FontPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.GesturesAndButtonsPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.MainPreferenceFragment;
+import eu.toldi.infinityforlemmy.settings.NamePreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.NotificationPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.NsfwPreferenceFragment;
 import eu.toldi.infinityforlemmy.settings.PostHistoryPreferenceFragment;
@@ -236,6 +237,8 @@ public interface AppComponent {
     void inject(UploadedMediaActivity uploadedMediaActivity);
 
     void inject(FontPreferenceFragment fontPreferenceFragment);
+
+    void inject(NamePreferenceFragment namePreferenceFragment);
 
     void inject(CommentPreferenceFragment commentPreferenceFragment);
     void inject(AccountChooserBottomSheetFragment accountChooserBottomSheetFragment);

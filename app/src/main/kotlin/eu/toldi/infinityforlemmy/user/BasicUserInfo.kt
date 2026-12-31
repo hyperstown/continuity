@@ -19,9 +19,10 @@ data class BasicUserInfo @JvmOverloads constructor(
     val avatar: String?,
     val displayName: String,
     val joined: String = "",
+    val isBot: Boolean = false,
 ) : Parcelable {
     constructor(parcel: Parcel) : this(parcel.readInt(), parcel.readString()!!, parcel.readString()!!, parcel.readString(), parcel.readString()!!,
-        parcel.readString()!!)
+        parcel.readString()!!, parcel.readInt() != 0)
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {
         parcel.writeInt(id)
@@ -30,6 +31,7 @@ data class BasicUserInfo @JvmOverloads constructor(
         parcel.writeString(avatar)
         parcel.writeString(displayName)
         parcel.writeString(joined)
+        parcel.writeInt(if (isBot) 1 else 0)
     }
 
     override fun describeContents() = 0
@@ -45,7 +47,8 @@ data class BasicUserInfo @JvmOverloads constructor(
         fun read(person: JSONObject): BasicUserInfo {
             val name = person.getString("name")
             return BasicUserInfo(person.getInt("id"), name, LemmyUtils.fullName(name, person.getString("actor_id")),
-                JSONUtils.text(person, "avatar"), JSONUtils.text(person, "display_name", name), JSONUtils.text(person, "published", "").take(10))
+                JSONUtils.text(person, "avatar"), JSONUtils.text(person, "display_name", name), JSONUtils.text(person, "published", "").take(10),
+                person.optBoolean("bot_account"))
         }
 
         /** Reads the person whom the instance was asked for. */

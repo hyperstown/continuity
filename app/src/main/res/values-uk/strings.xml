@@ -825,8 +825,6 @@
     <string name="action_more_options">Більше налаштувань</string>
     <string name="user_username">Ім\'я користувача або email</string>
     <string name="registration_username">Ім\'я користувача</string>
-    <string name="settings_hide_community_and_user_instance">Ховати спільноту і сервер користувача</string>
-    <string name="settings_show_display_name_instead_of_user_name">Показувати спільноту і відображувані імена користувачів</string>
     <string name="active_users_number_detail">%1$,d активних користувачів</string>
     <string name="post_count_detail">%1$,d дописів</string>
     <string name="invalid_response">Неправильна відповідь від сервера</string>
@@ -865,7 +863,6 @@
     <string name="moderators">Модератори</string>
     <string name="handle_link">Обробка посилань</string>
     <string name="community_number_detail">%1$,d спільнот</string>
-    <string name="settings_hide_user_instance">Ховати сервер користувача</string>
     <string name="user_number_detail">%1$,d користувачів</string>
     <string name="admins">Адміністратори</string>
     <string name="theme_name_dayfox">Dayfox</string>
