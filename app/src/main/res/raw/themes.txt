@@ -18,7 +18,7 @@ commentColor                                         000000   FFFFFF   FFFFFF   
 buttonTextColor                                      FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   3D2B5A   CDCECF   F2F4F8
 chipTextColor                                        FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   F6F2EE   192330   282828
 linkColor                                            FF1868   FF1868   FF1868   FF1868   FF1868   FF1868   FF1868   FF1868   FF1868   FF1868   FF1868   A5222F   DBC074   F16DA6
-receivedMessageTextColor                             FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   3D2B5A   CDCECF   F2F4F8
+receivedMessageTextColor                             000000   FFFFFF   FFFFFF   000000   FFFFFF   FFFFFF   000000   FFFFFF   FFFFFF   FFFFFF   000000   3D2B5A   CDCECF   F2F4F8
 sentMessageTextColor                                 FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   FFFFFF   F6F2EE   CDCECF   161616
 backgroundColor                                      FFFFFF   121212   000000   FFFFFF   121212   000000   FFFFFF   121212   000000   282A36   DAD0DE   F6F2EE   192330   161616
 cardViewBackgroundColor                              FFFFFF   242424   000000   FFFFFF   242424   000000   FFFFFF   242424   000000   393A59   C0F0F4   F2E9E1   2B3B51   282828
@@ -27,8 +27,8 @@ filledCardViewBackgroundColor                        E6F4FF   242424   000000   
 readPostFilledCardViewBackgroundColor                F5F5F5   101010   000000   F5F5F5   101010   000000   F5F5F5   101010   000000   1C1F3D   D2E7EA   F2E9E1   2B3B51   282828
 commentBackgroundColor                               FFFFFF   242424   000000   FFFFFF   242424   000000   FFFFFF   242424   000000   393A59   C0F0F4   F6F2EE   192330   282828
 fullyCollapsedCommentBackgroundColor                 8EDFBA   21C561   21C561   8EDFBA   21C561   21C561   8EDFBA   21C561   21C561   21C561   8EDFBA   E4DCD4   2B3B51   484848
-receivedMessageBackgroundColor                       4185F4   4185F4   4185F4   4185F4   4185F4   4185F4   4185F4   4185F4   4185F4   4185F4   4185F4   E4DCD4   2B3B51   484848
-sentMessageBackgroundColor                           31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   31BF7D   577F63   393B44   46C880
+receivedMessageBackgroundColor                       E4E4EA   2C2C30   242428   E4E4EA   2C2C30   242428   E4E4EA   2C2C30   242428   44475A   C0F0F4   E4DCD4   2B3B51   484848
+sentMessageBackgroundColor                           2962FF   2962FF   2962FF   2962FF   2962FF   2962FF   C60466   C60466   C60466   6272A4   6B54E8   577F63   393B44   46C880
 bottomAppBarBackgroundColor                          FFFFFF   121212   000000   FFFFFF   121212   000000   FFFFFF   121212   000000   393A59   D48AE0   F2E9E1   2B3B51   161616
 primaryIconColor                                     000000   FFFFFF   FFFFFF   000000   FFFFFF   FFFFFF   000000   FFFFFF   FFFFFF   FFFFFF   000000   3D2B5A   CDCECF   F2F4F8
 bottomAppBarIconColor                                000000   FFFFFF   FFFFFF   000000   FFFFFF   FFFFFF   000000   FFFFFF   FFFFFF   FFFFFF   000000   3D2B5A   CDCECF   F2F4F8

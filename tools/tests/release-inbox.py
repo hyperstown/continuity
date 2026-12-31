@@ -238,6 +238,37 @@ def check_writing(phone, fixture):
     print("Messages can be sent, changed, deleted and restored.", flush=True)
 
 
+def chosen_colors(phone):
+    """The colours that are chosen for the user's messages and for those of others."""
+    return [node.get("content-desc") for node in phone.nodes() if node.get("checked") == "true" and node.get("class") == "android.widget.RadioButton"]
+
+
+def await_colors(phone, *wanted):
+    phone.await_text("Your messages")
+    deadline = time.monotonic() + 10
+    while (found := chosen_colors(phone)) != list(wanted):
+        assert time.monotonic() < deadline, f"The colors should be {wanted}, not {found}"
+        time.sleep(0.5)
+
+
+def check_colors(phone, fixture):
+    """The colours of messages can be chosen in a conversation and on the page about themes, and stay."""
+    open_conversation(phone)
+    phone.menu("Message colors")
+    await_colors(phone, "Color of the theme", "Color of the theme")
+    phone.element("Red", tap=True)
+    await_colors(phone, "Red", "Color of the theme")
+    phone.tap([node for node in phone.nodes() if node.get("content-desc") == "Teal"][1])
+    await_colors(phone, "Red", "Teal")
+    phone.open_setting("Theme", "Message colors")
+    await_colors(phone, "Red", "Teal")
+    for wanted in ("Color of the theme", "Teal"), ("Color of the theme", "Color of the theme"):
+        # The first one is that of the user's messages.
+        phone.tap([node for node in phone.nodes() if node.get("content-desc") == "Color of the theme"][wanted.count("Color of the theme") - 1])
+        await_colors(phone, *wanted)
+    print("The colors of messages can be chosen, and stay.", flush=True)
+
+
 def check_reporting(phone, fixture):
     open_conversation(phone)
     phone.element("One more thing", tap=True)
@@ -377,8 +408,8 @@ def main():
                 return
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
-            run_steps(args, (phone, fixture), check_lists, check_reading, check_conversation, check_writing, check_reporting,
-                      check_accounts, check_notifications)
+            run_steps(args, (phone, fixture), check_lists, check_reading, check_conversation, check_writing, check_colors,
+                      check_reporting, check_accounts, check_notifications)
 
 
 if __name__ == "__main__":

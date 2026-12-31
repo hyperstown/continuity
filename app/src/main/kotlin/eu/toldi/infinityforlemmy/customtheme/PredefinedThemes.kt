@@ -36,6 +36,8 @@ class PredefinedThemes(private val context: Context) {
     /** @param context gives their names in the language of the app */
     fun getAll(context: Context) = names.indices.map { create(it, context) }
 
+    fun find(name: String) = names.indices.firstOrNull { context.getString(names[it]) == name }?.let { create(it, context) }
+
     /**
      * The theme that the app uses until the user chooses another one.
      *

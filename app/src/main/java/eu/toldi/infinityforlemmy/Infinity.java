@@ -37,6 +37,7 @@ import javax.inject.Named;
 import eu.toldi.infinityforlemmy.activities.LockScreenActivity;
 import eu.toldi.infinityforlemmy.broadcastreceivers.NetworkWifiStatusReceiver;
 import eu.toldi.infinityforlemmy.customtheme.MaterialYou;
+import eu.toldi.infinityforlemmy.customtheme.Themes;
 import eu.toldi.infinityforlemmy.events.ChangeAppLockEvent;
 import eu.toldi.infinityforlemmy.events.ChangeNetworkStatusEvent;
 import eu.toldi.infinityforlemmy.events.ToggleSecureModeEvent;
@@ -72,6 +73,11 @@ public class Infinity extends Application implements LifecycleObserver {
     @Inject
     MaterialYou materialYou;
     @Inject
+    Themes themes;
+    @Inject
+    @Named("internal")
+    SharedPreferences internalSettings;
+    @Inject
     InboxCount inboxCount;
     @Inject
     OwnFonts fonts;
@@ -87,6 +93,10 @@ public class Infinity extends Application implements LifecycleObserver {
 
         // The wallpaper may have changed while the app was not running.
         materialYou.update();
+        if (!internalSettings.getBoolean(SharedPreferencesUtils.HAS_NEW_MESSAGE_COLORS, false)) {
+            themes.renewMessageColors();
+            internalSettings.edit().putBoolean(SharedPreferencesUtils.HAS_NEW_MESSAGE_COLORS, true).apply();
+        }
 
         ImageProxyFallback.setMode(ImageProxyFallback.Mode.fromValue(
                 mSharedPreferences.getString(SharedPreferencesUtils.IMAGE_PROXY_FALLBACK, null)));

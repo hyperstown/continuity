@@ -20,6 +20,7 @@ import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.AccountGate
 import eu.toldi.infinityforlemmy.blocks.Block
+import eu.toldi.infinityforlemmy.bottomsheetfragments.MessageColorsBottomSheetFragment
 import eu.toldi.infinityforlemmy.bottomsheetfragments.MessageMenuBottomSheetFragment
 import eu.toldi.infinityforlemmy.comment.CommentSettings
 import eu.toldi.infinityforlemmy.composer.Drafts
@@ -33,6 +34,7 @@ import eu.toldi.infinityforlemmy.inbox.ConversationModel
 import eu.toldi.infinityforlemmy.inbox.ConversationModel.Line
 import eu.toldi.infinityforlemmy.inbox.ConversationModel.Sending
 import eu.toldi.infinityforlemmy.inbox.MessageActions
+import eu.toldi.infinityforlemmy.inbox.MessageSide
 import eu.toldi.infinityforlemmy.inbox.PrivateMessage
 import eu.toldi.infinityforlemmy.user.BasicUserInfo
 import eu.toldi.infinityforlemmy.utils.Repeat
@@ -93,12 +95,14 @@ class ConversationActivity : BaseActivity(), ConversationAdapter.Listener, Messa
         model.sending.observe(this, ::showSending)
         binding.send.setOnClickListener { send() }
         binding.openComposer.setOnClickListener { openComposer() }
+        supportFragmentManager.setFragmentResultListener(MessageColorsBottomSheetFragment.CHANGED, this) { _, _ -> showColors() }
         lifecycle.addObserver(Repeat(PERIOD_MILLIS, model::check))
         lifecycle.addObserver(object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
                 if (readSettings() != adapter.settings) {
                     showRows()
                 }
+                showColors()
                 showDraft()
             }
 
@@ -108,8 +112,14 @@ class ConversationActivity : BaseActivity(), ConversationAdapter.Listener, Messa
 
     private fun readSettings() = CommentSettings.read(this, settings, currentAccount)
 
+    private fun readColors() = MessageSide.getColors(settings, theme)
+
+    private fun showColors() {
+        adapter.colors = readColors()
+    }
+
     private fun showRows() {
-        adapter = ConversationAdapter(this, Glide.with(this), readSettings(), model.account, this)
+        adapter = ConversationAdapter(this, Glide.with(this), readSettings(), readColors(), model.account, this)
         adapter.submitList(model.lines.value)
         binding.messages.adapter = adapter
     }
@@ -202,6 +212,7 @@ class ConversationActivity : BaseActivity(), ConversationAdapter.Listener, Messa
         when (item.itemId) {
             android.R.id.home -> finish()
             R.id.action_profile -> startActivity(ViewUserDetailActivity.intent(this, name))
+            R.id.action_colors -> MessageColorsBottomSheetFragment.show(supportFragmentManager)
             R.id.action_block -> block()
             else -> return super.onOptionsItemSelected(item)
         }

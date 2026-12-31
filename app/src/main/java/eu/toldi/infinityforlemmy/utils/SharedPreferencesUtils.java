@@ -81,6 +81,10 @@ public class SharedPreferencesUtils {
     public static final String SORT_TYPE_USER_COMMENT = "sort_type_user_comment";
     public static final String SORT_TYPE_SEARCH_COMMENT = "sort_type_search_comment";
     public static final String INBOX_UNREAD_ONLY = "inbox_unread_only";
+    public static final String MESSAGE_COLORS = "message_colors";
+    /** What the user wants instead of the colors of the theme. */
+    public static final String OWN_MESSAGE_COLOR = "own_message_color";
+    public static final String OTHER_MESSAGE_COLOR = "other_message_color";
     public static final String SORT_TYPE_SEARCH_SUBREDDIT = "sort_type_search_subreddit";
     public static final String SORT_TYPE_SEARCH_USER = "sort_type_search_user";
     public static final String SORT_TYPE_POST_COMMENT = "sort_type_post_comment";
@@ -328,6 +332,7 @@ public class SharedPreferencesUtils {
 
     public static final String INTERNAL_SHARED_PREFERENCES_FILE = "eu.toldi.infinityforlemmy.internal";
     public static final String HAS_REQUESTED_NOTIFICATION_PERMISSION = "has_requested_notification_permission";
+    public static final String HAS_NEW_MESSAGE_COLORS = "has_new_message_colors";
 
     //Legacy Settings
 

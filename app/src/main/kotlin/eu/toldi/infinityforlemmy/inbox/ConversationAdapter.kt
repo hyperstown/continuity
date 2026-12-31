@@ -23,6 +23,7 @@ class ConversationAdapter(
     private val activity: BaseActivity,
     private val glide: RequestManager,
     val settings: CommentSettings,
+    colors: Map<MessageSide, MessageColor>,
     /** The full name of the user's account. */
     private val account: String?,
     private val listener: Listener,
@@ -36,8 +37,15 @@ class ConversationAdapter(
     }
 
     private val theme = activity.customThemeWrapper
-    private val sent = markdown(theme.sentMessageTextColor)
-    private val received = markdown(theme.receivedMessageTextColor)
+    var colors = colors
+        set(value) {
+            if (value != field) {
+                field = value
+                texts = createTexts()
+                notifyItemRangeChanged(0, itemCount, CHANGE)
+            }
+        }
+    private var texts = createTexts()
     private val times = TimeWriter(activity, settings.elapsedTime, settings.timeFormat)
     private var list: RecyclerView? = null
 
@@ -47,7 +55,8 @@ class ConversationAdapter(
     }
 
     /** Links are only underlined, because their own colour could hardly be read on that of a message. */
-    private fun markdown(color: Int) = RowMarkdown(activity, glide, color, settings.picturesAsLinks, linkColor = color)
+    private fun createTexts() =
+        colors.mapValues { (_, color) -> RowMarkdown(activity, glide, color.text, settings.picturesAsLinks, linkColor = color.text) }
 
     override fun onCurrentListChanged(previousList: List<Line>, currentList: List<Line>) {
         if (currentList.any { it is Line.Message }) {
@@ -89,15 +98,15 @@ class ConversationAdapter(
         fun bind(line: Line.Message) {
             val message = line.message
             val isOwn = message.isBy(account)
+            val side = if (isOwn) MessageSide.OWN else MessageSide.OTHER
             this.message = message
             views.spaceBefore.isVisible = isOwn
             views.spaceAfter.isVisible = !isOwn
             views.message.gravity = if (isOwn) Gravity.END else Gravity.START
-            views.messageText.backgroundTintList =
-                ColorStateList.valueOf(if (isOwn) theme.sentMessageBackgroundColor else theme.receivedMessageBackgroundColor)
+            views.messageText.backgroundTintList = ColorStateList.valueOf(colors.getValue(side).background)
             // Only the user themselves can still see a deleted message, to bring it back.
             val text = if (message.isDeleted) "*${activity.getString(R.string.deleted_by_creator)}*" else message.text
-            (if (isOwn) sent else received).show(views.messageText, text, false)
+            texts.getValue(side).show(views.messageText, text, false)
             // Links still work, but a tap next to them belongs to the whole row.
             views.messageText.isClickable = false
             views.messageText.isLongClickable = false

@@ -51,6 +51,7 @@ import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity;
 import eu.toldi.infinityforlemmy.activities.ViewUserDetailActivity;
 import eu.toldi.infinityforlemmy.activities.WebViewActivity;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.AccountChooserBottomSheetFragment;
+import eu.toldi.infinityforlemmy.bottomsheetfragments.MessageColorsBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.ShareImageBottomSheetFragment;
 import eu.toldi.infinityforlemmy.bottomsheetfragments.UrlMenuBottomSheetFragment;
 import eu.toldi.infinityforlemmy.comment.CommentActions;
@@ -238,6 +239,8 @@ public interface AppComponent {
 
     void inject(CommentPreferenceFragment commentPreferenceFragment);
     void inject(AccountChooserBottomSheetFragment accountChooserBottomSheetFragment);
+
+    void inject(MessageColorsBottomSheetFragment messageColorsBottomSheetFragment);
 
     void inject(BlockedThingListingActivity blockedThingListingActivity);
 

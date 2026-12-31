@@ -13,6 +13,7 @@ import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.activities.EditThemeActivity
 import eu.toldi.infinityforlemmy.activities.ThemesActivity
+import eu.toldi.infinityforlemmy.bottomsheetfragments.MessageColorsBottomSheetFragment
 import eu.toldi.infinityforlemmy.customtheme.MaterialYou
 import eu.toldi.infinityforlemmy.customtheme.Themes
 import eu.toldi.infinityforlemmy.customviews.CustomFontPreferenceFragmentCompat
@@ -38,6 +39,10 @@ class ThemePreferenceFragment : CustomFontPreferenceFragmentCompat() {
         prepareNightMode()
         showThemesInUse()
         findPreference<Preference>(SharedPreferencesUtils.MANAGE_THEMES)!!.intent = Intent(activity, ThemesActivity::class.java)
+        findPreference<Preference>(SharedPreferencesUtils.MESSAGE_COLORS)!!.setOnPreferenceClickListener {
+            MessageColorsBottomSheetFragment.show(parentFragmentManager)
+            true
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             prepareMaterialYou()
         } else {

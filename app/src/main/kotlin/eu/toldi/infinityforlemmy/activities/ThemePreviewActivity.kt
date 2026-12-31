@@ -28,6 +28,7 @@ import eu.toldi.infinityforlemmy.customtheme.ThemeSamples
 import eu.toldi.infinityforlemmy.databinding.ActivityThemePreviewBinding
 import eu.toldi.infinityforlemmy.databinding.ItemThemeSampleBinding
 import eu.toldi.infinityforlemmy.inbox.ConversationAdapter
+import eu.toldi.infinityforlemmy.inbox.MessageSide
 import eu.toldi.infinityforlemmy.inbox.PrivateMessage
 import eu.toldi.infinityforlemmy.media.MediaLookup
 import eu.toldi.infinityforlemmy.navigation.FeedAction
@@ -124,7 +125,9 @@ class ThemePreviewActivity : BaseActivity() {
 
     private fun createMessages(samples: ThemeSamples): RecyclerView.Adapter<*> {
         val commentSettings = CommentSettings.read(this, settings, currentAccount)
-        return ConversationAdapter(this, Glide.with(this), commentSettings, samples.account, Nobody).apply { submitList(samples.messages) }
+        val colors = MessageSide.values().associateWith { it.getColorOf(theme) }
+        return ConversationAdapter(this, Glide.with(this), commentSettings, colors, samples.account, Nobody)
+            .apply { submitList(samples.messages) }
     }
 
     /** On a community's screen, the tabs change their colours once the header above them is out of sight. */

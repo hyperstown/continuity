@@ -2,8 +2,10 @@ package eu.toldi.infinityforlemmy.customtheme
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
+import androidx.core.graphics.ColorUtils
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase
 import eu.toldi.infinityforlemmy.events.RecreateActivityEvent
 import org.greenrobot.eventbus.EventBus
@@ -40,6 +42,11 @@ class Themes(
         )
 
         fun getKey(field: KProperty1<CustomTheme, *>) = keys[field.name] ?: field.name
+
+        private val messageColors = listOf(CustomTheme::sentMessageBackgroundColor, CustomTheme::sentMessageTextColor,
+            CustomTheme::receivedMessageBackgroundColor, CustomTheme::receivedMessageTextColor)
+        /** What these were in the app's own themes up to version 0.2.0-alpha6. */
+        private val oldMessageColors = listOf(0xFF31BF7D, 0xFFFFFFFF, 0xFF4185F4, 0xFFFFFFFF).map(Long::toInt)
     }
 
     val json = ThemeJson { predefined.getDefault(it) }
@@ -88,7 +95,25 @@ class Themes(
     fun saveAll(themes: List<CustomTheme>) = change { themes.forEach(::replace) }
 
     /** Takes over the themes of a backup, in place of others with their names. Not for the main thread. */
-    fun restore(themes: List<CustomTheme>) = database.runInTransaction(Runnable { themes.forEach(::replace) })
+    fun restore(themes: List<CustomTheme>) = database.runInTransaction(Runnable { themes.map(::withNewMessageColors).forEach(::replace) })
+
+    /** Has to be called once after an update from version 0.2.0-alpha6 or an older one. */
+    fun renewMessageColors() = executor.execute {
+        database.runInTransaction(Runnable { dao.allCustomThemesList.map(::withNewMessageColors).forEach(::store) })
+    }
+
+    /** The user's themes come from those of the app, so they get its new colours unless they had others than its old ones. */
+    private fun withNewMessageColors(theme: CustomTheme): CustomTheme {
+        if (messageColors.map { it.get(theme) } != oldMessageColors) {
+            return theme
+        }
+        val source = predefined.find(theme.name) ?: predefined.getDefault(when {
+            ColorUtils.calculateLuminance(theme.backgroundColor) > 0.5 -> CustomThemeWrapper.LIGHT
+            theme.backgroundColor == Color.BLACK -> CustomThemeWrapper.AMOLED
+            else -> CustomThemeWrapper.DARK
+        })
+        return theme.copy().also { renewed -> messageColors.forEach { it.set(renewed, it.get(source)) } }
+    }
 
     fun delete(name: String) = change { remove(name) }
 

@@ -8,6 +8,11 @@
         app:showAsAction="ifRoom" />
 
     <item
+        android:id="@+id/action_colors"
+        android:title="@string/message_colors"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_block"
         android:title="@string/block_user"
         app:showAsAction="never" />
