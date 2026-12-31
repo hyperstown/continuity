@@ -20,14 +20,14 @@ Compared with:
 | Posts | Voting, saving, hiding, marking as read by hand or while scrolling, sharing as a link or an image, reporting, crossposting. The screen of a post names its crossposts and shows the post it was made from. Actions can be put on short and long swipes. |
 | Comments | Loaded as a tree with the depth that Lemmy allows, and further on demand. Folding, search, all of Lemmy's orders, single threads and the comments above them, new comments since the last visit, jumping between threads. Deleted and removed comments keep their place with a note. Links can appear once more below a comment, in rows that are easier to tap. |
 | Texts | Lemmy's Markdown: spoilers, superscript and subscript, footnotes, ruby text, tables, links to people and communities, pictures, videos and sounds. HTML shows as typed. Code in a block that names its language is colored. Titles show emphasis and code. |
-| Writing | Posts with link, picture or video, alternative text, and the suggested title of a page; comments, messages, and changes to all of them. Posts and comments can have a language. Uploads show their progress and can be cancelled. Pictures that the instance would refuse for their size or type are converted. Drafts of comments. Writing with another account, on another instance, too. A notice if a link was posted already. Magnet links, named by what they download. |
-| Pictures and videos | A viewer with zoom, galleries, captions, download, and sharing. Videos can play in the feed, one at a time, in their own shape. If the image proxy of the instance fails, the app can ask the server that has the picture, after the user agreed. |
-| Inbox | Replies, mentions and messages, together or apart, with conversations, notifications for every account, changing, deleting and reporting messages. |
+| Writing | Posts with link, picture or video, alternative text, and the suggested title of a page; comments, messages, and changes to all of them. A new post begins with its type, each with a form of its own, or with one form that has everything. Posts and comments can have a language. Uploads show their progress and can be cancelled. Pictures that the instance would refuse for their size or type are converted. What was not sent is kept as a draft. Writing with another account, on another instance, too. A notice if a link was posted already. Magnet links, named by what they download. |
+| Pictures and videos | A viewer with zoom, galleries, captions, download, and sharing. Videos can play in the feed, one at a time, in their own shape. The next ones can be loaded in advance, and each file is loaded only once. If the image proxy of the instance fails, the app can ask the server that has the picture, after the user agreed. |
+| Inbox | Replies, mentions and messages, together or apart, with conversations, notifications for every account, changing, deleting and reporting messages. The colors of messages can be chosen. |
 | Search | Posts, comments, communities and people, also inside a community or a profile, in titles only, and by typed names and links. |
-| Communities and instances | A browser for communities, making and editing them, moderators, details about an instance and those it is linked with. Blocks for people, communities and instances, also by name. |
+| Communities and instances | A browser for communities, making and editing them, their languages and moderators, details about an instance and those it is linked with. Blocks for people, communities and instances, also by name. |
 | Moderation | Removing, locking, pinning, distinguishing, banning with an end and with the person's content, appointing moderators, reports, applications, who voted, purging, and the moderation log, which everybody can read for a person, a community, a post, a comment or the instance. Counts of open cases in the drawer. |
-| Accounts | Several accounts, registration with its questions and captchas, two-factor authentication, and all of Lemmy's account settings, including export and import, uploads, and deleting the account. |
-| The device | Light, dark and AMOLED themes, own themes, the colors of the wallpaper, own fonts, app lock, backup and restore, an HTTP or SOCKS proxy for all traffic, crash reports without personal details. |
+| Accounts | Several accounts, registration with its questions and captchas, two-factor authentication, and all of Lemmy's account settings, including export and import, and deleting the account. A page with everything that the account has uploaded, to look at it, to share its addresses or to delete it, also several files at once. |
+| The device | Light, dark and AMOLED themes, own themes, the colors of the wallpaper, own fonts, how communities and people are named, app lock, backup and restore, an HTTP or SOCKS proxy for all traffic, crash reports without personal details. |
 
 ## Where it differs
 
@@ -63,9 +63,16 @@ From the website:
   below a comment on demand.
 - **Search for a link** compares the whole address, so a link that was posted
   with other parameters is not found.
-- **Names** always include the instance, because the same name can exist on
-  several. They come from the address that the server gives, or from the name
-  and the host if the address has another form, as with Mastodon or PeerTube.
+- **Names** include the instance unless the user hides it, because the same name
+  can exist on several. They come from the address that the server gives, or from
+  the name and the host if the address has another form, as with Mastodon or
+  PeerTube. Bots have a mark.
+- **Videos** on an instance only come as a whole, whatever part of a file the app
+  asks for, and mostly with their index at the end. The app therefore loads a
+  file once and lets all players read from that copy. Until it has enough, it
+  shows the still picture that the instance makes.
+- **Languages.** If Lemmy names none for a community, every language of the
+  instance is allowed there.
 - **The account's token** is only sent to the account's own instance: in the
   `Authorization` header since Lemmy 0.19, and also in the request for 0.18.
 - **Removing content with a ban** cannot be undone by lifting the ban, so the
@@ -117,11 +124,13 @@ which takes a JDK and the build tools of the Android SDK.
 | `release-writing.py` | Writing and changing posts, comments and messages, uploads, drafts, mentions, shared links and files |
 | `release-markdown.py` | How Lemmy's Markdown looks, and the toolbar that writes it |
 | `release-viewers.py` | The viewer for pictures; `--complete-image` adds what only a full system image shows |
-| `release-videos.py` | Videos in the feed and in full screen, sound, failures, the proxy |
+| `release-videos.py` | Videos in the feed and in full screen, sound, failures, the proxy, loading files once and in advance |
 | `release-image-fallback.py` | Pictures that the instance cannot load |
-| `release-inbox.py` | Inbox, conversations, notifications; `--system-notification` opens one from the notification shade (Android 6) |
+| `release-inbox.py` | Inbox, conversations and their colors, notifications; `--system-notification` opens one from the notification shade (Android 6) |
 | `release-search.py` | Suggestions, results, search inside a community or profile, recent searches |
 | `release-lists.py` | Blocks, instances, profiles, the community browser |
+| `release-uploads.py` | What the user has uploaded: paging, the viewer, selecting, sharing and deleting |
+| `release-names.py` | How communities and people are named, and the mark of bots |
 | `release-profiles.py` | People and communities from other software than Lemmy |
 | `release-groups.py` | Groups of communities |
 | `release-filters.py` | Filters for posts and comments |

@@ -24,12 +24,14 @@
     <li>Make communities and moderate them: reports, removals, bans and the
         moderation log</li>
     <li>Change all of your account's settings, and export or import them</li>
+    <li>Look through everything that you have uploaded, and delete it</li>
 </ul>
 <h3>Making it yours</h3>
 <ul>
     <li>Light, dark and AMOLED themes, the colors of your wallpaper, or a theme
         of your own</li>
     <li>The size of texts, and your own fonts</li>
+    <li>How communities and people are named</li>
     <li>Actions for short and long swipes</li>
     <li>Your own choice of tabs, and an optional bottom navigation bar</li>
     <li>App lock, backups of the settings, and a proxy for all traffic</li>

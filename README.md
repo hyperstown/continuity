@@ -21,9 +21,9 @@ people use on current Lemmy instances.
   applications, votes and the moderation log.
 - Edit your profile and all of your account's settings, and export or import
   them.
-- Put actions on short and long swipes, choose or make themes, use your own
-  fonts, lock the app, back up its settings, and send all traffic through a
-  proxy.
+- Put actions on short and long swipes, choose how communities and people are
+  named, choose or make themes, use your own fonts, lock the app, back up its
+  settings, and send all traffic through a proxy.
 
 The [client review](docs/lemmy-client-review.md) compares this with Lemmy's
 website and Voyager. The [roadmap](docs/roadmap.md) lists what is still open.
