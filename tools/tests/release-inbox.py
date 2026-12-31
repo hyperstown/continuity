@@ -286,7 +286,7 @@ def check_reporting(phone, fixture):
     phone.await_text("FixtureReplyAB")
     assert "One more thing" not in phone.texts(), "The conversation still has messages of the blocked person"
     open_inbox(phone)
-    phone.await_text("Private message")
+    phone.await_text("Replied to your comment")
     shown = phone.read_list(lambda text: text in ("One more thing", "Are you coming?", "Tea at five?"), screens=4)
     assert shown == ["Tea at five?"], f"Only the messages of others than the blocked person should be there, not {shown}"
     fixture.blocked["person"].clear()

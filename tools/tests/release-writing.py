@@ -18,6 +18,8 @@ GUEST_PORT = 19158
 
 def write(phone, field, text):
     """Types at the end of a field."""
+    # The tap puts the cursor into the line that it meets. Without the keyboard, the field is so high that it is the last one.
+    phone.hide_keyboard()
     phone.element(field, tap=True)
     phone.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
     phone.adb("shell", "input", "text", "'" + text.replace(" ", "%s") + "'")
@@ -46,7 +48,10 @@ def expect(fixture, what, path, wanted):
 
 
 def pick(phone, title):
-    """Chooses the community to post in."""
+    """Chooses the community to post in. It can be above the part of the form that is on the screen."""
+    phone.hide_keyboard()
+    if not any(node.get("resource-id") == f"{phone.app}:id/community" for node in phone.nodes()):
+        phone.swipe((0.5, 0.35), (0.5, 0.75), 300)
     phone.element("community", tap=True)
     phone.await_activity("SubredditSelectionActivity")
     phone.element(title, tap=True)
@@ -71,6 +76,7 @@ def share(phone, kind, extra, value):
     phone.adb("shell", "su", "shell", "am", "start", "-a", "android.intent.action.SEND", "-t", kind,
               "-n", f"{phone.app}/{SCREENS}ShareDataResolverActivity", *file, f"android.intent.extra.{extra}", f"'{value}'")
     phone.await_activity("ComposePostActivity")
+    phone.hide_keyboard(5)
 
 
 def add_picture(phone, width, height):
@@ -118,6 +124,7 @@ def check_new_post(phone, fixture):
     phone.await_text("Language: English")
     with phone.landscape():
         phone.element("action_send")
+    phone.hide_keyboard()
     phone.element("Rules", tap=True)
     phone.await_activity("MarkdownActivity")
     phone.await_text("About linux")
@@ -156,7 +163,7 @@ def check_types(phone, fixture):
     phone.element("fab", tap=True)
     phone.element("Continue draft: A garden", tap=True)
     phone.await_activity("ComposePostActivity")
-    phone.hide_keyboard(2)
+    phone.hide_keyboard(5)
     phone.element("https://www.example.org/page", resource_id=f"{phone.app}:id/link")
     phone.menu("Change the type")
     phone.element("Text", tap=True)
@@ -184,7 +191,7 @@ def check_types(phone, fixture):
     phone.restart("MainActivity")
     phone.element("fab", tap=True)
     phone.await_activity("ComposePostActivity")
-    phone.hide_keyboard(2)
+    phone.hide_keyboard(5)
     for part in "title", "link", "attach", "text":
         phone.element(part)
     phone.set_preferences(choose_post_type=None)
@@ -210,6 +217,7 @@ def check_link(phone, fixture):
     phone.element("post_more", tap=True)
     choose(phone, "Crosspost")
     phone.await_activity("ComposePostActivity")
+    phone.hide_keyboard(5)
     origin = f"cross-posted from: {fixture.posts[0]['ap_id']}"
     phone.await_text(origin)
     pick(phone, "Linux lovers")
@@ -220,6 +228,7 @@ def check_link(phone, fixture):
     phone.element("post_more", tap=True)
     choose(phone, "Edit Post")
     phone.await_activity("ComposePostActivity")
+    phone.hide_keyboard(5)
     phone.element("Remove the link", tap=True)
     fixture.asked.clear()
     # The post has no language, which would be refused now.
@@ -383,6 +392,7 @@ def check_language(phone, fixture):
 def check_text(phone, fixture):
     """Names are completed, the buttons write Markdown, and the Enter key goes on with a list."""
     phone.restart("ComposePostActivity")
+    phone.hide_keyboard(5)
     write(phone, "text", "Ask @tea")
     phone.element("teafan@other.test", tap=True)
     write(phone, "text", "in !lin")

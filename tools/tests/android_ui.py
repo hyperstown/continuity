@@ -461,11 +461,24 @@ class Emulator:
         self.adb("shell", "input", "text", text)
         self.hide_keyboard()
 
+    @cached_property
+    def has_keyboard(self):
+        """Whether there is one for the screen. The light images have none."""
+        return bool(self.adb("shell", "ime", "list", "-s").strip())
+
     def hide_keyboard(self, wait=0):
-        """A small screen has no room for all fields of a form beside the keyboard. It opens a moment after a form."""
-        time.sleep(wait)
-        if "mInputShown=true" in self.adb("shell", "dumpsys", "input_method"):
-            self.adb("shell", "input", "keyevent", "4")
+        """A small screen has no room for all fields of a form beside the keyboard. That opens by itself a moment after a form,
+        at the latest after the given number of seconds."""
+        deadline = time.monotonic() + wait
+        while self.has_keyboard:
+            if "mInputShown=true" in self.adb("shell", "dumpsys", "input_method"):
+                # It is not there yet when Android begins to open it, and the page would get the key.
+                time.sleep(1 if wait else 0)
+                self.adb("shell", "input", "keyevent", "4")
+                return
+            if time.monotonic() > deadline:
+                return
+            time.sleep(0.3)
 
     def copied(self):
         """The text that the app has copied. Only the app in front may read the clipboard, so this puts it into a text field."""
@@ -477,7 +490,7 @@ class Emulator:
                 self.adb("shell", "input", "keyevent", "123", *["67"] * 250)  # The cursor is in the last line.
         self.start("ComposePostActivity")
         self.await_activity("ComposePostActivity")
-        self.hide_keyboard(2)
+        self.hide_keyboard(5)
         self.element("text", tap=True)
         time.sleep(1)
         clear()
