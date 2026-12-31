@@ -67,11 +67,11 @@ From the website:
   can exist on several. They come from the address that the server gives, or from
   the name and the host if the address has another form, as with Mastodon or
   PeerTube. Bots have a mark.
-- **Videos** on an instance only come as a whole, whatever part of a file the app
-  asks for, and mostly with their index at the end. The app therefore loads a
-  file once and lets all players read from that copy. A WebM video plays as soon
-  as its beginning is there, while others need the index. Until then, the app
-  shows the still picture that the instance makes.
+- **Videos** from most instances only come as a whole, whatever part of a file
+  the app asks for, and mostly with their index at the end. The app therefore
+  loads such a file once and lets all players read from that copy. A WebM video
+  plays as soon as its beginning is there, while others need the index. Until
+  then, the app shows the still picture that the instance makes.
 - **Languages.** If Lemmy names none for a community, every language of the
   instance is allowed there.
 - **The account's token** is only sent to the account's own instance: in the
