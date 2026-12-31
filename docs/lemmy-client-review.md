@@ -122,7 +122,7 @@ which takes a JDK and the build tools of the Android SDK.
 | `release-crossposts.py` | Crossposts in feeds, on a post's screen and while writing |
 | `release-comments.py` | Threads, folding, search, orders, replies, swiping, locked posts, long discussions |
 | `release-comment-accounts.py` | Replying with another account, also from another instance |
-| `release-writing.py` | Writing and changing posts, comments and messages, uploads, drafts, mentions, shared links and files |
+| `release-writing.py` | Writing and changing posts, comments and messages, uploads, drafts, mentions, shared links and files; `--complete-image` looks at messages above the keyboard |
 | `release-markdown.py` | How Lemmy's Markdown looks, and the toolbar that writes it |
 | `release-viewers.py` | The viewer for pictures; `--complete-image` adds what only a full system image shows |
 | `release-videos.py` | Videos in the feed and in full screen, sound, failures, the proxy, starting early, loading files once and in advance |

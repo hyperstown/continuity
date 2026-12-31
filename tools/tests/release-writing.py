@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Check writing: posts with everything they can have, posts whose type is chosen first, links and pictures that other apps share, uploads
-that are given up or too large, crossposts, changes, comments with drafts and quotes, mentions, messages, and writing with another account."""
+that are given up or too large, crossposts, changes, comments with drafts and quotes, mentions, messages, and writing with another account.
+
+With --complete-image, check what the light image cannot show instead: that the app's messages stay clear of the keyboard."""
 
 from pathlib import Path
 import re
 import tempfile
 import time
 
-from android_ui import SCREENS, add_only, check_parser, run_steps, serve_fixture, tested_app
+from android_ui import SCREENS, add_only, bounds, check_parser, run_steps, serve_fixture, tested_app
 from forum_fixture import ForumFixture, picture_size
 from inbox_fixture import png_image
 
@@ -436,16 +438,55 @@ def check_other_account(phone, fixture):
     print("A comment can be written with another account.", flush=True)
 
 
+def expect_above(phone, bar, text):
+    """Waits for the keyboard, and for a message of the app, which has to be right above the bar at the bottom of the page."""
+    deadline = time.monotonic() + 20
+    while "mInputShown=true" not in phone.adb("shell", "dumpsys", "input_method"):
+        assert time.monotonic() < deadline, "No keyboard opens"
+        time.sleep(0.5)
+    distance = (bounds(phone.element(bar))[1] - bounds(phone.element(text))[3]) / phone.density()
+    assert 0 <= distance < 24, f"{text!r} is {distance:.0f} dp above the bar, not right above it"
+
+
+def check_places(phone, fixture):
+    phone.restart("ViewPostDetailActivity", "--ei", "EPI", "21")
+    phone.await_text("Tea comment 1")
+    phone.element("action_comment_view_post_detail_fragment", tap=True)
+    phone.await_activity("ComposeCommentActivity")
+    write(phone, "text", "A thought")
+    leave(phone, "Save draft")
+    phone.await_activity("ViewPostDetailActivity")
+    with phone.patient_messages():
+        phone.element("action_comment_view_post_detail_fragment", tap=True)
+        phone.await_activity("ComposeCommentActivity")
+        expect_above(phone, "bars", "Draft restored")
+        phone.element("Discard", tap=True)
+        phone.await_text("A thought", gone=True)
+
+        fixture.refused["private_message"] = "person_is_blocked"
+        phone.restart("ConversationActivity", "--es", "name", "teafan@other.test")
+        phone.element("text", tap=True)
+        phone.adb("shell", "input", "text", "Hello")
+        phone.element("send", tap=True)
+        expect_above(phone, "composer", "This person has blocked you")
+        fixture.refused.clear()
+    print("Messages of the app are right above the bar at the bottom, and the keyboard does not move them away.", flush=True)
+
+
 def main():
-    args = add_only(check_parser(__doc__)).parse_args()
+    parser = add_only(check_parser(__doc__))
+    parser.add_argument("--complete-image", action="store_true", help="check what the light image cannot show instead")
+    args = parser.parse_args()
     with tested_app(args) as phone:
         fixture = ForumFixture(GUEST_PORT)
         with serve_fixture(phone, fixture, GUEST_PORT):
             phone.clear_data()
             phone.sign_in("tester", fixture.origin)
             time.sleep(4)
-            run_steps(args, (phone, fixture), check_new_post, check_types, check_link, check_magnet_link, check_pictures, check_comments,
-                      check_language, check_text, check_message, check_other_account)
+            steps = (check_places,) if args.complete_image else (
+                check_new_post, check_types, check_link, check_magnet_link, check_pictures, check_comments, check_language, check_text,
+                check_message, check_other_account)
+            run_steps(args, (phone, fixture), *steps)
 
 
 if __name__ == "__main__":
