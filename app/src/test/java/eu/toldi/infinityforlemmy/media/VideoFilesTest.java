@@ -108,7 +108,9 @@ public class VideoFilesTest {
     @Test(timeout = 10_000)
     public void aServerThatGivesPartsIsAskedForThem() throws Exception {
         server.givesParts = true;
+        assertFalse(files.comesInParts(ADDRESS));
         VideoFiles.Part end = open(FILE.length - 1000);
+        assertTrue(files.comesInParts(ADDRESS));
         assertEquals(1000, (long) end.getLength());
         assertArrayEquals(part(FILE.length - 1000, FILE.length), read(end));
         VideoFiles.Part beginning = files.open(ADDRESS, 0, 5000L, 0, () -> true);
@@ -133,6 +135,7 @@ public class VideoFilesTest {
         awaitEnd();
         assertEquals("The players' cache has got it", List.of(true), kept);
         assertEquals(List.of("bytes=0-"), server.ranges);
+        assertFalse(files.comesInParts(ADDRESS));
         read(open(0));
         assertEquals(2, server.ranges.size());
     }

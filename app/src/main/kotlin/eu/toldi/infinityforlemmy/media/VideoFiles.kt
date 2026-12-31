@@ -34,7 +34,12 @@ internal class VideoFiles(
     private val downloads = HashMap<String, SharedDownload>()
     /** The addresses of files that the device has no room for. */
     private val tooLarge = HashSet<String>()
+    /** The addresses of files of which the servers have sent a part. */
+    private val inParts = HashSet<String>()
     private var isFolderClean = false
+
+    /** @return whether its server has sent a part of it. If not, it only sends all of it, or nobody has asked it yet. */
+    fun comesInParts(address: String) = synchronized(downloads) { address in inParts }
 
     /**
      * @param length in bytes, or null for everything that follows
@@ -97,6 +102,7 @@ internal class VideoFiles(
                 throw IOException("The server answered ${answer.code}")
             }
             if (answer.code == 206) {
+                synchronized(downloads) { inParts.add(address) }
                 return Part(body.byteStream(), length ?: size)
             }
             // This is the whole file. The server may give parts of it nevertheless, but some that say so do not.

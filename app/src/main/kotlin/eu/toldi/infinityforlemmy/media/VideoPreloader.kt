@@ -5,6 +5,7 @@ import android.util.LruCache
 import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.MetadataRetriever
+import com.google.android.exoplayer2.extractor.ExtractorsFactory
 import com.google.android.exoplayer2.source.ProgressiveMediaSource
 import com.google.android.exoplayer2.source.TrackGroupArray
 import com.google.android.exoplayer2.upstream.DataSpec
@@ -24,7 +25,9 @@ import java.util.concurrent.TimeUnit
  *
  * @param createSource has the parameters of [VideoFiles.open]
  */
-class VideoPreloader internal constructor(private val createSource: (reach: Long, isWanted: () -> Boolean) -> CacheDataSource.Factory) {
+class VideoPreloader internal constructor(
+    private val extractors: ExtractorsFactory, private val createSource: (reach: Long, isWanted: () -> Boolean) -> CacheDataSource.Factory,
+) {
     /** @property link that of the post, by which the shape is remembered */
     data class Video(val address: String, val link: String)
 
@@ -70,7 +73,7 @@ class VideoPreloader internal constructor(private val createSource: (reach: Long
             try {
                 CacheWriter(source.createDataSource(), DataSpec(file, 0, BEGINNING), null, null).cache()
                 // Where in the file everything is may only be written at its end, which the player looks for first.
-                val media = ProgressiveMediaSource.Factory(source).setLoadErrorHandlingPolicy(OneAttempt)
+                val media = ProgressiveMediaSource.Factory(source, extractors).setLoadErrorHandlingPolicy(OneAttempt)
                 rememberShape(MetadataRetriever.retrieveMetadata(media, MediaItem.fromUri(file)).get())
             } catch (e: IOException) {
                 // The player will find out, too.

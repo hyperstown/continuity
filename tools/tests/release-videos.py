@@ -3,24 +3,27 @@
 plays it there, and back in the feed it goes on from where it was. Only one video plays at a time. A video with sound has a sound button, and
 only one that can be heard interrupts other apps. A video that cannot be loaded says so and can be tried again. If the user has set up a
 proxy, no video is loaded past it. Lemmy's own videos have a still picture, and their files, which only come as a whole, are loaded once.
-The next videos of the feed are loaded in advance. Uses sample videos from the Android emulator package."""
+WebM videos start before all of the file is there. The next videos of the feed are loaded in advance. Uses sample videos from the Android
+emulator package."""
 
 import os
 import re
 import struct
-import threading
 import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from android_ui import add_only, check_parser, run_steps, serve_fixture, tested_app
 from inbox_fixture import Handler, InboxFixture
+from webm_sample import make_webm
 
 GUEST_PORT = 19142
 SAMPLES = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk")) / "emulator/resources"
 # File, width and height as shown. The square one is listed first: it has the sound track, and what is in it stands at its end.
 VIDEOS = {"square": ("default.mp4", 1080, 1080), "landscape": ("default360.mp4", 1280, 720), "portrait": ("default360.mp4", 720, 1280)}
 LATE = "late"  # A video that is missing at first.
+LONG = "long"  # One of two minutes, as WebM.
+LONG_FILE = make_webm(120, 1 << 15)
 # The layouts that play videos, as the app's settings name them.
 LAYOUTS = {"card": "0", "card 2": "3", "card 3": "4"}
 MAX_SHARE_OF_WINDOW_HEIGHT = 0.8
@@ -45,20 +48,23 @@ class VideoHandler(Handler):
     def video(self, ident):
         name = self.server.order[ident - FIRST_POST]
         view = self.server.vote_view("post", "Upvoted")
-        view["post"].update(id=ident, name=f"A {name} video", url=f"{self.server.origin}{self.server.folder}{name}.mp4{self.server.mark}",
-                            url_content_type="video/mp4", ap_id=f"{self.server.origin}/post/{ident}")
+        kind = "webm" if name == LONG else "mp4"
+        view["post"].update(id=ident, name=f"A {name} video", url=f"{self.server.origin}{self.server.folder}{name}.{kind}{self.server.mark}",
+                            url_content_type=f"video/{kind}", ap_id=f"{self.server.origin}/post/{ident}")
         return view
 
-    def send_whole_file(self, data):
+    def send_whole_file(self, kind, data):
         """What instances do: they send all of it, whatever part the app asks for, and do not say how much that is."""
         self.protocol_version = "HTTP/1.1"
         self.send_response(200)
-        for header in ("Content-Type", "video/mp4"), ("Accept-Ranges", "bytes"), ("Transfer-Encoding", "chunked"), ("Connection", "close"):
+        for header in ("Content-Type", kind), ("Accept-Ranges", "bytes"), ("Transfer-Encoding", "chunked"), ("Connection", "close"):
             self.send_header(*header)
         self.end_headers()
-        self.server.gate.wait(60)
+        deadline = time.monotonic() + 90
         try:
             for start in range(0, len(data), 1 << 16):
+                while start >= self.server.share * len(data) and time.monotonic() < deadline:
+                    time.sleep(0.1)
                 part = data[start:start + (1 << 16)]
                 self.wfile.write(b"%x\r\n%b\r\n" % (len(part), part))
             self.wfile.write(b"0\r\n\r\n")
@@ -69,17 +75,18 @@ class VideoHandler(Handler):
         self.server.asked.append(self.path)
         uri = urlsplit(self.path)
         query = parse_qs(uri.query)
-        name = uri.path.rpartition("/")[2].removesuffix(".mp4")
-        if name in VIDEOS and "thumbnail" in query:
-            width, height = VIDEOS[name][1:]
+        name, _, ending = uri.path.rpartition("/")[2].rpartition(".")
+        if name in {*VIDEOS, LONG} and "thumbnail" in query:
+            width, height = VIDEOS.get(name, VIDEOS["landscape"])[1:]
             return self.send_png(width // 4, height // 4)
         if name == LATE and self.server.is_late:
             return self.send_json(404, {"error": "not_found"})
-        if name in {*VIDEOS, LATE} and uri.path.endswith(".mp4"):
-            data = (SAMPLES / VIDEOS["landscape" if name == LATE else name][0]).read_bytes()
+        if name in {*VIDEOS, LATE, LONG} and ending in ("mp4", "webm"):
+            data = LONG_FILE if name == LONG else (SAMPLES / VIDEOS["landscape" if name == LATE else name][0]).read_bytes()
+            self.server.starts.append(int(re.match(r"bytes=(\d+)", self.headers.get("Range", "bytes=0"))[1]) / len(data))
             if name == "portrait":
                 data = turned(data)
-            return self.send_whole_file(data) if uri.path.startswith(INSTANCE) else self.send_file("video/mp4", data)
+            return (self.send_whole_file if uri.path.startswith(INSTANCE) else self.send_file)(f"video/{ending}", data)
         if uri.path == "/api/v3/post/list":
             rows = [self.video(FIRST_POST + place) for place in range(len(self.server.order))]
             return self.send_json(200, {"posts": rows if query.get("page", ["1"]) == ["1"] and "page_cursor" not in query else []})
@@ -186,7 +193,7 @@ def check_layouts(phone, fixture, screen):
 
 def requests(fixture, name):
     """How often a video's file has been asked for."""
-    return sum(f"/{name}.mp4" in path and "thumbnail=" not in path for path in fixture.asked)
+    return sum(f"/{name}." in path and "thumbnail=" not in path for path in fixture.asked)
 
 
 def await_video(fixture, name, timeout):
@@ -341,13 +348,13 @@ def check_whole_files(phone, fixture, screen):
     the next time that the app is started. Until it is there, its still picture is."""
     fixture.folder, fixture.mark = INSTANCE, f"?{time.time()}"
     fixture.asked.clear()
-    fixture.gate.clear()
+    fixture.share = 0
     try:
         show_feed(phone, fixture, "square", default_post_layout=LAYOUTS["card"], preload_videos="0")
         find(phone, "post_video_frame", accept=lambda view: check_box(phone, view, "square", screen))
         await_video(fixture, "square", timeout=10)
         print("Before the video is there, its box has the shape of its still picture", flush=True)
-        fixture.gate.set()
+        fixture.share = 1
         open_full_screen(phone)
         print(f"It plays in full screen, {pause_full_screen(phone)}", flush=True)
         phone.adb("shell", "input", "keyevent", "BACK")
@@ -361,7 +368,54 @@ def check_whole_files(phone, fixture, screen):
             raise AssertionError(f"Its file is loaded more than once: {fixture.asked}")
         print("Its file has been loaded once", flush=True)
     finally:
-        fixture.gate.set()
+        fixture.share = 1
+        fixture.folder = WEBSITE
+        phone.set_preferences(preload_videos=None)
+
+
+def go_to(phone, share):
+    """Moves the video in full screen, which is paused, to another place and lets it play from there."""
+    bar = find(phone, "exo_progress")
+    phone.adb("shell", "input", "tap", str(bar.bounds[0] + int(bar.width * share)), str(bar.center[1]))
+    tap(phone, find(phone, "exo_play"))
+
+
+def check_early_start(phone, fixture, screen):
+    """In a WebM video, what is where stands at the end of the file. The video plays before that is there, also in full screen, and goes to
+    every place that has arrived. From a website that sends any part of a file, it does so without loading what lies between."""
+    def play(what, start, end):
+        place = pause_full_screen(phone)
+        minutes, seconds = place.split(" of ")[0].split(":")
+        if not start <= int(minutes) * 60 + int(seconds) <= end:
+            raise AssertionError(f"{what}: it is at {place}, not between {start} and {end} seconds")
+        print(f"{fixture.folder} {what}: it plays, {place}", flush=True)
+
+    try:
+        for fixture.folder in INSTANCE, WEBSITE:
+            fixture.mark = f"?{time.time()}"
+            fixture.asked.clear()
+            fixture.starts.clear()
+            fixture.share = 0.5
+            show_feed(phone, fixture, LONG, default_post_layout=LAYOUTS["card"], preload_videos="0")
+            await_video(fixture, LONG, timeout=20)
+            time.sleep(3)
+            open_full_screen(phone)
+            play("After the feed, with half of the file", 3, 60)
+            go_to(phone, 0.7)
+            time.sleep(1)
+            fixture.share = 0.9
+            play("Later in the video, still without the end of the file", 80, 108)
+            go_to(phone, 0.1)
+            play("Back at its beginning", 8, 40)
+            fixture.share = 1
+            go_to(phone, 0.8)
+            play("Near its end", 92, 120)
+            if fixture.folder == INSTANCE and requests(fixture, LONG) != 1:
+                raise AssertionError(f"Its file is loaded more than once: {fixture.asked}")
+            if fixture.folder == WEBSITE and not any(0.6 < start < 0.8 for start in fixture.starts):
+                raise AssertionError(f"To go to a place, everything before it is loaded: {fixture.starts}")
+    finally:
+        fixture.share = 1
         fixture.folder = WEBSITE
         phone.set_preferences(preload_videos=None)
 
@@ -405,12 +459,14 @@ def main():
         phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
         screen = int(re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1][1])
         with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
-            fixture.folder, fixture.mark, fixture.asked, fixture.gate = WEBSITE, "", [], threading.Event()
-            fixture.gate.set()
+            # How much of the files that come as a whole is sent. The rest follows when this grows.
+            fixture.share = 1
+            fixture.folder, fixture.mark, fixture.asked = WEBSITE, "", []
+            fixture.starts = []  # Where in the files the requests for them begin, from 0 to 1.
             phone.sign_in("tester", fixture.origin)
             phone.set_preferences(video_autoplay="2", mute_autoplaying_videos=True)
             run_steps(args, (phone, fixture, screen), check_layouts, check_turns, check_sound, check_place, check_post, check_failure,
-                      check_proxy, check_whole_files, check_preloading)
+                      check_proxy, check_whole_files, check_early_start, check_preloading)
 
 
 if __name__ == "__main__":

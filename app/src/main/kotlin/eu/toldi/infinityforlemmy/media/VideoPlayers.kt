@@ -40,8 +40,9 @@ class VideoPlayers(
     }
 
     private val files = VideoFiles(client, folder, ::keep)
+    private val extractors = WebmExtractor.Factory(files)
     private val source = cached { VideoSource(files) }
-    val preloader = VideoPreloader { reach, isWanted -> cached { VideoSource(files, reach, isWanted) } }
+    val preloader = VideoPreloader(extractors) { reach, isWanted -> cached { VideoSource(files, reach, isWanted) } }
 
     private fun cached(source: DataSource.Factory) = CacheDataSource.Factory().setCache(cache).setUpstreamDataSourceFactory(source)
         .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
@@ -72,7 +73,7 @@ class VideoPlayers(
      */
     fun open(player: ExoPlayer, address: String, position: Long) {
         player.repeatMode = if (settings.getBoolean(SharedPreferencesUtils.LOOP_VIDEO, true)) Player.REPEAT_MODE_ALL else Player.REPEAT_MODE_OFF
-        player.setMediaSource(ProgressiveMediaSource.Factory(source).createMediaSource(MediaItem.fromUri(address)), position)
+        player.setMediaSource(ProgressiveMediaSource.Factory(source, extractors).createMediaSource(MediaItem.fromUri(address)), position)
     }
 
     /** @return whether the video has sound at all, as far as that is known */

@@ -69,7 +69,8 @@ From the website:
   PeerTube. Bots have a mark.
 - **Videos** on an instance only come as a whole, whatever part of a file the app
   asks for, and mostly with their index at the end. The app therefore loads a
-  file once and lets all players read from that copy. Until it has enough, it
+  file once and lets all players read from that copy. A WebM video plays as soon
+  as its beginning is there, while others need the index. Until then, the app
   shows the still picture that the instance makes.
 - **Languages.** If Lemmy names none for a community, every language of the
   instance is allowed there.
@@ -124,7 +125,7 @@ which takes a JDK and the build tools of the Android SDK.
 | `release-writing.py` | Writing and changing posts, comments and messages, uploads, drafts, mentions, shared links and files |
 | `release-markdown.py` | How Lemmy's Markdown looks, and the toolbar that writes it |
 | `release-viewers.py` | The viewer for pictures; `--complete-image` adds what only a full system image shows |
-| `release-videos.py` | Videos in the feed and in full screen, sound, failures, the proxy, loading files once and in advance |
+| `release-videos.py` | Videos in the feed and in full screen, sound, failures, the proxy, starting early, loading files once and in advance |
 | `release-image-fallback.py` | Pictures that the instance cannot load |
 | `release-inbox.py` | Inbox, conversations and their colors, notifications; `--system-notification` opens one from the notification shade (Android 6) |
 | `release-search.py` | Suggestions, results, search inside a community or profile, recent searches |
