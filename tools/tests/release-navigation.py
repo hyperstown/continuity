@@ -207,10 +207,12 @@ def check_small_rail(phone, names):
 
 
 def check_about_page(phone, fixture):
-    """The buttons for posts also work while a community shows its description."""
-    phone.start("ViewSubredditDetailActivity", "--es", "ECFNK", "linux@other.test")
-    phone.await_text("Post 1")
-    phone.element("ABOUT" if "ABOUT" in phone.texts() else "About", tap=True)
+    """It tells the languages of the community. The buttons for posts also work there."""
+    for name, languages in (f"sample@{fixture.host}", "All languages"), ("linux@other.test", "English, Undetermined"):
+        phone.restart("ViewSubredditDetailActivity", "--es", "ECFNK", name)
+        phone.element("post_title")
+        phone.element("ABOUT" if "ABOUT" in phone.texts() else "About", tap=True)
+        phone.await_text(languages)
     phone.await_text("About linux")
     fixture.asked.clear()
     phone.element("action_sort", tap=True)

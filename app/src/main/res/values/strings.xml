@@ -1225,6 +1225,8 @@
     <string name="account_settings_languages">Discussion languages</string>
     <string name="account_settings_languages_summary">Discussion languages: %1$s</string>
     <string name="account_settings_all_languages">all languages</string>
+    <string name="languages">Languages</string>
+    <string name="all_languages">All languages</string>
     <plurals name="account_settings_language_count">
         <item quantity="one">%1$d language</item>
         <item quantity="other">%1$d languages</item>
