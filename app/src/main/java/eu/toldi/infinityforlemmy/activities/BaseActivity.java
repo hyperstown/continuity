@@ -466,6 +466,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected Snackbar applySnackBarTheme(Snackbar snackbar) {
         snackbar.setBackgroundTint(customThemeWrapper.getBackgroundColor());
         snackbar.setTextColor(customThemeWrapper.getSecondaryTextColor());
+        snackbar.setActionTextColor(customThemeWrapper.getColorAccent());
         return snackbar;
     }
 
