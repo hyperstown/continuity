@@ -70,10 +70,10 @@ open class LemmyFormModel : ViewModel() {
     }
 
     companion object {
-        /** The error code in a Lemmy error body, such as "incorrect_login". */
+        /** The error code in a Lemmy error body, such as "incorrect_login". The storage for pictures behind Lemmy gives its reason as "msg". */
         @JvmStatic
-        fun errorCode(body: String?): String? =
-            body?.let { runCatching { JSONObject(it).optString("error") }.getOrNull() }?.takeIf(String::isNotBlank)
+        fun errorCode(body: String?): String? = body?.let { runCatching { JSONObject(it) }.getOrNull() }
+            ?.run { optString("error").ifEmpty { optString("msg") } }?.takeIf(String::isNotBlank)
 
         private val ERRORS = mapOf(
             "incorrect_login" to R.string.account_settings_wrong_password,

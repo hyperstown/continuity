@@ -386,17 +386,20 @@ class Emulator:
 
     @contextmanager
     def patient_messages(self):
-        """Keeps messages with a button on the screen for longer. Listing the views can take as long as they last."""
-        key = "accessibility_interactive_ui_timeout_ms"
+        """Keeps messages on the screen for longer. Listing the views can take as long as they last."""
         if self.api_level < 29:
-            yield  # Android has had this setting since version 10.
+            yield  # Android has had these settings since version 10.
             return
-        previous = self.adb("shell", "settings", "get", "secure", key).strip()
-        self.adb("shell", "settings", "put", "secure", key, "30000")
+        # The first one is for messages with a button.
+        keys = "accessibility_interactive_ui_timeout_ms", "accessibility_non_interactive_ui_timeout_ms"
+        previous = {key: self.adb("shell", "settings", "get", "secure", key).strip() for key in keys}
+        for key in keys:
+            self.adb("shell", "settings", "put", "secure", key, "30000")
         try:
             yield
         finally:
-            self.adb("shell", "settings", *(["delete", "secure", key] if previous == "null" else ["put", "secure", key, previous]))
+            for key, value in previous.items():
+                self.adb("shell", "settings", *(["delete", "secure", key] if value == "null" else ["put", "secure", key, value]))
 
     def menu(self, label):
         """Chooses an entry of the toolbar's overflow menu."""

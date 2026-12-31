@@ -103,6 +103,7 @@ public class LemmyAccountSettingsTest {
     @Test
     public void readsLemmyErrorCodes() {
         assertEquals("incorrect_login", LemmyFormModel.errorCode("{\"error\":\"incorrect_login\"}"));
+        assertEquals("Too large", LemmyFormModel.errorCode("{\"msg\":\"Too large\"}"));
         assertNull(LemmyFormModel.errorCode("<html>"));
         assertNull(LemmyFormModel.errorCode(null));
     }

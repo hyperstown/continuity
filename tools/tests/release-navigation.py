@@ -31,12 +31,12 @@ def check_drawer(phone, fixture):
     phone.element(DRAWER, tap=True)
     phone.await_text("Shown Name")
     found = phone.texts()
-    for name in ("tester@" + fixture.host, "Account", "Profile", "Subscriptions", "Inbox", "Multicommunities", "Saved", "Upvoted", "Downvoted", "Hidden", "Lemmy"):
+    for name in ("tester@" + fixture.host, "Account", "Profile", "Subscriptions", "Inbox", "Multicommunities", "Saved", "Upvoted", "Downvoted", "Hidden", "Uploads"):
         assert name in found, f"{name} is missing in the drawer: {found}"
     phone.element("Account", tap=True)
     phone.await_text("Profile", gone=True)
     # The rows below move up while the section folds.
-    for name in ("Instance Info", "Blocks", "Preferences", "Dark Theme", "Enable NSFW", "Settings", "Linux lovers"):
+    for name in ("Lemmy", "Instance Info", "Blocks", "Preferences", "Dark Theme", "Enable NSFW", "Settings", "Linux lovers"):
         phone.element(name)
     phone.swipe((0.3, 0.75), (0.3, 0.4))
     phone.element("Sample talk")

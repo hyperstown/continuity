@@ -2,235 +2,223 @@ package eu.toldi.infinityforlemmy.activities
 
 import android.content.SharedPreferences
 import android.os.Bundle
+import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.Toast
-import androidx.lifecycle.MutableLiveData
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RetrofitHolder
 import eu.toldi.infinityforlemmy.account.UploadedImage
-import eu.toldi.infinityforlemmy.account.UploadedMediaAPI
+import eu.toldi.infinityforlemmy.account.UploadedMediaAdapter
+import eu.toldi.infinityforlemmy.account.UploadedMediaModel
+import eu.toldi.infinityforlemmy.account.UploadedMediaModel.Deletion
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.databinding.ActivityUploadedMediaBinding
 import eu.toldi.infinityforlemmy.media.Media
 import eu.toldi.infinityforlemmy.utils.LemmyFormModel
+import eu.toldi.infinityforlemmy.utils.LemmyFormModel.State
 import eu.toldi.infinityforlemmy.utils.MediaKind
 import eu.toldi.infinityforlemmy.utils.SharedPreferencesUtils
-import java.text.DateFormat
-import java.util.Date
 import javax.inject.Inject
 import javax.inject.Named
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
-import org.json.JSONObject
-import retrofit2.Retrofit
 
-/** Shows the images the signed-in user uploaded to their instance and deletes them. Needs Lemmy 0.19.4. */
+/** What the signed-in user has uploaded to their instance, to look at it, to use its addresses or to delete it. */
 class UploadedMediaActivity : BaseActivity() {
-    @Inject @field:Named("no_oauth") lateinit var holder: RetrofitHolder
+    @Inject @field:Named("no_oauth") lateinit var clients: RetrofitHolder
     @Inject @field:Named("current_account") lateinit var account: SharedPreferences
-    @Inject @field:Named("default") lateinit var prefs: SharedPreferences
-    @Inject lateinit var colors: CustomThemeWrapper
+    @Inject @field:Named("default") lateinit var settings: SharedPreferences
+    @Inject lateinit var theme: CustomThemeWrapper
+
     private lateinit var binding: ActivityUploadedMediaBinding
-    private lateinit var model: UploadedMediaModel
+    private lateinit var instance: HttpUrl
+    private lateinit var adapter: UploadedMediaAdapter
+    /** Whether the list shows what the model has. Finding out what has changed takes a moment. */
+    private var isListCurrent = true
+    private val model by lazy { ViewModelProvider(this)[UploadedMediaModel::class.java] }
+    private val stopSelecting = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = model.stopSelecting()
+    }
+
+    private companion object {
+        /** How many files before and after the opened one the viewer gets. Android limits how much a screen can be given. */
+        const val NEIGHBOURS = 100
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         (application as Infinity).appComponent.inject(this)
         super.onCreate(savedInstanceState)
+        val token = account.getString(SharedPreferencesUtils.ACCESS_TOKEN, null)
+        val address = account.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null)
+        if (token.isNullOrEmpty() || address.isNullOrEmpty()) {
+            finish()
+            return
+        }
         binding = ActivityUploadedMediaBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applyEdgeToEdgeInsets(binding.root, binding.toolbar, false)
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        setTitle(R.string.uploaded_media)
         applyCustomTheme()
+        onBackPressedDispatcher.addCallback(this, stopSelecting)
 
-        val token = account.getString(SharedPreferencesUtils.ACCESS_TOKEN, null)
-        val instance = account.getString(SharedPreferencesUtils.ACCOUNT_INSTANCE, null)
-        if (token.isNullOrEmpty() || instance.isNullOrEmpty()) {
-            finish()
-            return
+        instance = address.toHttpUrl()
+        model.start(clients.forAccount(address, token))
+        adapter = UploadedMediaAdapter(this, instance, ::onTapped, model::toggle)
+        showList()
+        model.items.observe(this) { showItems() }
+        model.selected.observe(this) {
+            stopSelecting.isEnabled = it != null
+            title = if (it == null) getString(R.string.uploads) else getString(R.string.selected_count, it.size)
+            showItems()
         }
-        model = ViewModelProvider(this)[UploadedMediaModel::class.java]
-        model.start(holder.forAccount(instance, token))
-        val base = instance.toHttpUrl()
-        val columns = 3
-        val adapter = Adapter(base)
-        val layout = GridLayoutManager(this, columns)
+        model.state.observe(this) {
+            showState()
+            if (it == State.ERROR && model.items.value!!.isNotEmpty()) {
+                showMessage(getString(R.string.uploads_more_failed), R.string.retry, model::loadMore)
+            }
+        }
+        model.deletion.observe(this) {
+            if (it != null) {
+                showDeletion(it)
+                model.deletion.value = null
+            }
+        }
+    }
+
+    private fun showList() {
+        val layout = adapter.createLayout(maxOf(3, resources.configuration.screenWidthDp / 130))
         binding.list.layoutManager = layout
         binding.list.adapter = adapter
         binding.list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                if (layout.findLastVisibleItemPosition() >= adapter.itemCount - columns * 3) model.loadMore()
-            }
+            override fun onScrolled(list: RecyclerView, dx: Int, dy: Int) = loadMore(layout)
         })
+        // Large screens may still have room for more.
+        binding.list.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> binding.list.post { loadMore(layout) } }
+        binding.refresh.setOnRefreshListener { model.refresh() }
         binding.status.setOnClickListener { model.loadMore() }
-        model.items.observe(this) { adapter.submit(it) }
-        model.message.observe(this) { message ->
-            if (message != null) {
-                Toast.makeText(this, LemmyFormModel.describe(this, message), Toast.LENGTH_LONG).show()
-                model.message.value = null
-            }
-        }
-        model.state.observe(this) { state ->
-            binding.progress.visibility = if (state == LemmyFormModel.State.LOADING || state == LemmyFormModel.State.BUSY) View.VISIBLE else View.GONE
-            val empty = adapter.itemCount == 0
-            binding.status.visibility = if (state == LemmyFormModel.State.ERROR || (empty && model.done)) View.VISIBLE else View.GONE
-            binding.status.setText(when {
-                state == LemmyFormModel.State.ERROR -> R.string.uploaded_media_failed
-                model.unsupported -> R.string.uploaded_media_unsupported
-                else -> R.string.uploaded_media_empty
-            })
+    }
+
+    private fun loadMore(layout: GridLayoutManager) {
+        // After a failure, only the user asks again.
+        if (isListCurrent && model.state.value == State.READY && layout.findLastVisibleItemPosition() >= adapter.itemCount - 4 * layout.spanCount) {
+            model.loadMore()
         }
     }
 
-    private fun open(image: UploadedImage, url: String) {
-        val published = DateFormat.getDateTimeInstance().format(Date(image.published))
-        MaterialAlertDialogBuilder(this)
-            .setTitle(published)
-            .setItems(arrayOf(getString(R.string.uploaded_media_view), getString(R.string.copy_link),
-                getString(R.string.delete))) { _, which ->
-                when (which) {
-                    0 -> {
-                        val kind = MediaKind.of(null, url).takeIf { it != MediaKind.NONE } ?: MediaKind.IMAGE
-                        startActivity(MediaActivity.intent(this, Media(url, kind, image.alias, ""), published))
-                    }
-                    1 -> copyText(url)
-                    else -> MaterialAlertDialogBuilder(this)
-                        .setTitle(R.string.uploaded_media_delete)
-                        .setMessage(R.string.uploaded_media_delete_message)
-                        .setPositiveButton(R.string.delete) { _, _ -> model.delete(image) }
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .show()
-                }
-            }
+    private fun showItems() {
+        isListCurrent = false
+        adapter.show(model.items.value!!, model.selected.value) { isListCurrent = true }
+        showState()
+        invalidateOptionsMenu()
+    }
+
+    private fun showState() {
+        val state = model.state.value
+        binding.refresh.isRefreshing = state == State.LOADING || state == State.BUSY
+        binding.status.isVisible = model.items.value!!.isEmpty() && (state == State.ERROR || model.isComplete)
+        binding.status.isClickable = state == State.ERROR
+        binding.status.setText(when {
+            state == State.ERROR -> R.string.uploads_failed
+            model.isUnsupported -> R.string.uploads_unsupported
+            else -> R.string.uploads_empty
+        })
+    }
+
+    private fun showMessage(text: String, action: Int = 0, onAction: () -> Unit = {}) {
+        val bar = Snackbar.make(binding.root, text, Snackbar.LENGTH_LONG)
+        if (action != 0) {
+            bar.setAction(action) { onAction() }
+        }
+        applySnackBarTheme(bar)
+        bar.show()
+    }
+
+    private fun onTapped(item: UploadedImage) = if (model.selected.value == null) open(item) else model.toggle(item)
+
+    /** Shows it large, with its neighbours on the pages before and after it. */
+    private fun open(item: UploadedImage) {
+        val items = model.items.value!!
+        val position = items.indexOf(item)
+        val first = maxOf(0, position - NEIGHBOURS)
+        val media = items.subList(first, minOf(items.size, position + NEIGHBOURS + 1)).map {
+            val address = it.url(instance)
+            val kind = MediaKind.of(null, address).takeIf { kind -> kind != MediaKind.NONE } ?: MediaKind.IMAGE
+            Media(address, kind, it.alias, UploadedMediaAdapter.describeTime(it))
+        }
+        startActivity(MediaActivity.intent(this, media, position - first, getString(R.string.uploads), media.size < items.size || !model.isComplete))
+    }
+
+    private fun askToDelete() {
+        // More may be selected while the user reads this, because the rest of the list is still on its way.
+        val files = model.getSelected()
+        val count = files.size
+        MaterialAlertDialogBuilder(this, R.style.MaterialAlertDialogTheme)
+            .setTitle(resources.getQuantityString(R.plurals.uploads_delete, count, count))
+            .setMessage(R.string.uploads_delete_message)
+            .setPositiveButton(R.string.delete) { _, _ -> model.delete(files) }
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
-    private inner class Adapter(private val instance: HttpUrl) : RecyclerView.Adapter<Adapter.Cell>() {
-        private var images: List<UploadedImage> = emptyList()
+    private fun showDeletion(deletion: Deletion) {
+        val problem = deletion.problem
+        showMessage(if (problem == null) resources.getQuantityString(R.plurals.uploads_deleted, deletion.deleted, deletion.deleted)
+            else resources.getQuantityString(R.plurals.uploads_not_deleted, deletion.failed, deletion.failed, LemmyFormModel.describe(this, problem)))
+    }
 
-        fun submit(items: List<UploadedImage>) {
-            images = items
-            notifyDataSetChanged()
+    /** The addresses of what is selected, one in each line. */
+    private fun getLinks() = model.getSelected().joinToString("\n") { it.url(instance) }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.uploaded_media, menu)
+        applyMenuItemTheme(menu)
+        return true
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        val selected = model.selected.value
+        for (item in listOf(R.id.action_copy_links, R.id.action_delete, R.id.action_share_links)) {
+            menu.findItem(item).isVisible = !selected.isNullOrEmpty()
         }
-
-        inner class Cell(val image: ImageView) : RecyclerView.ViewHolder(image)
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Cell {
-            val size = parent.width / 3
-            val view = ImageView(parent.context).apply {
-                layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, if (size > 0) size else 360)
-                scaleType = ImageView.ScaleType.CENTER_CROP
-                val padding = (2 * resources.displayMetrics.density).toInt()
-                setPadding(padding, padding, padding, padding)
-                isClickable = true
-                isFocusable = true
-            }
-            return Cell(view)
-        }
-
-        override fun getItemCount() = images.size
-
-        override fun onBindViewHolder(cell: Cell, position: Int) {
-            val image = images[position]
-            val url = image.url(instance)
-            cell.image.contentDescription = getString(R.string.uploaded_media_item,
-                DateFormat.getDateTimeInstance().format(Date(image.published)))
-            Glide.with(this@UploadedMediaActivity).load(url).into(cell.image)
-            cell.image.setOnClickListener { open(image, url) }
-        }
+        menu.findItem(R.id.action_select).isVisible = selected == null && model.items.value!!.isNotEmpty()
+        menu.findItem(R.id.action_select_all).isVisible = selected != null
+        return super.onPrepareOptionsMenu(menu)
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId == android.R.id.home) {
-            finish()
-            return true
+        when (item.itemId) {
+            android.R.id.home -> onBackPressedDispatcher.onBackPressed()
+            R.id.action_select -> model.startSelecting()
+            R.id.action_select_all -> model.selectAll()
+            R.id.action_copy_links -> {
+                copyText(getLinks())
+                model.stopSelecting()
+            }
+            R.id.action_share_links -> shareText(getLinks())
+            R.id.action_delete -> askToDelete()
+            else -> return super.onOptionsItemSelected(item)
         }
-        return super.onOptionsItemSelected(item)
+        return true
     }
 
-    override fun getDefaultSharedPreferences() = prefs
-    override fun getCustomThemeWrapper() = colors
+    override fun getDefaultSharedPreferences(): SharedPreferences = settings
+
+    override fun getCustomThemeWrapper(): CustomThemeWrapper = theme
+
     override fun applyCustomTheme() {
-        binding.root.setBackgroundColor(colors.backgroundColor)
+        binding.root.setBackgroundColor(theme.backgroundColor)
         applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(binding.appbar, null, binding.toolbar)
-        binding.status.setTextColor(colors.primaryTextColor)
-    }
-}
-
-class UploadedMediaModel : LemmyFormModel() {
-    val items = MutableLiveData<List<UploadedImage>>(emptyList())
-    var done = false
-        private set
-    private var page = 0
-    private lateinit var api: UploadedMediaAPI
-
-    fun start(client: Retrofit) {
-        if (::api.isInitialized) return
-        api = client.create(UploadedMediaAPI::class.java)
-        state.value = State.READY
-        loadMore()
-    }
-
-    /** True when the instance predates Lemmy 0.19.4 and cannot list uploads. */
-    var unsupported = false
-        private set
-
-    fun loadMore() {
-        if (done || state.value == State.LOADING || state.value == State.BUSY) return
-        state.value = State.LOADING
-        val next = page + 1
-        api.list(next, UploadedImage.LIMIT).enqueue(object : retrofit2.Callback<String> {
-            override fun onResponse(call: retrofit2.Call<String>, response: retrofit2.Response<String>) {
-                val rows = if (response.isSuccessful) runCatching { UploadedImage.parse(JSONObject(response.body()!!)) }.getOrNull() else null
-                if (rows == null) {
-                    response.errorBody()?.close()
-                    unsupported = response.code() == 404
-                    if (unsupported) done = true
-                    state.value = if (unsupported) State.READY else State.ERROR
-                    return
-                }
-                page = next
-                done = rows.size < UploadedImage.LIMIT
-                val known = items.value.orEmpty()
-                items.value = known + rows.filter { row -> known.none { it.alias == row.alias } }
-                state.value = State.READY
-            }
-
-            override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
-                state.value = State.ERROR
-            }
-        })
-    }
-
-    fun delete(image: UploadedImage) {
-        if (!ready()) return
-        // pict-rs answers a deletion with an empty 204 response.
-        api.delete(image.deleteToken, image.alias).enqueue(object : retrofit2.Callback<String> {
-            override fun onResponse(call: retrofit2.Call<String>, response: retrofit2.Response<String>) {
-                response.errorBody()?.close()
-                if (response.isSuccessful) {
-                    items.value = items.value.orEmpty().filter { it.alias != image.alias }
-                    message.value = Message(eu.toldi.infinityforlemmy.R.string.uploaded_media_deleted)
-                } else {
-                    message.value = Message(detail = null, status = response.code())
-                }
-                state.value = State.READY
-            }
-
-            override fun onFailure(call: retrofit2.Call<String>, t: Throwable) {
-                message.value = Message(detail = t.localizedMessage)
-                state.value = State.READY
-            }
-        })
+        binding.refresh.setProgressBackgroundColorSchemeColor(theme.circularProgressBarBackground)
+        binding.refresh.setColorSchemeColors(theme.colorAccent)
+        binding.status.setTextColor(theme.primaryTextColor)
+        typeface?.let(binding.status::setTypeface)
     }
 }

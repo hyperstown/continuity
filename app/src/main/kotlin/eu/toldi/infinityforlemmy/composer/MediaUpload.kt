@@ -14,6 +14,7 @@ import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.UploadedMediaAPI
 import eu.toldi.infinityforlemmy.apis.LemmyAPI
 import eu.toldi.infinityforlemmy.apis.LoadFailure
+import eu.toldi.infinityforlemmy.utils.LemmyFormModel
 import okhttp3.MediaType
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
@@ -115,11 +116,9 @@ class MediaUpload(context: Context, private val retrofit: Retrofit, private val 
         }
         val body = response.body()
         if (!response.isSuccessful || body == null) {
-            // The storage behind Lemmy gives its reason as "msg".
             val reason = response.errorBody()?.use { it.string() }.orEmpty()
             throw if (response.code() == 413 || TOO_LARGE.containsMatchIn(reason)) TooLarge()
-            else LoadFailure(response.code(), runCatching { JSONObject(reason).run { optString("error").ifEmpty { optString("msg") } } }
-                .getOrNull()?.ifEmpty { null })
+            else LoadFailure(response.code(), LemmyFormModel.errorCode(reason))
         }
         try {
             val answer = JSONObject(body).getJSONArray("files").getJSONObject(0)

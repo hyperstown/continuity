@@ -258,7 +258,7 @@
                 <TextView
                     android:id="@+id/uploaded_media"
                     style="@style/AccountSettingsAction"
-                    android:text="@string/uploaded_media" />
+                    android:text="@string/uploads" />
 
                 <TextView
                     android:id="@+id/export_settings"

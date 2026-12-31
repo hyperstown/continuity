@@ -1406,15 +1406,31 @@
     <string name="composer_language">Language: %1$s</string>
     <string name="composer_language_automatic">Automatic</string>
     <string name="composer_language_unavailable">Could not load the instance\'s languages</string>
-    <string name="uploaded_media">Uploaded images</string>
-    <string name="uploaded_media_item">Image uploaded %1$s</string>
-    <string name="uploaded_media_view">View</string>
-    <string name="uploaded_media_delete">Delete image?</string>
-    <string name="uploaded_media_delete_message">Posts, comments or profiles that use this image will show a broken image.</string>
-    <string name="uploaded_media_deleted">Image deleted</string>
-    <string name="uploaded_media_empty">You have not uploaded any images</string>
-    <string name="uploaded_media_failed">Could not load your uploads. Tap to retry.</string>
-    <string name="uploaded_media_unsupported">This instance cannot list uploads. Lemmy 0.19.4 or later is needed.</string>
+    <string name="uploads">Uploads</string>
+    <string name="uploads_picture">Picture, uploaded %1$s</string>
+    <string name="uploads_video">Video, uploaded %1$s</string>
+    <string name="uploads_copy_links">Copy links</string>
+    <string name="uploads_share_links">Share links</string>
+    <plurals name="uploads_delete">
+        <item quantity="one">Delete %1$d file?</item>
+        <item quantity="other">Delete %1$d files?</item>
+    </plurals>
+    <string name="uploads_delete_message">They are deleted from your instance. Posts, comments and profiles that use them will show broken images.</string>
+    <plurals name="uploads_deleted">
+        <item quantity="one">%1$d file deleted</item>
+        <item quantity="other">%1$d files deleted</item>
+    </plurals>
+    <plurals name="uploads_not_deleted">
+        <item quantity="one">Could not delete %1$d file: %2$s</item>
+        <item quantity="other">Could not delete %1$d files: %2$s</item>
+    </plurals>
+    <string name="uploads_empty">You have not uploaded any pictures or videos</string>
+    <string name="uploads_failed">Could not load your uploads. Tap to retry.</string>
+    <string name="uploads_more_failed">Could not load more of your uploads</string>
+    <string name="uploads_unsupported">This instance cannot list uploads. Lemmy 0.19.4 or later is needed.</string>
+    <string name="select">Select</string>
+    <string name="select_all">Select all</string>
+    <string name="selected_count">%1$d selected</string>
     <string name="settings_hide_read_posts_automatically_in_communities_title">Also in communities</string>
     <string name="settings_hide_read_posts_automatically_in_users_title">Also on profiles and saved or voted lists</string>
     <string name="settings_hide_read_posts_automatically_in_search_title">Also in search results</string>

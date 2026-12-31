@@ -9,6 +9,12 @@
         app:showAsAction="never" />
 
     <item
+        android:id="@+id/uploads"
+        android:orderInCategory="5"
+        android:title="@string/uploads"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/action_send_private_message"
         android:orderInCategory="6"
         android:title="@string/action_send_private_message"

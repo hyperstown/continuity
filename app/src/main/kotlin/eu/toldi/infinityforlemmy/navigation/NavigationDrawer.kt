@@ -26,6 +26,7 @@ import eu.toldi.infinityforlemmy.activities.BlockedThingListingActivity
 import eu.toldi.infinityforlemmy.activities.InstanceInfoActivity
 import eu.toldi.infinityforlemmy.activities.ModerationActivity
 import eu.toldi.infinityforlemmy.activities.SettingsActivity
+import eu.toldi.infinityforlemmy.activities.UploadedMediaActivity
 import eu.toldi.infinityforlemmy.activities.ViewSubredditDetailActivity
 import eu.toldi.infinityforlemmy.customtheme.CustomThemeWrapper
 import eu.toldi.infinityforlemmy.customviews.LinearLayoutManagerBugFixed
@@ -187,9 +188,15 @@ class NavigationDrawer(
         val pages = (if (accountName == null) PAGES_WITHOUT_ACCOUNT else PAGES).map { page ->
             entry(describe(page.title, if (page == FeedAction.INBOX) inboxCount else 0), page.icon) { listener.run(page) }
         }
-        val cases = openCases ?: return pages
-        val moderation = entry(describe(R.string.moderation, cases), R.drawable.ic_verified_user_24dp) { start(ModerationActivity::class.java) }
-        return pages.toMutableList().apply { add(PAGES.indexOf(FeedAction.INBOX) + 1, moderation) }
+        if (accountName == null) {
+            return pages
+        }
+        val moderation = openCases?.let { cases ->
+            entry(describe(R.string.moderation, cases), R.drawable.ic_verified_user_24dp) { start(ModerationActivity::class.java) }
+        }
+        val uploads = entry(R.string.uploads, R.drawable.ic_image_24dp) { start(UploadedMediaActivity::class.java) }
+        val position = PAGES.indexOf(FeedAction.INBOX) + 1
+        return pages.take(position) + listOfNotNull(moderation) + pages.drop(position) + uploads
     }
 
     /** @param count how much waits for the user there */

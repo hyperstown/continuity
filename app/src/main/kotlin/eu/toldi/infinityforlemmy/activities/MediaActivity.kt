@@ -66,6 +66,8 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
         private const val IS_ABOVE_POST = "is_above_post"
         /** The address of the page that the media are from. Their own addresses do not last. */
         private const val LINK = "link"
+        /** Whether there are more media than those that the screen got. */
+        private const val IS_EXCERPT = "is_excerpt"
         private const val CAPTION_LINES = 3
         private const val HIDING_DELAY_MILLIS = 5000
 
@@ -85,10 +87,18 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
                 .putExtra(IS_ABOVE_POST, isAbovePost)
 
         @JvmStatic
-        fun intent(context: Context, media: Media, title: String): Intent =
+        fun intent(context: Context, media: Media, title: String): Intent = intent(context, listOf(media), 0, title)
+
+        /**
+         * @param page which of the media to start with, counted from 0
+         * @param isExcerpt whether they are only a part of all, so that their number means nothing
+         */
+        fun intent(context: Context, media: List<Media>, page: Int, title: String, isExcerpt: Boolean = false): Intent =
             Intent(context, MediaActivity::class.java)
-                .putParcelableArrayListExtra(MediaModel.MEDIA, arrayListOf(media))
+                .putParcelableArrayListExtra(MediaModel.MEDIA, ArrayList(media))
+                .putExtra(MediaModel.PAGE, page)
                 .putExtra(MediaModel.TITLE, title)
+                .putExtra(IS_EXCERPT, isExcerpt)
 
         /** @param address that of the link */
         @JvmStatic
@@ -327,7 +337,8 @@ class MediaActivity : BaseActivity(), SwipeAwayFrame.Listener {
     private fun showPageDetails() {
         val media = media
         val count = model.media.value?.size ?: 0
-        views.mediaToolbar.subtitle = if (count > 1) getString(R.string.image_index_in_gallery, (model.page.value ?: 0) + 1, count) else null
+        val isCounted = count > 1 && !intent.getBooleanExtra(IS_EXCERPT, false)
+        views.mediaToolbar.subtitle = if (isCounted) getString(R.string.image_index_in_gallery, (model.page.value ?: 0) + 1, count) else null
         val caption = media?.caption.orEmpty()
         views.mediaCaption.text = caption
         views.mediaCaption.isVisible = caption.isNotEmpty() && !settings.getBoolean(SharedPreferencesUtils.HIDE_MEDIA_CAPTIONS, false)

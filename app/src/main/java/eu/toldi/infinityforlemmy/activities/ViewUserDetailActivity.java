@@ -204,6 +204,7 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         super.onCreateOptionsMenu(menu);
         boolean isOwn = fullName.equalsIgnoreCase(mAccountName);
         menu.findItem(R.id.account_settings).setVisible(isOwn);
+        menu.findItem(R.id.uploads).setVisible(isOwn);
         menu.findItem(R.id.action_send_private_message).setVisible(!isOwn);
         menu.findItem(R.id.action_matrix).setVisible(!isOwn && user != null && !user.getMatrixId().isEmpty());
         menu.findItem(R.id.moderated_communities).setVisible(user != null && !user.getModeratedCommunities().isEmpty());
@@ -222,6 +223,8 @@ public class ViewUserDetailActivity extends HeaderFeedActivity {
         int itemId = item.getItemId();
         if (itemId == R.id.account_settings) {
             editProfile.launch(new Intent(this, AccountSettingsActivity.class));
+        } else if (itemId == R.id.uploads) {
+            startActivity(new Intent(this, UploadedMediaActivity.class));
         } else if (itemId == R.id.action_send_private_message) {
             if (requireAccount()) {
                 startActivity(ConversationActivity.intent(this, fullName));

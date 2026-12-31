@@ -11,6 +11,7 @@ import io
 import json
 import re
 import struct
+import threading
 import time
 from urllib.parse import parse_qsl, urlsplit
 import zlib
@@ -104,7 +105,10 @@ class ForumFixture(InboxFixture):
         self.site_languages = [0, 32, 37]              # the languages that the instance allows
         self.languages = {3: [0, 37]}                  # the languages of the communities that do not allow all of these
         self.pages = {"https://www.example.org/page": "An example page"}  # the titles of pages that this instance can read
-        self.files = {}                                # what was uploaded: the name with its type, its bytes and the account
+        self.files = {}                                # what was uploaded: the name with its type, its bytes, the account and the time
+        self.undeletable = set()                       # the names of files that this instance does not want to delete
+        self.uploads_gate = threading.Event()          # the list of uploads waits while this is not set
+        self.uploads_gate.set()
         self.longest_side = 8000                       # of a picture that can be uploaded
         self.upload_seconds = 0                        # how long the instance looks through a file before it answers
         self.site_seconds = 0                          # how long it takes to say who is signed in
@@ -129,6 +133,10 @@ class ForumFixture(InboxFixture):
         return {"id": ident, "content": content, "post_id": post_id, "creator_id": creator["id"], "path": f"0.{ident}",
                 "published": PUBLISHED, "ap_id": f"{self.origin}/comment/{ident}", "deleted": False, "removed": False,
                 "distinguished": False, "local": True, "language_id": 0, "creator": creator}
+
+    def upload(self, name, account, kind="image/png", data=b"", **ago):
+        """Something that an account has uploaded before. A picture has the size that its name begins with, such as 640x480-tea.png."""
+        self.files[name] = {"type": kind, "data": data, "account": account["name"], "published": now(**ago)}
 
     def discuss(self, post_id, *rows):
         """Gives a post comments of its own: for each the path, such as "1.2" for comment 2 that answers comment 1, the text,
@@ -251,6 +259,8 @@ class ForumHandler(Handler):
             return self.send_png(int(picture[1]), int(picture[2]))
         if uri.path.startswith("/pictrs/image/delete/"):
             token, name = uri.path.split("/")[-2:]
+            if name in fx.undeletable:
+                return self.send_json(500, {"msg": "The file is still needed"})
             if account and token == f"delete-{name}" and fx.files.get(name, {}).get("account") == account["name"]:
                 del fx.files[name]
             self.send_response(204)
@@ -295,7 +305,7 @@ class ForumHandler(Handler):
         if max(width, height) > fx.longest_side:
             return 400, {"msg": "Error in upload: Too wide", "code": "validate-width"}
         name = f"{width}x{height}-{len(fx.files) + 1}.{kind.split('/')[1]}"
-        fx.files[name] = {"type": kind, "data": data, "account": account["name"]}
+        fx.upload(name, account, kind, data)
         return 201, {"msg": "ok", "files": [{"file": name, "delete_token": f"delete-{name}"}]}
 
     def page(self, rows, query):
@@ -496,6 +506,13 @@ class ForumHandler(Handler):
             return 400, {"error": "couldnt_get_private_messages"}
         peer = int(query["creator_id"]) if "creator_id" in query else None
         return 200, {"private_messages": self.page(self.messages(account, query.get("unread_only") == "true", peer), query)}
+
+    def get_account_list_media(self, query, account):
+        self.server.uploads_gate.wait(25)
+        rows = sorted(((file["published"], name) for name, file in self.server.files.items() if account and file["account"] == account["name"]),
+                      reverse=True)
+        return 200, {"images": [{"local_image": {"local_user_id": account["id"], "pictrs_alias": name, "pictrs_delete_token": f"delete-{name}",
+                                                 "published": published}, "person": account} for published, name in self.page(rows, query)]}
 
     def get_user_unread_count(self, query, account):
         if not account:
