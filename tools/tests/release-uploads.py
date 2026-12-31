@@ -113,10 +113,7 @@ def check_copying(phone, fixture):
     phone.await_text("2 selected")
     with phone.share_sheet():
         phone.menu("Share links")
-    # Before Android's question is there, the key would end the selection.
-    phone.await_activity("UploadedMediaActivity", active=False)
-    time.sleep(1)
-    phone.adb("shell", "input", "keyevent", "4")
+    phone.leave_share_sheet()
     phone.await_activity("UploadedMediaActivity")
     phone.element("Copy links", tap=True)
     phone.await_text("selected", gone=True)

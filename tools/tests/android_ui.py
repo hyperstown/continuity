@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import traceback
 from xml.etree import ElementTree
 
 APP = "io.github.hyperstown.continuity"
@@ -39,7 +40,8 @@ def run_steps(args, given, *steps):
             step(*given)
             print(f"PASS {step.__name__}", flush=True)
         except Exception as error:
-            print(f"FAIL {step.__name__}: {type(error).__name__}: {error}", flush=True)
+            lines = [f"{Path(frame.filename).name}:{frame.lineno}" for frame in traceback.extract_tb(error.__traceback__)[1:]]
+            print(f"FAIL {step.__name__} ({' > '.join(lines)}): {type(error).__name__}: {error}", flush=True)
             failed.append(step.__name__)
     if failed:
         raise SystemExit(f"Failed: {', '.join(failed)}")
@@ -503,6 +505,15 @@ class Emulator:
             assert time.monotonic() < deadline, f"Nothing asks where to share this: {log}"
             time.sleep(0.5)
 
+    def leave_share_sheet(self):
+        """Goes back from Android's question where to share something."""
+        # Its process drops the key until it has drawn the question, which takes seconds the first time after a start.
+        deadline = time.monotonic() + 60
+        while any(node.get("resource-id", "").startswith(f"{self.app}:id/") for node in self.nodes()):
+            assert time.monotonic() < deadline, "Android's question does not open"
+            time.sleep(0.5)
+        self.adb("shell", "input", "keyevent", "4")
+
     def shared_file(self, name):
         """What the app has made for other apps."""
         return subprocess.check_output(self.command + ["exec-out", "cat", f"/data/data/{self.app}/cache/shared/{name}"])
@@ -582,7 +593,8 @@ class Emulator:
             if resumed and any(name in s for s in resumed) == active:
                 return
             time.sleep(0.5)
-        raise AssertionError(f"Unexpected foreground activity while waiting for {name}")
+        front = re.findall(r"/[\w.]*?(\w+)[ }]", " ".join(resumed))
+        raise AssertionError(f"Unexpected foreground activity while waiting for {name}: {', '.join(front) or 'none'}")
 
 
 def bounds(node):
