@@ -199,6 +199,18 @@
         <item name="colorPrimary">@color/primaryTextColor</item>
     </style>
 
+    <!-- The newer switches, such as those of the settings -->
+    <style name="Widget.App.MaterialSwitch.Dark" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.MaterialSwitch.Dark</item>
+    </style>
+
+    <!-- The primary color of dark themes is that of the toolbar. A switch in that color can hardly be seen when it is on. -->
+    <style name="ThemeOverlay.App.MaterialSwitch.Dark" parent="">
+        <item name="colorPrimary">@color/colorAccent</item>
+        <item name="colorPrimaryContainer">@android:color/white</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+    </style>
+
     <!-- Without labels it is as high as wide, and the buttons of the rail cannot be lower. -->
     <style name="App.Custom.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
         <item name="android:color">#00000000</item>
@@ -556,7 +568,8 @@
         <item name="backgroundColor">@color/backgroundColor</item>
         <item name="cardViewBackgroundColor">#242424</item>
         <item name="checkboxStyle">@style/Widget.App.CheckBox.Dark</item>
-        <item name="switchStyle">@style/Widget.App.Switch.Dark</item>        
+        <item name="switchStyle">@style/Widget.App.Switch.Dark</item>
+        <item name="materialSwitchStyle">@style/Widget.App.MaterialSwitch.Dark</item>
     </style>
 
     <style name="Theme.Normal.AmoledDark">
@@ -569,7 +582,8 @@
         <item name="backgroundColor">#000000</item>
         <item name="cardViewBackgroundColor">#000000</item>
         <item name="checkboxStyle">@style/Widget.App.CheckBox.Dark</item>
-        <item name="switchStyle">@style/Widget.App.Switch.Dark</item>        
+        <item name="switchStyle">@style/Widget.App.Switch.Dark</item>
+        <item name="materialSwitchStyle">@style/Widget.App.MaterialSwitch.Dark</item>
     </style>
 
     <!-- For a TabRow, which gives them their widths. Without tabMaxWidth, those that are wider than Material's limit would shrink. -->
