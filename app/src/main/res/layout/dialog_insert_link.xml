@@ -2,7 +2,6 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical">
 
     <com.google.android.material.textfield.TextInputLayout
@@ -12,8 +11,6 @@
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
         android:paddingBottom="8dp"
-        app:boxStrokeColor="?attr/primaryTextColor"
-        app:hintTextColor="?attr/primaryTextColor"
         style="@style/Widget.App.TextField">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -35,8 +32,6 @@
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
         android:paddingBottom="8dp"
-        app:boxStrokeColor="?attr/primaryTextColor"
-        app:hintTextColor="?attr/primaryTextColor"
         style="@style/Widget.App.TextField">
 
         <com.google.android.material.textfield.TextInputEditText

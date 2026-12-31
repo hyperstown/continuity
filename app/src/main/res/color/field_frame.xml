@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For fields to enter text -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="@dimen/material_emphasis_disabled" android:color="?attr/colorOnSurface" android:state_enabled="false" />
+    <item android:color="?attr/primaryTextColor" android:state_focused="true" />
+    <item android:color="?attr/primaryTextColor" android:state_hovered="true" />
+    <item android:color="?attr/colorOutline" />
+</selector>

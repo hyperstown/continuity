@@ -211,9 +211,12 @@
         <item name="colorOnPrimary">@android:color/white</item>
     </style>
 
-    <!-- Fields with a frame. Material gives their text cursor the primary color, which can hardly be seen on a toolbar or in a dark theme. -->
+    <!-- Fields with a frame. In the one in use, Material gives the frame, the label and the text cursor the primary color.
+         That can hardly be seen on a toolbar or in a dark theme. -->
     <style name="Widget.App.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="materialThemeOverlay">@style/ThemeOverlay.App.TextField</item>
+        <item name="boxStrokeColor">@color/field_frame</item>
+        <item name="hintTextColor">?attr/primaryTextColor</item>
     </style>
 
     <style name="ThemeOverlay.App.TextField" parent="ThemeOverlay.Material3.TextInputEditText.OutlinedBox">

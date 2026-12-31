@@ -13,9 +13,7 @@
         android:paddingStart="16dp"
         android:paddingTop="8dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="8dp"
-        app:boxStrokeColor="?attr/primaryTextColor"
-        app:hintTextColor="?attr/primaryTextColor">
+        android:paddingBottom="8dp">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/text_input_edit_text_go_to_thing_edit_text"
