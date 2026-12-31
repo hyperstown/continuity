@@ -470,6 +470,15 @@ public abstract class BaseActivity extends AppCompatActivity {
         return snackbar;
     }
 
+    /** A message that stays above a bar at the bottom of the screen, also when the keyboard opens. */
+    protected Snackbar createMessageAbove(@NonNull View bar, @NonNull CharSequence text) {
+        // Its distance is measured from the bottom of what it is put into. That must not be the root of the screen, whose padding
+        // makes room for the keyboard and would count twice.
+        Snackbar message = Snackbar.make(findViewById(android.R.id.content), text, Snackbar.LENGTH_LONG).setAnchorView(bar);
+        message.setAnchorViewLayoutListenerEnabled(true);
+        return applySnackBarTheme(message);
+    }
+
     protected void applyAppBarLayoutAndCollapsingToolbarLayoutAndToolbarTheme(AppBarLayout appBarLayout, @Nullable CollapsingToolbarLayout collapsingToolbarLayout, Toolbar toolbar, boolean setToolbarBackgroundColor) {
         appBarLayout.setBackgroundColor(customThemeWrapper.getColorPrimary());
         if (collapsingToolbarLayout != null) {

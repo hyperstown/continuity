@@ -25,7 +25,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.snackbar.Snackbar
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.RedditDataRoomDatabase
 import eu.toldi.infinityforlemmy.RetrofitHolder
@@ -197,14 +196,11 @@ abstract class ComposerActivity : BaseActivity(), AccountChooserBottomSheetFragm
     }
 
     protected fun say(text: String, @StringRes action: Int = 0, onAction: () -> Unit = {}) {
-        val bar = Snackbar.make(page.root, text, Snackbar.LENGTH_LONG).setAnchorView(page.bars)
-        // It stays above them when the keyboard opens or a file is on its way.
-        bar.isAnchorViewLayoutListenerEnabled = true
+        val message = createMessageAbove(page.bars, text)
         if (action != 0) {
-            bar.setAction(action) { onAction() }
+            message.setAction(action) { onAction() }
         }
-        applySnackBarTheme(bar)
-        bar.show()
+        message.show()
     }
 
     // Who writes

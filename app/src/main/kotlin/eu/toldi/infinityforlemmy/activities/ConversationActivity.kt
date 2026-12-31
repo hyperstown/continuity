@@ -15,7 +15,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
-import com.google.android.material.snackbar.Snackbar
 import eu.toldi.infinityforlemmy.Infinity
 import eu.toldi.infinityforlemmy.R
 import eu.toldi.infinityforlemmy.account.AccountGate
@@ -186,13 +185,7 @@ class ConversationActivity : BaseActivity(), ConversationAdapter.Listener, Messa
         }
     }
 
-    private fun say(text: String) {
-        val bar = Snackbar.make(binding.root, text, Snackbar.LENGTH_LONG).setAnchorView(binding.composer)
-        // It stays above the field when the keyboard opens.
-        bar.isAnchorViewLayoutListenerEnabled = true
-        applySnackBarTheme(bar)
-        bar.show()
-    }
+    private fun say(text: String) = createMessageAbove(binding.composer, text).show()
 
     // What the rows and the menu ask for
 
