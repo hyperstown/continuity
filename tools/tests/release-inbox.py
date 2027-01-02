@@ -316,17 +316,25 @@ def check_accounts(phone, fixture):
     print("The app changes to the account that a notification is for.", flush=True)
 
 
-def notifications(phone):
-    """Tag and number of each notification that the app shows."""
+def list_notifications(phone):
+    """Tag and number of each notification that the app shows, and what Android tells about all of them."""
     found = phone.adb("shell", "dumpsys", "notification", "--noredact")
-    return {(tag, int(ident)) for ident, tag in re.findall(rf"NotificationRecord\(\S+ pkg={re.escape(phone.app)} .*? id=(\d+) tag=(\S+)", found)}
+    return {(tag, int(ident)) for ident, tag in re.findall(rf"NotificationRecord\(\S+ pkg={re.escape(phone.app)} .*? id=(\d+) tag=(\S+)", found)}, found
 
 
 def await_notifications(phone, what, wanted, timeout=60):
+    """Android 6 only has the one for the whole account. That says how many things it stands for, and has a line for each."""
+    details = []
+    if phone.api_level < 24 and wanted:
+        details = [f"({len(wanted) - 1} New Messages)", f"textLines=CharSequence[] ({len(wanted) - 1})"]
+        wanted = {row for row in wanted if row[1] == 0}
     deadline = time.monotonic() + timeout
-    while (found := notifications(phone)) != wanted:
+    while True:
+        found, told = list_notifications(phone)
+        if found == wanted and all(detail in told for detail in details):
+            return
         if time.monotonic() > deadline:
-            raise AssertionError(f"{what}: the notifications are {found}, not {wanted}")
+            raise AssertionError(f"{what}: the notifications are {found}, not {wanted} {details}")
         time.sleep(1)
 
 
@@ -339,21 +347,26 @@ def look_for_news(phone):
     phone.element("post_title")
 
 
+def ask(fixture, text):
+    """Writes to the account, and tells the tag and the number of the notification about that."""
+    return f"tester@{fixture.host}:private_messages", fixture.write(fixture.fan, fixture.owner, text)["private_message"]["id"]
+
+
 def start_with_news(phone, fixture):
     """As after the installation, with something new for the account that is signed in."""
     phone.go_online()
     phone.clear_data()
     for row in fixture.notices + [row["private_message"] for row in fixture.messages]:
         row["read"] = row["id"] not in (71, 72)
-    question = fixture.write(fixture.fan, fixture.owner, "Milk or ||lemon||?")["private_message"]
+    question = ask(fixture, "Milk or ||lemon||?")
     phone.sign_in("tester", fixture.origin)
     look_for_news(phone)
-    return question["id"]
+    return question
 
 
 def check_notifications(phone, fixture):
     question, account = start_with_news(phone, fixture), f"tester@{fixture.host}"
-    everything = {(account, 0), (f"{account}:replies", 71), (f"{account}:mentions", 72), (f"{account}:private_messages", question)}
+    everything = {(account, 0), (f"{account}:replies", 71), (f"{account}:mentions", 72), question}
     await_notifications(phone, "News", everything)
 
     # What such a notification opens when it is tapped.
@@ -363,11 +376,12 @@ def check_notifications(phone, fixture):
     await_notifications(phone, "After reading an answer", everything - {(f"{account}:replies", 71)})
     assert next(row for row in fixture.notices if row["id"] == 71)["read"], "The answer still counts as unread"
 
-    # The user reads a mention somewhere else.
+    # The user reads a mention somewhere else, and gets another message.
     next(row for row in fixture.notices if row["id"] == 72)["read"] = True
+    left = {(account, 0), question, ask(fixture, "Or honey?")}
     look_for_news(phone)
-    left = {(account, 0), (f"{account}:private_messages", question)}
     await_notifications(phone, "After reading a mention elsewhere", left)
+    # The conversation shows both messages, so that both are read at once.
     phone.start("InboxActivity", "--es", "kind", "MESSAGE")
     phone.element("Tea Fan@other.test", tap=True)
     phone.await_activity("ConversationActivity")
@@ -381,8 +395,8 @@ def check_shade(phone, fixture):
     account = f"tester@{fixture.host}"
     phone.sign_in("second", fixture.origin)
     deadline = time.monotonic() + 60
-    while (account, 0) not in notifications(phone):
-        assert time.monotonic() < deadline, f"There is no notification for {account}: {notifications(phone)}"
+    while (account, 0) not in (found := list_notifications(phone)[0]):
+        assert time.monotonic() < deadline, f"There is no notification for {account}: {found}"
         time.sleep(1)
     phone.adb("shell", "input", "keyevent", "3")
     phone.show_notifications()
