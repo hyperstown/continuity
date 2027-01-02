@@ -489,6 +489,8 @@ class Emulator:
     def hide_keyboard(self, wait=0):
         """A small screen has no room for all fields of a form beside the keyboard. That opens by itself a moment after a form,
         at the latest after the given number of seconds."""
+        # A tap on a list only counts a moment after the finger has left. The key would close the list before.
+        time.sleep(max(0.0, self.acted + 0.3 - time.monotonic()))
         deadline = time.monotonic() + (wait if self.has_keyboard else 0)
         while "mInputShown=true" not in self.adb("shell", "dumpsys", "input_method"):
             if time.monotonic() >= deadline:
