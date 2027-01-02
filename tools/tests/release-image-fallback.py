@@ -120,7 +120,8 @@ def check_question(phone, fixture):
     label = next((node for node in phone.nodes() if "🖼" in node.get("text")), None)
     require(label is not None, f"An image in a text that did not load leaves nothing to tap: {phone.texts()}")
     left, top, right, bottom = map(int, re.findall(r"\d+", label.get("bounds")))
-    phone.adb("shell", "input", "tap", str(left + 60), str((top + bottom) // 2))
+    # The label can be much narrower than the line it is in.
+    phone.adb("shell", "input", "tap", str(left + 20), str((top + bottom) // 2))
     phone.await_activity("MediaActivity", timeout=10)
     phone.await_text("could not load this image")
 

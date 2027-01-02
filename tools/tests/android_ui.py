@@ -188,11 +188,17 @@ class Emulator:
                 return
         raise AssertionError("The app does not end")
 
-    def restart(self, activity, *extras):
-        """Opens a screen in a new process. The same command alone would only bring a running app to the front."""
+    def restart(self, activity, *extras, behind=None):
+        """Opens a screen in a new process. The same command alone would only bring a running app to the front. It can have another
+        one behind it, as when the user comes from there."""
         self.stop()
         # What the system has shown for the app, such as the choice of an app to share with, is still there.
-        self.start(activity, "--activity-clear-task", *extras)
+        fresh = ["--activity-clear-task"]
+        if behind:
+            self.start(behind, *fresh)
+            self.await_activity(behind)
+            fresh = []
+        self.start(activity, *fresh, *extras)
         self.await_activity(activity)
 
     def is_running(self):
@@ -393,7 +399,8 @@ class Emulator:
 
     @contextmanager
     def landscape(self):
-        """Turns the screen for a while."""
+        """Turns the screen for a while. Most home screens keep it upright, also when they are behind a page that can be swiped
+        away. Such a page needs another one of the app behind it."""
         self.adb("shell", "settings", "put", "system", "accelerometer_rotation", "0")
         self.turn("1")
         try:
@@ -475,22 +482,21 @@ class Emulator:
 
     @cached_property
     def has_keyboard(self):
-        """Whether there is one for the screen. The light images have none."""
-        return bool(self.adb("shell", "ime", "list", "-s").strip())
+        """Whether Android shows one on the screen. The light images have keys instead."""
+        return ("-nokeys-" in self.adb("shell", "am", "get-config")
+                or self.adb("shell", "settings", "get", "secure", "show_ime_with_hard_keyboard").strip() == "1")
 
     def hide_keyboard(self, wait=0):
         """A small screen has no room for all fields of a form beside the keyboard. That opens by itself a moment after a form,
         at the latest after the given number of seconds."""
-        deadline = time.monotonic() + wait
-        while self.has_keyboard:
-            if "mInputShown=true" in self.adb("shell", "dumpsys", "input_method"):
-                # It is not there yet when Android begins to open it, and the page would get the key.
-                time.sleep(1 if wait else 0)
-                self.adb("shell", "input", "keyevent", "4")
-                return
-            if time.monotonic() > deadline:
+        deadline = time.monotonic() + (wait if self.has_keyboard else 0)
+        while "mInputShown=true" not in self.adb("shell", "dumpsys", "input_method"):
+            if time.monotonic() >= deadline:
                 return
             time.sleep(0.3)
+        # It is not there yet when Android begins to open it, and the page would get the key.
+        time.sleep(1 if wait else 0)
+        self.adb("shell", "input", "keyevent", "4")
 
     def copied(self):
         """The text that the app has copied. Only the app in front may read the clipboard, so this puts it into a text field."""

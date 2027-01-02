@@ -117,7 +117,7 @@ def check_blocking_by_name(phone, fixture):
 def check_profile(phone, fixture):
     fixture.fan["matrix_user_id"] = "@teafan:other.test"
     fixture.moderated[8] = [4]
-    phone.start("ViewUserDetailActivity", "--es", "EQUNK", "teafan@other.test")
+    phone.restart("ViewUserDetailActivity", "--es", "EQUNK", "teafan@other.test", behind="MainActivity")
     phone.await_text("Likes tea")
     found = phone.texts()
     assert "teafan@other.test" in found and any("Bot" in text for text in found) and any("Joined" in text for text in found), f"The profile shows {found}"
@@ -134,6 +134,10 @@ def check_profile(phone, fixture):
     phone.menu("Unblock User")
     fixture.await_request("Unblocking", "user/block", person_id=8, block=False)
     with phone.landscape():
+        phone.await_text("teafan@other.test")
+        if "Likes tea" not in phone.texts():
+            # Beside the system's bars, it is below the edge.
+            phone.swipe((0.5, 0.8), (0.5, 0.4))
         phone.await_text("Likes tea")
     print("A profile shows its biography and what the person moderates, blocks and turns.", flush=True)
 

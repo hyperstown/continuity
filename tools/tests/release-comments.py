@@ -27,8 +27,8 @@ def add_discussions(fixture):
     fixture.discuss(LONG, *((str(1000 + n), f"Voice {n}", fan) for n in range(1, 326)))
 
 
-def open_talk(phone, *extras, post=TALK, wanted="First thought"):
-    phone.restart("ViewPostDetailActivity", "--ei", "EPI", str(post), *extras)
+def open_talk(phone, *extras, post=TALK, wanted="First thought", behind=None):
+    phone.restart("ViewPostDetailActivity", "--ei", "EPI", str(post), *extras, behind=behind)
     phone.await_text(wanted, timeout=40)
 
 
@@ -159,7 +159,7 @@ def check_buttons(phone, fixture):
 
 
 def check_folding(phone, fixture):
-    open_talk(phone)
+    open_talk(phone, behind="MainActivity")
     tap_button(phone, "First thought", "comment_fold")
     phone.await_text("An answer", gone=True)
     assert {"First thought", "+3", "Second thought"} <= set(phone.texts()), f"Folded, the discussion shows {phone.texts()}"
@@ -195,7 +195,7 @@ def check_folding(phone, fixture):
         tap_button(phone, "First thought", "comment_fold")
         phone.await_text("An answer")
     with phone.preferences(comment_toolbar_hidden=True):
-        open_talk(phone)
+        open_talk(phone, behind="MainActivity")
         assert find(phone, "comment_upvote") is None, "The buttons are not hidden"
         phone.element("An answer", tap=True)
         phone.await_text("2")

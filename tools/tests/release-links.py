@@ -128,7 +128,7 @@ def check_other_pages(phone, fixture):
     follow(phone, "https://lemmy.world/modlog")
     phone.await_activity("LinkResolverActivity", active=False)
     time.sleep(3)
-    log = phone.adb("logcat", "-d", "-s", "ActivityTaskManager:I").splitlines()
+    log = phone.adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I").splitlines()
     starts = [line for line in log if "START u0" in line and "LinkResolverActivity" in line]
     assert len(starts) == 1, "The link went around:\n" + "\n".join(starts)
     follow(phone, "file:///data/local/tmp/x.html")
@@ -141,6 +141,11 @@ def check_browser(phone, fixture):
     phone.set_preferences(proxy, proxy_enabled=True, proxy_type="HTTP", proxy_hostname="127.0.0.1", proxy_port=str(GUEST_PORT))
     try:
         follow(phone, WEBSITE + "/first")
+        if phone.api_level < 24:
+            # The web view of the image is from 2015 and cannot use a proxy. Then the app does not show the page without it.
+            phone.await_activity("LinkResolverActivity", active=False)
+            phone.await_activity("WebViewActivity", active=False)
+            return
         phone.await_text("A test page")
         phone.await_text("page.test")
         # There is no app for mail on this device. The page has to stay.

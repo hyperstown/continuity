@@ -146,6 +146,11 @@ which takes a JDK and the build tools of the Android SDK.
 | `smoke-lemmy-screens.py` | Opens the account, community and moderation screens and saves screenshots to `--shots DIR` |
 
 The checks run on the light Android 15 image without Google apps. What it
-cannot show is looked at on the full Android 15 image, and what older versions
-do differently on Android 6. All except `release-media.py`, which needs a file
-picker, also pass on the light Android 17 image.
+cannot show is looked at on the full Android 15 image. All except
+`release-media.py`, which is made for that one, also pass on the light Android
+17 image and on Android 6. There, a page first needs as much room as on the
+light images, without a keyboard and beside the system's bars:
+
+```sh
+adb shell 'for i in $(ime list -s); do ime disable $i; done; wm size 480x881'
+```

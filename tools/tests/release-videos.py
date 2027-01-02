@@ -152,6 +152,11 @@ def size(phone):
     return tuple(map(int, re.findall(r"(\d+)x(\d+)", phone.adb("shell", "wm", "size"))[-1]))
 
 
+def window_height(phone):
+    """The height that the system leaves to the app."""
+    return int(re.search(r"\bapp=\d+x(\d+)", phone.adb("shell", "dumpsys", "window", "displays"))[1])
+
+
 def show_feed(phone, fixture, first, **preferences):
     fixture.order = [first] + [name for name in VIDEOS if name != first]
     phone.set_preferences(**preferences)
@@ -183,13 +188,17 @@ def pause_full_screen(phone):
         time.sleep(0.5)
     width, height = size(phone)
     phone.adb("shell", "input", "tap", str(width // 2), str(height // 3))
-    tap(phone, find(phone, "exo_pause", timeout=5))
-    time.sleep(1)
-    texts = {node.get("resource-id", "").split("/")[-1]: node.get("text") for node in phone.nodes()}
-    position, duration = texts.get("exo_position"), texts.get("exo_duration")
-    if not duration or duration == "00:00" or not position or position == "00:00":
-        raise AssertionError(f"The full-screen player does not play: {position} of {duration}")
-    return f"{position} of {duration}"
+    for _ in range(2):
+        tap(phone, find(phone, "exo_pause", timeout=5))
+        time.sleep(1)
+        texts = {node.get("resource-id", "").split("/")[-1]: node.get("text") for node in phone.nodes()}
+        position, duration = texts.get("exo_position"), texts.get("exo_duration")
+        if duration and duration != "00:00" and position and position != "00:00":
+            return f"{position} of {duration}"
+        # It may just have begun again.
+        tap(phone, find(phone, "exo_play", timeout=5))
+        time.sleep(2)
+    raise AssertionError(f"The full-screen player does not play: {position} of {duration}")
 
 
 def check_layouts(phone, fixture, screen):
@@ -225,6 +234,7 @@ def check_turns(phone, fixture, screen):
     """One after the other: the first that can be seen well enough, the next one after its end, and another one after scrolling."""
     width = size(phone)[0]
     height = width * 5 // 2
+    before = re.search(r"Override size: (\S+)", phone.adb("shell", "wm", "size"))
     # Not videos that the app has kept, so that each is asked for as soon as it plays.
     fixture.mark = f"?{time.time()}"
     try:
@@ -245,7 +255,7 @@ def check_turns(phone, fixture, screen):
         await_video(fixture, "portrait", timeout=5)
         print("Another one plays after scrolling", flush=True)
     finally:
-        phone.adb("shell", "wm", "size", "reset")
+        phone.adb("shell", "wm", "size", before[1] if before else "reset")
         phone.set_preferences(loop_video=True, preload_videos=None)
 
 
@@ -344,6 +354,9 @@ def check_proxy(phone, fixture, screen):
         open_full_screen(phone)
         print(f"With a proxy: {pause_full_screen(phone)}", flush=True)
         before = len(fixture.asked)
+        if phone.api_level < 29:
+            # The user has to agree once.
+            phone.adb("shell", "pm", "grant", phone.app, "android.permission.WRITE_EXTERNAL_STORAGE")
         tap(phone, find(phone, "action_download"))
         deadline = time.monotonic() + 30
         while not any(fixture.mark in path for path in fixture.asked[before:]):
@@ -472,7 +485,7 @@ def main():
     with tested_app(args) as phone:
         # The device is disposable: skip the system's one-time questions and notices, which cover the feed.
         phone.adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
-        screen = size(phone)[1]
+        screen = window_height(phone)
         with serve_fixture(phone, InboxFixture(GUEST_PORT, VideoHandler), GUEST_PORT) as fixture:
             # How much of the files that come as a whole is sent. The rest follows when this grows.
             fixture.share = 1

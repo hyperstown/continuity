@@ -316,7 +316,7 @@ def check_open_tab(phone, fixture):
 
 
 def check_reports(phone, fixture):
-    phone.restart("ModerationActivity")
+    phone.restart("ModerationActivity", behind="MainActivity")
     phone.await_text("Spam in the title")
     found = phone.texts()
     assert "Tea in the garden" in found and any("second@" in text for text in found), f"The report shows {found}"

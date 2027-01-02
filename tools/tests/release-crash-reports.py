@@ -18,7 +18,7 @@ def handles(phone, *intent):
 
 def opened_link(phone):
     """The address the app last asked the system to open, from the activity manager's log."""
-    links = re.findall(r"dat=(https://\S+)", phone.adb("logcat", "-d", "-s", "ActivityTaskManager:I"))
+    links = re.findall(r"dat=(https://\S+)", phone.adb("logcat", "-d", "-s", "ActivityTaskManager:I", "ActivityManager:I"))
     return links[-1] if links else None
 
 
@@ -29,12 +29,31 @@ def close_question(phone):
     phone.adb("shell", "input", "keyevent", "HOME")
 
 
+def has_command(phone):
+    """Whether Android can be told to crash an app."""
+    return phone.api_level >= 24
+
+
+def reason(phone):
+    """What a report says about the crash."""
+    return "shell-induced crash" if has_command(phone) else "ClassCastException"
+
+
 def crash(phone):
     """Crashes the app once it is up, and waits until it has ended, which is after it has written its report."""
+    if not has_command(phone):
+        # The app stops when it reads a setting of the wrong kind, this one when a post is opened.
+        phone.set_preferences(swipe_between_posts="wrong")
     phone.start("MainActivity", "--activity-clear-task")
     phone.await_activity("MainActivity", timeout=60)
     time.sleep(3)
-    phone.adb("shell", "am", "crash", phone.app)
+    if has_command(phone):
+        phone.adb("shell", "am", "crash", phone.app)
+    else:
+        phone.start("ViewPostDetailActivity", "--ei", "EPI", "1")
+        # This version tells the user before it ends the app.
+        phone.element("OK", tap=True)
+        phone.set_preferences(swipe_between_posts=None)
     deadline = time.monotonic() + 30
     while phone.is_running():
         assert time.monotonic() < deadline, "The app did not crash"
@@ -44,7 +63,7 @@ def crash(phone):
 def check_report(phone):
     crash(phone)
     phone.open_setting("Advanced", "Crash Reports")
-    report = next((text for text in phone.texts() if "shell-induced crash" in text), None)
+    report = next((text for text in phone.texts() if reason(phone) in text), None)
     assert report, f"The crash is not listed: {phone.texts()}"
     assert re.search(r"^Continuity \S+.* on .+, Android \S+ \(API \d+\)$", report, re.M), f"No app or device in the report: {report[:300]}"
     leaked = [name for name in PERSONAL if name in report]
@@ -69,14 +88,17 @@ def check_export(phone):
     phone.adb("shell", "rm", "-f", "/sdcard/Download/continuity-crash-reports*.txt")
     phone.element("Save to File", tap=True)
     phone.element("continuity-crash-reports.txt", timeout=30)
+    if phone.api_level < 24:
+        # This picker begins with the latest files, where nothing can be saved.
+        phone.element("Downloads", tap=True)
     # The picker labels its button SAVE or Save, depending on the version.
     phone.element(next(t for t in phone.texts() if t.lower() == "save"), tap=True)
     deadline = time.monotonic() + 20
     saved = ""
-    while time.monotonic() < deadline and "shell-induced crash" not in saved:
+    while time.monotonic() < deadline and reason(phone) not in saved:
         time.sleep(1)
         saved = phone.adb("shell", "cat /sdcard/Download/continuity-crash-reports*.txt /sdcard/Documents/continuity-crash-reports*.txt 2>/dev/null || true")
-    assert "shell-induced crash" in saved, f"The saved file does not hold the report: {saved[:200]!r}"
+    assert reason(phone) in saved, f"The saved file does not hold the report: {saved[:200]!r}"
     assert not any(name in saved for name in PERSONAL), "The saved file holds personal details"
     print("Save to File writes the reports.", flush=True)
 
