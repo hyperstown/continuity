@@ -11,7 +11,7 @@ object AccountAge {
     /**
      * A cake on every anniversary, as on Lemmy's website, and for new accounts how many days they have been there.
      *
-     * @param joined the day, as in "2023-06-30". It is the same one everywhere, whatever the time zone.
+     * @param joined the day where the user is, as in "2023-06-30"
      * @return "" if there is nothing to say
      */
     @JvmStatic
@@ -21,7 +21,7 @@ object AccountAge {
         } catch (e: DateTimeException) {
             return ""
         }
-        // Where the next day has not begun yet, somebody can have joined tomorrow.
+        // The clock of an instance can be ahead.
         val age = ChronoUnit.DAYS.between(day, today).coerceAtLeast(0)
         return when {
             age <= NEW_FOR_DAYS -> if (!marksNewAccounts) "" else if (age == 0L) "👶 < 1 d" else "👶 $age d"
