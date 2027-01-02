@@ -12,6 +12,9 @@ it is checked. This page lists what is still open, in the planned order.
 - Try the app lock on Android 9 and 10. It never worked there; the correction
   follows Android's documentation, but no emulator with these versions was at
   hand.
+- On Android 6 and 7.0, instances with a certificate from Let's Encrypt cannot
+  be reached, among them lemmy.ml and feddit.org: these versions do not know
+  that authority. The app would have to bring its certificate along for them.
 - Choose an app icon and take new pictures for app stores
   (`fastlane/metadata`); the current ones are still Eternity's.
 - Translate what has been added since the fork. New texts are only in English.
